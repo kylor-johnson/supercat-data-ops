@@ -132,6 +132,20 @@ in items 4 and 5. Those reviews carry the lead's conclusions, and you should not
    `HARNESS.md`, its `releases/` and `plan/` folders. The data ops work pinned Felix at `762c84c`. Note
    anything that has moved since then and matters here. A checkout sits at `~/scratch/dataops/agent-factory`;
    run `git fetch` there. Never commit, branch or push in that repo.
+   **Felix's path to beta is in three open PRs.** Read them with `gh pr view <n> -R <repo>` and
+   `gh pr diff <n> -R <repo>`. They're open, so treat them as proposals, not settled law.
+   - **Most important: agent-factory #541**, "make ADR 006 runtime law". It holds Felix's roadmap and
+     path to beta (`agents/sales_assistant/plan/FOUNDATION_AND_BETA.md`) and the runtime harness ADR
+     (`standards/adr/006-runtime-harness.md`). If ADR 006 binds every factory agent, check what it
+     requires of data ops.
+   - **agent-factory #545:** the Rails orchestration amendment to ADR 005, the intent seam. It bears on
+     the plan to run data ops on Rails.
+   - **supercat_server #2664:** Felix's Rails implementation and beta rollout runbook.
+   - For context only, skim if time allows: SuperCat for Sales, the web surface where these agents may
+     live. It's on the `spike/ecat-web` branch of supercat_server, with the visual spec in
+     `SuperCatSolutionsLLC/ecat-web-storybook`. Its Confluence page, which may need a login, is
+     https://supercatsolutions.atlassian.net/wiki/spaces/EOL/pages/1868890113/Supercat+For+Sales. Skip
+     anything you can't open and say so.
 3. Execution Plan v2: https://claude.ai/artifact/VQvASQY7kKWQhPx8b3dSGV, and the theme ranking:
    https://claude.ai/artifact/AN9YZhCUW1ipnpx4pRRJBa
 4. The drift review: https://claude.ai/artifact/UMA8ZMtV5j3wfP3Ab3C81B
