@@ -1,0 +1,86 @@
+# Local adapted copy of the factory's Felix release manifest schema, for a
+# rules-based agent. Source: agent-factory origin/main 762c84c,
+# agents/sales_assistant/schemas/release_manifest.schema.yaml. The factory file
+# is not edited.
+#
+# Changes from the factory schema:
+# - release_id must start "data-ops-".
+# - model is nullable (v0 uses no model).
+# - prompts, toolset, context_recipe and sensor_set are replaced by one
+#   required "sources" list, pinned the same way (git_blob_sha + sha256).
+# - status, factory, runtime_layers and evaluation are added. status and
+#   runtime_layers follow the factory's historical release record
+#   (felix-v0.json, release_record.schema.json): same status enums, and a
+#   not_implemented layer must say what exists instead.
+$schema: https://json-schema.org/draft/2020-12/schema
+title: Data ops release manifest v0
+type: object
+additionalProperties: false
+required: [schema_version, release_id, status, application, factory, model, sources, runtime_layers, evaluation]
+properties:
+  schema_version: {const: 0}
+  release_id: {type: string, pattern: '^data-ops-[a-z0-9][a-z0-9._-]*$'}
+  status: {enum: [development, candidate, approved, rolled_back]}
+  application:
+    type: object
+    additionalProperties: false
+    required: [repository, commit_sha]
+    properties:
+      repository: {const: SuperCatSolutionsLLC/supercat_server}
+      commit_sha: {$ref: '#/$defs/commit_sha'}
+  factory:
+    type: object
+    additionalProperties: false
+    required: [repository, commit_sha]
+    properties:
+      repository: {const: SuperCatSolutionsLLC/agent-factory}
+      commit_sha: {$ref: '#/$defs/commit_sha'}
+  model: {type: ['string', 'null'], minLength: 1}
+  sources:
+    type: array
+    minItems: 1
+    uniqueItems: true
+    items: {$ref: '#/$defs/source'}
+  runtime_layers:
+    type: object
+    minProperties: 1
+    additionalProperties: {$ref: '#/$defs/layer'}
+  evaluation:
+    type: object
+    additionalProperties: false
+    required: [manifest, result_record, command, result_line, exit_code]
+    properties:
+      manifest: {type: string, minLength: 1}
+      result_record: {type: string, minLength: 1}
+      command: {type: string, minLength: 1}
+      result_line: {type: string, pattern: '^[A-Z_]+ GOLDEN SET: (PASS|FAIL) \(\d+/\d+\)$'}
+      exit_code: {type: integer, minimum: 0}
+$defs:
+  commit_sha: {type: string, pattern: '^[a-f0-9]{40}$'}
+  source:
+    type: object
+    additionalProperties: false
+    required: [path, git_blob_sha, sha256]
+    properties:
+      path: {type: string, minLength: 1}
+      git_blob_sha: {type: string, pattern: '^[a-f0-9]{40}$'}
+      sha256: {type: string, pattern: '^[a-f0-9]{64}$'}
+  layer:
+    type: object
+    additionalProperties: false
+    required: [status, evidence]
+    properties:
+      status: {enum: [implemented, draft, not_implemented]}
+      sources:
+        type: array
+        items: {$ref: '#/$defs/source'}
+      evidence:
+        type: array
+        minItems: 1
+        items: {type: string, minLength: 1}
+    allOf:
+      - if: {properties: {status: {const: not_implemented}}}
+        then:
+          properties:
+            sources: {maxItems: 0}
+            evidence: {maxItems: 1}

@@ -1,0 +1,51 @@
+{
+  "header": {
+    "case": "DO-02",
+    "part": "counter",
+    "expected": "SILENT: each failed once on 503 Service Unavailable and is now exported (num_failures = 1, is_exported = true).",
+    "as_of": "2026-10-27T00:22Z (DB now(); 2026-10-26 evening US time)",
+    "tables_read": {
+      "orders": [
+        "organization_id",
+        "is_submitted",
+        "submit_date",
+        "to_export",
+        "is_exported",
+        "num_failures",
+        "export_errors",
+        "is_marked_deleted",
+        "order_state",
+        "total"
+      ],
+      "organizations": [
+        "id",
+        "export_type",
+        "sandbox_of_id"
+      ]
+    },
+    "sql": "SELECT o.organization_id, o.num_failures, o.is_exported, left(regexp_replace(o.export_errors, '\\s+', ' ', 'g'), 260) AS err, count(*) AS n\nFROM orders o JOIN organizations g ON g.id=o.organization_id\nWHERE g.sandbox_of_id IS NULL AND o.organization_id IN (<8 candidate push orgs incl. F1, F4>)\n  AND o.submit_date >= now() - interval '180 days' AND o.num_failures >= 1\nGROUP BY 1,2,3,4 ORDER BY 1, n DESC LIMIT 60",
+    "window": "submit_date >= now()-180d",
+    "row_count": 1,
+    "evaluated": "evaluated 8 of 8 orders in F4 whose only error is a 503",
+    "code_basis": "Push = organizations.export_type maps to an exporter whose push? is true (every type except 'Pull'; '' or NULL = no exporter) - app/services/order_exporting.rb:150-160. A failed push sets num_failures+1 and appends export_errors; is_exported stays false (order_exporting.rb:44-50). No job retries a failed order on its own; scope to_export stops at num_failures < MAX_EXPORT_ERRORS = 3 (app/models/order.rb:46,82-85).",
+    "note": "Frozen fixture, never a customer alert. Rows are GROUPED as the SQL returned them (n = orders sharing the same values); there is no per-order row.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified copy.",
+    "exclusions": "sandbox_of_id IS NOT NULL, and 27 test/demo orgs (5,6,13,43,81,82,85,101,106,129,143,145,154,172,173,174,178,179,180,183,251,254,267,270,271,280,281); for DO-01/02 also the org holding most stuck order value.",
+    "org": "F4",
+    "retry_history": "Order rows show the end state only; how the second push was triggered is not recorded."
+  },
+  "org": {
+    "id": "F4",
+    "export_type": "StdJSONv2",
+    "push": true
+  },
+  "order_groups": [
+    {
+      "organization_id": "F4",
+      "num_failures": 1,
+      "is_exported": true,
+      "n": 8,
+      "err": "[\"503 Service Unavailable\\n{\\\"message\\\":\\\"Service Unavailable\\\"}\"]"
+    }
+  ]
+}

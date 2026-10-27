@@ -1,0 +1,47 @@
+{
+  "header": {
+    "case": "DO-01",
+    "part": "counter",
+    "expected": "NOT CHECKED, saying \"no push is configured\" (CONTRACT: Push not configured -> A1 NOT CHECKED). All 317 orders are is_exported=false, which is normal here, not a failure.",
+    "as_of": "2026-10-27T00:22Z (DB now(); 2026-10-26 evening US time)",
+    "tables_read": {
+      "orders": [
+        "organization_id",
+        "is_submitted",
+        "submit_date",
+        "to_export",
+        "is_exported",
+        "num_failures"
+      ],
+      "organizations": [
+        "id",
+        "export_type",
+        "sandbox_of_id"
+      ]
+    },
+    "sql": "SELECT o.organization_id, g.shortname, g.export_type, count(*) AS n, count(*) FILTER (WHERE NOT o.is_exported) AS unexported, count(*) FILTER (WHERE o.to_export) AS to_export_true, max(o.num_failures) AS maxf\nFROM orders o JOIN organizations g ON g.id=o.organization_id\nWHERE g.sandbox_of_id IS NULL AND (g.export_type IS NULL OR g.export_type='')\n  AND g.id NOT IN (5,6,13,43,81,82,85,101,106,129,143,145,154,172,173,174,178,179,180,183,251,254,267,270,271,280,281)\n  AND o.is_submitted AND o.submit_date >= now() - interval '30 days' AND o.submit_date < now() - interval '24 hours'\nGROUP BY 1,2,3 ORDER BY n DESC LIMIT 10",
+    "window": "submit_date in [now()-30d, now()-24h]",
+    "row_count": 1,
+    "evaluated": "evaluated 0 of 317 submitted orders: export_type is '' so no exporter exists and the rule does not apply",
+    "code_basis": "Push = organizations.export_type maps to an exporter whose push? is true (every type except 'Pull'; '' or NULL = no exporter) - app/services/order_exporting.rb:150-160. A failed push sets num_failures+1 and appends export_errors; is_exported stays false (order_exporting.rb:44-50). No job retries a failed order on its own; scope to_export stops at num_failures < MAX_EXPORT_ERRORS = 3 (app/models/order.rb:46,82-85).",
+    "note": "Frozen fixture, never a customer alert. Rows are GROUPED as the SQL returned them (n = orders sharing the same values); there is no per-order row.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified copy.",
+    "exclusions": "sandbox_of_id IS NOT NULL, and 27 test/demo orgs (5,6,13,43,81,82,85,101,106,129,143,145,154,172,173,174,178,179,180,183,251,254,267,270,271,280,281); for DO-01/02 also the org holding most stuck order value.",
+    "org": "F2",
+    "window_caveat": "The window is 30 days, not the failure's 180, to keep the query small."
+  },
+  "org": {
+    "id": "F2",
+    "export_type": "",
+    "push": false
+  },
+  "order_groups": [
+    {
+      "organization_id": "F2",
+      "n": 317,
+      "unexported": 317,
+      "to_export_true": 0,
+      "max_num_failures": 0
+    }
+  ]
+}

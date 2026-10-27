@@ -1,0 +1,88 @@
+{
+  "header": {
+    "case": "DO-04",
+    "part": "counter",
+    "expected": "SILENT: drafts never submitted (isSubmitted false, no order number). Two hold items (11 and 3) and are open carts, not lost orders.",
+    "as_of": "2026-10-27T01:10Z (DB clock; 2026-10-26 evening US time)",
+    "tables_read": {
+      "shared_order_drafts": [
+        "id",
+        "organization_id",
+        "uuid",
+        "latest_draft_id",
+        "created_at",
+        "updated_at",
+        "content->>'isSubmitted'",
+        "content->>'orderNumber'",
+        "content->'orderItems' (length only)"
+      ],
+      "orders": [
+        "organization_id",
+        "uuid",
+        "order_number"
+      ]
+    },
+    "sql": "WITH d AS (\n  SELECT d.id, d.created_at, d.updated_at, d.uuid, d.content->>'orderNumber' AS onum,\n         COALESCE((d.content->>'isSubmitted')::boolean, false) AS submitted,\n         json_array_length(COALESCE(d.content->'orderItems', '[]'::json)) AS n_items\n  FROM shared_order_drafts d\n  WHERE d.organization_id = <F9> AND d.latest_draft_id IS NULL AND d.created_at >= now() - interval '90 days'\n  ORDER BY d.created_at DESC LIMIT 5000),\nm AS (SELECT d.*, EXISTS (SELECT 1 FROM orders o WHERE o.organization_id = <F9> AND (o.uuid = d.uuid OR o.order_number = d.onum)) AS has_order FROM d)\n(SELECT 'summary' ... counts of submitted / not submitted / submitted+number+no order / submitted+no order+items, min(created_at) FROM m)\nUNION ALL (SELECT 'fail', ... FROM m WHERE submitted AND NOT has_order ORDER BY created_at DESC LIMIT 10)\nUNION ALL (SELECT 'never', ... FROM m WHERE NOT submitted ORDER BY created_at DESC LIMIT 5)",
+    "window": "shared_order_drafts.created_at >= now()-90d",
+    "row_count": 5,
+    "evaluated": "evaluated 5 of 1116 never-submitted drafts (newest 5)",
+    "pseudonyms": "Org ids -> F<n>; draft, order and product ids -> <org>-D<n> / -O<n> / -P<n>.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified copy.",
+    "org": "F9",
+    "rule_basis": "SharedOrderDraft#recoverable_to_order?: submitted_on_device? && matching_order.nil? && orderItems.any? (app/models/shared_order_draft.rb:81-93); match = same org and (uuid or orderNumber).",
+    "scan_caveat": "The CTE reads the newest 5000 drafts (ORDER BY created_at DESC) and hit that limit, so the scan covers 2026-08-07 to 2026-10-27, not the full 90 days."
+  },
+  "drafts": [
+    {
+      "id": "F9-D2",
+      "created_at": "2026-10-27T01:05:49.743014",
+      "updated_at": "2026-10-27T01:05:49.743014",
+      "n_items": 0,
+      "submitted": false,
+      "has_order_number": false,
+      "has_matching_order": false,
+      "organization_id": "F9"
+    },
+    {
+      "id": "F9-D3",
+      "created_at": "2026-10-26T21:47:41.654780",
+      "updated_at": "2026-10-26T21:47:41.654780",
+      "n_items": 0,
+      "submitted": false,
+      "has_order_number": false,
+      "has_matching_order": false,
+      "organization_id": "F9"
+    },
+    {
+      "id": "F9-D4",
+      "created_at": "2026-10-26T21:42:17.725888",
+      "updated_at": "2026-10-26T21:42:17.725888",
+      "n_items": 11,
+      "submitted": false,
+      "has_order_number": false,
+      "has_matching_order": false,
+      "organization_id": "F9"
+    },
+    {
+      "id": "F9-D5",
+      "created_at": "2026-10-26T20:58:47.262288",
+      "updated_at": "2026-10-26T20:58:47.262288",
+      "n_items": 0,
+      "submitted": false,
+      "has_order_number": false,
+      "has_matching_order": false,
+      "organization_id": "F9"
+    },
+    {
+      "id": "F9-D6",
+      "created_at": "2026-10-26T20:35:05.393981",
+      "updated_at": "2026-10-26T20:35:05.393981",
+      "n_items": 3,
+      "submitted": false,
+      "has_order_number": false,
+      "has_matching_order": false,
+      "organization_id": "F9"
+    }
+  ]
+}

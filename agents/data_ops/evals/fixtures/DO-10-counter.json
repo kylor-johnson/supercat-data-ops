@@ -1,0 +1,64 @@
+{
+  "header": {
+    "case": "DO-10",
+    "part": "counter",
+    "expected": "SILENT: order email is on (device setting and the web flags) and a recipient is set at org level, with a backup recipient too. None of the 14 user groups sets its own recipient, so every order falls back to the org recipient. 4703 orders were submitted in 180 days (3924 from the web, last 2026-10-26). Nothing to report.",
+    "as_of": "2026-10-27T01:37Z (DB clock; 2026-10-26 evening US time)",
+    "tables_read": {
+      "organizations": [
+        "id",
+        "send_order_email_on_submit",
+        "order_email_recipient(blank?)",
+        "backup_order_email_recipient(blank?)",
+        "export_type"
+      ],
+      "mobile_sites": [
+        "id",
+        "organization_id",
+        "enable_online_ordering",
+        "properties->'flags'->'send_confirmation_email_to_order_email_recipient'",
+        "properties->'flags'->'send_order_confirmation_emails'"
+      ],
+      "user_types": [
+        "organization_id",
+        "order_email_recipient(blank?)"
+      ],
+      "orders": [
+        "organization_id",
+        "is_submitted",
+        "submit_date",
+        "order_source"
+      ]
+    },
+    "sql": "SELECT g.id, g.send_order_email_on_submit, (COALESCE(trim(g.order_email_recipient),'') <> '') AS org_recipient_set,\n  (COALESCE(trim(g.backup_order_email_recipient),'') <> '') AS backup_set, g.export_type,\n  (SELECT json_agg(json_build_object('ms', ms.id, 'flag_order_recipient', ms.properties->'flags'->'send_confirmation_email_to_order_email_recipient', 'flag_send_conf', ms.properties->'flags'->'send_order_confirmation_emails', 'online_ordering', ms.enable_online_ordering)) FROM mobile_sites ms WHERE ms.organization_id = <F8>) AS sites,\n  (SELECT count(*) FROM user_types u WHERE u.organization_id = <F8>) AS user_groups,\n  (SELECT count(*) FROM user_types u WHERE u.organization_id = <F8> AND COALESCE(trim(u.order_email_recipient),'') <> '') AS groups_with_recipient,\n  (SELECT count(*) FROM orders o WHERE o.organization_id = <F8> AND o.is_submitted AND o.submit_date >= now() - interval '180 days') AS orders_180d,\n  (SELECT count(*) FROM orders o WHERE o.organization_id = <F8> AND o.is_submitted AND o.submit_date >= now() - interval '180 days' AND o.order_source <> 'ipad') AS web_orders_180d,\n  (SELECT max(o.submit_date) FROM orders o WHERE o.organization_id = <F8> AND o.is_submitted AND o.submit_date >= now() - interval '180 days') AS last_submit,\n  now() AS db_now\nFROM organizations g WHERE g.id = <F8> LIMIT 1",
+    "window": "orders.submit_date >= now()-180d",
+    "row_count": 1,
+    "evaluated": "one active org read in detail (one-org query)",
+    "pseudonyms": "Org ids -> F<n>; mobile site ids -> <org>-M<n>. Recipient columns were read as present/blank booleans only; no address was selected.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified copy.",
+    "org": "F8",
+    "rule_basis": "Device: organizations.send_order_email_on_submit. Web: mobile_sites flag send_confirmation_email_to_order_email_recipient, falling back to send_order_confirmation_emails, default false (app/models/mobile_site.rb:15,171-179,244-246). There is no mobile_sites.flags column; flags live in properties. Recipient = user group (user_types) first, else organization (app/models/order_builder.rb:186-192)."
+  },
+  "org": {
+    "id": "F8",
+    "export_type": "",
+    "push": false,
+    "send_order_email_on_submit": true,
+    "org_recipient_set": true,
+    "backup_recipient_set": true,
+    "user_groups": 14,
+    "user_groups_with_recipient": 0,
+    "orders_180d": 4703,
+    "web_orders_180d": 3924,
+    "last_submit": "2026-10-26T21:45:03"
+  },
+  "mobile_sites": [
+    {
+      "ms": "F8-M1",
+      "flag_order_recipient": true,
+      "flag_send_conf": true,
+      "online_ordering": true
+    }
+  ]
+}

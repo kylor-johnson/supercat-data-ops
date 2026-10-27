@@ -1,0 +1,726 @@
+{
+  "header": {
+    "case": "DO-13",
+    "part": "failure",
+    "expected": "ALERT: visible ad-hoc level '98' has a price on 0 of 60 sampled active products, and 8 customers default to it. Only the hidden ad-hoc level 'nonstocking' carries prices (48 of 60).",
+    "as_of": "2026-10-27T00:40Z (DB clock; 2026-10-26 evening US time)",
+    "tables_read": {
+      "price_levels": [
+        "id",
+        "organization_id",
+        "code",
+        "pl_type",
+        "hidden",
+        "factor",
+        "target_price_level_id",
+        "created_at",
+        "updated_at"
+      ],
+      "products": [
+        "id",
+        "organization_id",
+        "deleted",
+        "last_modified_at",
+        "prices_json",
+        "prices"
+      ],
+      "customers": [
+        "organization_id",
+        "default_price_code",
+        "updated_at"
+      ]
+    },
+    "sql": "-- levels and customer resolution:\nSELECT 'level' AS k, pl.id, pl.code, pl.pl_type, pl.hidden, pl.factor, pl.target_price_level_id, NULL::bigint AS n_customers, pl.updated_at AS ts\nFROM price_levels pl WHERE pl.organization_id = <F8> AND pl.created_at >= '2000-01-01'\nUNION ALL\nSELECT 'cust_code', NULL, c.default_price_code, max(pl.pl_type), bool_or(pl.hidden), NULL, NULL, count(*), max(c.updated_at)\nFROM customers c LEFT JOIN price_levels pl ON pl.organization_id = <F8> AND pl.code = c.default_price_code\nWHERE c.organization_id = <F8> AND c.updated_at >= now() - interval '5 years'\nGROUP BY c.default_price_code ORDER BY 1, 3 LIMIT 80;\n-- product sample (raw serialized prices, decoded by this extractor):\nSELECT p.id, p.last_modified_at, p.prices_json, p.prices, count(*) OVER () AS active_total\nFROM products p WHERE p.organization_id = <F8> AND NOT p.deleted AND p.last_modified_at >= now() - interval '10 years'\nORDER BY md5(p.id::text) LIMIT 60",
+    "window": "products active (deleted = false); levels all",
+    "row_count": 60,
+    "evaluated": "evaluated 60 of 5278 active products against visible ad-hoc level '98'",
+    "pseudonyms": "Org ids -> F<n>; draft, order and product ids -> <org>-D<n> / -O<n> / -P<n>.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified copy.",
+    "org": "F8",
+    "decoding": "products.prices_json (JSON text) and products.prices (YAML text) are decoded here with JSON.parse and YAML.safe_load; SQL returned them as raw text. prices is NULL on all 60 rows.",
+    "sample": "60 of 5278 active products, ordered by md5(id) (deterministic, not random); last import touched them 2026-10-26 18:45-18:46"
+  },
+  "levels": [
+    {
+      "id": "F8-L1",
+      "code": "2.2",
+      "pl_type": "arithmetic",
+      "hidden": false,
+      "factor": 2.2,
+      "target_price_level_id": null,
+      "customers_assigned": 0,
+      "priced_in_sample": 0
+    },
+    {
+      "id": "F8-L2",
+      "code": "2.3",
+      "pl_type": "arithmetic",
+      "hidden": false,
+      "factor": 2.3,
+      "target_price_level_id": null,
+      "customers_assigned": 0,
+      "priced_in_sample": 0
+    },
+    {
+      "id": "F8-L3",
+      "code": "2.5",
+      "pl_type": "arithmetic",
+      "hidden": false,
+      "factor": 2.5,
+      "target_price_level_id": null,
+      "customers_assigned": 0,
+      "priced_in_sample": 0
+    },
+    {
+      "id": "F8-L4",
+      "code": "4",
+      "pl_type": "arithmetic",
+      "hidden": false,
+      "factor": 1.0,
+      "target_price_level_id": "F8-L5",
+      "customers_assigned": 251,
+      "priced_in_sample": 0
+    },
+    {
+      "id": "F8-L6",
+      "code": "5",
+      "pl_type": "arithmetic",
+      "hidden": false,
+      "factor": 1.0,
+      "target_price_level_id": null,
+      "customers_assigned": 529,
+      "priced_in_sample": 0
+    },
+    {
+      "id": "F8-L7",
+      "code": "98",
+      "pl_type": "ad-hoc",
+      "hidden": false,
+      "factor": null,
+      "target_price_level_id": null,
+      "customers_assigned": 8,
+      "priced_in_sample": 0
+    },
+    {
+      "id": "F8-L8",
+      "code": "custom home",
+      "pl_type": "arithmetic",
+      "hidden": false,
+      "factor": 0.0,
+      "target_price_level_id": null,
+      "customers_assigned": 0,
+      "priced_in_sample": 0
+    },
+    {
+      "id": "F8-L5",
+      "code": "nonstocking",
+      "pl_type": "ad-hoc",
+      "hidden": true,
+      "factor": null,
+      "target_price_level_id": null,
+      "customers_assigned": 0,
+      "priced_in_sample": 48
+    },
+    {
+      "id": "F8-L9",
+      "code": "retail",
+      "pl_type": "arithmetic",
+      "hidden": false,
+      "factor": 3.0,
+      "target_price_level_id": null,
+      "customers_assigned": 0,
+      "priced_in_sample": 0
+    }
+  ],
+  "products": [
+    {
+      "id": "F8-P1",
+      "last_modified_at": "2026-10-26T18:45:50",
+      "prices_json_decoded": {
+        "nonstocking": "1411.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P2",
+      "last_modified_at": "2026-10-26T18:46:23",
+      "prices_json_decoded": {
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P3",
+      "last_modified_at": "2026-10-26T18:46:03",
+      "prices_json_decoded": {
+        "nonstocking": "465.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P4",
+      "last_modified_at": "2026-10-26T18:45:53",
+      "prices_json_decoded": {
+        "nonstocking": "1096.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P5",
+      "last_modified_at": "2026-10-26T18:46:22",
+      "prices_json_decoded": {
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P6",
+      "last_modified_at": "2026-10-26T18:46:16",
+      "prices_json_decoded": {
+        "nonstocking": "750.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P7",
+      "last_modified_at": "2026-10-26T18:46:00",
+      "prices_json_decoded": {
+        "nonstocking": "465.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P8",
+      "last_modified_at": "2026-10-26T18:46:10",
+      "prices_json_decoded": {
+        "nonstocking": "25.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P9",
+      "last_modified_at": "2026-10-26T18:46:05",
+      "prices_json_decoded": {
+        "nonstocking": "1280.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P10",
+      "last_modified_at": "2026-10-26T18:45:57",
+      "prices_json_decoded": {
+        "nonstocking": "820.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P11",
+      "last_modified_at": "2026-10-26T18:46:11",
+      "prices_json_decoded": {
+        "nonstocking": "285.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P12",
+      "last_modified_at": "2026-10-26T18:46:15",
+      "prices_json_decoded": {
+        "nonstocking": "50.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P13",
+      "last_modified_at": "2026-10-26T18:46:15",
+      "prices_json_decoded": {
+        "nonstocking": "1116.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P14",
+      "last_modified_at": "2026-10-26T18:46:16",
+      "prices_json_decoded": {
+        "nonstocking": "1380.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P15",
+      "last_modified_at": "2026-10-26T18:45:56",
+      "prices_json_decoded": {
+        "nonstocking": "1194.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P16",
+      "last_modified_at": "2026-10-26T18:46:23",
+      "prices_json_decoded": {
+        "nonstocking": "1494.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P17",
+      "last_modified_at": "2026-10-26T18:46:02",
+      "prices_json_decoded": {
+        "nonstocking": "475.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P18",
+      "last_modified_at": "2026-10-26T18:46:21",
+      "prices_json_decoded": {
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P19",
+      "last_modified_at": "2026-10-26T18:46:19",
+      "prices_json_decoded": {
+        "nonstocking": "1030.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P20",
+      "last_modified_at": "2026-10-26T18:46:18",
+      "prices_json_decoded": {
+        "nonstocking": "50.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P21",
+      "last_modified_at": "2026-10-26T18:46:14",
+      "prices_json_decoded": {
+        "nonstocking": "25.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P22",
+      "last_modified_at": "2026-10-26T18:45:56",
+      "prices_json_decoded": {
+        "nonstocking": "1076.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P23",
+      "last_modified_at": "2026-10-26T18:46:09",
+      "prices_json_decoded": {
+        "nonstocking": "1411.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P24",
+      "last_modified_at": "2026-10-26T18:46:22",
+      "prices_json_decoded": {
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P25",
+      "last_modified_at": "2026-10-26T18:45:51",
+      "prices_json_decoded": {
+        "nonstocking": "1542.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P26",
+      "last_modified_at": "2026-10-26T18:46:12",
+      "prices_json_decoded": {
+        "nonstocking": "510.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P27",
+      "last_modified_at": "2026-10-26T18:46:12",
+      "prices_json_decoded": {
+        "nonstocking": "520.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P28",
+      "last_modified_at": "2026-10-26T18:46:13",
+      "prices_json_decoded": {
+        "nonstocking": "495.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P29",
+      "last_modified_at": "2026-10-26T18:45:56",
+      "prices_json_decoded": {
+        "nonstocking": "479.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P30",
+      "last_modified_at": "2026-10-26T18:46:20",
+      "prices_json_decoded": {
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P31",
+      "last_modified_at": "2026-10-26T18:46:12",
+      "prices_json_decoded": {
+        "nonstocking": "520.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P32",
+      "last_modified_at": "2026-10-26T18:45:55",
+      "prices_json_decoded": {
+        "nonstocking": "1253.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P33",
+      "last_modified_at": "2026-10-26T18:46:13",
+      "prices_json_decoded": {
+        "nonstocking": "1043.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P34",
+      "last_modified_at": "2026-10-26T18:46:21",
+      "prices_json_decoded": {
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P35",
+      "last_modified_at": "2026-10-26T18:46:00",
+      "prices_json_decoded": {
+        "nonstocking": "575.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P36",
+      "last_modified_at": "2026-10-26T18:45:56",
+      "prices_json_decoded": {
+        "nonstocking": "394.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P37",
+      "last_modified_at": "2026-10-26T18:45:23",
+      "prices_json_decoded": {
+        "nonstocking": "505.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P38",
+      "last_modified_at": "2026-10-26T18:46:15",
+      "prices_json_decoded": {
+        "nonstocking": "45.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P39",
+      "last_modified_at": "2026-10-26T18:45:52",
+      "prices_json_decoded": {
+        "nonstocking": "1332.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P40",
+      "last_modified_at": "2026-10-26T18:46:17",
+      "prices_json_decoded": {
+        "nonstocking": "1477.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P41",
+      "last_modified_at": "2026-10-26T18:46:21",
+      "prices_json_decoded": {
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P42",
+      "last_modified_at": "2026-10-26T18:46:21",
+      "prices_json_decoded": {
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P43",
+      "last_modified_at": "2026-10-26T18:46:07",
+      "prices_json_decoded": {
+        "nonstocking": "1431.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P44",
+      "last_modified_at": "2026-10-26T18:46:09",
+      "prices_json_decoded": {
+        "nonstocking": "742.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P45",
+      "last_modified_at": "2026-10-26T18:45:57",
+      "prices_json_decoded": {
+        "nonstocking": "475.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P46",
+      "last_modified_at": "2026-10-26T18:46:22",
+      "prices_json_decoded": {
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P47",
+      "last_modified_at": "2026-10-26T18:46:13",
+      "prices_json_decoded": {
+        "nonstocking": "475.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P48",
+      "last_modified_at": "2026-10-26T18:46:17",
+      "prices_json_decoded": {
+        "nonstocking": "807.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P49",
+      "last_modified_at": "2026-10-26T18:45:58",
+      "prices_json_decoded": {
+        "nonstocking": "465.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P50",
+      "last_modified_at": "2026-10-26T18:45:54",
+      "prices_json_decoded": {
+        "nonstocking": "1404.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P51",
+      "last_modified_at": "2026-10-26T18:46:16",
+      "prices_json_decoded": {
+        "nonstocking": "1470.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P52",
+      "last_modified_at": "2026-10-26T18:45:57",
+      "prices_json_decoded": {
+        "nonstocking": "285.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P53",
+      "last_modified_at": "2026-10-26T18:46:21",
+      "prices_json_decoded": {
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P54",
+      "last_modified_at": "2026-10-26T18:45:54",
+      "prices_json_decoded": {
+        "nonstocking": "820.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P55",
+      "last_modified_at": "2026-10-26T18:46:22",
+      "prices_json_decoded": {
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P56",
+      "last_modified_at": "2026-10-26T18:46:14",
+      "prices_json_decoded": {
+        "nonstocking": "580.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P57",
+      "last_modified_at": "2026-10-26T18:46:10",
+      "prices_json_decoded": {
+        "nonstocking": "35.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P58",
+      "last_modified_at": "2026-10-26T18:46:21",
+      "prices_json_decoded": {
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P59",
+      "last_modified_at": "2026-10-26T18:45:52",
+      "prices_json_decoded": {
+        "nonstocking": "505.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    },
+    {
+      "id": "F8-P60",
+      "last_modified_at": "2026-10-26T18:46:20",
+      "prices_json_decoded": {
+        "nonstocking": "540.0"
+      },
+      "prices_yaml_decoded": {
+      },
+      "prices_yaml_null": true
+    }
+  ]
+}

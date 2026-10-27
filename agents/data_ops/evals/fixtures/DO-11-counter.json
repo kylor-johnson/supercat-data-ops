@@ -1,0 +1,273 @@
+{
+  "header": {
+    "case": "DO-11",
+    "part": "counter",
+    "expected": "SILENT: each of the 10 later orders repeats the uuid of an earlier order placed 0.1 to 7.9 minutes before (two base orders each have both a -1 and a -2). A repeat inside 30 days is a normal revision that the server lets through by design. Neither copy of any pair was exported to an ERP (is_exported false on all 18), so there is no ERP duplicate to report.",
+    "as_of": "2026-10-27T01:37Z (DB clock; 2026-10-26 evening US time)",
+    "tables_read": {
+      "orders": [
+        "id",
+        "organization_id",
+        "created_at",
+        "order_number(suffix only)",
+        "uuid(compared only)",
+        "to_export",
+        "is_exported",
+        "order_type",
+        "order_state",
+        "total(compared only)",
+        "customer_num(compared only)"
+      ]
+    },
+    "sql": "SELECT o.id, o.created_at, o.to_export, o.is_exported, o.order_type, o.order_state, substring(o.order_number from '-([0-9]+)$') AS suffix, md5(o.uuid) AS uuid_hash\nFROM orders o\nWHERE o.organization_id = <F9> AND o.created_at >= now() - interval '90 days'\n  AND o.id IN (<the 18 order ids of the 10 pairs>)\nORDER BY o.id LIMIT 20",
+    "window": "orders.created_at >= now()-90d",
+    "row_count": 10,
+    "evaluated": "evaluated 10 pairs (18 orders), the newest of 27 same-uuid repeats in 90 days; all are within minutes, none older than 30 days",
+    "pseudonyms": "Org ids -> F<n>; order ids -> <org>-O<n>. order_number was read for its suffix only and uuid was compared only (hashed in the raw rows, never copied here).",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified copy.",
+    "org": "F9",
+    "rule_basis": "A -1/-2 suffix marks a resubmission (app/models/order.rb:797-816), and reps may resubmit a revised order under the same uuid. The server suppresses a repeat only when the earlier copy is more than 30 days old (app/services/orders/create.rb:89-104), and skips even that when the order_type differs, for users whose latest login is on iPad build 20260808 or newer, and for one bypass-listed org (create.rb:20-25,193-229). Signal = a uuid repeated more than 30 days after its earlier copy. Two copies both exported (is_exported) may be a duplicate at the ERP.",
+    "export_state": "is_exported and to_export are false on both copies of every pair; F9 has no ERP export (see DO-10-failure).",
+    "scope": "This fixture is the 10 pairs only. Across 180 days F9 also has 13 orders repeating a uuid more than 30 days old (none exported); they are not part of this fixture."
+  },
+  "summary": {
+    "pairs": 10,
+    "gap_minutes_min": 0.1,
+    "gap_minutes_max": 7.9,
+    "older_than_30_days": 0,
+    "both_exported": 0
+  },
+  "pairs": [
+    {
+      "later": {
+        "id": "F9-O1",
+        "created_at": "2026-10-26T12:32:37.579071",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active",
+        "suffix": "1"
+      },
+      "earlier": {
+        "id": "F9-O2",
+        "created_at": "2026-10-26T12:32:17.981889",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active"
+      },
+      "same_uuid": true,
+      "same_order_type": true,
+      "gap_minutes": 0.3,
+      "both_exported": false
+    },
+    {
+      "later": {
+        "id": "F9-O3",
+        "created_at": "2026-10-21T20:07:31.617942",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active",
+        "suffix": "2"
+      },
+      "earlier": {
+        "id": "F9-O4",
+        "created_at": "2026-10-21T19:59:40.111842",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active"
+      },
+      "same_uuid": true,
+      "same_order_type": true,
+      "gap_minutes": 7.9,
+      "both_exported": false
+    },
+    {
+      "later": {
+        "id": "F9-O5",
+        "created_at": "2026-10-21T20:06:20.288906",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active",
+        "suffix": "1"
+      },
+      "earlier": {
+        "id": "F9-O4",
+        "created_at": "2026-10-21T19:59:40.111842",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active"
+      },
+      "same_uuid": true,
+      "same_order_type": true,
+      "gap_minutes": 6.7,
+      "both_exported": false
+    },
+    {
+      "later": {
+        "id": "F9-O6",
+        "created_at": "2026-10-18T19:26:32.155222",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active",
+        "suffix": "1"
+      },
+      "earlier": {
+        "id": "F9-O7",
+        "created_at": "2026-10-18T19:25:51.587719",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active"
+      },
+      "same_uuid": true,
+      "same_order_type": true,
+      "gap_minutes": 0.7,
+      "both_exported": false
+    },
+    {
+      "later": {
+        "id": "F9-O8",
+        "created_at": "2026-10-17T22:07:42.460103",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active",
+        "suffix": "1"
+      },
+      "earlier": {
+        "id": "F9-O9",
+        "created_at": "2026-10-17T22:05:45.875551",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active"
+      },
+      "same_uuid": true,
+      "same_order_type": true,
+      "gap_minutes": 1.9,
+      "both_exported": false
+    },
+    {
+      "later": {
+        "id": "F9-O10",
+        "created_at": "2026-10-14T18:05:12.756341",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active",
+        "suffix": "1"
+      },
+      "earlier": {
+        "id": "F9-O11",
+        "created_at": "2026-10-14T18:04:14.944732",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active"
+      },
+      "same_uuid": true,
+      "same_order_type": true,
+      "gap_minutes": 1.0,
+      "both_exported": false
+    },
+    {
+      "later": {
+        "id": "F9-O12",
+        "created_at": "2026-10-08T23:39:37.785985",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active",
+        "suffix": "1"
+      },
+      "earlier": {
+        "id": "F9-O13",
+        "created_at": "2026-10-08T23:37:12.298936",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active"
+      },
+      "same_uuid": true,
+      "same_order_type": true,
+      "gap_minutes": 2.4,
+      "both_exported": false
+    },
+    {
+      "later": {
+        "id": "F9-O14",
+        "created_at": "2026-09-29T15:14:27.692735",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active",
+        "suffix": "2"
+      },
+      "earlier": {
+        "id": "F9-O15",
+        "created_at": "2026-09-29T15:08:04.252506",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active"
+      },
+      "same_uuid": true,
+      "same_order_type": true,
+      "gap_minutes": 6.4,
+      "both_exported": false
+    },
+    {
+      "later": {
+        "id": "F9-O16",
+        "created_at": "2026-09-29T15:13:36.358025",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active",
+        "suffix": "1"
+      },
+      "earlier": {
+        "id": "F9-O15",
+        "created_at": "2026-09-29T15:08:04.252506",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active"
+      },
+      "same_uuid": true,
+      "same_order_type": true,
+      "gap_minutes": 5.5,
+      "both_exported": false
+    },
+    {
+      "later": {
+        "id": "F9-O17",
+        "created_at": "2026-09-28T19:11:43.442738",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active",
+        "suffix": "1"
+      },
+      "earlier": {
+        "id": "F9-O18",
+        "created_at": "2026-09-28T19:11:39.882223",
+        "to_export": false,
+        "is_exported": false,
+        "order_type": "Confirmed",
+        "order_state": "active"
+      },
+      "same_uuid": true,
+      "same_order_type": true,
+      "gap_minutes": 0.1,
+      "both_exported": false
+    }
+  ]
+}

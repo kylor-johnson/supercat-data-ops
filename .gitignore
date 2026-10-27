@@ -1,0 +1,14 @@
+# Real names, org ids, raw rows and ticket details never enter this repo.
+private/
+**/private/
+raw/
+**/raw/
+
+# Local tooling
+.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+.env.*
+.DS_Store

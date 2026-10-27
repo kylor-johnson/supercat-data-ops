@@ -1,0 +1,205 @@
+{
+  "header": {
+    "case": "DO-06",
+    "part": "failure",
+    "expected": "ALERT: Sales Data rejected whole (fatal: required columns missing; the file has no header row) daily 2026-10-04 to 2026-10-09; no clean Sales Data file within 24 hours of any of the six rejections. The two later files (2026-10-10, 2026-10-11) were accepted with row errors, so they are not clean either.",
+    "as_of": "2026-10-27T00:22Z (DB now(); 2026-10-26 evening US time)",
+    "tables_read": {
+      "import_events": [
+        "id",
+        "organization_id",
+        "created_at",
+        "data"
+      ]
+    },
+    "decoding": "import_events.data is a Rails serialized column (YAML with Ruby symbols). This extractor decodes it with Ruby Psych YAML.safe_load(permitted_classes: [Symbol]), the same loader Rails uses; it does not regex-parse the text.",
+    "sql": "SELECT ie.id, ie.created_at, length(ie.data) AS len, CASE WHEN length(ie.data) <= 800 THEN ie.data ELSE left(ie.data, 200) END AS d\nFROM import_events ie WHERE ie.organization_id = <F5> AND ie.created_at BETWEEN '2026-10-04' AND '2026-10-12' AND position('Sales Data' in ie.data) > 0\nORDER BY ie.created_at LIMIT 20;\n-- then, for the two rows over 800 bytes:\nSELECT 'raw' AS k, id, created_at, data FROM import_events WHERE organization_id=<F5> AND id IN (<E7>, <E8>) AND created_at BETWEEN '2026-10-10' AND '2026-10-12'",
+    "window": [
+      "2026-10-04T00:00:00",
+      "2026-10-12T00:00:00"
+    ],
+    "row_count": 8,
+    "evaluated": "evaluated 8 of 8 Sales Data events for F5 in the window",
+    "pseudonyms": "Org ids -> F<n>, import_event ids -> E<n>. Codes in messages are item/customer codes, kept.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw import_events.data is kept privately, outside data_ops/ ($DATAOPS_RAW/do06); this fixture holds the decoded copy.",
+    "org": "F5",
+    "note": "Raw import_events.data (Ruby YAML, serialize :data) for DO-06. Event ids pseudonymised E1..E19. E7 and E8 are cut at the input: the source rows hold 50 :error entries each (Lines 3-52) plus one :warning; 4 errors and the warning are kept. All other files are the full source text."
+  },
+  "events": [
+    {
+      "event": "E1",
+      "created_at": "2026-10-04T11:31:10.238640",
+      "source_bytes": 579,
+      "input_bytes": 579,
+      "input_complete": true,
+      "sections": [
+        {
+          "file_type": "Sales Data",
+          "fatal": 2,
+          "error": 1,
+          "warning": 6,
+          "information": 0,
+          "rejected_whole": true,
+          "clean": false,
+          "fatal_messages": [
+            "Line 2: baseitemcode is required",
+            "Line 2: billtocode is required"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "E2",
+      "created_at": "2026-10-05T11:34:09.830717",
+      "source_bytes": 579,
+      "input_bytes": 579,
+      "input_complete": true,
+      "sections": [
+        {
+          "file_type": "Sales Data",
+          "fatal": 2,
+          "error": 1,
+          "warning": 6,
+          "information": 0,
+          "rejected_whole": true,
+          "clean": false,
+          "fatal_messages": [
+            "Line 2: baseitemcode is required",
+            "Line 2: billtocode is required"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "E3",
+      "created_at": "2026-10-06T11:36:08.889875",
+      "source_bytes": 579,
+      "input_bytes": 579,
+      "input_complete": true,
+      "sections": [
+        {
+          "file_type": "Sales Data",
+          "fatal": 2,
+          "error": 1,
+          "warning": 6,
+          "information": 0,
+          "rejected_whole": true,
+          "clean": false,
+          "fatal_messages": [
+            "Line 2: baseitemcode is required",
+            "Line 2: billtocode is required"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "E4",
+      "created_at": "2026-10-07T11:32:09.305512",
+      "source_bytes": 579,
+      "input_bytes": 579,
+      "input_complete": true,
+      "sections": [
+        {
+          "file_type": "Sales Data",
+          "fatal": 2,
+          "error": 1,
+          "warning": 6,
+          "information": 0,
+          "rejected_whole": true,
+          "clean": false,
+          "fatal_messages": [
+            "Line 2: baseitemcode is required",
+            "Line 2: billtocode is required"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "E5",
+      "created_at": "2026-10-08T11:32:09.520864",
+      "source_bytes": 579,
+      "input_bytes": 579,
+      "input_complete": true,
+      "sections": [
+        {
+          "file_type": "Sales Data",
+          "fatal": 2,
+          "error": 1,
+          "warning": 6,
+          "information": 0,
+          "rejected_whole": true,
+          "clean": false,
+          "fatal_messages": [
+            "Line 2: baseitemcode is required",
+            "Line 2: billtocode is required"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "E6",
+      "created_at": "2026-10-09T11:32:12.129213",
+      "source_bytes": 579,
+      "input_bytes": 579,
+      "input_complete": true,
+      "sections": [
+        {
+          "file_type": "Sales Data",
+          "fatal": 2,
+          "error": 1,
+          "warning": 6,
+          "information": 0,
+          "rejected_whole": true,
+          "clean": false,
+          "fatal_messages": [
+            "Line 2: baseitemcode is required",
+            "Line 2: billtocode is required"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "E7",
+      "created_at": "2026-10-10T11:31:24.663216",
+      "source_bytes": 3479,
+      "input_bytes": 377,
+      "input_complete": false,
+      "sections": [
+        {
+          "file_type": "Sales Data",
+          "fatal": 0,
+          "error": 4,
+          "warning": 1,
+          "information": 0,
+          "rejected_whole": false,
+          "clean": false,
+          "fatal_messages": [
+
+          ]
+        }
+      ]
+    },
+    {
+      "event": "E8",
+      "created_at": "2026-10-11T11:31:26.243421",
+      "source_bytes": 3407,
+      "input_bytes": 375,
+      "input_complete": false,
+      "sections": [
+        {
+          "file_type": "Sales Data",
+          "fatal": 0,
+          "error": 4,
+          "warning": 1,
+          "information": 0,
+          "rejected_whole": false,
+          "clean": false,
+          "fatal_messages": [
+
+          ]
+        }
+      ]
+    }
+  ]
+}

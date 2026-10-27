@@ -1,0 +1,94 @@
+{
+  "header": {
+    "case": "DO-01",
+    "part": "failure",
+    "expected": "ALERT: 12 orders in a push org (StdJSONv2) failed one push and are still unexported 53 to 125 days later. None was retried (num_failures = 1 on all 12).",
+    "as_of": "2026-10-27T00:22Z (DB now(); 2026-10-26 evening US time)",
+    "tables_read": {
+      "orders": [
+        "organization_id",
+        "is_submitted",
+        "submit_date",
+        "to_export",
+        "is_exported",
+        "num_failures",
+        "export_errors",
+        "is_marked_deleted",
+        "order_state",
+        "total"
+      ],
+      "organizations": [
+        "id",
+        "export_type",
+        "sandbox_of_id"
+      ]
+    },
+    "sql": [
+      "SELECT o.organization_id, g.shortname, g.name, g.export_type, count(*) AS stuck, sum(o.total) AS stuck_value, min(o.submit_date) AS first_sub, max(o.submit_date) AS last_sub\nFROM orders o JOIN organizations g ON g.id=o.organization_id\nWHERE g.sandbox_of_id IS NULL AND o.is_submitted AND o.to_export AND NOT o.is_exported AND o.num_failures >= 1\n  AND o.submit_date >= now() - interval '180 days' AND o.submit_date < now() - interval '24 hours'\n  AND coalesce(o.is_marked_deleted,false)=false AND o.order_state='active'\nGROUP BY 1,2,3,4 ORDER BY stuck_value DESC NULLS LAST LIMIT 30\n-- shortname/name were read only to exclude test orgs; they are not in this fixture.",
+      "SELECT o.organization_id, o.num_failures, o.is_exported, left(regexp_replace(o.export_errors, '\\s+', ' ', 'g'), 260) AS err, count(*) AS n\nFROM orders o JOIN organizations g ON g.id=o.organization_id\nWHERE g.sandbox_of_id IS NULL AND o.organization_id IN (<8 candidate push orgs incl. F1, F4>)\n  AND o.submit_date >= now() - interval '180 days' AND o.num_failures >= 1\nGROUP BY 1,2,3,4 ORDER BY 1, n DESC LIMIT 60"
+    ],
+    "window": "submit_date in [now()-180d, now()-24h]",
+    "row_count": 6,
+    "evaluated": "evaluated 13 of 13 orders with num_failures >= 1 for F1 in the window; 12 match (unexported, active, not deleted)",
+    "code_basis": "Push = organizations.export_type maps to an exporter whose push? is true (every type except 'Pull'; '' or NULL = no exporter) - app/services/order_exporting.rb:150-160. A failed push sets num_failures+1 and appends export_errors; is_exported stays false (order_exporting.rb:44-50). No job retries a failed order on its own; scope to_export stops at num_failures < MAX_EXPORT_ERRORS = 3 (app/models/order.rb:46,82-85).",
+    "note": "Frozen fixture, never a customer alert. Rows are GROUPED as the SQL returned them (n = orders sharing the same values); there is no per-order row.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified copy.",
+    "exclusions": "sandbox_of_id IS NOT NULL, and 27 test/demo orgs (5,6,13,43,81,82,85,101,106,129,143,145,154,172,173,174,178,179,180,183,251,254,267,270,271,280,281); for DO-01/02 also the org holding most stuck order value.",
+    "org": "F1"
+  },
+  "org": {
+    "id": "F1",
+    "export_type": "StdJSONv2",
+    "push": true
+  },
+  "stuck_summary": {
+    "stuck": 12,
+    "stuck_value": "60135.00",
+    "first_submit": "2026-06-24T14:42:09",
+    "last_submit": "2026-09-04T20:56:24"
+  },
+  "order_groups": [
+    {
+      "organization_id": "F1",
+      "num_failures": 1,
+      "is_exported": false,
+      "n": 8,
+      "err": "[\"422 Unprocessable Entity\\ninvalid order_type - required: \\\"Confirmed\\\"\"]"
+    },
+    {
+      "organization_id": "F1",
+      "num_failures": 1,
+      "is_exported": false,
+      "n": 1,
+      "err": "[\"422 Unprocessable Entity\\ninvalid order_status - required: \\\"Confirmed\\\". Please check the order status.\"]"
+    },
+    {
+      "organization_id": "F1",
+      "num_failures": 1,
+      "is_exported": false,
+      "n": 1,
+      "err": "[\"500 Internal Server Error\\nERROR [Job-Id 2875578] [eCat Order.json http post --to-- SAP BAPI ORDERS, field=SAP_Fld_CURRENCY#103, record=1, iteration=1] \\r\\nException in executing filter throw exception(a) (filter id=166)\\r\\nNested Exception is: \\r\\ncom.ebd.h"
+    },
+    {
+      "organization_id": "F1",
+      "num_failures": 1,
+      "is_exported": false,
+      "n": 1,
+      "err": "[\"500 Internal Server Error\\nERROR [Job-Id 3218703] [eCat Order.json http post --to-- SAP BAPI ORDERS, field=SAP_Fld_CURRENCY#103, record=1, iteration=1] \\r\\nException in executing filter throw exception(a) (filter id=166)\\r\\nNested Exception is: \\r\\ncom.ebd.h"
+    },
+    {
+      "organization_id": "F1",
+      "num_failures": 1,
+      "is_exported": false,
+      "n": 1,
+      "err": "[\"500 Internal Server Error\\nERROR [Job-Id 4244941] [eCat Order.json http post --to-- SAP BAPI ORDERS, field=SAP_Fld_CURRENCY#103, record=1, iteration=1] \\r\\nException in executing filter throw exception(a) (filter id=166)\\r\\nNested Exception is: \\r\\ncom.ebd.h"
+    },
+    {
+      "organization_id": "F1",
+      "num_failures": 1,
+      "is_exported": true,
+      "n": 1,
+      "err": "[\"Timed out connecting to server\\n\"]"
+    }
+  ]
+}

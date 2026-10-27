@@ -1,0 +1,229 @@
+{
+  "header": {
+    "case": "DO-06",
+    "part": "counter",
+    "expected": "SILENT: Portal Invoices rejected whole (fatal: unhandled LOAD error) at 2026-09-14 05:09:52; a clean Portal Invoices file was accepted at 15:39:20 the same day (10 hours 29 minutes later), and another at 2026-09-15 05:10:58. The Products warnings in between are a different file type and are not errors.",
+    "as_of": "2026-10-27T01:10Z (DB now(); 2026-10-26 evening US time)",
+    "tables_read": {
+      "import_events": [
+        "id",
+        "organization_id",
+        "created_at",
+        "data"
+      ]
+    },
+    "decoding": "import_events.data is a Rails serialized column (YAML with Ruby symbols). This extractor decodes it with Ruby Psych YAML.safe_load(permitted_classes: [Symbol]), the same loader Rails uses; it does not regex-parse the text.",
+    "sql": "WITH f AS (SELECT ie.id, ie.created_at FROM import_events ie\n  WHERE ie.organization_id = <F9> AND ie.created_at >= now() - interval '60 days' AND position(':fatal' in ie.data) > 0\n  ORDER BY ie.created_at DESC LIMIT 5)\nSELECT ie.id, ie.created_at, (ie.id IN (SELECT id FROM f)) AS is_fatal_seed, length(ie.data) AS len,\n  CASE WHEN length(ie.data) <= 1500 THEN ie.data ELSE left(ie.data, 300) END AS d\nFROM import_events ie\nWHERE ie.organization_id = <F9> AND ie.created_at >= now() - interval '61 days'\n  AND EXISTS (SELECT 1 FROM f WHERE ie.created_at BETWEEN f.created_at - interval '5 minutes' AND f.created_at + interval '26 hours')\nORDER BY ie.created_at LIMIT 30",
+    "window": [
+      "2026-09-14T05:09:00",
+      "2026-09-15T05:11:00"
+    ],
+    "row_count": 7,
+    "evaluated": "evaluated 1 rejection (the newest of 3 in 60 days) and the 6 events up to 2026-09-15 05:11; 2 image-only events (filenames, no file type at issue) left out",
+    "pseudonyms": "Org ids -> F<n>, import_event ids -> E<n>. Codes in messages are item/customer codes, kept.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw import_events.data is kept privately, outside data_ops/ ($DATAOPS_RAW/do06); this fixture holds the decoded copy.",
+    "org": "F9",
+    "note": "Raw import_events.data for this counter is kept privately ($DATAOPS_RAW/do06_counter_v2). Event ids pseudonymised E20 onward; all kept files are the full source text.",
+    "scope_caveat": "The two earlier Portal Invoices rejections (listed under earlier_rejections, 2026-09-12 and 2026-09-13) were each followed within 24 hours only by another rejection, so on their own they would alert. This fixture tests the 2026-09-14 rejection only."
+  },
+  "events": [
+    {
+      "event": "E20",
+      "created_at": "2026-09-14T05:09:52.618566",
+      "source_bytes": 345,
+      "input_bytes": 345,
+      "input_complete": true,
+      "sections": [
+        {
+          "file_type": "Portal Orders",
+          "fatal": 0,
+          "error": 0,
+          "warning": 0,
+          "information": 0,
+          "rejected_whole": false,
+          "clean": true,
+          "fatal_messages": [
+
+          ]
+        },
+        {
+          "file_type": "Portal Invoices",
+          "fatal": 1,
+          "error": 0,
+          "warning": 0,
+          "information": 0,
+          "rejected_whole": true,
+          "clean": false,
+          "fatal_messages": [
+            "Line 239101: Unhandled error importing data, please contact SuperCat Support. Error: Failure running LOAD a4938b30-0b51-4801-857a-3b6c82bc78ae, exception=Unhandled error importing data, please contact SuperCat Support. Error: Failure running LOAD"
+          ]
+        }
+      ]
+    },
+    {
+      "event": "E21",
+      "created_at": "2026-09-14T08:01:34.488177",
+      "source_bytes": 26,
+      "input_bytes": 26,
+      "input_complete": true,
+      "sections": [
+        {
+          "file_type": "Sales Data",
+          "fatal": 0,
+          "error": 0,
+          "warning": 0,
+          "information": 0,
+          "rejected_whole": false,
+          "clean": true,
+          "fatal_messages": [
+
+          ]
+        }
+      ]
+    },
+    {
+      "event": "E22",
+      "created_at": "2026-09-14T11:18:33.615880",
+      "source_bytes": 25,
+      "input_bytes": 25,
+      "input_complete": true,
+      "sections": [
+        {
+          "file_type": "Customers",
+          "fatal": 0,
+          "error": 0,
+          "warning": 0,
+          "information": 0,
+          "rejected_whole": false,
+          "clean": true,
+          "fatal_messages": [
+
+          ]
+        }
+      ]
+    },
+    {
+      "event": "E23",
+      "created_at": "2026-09-14T11:20:03.969952",
+      "source_bytes": 337,
+      "input_bytes": 337,
+      "input_complete": true,
+      "sections": [
+        {
+          "file_type": "Products",
+          "fatal": 0,
+          "error": 0,
+          "warning": 4,
+          "information": 0,
+          "rejected_whole": false,
+          "clean": true,
+          "fatal_messages": [
+
+          ]
+        },
+        {
+          "file_type": "Inventory",
+          "fatal": 0,
+          "error": 0,
+          "warning": 0,
+          "information": 0,
+          "rejected_whole": false,
+          "clean": true,
+          "fatal_messages": [
+
+          ]
+        },
+        {
+          "file_type": "Product Stories",
+          "fatal": 0,
+          "error": 0,
+          "warning": 0,
+          "information": 0,
+          "rejected_whole": false,
+          "clean": true,
+          "fatal_messages": [
+
+          ]
+        }
+      ]
+    },
+    {
+      "event": "E24",
+      "created_at": "2026-09-14T15:39:20.603378",
+      "source_bytes": 31,
+      "input_bytes": 31,
+      "input_complete": true,
+      "sections": [
+        {
+          "file_type": "Portal Invoices",
+          "fatal": 0,
+          "error": 0,
+          "warning": 0,
+          "information": 0,
+          "rejected_whole": false,
+          "clean": true,
+          "fatal_messages": [
+
+          ]
+        }
+      ]
+    },
+    {
+      "event": "E25",
+      "created_at": "2026-09-15T05:08:07.990970",
+      "source_bytes": 29,
+      "input_bytes": 29,
+      "input_complete": true,
+      "sections": [
+        {
+          "file_type": "Portal Orders",
+          "fatal": 0,
+          "error": 0,
+          "warning": 0,
+          "information": 0,
+          "rejected_whole": false,
+          "clean": true,
+          "fatal_messages": [
+
+          ]
+        }
+      ]
+    },
+    {
+      "event": "E26",
+      "created_at": "2026-09-15T05:10:58.564550",
+      "source_bytes": 31,
+      "input_bytes": 31,
+      "input_complete": true,
+      "sections": [
+        {
+          "file_type": "Portal Invoices",
+          "fatal": 0,
+          "error": 0,
+          "warning": 0,
+          "information": 0,
+          "rejected_whole": false,
+          "clean": true,
+          "fatal_messages": [
+
+          ]
+        }
+      ]
+    }
+  ],
+  "earlier_rejections": [
+    {
+      "event": "E27",
+      "created_at": "2026-09-12T05:10:58.567537",
+      "file_type": "Portal Invoices",
+      "rejected_whole": true
+    },
+    {
+      "event": "E28",
+      "created_at": "2026-09-13T05:09:48.384190",
+      "file_type": "Portal Invoices",
+      "rejected_whole": true
+    }
+  ]
+}

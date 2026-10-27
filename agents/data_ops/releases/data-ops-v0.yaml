@@ -1,0 +1,112 @@
+# Paths in sources are relative to the root of the supercat-data-ops repo (agents/data_ops/ mirrors
+# the agent-factory layout); git_blob_sha is `git hash-object <file>`. Notes: data-ops-v0.notes.md.
+schema_version: 0
+release_id: data-ops-v0
+status: development
+application:
+  repository: SuperCatSolutionsLLC/supercat_server
+  commit_sha: 69181e6cb9885e6882474d6c2d643314aaf92e22
+factory:
+  repository: SuperCatSolutionsLLC/agent-factory
+  commit_sha: 762c84cb4184e38c6f9acaa6f56bd236d9be5f9e
+model: null
+sources:
+- path: agents/data_ops/OVERVIEW.md
+  git_blob_sha: caf5b37ea3a1b4464a0caf2a817be27b2808250a
+  sha256: f8d47f5403081f9df6a865d4ec4130f34e6ebbd8c0283aca17e36a9abd032eec
+- path: agents/data_ops/CONTRACT.md
+  git_blob_sha: 04fc1c31a96c32ec1d82e4d8bd85abdb60737f38
+  sha256: 4014fad3a618d4535154a11d5c1dd66aecedabfe693b65d3172db12e9b11eea8
+- path: agents/data_ops/evals/golden_set.json
+  git_blob_sha: 10901e7fa8dc4c5442fd35a1d6d1379dc5e1e783
+  sha256: dfe924af19bcc318baf0f98675150db607c3a4dde220b0aa8c4061e641412a3d
+- path: agents/data_ops/evals/fixtures/DO-01-counter.json
+  git_blob_sha: c75d46790e7ef89c18818c59ed6fe3e7ca1803ab
+  sha256: dc90a9945ff3e0a7954956d386944f57031489f8125b6e4a249905793a6ff792
+- path: agents/data_ops/evals/fixtures/DO-01-failure.json
+  git_blob_sha: b01477635e88fb1614a65cddac5efb02d6c2bcb6
+  sha256: 9c8b0155e5d3758fd8d68478f2fa1557af3614e36a9ce4c2159b61aaf3410153
+- path: agents/data_ops/evals/fixtures/DO-02-counter.json
+  git_blob_sha: f3fcbe497a6360af19e8a17e8f954c4cbf48ae99
+  sha256: 23bf5c6adeace5b58257ff297463f44c7093f5ff24f8278bd31de5681f6b0929
+- path: agents/data_ops/evals/fixtures/DO-02-failure.json
+  git_blob_sha: 9a1e6abaf5e47940b4d34388b57d5513df907590
+  sha256: 3a87f52acf47f50eee1b2f1f55cd3f693b09effc6a9c7b55188225474305b38f
+- path: agents/data_ops/evals/fixtures/DO-04-counter.json
+  git_blob_sha: 6dc942b8e409f77d4f9b78ae9ade7675c66f8b69
+  sha256: 0c9204c5f448a7fd562427696dd63655d0ebec4d944bcb1587247951e6cadc4f
+- path: agents/data_ops/evals/fixtures/DO-04-failure.json
+  git_blob_sha: a73d355a1be11392a7ce71f3b5522e99d6c0c991
+  sha256: 4ab1cbffcd2f02959b4754084e49386bd031464ceb58ba677f2d7103ad244a9a
+- path: agents/data_ops/evals/fixtures/DO-06-counter.json
+  git_blob_sha: 8cb935ada4dc01e470e82fe255a867605e43380b
+  sha256: 74192c6de710e3c06d026cc9a11cf1e91d71d76ec673cc1b4562b616627e83ac
+- path: agents/data_ops/evals/fixtures/DO-06-failure.json
+  git_blob_sha: bef0b877bb536b1bf0bb6f2038b481bacfc22fbc
+  sha256: aec0bcdd06d96e88de73a574bc27d7f062bc2cb62b695e054dabde1901ef6c70
+- path: agents/data_ops/evals/fixtures/DO-10-counter.json
+  git_blob_sha: 5a91d1078e636a5bf12103fc99e272f6c5ef8f58
+  sha256: e09ad0a54f28b9e4162710f8a1fe96b5eb3be684ff159827fea442115f396a60
+- path: agents/data_ops/evals/fixtures/DO-10-failure.json
+  git_blob_sha: fb510b22257239ef79c0942c3140ddc1d73345ee
+  sha256: 463392d12ca07f7cd1a826db233ac7c56895190bfecd4a87b1e864c7ee9b5878
+- path: agents/data_ops/evals/fixtures/DO-11-counter.json
+  git_blob_sha: 51e90df34755bc4239ae97946e682e8a6c110efe
+  sha256: ed5218add2044c70eeada8aacd0e623b5d162dd381d16edd65803b5e98f0379c
+- path: agents/data_ops/evals/fixtures/DO-11-failure.json
+  git_blob_sha: f9eda1c5d48f0cba974fbef926a3e1571ac97abe
+  sha256: b5fda2d674471a9df21a5aff35dc05fe9fe670385b73c12ac839d99d2d064ae5
+- path: agents/data_ops/evals/fixtures/DO-12-not-live.json
+  git_blob_sha: 116ec181fd2ae0a8dc5423fc77c81f0a7d84aba8
+  sha256: 6dadfa7a3d5a5c44cc731961ede59a7641b2339b55dcc6609422ecc50ad5ff5b
+- path: agents/data_ops/evals/fixtures/DO-13-counter.json
+  git_blob_sha: 1e5d9f015ea0e816c2c0f5c279165ae169828540
+  sha256: e712c444a8b459ee469938673edd255ace66ef7746547f5e6e8017fc228f1d21
+- path: agents/data_ops/evals/fixtures/DO-13-failure.json
+  git_blob_sha: 314e6b5ed57b654a2973251bcc13b7fe47ad5d65
+  sha256: 042c82db25979c1e8439fc8aaaa793b6983b2b8deeb693ac8ab9a4e97360c5b6
+- path: agents/data_ops/evals/fixtures/README.md
+  git_blob_sha: 30b733f0c3fd0022c2cfe261180d91a2428fef34
+  sha256: 3484f85adde70c34fa65441722aa75204d87068601962c63e2e5045fad62a136
+- path: agents/data_ops/evals/extract/do01_02_build.py
+  git_blob_sha: 8f84904bceff5597fa75a6ea5895d6938ab8a14d
+  sha256: 676722ae73be185ba33a663641c94ca45a669d037c79a5552bd6ee1b1b9252d5
+- path: agents/data_ops/evals/extract/do06_extract.rb
+  git_blob_sha: 8bef350239fc50ff89e7ce96a3755fd336bfa57a
+  sha256: 6b9568ff4fba1d7fc71c39b211748c8d821e95f50bc1ddf0ea49a687be5745a8
+- path: agents/data_ops/evals/extract/do10_11_extract.rb
+  git_blob_sha: fbdade34ebafced5ab06dee72cea66db38da250e
+  sha256: eeebf43f586a7556ddf3548f2966237917a13387e79ec8ea6ed6cbff8896456c
+- path: agents/data_ops/evals/extract/do10_12_extract.rb
+  git_blob_sha: 9aa1d610aae9e2594569e9d113200ab4fea88357
+  sha256: af20dcc113eb69a09f79b140c07c4b3c239e345e7c84fec9cdae6ed9a575758b
+- path: agents/data_ops/evals/extract/l0_extract.rb
+  git_blob_sha: 437c8aee6c165450645c30032f645e234b3d4625
+  sha256: 8534a931f6f5c76e9c193a98dfe525df009d6981b73735ee04f2cb3137a8961d
+runtime_layers:
+  rules:
+    status: not_implemented
+    evidence:
+    - No detection rule exists in code; the alerts are defined in prose in agents/data_ops/CONTRACT.md and agents/data_ops/OVERVIEW.md, and the golden set checks hand-written answers against frozen fixtures.
+  scheduled_job:
+    status: not_implemented
+    evidence:
+    - No scheduled read exists (no data ops code in supercat_server at 69181e6); fixtures were pulled by hand and decoded by the extractors in agents/data_ops/evals/extract/.
+  admin_page:
+    status: not_implemented
+    evidence:
+    - No Admin page exists; the admin-facing wording exists only as the inline answers in agents/data_ops/evals/golden_set.json.
+  daily_email:
+    status: not_implemented
+    evidence:
+    - No email exists; its slots are specified in agents/data_ops/CONTRACT.md (Honest empty, Surface row), with Q7 and Q9 open.
+  tracing:
+    status: not_implemented
+    evidence:
+    - No trace is written; provenance is the per-case fixture JSON and its extractor, pinned in sources.
+evaluation:
+  manifest: agents/data_ops/evals/golden_set.json
+  result_record: agents/data_ops/evals/RESULT_v0.5.md
+  command: python3 -I agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json
+  result_line: 'DATA_OPS GOLDEN SET: PASS (45/45)'
+  exit_code: 0

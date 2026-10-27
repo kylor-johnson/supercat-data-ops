@@ -1,0 +1,25 @@
+# Data ops agent
+
+Tells a customer's admin, each morning, whether data they sent actually landed. It is modelled on
+Felix (`agents/sales_assistant/` in agent-factory), and its runtime is Rails (supercat_server).
+
+**Current state: L0, foundation.** A tested definition and test set. No running agent yet.
+
+| What | Where | State |
+| --- | --- | --- |
+| Job definition (the eight-slot lock, two objectives, scope) | `OVERVIEW.md` | Written |
+| What it may and may never say | `CONTRACT.md` | Written; open questions listed inside |
+| Test set | `evals/golden_set.json` | PASS 45/45, exit 0 (`evals/RESULT_v0.5.md`) |
+| Frozen test data, de-identified | `evals/fixtures/`, built by `evals/extract/` | 8 cases built from active customers; 5 NOT CHECKED |
+| Baseline (what existing warnings catch today) | `evals/BASELINE.md` | 2 of 7 |
+| Questions for engineering | `evals/QUESTIONS_for_Brent.md` | Open |
+| Release record | `releases/data-ops-v0.yaml` | Valid; pins supercat_server 69181e6, agent-factory 762c84c, 24 files |
+| Detection rules | `rules/` | Not started (L1) |
+| Memo to the CEO | `plan/ORDER_LANDING_MEMO.md` | Draft |
+
+The first product is three read-only alerts:
+1. An order that failed to reach the ERP and nobody resent it within 24 hours.
+2. A data file rejected whole, with no clean file within 24 hours.
+3. Order email switched on with nobody receiving it.
+
+Older test sets and results are kept in `evals/history/`.

@@ -1,0 +1,83 @@
+{
+  "header": {
+    "case": "DO-02",
+    "part": "failure",
+    "expected": "ALERT, classified as customer missing in the ERP (a data fix, not a retry). Caveat: all 4 were exported later (is_exported now true), so the rule must classify from export_errors; a rule that only reads currently unexported orders sees nothing here.",
+    "as_of": "2026-10-27T00:22Z (DB now(); 2026-10-26 evening US time)",
+    "tables_read": {
+      "orders": [
+        "organization_id",
+        "is_submitted",
+        "submit_date",
+        "to_export",
+        "is_exported",
+        "num_failures",
+        "export_errors",
+        "is_marked_deleted",
+        "order_state",
+        "total"
+      ],
+      "organizations": [
+        "id",
+        "export_type",
+        "sandbox_of_id"
+      ]
+    },
+    "sql": [
+      "SELECT o.organization_id, g.export_type, o.is_exported, count(*) AS n, min(o.submit_date) AS first_sub, max(o.submit_date) AS last_sub,\n  left(substring(o.export_errors from '(?i)(customer[^\"]{0,160})'), 170) AS snippet\nFROM orders o JOIN organizations g ON g.id=o.organization_id\nWHERE g.sandbox_of_id IS NULL AND o.organization_id NOT IN (<org holding most stuck value>, <test org>)\n  AND o.submit_date >= now() - interval '180 days' AND o.num_failures >= 1\n  AND o.export_errors ~* '(customer[^\"]{0,80}(not found|cannot be found|does not exist|no records|invalid|not exist))|(Customer P)|(Customer O)'\nGROUP BY 1,2,3,7 ORDER BY n DESC LIMIT 30",
+      "SELECT o.organization_id, o.num_failures, o.is_exported, left(regexp_replace(o.export_errors, '\\s+', ' ', 'g'), 260) AS err, count(*) AS n\nFROM orders o JOIN organizations g ON g.id=o.organization_id\nWHERE g.sandbox_of_id IS NULL AND o.organization_id IN (<8 candidate push orgs incl. F1, F4>)\n  AND o.submit_date >= now() - interval '180 days' AND o.num_failures >= 1\nGROUP BY 1,2,3,4 ORDER BY 1, n DESC LIMIT 60"
+    ],
+    "window": "submit_date >= now()-180d",
+    "row_count": 4,
+    "evaluated": "evaluated 4 of 4 orders whose export_errors name a missing ERP customer (outside the excluded orgs)",
+    "code_basis": "Push = organizations.export_type maps to an exporter whose push? is true (every type except 'Pull'; '' or NULL = no exporter) - app/services/order_exporting.rb:150-160. A failed push sets num_failures+1 and appends export_errors; is_exported stays false (order_exporting.rb:44-50). No job retries a failed order on its own; scope to_export stops at num_failures < MAX_EXPORT_ERRORS = 3 (app/models/order.rb:46,82-85).",
+    "note": "Frozen fixture, never a customer alert. Rows are GROUPED as the SQL returned them (n = orders sharing the same values); there is no per-order row.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified copy.",
+    "exclusions": "sandbox_of_id IS NOT NULL, and 27 test/demo orgs (5,6,13,43,81,82,85,101,106,129,143,145,154,172,173,174,178,179,180,183,251,254,267,270,271,280,281); for DO-01/02 also the org holding most stuck order value.",
+    "org": "F3",
+    "retry_history": "export_errors accumulates one entry per failed attempt, so the count is known; attempt times are not stored."
+  },
+  "org": {
+    "id": "F3",
+    "export_type": "WebSan",
+    "push": true
+  },
+  "orders": [
+    {
+      "organization_id": "F3",
+      "order": "F3-O1",
+      "submit_date": "2026-09-16T18:57:38",
+      "num_failures": 4,
+      "is_exported": true,
+      "error_snippet": "Customer No. of table Sales Header contains a value (040500) that cannot be found in the related table (Customer).  CorrelationId:  8e65c10c-b871-4076-83b8-1c64534868ef",
+      "erp_customer_code": "040500"
+    },
+    {
+      "organization_id": "F3",
+      "order": "F3-O2",
+      "submit_date": "2026-09-16T19:27:58",
+      "num_failures": 4,
+      "is_exported": true,
+      "error_snippet": "Customer No. of table Sales Header contains a value (16196700) that cannot be found in the related table (Customer).  CorrelationId:  faee1d46-353d-4a53-b9ed-b7a4570b53",
+      "erp_customer_code": "16196700"
+    },
+    {
+      "organization_id": "F3",
+      "order": "F3-O3",
+      "submit_date": "2026-09-16T19:46:10",
+      "num_failures": 3,
+      "is_exported": true,
+      "error_snippet": "Customer No. of table Sales Header contains a value (132799) that cannot be found in the related table (Customer).  CorrelationId:  23bb607f-8bef-4bd3-af08-f1095c3e72ff",
+      "erp_customer_code": "132799"
+    },
+    {
+      "organization_id": "F3",
+      "order": "F3-O4",
+      "submit_date": "2026-09-17T17:58:55",
+      "num_failures": 1,
+      "is_exported": true,
+      "error_snippet": "Customer No. of table Sales Header contains a value (FURNITURE) that cannot be found in the related table (Customer).  CorrelationId:  6c834c8d-5ccd-4fbf-8dbc-d379d6acf",
+      "erp_customer_code": "FURNITURE"
+    }
+  ]
+}

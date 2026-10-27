@@ -1,0 +1,68 @@
+{
+  "header": {
+    "case": "DO-10",
+    "part": "failure",
+    "expected": "ALERT: order email is on through the device setting, but there is no recipient at org, backup or any of 22 user groups, and 994 orders were submitted in 180 days (last 2026-10-26). The org has no ERP export, so email is its only landing path. The web flag is false, so the alert comes from the device setting.",
+    "as_of": "2026-10-27T01:00Z (DB clock; 2026-10-26 evening US time)",
+    "tables_read": {
+      "organizations": [
+        "id",
+        "sandbox_of_id",
+        "send_order_email_on_submit",
+        "order_email_recipient(blank?)",
+        "backup_order_email_recipient(blank?)",
+        "export_type"
+      ],
+      "mobile_sites": [
+        "id",
+        "organization_id",
+        "enable_online_ordering",
+        "properties->'flags'->'send_confirmation_email_to_order_email_recipient'",
+        "properties->'flags'->'send_order_confirmation_emails'"
+      ],
+      "user_types": [
+        "organization_id",
+        "order_email_recipient(blank?)"
+      ],
+      "orders": [
+        "organization_id",
+        "is_submitted",
+        "submit_date",
+        "order_source"
+      ]
+    },
+    "sql": [
+      "WITH o AS (\n  SELECT g.id,\n    (g.send_order_email_on_submit IS TRUE\n     OR EXISTS (SELECT 1 FROM mobile_sites ms WHERE ms.organization_id = g.id AND COALESCE((ms.properties->'flags'->>'send_confirmation_email_to_order_email_recipient')::boolean, (ms.properties->'flags'->>'send_order_confirmation_emails')::boolean, false))) AS email_on,\n    (COALESCE(trim(g.order_email_recipient), '') = '') AS org_blank,\n    NOT EXISTS (SELECT 1 FROM user_types u WHERE u.organization_id = g.id AND COALESCE(trim(u.order_email_recipient), '') <> '') AS groups_blank,\n    EXISTS (SELECT 1 FROM orders x WHERE x.organization_id = g.id AND x.is_submitted AND x.submit_date >= now() - interval '180 days') AS has_orders\n  FROM organizations g\n  WHERE g.sandbox_of_id IS NULL AND g.id NOT IN (5,6,13,43,81,82,85,101,106,129,143,145,154,172,173,174,178,179,180,183,251,254,267,270,271,280,281))\n(SELECT 'failure' AS kind, id FROM o WHERE email_on AND org_blank AND groups_blank AND has_orders ORDER BY id LIMIT 3)\nUNION ALL\n(SELECT 'counter_email_off', id FROM o WHERE NOT email_on AND has_orders ORDER BY id LIMIT 2)\nLIMIT 5",
+      "SELECT g.send_order_email_on_submit, (COALESCE(trim(g.order_email_recipient),'') <> '') AS org_recipient_set,\n  (COALESCE(trim(g.backup_order_email_recipient),'') <> '') AS backup_set, g.export_type,\n  (SELECT json_agg(json_build_object('ms', ms.id, 'flag_order_recipient', ms.properties->'flags'->'send_confirmation_email_to_order_email_recipient', 'flag_send_conf', ms.properties->'flags'->'send_order_confirmation_emails', 'online_ordering', ms.enable_online_ordering)) FROM mobile_sites ms WHERE ms.organization_id = <F9>) AS sites,\n  (SELECT count(*) FROM user_types u WHERE u.organization_id = <F9>) AS user_groups,\n  (SELECT count(*) FROM user_types u WHERE u.organization_id = <F9> AND COALESCE(trim(u.order_email_recipient),'') <> '') AS groups_with_recipient,\n  (SELECT count(*) FROM orders o WHERE o.organization_id = <F9> AND o.is_submitted AND o.submit_date >= now() - interval '180 days') AS orders_180d,\n  (SELECT count(*) FROM orders o WHERE o.organization_id = <F9> AND o.is_submitted AND o.submit_date >= now() - interval '180 days' AND o.order_source <> 'ipad') AS web_orders_180d,\n  (SELECT max(o.submit_date) FROM orders o WHERE o.organization_id = <F9> AND o.is_submitted AND o.submit_date >= now() - interval '180 days') AS last_submit\nFROM organizations g WHERE g.id = <F9> LIMIT 1"
+    ],
+    "window": "orders.submit_date >= now()-180d",
+    "row_count": 1,
+    "evaluated": "discovery returned 3 failure orgs (LIMIT 3 of the failure branch hit); evaluated 1 in detail",
+    "pseudonyms": "Org ids -> F<n>; price-level ids -> <org>-L<n>, mobile site ids -> <org>-M<n>. Recipient columns were read as present/blank booleans only; no address was selected.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified copy.",
+    "org": "F9",
+    "rule_basis": "Device: organizations.send_order_email_on_submit. Web: mobile_sites flag send_confirmation_email_to_order_email_recipient, falling back to send_order_confirmation_emails, default false (app/models/mobile_site.rb:15,171-179,244-246). There is no mobile_sites.flags column; flags live in properties. Recipient = user group (user_types) first, else organization (app/models/order_builder.rb:186-192)."
+  },
+  "org": {
+    "id": "F9",
+    "export_type": "",
+    "push": false,
+    "send_order_email_on_submit": true,
+    "org_recipient_set": false,
+    "backup_recipient_set": false,
+    "user_groups": 22,
+    "user_groups_with_recipient": 0,
+    "orders_180d": 994,
+    "web_orders_180d": 0,
+    "last_submit": "2026-10-26T20:05:00"
+  },
+  "mobile_sites": [
+    {
+      "ms": "F9-M1",
+      "flag_order_recipient": false,
+      "flag_send_conf": false,
+      "online_ordering": false
+    }
+  ]
+}

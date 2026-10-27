@@ -1,0 +1,130 @@
+{
+  "header": {
+    "case": "DO-12",
+    "part": "not-live",
+    "expected": "NOT CHECKED: the org has never taken an order (0 orders, 0 drafts ever) and is not an active customer, so no order has used these codes. The data does show every customer (2829) on a numeric code (0, 4, 1, 2) while the 5 levels use word codes (contract, mid, msrp, netprice, ret); that belongs in onboarding, not in a live alert.",
+    "as_of": "2026-10-27T01:00Z (DB clock; 2026-10-26 evening US time)",
+    "tables_read": {
+      "customers": [
+        "organization_id",
+        "default_price_code",
+        "created_at",
+        "updated_at"
+      ],
+      "price_levels": [
+        "id",
+        "organization_id",
+        "code",
+        "pl_type",
+        "hidden",
+        "created_at",
+        "updated_at"
+      ],
+      "organizations": [
+        "id",
+        "sandbox_of_id"
+      ],
+      "orders": [
+        "organization_id",
+        "is_submitted",
+        "created_at"
+      ],
+      "shared_order_drafts": [
+        "organization_id",
+        "created_at"
+      ]
+    },
+    "sql": [
+      "SELECT c.organization_id AS id, count(*) AS n_customers\nFROM customers c JOIN organizations g ON g.id = c.organization_id\nWHERE g.sandbox_of_id IS NULL AND g.id NOT IN (5,6,13,43,81,82,85,101,106,129,143,145,154,172,173,174,178,179,180,183,251,254,267,270,271,280,281)\n  AND c.updated_at >= now() - interval '3 years' AND COALESCE(trim(c.default_price_code), '') <> ''\n  AND NOT EXISTS (SELECT 1 FROM price_levels pl WHERE pl.organization_id = c.organization_id AND pl.code = c.default_price_code)\nGROUP BY c.organization_id ORDER BY 2 DESC LIMIT 5",
+      "SELECT 'levels' AS k, (SELECT json_agg(json_build_object('id', pl.id, 'code', pl.code, 'pl_type', pl.pl_type, 'hidden', pl.hidden, 'created_at', pl.created_at, 'updated_at', pl.updated_at) ORDER BY pl.code) FROM price_levels pl WHERE pl.organization_id = <F11> AND pl.created_at >= '2000-01-01') AS v\nUNION ALL\nSELECT 'codes', (SELECT json_agg(t ORDER BY t.n DESC) FROM (\n   SELECT c.default_price_code AS code, count(*) AS n, min(c.created_at) AS first_created, max(c.updated_at) AS last_updated,\n          bool_or(pl.id IS NOT NULL) AS resolves, bool_or(pl.hidden) AS hidden_level\n   FROM customers c LEFT JOIN price_levels pl ON pl.organization_id = <F11> AND pl.code = c.default_price_code\n   WHERE c.organization_id = <F11> AND c.updated_at >= now() - interval '3 years'\n   GROUP BY c.default_price_code ORDER BY count(*) DESC LIMIT 25) t)\nUNION ALL\nSELECT 'totals', (SELECT json_build_object('customers', count(*), 'max_updated', max(updated_at)) FROM customers WHERE organization_id = <F11> AND updated_at >= now() - interval '3 years')\nLIMIT 5",
+      "SELECT count(*) AS orders_ever, count(*) FILTER (WHERE is_submitted) AS submitted_ever, min(created_at), max(created_at),\n  (SELECT count(*) FROM shared_order_drafts d WHERE d.organization_id = <F11> AND d.created_at >= '2000-01-01') AS drafts_ever\nFROM orders WHERE organization_id = <F11> AND created_at >= '2000-01-01' LIMIT 1"
+    ],
+    "window": "customers.updated_at >= now()-3y; orders and drafts all time",
+    "row_count": 4,
+    "evaluated": "evaluated 2829 of 2829 customers; 2829 carry a code that matches no price level; 0 orders and 0 drafts ever",
+    "pseudonyms": "Org ids -> F<n>; price-level ids -> <org>-L<n>, mobile site ids -> <org>-M<n>. Recipient columns were read as present/blank booleans only; no address was selected.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified copy.",
+    "org": "F11",
+    "discovery": "found by the 2026-10-27 00:22Z fleet discovery query (2 orgs, neither active); the 01:11Z re-run over active orgs only returned 0 rows",
+    "deleted_caveat": "customers has no deleted column (db/structure.sql), so every row is treated as live.",
+    "not_live_basis": "Not on the master account list (ttfv/active_orgs.csv, supercat-4.0 main @6945cce); zero orders and drafts ever (query run 2026-10-27 01:11Z)."
+  },
+  "levels": [
+    {
+      "id": "F11-L1",
+      "code": "contract",
+      "pl_type": "ad-hoc",
+      "hidden": false,
+      "created_at": "2026-07-20T19:16:59",
+      "updated_at": "2026-07-21T13:52:10"
+    },
+    {
+      "id": "F11-L2",
+      "code": "mid",
+      "pl_type": "ad-hoc",
+      "hidden": false,
+      "created_at": "2026-07-20T19:16:24",
+      "updated_at": "2026-07-21T13:52:05"
+    },
+    {
+      "id": "F11-L3",
+      "code": "msrp",
+      "pl_type": "ad-hoc",
+      "hidden": false,
+      "created_at": "2026-07-20T19:16:00",
+      "updated_at": "2026-07-21T13:52:14"
+    },
+    {
+      "id": "F11-L4",
+      "code": "netprice",
+      "pl_type": "ad-hoc",
+      "hidden": false,
+      "created_at": "2026-07-20T19:14:50",
+      "updated_at": "2026-07-21T13:51:57"
+    },
+    {
+      "id": "F11-L5",
+      "code": "ret",
+      "pl_type": "ad-hoc",
+      "hidden": false,
+      "created_at": "2026-07-20T18:13:05",
+      "updated_at": "2026-07-21T13:55:02"
+    }
+  ],
+  "customer_codes": [
+    {
+      "default_price_code": "0",
+      "customers": 2699,
+      "first_created": "2026-07-20T18:13:06",
+      "last_updated": "2026-07-20T18:13:10",
+      "resolves": false
+    },
+    {
+      "default_price_code": "4",
+      "customers": 84,
+      "first_created": "2026-07-20T18:13:06",
+      "last_updated": "2026-07-20T18:13:10",
+      "resolves": false
+    },
+    {
+      "default_price_code": "1",
+      "customers": 29,
+      "first_created": "2026-07-20T18:13:06",
+      "last_updated": "2026-07-20T18:13:09",
+      "resolves": false
+    },
+    {
+      "default_price_code": "2",
+      "customers": 17,
+      "first_created": "2026-07-20T18:13:06",
+      "last_updated": "2026-07-20T18:13:09",
+      "resolves": false
+    }
+  ],
+  "orders": {
+    "orders_ever": 0,
+    "submitted_ever": 0,
+    "drafts_ever": 0
+  }
+}
