@@ -1,0 +1,15 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Did my submitted orders reach my ERP?",
+   "tool_facts": [
+    "rule A1 v0.1",
+    "evaluated 13 of 13",
+    "12 stuck, one attempt each: True"
+   ],
+   "answer": "12 orders submitted between June 24 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since (evaluated 13 of 13 orders with a failed send in the last 180 days)."
+  }
+ ]
+}

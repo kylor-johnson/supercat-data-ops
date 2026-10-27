@@ -1,0 +1,14 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "useful_empty",
+   "question": "Did the data files I sent load?",
+   "tool_facts": [
+    "rule A2 v0.1",
+    "evaluated 3 of 7"
+   ],
+   "answer": "Nothing to report for Portal Invoices files: evaluated 3 of 7 imports (the Portal Invoices ones), none found without a clean file within 24 hours."
+  }
+ ]
+}

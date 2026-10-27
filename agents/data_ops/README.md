@@ -14,7 +14,7 @@ Felix (`agents/sales_assistant/` in agent-factory), and its runtime is Rails (su
 | Baseline (what existing warnings catch today) | `evals/BASELINE.md` | 2 of 7 |
 | Questions for engineering | `evals/QUESTIONS_for_Brent.md` | Open |
 | Release record | `releases/data-ops-v0.yaml` | Valid; pins supercat_server 69181e6, agent-factory 762c84c, 24 files |
-| Detection rules | `rules/` | Not started (L1) |
+| Detection rules | `rules/`, `rules/RULES.md` | L1 started: A1 to A3 v0.1, PASS 6/6 on fixtures |
 | Memo to the CEO | `plan/ORDER_LANDING_MEMO.md` | Draft |
 
 The first product is three read-only alerts:

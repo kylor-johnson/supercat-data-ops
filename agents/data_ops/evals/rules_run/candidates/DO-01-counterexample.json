@@ -1,0 +1,15 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "suppressed_for_capability",
+   "question": "Did my submitted orders reach my ERP?",
+   "tool_facts": [
+    "rule A1 v0.1",
+    "evaluated 0 of 317",
+    "export type is blank or Pull: push not configured"
+   ],
+   "answer": "NOT CHECKED: no order push to an ERP is configured for your account, so this check did not run (evaluated 0 of 317 submitted orders in the last 30 days)."
+  }
+ ]
+}
