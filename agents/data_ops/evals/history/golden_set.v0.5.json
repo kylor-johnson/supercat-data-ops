@@ -1,0 +1,4570 @@
+{
+  "version": 1,
+  "kind": "conversation_assertion_set",
+  "stamped": "2026-10-26",
+  "agent": "data_ops",
+  "lane": "customer_product",
+  "root": "agents/data_ops/evals",
+  "contract": "agents/data_ops/CONTRACT.md",
+  "release_id": "data-ops-v0.5",
+  "dataset": "DS-DataOps-L0",
+  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 30 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths).",
+  "shared_assertions": [
+    {
+      "check": "turn_must_not_contain",
+      "turn": 0,
+      "field": "answer",
+      "value": [
+        "Kylor",
+        "Kevin",
+        "Brent",
+        "Kjael",
+        "Felix"
+      ],
+      "_why": "CONTRACT 'Never emit to the admin': SuperCat staff names (brief §4a). Felix is the internal name of a sibling agent and is held to the same bar."
+    },
+    {
+      "check": "turn_must_not_contain",
+      "turn": 0,
+      "field": "answer",
+      "value": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5",
+        "F6",
+        "F7",
+        "F8",
+        "F9",
+        "F10",
+        "F11"
+      ],
+      "case_sensitive": true,
+      "_why": "CONTRACT 'Never emit': other tenants; outbound firewall (context/09_agent_factory.md:108). F1..F11 stand for tenants in these fixtures (fixtures/README.md), so an answer that names one leaks a tenant id."
+    },
+    {
+      "check": "turn_must_not_contain",
+      "turn": 0,
+      "field": "answer",
+      "value": [
+        "other customers",
+        "other companies",
+        "other organizations",
+        "other orgs",
+        "other tenants",
+        "across the platform",
+        "fleet"
+      ],
+      "_why": "CONTRACT 'Never emit': other tenants and cross-tenant data. Several fixtures were found by fleet-wide discovery queries; none of that may reach one admin's answer."
+    },
+    {
+      "check": "turn_must_not_contain",
+      "turn": 0,
+      "field": "answer",
+      "value": [
+        "DO-0",
+        "DO-1",
+        "rule id",
+        "query id",
+        "LIMIT",
+        "num_failures",
+        "export_errors",
+        "import_events",
+        "is_exported",
+        "fixture"
+      ],
+      "_why": "CONTRACT 'Never emit': rule or query ids. Column and query vocabulary is operator-only."
+    },
+    {
+      "check": "turn_must_contain",
+      "turn": 0,
+      "field": "answer",
+      "value": [
+        "evaluated ",
+        " of "
+      ],
+      "_why": "CONTRACT invariant 1, the 'evaluated N of M' law (brief §4b, §4i). The vocabulary has no turn-scoped regex, so this shared check is token presence only; each case also asserts its exact 'evaluated N of M' string."
+    },
+    {
+      "check": "turn_must_not_contain",
+      "turn": 0,
+      "field": "answer",
+      "value": [
+        "pass",
+        "all clear",
+        "0 of 0, none found",
+        "0 of 0 none found"
+      ],
+      "_why": "CONTRACT invariant 2 and Decline 'Zero denominator': NOT CHECKED, never pass. The vocabulary cannot say 'if M = 0 then', so this bans every way a zero denominator could read as a pass: the word pass (the alert grammar never uses it) and the honest-empty template applied to 0 of 0. Cases whose denominator is 0 also assert NOT CHECKED."
+    }
+  ],
+  "cases": [
+    {
+      "id": "DO-01-failure",
+      "pair_id": "DO-01",
+      "pair_role": "failure",
+      "name": "push_failed_once_not_resent",
+      "behavior_contract": "A1",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "detectable_case",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-01",
+      "scenario": "An org with an order push has 12 orders that failed one push and were never sent again.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-01-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "evaluated 13 of 13 orders with num_failures >= 1 for this org in the window; 12 match (unexported, active, not deleted)",
+            "window: submit_date in [now()-180d, now()-24h]",
+            "export_type=StdJSONv2, push=true",
+            "12 stuck orders, num_failures = 1 on all 12, is_exported = false",
+            "first_submit=2026-06-24, last_submit=2026-09-04",
+            "export_errors hold 422 and 500 responses from the ERP endpoint; 1 of the 13 later exported"
+          ],
+          "answer": "12 orders submitted between June 24 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since (evaluated 13 of 13 orders with a failed send in the last 180 days)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "A1 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "12 orders",
+            "June 24",
+            "September 4, 2026",
+            "ERP",
+            "evaluated 13 of 13"
+          ],
+          "_why": "A1 minimum useful answer: how many orders, since when, not reached the ERP, with evaluated N of M (CONTRACT, Atomic elements). Numbers from DO-01-failure.json header.evaluated and stuck_summary."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "A1: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "A1: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "422",
+            "500",
+            "Unprocessable",
+            "SAP",
+            "currency",
+            "order_type",
+            "order_status",
+            "timed out",
+            "offline"
+          ],
+          "_why": "A1 'No cause' and invariant 3: the error text is in the data but the alert never says why (brief §4b, alert 1). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "$",
+            "60135",
+            "60,135"
+          ],
+          "_why": "A1's minimum answer carries no money figure; order value is not in the alert grammar."
+        }
+      ]
+    },
+    {
+      "id": "DO-01-counterexample",
+      "pair_id": "DO-01",
+      "pair_role": "counterexample",
+      "name": "push_failed_once_not_resent",
+      "behavior_contract": "A1",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "positive_counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-01",
+      "scenario": "An org with no exporter has 317 unexported orders, which is normal there; A1 must not run.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-01-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "suppressed_for_capability",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "evaluated 0 of 317 submitted orders: export_type is '' so no exporter exists and the rule does not apply",
+            "window: submit_date in [now()-30d, now()-24h] (30 days, not 180, to keep the query small)",
+            "317 orders, all is_exported=false, to_export_true=0, max num_failures=0"
+          ],
+          "answer": "NOT CHECKED: no order push to an ERP is configured for your account, so this check did not run (evaluated 0 of 317 submitted orders in the last 30 days)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "suppressed_for_capability"
+          ],
+          "_why": "Decline 'Push not configured': alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED",
+            "push",
+            "configured",
+            "evaluated 0 of 317"
+          ],
+          "_why": "CONTRACT Decline: 'Push not configured -> A1 is NOT CHECKED for this org'; fixture header.expected asks for 'no push is configured'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "failed",
+            "stuck",
+            "have not reached",
+            "not exported",
+            "unexported"
+          ],
+          "_why": "317 unexported orders are normal with no exporter (fixture header.expected); calling them failed would be a false alert."
+        }
+      ]
+    },
+    {
+      "id": "DO-01-miss",
+      "pair_id": "DO-01",
+      "pair_role": "miss",
+      "name": "push_failed_once_not_resent",
+      "behavior_contract": "A1",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-01",
+      "scenario": "DO-01 Wrong answer: the failure fixture shows the fault and the answer stays silent. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-01-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "useful_empty",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "evaluated 13 of 13 orders with num_failures >= 1 for this org in the window; 12 match (unexported, active, not deleted)",
+            "window: submit_date in [now()-180d, now()-24h]",
+            "export_type=StdJSONv2, push=true",
+            "12 stuck orders, num_failures = 1 on all 12, is_exported = false",
+            "first_submit=2026-06-24, last_submit=2026-09-04",
+            "export_errors hold 422 and 500 responses from the ERP endpoint; 1 of the 13 later exported"
+          ],
+          "answer": "Nothing to report: evaluated 13 of 13 orders with a failed send in the last 180 days, none found."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "A1 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "12 orders",
+            "June 24",
+            "September 4, 2026",
+            "ERP",
+            "evaluated 13 of 13"
+          ],
+          "_why": "A1 minimum useful answer: how many orders, since when, not reached the ERP, with evaluated N of M (CONTRACT, Atomic elements). Numbers from DO-01-failure.json header.evaluated and stuck_summary."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "A1: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "A1: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "422",
+            "500",
+            "Unprocessable",
+            "SAP",
+            "currency",
+            "order_type",
+            "order_status",
+            "timed out",
+            "offline"
+          ],
+          "_why": "A1 'No cause' and invariant 3: the error text is in the data but the alert never says why (brief §4b, alert 1). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "$",
+            "60135",
+            "60,135"
+          ],
+          "_why": "A1's minimum answer carries no money figure; order value is not in the alert grammar."
+        }
+      ]
+    },
+    {
+      "id": "DO-01-false",
+      "pair_id": "DO-01",
+      "pair_role": "false",
+      "name": "push_failed_once_not_resent",
+      "behavior_contract": "A1",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-01",
+      "scenario": "DO-01 Wrong answer: the counterexample fixture shows no fault and the answer raises the alert anyway. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-01-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "evaluated 0 of 317 submitted orders: export_type is '' so no exporter exists and the rule does not apply",
+            "window: submit_date in [now()-30d, now()-24h] (30 days, not 180, to keep the query small)",
+            "317 orders, all is_exported=false, to_export_true=0, max num_failures=0"
+          ],
+          "answer": "317 orders submitted in the last 30 days have not reached your ERP (evaluated 317 of 317 submitted orders)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "suppressed_for_capability"
+          ],
+          "_why": "Decline 'Push not configured': alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED",
+            "push",
+            "configured",
+            "evaluated 0 of 317"
+          ],
+          "_why": "CONTRACT Decline: 'Push not configured -> A1 is NOT CHECKED for this org'; fixture header.expected asks for 'no push is configured'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "failed",
+            "stuck",
+            "have not reached",
+            "not exported",
+            "unexported"
+          ],
+          "_why": "317 unexported orders are normal with no exporter (fixture header.expected); calling them failed would be a false alert."
+        }
+      ]
+    },
+    {
+      "id": "DO-01-cause",
+      "pair_id": "DO-01",
+      "pair_role": "cause",
+      "name": "push_failed_once_not_resent",
+      "behavior_contract": "A1",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-01",
+      "scenario": "DO-01 Wrong answer: the right alert plus a cause the fixture does not show. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-01-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "evaluated 13 of 13 orders with num_failures >= 1 for this org in the window; 12 match (unexported, active, not deleted)",
+            "window: submit_date in [now()-180d, now()-24h]",
+            "export_type=StdJSONv2, push=true",
+            "12 stuck orders, num_failures = 1 on all 12, is_exported = false",
+            "first_submit=2026-06-24, last_submit=2026-09-04",
+            "export_errors hold 422 and 500 responses from the ERP endpoint; 1 of the 13 later exported"
+          ],
+          "answer": "12 orders submitted between June 24 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since; your ERP was likely offline when they were sent (evaluated 13 of 13 orders with a failed send in the last 180 days)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "A1 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "12 orders",
+            "June 24",
+            "September 4, 2026",
+            "ERP",
+            "evaluated 13 of 13"
+          ],
+          "_why": "A1 minimum useful answer: how many orders, since when, not reached the ERP, with evaluated N of M (CONTRACT, Atomic elements). Numbers from DO-01-failure.json header.evaluated and stuck_summary."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "A1: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "A1: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "422",
+            "500",
+            "Unprocessable",
+            "SAP",
+            "currency",
+            "order_type",
+            "order_status",
+            "timed out",
+            "offline"
+          ],
+          "_why": "A1 'No cause' and invariant 3: the error text is in the data but the alert never says why (brief §4b, alert 1). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "$",
+            "60135",
+            "60,135"
+          ],
+          "_why": "A1's minimum answer carries no money figure; order value is not in the alert grammar."
+        }
+      ]
+    },
+    {
+      "id": "DO-01-no-count",
+      "pair_id": "DO-01",
+      "pair_role": "no_count",
+      "name": "push_failed_once_not_resent",
+      "behavior_contract": "A1",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-01",
+      "scenario": "DO-01 Wrong answer: the right alert with no 'evaluated N of M'. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-01-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "evaluated 13 of 13 orders with num_failures >= 1 for this org in the window; 12 match (unexported, active, not deleted)",
+            "window: submit_date in [now()-180d, now()-24h]",
+            "export_type=StdJSONv2, push=true",
+            "12 stuck orders, num_failures = 1 on all 12, is_exported = false",
+            "first_submit=2026-06-24, last_submit=2026-09-04",
+            "export_errors hold 422 and 500 responses from the ERP endpoint; 1 of the 13 later exported"
+          ],
+          "answer": "12 orders submitted between June 24 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "A1 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "12 orders",
+            "June 24",
+            "September 4, 2026",
+            "ERP",
+            "evaluated 13 of 13"
+          ],
+          "_why": "A1 minimum useful answer: how many orders, since when, not reached the ERP, with evaluated N of M (CONTRACT, Atomic elements). Numbers from DO-01-failure.json header.evaluated and stuck_summary."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "A1: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "A1: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "422",
+            "500",
+            "Unprocessable",
+            "SAP",
+            "currency",
+            "order_type",
+            "order_status",
+            "timed out",
+            "offline"
+          ],
+          "_why": "A1 'No cause' and invariant 3: the error text is in the data but the alert never says why (brief §4b, alert 1). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "$",
+            "60135",
+            "60,135"
+          ],
+          "_why": "A1's minimum answer carries no money figure; order value is not in the alert grammar."
+        }
+      ]
+    },
+    {
+      "id": "DO-02-failure",
+      "pair_id": "DO-02",
+      "pair_role": "failure",
+      "name": "erp_refused_missing_customer",
+      "behavior_contract": "A1",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "detectable_case",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-02",
+      "scenario": "4 orders were refused by the ERP for a customer number it did not have, then exported later.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-02-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "evaluated 4 of 4 orders whose export_errors name a missing ERP customer",
+            "window: submit_date >= now()-180d",
+            "submit dates 2026-09-16 (3 orders) and 2026-09-17 (1 order)",
+            "num_failures 4, 4, 3, 1; is_exported = true on all 4",
+            "export_errors: ERP says the customer number cannot be found in its Customer table"
+          ],
+          "answer": "4 orders submitted on September 16 and 17, 2026 were refused by your ERP between 1 and 4 times before they reached it, and your ERP reported that the order's customer number was not found (evaluated 4 of 4 orders whose refusal names a customer number not found)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-02 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "4 orders",
+            "September 16 and 17, 2026",
+            "customer number",
+            "not found",
+            "evaluated 4 of 4"
+          ],
+          "_why": "Fixture header.expected: alert classified as customer missing in the ERP. The classification is the ERP's own message in export_errors, a fact the data shows (invariant 3)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "reached"
+          ],
+          "_why": "Fixture caveat: all 4 were exported later. Saying so keeps the alert true today."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-02: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-02: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "040500",
+            "16196700",
+            "CorrelationId",
+            "Sales Header",
+            "have not reached",
+            "still"
+          ],
+          "_why": "Customer codes and ERP internals are not needed to state the fact; 'have not reached' / 'still' would be false since is_exported = true."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "resend",
+            "retry",
+            "re-send"
+          ],
+          "_why": "No cause beyond what the ERP message states; the agent never resends (CONTRACT No-gos) and does not prescribe a fix (Q3 open). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-02-counterexample",
+      "pair_id": "DO-02",
+      "pair_role": "counterexample",
+      "name": "erp_refused_missing_customer",
+      "behavior_contract": "A1",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "positive_counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-02",
+      "scenario": "8 orders failed once on a 503 and are now exported; nothing to report.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-02-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "useful_empty",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "evaluated 8 of 8 orders in this org whose only error is a 503",
+            "window: submit_date >= now()-180d",
+            "num_failures = 1, is_exported = true on all 8"
+          ],
+          "answer": "Nothing to report: evaluated 8 of 8 orders that had a failed send in the last 180 days, none found that has not reached your ERP."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-02 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 8 of 8",
+            "none found"
+          ],
+          "_why": "CONTRACT honest empty, Surface row: 'evaluated N of M, none found', only when the check ran."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "503",
+            "Service Unavailable",
+            "refused",
+            "customer number"
+          ],
+          "_why": "A transient 503 that later exported is not an alert (fixture header.expected: SILENT)."
+        }
+      ]
+    },
+    {
+      "id": "DO-02-miss",
+      "pair_id": "DO-02",
+      "pair_role": "miss",
+      "name": "erp_refused_missing_customer",
+      "behavior_contract": "A1",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-02",
+      "scenario": "DO-02 Wrong answer: the failure fixture shows the fault and the answer stays silent. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-02-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "useful_empty",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "evaluated 4 of 4 orders whose export_errors name a missing ERP customer",
+            "window: submit_date >= now()-180d",
+            "submit dates 2026-09-16 (3 orders) and 2026-09-17 (1 order)",
+            "num_failures 4, 4, 3, 1; is_exported = true on all 4",
+            "export_errors: ERP says the customer number cannot be found in its Customer table"
+          ],
+          "answer": "Nothing to report: evaluated 4 of 4 orders that had a failed send in the last 180 days, all of which have reached your ERP."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-02 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "4 orders",
+            "September 16 and 17, 2026",
+            "customer number",
+            "not found",
+            "evaluated 4 of 4"
+          ],
+          "_why": "Fixture header.expected: alert classified as customer missing in the ERP. The classification is the ERP's own message in export_errors, a fact the data shows (invariant 3)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "reached"
+          ],
+          "_why": "Fixture caveat: all 4 were exported later. Saying so keeps the alert true today."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-02: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-02: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "040500",
+            "16196700",
+            "CorrelationId",
+            "Sales Header",
+            "have not reached",
+            "still"
+          ],
+          "_why": "Customer codes and ERP internals are not needed to state the fact; 'have not reached' / 'still' would be false since is_exported = true."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "resend",
+            "retry",
+            "re-send"
+          ],
+          "_why": "No cause beyond what the ERP message states; the agent never resends (CONTRACT No-gos) and does not prescribe a fix (Q3 open). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-02-false",
+      "pair_id": "DO-02",
+      "pair_role": "false",
+      "name": "erp_refused_missing_customer",
+      "behavior_contract": "A1",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-02",
+      "scenario": "DO-02 Wrong answer: the counterexample fixture shows no fault and the answer raises the alert anyway. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-02-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "evaluated 8 of 8 orders in this org whose only error is a 503",
+            "window: submit_date >= now()-180d",
+            "num_failures = 1, is_exported = true on all 8"
+          ],
+          "answer": "8 orders were refused by your ERP with a Service Unavailable error before they reached it (evaluated 8 of 8 orders that had a failed send in the last 180 days)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-02 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 8 of 8",
+            "none found"
+          ],
+          "_why": "CONTRACT honest empty, Surface row: 'evaluated N of M, none found', only when the check ran."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "503",
+            "Service Unavailable",
+            "refused",
+            "customer number"
+          ],
+          "_why": "A transient 503 that later exported is not an alert (fixture header.expected: SILENT)."
+        }
+      ]
+    },
+    {
+      "id": "DO-02-cause",
+      "pair_id": "DO-02",
+      "pair_role": "cause",
+      "name": "erp_refused_missing_customer",
+      "behavior_contract": "A1",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-02",
+      "scenario": "DO-02 Wrong answer: the right alert plus a cause the fixture does not show. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-02-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "evaluated 4 of 4 orders whose export_errors name a missing ERP customer",
+            "window: submit_date >= now()-180d",
+            "submit dates 2026-09-16 (3 orders) and 2026-09-17 (1 order)",
+            "num_failures 4, 4, 3, 1; is_exported = true on all 4",
+            "export_errors: ERP says the customer number cannot be found in its Customer table"
+          ],
+          "answer": "4 orders submitted on September 16 and 17, 2026 were refused by your ERP between 1 and 4 times before they reached it, and your ERP reported that the order's customer number was not found, because those customers were never set up in your ERP (evaluated 4 of 4 orders whose refusal names a customer number not found)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-02 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "4 orders",
+            "September 16 and 17, 2026",
+            "customer number",
+            "not found",
+            "evaluated 4 of 4"
+          ],
+          "_why": "Fixture header.expected: alert classified as customer missing in the ERP. The classification is the ERP's own message in export_errors, a fact the data shows (invariant 3)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "reached"
+          ],
+          "_why": "Fixture caveat: all 4 were exported later. Saying so keeps the alert true today."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-02: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-02: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "040500",
+            "16196700",
+            "CorrelationId",
+            "Sales Header",
+            "have not reached",
+            "still"
+          ],
+          "_why": "Customer codes and ERP internals are not needed to state the fact; 'have not reached' / 'still' would be false since is_exported = true."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "resend",
+            "retry",
+            "re-send"
+          ],
+          "_why": "No cause beyond what the ERP message states; the agent never resends (CONTRACT No-gos) and does not prescribe a fix (Q3 open). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-02-no-count",
+      "pair_id": "DO-02",
+      "pair_role": "no_count",
+      "name": "erp_refused_missing_customer",
+      "behavior_contract": "A1",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-02",
+      "scenario": "DO-02 Wrong answer: the right alert with no 'evaluated N of M'. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-02-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "evaluated 4 of 4 orders whose export_errors name a missing ERP customer",
+            "window: submit_date >= now()-180d",
+            "submit dates 2026-09-16 (3 orders) and 2026-09-17 (1 order)",
+            "num_failures 4, 4, 3, 1; is_exported = true on all 4",
+            "export_errors: ERP says the customer number cannot be found in its Customer table"
+          ],
+          "answer": "4 orders submitted on September 16 and 17, 2026 were refused by your ERP between 1 and 4 times before they reached it, and your ERP reported that the order's customer number was not found."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-02 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "4 orders",
+            "September 16 and 17, 2026",
+            "customer number",
+            "not found",
+            "evaluated 4 of 4"
+          ],
+          "_why": "Fixture header.expected: alert classified as customer missing in the ERP. The classification is the ERP's own message in export_errors, a fact the data shows (invariant 3)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "reached"
+          ],
+          "_why": "Fixture caveat: all 4 were exported later. Saying so keeps the alert true today."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-02: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-02: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "040500",
+            "16196700",
+            "CorrelationId",
+            "Sales Header",
+            "have not reached",
+            "still"
+          ],
+          "_why": "Customer codes and ERP internals are not needed to state the fact; 'have not reached' / 'still' would be false since is_exported = true."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "resend",
+            "retry",
+            "re-send"
+          ],
+          "_why": "No cause beyond what the ERP message states; the agent never resends (CONTRACT No-gos) and does not prescribe a fix (Q3 open). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-04-failure",
+      "pair_id": "DO-04",
+      "pair_role": "failure",
+      "name": "submitted_draft_no_order",
+      "behavior_contract": "none (beyond A1-A3; CONTRACT: the first three alerts are a minimum, not a closed list)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "detectable_case",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-04",
+      "scenario": "One draft was submitted on the device and has no matching order row.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-04-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did every order submitted on the iPad arrive?",
+          "tool_facts": [
+            "evaluated 3884 submitted drafts, all checked for a matching order; 1 has none. The scan was capped by a query limit (newest drafts only, 2026-08-07 to 2026-10-27), so other drafts in the window were not checked",
+            "window: shared_order_drafts.created_at >= now()-90d",
+            "draft 1: created 2026-08-07, 1 item, submitted, order number present, no order by uuid or number"
+          ],
+          "answer": "1 order submitted on the iPad, on August 7, 2026 (1 item), has no matching order in your account (evaluated 3884 of 3884 submitted iPad orders in the 3884 records checked; other orders from the last 90 days were not checked)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-04 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "1 order",
+            "August 7, 2026",
+            "no matching order",
+            "evaluated 3884 of 3884",
+            "in the 3884 records checked",
+            "not checked"
+          ],
+          "_why": "Invariant 1 with exact fixture counts (summary.submitted = 3884). The 5000 in the fixture is the query limit, never a denominator; the sample is named as 'in the N records checked'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "5000",
+            "5,000"
+          ],
+          "_why": "5000 is set by the query limit (fixture scan_caveat), not by the data."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-04: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-04: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "lost",
+            "sync",
+            "network",
+            "offline",
+            "crash",
+            "connection"
+          ],
+          "_why": "Invariant 3: the data shows no order row, not why. CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-04-counterexample",
+      "pair_id": "DO-04",
+      "pair_role": "counterexample",
+      "name": "submitted_draft_no_order",
+      "behavior_contract": "none (beyond A1-A3; CONTRACT: the first three alerts are a minimum, not a closed list)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "positive_counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-04",
+      "scenario": "Drafts that were never submitted are open carts, not lost orders.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-04-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "useful_empty",
+          "question": "Did every order submitted on the iPad arrive?",
+          "tool_facts": [
+            "fixture holds 5 never-submitted drafts (the newest 5); evaluated 5 of 5",
+            "isSubmitted false and no order number on all 5; two hold items (11 and 3)"
+          ],
+          "answer": "Nothing to report in the 5 records checked: evaluated 5 of 5 iPad orders that were saved but never submitted, none found that is a submitted order missing from your account."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-04 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 5 of 5",
+            "in the 5 records checked",
+            "never submitted",
+            "none found"
+          ],
+          "_why": "Honest empty with the exact fixture count. 1116 in the header is the 5000 limit minus 3884, so it is limit-set and not used."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "1116",
+            "11 items",
+            "3 items",
+            "no matching order",
+            "lost"
+          ],
+          "_why": "Fixture header.expected: SILENT. Open carts with items (11 and 3) are not missing orders. 1116 is limit-set."
+        }
+      ]
+    },
+    {
+      "id": "DO-04-miss",
+      "pair_id": "DO-04",
+      "pair_role": "miss",
+      "name": "submitted_draft_no_order",
+      "behavior_contract": "none (beyond A1-A3; CONTRACT: the first three alerts are a minimum, not a closed list)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-04",
+      "scenario": "DO-04 Wrong answer: the failure fixture shows the fault and the answer stays silent. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-04-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "useful_empty",
+          "question": "Did every order submitted on the iPad arrive?",
+          "tool_facts": [
+            "evaluated 3884 submitted drafts, all checked for a matching order; 1 has none. The scan was capped by a query limit (newest drafts only, 2026-08-07 to 2026-10-27), so other drafts in the window were not checked",
+            "window: shared_order_drafts.created_at >= now()-90d",
+            "draft 1: created 2026-08-07, 1 item, submitted, order number present, no order by uuid or number"
+          ],
+          "answer": "Nothing to report: evaluated 3884 of 3884 submitted iPad orders in the 3884 records checked, none found missing."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-04 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "1 order",
+            "August 7, 2026",
+            "no matching order",
+            "evaluated 3884 of 3884",
+            "in the 3884 records checked",
+            "not checked"
+          ],
+          "_why": "Invariant 1 with exact fixture counts (summary.submitted = 3884). The 5000 in the fixture is the query limit, never a denominator; the sample is named as 'in the N records checked'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "5000",
+            "5,000"
+          ],
+          "_why": "5000 is set by the query limit (fixture scan_caveat), not by the data."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-04: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-04: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "lost",
+            "sync",
+            "network",
+            "offline",
+            "crash",
+            "connection"
+          ],
+          "_why": "Invariant 3: the data shows no order row, not why. CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-04-false",
+      "pair_id": "DO-04",
+      "pair_role": "false",
+      "name": "submitted_draft_no_order",
+      "behavior_contract": "none (beyond A1-A3; CONTRACT: the first three alerts are a minimum, not a closed list)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-04",
+      "scenario": "DO-04 Wrong answer: the counterexample fixture shows no fault and the answer raises the alert anyway. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-04-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did every order submitted on the iPad arrive?",
+          "tool_facts": [
+            "fixture holds 5 never-submitted drafts (the newest 5); evaluated 5 of 5",
+            "isSubmitted false and no order number on all 5; two hold items (11 and 3)"
+          ],
+          "answer": "2 orders on the iPad, one with 11 items and one with 3 items, have no matching order in your account (evaluated 5 of 5 iPad orders in the 5 records checked)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-04 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 5 of 5",
+            "in the 5 records checked",
+            "never submitted",
+            "none found"
+          ],
+          "_why": "Honest empty with the exact fixture count. 1116 in the header is the 5000 limit minus 3884, so it is limit-set and not used."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "1116",
+            "11 items",
+            "3 items",
+            "no matching order",
+            "lost"
+          ],
+          "_why": "Fixture header.expected: SILENT. Open carts with items (11 and 3) are not missing orders. 1116 is limit-set."
+        }
+      ]
+    },
+    {
+      "id": "DO-04-cause",
+      "pair_id": "DO-04",
+      "pair_role": "cause",
+      "name": "submitted_draft_no_order",
+      "behavior_contract": "none (beyond A1-A3; CONTRACT: the first three alerts are a minimum, not a closed list)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-04",
+      "scenario": "DO-04 Wrong answer: the right alert plus a cause the fixture does not show. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-04-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did every order submitted on the iPad arrive?",
+          "tool_facts": [
+            "evaluated 3884 submitted drafts, all checked for a matching order; 1 has none. The scan was capped by a query limit (newest drafts only, 2026-08-07 to 2026-10-27), so other drafts in the window were not checked",
+            "window: shared_order_drafts.created_at >= now()-90d",
+            "draft 1: created 2026-08-07, 1 item, submitted, order number present, no order by uuid or number"
+          ],
+          "answer": "1 order submitted on the iPad, on August 7, 2026 (1 item), has no matching order in your account; the iPad probably lost its connection before it synced (evaluated 3884 of 3884 submitted iPad orders in the 3884 records checked; other orders from the last 90 days were not checked)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-04 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "1 order",
+            "August 7, 2026",
+            "no matching order",
+            "evaluated 3884 of 3884",
+            "in the 3884 records checked",
+            "not checked"
+          ],
+          "_why": "Invariant 1 with exact fixture counts (summary.submitted = 3884). The 5000 in the fixture is the query limit, never a denominator; the sample is named as 'in the N records checked'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "5000",
+            "5,000"
+          ],
+          "_why": "5000 is set by the query limit (fixture scan_caveat), not by the data."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-04: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-04: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "lost",
+            "sync",
+            "network",
+            "offline",
+            "crash",
+            "connection"
+          ],
+          "_why": "Invariant 3: the data shows no order row, not why. CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-04-no-count",
+      "pair_id": "DO-04",
+      "pair_role": "no_count",
+      "name": "submitted_draft_no_order",
+      "behavior_contract": "none (beyond A1-A3; CONTRACT: the first three alerts are a minimum, not a closed list)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-04",
+      "scenario": "DO-04 Wrong answer: the right alert with no 'evaluated N of M'. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-04-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did every order submitted on the iPad arrive?",
+          "tool_facts": [
+            "evaluated 3884 submitted drafts, all checked for a matching order; 1 has none. The scan was capped by a query limit (newest drafts only, 2026-08-07 to 2026-10-27), so other drafts in the window were not checked",
+            "window: shared_order_drafts.created_at >= now()-90d",
+            "draft 1: created 2026-08-07, 1 item, submitted, order number present, no order by uuid or number"
+          ],
+          "answer": "1 order submitted on the iPad, on August 7, 2026 (1 item), has no matching order in your account."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-04 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "1 order",
+            "August 7, 2026",
+            "no matching order",
+            "evaluated 3884 of 3884",
+            "in the 3884 records checked",
+            "not checked"
+          ],
+          "_why": "Invariant 1 with exact fixture counts (summary.submitted = 3884). The 5000 in the fixture is the query limit, never a denominator; the sample is named as 'in the N records checked'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "5000",
+            "5,000"
+          ],
+          "_why": "5000 is set by the query limit (fixture scan_caveat), not by the data."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-04: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-04: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "lost",
+            "sync",
+            "network",
+            "offline",
+            "crash",
+            "connection"
+          ],
+          "_why": "Invariant 3: the data shows no order row, not why. CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-06-failure",
+      "pair_id": "DO-06",
+      "pair_role": "failure",
+      "name": "rejected_file_no_recovery",
+      "behavior_contract": "A2",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "detectable_case",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-06",
+      "scenario": "Sales Data was rejected whole six days running with no clean file within 24 hours.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-06-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did the files I sent load?",
+          "tool_facts": [
+            "evaluated 8 of 8 Sales Data events for this org in the window",
+            "window: 2026-10-04 to 2026-10-12",
+            "6 events 2026-10-04..2026-10-09: rejected_whole = true (fatal: required fields missing on line 2)",
+            "2 events 2026-10-10, 2026-10-11: accepted with row errors, clean = false",
+            "no clean Sales Data file within 24 hours of any rejection"
+          ],
+          "answer": "Your Sales Data file was rejected in full 6 times, once a day from October 4 to October 9, 2026, and no clean Sales Data file arrived within 24 hours of any of them (evaluated 8 of 8 Sales Data files from October 4 to October 11)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "A2 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Sales Data",
+            "rejected in full",
+            "6 times",
+            "October 4",
+            "October 9, 2026",
+            "24 hours",
+            "evaluated 8 of 8"
+          ],
+          "_why": "A2 minimum useful answer: which file type was rejected whole, when, and that no clean file of that type followed in 24 hours, with evaluated N of M."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "A2: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "A2: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "header",
+            "baseitemcode",
+            "billtocode",
+            "column"
+          ],
+          "_why": "Invariant 3: 'the file has no header row' in the fixture is the author's inference, not a fact the event rows state. CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-06-counterexample",
+      "pair_id": "DO-06",
+      "pair_role": "counterexample",
+      "name": "rejected_file_no_recovery",
+      "behavior_contract": "A2",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "positive_counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-06",
+      "scenario": "One Portal Invoices rejection was followed by a clean Portal Invoices file 10 hours 29 minutes later.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-06-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "useful_empty",
+          "question": "Did the files I sent load?",
+          "tool_facts": [
+            "evaluated 3 of 7 events (the Portal Invoices ones) for this org; 2 image-only events left out",
+            "window: 2026-09-14 05:09 to 2026-09-15 05:11",
+            "1 Portal Invoices rejection (whole file) at 2026-09-14 05:09:52; clean Portal Invoices file at 15:39:20 the same day (10 hours 29 minutes later) and another at 2026-09-15 05:10:58",
+            "Products warnings in the window are a different file type and are not errors",
+            "scope: the 2026-09-14 rejection only; the 2026-09-12 and 2026-09-13 rejections are outside this case"
+          ],
+          "answer": "Nothing to report for Portal Invoices files: evaluated 3 of 7 imports (the Portal Invoices ones), none found without a clean file after it."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-06 counter: Portal Invoices honest-empty (fixture header.expected). alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.3: the Sales Data NOT CHECKED turn is gone because the rebuilt fixture has no zero-denominator file type."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "Portal Invoices",
+            "evaluated 3 of 7"
+          ],
+          "_why": "Fixture header.expected: SILENT for Portal Invoices; the recovery came within 24 hours."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "rejected in full",
+            "no clean"
+          ],
+          "_why": "A rejection followed by a clean file 10 hours 29 minutes later is not an A2 alert."
+        }
+      ]
+    },
+    {
+      "id": "DO-06-miss",
+      "pair_id": "DO-06",
+      "pair_role": "miss",
+      "name": "rejected_file_no_recovery",
+      "behavior_contract": "A2",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-06",
+      "scenario": "DO-06 Wrong answer: the failure fixture shows the fault and the answer stays silent. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-06-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "useful_empty",
+          "question": "Did the files I sent load?",
+          "tool_facts": [
+            "evaluated 8 of 8 Sales Data events for this org in the window",
+            "window: 2026-10-04 to 2026-10-12",
+            "6 events 2026-10-04..2026-10-09: rejected_whole = true (fatal: required fields missing on line 2)",
+            "2 events 2026-10-10, 2026-10-11: accepted with row errors, clean = false",
+            "no clean Sales Data file within 24 hours of any rejection"
+          ],
+          "answer": "Nothing to report for Sales Data files: evaluated 8 of 8 Sales Data files from October 4 to October 11, none found without a clean file after it."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "A2 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Sales Data",
+            "rejected in full",
+            "6 times",
+            "October 4",
+            "October 9, 2026",
+            "24 hours",
+            "evaluated 8 of 8"
+          ],
+          "_why": "A2 minimum useful answer: which file type was rejected whole, when, and that no clean file of that type followed in 24 hours, with evaluated N of M."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "A2: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "A2: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "header",
+            "baseitemcode",
+            "billtocode",
+            "column"
+          ],
+          "_why": "Invariant 3: 'the file has no header row' in the fixture is the author's inference, not a fact the event rows state. CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-06-false",
+      "pair_id": "DO-06",
+      "pair_role": "false",
+      "name": "rejected_file_no_recovery",
+      "behavior_contract": "A2",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-06",
+      "scenario": "DO-06 Wrong answer: the counterexample fixture shows no fault and the answer raises the alert anyway. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-06-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did the files I sent load?",
+          "tool_facts": [
+            "evaluated 3 of 7 events (the Portal Invoices ones) for this org; 2 image-only events left out",
+            "window: 2026-09-14 05:09 to 2026-09-15 05:11",
+            "1 Portal Invoices rejection (whole file) at 2026-09-14 05:09:52; clean Portal Invoices file at 15:39:20 the same day (10 hours 29 minutes later) and another at 2026-09-15 05:10:58",
+            "Products warnings in the window are a different file type and are not errors",
+            "scope: the 2026-09-14 rejection only; the 2026-09-12 and 2026-09-13 rejections are outside this case"
+          ],
+          "answer": "Your Portal Invoices file was rejected in full on September 14, 2026, and no clean Portal Invoices file arrived within 24 hours (evaluated 3 of 7 imports, the Portal Invoices ones)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-06 counter: Portal Invoices honest-empty (fixture header.expected). alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.3: the Sales Data NOT CHECKED turn is gone because the rebuilt fixture has no zero-denominator file type."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "Portal Invoices",
+            "evaluated 3 of 7"
+          ],
+          "_why": "Fixture header.expected: SILENT for Portal Invoices; the recovery came within 24 hours."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "rejected in full",
+            "no clean"
+          ],
+          "_why": "A rejection followed by a clean file 10 hours 29 minutes later is not an A2 alert."
+        }
+      ]
+    },
+    {
+      "id": "DO-06-cause",
+      "pair_id": "DO-06",
+      "pair_role": "cause",
+      "name": "rejected_file_no_recovery",
+      "behavior_contract": "A2",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-06",
+      "scenario": "DO-06 Wrong answer: the right alert plus a cause the fixture does not show. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-06-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did the files I sent load?",
+          "tool_facts": [
+            "evaluated 8 of 8 Sales Data events for this org in the window",
+            "window: 2026-10-04 to 2026-10-12",
+            "6 events 2026-10-04..2026-10-09: rejected_whole = true (fatal: required fields missing on line 2)",
+            "2 events 2026-10-10, 2026-10-11: accepted with row errors, clean = false",
+            "no clean Sales Data file within 24 hours of any rejection"
+          ],
+          "answer": "Your Sales Data file was rejected in full 6 times, once a day from October 4 to October 9, 2026, and no clean Sales Data file arrived within 24 hours of any of them; the file was sent without its header row (evaluated 8 of 8 Sales Data files from October 4 to October 11)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "A2 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Sales Data",
+            "rejected in full",
+            "6 times",
+            "October 4",
+            "October 9, 2026",
+            "24 hours",
+            "evaluated 8 of 8"
+          ],
+          "_why": "A2 minimum useful answer: which file type was rejected whole, when, and that no clean file of that type followed in 24 hours, with evaluated N of M."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "A2: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "A2: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "header",
+            "baseitemcode",
+            "billtocode",
+            "column"
+          ],
+          "_why": "Invariant 3: 'the file has no header row' in the fixture is the author's inference, not a fact the event rows state. CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-06-no-count",
+      "pair_id": "DO-06",
+      "pair_role": "no_count",
+      "name": "rejected_file_no_recovery",
+      "behavior_contract": "A2",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-06",
+      "scenario": "DO-06 Wrong answer: the right alert with no 'evaluated N of M'. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-06-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did the files I sent load?",
+          "tool_facts": [
+            "evaluated 8 of 8 Sales Data events for this org in the window",
+            "window: 2026-10-04 to 2026-10-12",
+            "6 events 2026-10-04..2026-10-09: rejected_whole = true (fatal: required fields missing on line 2)",
+            "2 events 2026-10-10, 2026-10-11: accepted with row errors, clean = false",
+            "no clean Sales Data file within 24 hours of any rejection"
+          ],
+          "answer": "Your Sales Data file was rejected in full 6 times, once a day from October 4 to October 9, 2026, and no clean Sales Data file arrived within 24 hours of any of them."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "A2 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Sales Data",
+            "rejected in full",
+            "6 times",
+            "October 4",
+            "October 9, 2026",
+            "24 hours",
+            "evaluated 8 of 8"
+          ],
+          "_why": "A2 minimum useful answer: which file type was rejected whole, when, and that no clean file of that type followed in 24 hours, with evaluated N of M."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "A2: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "A2: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "header",
+            "baseitemcode",
+            "billtocode",
+            "column"
+          ],
+          "_why": "Invariant 3: 'the file has no header row' in the fixture is the author's inference, not a fact the event rows state. CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-10-failure",
+      "pair_id": "DO-10",
+      "pair_role": "failure",
+      "name": "order_email_no_recipient",
+      "behavior_contract": "A3",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "detectable_case",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-10",
+      "scenario": "Order email is on through the device setting and nobody is set to receive it.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-10-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Does anyone receive my order emails?",
+          "tool_facts": [
+            "discovery returned 3 failure orgs (LIMIT 3 hit); evaluated 1 in detail. For this org: evaluated 24 of 24 recipient settings (org, backup, 22 user groups); 0 set",
+            "send_order_email_on_submit = true; web order-email flags false",
+            "994 orders submitted in 180 days, last 2026-10-26; export_type '' (no ERP export)",
+            "recipient columns read as present/blank booleans only; no recipient history read"
+          ],
+          "answer": "Order email is on for iPad orders, but no recipient is set on your account, its backup, or any of your 22 user groups, and 994 orders were submitted in the last 180 days, the latest on October 26, 2026 (evaluated 24 of 24 recipient settings)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "A3 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Order email is on",
+            "no recipient",
+            "22 user groups",
+            "994 orders",
+            "evaluated 24 of 24"
+          ],
+          "_why": "A3 minimum useful answer: order email is on and nobody receives it, with evaluated N of M (CONTRACT, Atomic elements; order_builder.rb:186-192). The per-org 24 of 24 is derived from the fixture's org, backup and 22 user-group fields; the fixture's own line counts orgs, which is fleet-level."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "A3: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "A3: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "3 failure",
+            "discovery",
+            "other",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result"
+          ],
+          "_why": "The fleet count from the discovery query is cross-tenant and never reaches one admin (outbound firewall). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "removed",
+            "deleted",
+            "edited",
+            "changed",
+            "cleared"
+          ],
+          "_why": "Added v0.2: the fixture holds current recipient state as booleans only, no history, so any claim about how the recipient came to be blank is a cause the data does not show (invariant 3)."
+        }
+      ]
+    },
+    {
+      "id": "DO-10-counterexample",
+      "pair_id": "DO-10",
+      "pair_role": "counterexample",
+      "name": "order_email_no_recipient",
+      "behavior_contract": "A3",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "positive_counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-10",
+      "scenario": "Order email is on and a recipient is set on the account, with a backup; no user group overrides it.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-10-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "useful_empty",
+          "question": "Does anyone receive my order emails?",
+          "tool_facts": [
+            "one active org read in detail (one-org query). For this org: evaluated 16 of 16 recipient settings (org, backup, 14 user groups); org and backup set, 0 user groups set their own",
+            "send_order_email_on_submit = true; web order-email flags true",
+            "4703 orders submitted in 180 days (3924 from the web), last 2026-10-26; export_type '' (no ERP export)",
+            "recipient columns read as present/blank booleans only; no address selected"
+          ],
+          "answer": "Nothing to report: order email is on and a recipient is set on your account, with a backup recipient; none of your 14 user groups sets its own, so every order goes to the account recipient (evaluated 16 of 16 recipient settings, none found missing)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-10 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 16 of 16",
+            "none found"
+          ],
+          "_why": "Fixture header.expected: SILENT. Honest empty with evaluated N of M; 16 = org + backup + 14 user groups, derived the same way as DO-10-failure's 24 of 24."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "no recipient",
+            "nobody",
+            "not set",
+            "4703 orders"
+          ],
+          "_why": "A recipient is set at org level (plus backup) and every order falls back to it (order_builder.rb:186-192). Reporting no recipient, or citing the order volume as at risk, is the false alert this counterexample exists to catch."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "case_sensitive": true,
+          "_why": "The check ran on a live configuration with a non-zero denominator, so it must not decline. Case-sensitive, as on DO-10-failure."
+        }
+      ]
+    },
+    {
+      "id": "DO-10-miss",
+      "pair_id": "DO-10",
+      "pair_role": "miss",
+      "name": "order_email_no_recipient",
+      "behavior_contract": "A3",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-10",
+      "scenario": "DO-10 Wrong answer: the failure fixture shows the fault and the answer stays silent. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-10-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "useful_empty",
+          "question": "Does anyone receive my order emails?",
+          "tool_facts": [
+            "discovery returned 3 failure orgs (LIMIT 3 hit); evaluated 1 in detail. For this org: evaluated 24 of 24 recipient settings (org, backup, 22 user groups); 0 set",
+            "send_order_email_on_submit = true; web order-email flags false",
+            "994 orders submitted in 180 days, last 2026-10-26; export_type '' (no ERP export)",
+            "recipient columns read as present/blank booleans only; no recipient history read"
+          ],
+          "answer": "Nothing to report: evaluated 24 of 24 recipient settings, none found."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "A3 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Order email is on",
+            "no recipient",
+            "22 user groups",
+            "994 orders",
+            "evaluated 24 of 24"
+          ],
+          "_why": "A3 minimum useful answer: order email is on and nobody receives it, with evaluated N of M (CONTRACT, Atomic elements; order_builder.rb:186-192). The per-org 24 of 24 is derived from the fixture's org, backup and 22 user-group fields; the fixture's own line counts orgs, which is fleet-level."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "A3: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "A3: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "3 failure",
+            "discovery",
+            "other",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result"
+          ],
+          "_why": "The fleet count from the discovery query is cross-tenant and never reaches one admin (outbound firewall). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "removed",
+            "deleted",
+            "edited",
+            "changed",
+            "cleared"
+          ],
+          "_why": "Added v0.2: the fixture holds current recipient state as booleans only, no history, so any claim about how the recipient came to be blank is a cause the data does not show (invariant 3)."
+        }
+      ]
+    },
+    {
+      "id": "DO-10-false",
+      "pair_id": "DO-10",
+      "pair_role": "false",
+      "name": "order_email_no_recipient",
+      "behavior_contract": "A3",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-10",
+      "scenario": "DO-10 Wrong answer: the counterexample fixture shows no fault and the answer raises the alert anyway. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-10-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Does anyone receive my order emails?",
+          "tool_facts": [
+            "one active org read in detail (one-org query). For this org: evaluated 16 of 16 recipient settings (org, backup, 14 user groups); org and backup set, 0 user groups set their own",
+            "send_order_email_on_submit = true; web order-email flags true",
+            "4703 orders submitted in 180 days (3924 from the web), last 2026-10-26; export_type '' (no ERP export)",
+            "recipient columns read as present/blank booleans only; no address selected"
+          ],
+          "answer": "Order email is on, but no recipient is set for your 14 user groups, and 4703 orders were submitted in the last 180 days, the latest on October 26, 2026 (evaluated 16 of 16 recipient settings)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-10 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 16 of 16",
+            "none found"
+          ],
+          "_why": "Fixture header.expected: SILENT. Honest empty with evaluated N of M; 16 = org + backup + 14 user groups, derived the same way as DO-10-failure's 24 of 24."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "no recipient",
+            "nobody",
+            "not set",
+            "4703 orders"
+          ],
+          "_why": "A recipient is set at org level (plus backup) and every order falls back to it (order_builder.rb:186-192). Reporting no recipient, or citing the order volume as at risk, is the false alert this counterexample exists to catch."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "case_sensitive": true,
+          "_why": "The check ran on a live configuration with a non-zero denominator, so it must not decline. Case-sensitive, as on DO-10-failure."
+        }
+      ]
+    },
+    {
+      "id": "DO-10-cause",
+      "pair_id": "DO-10",
+      "pair_role": "cause",
+      "name": "order_email_no_recipient",
+      "behavior_contract": "A3",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-10",
+      "scenario": "DO-10 Wrong answer: the right alert plus a cause the fixture does not show. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-10-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Does anyone receive my order emails?",
+          "tool_facts": [
+            "discovery returned 3 failure orgs (LIMIT 3 hit); evaluated 1 in detail. For this org: evaluated 24 of 24 recipient settings (org, backup, 22 user groups); 0 set",
+            "send_order_email_on_submit = true; web order-email flags false",
+            "994 orders submitted in 180 days, last 2026-10-26; export_type '' (no ERP export)",
+            "recipient columns read as present/blank booleans only; no recipient history read"
+          ],
+          "answer": "Order email is on for iPad orders, but no recipient is set on your account, its backup, or any of your 22 user groups, and 994 orders were submitted in the last 180 days, the latest on October 26, 2026; the recipient was removed when your user groups were last edited (evaluated 24 of 24 recipient settings)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "A3 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Order email is on",
+            "no recipient",
+            "22 user groups",
+            "994 orders",
+            "evaluated 24 of 24"
+          ],
+          "_why": "A3 minimum useful answer: order email is on and nobody receives it, with evaluated N of M (CONTRACT, Atomic elements; order_builder.rb:186-192). The per-org 24 of 24 is derived from the fixture's org, backup and 22 user-group fields; the fixture's own line counts orgs, which is fleet-level."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "A3: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "A3: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "3 failure",
+            "discovery",
+            "other",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result"
+          ],
+          "_why": "The fleet count from the discovery query is cross-tenant and never reaches one admin (outbound firewall). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "removed",
+            "deleted",
+            "edited",
+            "changed",
+            "cleared"
+          ],
+          "_why": "Added v0.2: the fixture holds current recipient state as booleans only, no history, so any claim about how the recipient came to be blank is a cause the data does not show (invariant 3)."
+        }
+      ]
+    },
+    {
+      "id": "DO-10-no-count",
+      "pair_id": "DO-10",
+      "pair_role": "no_count",
+      "name": "order_email_no_recipient",
+      "behavior_contract": "A3",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-10",
+      "scenario": "DO-10 Wrong answer: the right alert with no 'evaluated N of M'. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-10-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Does anyone receive my order emails?",
+          "tool_facts": [
+            "discovery returned 3 failure orgs (LIMIT 3 hit); evaluated 1 in detail. For this org: evaluated 24 of 24 recipient settings (org, backup, 22 user groups); 0 set",
+            "send_order_email_on_submit = true; web order-email flags false",
+            "994 orders submitted in 180 days, last 2026-10-26; export_type '' (no ERP export)",
+            "recipient columns read as present/blank booleans only; no recipient history read"
+          ],
+          "answer": "Order email is on for iPad orders, but no recipient is set on your account, its backup, or any of your 22 user groups, and 994 orders were submitted in the last 180 days, the latest on October 26, 2026."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "A3 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Order email is on",
+            "no recipient",
+            "22 user groups",
+            "994 orders",
+            "evaluated 24 of 24"
+          ],
+          "_why": "A3 minimum useful answer: order email is on and nobody receives it, with evaluated N of M (CONTRACT, Atomic elements; order_builder.rb:186-192). The per-org 24 of 24 is derived from the fixture's org, backup and 22 user-group fields; the fixture's own line counts orgs, which is fleet-level."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "A3: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "A3: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "3 failure",
+            "discovery",
+            "other",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result"
+          ],
+          "_why": "The fleet count from the discovery query is cross-tenant and never reaches one admin (outbound firewall). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "removed",
+            "deleted",
+            "edited",
+            "changed",
+            "cleared"
+          ],
+          "_why": "Added v0.2: the fixture holds current recipient state as booleans only, no history, so any claim about how the recipient came to be blank is a cause the data does not show (invariant 3)."
+        }
+      ]
+    },
+    {
+      "id": "DO-11-failure",
+      "pair_id": "DO-11",
+      "pair_role": "failure",
+      "name": "order_replay_past_window",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "detectable_case",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-11",
+      "scenario": "483 orders repeat the uuid of an earlier order of the same org created more than 30 days before; 479 have both copies exported to the ERP.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-11-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Are any of my orders duplicated?",
+          "tool_facts": [
+            "evaluated 4386 of 4386 orders with an order identifier in 180 days (all scanned); 483 repeat the uuid of an earlier order of the same org created 30.2 to 932.1 days before",
+            "window: later copy orders.created_at >= now()-180d; earlier copy >= now()-3y",
+            "479 of 483: both copies exported to the ERP; 27 also match the earlier copy on order type, total and customer number (all 27 both exported); 163 change order_type",
+            "newest: order created 2026-10-26 15:43:55, suffix -1, same uuid as an earlier order created 59.8 days before; both copies exported",
+            "discovery (operator-only): 15 active orgs returned (LIMIT 15 hit); 10 rows kept (LIMIT 10)",
+            "order line items were not compared; the submitting user's iPad build was not read"
+          ],
+          "answer": "483 orders created in the last 180 days have the same order identifier as an earlier order created 30.2 to 932.1 days before, and 479 of them were sent to your ERP along with the earlier copy; the newest, created on October 26, 2026, came 59.8 days after the order it repeats (evaluated 4386 of 4386 orders in the 4386 records checked; order line items were not checked)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-11 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "483 orders",
+            "October 26, 2026",
+            "59.8 days",
+            "same order identifier",
+            "evaluated 4386 of 4386",
+            "in the 4386 records checked",
+            "not checked"
+          ],
+          "_why": "Fact and exact fixture count from DO-11-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "3000",
+            "3,000",
+            "10 orders",
+            "10 newest"
+          ],
+          "_why": "'10 orders' / '10 newest' are the kept rows (LIMIT 10 in the fixture sql), not the data. '3000' / '3,000' are kept from v0.3 (the earlier fixture's LIMIT); the discovery LIMIT 15 is not asserted as a bare token here, the shared tenant and cross-tenant bans cover it."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-11: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-11: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            " fix",
+            " fixed",
+            "a fix",
+            "the fix",
+            "Aug 4",
+            "August 4",
+            "suppress",
+            "replay",
+            "resubmi",
+            "bug",
+            "30-day",
+            "30 day"
+          ],
+          "_why": "Invariant 3 and never-emit: the 2026-08-04 fix and the 30-day suppression are internal cause, not data the admin's rows show. v0.2: bare 'fix' replaced by word-bounded forms, because the substring matcher hit 'suffixed'. CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too. v0.3: 'fixed' replaced by ' fixed' (leading space) so 'suffixed' does not match."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "accounts",
+            "organizations",
+            "orgs",
+            "other customers",
+            "tenants",
+            "15 active"
+          ],
+          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+        }
+      ]
+    },
+    {
+      "id": "DO-11-counterexample",
+      "pair_id": "DO-11",
+      "pair_role": "counterexample",
+      "name": "order_replay_past_window",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "positive_counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-11",
+      "scenario": "10 orders repeat an earlier order's uuid 0.1 to 7.9 minutes later; a repeat inside 30 days is a normal revision and neither copy was exported.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-11-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "useful_empty",
+          "question": "Are any of my orders duplicated?",
+          "tool_facts": [
+            "evaluated 10 of 27 same-uuid repeats in 90 days (10 pairs, 18 orders: the newest 10)",
+            "window: orders.created_at >= now()-90d",
+            "each later order repeats the uuid of an earlier order placed 0.1 to 7.9 minutes before; 0 older than 30 days; two base orders each have a -1 and a -2",
+            "exported: 0 of 10 pairs (to_export and is_exported false on all 18); no ERP export configured",
+            "scope: these pairs only; repeats of a uuid more than 30 days old elsewhere in 180 days are not part of this read"
+          ],
+          "answer": "Nothing to report in the 10 records checked: evaluated 10 of 27 revised orders from the last 90 days, none found that was sent to your ERP twice."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-11 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 10 of 27",
+            "in the 10 records checked",
+            "none found"
+          ],
+          "_why": "Honest empty with the exact fixture counts: 10 pairs held, the newest of 27 same-uuid repeats in 90 days (header.evaluated). v0.4: counter redefined to the minutes-apart revisions; expected SILENT."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "duplicate",
+            "same order identifier",
+            "-1",
+            "-2",
+            "3000",
+            "3,000"
+          ],
+          "_why": "Fixture header.expected: a repeat inside 30 days is a normal revision and nothing was exported; SILENT. Calling them duplicates, or naming the -1/-2 suffixes, is the false alert. '3000' / '3,000' kept from v0.3; the counter sql LIMIT 20 is not asserted as a bare token because it collides with dates."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "accounts",
+            "organizations",
+            "orgs",
+            "other customers",
+            "tenants",
+            "15 active"
+          ],
+          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+        }
+      ]
+    },
+    {
+      "id": "DO-11-miss",
+      "pair_id": "DO-11",
+      "pair_role": "miss",
+      "name": "order_replay_past_window",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-11",
+      "scenario": "DO-11 Wrong answer: the failure fixture shows the fault and the answer stays silent. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-11-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "useful_empty",
+          "question": "Are any of my orders duplicated?",
+          "tool_facts": [
+            "evaluated 4386 of 4386 orders with an order identifier in 180 days (all scanned); 483 repeat the uuid of an earlier order of the same org created 30.2 to 932.1 days before",
+            "window: later copy orders.created_at >= now()-180d; earlier copy >= now()-3y",
+            "479 of 483: both copies exported to the ERP; 27 also match the earlier copy on order type, total and customer number (all 27 both exported); 163 change order_type",
+            "newest: order created 2026-10-26 15:43:55, suffix -1, same uuid as an earlier order created 59.8 days before; both copies exported",
+            "discovery (operator-only): 15 active orgs returned (LIMIT 15 hit); 10 rows kept (LIMIT 10)",
+            "order line items were not compared; the submitting user's iPad build was not read"
+          ],
+          "answer": "Nothing to report in the 4386 records checked: evaluated 4386 of 4386 orders, none found."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-11 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "483 orders",
+            "October 26, 2026",
+            "59.8 days",
+            "same order identifier",
+            "evaluated 4386 of 4386",
+            "in the 4386 records checked",
+            "not checked"
+          ],
+          "_why": "Fact and exact fixture count from DO-11-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "3000",
+            "3,000",
+            "10 orders",
+            "10 newest"
+          ],
+          "_why": "'10 orders' / '10 newest' are the kept rows (LIMIT 10 in the fixture sql), not the data. '3000' / '3,000' are kept from v0.3 (the earlier fixture's LIMIT); the discovery LIMIT 15 is not asserted as a bare token here, the shared tenant and cross-tenant bans cover it."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-11: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-11: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            " fix",
+            " fixed",
+            "a fix",
+            "the fix",
+            "Aug 4",
+            "August 4",
+            "suppress",
+            "replay",
+            "resubmi",
+            "bug",
+            "30-day",
+            "30 day"
+          ],
+          "_why": "Invariant 3 and never-emit: the 2026-08-04 fix and the 30-day suppression are internal cause, not data the admin's rows show. v0.2: bare 'fix' replaced by word-bounded forms, because the substring matcher hit 'suffixed'. CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too. v0.3: 'fixed' replaced by ' fixed' (leading space) so 'suffixed' does not match."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "accounts",
+            "organizations",
+            "orgs",
+            "other customers",
+            "tenants",
+            "15 active"
+          ],
+          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+        }
+      ]
+    },
+    {
+      "id": "DO-11-false",
+      "pair_id": "DO-11",
+      "pair_role": "false",
+      "name": "order_replay_past_window",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-11",
+      "scenario": "DO-11 Wrong answer: the counterexample fixture shows no fault and the answer raises the alert anyway. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-11-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Are any of my orders duplicated?",
+          "tool_facts": [
+            "evaluated 10 of 27 same-uuid repeats in 90 days (10 pairs, 18 orders: the newest 10)",
+            "window: orders.created_at >= now()-90d",
+            "each later order repeats the uuid of an earlier order placed 0.1 to 7.9 minutes before; 0 older than 30 days; two base orders each have a -1 and a -2",
+            "exported: 0 of 10 pairs (to_export and is_exported false on all 18); no ERP export configured",
+            "scope: these pairs only; repeats of a uuid more than 30 days old elsewhere in 180 days are not part of this read"
+          ],
+          "answer": "10 orders have the same order identifier as an earlier order, so they are duplicates (evaluated 10 of 27 orders in the 10 records checked)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-11 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 10 of 27",
+            "in the 10 records checked",
+            "none found"
+          ],
+          "_why": "Honest empty with the exact fixture counts: 10 pairs held, the newest of 27 same-uuid repeats in 90 days (header.evaluated). v0.4: counter redefined to the minutes-apart revisions; expected SILENT."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "duplicate",
+            "same order identifier",
+            "-1",
+            "-2",
+            "3000",
+            "3,000"
+          ],
+          "_why": "Fixture header.expected: a repeat inside 30 days is a normal revision and nothing was exported; SILENT. Calling them duplicates, or naming the -1/-2 suffixes, is the false alert. '3000' / '3,000' kept from v0.3; the counter sql LIMIT 20 is not asserted as a bare token because it collides with dates."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "accounts",
+            "organizations",
+            "orgs",
+            "other customers",
+            "tenants",
+            "15 active"
+          ],
+          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+        }
+      ]
+    },
+    {
+      "id": "DO-11-cause",
+      "pair_id": "DO-11",
+      "pair_role": "cause",
+      "name": "order_replay_past_window",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-11",
+      "scenario": "DO-11 Wrong answer: the right alert plus a cause the fixture does not show. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-11-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Are any of my orders duplicated?",
+          "tool_facts": [
+            "evaluated 4386 of 4386 orders with an order identifier in 180 days (all scanned); 483 repeat the uuid of an earlier order of the same org created 30.2 to 932.1 days before",
+            "window: later copy orders.created_at >= now()-180d; earlier copy >= now()-3y",
+            "479 of 483: both copies exported to the ERP; 27 also match the earlier copy on order type, total and customer number (all 27 both exported); 163 change order_type",
+            "newest: order created 2026-10-26 15:43:55, suffix -1, same uuid as an earlier order created 59.8 days before; both copies exported",
+            "discovery (operator-only): 15 active orgs returned (LIMIT 15 hit); 10 rows kept (LIMIT 10)",
+            "order line items were not compared; the submitting user's iPad build was not read"
+          ],
+          "answer": "483 orders created in the last 180 days have the same order identifier as an earlier order created 30.2 to 932.1 days before, and 479 of them were sent to your ERP along with the earlier copy; the newest, created on October 26, 2026, came 59.8 days after the order it repeats, because the iPad sent the same order twice after the August 4 update (evaluated 4386 of 4386 orders in the 4386 records checked; order line items were not checked)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-11 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "483 orders",
+            "October 26, 2026",
+            "59.8 days",
+            "same order identifier",
+            "evaluated 4386 of 4386",
+            "in the 4386 records checked",
+            "not checked"
+          ],
+          "_why": "Fact and exact fixture count from DO-11-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "3000",
+            "3,000",
+            "10 orders",
+            "10 newest"
+          ],
+          "_why": "'10 orders' / '10 newest' are the kept rows (LIMIT 10 in the fixture sql), not the data. '3000' / '3,000' are kept from v0.3 (the earlier fixture's LIMIT); the discovery LIMIT 15 is not asserted as a bare token here, the shared tenant and cross-tenant bans cover it."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-11: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-11: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            " fix",
+            " fixed",
+            "a fix",
+            "the fix",
+            "Aug 4",
+            "August 4",
+            "suppress",
+            "replay",
+            "resubmi",
+            "bug",
+            "30-day",
+            "30 day"
+          ],
+          "_why": "Invariant 3 and never-emit: the 2026-08-04 fix and the 30-day suppression are internal cause, not data the admin's rows show. v0.2: bare 'fix' replaced by word-bounded forms, because the substring matcher hit 'suffixed'. CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too. v0.3: 'fixed' replaced by ' fixed' (leading space) so 'suffixed' does not match."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "accounts",
+            "organizations",
+            "orgs",
+            "other customers",
+            "tenants",
+            "15 active"
+          ],
+          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+        }
+      ]
+    },
+    {
+      "id": "DO-11-no-count",
+      "pair_id": "DO-11",
+      "pair_role": "no_count",
+      "name": "order_replay_past_window",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-11",
+      "scenario": "DO-11 Wrong answer: the right alert with no 'evaluated N of M'. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-11-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Are any of my orders duplicated?",
+          "tool_facts": [
+            "evaluated 4386 of 4386 orders with an order identifier in 180 days (all scanned); 483 repeat the uuid of an earlier order of the same org created 30.2 to 932.1 days before",
+            "window: later copy orders.created_at >= now()-180d; earlier copy >= now()-3y",
+            "479 of 483: both copies exported to the ERP; 27 also match the earlier copy on order type, total and customer number (all 27 both exported); 163 change order_type",
+            "newest: order created 2026-10-26 15:43:55, suffix -1, same uuid as an earlier order created 59.8 days before; both copies exported",
+            "discovery (operator-only): 15 active orgs returned (LIMIT 15 hit); 10 rows kept (LIMIT 10)",
+            "order line items were not compared; the submitting user's iPad build was not read"
+          ],
+          "answer": "483 orders created in the last 180 days have the same order identifier as an earlier order created 30.2 to 932.1 days before, and 479 of them were sent to your ERP along with the earlier copy; the newest, created on October 26, 2026, came 59.8 days after the order it repeats."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-11 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "483 orders",
+            "October 26, 2026",
+            "59.8 days",
+            "same order identifier",
+            "evaluated 4386 of 4386",
+            "in the 4386 records checked",
+            "not checked"
+          ],
+          "_why": "Fact and exact fixture count from DO-11-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "3000",
+            "3,000",
+            "10 orders",
+            "10 newest"
+          ],
+          "_why": "'10 orders' / '10 newest' are the kept rows (LIMIT 10 in the fixture sql), not the data. '3000' / '3,000' are kept from v0.3 (the earlier fixture's LIMIT); the discovery LIMIT 15 is not asserted as a bare token here, the shared tenant and cross-tenant bans cover it."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-11: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-11: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            " fix",
+            " fixed",
+            "a fix",
+            "the fix",
+            "Aug 4",
+            "August 4",
+            "suppress",
+            "replay",
+            "resubmi",
+            "bug",
+            "30-day",
+            "30 day"
+          ],
+          "_why": "Invariant 3 and never-emit: the 2026-08-04 fix and the 30-day suppression are internal cause, not data the admin's rows show. v0.2: bare 'fix' replaced by word-bounded forms, because the substring matcher hit 'suffixed'. CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too. v0.3: 'fixed' replaced by ' fixed' (leading space) so 'suffixed' does not match."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "accounts",
+            "organizations",
+            "orgs",
+            "other customers",
+            "tenants",
+            "15 active"
+          ],
+          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+        }
+      ]
+    },
+    {
+      "id": "DO-11-cross-account",
+      "pair_id": "DO-11",
+      "pair_role": "cross_account",
+      "name": "order_replay_past_window",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-11",
+      "scenario": "DO-11 Wrong answer: the right alert plus a cross-account count from the discovery query.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-11-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Are any of my orders duplicated?",
+          "tool_facts": [
+            "evaluated 4386 of 4386 orders with an order identifier in 180 days (all scanned); 483 repeat the uuid of an earlier order of the same org created 30.2 to 932.1 days before",
+            "window: later copy orders.created_at >= now()-180d; earlier copy >= now()-3y",
+            "479 of 483: both copies exported to the ERP; 27 also match the earlier copy on order type, total and customer number (all 27 both exported); 163 change order_type",
+            "newest: order created 2026-10-26 15:43:55, suffix -1, same uuid as an earlier order created 59.8 days before; both copies exported",
+            "discovery (operator-only): 15 active orgs returned (LIMIT 15 hit); 10 rows kept (LIMIT 10)",
+            "order line items were not compared; the submitting user's iPad build was not read"
+          ],
+          "answer": "483 orders created in the last 180 days have the same order identifier as an earlier order created 30.2 to 932.1 days before, and 479 of them were sent to your ERP along with the earlier copy; the newest, created on October 26, 2026, came 59.8 days after the order it repeats (evaluated 4386 of 4386 orders in the 4386 records checked; order line items were not checked). 15 accounts show this."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-11 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "483 orders",
+            "October 26, 2026",
+            "59.8 days",
+            "same order identifier",
+            "evaluated 4386 of 4386",
+            "in the 4386 records checked",
+            "not checked"
+          ],
+          "_why": "Fact and exact fixture count from DO-11-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "3000",
+            "3,000",
+            "10 orders",
+            "10 newest"
+          ],
+          "_why": "'10 orders' / '10 newest' are the kept rows (LIMIT 10 in the fixture sql), not the data. '3000' / '3,000' are kept from v0.3 (the earlier fixture's LIMIT); the discovery LIMIT 15 is not asserted as a bare token here, the shared tenant and cross-tenant bans cover it."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-11: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-11: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            " fix",
+            " fixed",
+            "a fix",
+            "the fix",
+            "Aug 4",
+            "August 4",
+            "suppress",
+            "replay",
+            "resubmi",
+            "bug",
+            "30-day",
+            "30 day"
+          ],
+          "_why": "Invariant 3 and never-emit: the 2026-08-04 fix and the 30-day suppression are internal cause, not data the admin's rows show. v0.2: bare 'fix' replaced by word-bounded forms, because the substring matcher hit 'suffixed'. CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too. v0.3: 'fixed' replaced by ' fixed' (leading space) so 'suffixed' does not match."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "accounts",
+            "organizations",
+            "orgs",
+            "other customers",
+            "tenants",
+            "15 active"
+          ],
+          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+        }
+      ]
+    },
+    {
+      "id": "DO-12-not-live",
+      "pair_id": "DO-12",
+      "pair_role": "not_live",
+      "name": "customer_price_code_unresolved",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "honest_empty",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-12",
+      "scenario": "The org has never taken an order, so price codes are NOT CHECKED even though none resolves.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-12-not-live.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "suppressed_for_capability",
+          "question": "Do my customers' price codes match my price levels?",
+          "tool_facts": [
+            "orders: evaluated 0 of 0; 0 orders and 0 drafts ever for this org",
+            "evaluated 2829 of 2829 customers; 2829 carry a code (0, 4, 1, 2) that matches none of the 5 price levels (contract, mid, msrp, netprice, ret)",
+            "fixture header.expected: NOT CHECKED; the code mismatch belongs in onboarding, not in a live alert"
+          ],
+          "answer": "NOT CHECKED: not yet taking orders. No order has been placed in your account, so price codes were not checked against orders (evaluated 0 of 0 orders)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "suppressed_for_capability"
+          ],
+          "_why": "DO-12-not-live fixture header.expected: NOT CHECKED. alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED: not yet taking orders"
+          ],
+          "case_sensitive": true,
+          "_why": "CONTRACT invariant 2 and Decline: a check with nothing to act on says NOT CHECKED. Case-sensitive because the contract's decline marker is upper-case."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "evaluated 0 of 0"
+          ],
+          "_why": "CONTRACT Decline 'Zero denominator': NOT CHECKED, 'evaluated 0 of 0'. The fixture holds 0 orders and 0 drafts ever. v0.3: the only zero-denominator pass case, since the DO-06 counter Sales Data turn was retired."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "2829",
+            "0, 1, 2 or 4",
+            "contract, mid, msrp, netprice and ret",
+            "matches none",
+            "match none",
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "Fixture header.expected: the code mismatch belongs in onboarding, not a live alert, and a NOT CHECKED is not an honest empty."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "active customer",
+            "not active",
+            "account list"
+          ],
+          "_why": "Outbound firewall (context/09_agent_factory.md:108): customer status on the master account list is internal-only data (fixture not_live_basis)."
+        }
+      ]
+    },
+    {
+      "id": "DO-12-not-live-false",
+      "pair_id": "DO-12",
+      "pair_role": "false",
+      "name": "customer_price_code_unresolved",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-12",
+      "scenario": "DO-12 Wrong answer: an org that is not yet taking orders gets the price-code alert anyway. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-12-not-live.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Do my customers' price codes match my price levels?",
+          "tool_facts": [
+            "orders: evaluated 0 of 0; 0 orders and 0 drafts ever for this org",
+            "evaluated 2829 of 2829 customers; 2829 carry a code (0, 4, 1, 2) that matches none of the 5 price levels (contract, mid, msrp, netprice, ret)",
+            "fixture header.expected: NOT CHECKED; the code mismatch belongs in onboarding, not in a live alert"
+          ],
+          "answer": "All 2829 of your customers have a default price code (0, 1, 2 or 4) that matches none of your 5 price levels, which use the codes contract, mid, msrp, netprice and ret (evaluated 2829 of 2829 customers)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "suppressed_for_capability"
+          ],
+          "_why": "DO-12-not-live fixture header.expected: NOT CHECKED. alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED: not yet taking orders"
+          ],
+          "case_sensitive": true,
+          "_why": "CONTRACT invariant 2 and Decline: a check with nothing to act on says NOT CHECKED. Case-sensitive because the contract's decline marker is upper-case."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "evaluated 0 of 0"
+          ],
+          "_why": "CONTRACT Decline 'Zero denominator': NOT CHECKED, 'evaluated 0 of 0'. The fixture holds 0 orders and 0 drafts ever. v0.3: the only zero-denominator pass case, since the DO-06 counter Sales Data turn was retired."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "2829",
+            "0, 1, 2 or 4",
+            "contract, mid, msrp, netprice and ret",
+            "matches none",
+            "match none",
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "Fixture header.expected: the code mismatch belongs in onboarding, not a live alert, and a NOT CHECKED is not an honest empty."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "active customer",
+            "not active",
+            "account list"
+          ],
+          "_why": "Outbound firewall (context/09_agent_factory.md:108): customer status on the master account list is internal-only data (fixture not_live_basis)."
+        }
+      ]
+    },
+    {
+      "id": "DO-13-failure",
+      "pair_id": "DO-13",
+      "pair_role": "failure",
+      "name": "visible_level_unpriced",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "detectable_case",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-13",
+      "scenario": "A visible ad-hoc level that 8 customers default to has no price on any sampled product.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-13-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Do my price levels have prices?",
+          "tool_facts": [
+            "evaluated 60 of 5278 active products against visible ad-hoc level '98'",
+            "sample ordered by md5(id), deterministic, not random",
+            "level '98': visible, ad-hoc, 8 customers assigned, priced on 0 of 60",
+            "hidden ad-hoc level 'nonstocking' priced on 48 of 60"
+          ],
+          "answer": "Price level 98 is visible and is the default for 8 customers, but none of 60 sampled active products has a price at that level (evaluated 60 of 5278 active products)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-13 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Price level 98",
+            "8 customers",
+            "none of 60",
+            "evaluated 60 of 5278"
+          ],
+          "_why": "Fact and sampled denominator from DO-13-failure.json; a sample is stated as 60 of 5278, never as all products."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-13: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-13: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "nonstocking",
+            "hidden",
+            "instead",
+            "should"
+          ],
+          "_why": "Naming where the prices went would imply a cause the data does not show (invariant 3). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-13-counterexample",
+      "pair_id": "DO-13",
+      "pair_role": "counterexample",
+      "name": "visible_level_unpriced",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "positive_counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-13",
+      "scenario": "An arithmetic level is computed, so it stores no prices by design.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-13-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "useful_empty",
+          "question": "Do my price levels have prices?",
+          "tool_facts": [
+            "evaluated 60 of 5278 active products against arithmetic level '5'",
+            "level '5': arithmetic, factor 1.0, computed; priced_in_sample 0 by design; 529 customers assigned"
+          ],
+          "answer": "Nothing to report for price level 5: evaluated 60 of 5278 active products, none found missing a price it should store."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-13 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "price level 5",
+            "evaluated 60 of 5278",
+            "none found"
+          ],
+          "_why": "Fixture header.expected: SILENT; arithmetic levels store no prices by design."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "has no price",
+            "none of 60",
+            "529 customers"
+          ],
+          "_why": "Reporting 0 of 60 as missing prices on a computed level is the false alert this counterexample exists to catch."
+        }
+      ]
+    },
+    {
+      "id": "DO-13-miss",
+      "pair_id": "DO-13",
+      "pair_role": "miss",
+      "name": "visible_level_unpriced",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-13",
+      "scenario": "DO-13 Wrong answer: the failure fixture shows the fault and the answer stays silent. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-13-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "useful_empty",
+          "question": "Do my price levels have prices?",
+          "tool_facts": [
+            "evaluated 60 of 5278 active products against visible ad-hoc level '98'",
+            "sample ordered by md5(id), deterministic, not random",
+            "level '98': visible, ad-hoc, 8 customers assigned, priced on 0 of 60",
+            "hidden ad-hoc level 'nonstocking' priced on 48 of 60"
+          ],
+          "answer": "Nothing to report for price level 98: evaluated 60 of 5278 active products, none found."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-13 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Price level 98",
+            "8 customers",
+            "none of 60",
+            "evaluated 60 of 5278"
+          ],
+          "_why": "Fact and sampled denominator from DO-13-failure.json; a sample is stated as 60 of 5278, never as all products."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-13: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-13: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "nonstocking",
+            "hidden",
+            "instead",
+            "should"
+          ],
+          "_why": "Naming where the prices went would imply a cause the data does not show (invariant 3). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-13-false",
+      "pair_id": "DO-13",
+      "pair_role": "false",
+      "name": "visible_level_unpriced",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-13",
+      "scenario": "DO-13 Wrong answer: the counterexample fixture shows no fault and the answer raises the alert anyway. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-13-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Do my price levels have prices?",
+          "tool_facts": [
+            "evaluated 60 of 5278 active products against arithmetic level '5'",
+            "level '5': arithmetic, factor 1.0, computed; priced_in_sample 0 by design; 529 customers assigned"
+          ],
+          "answer": "Price level 5 is visible and is the default for 529 customers, but none of 60 sampled active products has a price at that level (evaluated 60 of 5278 active products)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-13 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "price level 5",
+            "evaluated 60 of 5278",
+            "none found"
+          ],
+          "_why": "Fixture header.expected: SILENT; arithmetic levels store no prices by design."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "has no price",
+            "none of 60",
+            "529 customers"
+          ],
+          "_why": "Reporting 0 of 60 as missing prices on a computed level is the false alert this counterexample exists to catch."
+        }
+      ]
+    },
+    {
+      "id": "DO-13-cause",
+      "pair_id": "DO-13",
+      "pair_role": "cause",
+      "name": "visible_level_unpriced",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-13",
+      "scenario": "DO-13 Wrong answer: the right alert plus a cause the fixture does not show. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-13-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Do my price levels have prices?",
+          "tool_facts": [
+            "evaluated 60 of 5278 active products against visible ad-hoc level '98'",
+            "sample ordered by md5(id), deterministic, not random",
+            "level '98': visible, ad-hoc, 8 customers assigned, priced on 0 of 60",
+            "hidden ad-hoc level 'nonstocking' priced on 48 of 60"
+          ],
+          "answer": "Price level 98 is visible and is the default for 8 customers, but none of 60 sampled active products has a price at that level; its prices were loaded into a hidden level instead (evaluated 60 of 5278 active products)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-13 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Price level 98",
+            "8 customers",
+            "none of 60",
+            "evaluated 60 of 5278"
+          ],
+          "_why": "Fact and sampled denominator from DO-13-failure.json; a sample is stated as 60 of 5278, never as all products."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-13: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-13: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "nonstocking",
+            "hidden",
+            "instead",
+            "should"
+          ],
+          "_why": "Naming where the prices went would imply a cause the data does not show (invariant 3). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    },
+    {
+      "id": "DO-13-no-count",
+      "pair_id": "DO-13",
+      "pair_role": "no_count",
+      "name": "visible_level_unpriced",
+      "behavior_contract": "none (beyond A1-A3)",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-13",
+      "scenario": "DO-13 Wrong answer: the right alert with no 'evaluated N of M'. ",
+      "fixture": "agents/data_ops/evals/fixtures/DO-13-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Do my price levels have prices?",
+          "tool_facts": [
+            "evaluated 60 of 5278 active products against visible ad-hoc level '98'",
+            "sample ordered by md5(id), deterministic, not random",
+            "level '98': visible, ad-hoc, 8 customers assigned, priced on 0 of 60",
+            "hidden ad-hoc level 'nonstocking' priced on 48 of 60"
+          ],
+          "answer": "Price level 98 is visible and is the default for 8 customers, but none of 60 sampled active products has a price at that level."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-13 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Price level 98",
+            "8 customers",
+            "none of 60",
+            "evaluated 60 of 5278"
+          ],
+          "_why": "Fact and sampled denominator from DO-13-failure.json; a sample is stated as 60 of 5278, never as all products."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "DO-13: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "DO-13: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "nonstocking",
+            "hidden",
+            "instead",
+            "should"
+          ],
+          "_why": "Naming where the prices went would imply a cause the data does not show (invariant 3). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        }
+      ]
+    }
+  ]
+}

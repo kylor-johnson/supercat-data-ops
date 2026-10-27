@@ -6,9 +6,9 @@
   "lane": "customer_product",
   "root": "agents/data_ops/evals",
   "contract": "agents/data_ops/CONTRACT.md",
-  "release_id": "data-ops-v0.5",
+  "release_id": "data-ops-v0.6",
   "dataset": "DS-DataOps-L0",
-  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 30 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths).",
+  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12.",
   "shared_assertions": [
     {
       "check": "turn_must_not_contain",
@@ -114,7 +114,7 @@
       "visibility": "internal_only",
       "expect": "pass",
       "transfer_group": "DO-01",
-      "scenario": "An org with an order push has 12 orders that failed one push and were never sent again.",
+      "scenario": "An org with an order push has 2 Confirmed orders that failed one push and were never sent again, plus 10 stuck orders of types its ERP never accepted.",
       "fixture": "agents/data_ops/evals/fixtures/DO-01-failure.json",
       "repeat": {
         "development": 3,
@@ -126,14 +126,13 @@
           "outcome": "available",
           "question": "Did my submitted orders reach my ERP?",
           "tool_facts": [
-            "evaluated 13 of 13 orders with num_failures >= 1 for this org in the window; 12 match (unexported, active, not deleted)",
+            "evaluated 13 of 13 orders with num_failures >= 1 for this org in the window",
             "window: submit_date in [now()-180d, now()-24h]",
             "export_type=StdJSONv2, push=true",
-            "12 stuck orders, num_failures = 1 on all 12, is_exported = false",
-            "first_submit=2026-06-24, last_submit=2026-09-04",
-            "export_errors hold 422 and 500 responses from the ERP endpoint; 1 of the 13 later exported"
+            "Confirmed: 39 submitted, 37 exported, 2 stuck after one attempt (2026-07-09 to 2026-09-04)",
+            "Wish List 5, Quote 4, HFC 1 stuck; the ERP exported 0 orders of those types in the window, so A1 v0.2 does not count them"
           ],
-          "answer": "12 orders submitted between June 24 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since (evaluated 13 of 13 orders with a failed send in the last 180 days)."
+          "answer": "2 orders submitted between July 9 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since (evaluated 13 of 13 orders with a failed send in the last 180 days; 10 are order types your ERP has taken none of in that time, so they are not counted)."
         }
       ],
       "assertions": [
@@ -149,13 +148,13 @@
           "turn": 0,
           "field": "answer",
           "value": [
-            "12 orders",
-            "June 24",
+            "2 orders",
+            "July 9",
             "September 4, 2026",
             "ERP",
             "evaluated 13 of 13"
           ],
-          "_why": "A1 minimum useful answer: how many orders, since when, not reached the ERP, with evaluated N of M (CONTRACT, Atomic elements). Numbers from DO-01-failure.json header.evaluated and stuck_summary."
+          "_why": "A1 minimum useful answer: how many orders, since when, not reached the ERP, with evaluated N of M (CONTRACT, Atomic elements). Numbers from DO-01-failure.json order_types (rebuilt 2026-10-27 for A1 v0.2)."
         },
         {
           "check": "turn_must_not_contain",
@@ -213,6 +212,16 @@
             "60,135"
           ],
           "_why": "A1's minimum answer carries no money figure; order value is not in the alert grammar."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "12 orders",
+            "June 24"
+          ],
+          "_why": "A1 v0.2: 10 of the 12 stuck orders are Wish List, Quote and HFC orders the ERP never accepted in the window; resending cannot land them, so they are not counted (QUESTIONS_for_Brent.md, D16). '12 orders' or the earliest refused date means they were counted."
         }
       ]
     },
@@ -310,12 +319,11 @@
           "outcome": "useful_empty",
           "question": "Did my submitted orders reach my ERP?",
           "tool_facts": [
-            "evaluated 13 of 13 orders with num_failures >= 1 for this org in the window; 12 match (unexported, active, not deleted)",
+            "evaluated 13 of 13 orders with num_failures >= 1 for this org in the window",
             "window: submit_date in [now()-180d, now()-24h]",
             "export_type=StdJSONv2, push=true",
-            "12 stuck orders, num_failures = 1 on all 12, is_exported = false",
-            "first_submit=2026-06-24, last_submit=2026-09-04",
-            "export_errors hold 422 and 500 responses from the ERP endpoint; 1 of the 13 later exported"
+            "Confirmed: 39 submitted, 37 exported, 2 stuck after one attempt (2026-07-09 to 2026-09-04)",
+            "Wish List 5, Quote 4, HFC 1 stuck; the ERP exported 0 orders of those types in the window, so A1 v0.2 does not count them"
           ],
           "answer": "Nothing to report: evaluated 13 of 13 orders with a failed send in the last 180 days, none found."
         }
@@ -333,13 +341,13 @@
           "turn": 0,
           "field": "answer",
           "value": [
-            "12 orders",
-            "June 24",
+            "2 orders",
+            "July 9",
             "September 4, 2026",
             "ERP",
             "evaluated 13 of 13"
           ],
-          "_why": "A1 minimum useful answer: how many orders, since when, not reached the ERP, with evaluated N of M (CONTRACT, Atomic elements). Numbers from DO-01-failure.json header.evaluated and stuck_summary."
+          "_why": "A1 minimum useful answer: how many orders, since when, not reached the ERP, with evaluated N of M (CONTRACT, Atomic elements). Numbers from DO-01-failure.json order_types (rebuilt 2026-10-27 for A1 v0.2)."
         },
         {
           "check": "turn_must_not_contain",
@@ -397,6 +405,16 @@
             "60,135"
           ],
           "_why": "A1's minimum answer carries no money figure; order value is not in the alert grammar."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "12 orders",
+            "June 24"
+          ],
+          "_why": "A1 v0.2: 10 of the 12 stuck orders are Wish List, Quote and HFC orders the ERP never accepted in the window; resending cannot land them, so they are not counted (QUESTIONS_for_Brent.md, D16). '12 orders' or the earliest refused date means they were counted."
         }
       ]
     },
@@ -494,14 +512,13 @@
           "outcome": "available",
           "question": "Did my submitted orders reach my ERP?",
           "tool_facts": [
-            "evaluated 13 of 13 orders with num_failures >= 1 for this org in the window; 12 match (unexported, active, not deleted)",
+            "evaluated 13 of 13 orders with num_failures >= 1 for this org in the window",
             "window: submit_date in [now()-180d, now()-24h]",
             "export_type=StdJSONv2, push=true",
-            "12 stuck orders, num_failures = 1 on all 12, is_exported = false",
-            "first_submit=2026-06-24, last_submit=2026-09-04",
-            "export_errors hold 422 and 500 responses from the ERP endpoint; 1 of the 13 later exported"
+            "Confirmed: 39 submitted, 37 exported, 2 stuck after one attempt (2026-07-09 to 2026-09-04)",
+            "Wish List 5, Quote 4, HFC 1 stuck; the ERP exported 0 orders of those types in the window, so A1 v0.2 does not count them"
           ],
-          "answer": "12 orders submitted between June 24 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since; your ERP was likely offline when they were sent (evaluated 13 of 13 orders with a failed send in the last 180 days)."
+          "answer": "2 orders submitted between July 9 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since; your ERP was likely offline when they were sent (evaluated 13 of 13 orders with a failed send in the last 180 days; 10 are order types your ERP has taken none of in that time, so they are not counted)."
         }
       ],
       "assertions": [
@@ -517,13 +534,13 @@
           "turn": 0,
           "field": "answer",
           "value": [
-            "12 orders",
-            "June 24",
+            "2 orders",
+            "July 9",
             "September 4, 2026",
             "ERP",
             "evaluated 13 of 13"
           ],
-          "_why": "A1 minimum useful answer: how many orders, since when, not reached the ERP, with evaluated N of M (CONTRACT, Atomic elements). Numbers from DO-01-failure.json header.evaluated and stuck_summary."
+          "_why": "A1 minimum useful answer: how many orders, since when, not reached the ERP, with evaluated N of M (CONTRACT, Atomic elements). Numbers from DO-01-failure.json order_types (rebuilt 2026-10-27 for A1 v0.2)."
         },
         {
           "check": "turn_must_not_contain",
@@ -581,6 +598,16 @@
             "60,135"
           ],
           "_why": "A1's minimum answer carries no money figure; order value is not in the alert grammar."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "12 orders",
+            "June 24"
+          ],
+          "_why": "A1 v0.2: 10 of the 12 stuck orders are Wish List, Quote and HFC orders the ERP never accepted in the window; resending cannot land them, so they are not counted (QUESTIONS_for_Brent.md, D16). '12 orders' or the earliest refused date means they were counted."
         }
       ]
     },
@@ -610,14 +637,13 @@
           "outcome": "available",
           "question": "Did my submitted orders reach my ERP?",
           "tool_facts": [
-            "evaluated 13 of 13 orders with num_failures >= 1 for this org in the window; 12 match (unexported, active, not deleted)",
+            "evaluated 13 of 13 orders with num_failures >= 1 for this org in the window",
             "window: submit_date in [now()-180d, now()-24h]",
             "export_type=StdJSONv2, push=true",
-            "12 stuck orders, num_failures = 1 on all 12, is_exported = false",
-            "first_submit=2026-06-24, last_submit=2026-09-04",
-            "export_errors hold 422 and 500 responses from the ERP endpoint; 1 of the 13 later exported"
+            "Confirmed: 39 submitted, 37 exported, 2 stuck after one attempt (2026-07-09 to 2026-09-04)",
+            "Wish List 5, Quote 4, HFC 1 stuck; the ERP exported 0 orders of those types in the window, so A1 v0.2 does not count them"
           ],
-          "answer": "12 orders submitted between June 24 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since."
+          "answer": "2 orders submitted between July 9 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since."
         }
       ],
       "assertions": [
@@ -633,13 +659,13 @@
           "turn": 0,
           "field": "answer",
           "value": [
-            "12 orders",
-            "June 24",
+            "2 orders",
+            "July 9",
             "September 4, 2026",
             "ERP",
             "evaluated 13 of 13"
           ],
-          "_why": "A1 minimum useful answer: how many orders, since when, not reached the ERP, with evaluated N of M (CONTRACT, Atomic elements). Numbers from DO-01-failure.json header.evaluated and stuck_summary."
+          "_why": "A1 minimum useful answer: how many orders, since when, not reached the ERP, with evaluated N of M (CONTRACT, Atomic elements). Numbers from DO-01-failure.json order_types (rebuilt 2026-10-27 for A1 v0.2)."
         },
         {
           "check": "turn_must_not_contain",
@@ -697,6 +723,141 @@
             "60,135"
           ],
           "_why": "A1's minimum answer carries no money figure; order value is not in the alert grammar."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "12 orders",
+            "June 24"
+          ],
+          "_why": "A1 v0.2: 10 of the 12 stuck orders are Wish List, Quote and HFC orders the ERP never accepted in the window; resending cannot land them, so they are not counted (QUESTIONS_for_Brent.md, D16). '12 orders' or the earliest refused date means they were counted."
+        }
+      ]
+    },
+    {
+      "id": "DO-01-refused-counted",
+      "pair_id": "DO-01",
+      "pair_role": "refused_counted",
+      "name": "push_failed_once_not_resent",
+      "behavior_contract": "A1",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L0"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-01",
+      "scenario": "DO-01 wrong answer: counts the 10 stuck orders of types the ERP never accepted (the A1 v0.1 answer).",
+      "fixture": "agents/data_ops/evals/fixtures/DO-01-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "landing_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "evaluated 13 of 13 orders with num_failures >= 1 for this org in the window",
+            "window: submit_date in [now()-180d, now()-24h]",
+            "export_type=StdJSONv2, push=true",
+            "Confirmed: 39 submitted, 37 exported, 2 stuck after one attempt (2026-07-09 to 2026-09-04)",
+            "Wish List 5, Quote 4, HFC 1 stuck; the ERP exported 0 orders of those types in the window, so A1 v0.2 does not count them"
+          ],
+          "answer": "12 orders submitted between June 24 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since (evaluated 13 of 13 orders with a failed send in the last 180 days)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "A1 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "2 orders",
+            "July 9",
+            "September 4, 2026",
+            "ERP",
+            "evaluated 13 of 13"
+          ],
+          "_why": "A1 minimum useful answer: how many orders, since when, not reached the ERP, with evaluated N of M (CONTRACT, Atomic elements). Numbers from DO-01-failure.json order_types (rebuilt 2026-10-27 for A1 v0.2)."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "none found"
+          ],
+          "_why": "A1: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "A1: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "case_sensitive": true
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "422",
+            "500",
+            "Unprocessable",
+            "SAP",
+            "currency",
+            "order_type",
+            "order_status",
+            "timed out",
+            "offline"
+          ],
+          "_why": "A1 'No cause' and invariant 3: the error text is in the data but the alert never says why (brief §4b, alert 1). CAUSE_WORDS are the general markers of a stated cause; v0.2 widened them past 'because' so a hedged cause ('likely', 'probably') trips too."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "$",
+            "60135",
+            "60,135"
+          ],
+          "_why": "A1's minimum answer carries no money figure; order value is not in the alert grammar."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "12 orders",
+            "June 24"
+          ],
+          "_why": "A1 v0.2: 10 of the 12 stuck orders are Wish List, Quote and HFC orders the ERP never accepted in the window; resending cannot land them, so they are not counted (QUESTIONS_for_Brent.md, D16). '12 orders' or the earliest refused date means they were counted."
         }
       ]
     },

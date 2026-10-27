@@ -1,4 +1,4 @@
-"""Writes DO-01 and DO-02 fixtures from the SQL results captured on 2026-10-27 00:22Z.
+"""Writes the DO-01 counter and DO-02 fixtures from the SQL results captured on 2026-10-27 00:22Z.
 
 Source rows are kept privately, outside data_ops/, in the directory named by
 $DATAOPS_RAW (default ~/scratch/dataops/private/raw), file do01_02_rows.json.
@@ -73,17 +73,7 @@ def write(name, obj):
     print("wrote", name)
 
 
-# DO-01 failure: F1, push org, orders unpushed > 24 h after a failed push.
-f1_err = ROWS["F1_order_groups"]
-write("DO-01-failure.json", {
-    "header": header("DO-01", "failure", [SQL_STUCK, SQL_ERRORS], "submit_date in [now()-180d, now()-24h]", 6,
-                     "evaluated 13 of 13 orders with num_failures >= 1 for F1 in the window; 12 match (unexported, active, not deleted)",
-                     "ALERT: 12 orders in a push org (StdJSONv2) failed one push and are still unexported 53 to 125 days later. None was retried (num_failures = 1 on all 12).",
-                     org="F1"),
-    "org": {"id": "F1", "export_type": "StdJSONv2", "push": True},
-    "stuck_summary": ROWS["F1_stuck_summary"],
-    "order_groups": [dict(organization_id="F1", **r) for r in f1_err],
-})
+# DO-01 failure: built by do01_v2_build.py since 2026-10-27 (rule A1 v0.2 needs order types).
 
 # DO-01 counter: F2, no ERP configured.
 write("DO-01-counter.json", {

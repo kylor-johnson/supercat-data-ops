@@ -2,8 +2,8 @@
   "header": {
     "case": "DO-01",
     "part": "failure",
-    "expected": "ALERT: 12 orders in a push org (StdJSONv2) failed one push and are still unexported 53 to 125 days later. None was retried (num_failures = 1 on all 12).",
-    "as_of": "2026-10-27T00:22Z (DB now(); 2026-10-26 evening US time)",
+    "expected": "ALERT: 2 Confirmed orders failed one push and are still unexported. 10 more stuck orders (Wish List, Quote, HFC) are not counted: the ERP accepted none of those order types in the window.",
+    "as_of": "2026-10-27T03:00Z (DB now(); 2026-10-26 evening US time)",
     "tables_read": {
       "orders": [
         "organization_id",
@@ -12,83 +12,71 @@
         "to_export",
         "is_exported",
         "num_failures",
-        "export_errors",
         "is_marked_deleted",
         "order_state",
-        "total"
+        "order_type"
       ],
       "organizations": [
         "id",
-        "export_type",
-        "sandbox_of_id"
+        "export_type"
       ]
     },
-    "sql": [
-      "SELECT o.organization_id, g.shortname, g.name, g.export_type, count(*) AS stuck, sum(o.total) AS stuck_value, min(o.submit_date) AS first_sub, max(o.submit_date) AS last_sub\nFROM orders o JOIN organizations g ON g.id=o.organization_id\nWHERE g.sandbox_of_id IS NULL AND o.is_submitted AND o.to_export AND NOT o.is_exported AND o.num_failures >= 1\n  AND o.submit_date >= now() - interval '180 days' AND o.submit_date < now() - interval '24 hours'\n  AND coalesce(o.is_marked_deleted,false)=false AND o.order_state='active'\nGROUP BY 1,2,3,4 ORDER BY stuck_value DESC NULLS LAST LIMIT 30\n-- shortname/name were read only to exclude test orgs; they are not in this fixture.",
-      "SELECT o.organization_id, o.num_failures, o.is_exported, left(regexp_replace(o.export_errors, '\\s+', ' ', 'g'), 260) AS err, count(*) AS n\nFROM orders o JOIN organizations g ON g.id=o.organization_id\nWHERE g.sandbox_of_id IS NULL AND o.organization_id IN (<8 candidate push orgs incl. F1, F4>)\n  AND o.submit_date >= now() - interval '180 days' AND o.num_failures >= 1\nGROUP BY 1,2,3,4 ORDER BY 1, n DESC LIMIT 60"
-    ],
+    "sql": "WITH o AS (SELECT o.organization_id AS org, g.export_type, o.order_type, o.is_exported, o.to_export, o.num_failures, o.submit_date\n      FROM orders o JOIN organizations g ON g.id = o.organization_id\n      WHERE o.organization_id IN (<active push orgs with a stuck order>)\n        AND COALESCE(g.export_type,'') NOT IN ('', 'Pull') AND o.is_submitted\n        AND o.order_state = 'active' AND NOT COALESCE(o.is_marked_deleted,false)\n        AND o.submit_date >= now() - interval '180 days' AND o.submit_date < now() - interval '24 hours')\nSELECT org, export_type, order_type, count(*) AS submitted, count(*) FILTER (WHERE is_exported) AS exported,\n  count(*) FILTER (WHERE num_failures >= 1) AS failed,\n  count(*) FILTER (WHERE num_failures >= 1 AND NOT is_exported AND to_export) AS stuck,\n  count(*) FILTER (WHERE num_failures = 1 AND NOT is_exported AND to_export) AS stuck_one_attempt,\n  min(submit_date) FILTER (WHERE num_failures >= 1 AND NOT is_exported AND to_export) AS first_stuck,\n  max(submit_date) FILTER (WHERE num_failures >= 1 AND NOT is_exported AND to_export) AS last_stuck\nFROM o GROUP BY 1,2,3 ORDER BY 1, 4 DESC LIMIT 60",
     "window": "submit_date in [now()-180d, now()-24h]",
-    "row_count": 6,
-    "evaluated": "evaluated 13 of 13 orders with num_failures >= 1 for F1 in the window; 12 match (unexported, active, not deleted)",
-    "code_basis": "Push = organizations.export_type maps to an exporter whose push? is true (every type except 'Pull'; '' or NULL = no exporter) - app/services/order_exporting.rb:150-160. A failed push sets num_failures+1 and appends export_errors; is_exported stays false (order_exporting.rb:44-50). No job retries a failed order on its own; scope to_export stops at num_failures < MAX_EXPORT_ERRORS = 3 (app/models/order.rb:46,82-85).",
-    "note": "Frozen fixture, never a customer alert. Rows are GROUPED as the SQL returned them (n = orders sharing the same values); there is no per-order row.",
+    "row_count": 4,
+    "evaluated": "evaluated 13 of 13 orders with num_failures >= 1 for F1 in the window; 2 stuck of an accepted order type, 10 stuck of a type the ERP never accepted",
+    "rule_basis": "A1 v0.2: an order type is accepted when the org exported at least one order of that type in the window. 'Must be Confirmed' refusals come from skip_nonconfirmed_orders being off (supercat_server app/services/order_exporting.rb:110-114); resending cannot fix them.",
+    "pseudonyms": "Org ids -> F<n>.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
     "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified copy.",
-    "exclusions": "sandbox_of_id IS NOT NULL, and 27 test/demo orgs (5,6,13,43,81,82,85,101,106,129,143,145,154,172,173,174,178,179,180,183,251,254,267,270,271,280,281); for DO-01/02 also the org holding most stuck order value.",
-    "org": "F1"
+    "org": "F1",
+    "replaces": "The 2026-10-27 00:22Z DO-01 failure, which counted all 12 stuck orders regardless of type."
   },
   "org": {
     "id": "F1",
     "export_type": "StdJSONv2",
     "push": true
   },
-  "stuck_summary": {
-    "stuck": 12,
-    "stuck_value": "60135.00",
-    "first_submit": "2026-06-24T14:42:09",
-    "last_submit": "2026-09-04T20:56:24"
-  },
-  "order_groups": [
+  "order_types": [
     {
-      "organization_id": "F1",
-      "num_failures": 1,
-      "is_exported": false,
-      "n": 8,
-      "err": "[\"422 Unprocessable Entity\\ninvalid order_type - required: \\\"Confirmed\\\"\"]"
+      "order_type": "Confirmed",
+      "submitted": 39,
+      "exported": 37,
+      "failed": 3,
+      "stuck": 2,
+      "stuck_one_attempt": 2,
+      "first_stuck": "2026-07-09T17:50:01",
+      "last_stuck": "2026-09-04T20:56:24"
     },
     {
-      "organization_id": "F1",
-      "num_failures": 1,
-      "is_exported": false,
-      "n": 1,
-      "err": "[\"422 Unprocessable Entity\\ninvalid order_status - required: \\\"Confirmed\\\". Please check the order status.\"]"
+      "order_type": "Wish List",
+      "submitted": 5,
+      "exported": 0,
+      "failed": 5,
+      "stuck": 5,
+      "stuck_one_attempt": 5,
+      "first_stuck": "2026-06-24T18:42:44",
+      "last_stuck": "2026-06-29T16:39:07"
     },
     {
-      "organization_id": "F1",
-      "num_failures": 1,
-      "is_exported": false,
-      "n": 1,
-      "err": "[\"500 Internal Server Error\\nERROR [Job-Id 2875578] [eCat Order.json http post --to-- SAP BAPI ORDERS, field=SAP_Fld_CURRENCY#103, record=1, iteration=1] \\r\\nException in executing filter throw exception(a) (filter id=166)\\r\\nNested Exception is: \\r\\ncom.ebd.h"
+      "order_type": "Quote",
+      "submitted": 4,
+      "exported": 0,
+      "failed": 4,
+      "stuck": 4,
+      "stuck_one_attempt": 4,
+      "first_stuck": "2026-06-25T14:25:03",
+      "last_stuck": "2026-07-17T17:02:42"
     },
     {
-      "organization_id": "F1",
-      "num_failures": 1,
-      "is_exported": false,
-      "n": 1,
-      "err": "[\"500 Internal Server Error\\nERROR [Job-Id 3218703] [eCat Order.json http post --to-- SAP BAPI ORDERS, field=SAP_Fld_CURRENCY#103, record=1, iteration=1] \\r\\nException in executing filter throw exception(a) (filter id=166)\\r\\nNested Exception is: \\r\\ncom.ebd.h"
-    },
-    {
-      "organization_id": "F1",
-      "num_failures": 1,
-      "is_exported": false,
-      "n": 1,
-      "err": "[\"500 Internal Server Error\\nERROR [Job-Id 4244941] [eCat Order.json http post --to-- SAP BAPI ORDERS, field=SAP_Fld_CURRENCY#103, record=1, iteration=1] \\r\\nException in executing filter throw exception(a) (filter id=166)\\r\\nNested Exception is: \\r\\ncom.ebd.h"
-    },
-    {
-      "organization_id": "F1",
-      "num_failures": 1,
-      "is_exported": true,
-      "n": 1,
-      "err": "[\"Timed out connecting to server\\n\"]"
+      "order_type": "HFC",
+      "submitted": 1,
+      "exported": 0,
+      "failed": 1,
+      "stuck": 1,
+      "stuck_one_attempt": 1,
+      "first_stuck": "2026-06-24T14:42:09",
+      "last_stuck": "2026-06-24T14:42:09"
     }
   ]
 }

@@ -5,11 +5,11 @@ reads each rule against the server seams. Each rule is a module in this folder w
 read (`LIVE_SQL`, one org per run) and `evaluate()`, which turns the read into one fixed sentence.
 
 Run: `python3 -I agents/data_ops/rules/run_rules.py` from the repo root. It scores the rule output
-with the factory runner on the frozen fixtures. Result on 2026-10-27: PASS 6/6, exit 0.
+with the factory runner on the frozen fixtures. Result on 2026-10-27: PASS 6/6, exit 0 (A1 v0.2, A2 v0.1, A3 v0.1).
 
 | Rule | Case | Question the admin asks | Fires when | Silent when | NOT CHECKED when | Evaluated N of M |
 | --- | --- | --- | --- | --- | --- | --- |
-| A1 v0.1 | DO-01 | Did my submitted orders reach my ERP? | An active submitted order in a push org had a failed send, is still unexported, and was submitted 24 hours to 180 days ago | Every order with a failed send was exported later | Export type is blank or Pull (no push); no failed send in the window | Orders with at least one failed send in the window |
+| A1 v0.2 | DO-01 | Did my submitted orders reach my ERP? | An active submitted order in a push org had a failed send, is still unexported, was submitted 24 hours to 180 days ago, and is of an order type the org's ERP accepted at least once in that window | Every counted order with a failed send was exported later; stuck orders of types the ERP never accepted are named as not counted | Export type is blank or Pull (no push); no failed send in the window | Orders with at least one failed send in the window |
 | A2 v0.1 | DO-06 | Did the data files I sent load? | A file type was rejected whole and no clean file of that type arrived within 24 hours | Every whole-file rejection was followed by a clean file within 24 hours; nothing rejected | No import in the window | Imports of that file type, out of all imports in the window |
 | A3 v0.1 | DO-10 | Is anyone receiving my order emails? | Order email is on (device setting, or the web flag) and no recipient is set at the account, backup or any user group, with orders submitted in 180 days | A recipient is set; order email is off; no orders in 180 days | Never: every input is a stored setting | Recipient settings: account, backup, one per user group |
 
@@ -24,12 +24,11 @@ with the factory runner on the frozen fixtures. Result on 2026-10-27: PASS 6/6, 
 
 ## Open, per rule
 
-- A1: D16 answered (`../evals/QUESTIONS_for_Brent.md`). "Must be Confirmed" refusals are Wish List and
-  Quote orders sent to an ERP that takes only Confirmed, because `skip_nonconfirmed_orders` is off.
-  Resending cannot fix them. **v0.2 must** exclude refused order types and hold-for-confirmation and
-  keep quotes where the org's ERP accepts them. The DO-01 failure fixture is all refused-type orders,
-  so under v0.2 it becomes a silent counterexample; a new failure fixture of stuck Confirmed orders is
-  needed (36 exist at 8 active orgs).
+- A1: v0.2 done (2026-10-27). D16 answered: "must be Confirmed" refusals are order types the ERP takes
+  none of, sent because `skip_nonconfirmed_orders` is off; they go to the internal config check. An
+  order type is "accepted" by data, not by name: some ERPs take quotes and hold-for-confirmation orders
+  (11,553 of 11,759 quotes in active push orgs were exported). Open: a type the ERP accepts but sends
+  rarely, with none in the window, is not counted.
 - A2: D6, who sends the files. Until it is answered, A2 runs in the internal lane only.
 - A3: an org with no account recipient but a recipient on some user groups is silent today. Reps in the
   other groups send email to nobody. Not yet a case; needs a fixture before the rule changes.

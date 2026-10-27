@@ -4,7 +4,7 @@ Raw source rows are kept privately, outside `data_ops/`. The extractors read the
 
 | Case | Failure | Counter | Status |
 |---|---|---|---|
-| DO-01 | built | built | grouped rows; counter = no push configured |
+| DO-01 | built | built | failure rebuilt 2026-10-27 by order type for A1 v0.2 (2 Confirmed counted, 10 of types the ERP never accepted); counter = no push configured |
 | DO-02 | built | built | failure orders were exported later |
 | DO-03 | - | - | NOT CHECKED (QUESTIONS_for_Brent.md) |
 | DO-04 | built | built | rebuilt on an active org; newest 5000 drafts read (ORDER BY created_at DESC, LIMIT hit), covering 2026-08-07 to 2026-10-27 |
