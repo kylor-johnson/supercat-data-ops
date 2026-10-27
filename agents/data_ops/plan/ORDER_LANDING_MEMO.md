@@ -45,12 +45,11 @@ It copies Felix's standard and builds in two of Felix's lessons from day one: tw
 
 ## What I've done on the data ops agent
 
-**Measured the problem across all 260 accounts on the platform (93 are active customers)**, read-only. A second, independent pass recounted every number, and all matched.
+**Measured the problem across all 260 accounts on the platform, then recounted it on our 94 active customers**, read-only. Every number below is active customers only; 58 of them submitted an order in the last six months.
 
-- 141 orders failed to reach the ERP and were never resent. Nothing retries a failed send, and the error email fires only after three failures; that happened 3 times in six months.
-- About $979,000 sits in 138 unsent orders, 65% of it at one customer. Unsent is not lost: some may have been keyed in by hand. Not yet confirmed.
-- 17 customers out of the 106 who order have order email switched on with nobody receiving it, across 3,638 orders in six months.
-- 37 customer accounts had a whole data file rejected in 90 days. Most were fixed within a day; about a third were not.
+- 17 active customers send orders straight to their ERP. At 9 of them, 120 orders failed to send and were never resent, about $928,000. Nothing retries a failed send, and the error email fires only after three failures. Unsent is not lost: some may have been keyed in by hand. Not yet confirmed.
+- 28 active customers had a whole data file rejected in 90 days. At 5 or more of them, nothing loaded cleanly in the 24 hours after.
+- 4 active customers have order email switched on with nobody receiving it, across 1,158 orders in six months.
 
 **Built test cases from real failures at active customers.** Each pairs a failure the agent must flag with a normal case it must stay quiet on. All 45 checks pass.
 
@@ -58,7 +57,7 @@ It copies Felix's standard and builds in two of Felix's lessons from day one: tw
 
 **Wrote down the rules the agent works under.** Its job, what it may never say (another customer's data, staff names), and that a check it could not run is reported as not checked, never as a pass.
 
-**Found a possible duplicate-order problem.** At least 15 active customers have orders repeated more than 30 days later. In the one customer examined, nearly all were sent to the ERP twice. Not yet confirmed; engineering should look.
+**Found a possible duplicate-order problem.** 42 active customers have orders that repeat an earlier order more than 30 days later: 1,435 orders in six months. At 21 of them, both copies were sent to the ERP (1,185 orders). Engineering needs to say whether these are real duplicates or re-orders the system allows on purpose.
 
 Nothing is in the Agent Factory repo yet. All of it is in a private repo, ready to move into the Agent Factory.
 
@@ -87,5 +86,5 @@ The order of work:
 
 ## Where you come in
 
-- **Price tier.** The board leans T3. T2 makes sense if customers treat order tracking as standard. The email alert applies to most customers, the order alert to about one in six.
+- **Price tier.** The board leans T3. T2 makes sense if customers treat order tracking as standard. The order alert applies to 17 of the 58 active customers who order; the email alert to 4.
 - **Sign-off before anything enters the Agent Factory repo.** I suggest Kevin for technical and you for commercial.
