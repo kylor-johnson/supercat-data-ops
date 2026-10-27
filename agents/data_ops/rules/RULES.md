@@ -1,28 +1,28 @@
 # Detection rules: what each one means
 
-Written by the lead from the code and fixtures. Kylor approved the meaning lines for A1, A2 and A3 on
-2026-10-27 (decision 4) and set R1 and the DO-11 line below (decisions 1 and 2). The Rails owner reads
-each rule against the server seams. Each rule is a module in this folder with a version, a live read
+Written by the lead from the code and fixtures. Kylor set the meaning lines for A1, A2 and A3 on
+2026-10-27 (decision 4) and RV1 and the DO-11 line below (decisions 1 and 2). Each rule is read against
+the server code and Postgres; the Rails owner is asked only what those cannot answer. Each rule is a module in this folder with a version, a live read
 (`LIVE_SQL`, one org per run) and `evaluate()`, which turns the read into one fixed sentence.
 
 Run: `python3 -I agents/data_ops/rules/run_rules.py` from the repo root. It scores the rule output
 with the factory runner on the frozen fixtures. Result on 2026-10-27: PASS 8/8, exit 0 (A1 v0.2, A2 v0.2,
-A3 v0.1, R1 v0.1).
+A3 v0.1, RV1 v0.1).
 
 | Rule | Case | Question asked | Fires when | Silent when | NOT CHECKED when | Evaluated N of M |
 | --- | --- | --- | --- | --- | --- | --- |
 | A1 v0.2 | DO-01 | Did my submitted orders reach my ERP? | An active submitted order in a push org had a failed send, is still unexported, was submitted 24 hours to 180 days ago, and is of an order type the org's ERP accepted at least once in that window | Every counted order with a failed send was exported later; stuck orders of types the ERP never accepted are named as not counted | Export type is blank or Pull (no push); no failed send in the window | Orders with at least one failed send in the window |
 | A2 v0.2 | DO-06 | Did the data files I sent load? | A file type was rejected whole (fatal) and no clean file of that type arrived within 24 hours | Every whole-file rejection was followed by a clean file within 24 hours; nothing rejected whole | No import in the last 30 days | Imports of that file type, out of all imports in the window |
 | A3 v0.1 | DO-10 | Is anyone receiving my order emails? | Order email is on (device setting, or the web flag) and no recipient is set at the account, backup or any user group, with orders submitted in 180 days | A recipient is set; order email is off; no orders in 180 days | Never: every input is a stored setting | Recipient settings: account, backup, one per user group |
-| R1 v0.1 | R1 | Which accepted files need a review? | A file was accepted (not rejected whole) with refused rows or warnings, and the issue's pattern has not been approved. Not an alert: a review item. Patterns in 2 or more files are marked repeating | No accepted file has an unapproved issue; approved patterns are counted and named as approved | No import in the last 30 days | Imports in the last 30 days |
+| RV1 v0.1 | RV1 | Which accepted files need a review? | A file was accepted (not rejected whole) with refused rows or warnings, and the issue's pattern has not been approved. Not an alert: a review item. Patterns in 2 or more files are marked repeating | No accepted file has an unapproved issue; approved patterns are counted and named as approved | No import in the last 30 days | Imports in the last 30 days |
 
 ## Sources
 
 - A1: push = an export type other than `''` and `Pull` (`supercat_server` `app/services/order_exporting.rb:2-12`,
-  `:116-118`). Inferred that every custom exporter pushes; confirm `exporter.push?` with the Rails owner.
-- A2, R1: `import_events.data` is serialized; decoding as in `evals/extract/do06_extract.rb` and
-  `evals/extract/r1_decode.rb`. Severities from `app/models/importer.rb`. R1 patterns are the message with
-  codes and line numbers taken out (`r1_accepted_with_issues.pattern()`).
+  `:116-118`). Inferred that every custom exporter pushes; confirm `exporter.push?` in code.
+- A2, RV1: `import_events.data` is serialized; decoding as in `evals/extract/do06_extract.rb` and
+  `evals/extract/rv1_decode.rb`. Severities from `app/models/importer.rb`. RV1 patterns are the message with
+  codes and line numbers taken out (`rv1_accepted_with_issues.pattern()`).
 - A3: recipients per `app/models/order_builder.rb:186-191`; web flag fallback per
   `app/models/mobile_site.rb:171-179`.
 
@@ -31,13 +31,13 @@ A3 v0.1, R1 v0.1).
 1. **Only a fatal import is an alert.** Files that went through with refused rows or warnings are flagged
    for review, then approved if they are fine. Repeating issues matter most: they often mean a field
    configured in the Admin Console that the file does not carry, or a customer field such as an address
-   that is not filled. Built as R1; A2 is unchanged except its window (30 days, was 8).
+   that is not filled. Built as RV1; A2 is unchanged except its window (30 days, was 8).
 2. **A resubmitted order matters only when its order number changed.** A1 is unchanged: an order sent
    again under the same order number is the same order. A new rule (DO-11, below) flags an order that came
    in again under a new order number, so the admin knows to check the ERP for copies when reconciling.
 3. **A1 keeps 180 days.** No age cap.
 4. **The meaning lines above stand.**
-5. **Drift review edits.** Yes to edit 3 (run A2 and R1, and DO-13 once built, on every onboarding build in
+5. **Drift review edits.** Yes to edit 3 (run A2 and RV1, and DO-13 once built, on every onboarding build in
    the internal lane; `CONTRACT.md`, Lane and instance). Yes to edit 2 when the DO-13 rule is written (below).
    Edits 4 (L4 start condition) and 6 (daily priced-share count) are held until after L2.
 
@@ -48,9 +48,9 @@ A3 v0.1, R1 v0.1).
   data, not by name (11,553 of 11,759 quotes in active push orgs were exported). Open: a type the ERP
   accepts but sends rarely, with none in the window, is not counted. Live run (L2): 3 of 9 counted orders
   had more than one failed attempt; the sentence drops "on their one attempt" then.
-- A2: D6, who sends the files. Until it is answered, A2 and R1 run in the internal lane only.
-- R1: approvals are an input list today (`approved` in the fixture). Where approvals are stored, and who
-  may approve, comes with the hosted page (L2). Not yet run against a second org.
+- A2: D6, who sends the files. Until it is answered, A2 and RV1 run in the internal lane only.
+- RV1: approvals are an input list today (`approved` in the fixture). Where approvals are stored comes with the hosted page (L2); the customer's admin
+  approves their own patterns. Not yet run against a second org.
 - A3: an org with no account recipient but a recipient on some user groups is silent today. Reps in the
   other groups send email to nobody. Not yet a case; needs a fixture before the rule changes.
 
@@ -61,7 +61,7 @@ A3 v0.1, R1 v0.1).
   `app/models/order.rb:797-816`) and the earlier copy was exported, so both may sit in the ERP. Silent when
   the order number is unchanged, or the earlier copy never reached the ERP. Post-fix data (after 12 Aug):
   244 of 404 same-type repeats had a suffixed number; 91 repeats were exported twice, at 5 orgs. Lane:
-  review item, internal first; customer-facing once Brent answers whether those ERPs replace or add a copy.
+  review item, internal first; customer-facing once the per-export-type duplicate table (`plan/SPEC_A1_RESEND.md`) is checked against the receiving system. DO-11 is parked.
 - **DO-13, imported prices did not land** (drift edit 2): fire only on a visible imported level that at
   least one customer defaults to and that is priced on fewer than half of active products; a level priced
   through contract prices, and a mostly unpriced level no customer uses, stay silent.

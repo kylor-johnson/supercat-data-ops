@@ -6,10 +6,12 @@ not travel; what matters from them is copied here.
 
 ## State
 
-- The work is **paused for an alignment check.** Kylor gives his own feedback first. Then an
-  independent agent runs `plan/ALIGNMENT_REVIEW_PROMPT.md`, with that feedback pasted in at the top.
-  Don't start new rules (DO-11, DO-04, DO-13) until both are in.
-- **Rules:** A1 v0.2, A2 v0.2, A3 v0.1 and R1 v0.1. Meaning lines and Kylor's five decisions are in
+- The alignment review is done. Direction (Kylor, 2026-10-27): a fixer under approval; the person
+  whose data it is approves a fix, then the agent acts and verifies. Monitor core is A1, A2 and RV1;
+  order email is an internal go-live check; file landing is next, with HelpScout #15487 as the design
+  case. One agent, two jobs. No new rules: DO-11, DO-04 and DO-13 are parked.
+  Specs: `plan/SPEC_FILE_LANDING.md`, `plan/SPEC_A1_RESEND.md`.
+- **Rules:** A1 v0.2, A2 v0.2, A3 v0.1 and RV1 v0.1 (renamed from R1, which clashed with ADR 006). Meaning lines and Kylor's five decisions are in
   `rules/RULES.md`.
 - **Tests:** golden set v0.7 passes 52/52, and the rule output passes 8/8 (`evals/RESULT_v0.7.md`).
 - **Live run:** two active orgs, L1 and L2 (`evals/LIVE_RUN_2026-10-27.md`).
@@ -53,7 +55,7 @@ python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py age
 ## Standing rules (from Kylor)
 
 - **Company repos are read-only.** agent-factory and supercat_server: commit and push only in this
-  repo. Never push to agent-factory without its owner's written yes.
+  repo. Never push to agent-factory or supercat_server.
 - **Database:** SELECT only, under 30 seconds, with a LIMIT and a date window, one org at a time where
   possible. Tell Kylor before running more than a handful of queries.
 - **Active customers only**, for fixtures, samples and counts: the 93 orgs in supercat-4.0

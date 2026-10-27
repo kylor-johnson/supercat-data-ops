@@ -1,6 +1,6 @@
 # Data Ops Agent: Where We Are
 
-For Kjael. This answers the 23 October research board's request and brings you up to date on the data ops agent.
+For the exec team. This answers the 23 October research board's request and brings you up to date on the data ops agent. Feedback welcome.
 
 ## The short version
 
@@ -41,7 +41,7 @@ The onboarding tools already know what bad data looks like. Their checks become 
 
 One foundation serves both sides: SuperCat uses it internally, and customers buy the alerts. We build it once.
 
-It copies Felix's standard and builds in two of Felix's lessons from day one: two approvers, and usefulness tested early.
+It copies Felix's standard and builds in one of Felix's lessons from day one: usefulness tested early.
 
 ## What I've done on the data ops agent
 
@@ -63,10 +63,9 @@ Nothing is in the Agent Factory repo yet. All of it is in a private repo, ready 
 
 ## Why you should see it now
 
-- The groundwork is finished, and every next step needs someone besides me: a read-only database login from Brent, technical sign-off from Kevin, commercial sign-off from you.
+- The groundwork is finished. The next build steps need two access items only: a read-only database credential and a deploy path for the scheduled job.
 - The board asked for this, and the numbers now come from every account, not a handful of tickets.
-- Felix's lesson: settle approvers and price before building, not after.
-- You, Kevin and Brent have not yet agreed to the plan, and it should not move further without that.
+- I am building it as far as I can and will show it working. Feedback on direction and price is welcome at any point.
 
 ## Where this goes
 
@@ -84,7 +83,7 @@ The order of work:
 4. Catalog work (checking uploads, mapping columns) once customers run their own uploads. Until then it stays the paid Data Assessment.
 5. Later, possibly: Felix and this agent become one assistant covering sales and data. A direction, not a plan.
 
-## Where you come in
+## Where your feedback helps
 
 - **Price tier.** The board leans T3. T2 makes sense if customers treat order tracking as standard. The order alert applies to 17 of the 58 active customers who order; the email alert to 4.
-- **Sign-off before anything enters the Agent Factory repo.** I suggest Kevin for technical and you for commercial.
+- **Feedback on where the work should live.** Today it is in a private repo; the company repos are read-only for this work.

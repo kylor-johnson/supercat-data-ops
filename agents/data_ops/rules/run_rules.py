@@ -23,14 +23,14 @@ sys.path.insert(0, str(HERE))
 import a1_push_not_resent  # noqa: E402
 import a2_rejected_no_recovery  # noqa: E402
 import a3_order_email_no_recipient  # noqa: E402
-import r1_accepted_with_issues  # noqa: E402
+import rv1_accepted_with_issues  # noqa: E402
 from common import load_fixture  # noqa: E402
 
 RULES = {
     "DO-01": a1_push_not_resent,
     "DO-06": a2_rejected_no_recovery,
     "DO-10": a3_order_email_no_recipient,
-    "R1": r1_accepted_with_issues,
+    "RV1": rv1_accepted_with_issues,
 }
 
 DATA_OPS = HERE.parent

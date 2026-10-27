@@ -1,4 +1,4 @@
-"""R1 · Accepted with issues, flag for review (Kylor's decision 1, 2026-10-27). Meaning lines: RULES.md, R1.
+"""RV1 · Accepted with issues, flag for review (Kylor's decision 1, 2026-10-27). Meaning lines: RULES.md, RV1.
 
 A2 alerts on a file rejected whole (fatal). Everything else that came back with refused rows
 (error) or warnings is not an alert: it is a review item. Issues are grouped by file type and
@@ -16,7 +16,7 @@ import re
 
 from common import ALERT, NOT_CHECKED, NOTHING, Result, day_range, parse_ts
 
-RULE_ID = "R1"
+RULE_ID = "RV1"
 VERSION = "0.1"
 QUESTION = "Which accepted files need a review?"
 LANE = "internal_ops"
@@ -25,7 +25,7 @@ RECURRING_FILES = 2  # a pattern in this many files or more is marked as repeati
 SEVERITIES = ("error", "warning")  # information (image lists, halted jobs) is never flagged
 SHOWN_PER_TYPE = 2
 
-# Same read as A2 (import_events, one org), over 30 days; decoding as in extract/r1_decode.rb.
+# Same read as A2 (import_events, one org), over 30 days; decoding as in extract/rv1_decode.rb.
 LIVE_SQL = f"""
 SELECT ie.id, ie.created_at, ie.data
 FROM import_events ie

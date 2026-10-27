@@ -1,6 +1,6 @@
 {
   "header": {
-    "case": "R1",
+    "case": "RV1",
     "as_of": "2026-10-27T14:18:10Z (DB now())",
     "org": "F13",
     "tables_read": {
@@ -14,13 +14,66 @@
     "sql": "SELECT ie.id, ie.created_at, ie.data\nFROM import_events ie\nWHERE ie.organization_id = :org_id\n  AND ie.created_at >= now() - interval '30 days'\nORDER BY ie.created_at\nLIMIT 500",
     "window_days": 30,
     "row_count": 73,
-    "decoding": "Rails serialized YAML, decoded with Ruby Psych YAML.safe_load(permitted_classes: [Symbol]) (extract/r1_decode.rb). Messages reduced to patterns by rules/r1_accepted_with_issues.pattern().",
+    "decoding": "Rails serialized YAML, decoded with Ruby Psych YAML.safe_load(permitted_classes: [Symbol]) (extract/rv1_decode.rb). Messages reduced to patterns by rules/rv1_accepted_with_issues.pattern().",
     "pseudonyms": "Org ids -> F<n>, import_event ids -> E<n>. Customer and item codes removed from messages.",
     "fixture_run": "This is a frozen fixture, never a customer alert.",
     "raw_source": "Raw import_events.data and decoded messages are kept privately ($DATAOPS_RAW/live_2026-10-27).",
-    "part": "failure",
-    "expected": "REVIEW: 5 accepted files with refused rows (Customers 3, Products 2) and 6 Inventory and 2 Products files with warnings; nothing rejected whole."
+    "part": "counter",
+    "expected": "SILENT: same imports, every issue pattern approved earlier by a reviewer.",
+    "note": "Same 73 events as RV1-failure; the approved list holds all 10 file type and pattern pairs found in them."
   },
+  "approved": [
+    {
+      "file_type": "Customers",
+      "pattern": "Validation failed: Billing address1 can't be blank: Customer # = <code>",
+      "approved_by": "reviewer"
+    },
+    {
+      "file_type": "Customers",
+      "pattern": "Validation failed: Billing city can't be blank, Billing state can't be blank: Customer # = <code>",
+      "approved_by": "reviewer"
+    },
+    {
+      "file_type": "Customers",
+      "pattern": "Validation failed: Billing post code can't be blank: Customer # = <code>",
+      "approved_by": "reviewer"
+    },
+    {
+      "file_type": "Customers",
+      "pattern": "Validation failed: Billing state can't be blank: Customer # = <code>",
+      "approved_by": "reviewer"
+    },
+    {
+      "file_type": "Customers",
+      "pattern": "Validation failed: Buyer email is invalid: Customer # = <code>",
+      "approved_by": "reviewer"
+    },
+    {
+      "file_type": "Customers",
+      "pattern": "Validation failed: Code has already been taken: Customer # = <code>",
+      "approved_by": "reviewer"
+    },
+    {
+      "file_type": "Customers",
+      "pattern": "Validation failed: Code is too long (maximum is 20 characters): Customer # = <code>",
+      "approved_by": "reviewer"
+    },
+    {
+      "file_type": "Inventory",
+      "pattern": "Product not found, record ignored., BaseItemCode=<code>",
+      "approved_by": "reviewer"
+    },
+    {
+      "file_type": "Products",
+      "pattern": "Item not found: <code>",
+      "approved_by": "reviewer"
+    },
+    {
+      "file_type": "Products",
+      "pattern": "Related item: <code> not found, BaseItemCode=<code>",
+      "approved_by": "reviewer"
+    }
+  ],
   "events": [
     {
       "event": "E29",

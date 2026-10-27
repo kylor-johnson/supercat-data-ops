@@ -1,8 +1,8 @@
-# Decodes import_events.data (Rails `serialize :data`, YAML with Ruby symbols) for R1, keeping
+# Decodes import_events.data (Rails `serialize :data`, YAML with Ruby symbols) for RV1, keeping
 # every message with its severity. Output stays private: messages hold raw customer and item codes.
 # Input:  $DATAOPS_RAW/live_2026-10-27/a2_227_raw (one <event id>.yml per row + manifest.json)
-# Output: $DATAOPS_RAW/live_2026-10-27/a2_227_decoded.json, read by extract/r1_build.py
-# Run: ruby agents/data_ops/evals/extract/r1_decode.rb  (from the repo root)
+# Output: $DATAOPS_RAW/live_2026-10-27/a2_227_decoded.json, read by extract/rv1_build.py
+# Run: ruby agents/data_ops/evals/extract/rv1_decode.rb  (from the repo root)
 require 'yaml'
 require 'json'
 

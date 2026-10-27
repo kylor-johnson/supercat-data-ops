@@ -34,8 +34,8 @@ whose_instance: the customer's
 - **internal_ops** is the ingestion harness, config check and Data Assessment
   instrument, run on a laptop and later internal Windmill schedules, operated by
   Kylor and SuperCat staff (brief §4c, Internal column). From L1 it also runs A2
-  and R1 (and DO-13 once built) on every onboarding build, so staff see a failed
-  or partial landing before go-live (drift review edit 3, approved 2026-10-27). HelpScout drafting and
+  and RV1 (and DO-13 once built) on every onboarding build, so staff see a failed
+  or partial landing before go-live (drift review edit 3, Kylor's call 2026-10-27). HelpScout drafting and
   meeting prep sit in that column too, but are no-gos as jobs of this agent
   (brief §4a, No-gos). See Q2.
 - Shared by both lanes: the contract and lock, the golden-set runner and cases,
@@ -53,8 +53,9 @@ the count. It does not say why. "3 orders submitted since Monday have not
 reached your ERP." It never says why (brief §4b, alert 1).
 
 It is not a bug tracker, a feature backlog or a Jira triage tool (brief §4a,
-Scope boundary). It does not fix, resend, void or import anything (brief §4a,
-No-gos).
+Scope boundary). It writes nothing until the person whose data it is approves a specific
+proposed fix; then it acts through an existing server action and verifies
+(`plan/SPEC_A1_RESEND.md`). It never resends, voids or imports on its own.
 
 ## Recipient and trust boundary
 
@@ -151,7 +152,7 @@ or Felix gives no rule, the line is an open question.
 | Never emit | If a sentence cannot be said without a never-emit item, the agent says the fact without it, or says nothing. | Brief §4a, Never emit. How a blocked sentence is reported internally: Q8. |
 | Decline | Says what was not checked and stops. | Brief §4a, Decline. |
 | Surface | No alerts found: "evaluated N of M, none found", only when the check ran. If the daily email cannot send, the page still shows the result. | First half: invariants 1-2. Second half: open, Q9. |
-| No-gos | Never relaxed when empty. An empty alert never triggers a resend, void or import. | Brief §4a, No-gos. |
+| No-gos | Never relaxed when empty. An empty or missing alert never triggers a write; every write needs the data owner's approval of a named proposal. | OVERVIEW No-gos. |
 
 ## HITL budget
 
@@ -170,9 +171,9 @@ hitl:
     purpose: produce fixture and trace evidence before any hosted job exists
     retirement: >-
       a scheduled read-only Rails job runs the three alerts
-      (brief §6, Brent's L2 spec row; brief §4d, L2)
+      (brief §6, L2 Rails spec row; brief §4d, L2)
     never: relaying an alert to a customer by hand; resending, voiding or
-      importing (brief §4a, No-gos, "selling the hand-patching")
+      importing without the data owner's approval (OVERVIEW No-gos)
 
   - step: human labels each scar pair Y or N and names the ticket behind it
     who: Kylor (brief §6, "Kylor writes three fields per case")
@@ -184,16 +185,17 @@ hitl:
     never: typing a live case by hand (standards/market_facing_agents.md:457)
 
   - step: human writes the meaning line of each detection rule
-    who: Kylor writes; Rails owner (Kevin or Brent, open) reads against the
-      seams (brief §6, L1 rules row)
+    who: Kylor writes; each rule is read against the server code and Postgres
+      first, and the Rails owner is asked only what those cannot answer
+      (brief §6, L1 rules row)
     purpose: the rule's denominator is the honesty (brief §6, L1 note)
     retirement: open, Q10
     never: a rule that reads a column the importer does not maintain; that
       rule is NOT CHECKED until it does (brief §6, L1 rules row)
 
   - step: review of alert wording before the first partner admin sees it
-    who: Kylor reviews wording only; the Rails spec is the Rails owner's
-      (Kevin or Brent, open) (brief §6, L1 Brent's spec row)
+    who: Kylor reviews wording; the Rails page needs deploy access
+      (an access item; brief §6, L1 Rails spec row)
     purpose: catch a never-emit item or a stated cause before a customer does
     retirement: >-
       L2 exit is met: one partner admin got a true alert on their own org,
@@ -220,17 +222,14 @@ hitl:
       (standards/market_facing_agents.md:430-434)
     never: guessing the feed from fleet habit (brief §4i)
 
-  - step: two approvers sign each layer exit and release record
-    who: Kylor owns the record; approvers open (brief §8, D5)
-    purpose: no layer exits on one signature (brief §6, L1 "One signature:
-      not exited"; brief §9, "One approver")
-    retirement: none (gate, not agent). Copied from CONTRACT.md:65-67
-
-  - step: Gate 1 owner for first customer exposure
-    who: open (Q12)
-    purpose: credibility
-    retirement: none (gate, not agent). Copied from CONTRACT.md:65-67 and
-      standards/market_facing_agents.md:436-438
+  - step: the person whose data it is approves each proposed fix
+    who: the customer's admin; Kylor stands in until the Admin page exists
+    purpose: the agent proposes, the data owner decides, then it acts and
+      verifies (`plan/SPEC_A1_RESEND.md`)
+    retirement: retain; recipient authority is the product requirement
+      (standards/market_facing_agents.md:430-434)
+    never: acting on a proposal that was not approved, or approving for a
+      customer who did not see it
 
   - step: SuperCat staff handle a platform-wide failure
     who: open (Q13)
@@ -240,9 +239,9 @@ hitl:
       standards/market_facing_agents.md:407)
 ```
 
-**Not a human step of this agent.** The admin resending an order, re-uploading
-a file or setting a recipient. That is the customer acting on a true alert. The
-agent never does it for them (brief §4a, No-gos). Copied in spirit from the
+**Not a human step of this agent.** SuperCat staff patching a customer's data
+by hand. The customer's admin approving a proposed fix is the product's approve
+button, listed above. Copied in spirit from the
 GTM line at `CONTRACT.md:70`: staff work must not become the pipeline.
 
 ## Lifecycle exit criteria
@@ -252,17 +251,17 @@ From brief §4d. Layers, not Felix's rungs.
 ### L0 Foundation → L1 Rules and traces
 
 - The cases run through the factory's runner on frozen fixtures and the honest
-  result is recorded. The baseline is a number. The memo is with Kjael. Two
-  approvers are named (brief §4d, L0 exit).
+  result is recorded. The baseline is a number. The update for the exec team is
+  written (brief §4d, L0 exit).
 
 ### L1 → L2 Hosted page
 
 - Every detectable case alerts and every counterexample stays silent on
   fixtures. One run is traced end to end. The two credential-blocked ingestion
   clients move from exit 10 to 0 or 7 (brief §4d, L1 exit).
-- Entry to L2 also needs Brent's spec approved and a design partner named on
-  data (brief §4d, L2 entry). Whether Brent still owns the Rails work is open
-  (brief §8, D10).
+- Entry to L2 needs a Rails spec and a design partner chosen on data (brief
+  §4d, L2 entry). Access items: a read-only database credential and a deploy
+  path. Open fact: where the job is hosted (brief §8, D10).
 
 ### L2 → L3 Authorize
 
@@ -299,15 +298,16 @@ From brief §4d. Layers, not Felix's rungs.
 - **Q10.** When does the human meaning-line step retire? No source gives a
   condition. If none is found, brief §6 says cut it.
 - **Q11.** Who turns a false alert into a case, and when does that step retire?
-- **Q12.** Who owns Gate 1 for first customer exposure?
+- **Q12.** Retired. There is no sign-off gate. First customer exposure is a
+  design partner who agrees to see alerts.
 - **Q13.** Who at SuperCat receives the internal platform-wide alert?
 - **Q14.** Does a model write any alert text, or are all sentences fixed
   templates? Felix splits determinism from model language
   (`OVERVIEW.md:54-56`). The brief gives fixed sentences only (§4b).
-- **Q15.** Rails owner (Kevin or Brent, open). Brief §8, D10. Felix's M0 record
-  gives Kevin Felix's technical path (`plan/M0_DECISION_SESSION_DRAFT.md:17-18`),
-  and says Brent is not required for Felix's Stage 0 (`:7-10`). It does not
-  decide this agent.
+- **Q15.** Where does the scheduled job run, and with what credential? Access
+  items: a read-only database credential and a deploy path. Brief §8, D10.
+  Felix's M0 record gives Kevin Felix's technical path
+  (`plan/M0_DECISION_SESSION_DRAFT.md:17-18`); nothing there covers this agent.
 - **Q16.** Should alert A3 cover web orders through the mobile site flag as
   well as the device setting? Brief §8, D13.
 - **Q17.** Is 24 hours right for A1 and A2? Brief §8, D7.

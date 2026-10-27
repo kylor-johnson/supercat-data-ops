@@ -73,9 +73,9 @@ Findings made along the way (the detail is in the brief):
 
 ## Changed since the brief was written: Kylor's standing instructions
 
-- **No permission framing with the CEO.** Do not write asks or sign-off steps for Kjael. Kjael gets
-  short, strong updates on where this stands. The one hard gate that remains: nothing is pushed to
-  `agent-factory` without a written yes from its owner.
+- **No permission framing.** Do not write asks, approvals or sign-off steps for Kjael, Kevin or Brent.
+  They get short, strong updates and give feedback. We ask only for access we cannot get ourselves
+  or a fact the code and Postgres cannot answer. Company repos are read-only; nothing is pushed to them.
 - **No timelines.** No dates, deadlines or "by Friday" targets. Give order and dependencies only.
 - **Light process.** No sign-off ceremonies or extra documents beyond what the work needs to ship.
 - **Fixtures come only from active customers** (the list above). An org not on the list can only be
@@ -90,7 +90,7 @@ Findings made along the way (the detail is in the brief):
 ## Hard rules
 
 - Read-only on company repos (agent-factory, supercat_server). Write and commit only to the private
-  repo `supercat-data-ops`. Never push to agent-factory without its owner's written yes.
+  repo `supercat-data-ops`. Never push to agent-factory or supercat_server.
 - Database: only `mcp__supercat-postgres-vpn__execute_sql`, SELECT only, each query under 30
   seconds, with a LIMIT and a date window. No org names in output you write. If the MCP hangs, use
   `MCP_PROTOCOL_NEGOTIATION=legacy` and do not retry blind. Tell Kylor before running more than a
@@ -116,6 +116,6 @@ Findings made along the way (the detail is in the brief):
    The plan relies on L1 turning alerts into fixed sentence templates; confirm that L1 says so.
 4. **Several engineering questions block alert accuracy:** "must be Confirmed" refusals (D16), why
    226 orgs run the legacy importer, the possible duplicates, and who owns the Rails work (Brent or
-   Kevin). None of them is our work to fix, but L2 cannot start until they are answered.
+   Kevin). Try the code and Postgres first; ask the Rails owner only what they cannot answer.
 5. **The memo and the mockup have no next use defined.** Decide whether the mockup becomes the L2
    spec's reference screen. If neither serves the work, say so.

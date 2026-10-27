@@ -38,11 +38,44 @@ Read from `supercat_server` master `69181e6` and production Postgres, read-only,
   customer's own systems); 278 at 23 orgs came from irregular uploads, sender unknown.
   **Still open:** S3 or FTP access logs (who put each file) for the irregular ones.
 
-## Still needed from the Rails owner
+## Answered from supercat_server code (`origin/master` 69181e6), 2026-10-27
 
-1. Read access to S3 access logs or CloudTrail for the FTP bucket, or a source and user column on
-   `import_events`, so irregular uploads can be split into customer and SuperCat staff (D6).
-2. For the 5 orgs whose repeats reached the ERP twice: does their ERP connector upsert on `uuid`? One
-   org holds 66 of the 91.
-3. The read-only replica credential for the ingestion harness (or confirm the MCP emit-SQL route is
-   acceptable instead).
+- **Does a resend duplicate in the ERP? By export type.** NetSuite: no. It sends `externalId`
+  `sc-order-<id>` and checks `sales_order_exists?` first (`app/services/netsuite/sales_order_payload.rb:29`,
+  `api_client.rb:32-34`). QuickBooks, Libco, Coaster: no existence check or idempotency key anywhere in the
+  exporter (keyword search), so a second send can create a second document (Inferred; depends on the ERP's
+  own uniqueness setting). StdJSON and the custom exporters POST a payload to the customer's endpoint
+  (StdJSON carries `uuid`, `std_json.rb:165`); what the receiver does with a second post is on the
+  customer's side and not visible to us. A resend sets `is_exported` false and re-queues the same export
+  (`orders_controller.rb:221-236`); it does not look at `num_failures`.
+- **No-row inventory display.** The server reads inventory as `products LEFT JOIN inventories` with
+  `SUM(...)` (`app/services/products/with_inventories.rb`), so an item with no row has NULL quantities, not
+  0. `availability_string` is blank for both NULL and 0 (`app/models/product.rb:565-572`). Inventory import
+  is a full replace: `InventoryImporter` inherits `before_import` from `ActiveRecordImporter`, which runs
+  `delete_all` for the org (`active_record_importer.rb:195-198`). Taxonomy import also cleans and rebuilds
+  (`taxonomy_importer.rb`, "before cleaning the database"); it saves only the restrict-to-admin and user-type
+  maps and re-applies them. Products are a delta importer with their own `before_import`
+  (`product_importer.rb:97`).
+- **Dry run or hold for incoming files: none.** A keyword search found `dry_run` only in Stripe invoicing and
+  an internal migration, not in any importer. A data file is written to one S3 key per file type
+  (`<shortname>/data/<file_type>`), overwriting the previous one (`tools_controller.rb:432-455`).
+- **Who sent a file: not recorded.** `import_events` has four columns: id, created_at, organization_id,
+  data (`db/structure.sql`). The Admin upload (`tools_controller#upload_file`) and the API upload
+  (`api/v1/files_controller.rb`) write no audit entry; FTP and an inbound-email inventory path
+  (`inbound_emails/inventory/processor.rb`) also land files. The importer host keeps up to 10 `.bak`/`.ibak`
+  copies per file type (`importer/cron.rb`), which may be the only history of prior files.
+
+## Leftovers: access items and facts the code cannot answer
+
+1. **Access: a read-only database credential** for the ingestion harness, or a decision to keep the MCP
+   emit-SQL route.
+2. **Access: S3 access logs, CloudTrail or versioning status** for the FTP bucket (infrastructure, not in
+   the repo). Needed to say who sent each file and to know whether a prior file can be recovered.
+3. **Fact: do the `.bak` copies on the importer host persist and can the app read them?** Decides whether
+   "re-apply the last good file" is possible.
+4. **Fact: iPad display of an item with no inventory row.** The iPad client is not in supercat_server; only
+   the server path is answered above.
+5. **Access: a deploy path** for the scheduled Rails job and the Admin page.
+6. **Fact: does a file in the FTP folder import automatically on arrival?** The watcher that moves S3 files
+   to the importer is not in supercat_server. If it does, a file preview can only run after the file has
+   applied, so file landing needs a holding folder or a hold (`plan/SPEC_FILE_LANDING.md`).

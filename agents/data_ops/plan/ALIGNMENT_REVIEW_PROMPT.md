@@ -112,12 +112,12 @@ to their ERP. Kylor doesn't want this to be a distraction if it isn't applicable
 
 Answer **C. The lane.**
 - Measured against the strategy thesis and the research board, is the right first product the post-live
-  alerts (A1, A2, A3 and R1)? Or is it a file-landing agent for incoming feeds, which profiles, predicts
+  alerts (A1, A2, A3 and RV1)? Or is it a file-landing agent for incoming feeds, which profiles, predicts
   the effect of a file, proposes a fix, drafts what to ask the sender, and applies it on approval? Or a
   mix?
 - Does the order-email check belong in the first product at all?
 - Which parts of the current foundation carry over to the alternative: the rule format, "evaluated N of
-  M", the golden-set cases and the R1 approve step? Name what would be thrown away.
+  M", the golden-set cases and the RV1 approve step? Name what would be thrown away.
 - Would #15487 make a good first design case? Say what's missing to run the agent on that customer's
   next file.
 
@@ -162,12 +162,12 @@ The agent's first product is four read-only checks, each a fixed sentence with "
 - **A1:** an order failed to reach the ERP.
 - **A2:** a data file was rejected whole.
 - **A3:** order email is on with no recipient.
-- **R1:** accepted files with refused rows or warnings, flagged for review.
+- **RV1:** accepted files with refused rows or warnings, flagged for review.
 
 They are scored by the factory's golden-set runner on frozen, de-identified fixtures (52 of 52 pass). They
 have run once on live reads of two active customers. Nothing has been sent to a customer. There is no
 hosted page, no model in the loop, no trace and no release beyond v0. The next steps on the plan are
-more rules (DO-11, DO-04, DO-13), then a Rails page built by the Rails owner (L2).
+more rules (DO-11, DO-04, DO-13), then a Rails page (L2; needs deploy access).
 
 ## Questions to answer, verdict first in each
 
@@ -179,7 +179,7 @@ more rules (DO-11, DO-04, DO-13), then a Rails page built by the Rails owner (L2
    take actions under human approval? Sketch the smallest loop that would make it agentic (observe,
    decide, propose, approve, act, verify), and say whether today's plan reaches it and where.
 3. **Commercial.** What would a customer pay for here, and which persona buys it? Which of A1, A2, A3 and
-   R1 would a paying admin value, given the measured reach on active customers? What does Felix have on
+   RV1 would a paying admin value, given the measured reach on active customers? What does Felix have on
    its path to being sold (stages, decision records, release manifest, hosted plan, pricing or packaging)
    that data ops lacks? What does data ops have that Felix lacks? Is Felix the right comparable? If an
    outside product category is a closer comparable, name it, and label it Inferred unless you checked a
@@ -211,6 +211,6 @@ Write `~/scratch/dataops/review/ALIGNMENT_REVIEW.md`, creating the folder if nee
 3. The exec feedback point by point, then answers to A (here and now), B (flag and fix) and C (the lane).
 4. Stop / continue / start lists, at most five items each.
 5. The top five risks.
-6. Questions only Kylor, Kjael (CEO) or Kevin (acting CTO) can answer.
+6. Open facts the code and Postgres cannot answer, and access items we need.
 
 Then print the verdict paragraph and the table in the chat.
