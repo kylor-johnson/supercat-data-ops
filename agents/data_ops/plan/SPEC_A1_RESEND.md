@@ -34,6 +34,20 @@ One page. Labels: Confirmed (read in supercat_server `origin/master` 69181e6, fi
 
 So: batch resend only for NetSuite orders. For every other type, propose one order at a time, with the sentence "Check your ERP for an existing copy of order N before approving." Postgres cannot see the ERP side, so I did not query for it. The 91 repeat orders that reached the ERP twice are iPad uuid repeats, not resends.
 
+## What the 36 confirmed orders look like (query, 2026-10-27)
+
+36 confirmed orders at 8 active customers (about $151,000) are stuck. None uses NetSuite, QuickBooks or Libco, so the batch-safe case covers none of them today. By export type: StdJSONv2 11, Coaster 9, Bluelink 8, StdJSON 4, Abaline 3, WebSan 1. By error text (keyword classes, Inferred):
+
+| Class | Orders | Example text | Proposal |
+|---|---|---|---|
+| Needs a fix first | 18 | "Invalid ECAT order"; "customer_num is required"; "Customer number is blank ... iPad-created customer"; "Warehouse custom field is required"; ShipTo not found | Name the fix; no resend |
+| Receiver error, cause unclear | 10 | "couldn't capture the order"; SAP 500 | Read the cause first; resend with duplicate warning |
+| Delivery failed | 3 | 503 upstream connect error | Resend |
+| Ambiguous transport | 4 | timeout; non-2xx status | Resend one at a time, duplicate warning |
+| Skipped on purpose | 1 | "Order is a resubmission. Will not be sent" | Never |
+
+So resend alone fixes at most 3 to 7 of 36. The first fix for most is upstream (a customer missing from the ERP, a required field), then resend. The oldest is 146 days, the newest 6 days. There is no failure timestamp, so time-to-fix cannot be measured for orders.
+
 ## Guardrails
 
 - Only orders A1 already flagged. Quotes, hold-for-confirmation orders, pull orgs and refused types are never proposed.

@@ -56,6 +56,7 @@ Read from `supercat_server` master `69181e6` and production Postgres, read-only,
   (`taxonomy_importer.rb`, "before cleaning the database"); it saves only the restrict-to-admin and user-type
   maps and re-applies them. Products are a delta importer with their own `before_import`
   (`product_importer.rb:97`).
+- **Do FTP files import on arrival? Yes, automatically, with no hold.** (`supercat_server` `docs/IMPORT_PIPELINE_INFRASTRUCTURE.md`; the org's `ftp-e2e-harness` README describes the same hops.) A customer's FTP upload is synced to the S3 dropbox bucket every 10 seconds; files are staged once the file count is identical in two consecutive catalog snapshots; `CronTask.run_data_import2` runs about every 60 seconds, checks `data_to_import?` for every org and queues the import (`cron_task.rb`). Each file is renamed `.bak` on success and `.failed` on failure. No per-org hold flag gates this (`ftp_import_enabled` is only reported by the MCP builder). Hosting: `infrastructure`, `infrastructure_helm` and `ftp-dropbox-infrastructure` (ProFTPD/SFTP image).
 - **Dry run or hold for incoming files: none.** A keyword search found `dry_run` only in Stripe invoicing and
   an internal migration, not in any importer. A data file is written to one S3 key per file type
   (`<shortname>/data/<file_type>`), overwriting the previous one (`tools_controller.rb:432-455`).
@@ -71,11 +72,7 @@ Read from `supercat_server` master `69181e6` and production Postgres, read-only,
    emit-SQL route.
 2. **Access: S3 access logs, CloudTrail or versioning status** for the FTP bucket (infrastructure, not in
    the repo). Needed to say who sent each file and to know whether a prior file can be recovered.
-3. **Fact: do the `.bak` copies on the importer host persist and can the app read them?** Decides whether
-   "re-apply the last good file" is possible.
+3. **Fact: where do the `.bak` copies live in production?** Code keeps 10 per type on the importer host; the staging harness says `.bak` returns to S3. Decides whether "re-apply the last good file" is possible.
 4. **Fact: iPad display of an item with no inventory row.** The iPad client is not in supercat_server; only
    the server path is answered above.
 5. **Access: a deploy path** for the scheduled Rails job and the Admin page.
-6. **Fact: does a file in the FTP folder import automatically on arrival?** The watcher that moves S3 files
-   to the importer is not in supercat_server. If it does, a file preview can only run after the file has
-   applied, so file landing needs a holding folder or a hold (`plan/SPEC_FILE_LANDING.md`).

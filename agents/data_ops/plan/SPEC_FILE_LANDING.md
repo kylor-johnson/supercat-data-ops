@@ -38,12 +38,12 @@ One page. Labels: Confirmed (read in supercat_server `origin/master` 69181e6, or
 
 ## Does a preview come before the load?
 
-Not known. The watcher that moves FTP files into the importer is not in supercat_server, and no importer has a dry run or hold (keyword search; `dry_run` exists only in Stripe invoicing and an internal migration). If files import on arrival, the agent can only report after the fact. The fix is a holding folder for the integrator, or a hold added server-side. Leftover fact 6 in QUESTIONS_for_Brent.
+**No.** Files import automatically. FTP uploads sync to S3 every 10 seconds, are staged once the file count is stable across two snapshots, and `CronTask.run_data_import2` imports them about every 60 seconds with no hold (`docs/IMPORT_PIPELINE_INFRASTRUCTURE.md`, `cron_task.rb`; Confirmed). No importer has a dry run (keyword search). So today the agent can only report after the load, and a taxonomy file that replaces 170 collections would already have applied. Options: a holding folder for the integrator that is not watched, or a server-side hold. Both are changes outside this repo; the profile can run the moment a file lands, within the same minute.
 
 ## What is missing to run it on that customer's next file
 
 1. A copy of the file on arrival (S3 read access, or versioning on the bucket). Access item.
-2. Whether files import automatically on arrival, and where a holding folder could go. Fact, leftover 6.
+2. A holding point before the load (an unwatched folder for the integrator, or a hold flag). Files import automatically today (above). Access item.
 3. The file profiler as rules with fixtures. The ingestion harness already profiles files internally; its de-identified file fixtures are unchecked.
 4. The five #15487 findings as golden pairs, each with a counterexample (a declared full-replace file; a first import into an empty org).
 5. The live-count queries per org (SELECT only; the read-only route exists).
