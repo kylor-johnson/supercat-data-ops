@@ -1,0 +1,80 @@
+# Session handoff: data ops lead, moving to the Mac mini
+
+Read this first in a new session on any machine. It holds the state, the links, the setup steps, and
+the traps the lead has already hit. The lead's notes on the first machine (Claude Code memory) do
+not travel; what matters from them is copied here.
+
+## State
+
+- The work is **paused for an alignment check.** Kylor gives his own feedback first. Then an
+  independent agent runs `plan/ALIGNMENT_REVIEW_PROMPT.md`, with that feedback pasted in at the top.
+  Don't start new rules (DO-11, DO-04, DO-13) until both are in.
+- **Rules:** A1 v0.2, A2 v0.2, A3 v0.1 and R1 v0.1. Meaning lines and Kylor's five decisions are in
+  `rules/RULES.md`.
+- **Tests:** golden set v0.7 passes 52/52, and the rule output passes 8/8 (`evals/RESULT_v0.7.md`).
+- **Live run:** two active orgs, L1 and L2 (`evals/LIVE_RUN_2026-10-27.md`).
+- **GitHub:** `main` and `l1-rules` are at the same commit. Work on `main`. The release record
+  `releases/data-ops-v0.yaml` still pins v0.5 on purpose.
+
+## Links (Claude Docs, on Kylor's claude.ai account; read with the Claude Docs `read` tool)
+
+| Doc | Link |
+| --- | --- |
+| Brief (single current-state doc) | https://claude.ai/artifact/XEYKKSpqtiEn2a34M63mFR |
+| Execution Plan v2 | https://claude.ai/artifact/VQvASQY7kKWQhPx8b3dSGV |
+| Theme ranking | https://claude.ai/artifact/AN9YZhCUW1ipnpx4pRRJBa |
+| Drift review | https://claude.ai/artifact/UMA8ZMtV5j3wfP3Ab3C81B |
+| L1 review (latest state and decisions) | https://claude.ai/artifact/6Wzw7maeFmyS6BkHcoxoQP |
+| CEO memo (order landing) | https://claude.ai/artifact/XFTtWcGtdRDRW1BhK73AC7 |
+
+These open on any machine signed in to the same claude.ai account, provided the Claude Docs
+connector is enabled in Claude Code there.
+
+## Setup on a new machine
+
+```
+mkdir -p ~/repos ~/scratch/dataops
+git clone https://github.com/kylor-johnson/supercat-data-ops ~/repos/supercat-data-ops
+git clone https://github.com/SuperCatSolutionsLLC/agent-factory ~/scratch/dataops/agent-factory    # read-only
+git clone https://github.com/SuperCatSolutionsLLC/supercat_server ~/scratch/dataops/supercat_server  # read-only
+cd ~/repos/supercat-data-ops
+python3 -I agents/data_ops/rules/run_rules.py     # expect PASS (8/8), exit 0
+python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json   # expect PASS (52/52)
+```
+
+- **Private folder.** `~/scratch/dataops/private/` holds the real org key, the raw rows and the
+  active-customer list. It is never on GitHub. Copy it across by hand (AirDrop or a USB stick) to the
+  same path. The tests and both runners above work without it. The extractors and `run_live.py` need it.
+- **Database.** The Postgres MCP (`supercat-postgres-vpn`) needs the VPN and the same MCP config as the
+  first machine. If it hangs, start Claude Code with `MCP_PROTOCOL_NEGOTIATION=legacy`. Don't retry blind.
+- **Tools.** Python 3 (standard library only) and Ruby 3 (for the `import_events` decoders), plus the
+  `gh` CLI logged in to an account that can read the SuperCatSolutionsLLC repos.
+
+## Standing rules (from Kylor)
+
+- **Company repos are read-only.** agent-factory and supercat_server: commit and push only in this
+  repo. Never push to agent-factory without its owner's written yes.
+- **Database:** SELECT only, under 30 seconds, with a LIMIT and a date window, one org at a time where
+  possible. Tell Kylor before running more than a handful of queries.
+- **Active customers only**, for fixtures, samples and counts: the 93 orgs in supercat-4.0
+  `ttfv/active_orgs.csv`, plus one exception held in the private folder.
+- **No client names** in anything committed or shared. Fixtures use F codes; live runs use L codes.
+  Before every commit, scan the changed files against the active-customer names and shortnames.
+- **No timelines or dates as targets.** Give order and dependencies only. Keep process light, use plain
+  words, verdict first, and label claims Confirmed, Inferred or Not accessible.
+- **Subagents:** state the time and cost, and get Kylor's OK, before running more than one.
+
+## Traps already hit
+
+- **Custom export types are client names.** An org's `export_type` for a custom exporter can carry
+  the customer's own name. The name scan matches only full names and shortnames, so never write a
+  custom `export_type` value into a committed file.
+- **The MCP rejects SQL containing `%`.** Use `left()`, `position()` or concatenation instead.
+- **Per-row LATERAL counts over `import_events` time out.** Group in CTEs instead.
+- **`import_events.data` is serialized Ruby YAML.** Decode it with the Ruby extractors; don't regex-parse
+  it in committed rules.
+- **The table is `login_events`.** `ecat_login_events` does not exist.
+- **`golden_set.json` has a fixed format.** Write it with `json.dumps(d, indent=2, ensure_ascii=False) + "\n"`,
+  or the diff explodes.
+- **Samples mislead.** A newest-N products sample overstated unpriced price levels (new items aren't
+  priced yet). Use full counts before you call something missing.
