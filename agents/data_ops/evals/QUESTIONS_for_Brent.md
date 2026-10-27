@@ -9,19 +9,40 @@ Checked against `supercat_server` master `69181e6`, `db/structure.sql`, 2026-10-
 - **DO-09a NOT CHECKED (importer path: `enable_new_product_importer` = true, read from `organizations.properties -> 'flags'`; 28 orgs per Plan v2, not re-counted here).** Looked for a daily product-count snapshot: active `products` per org per day. None exists. `products.deleted` and `last_modified_at` show current state only. Needed to see one import soft-delete every product the file left out (`app/services/importer/product_importer.rb:102-112`).
 - **DO-09b NOT CHECKED (importer path: `enable_new_product_importer` = false, read from `organizations.properties -> 'flags'`; 226 orgs per Plan v2, not re-counted here; dispatch at `app/services/importer/product_importer.rb:81`).** Same missing table and reason as DO-09a. The legacy path deletes untouched products only when the file has no errors at all (`app/models/importer/product_importer_orig.rb:101-102`).
 
-## For the Rails owner: are DO-11 repeats real duplicates? (added 2026-10-27)
+## Answered from code and Postgres (2026-10-27)
 
-This one answer decides alert 3. Counted on the 94 active customers, read-only, 2026-10-27: 42 orgs
-have a submitted order in the last 180 days whose `uuid` matches an earlier order of the same org
-created more than 30 days before. 1,435 such orders; in 21 orgs both copies have `is_exported` true
-(1,185 orders); one org holds 485 of them.
+Read from `supercat_server` master `69181e6` and production Postgres, read-only, active customers only.
 
-- The server's suppression (`app/services/orders/create.rb:89-104`) only blocks a repeated uuid when
-  the earlier copy is more than 30 days old, yet these rows exist. Which path lets them through:
-  the order-type change, the newer-iPad-build exception or the bypass org (`:20-25`, `:193-229`)?
-- Is a re-order under the same uuid ever intended? If yes, which field tells it apart from a replayed
-  draft (line items, order type, total)?
-- If they are real duplicates, does the ERP receive both and create two orders?
+- **DO-11, duplicates: mostly allowed edits.** Since the final suppression change (`0381dcc`, 12 Aug),
+  a uuid repeated 30+ days later gets through only when the rep is on iPad build 20260808 or newer
+  (treated as a real edit, `app/services/orders/create.rb:177-184, 209-229`), when the order type
+  changed (quote to order, `:190-205`), or on web orders, which skip this code. Of 1,435 repeats in 180
+  days, 825 predate the fix. After it, 404 same-type repeats at 29 orgs: 297 changed total (edits), 244
+  carry the suffixed order number of a revision, 107 kept the same total and customer, and 91 of those
+  reached the ERP twice, at 5 orgs (66 in one). The ERP payload carries both `uuid` and `order_number`
+  (`app/services/order_exporting/std_json.rb:138, 165`).
+  **Still open:** whether each customer's ERP connector treats a second payload with the same uuid as an
+  update or a new order. Not visible from our side.
+- **D16, "must be Confirmed": not a landing failure.** `export_order?` skips unconfirmed orders only when
+  the superadmin setting `skip_nonconfirmed_orders` is on (`app/services/order_exporting.rb:110-114`;
+  `app/views/organizations/_superadmin_fields.html.erb:229`). The refused orders are Wish List and Quote
+  types in an org whose ERP accepts only Confirmed. Resending cannot fix them; turning that setting on
+  can, and only SuperCat staff can. They belong in the internal config check, not alert 1.
+  Of the 120 stuck orders in active push orgs: 36 Confirmed (8 orgs, about $154,000), 70 quotes (4 orgs,
+  about $689,000), 8 hold-for-confirmation, 5 wish lists, 1 other. Quotes are normal ERP traffic: 11,553
+  of 11,759 quotes in push orgs were exported. Alert 1 must count types the org's ERP accepts and
+  exclude refused types and hold-for-confirmation.
+- **D6, who sends rejected files: partly answered.** An Admin upload writes to the same S3 folder as FTP
+  (`app/controllers/tools_controller.rb:432-455`), and no table records the sender. By timing: 122
+  whole-file rejections at 9 orgs came from feeds that arrive at the same hour on most days (the
+  customer's own systems); 278 at 23 orgs came from irregular uploads, sender unknown.
+  **Still open:** S3 or FTP access logs (who put each file) for the irregular ones.
 
-Real duplicates: they become alert 3, and order email moves to the go-live config check.
-Allowed re-orders: order email stays as alert 3.
+## Still needed from the Rails owner
+
+1. Read access to S3 access logs or CloudTrail for the FTP bucket, or a source and user column on
+   `import_events`, so irregular uploads can be split into customer and SuperCat staff (D6).
+2. For the 5 orgs whose repeats reached the ERP twice: does their ERP connector upsert on `uuid`? One
+   org holds 66 of the 91.
+3. The read-only replica credential for the ingestion harness (or confirm the MCP emit-SQL route is
+   acceptable instead).

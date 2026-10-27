@@ -24,10 +24,12 @@ with the factory runner on the frozen fixtures. Result on 2026-10-27: PASS 6/6, 
 
 ## Open, per rule
 
-- A1: D16. All 12 fixture orders were refused "must be Confirmed". `export_order?` already skips
-  unconfirmed orders when the org sets `skip_nonconfirmed_orders`
-  (`app/services/order_exporting.rb:110-114`), so orgs without that setting send them and get refused.
-  Whether those count as failures is the Rails owner's call. The rule counts them today.
+- A1: D16 answered (`../evals/QUESTIONS_for_Brent.md`). "Must be Confirmed" refusals are Wish List and
+  Quote orders sent to an ERP that takes only Confirmed, because `skip_nonconfirmed_orders` is off.
+  Resending cannot fix them. **v0.2 must** exclude refused order types and hold-for-confirmation and
+  keep quotes where the org's ERP accepts them. The DO-01 failure fixture is all refused-type orders,
+  so under v0.2 it becomes a silent counterexample; a new failure fixture of stuck Confirmed orders is
+  needed (36 exist at 8 active orgs).
 - A2: D6, who sends the files. Until it is answered, A2 runs in the internal lane only.
 - A3: an org with no account recipient but a recipient on some user groups is silent today. Reps in the
   other groups send email to nobody. Not yet a case; needs a fixture before the rule changes.

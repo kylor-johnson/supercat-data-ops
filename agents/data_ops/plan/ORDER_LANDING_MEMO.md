@@ -47,7 +47,7 @@ It copies Felix's standard and builds in two of Felix's lessons from day one: tw
 
 **Measured the problem across all 260 accounts on the platform, then recounted it on our 94 active customers**, read-only. Every number below is active customers only; 58 of them submitted an order in the last six months.
 
-- 17 active customers send orders straight to their ERP. At 9 of them, 120 orders failed to send and were never resent, about $928,000. Nothing retries a failed send, and the error email fires only after three failures. Unsent is not lost: some may have been keyed in by hand. Not yet confirmed.
+- 17 active customers send orders straight to their ERP. 36 confirmed orders (about $154,000) at 8 of them, and 66 quotes, failed to send and were never resent. Nothing retries a failed send, and the error email fires only after three failures. Unsent is not lost: some may have been keyed in by hand. Not yet confirmed.
 - 28 active customers had a whole data file rejected in 90 days. At 5 or more of them, nothing loaded cleanly in the 24 hours after.
 - 4 active customers have order email switched on with nobody receiving it, across 1,158 orders in six months.
 
@@ -57,7 +57,7 @@ It copies Felix's standard and builds in two of Felix's lessons from day one: tw
 
 **Wrote down the rules the agent works under.** Its job, what it may never say (another customer's data, staff names), and that a check it could not run is reported as not checked, never as a pass.
 
-**Found a possible duplicate-order problem.** 42 active customers have orders that repeat an earlier order more than 30 days later: 1,435 orders in six months. At 21 of them, both copies were sent to the ERP (1,185 orders). Engineering needs to say whether these are real duplicates or re-orders the system allows on purpose.
+**Checked a possible duplicate-order problem.** Most repeats are the August incident or reps editing an old order, which the system allows on purpose. Since the August fix, 91 orders at 5 customers reached the ERP twice with the same total and customer; whether their ERP made two orders is not visible to us.
 
 Nothing is in the Agent Factory repo yet. All of it is in a private repo, ready to move into the Agent Factory.
 

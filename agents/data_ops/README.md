@@ -26,9 +26,11 @@ Older test sets and results are kept in `evals/history/`.
 
 ## Decisions, 27 Oct 2026
 
-- Alert 3 waits on one answer from the Rails owner: are the DO-11 repeats real duplicates
-  (`evals/QUESTIONS_for_Brent.md`, last section)? Yes: DO-11 becomes alert 3 and order email moves to
-  the go-live config check. No: order email stays.
+- Alert 3 stays order email. The DO-11 repeats are mostly allowed edits (answered from code and
+  Postgres, `evals/QUESTIONS_for_Brent.md`); 91 orders at 5 customers reached the ERP twice, a reach
+  no wider than order email's 4. DO-11 stays a later rule.
+- Alert 1 counts only order types the customer's ERP accepts. "Must be Confirmed" refusals are a
+  SuperCat setting (`skip_nonconfirmed_orders`), so they go to the internal config check.
 - "Import landed" was tested as alert 3 and rejected: a full count found 2 active customers with a
   customer-used price level left unpriced. Onboarding-data coverage comes later.
 - Reach is counted on the 94 active customers, not all 260 orgs. Drift review and the numbers:
