@@ -55,7 +55,7 @@ Read the Claude Docs with the Claude Docs read tool, never a web fetch.
 | Job definition and contract | Written, with Felix's contract as the model; 17 open questions inside | `OVERVIEW.md`, `CONTRACT.md` |
 | Two production counts (read-only) | 226 of 260 non-sandbox orgs run the legacy product importer; 102 of 106 ordering orgs have more than one visible price level | Plan v2, section "What L0 adds" |
 | Fixtures from active customers | 8 cases built (DO-01, 02, 04, 06, 10, 11, 13 as pairs, plus DO-12-not-live); 5 NOT CHECKED, because no table holds the fact (DO-03, 05, 07, 08, 09) | `evals/fixtures/README.md` |
-| Test set | v0.5: PASS 45/45, exit 0; 16 pass cases and 29 trip cases (wrong answers that must be caught) | `evals/golden_set.json`, `evals/RESULT_v0.5.md` |
+| Test set | v0.5: PASS 45/45, exit 0; 15 pass cases and 30 trip cases (wrong answers that must be caught) | `evals/golden_set.json`, `evals/RESULT_v0.5.md` |
 | Baseline | Existing warnings caught 2 of 7 failures before the customer noticed | `evals/BASELINE.md` |
 | Release record | `data-ops-v0` validates; pins both repos and 24 files; every runtime layer not_implemented | `releases/` |
 | Memo and mockup | Done (see the table above) | `plan/` |

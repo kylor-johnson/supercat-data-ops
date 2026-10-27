@@ -23,3 +23,13 @@ The first product is three read-only alerts:
 3. Order email switched on with nobody receiving it.
 
 Older test sets and results are kept in `evals/history/`.
+
+## Decisions, 27 Oct 2026
+
+- Alert 3 waits on one answer from the Rails owner: are the DO-11 repeats real duplicates
+  (`evals/QUESTIONS_for_Brent.md`, last section)? Yes: DO-11 becomes alert 3 and order email moves to
+  the go-live config check. No: order email stays.
+- "Import landed" was tested as alert 3 and rejected: a full count found 2 active customers with a
+  customer-used price level left unpriced. Onboarding-data coverage comes later.
+- Reach is counted on the 94 active customers, not all 260 orgs. Drift review and the numbers:
+  https://claude.ai/artifact/UMA8ZMtV5j3wfP3Ab3C81B

@@ -26,4 +26,4 @@ Active customers only (2026-10-27): every fixture org is checked against the mas
 
 DO-11 redefinition (2026-10-27 01:37Z): the old failure (any shared uuid, all repeats within 8 minutes) and the old counter (suffixed orders with no base) are retired. The minutes-apart F9 rows are now the counter. F12 (new, active) holds the failure. F8 now also holds the DO-10 counter.
 
-Stale downstream: golden_set.json and the RESULT/BASELINE files were written from the earlier DO-04, DO-06 counter, DO-10 counter, DO-11 and DO-12 fixtures. DO-11 has since been redefined (its old failure is now the counter, so the expected answer flips), and DO-10 now has a counter. Their inline answers no longer match these files and need regenerating before the next run.
+Downstream, checked 2026-10-27: golden_set.json v0.4/v0.5 already carry the redefined DO-11 and the DO-10 counterexample, and BASELINE.md v2 uses the rebuilt fixtures. Nothing needs regenerating.
