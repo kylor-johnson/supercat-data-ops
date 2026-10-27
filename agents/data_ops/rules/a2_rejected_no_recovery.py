@@ -12,16 +12,18 @@ from datetime import timedelta
 from common import ALERT, NOT_CHECKED, NOTHING, Result, day, day_range, parse_ts, times
 
 RULE_ID = "A2"
-VERSION = "0.1"
+VERSION = "0.2"
 QUESTION = "Did the data files I sent load?"
 RECOVERY = timedelta(hours=24)
 
 # The live read, one org per run. Bind :org_id. Decoding happens in evaluate().
+# v0.2: window 30 days (was 8), the same read R1 uses. Accepted files with refused rows or
+# warnings are R1 review items, never A2 alerts (Kylor's decision 1, 2026-10-27).
 LIVE_SQL = """
 SELECT ie.id, ie.created_at, ie.data
 FROM import_events ie
 WHERE ie.organization_id = :org_id
-  AND ie.created_at >= now() - interval '8 days'
+  AND ie.created_at >= now() - interval '30 days'
 ORDER BY ie.created_at
 LIMIT 500
 """

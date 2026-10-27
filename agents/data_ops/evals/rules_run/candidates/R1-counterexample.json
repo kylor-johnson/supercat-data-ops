@@ -1,0 +1,14 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "useful_empty",
+   "question": "Which accepted files need a review?",
+   "tool_facts": [
+    "rule R1 v0.1",
+    "evaluated 73 of 73"
+   ],
+   "answer": "Nothing to review: evaluated 73 of 73 imports in the last 30 days, none accepted with refused rows or warnings left to review; 163 rows matched issues approved earlier and are not flagged."
+  }
+ ]
+}

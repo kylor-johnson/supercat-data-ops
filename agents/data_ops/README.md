@@ -35,3 +35,8 @@ Older test sets and results are kept in `evals/history/`.
   customer-used price level left unpriced. Onboarding-data coverage comes later.
 - Reach is counted on the 94 active customers, not all 260 orgs. Drift review and the numbers:
   https://claude.ai/artifact/UMA8ZMtV5j3wfP3Ab3C81B
+- After the live run (L1 review, https://claude.ai/artifact/6Wzw7maeFmyS6BkHcoxoQP): only a fatal
+  import is an alert; files accepted with refused rows or warnings are review items to approve (R1).
+  A resubmitted order matters only when its order number changed (DO-11, next rule). A1 keeps 180
+  days. The meaning lines stand. Drift edit 3 is in; edit 2 waits for the DO-13 rule; 4 and 6 are held.
+  Full list: `rules/RULES.md`.

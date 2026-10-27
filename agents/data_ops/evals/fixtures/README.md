@@ -18,6 +18,7 @@ Raw source rows are kept privately, outside `data_ops/`. The extractors read the
 | DO-12 | NOT FOUND | - | DO-12 failure: not found in any active org. Discovery over all active orgs returned 0 customers whose default_price_code matches no price level. Counter (customer on a hidden level) still not built |
 | DO-12-not-live | - | - | NOT CHECKED: the org has never taken an order and is not an active customer; kept from the earlier DO-12 failure rows |
 | DO-13 | built | built | decoded by extract/l0_extract.rb; sample 60 of 5278 |
+| R1 | built | built | 2026-10-27, F13 (active, the live-run org L1): 73 imports over 30 days, decoded by extract/r1_decode.rb (private) and reduced to message patterns by extract/r1_build.py. Counter = the same imports with every pattern approved |
 
 Pseudonyms: F1..F12 are org ids, consistent across files. E<n> are import_event ids. <org>-O/D/P/L/M<n> are order, draft, product, price-level and mobile-site ids.
 NOT FOUND means the tables and columns exist but no org read so far shows the case.

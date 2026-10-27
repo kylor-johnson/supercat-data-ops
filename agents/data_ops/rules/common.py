@@ -27,6 +27,7 @@ class Result:
     in_scope: int
     answer: str
     facts: list[str] = field(default_factory=list)
+    items: list[dict] = field(default_factory=list)  # review items (R1); not part of the answer turn
 
     def candidate(self, question: str) -> dict:
         """The runner's conversation candidate: one turn, as a hand answer would be."""

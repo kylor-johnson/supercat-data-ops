@@ -33,7 +33,9 @@ whose_instance: the customer's
   by the customer's admin (brief §4c, Commercial column).
 - **internal_ops** is the ingestion harness, config check and Data Assessment
   instrument, run on a laptop and later internal Windmill schedules, operated by
-  Kylor and SuperCat staff (brief §4c, Internal column). HelpScout drafting and
+  Kylor and SuperCat staff (brief §4c, Internal column). From L1 it also runs A2
+  and R1 (and DO-13 once built) on every onboarding build, so staff see a failed
+  or partial landing before go-live (drift review edit 3, approved 2026-10-27). HelpScout drafting and
   meeting prep sit in that column too, but are no-gos as jobs of this agent
   (brief §4a, No-gos). See Q2.
 - Shared by both lanes: the contract and lock, the golden-set runner and cases,
