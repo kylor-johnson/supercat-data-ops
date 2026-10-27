@@ -1,7 +1,7 @@
 # Prompt: independent alignment review of the data ops agent
 
 Paste everything below the line into a fresh Claude Code session started in `~/repos/supercat-data-ops`.
-Paste Kylor's feedback where it says to before you send it.
+It already carries the team update and the exec feedback. Add any feedback of your own under it.
 
 ---
 
@@ -18,11 +18,63 @@ comparable: it is the precedent for how SuperCat designs, gates, ships and comme
 Judge the work against that goal. If the written plan has drifted from it, say so. Don't adopt the
 plan's framing as the goal.
 
-## Kylor's feedback
+## Start here: the team update and the exec team's reaction
 
-<<PASTE KYLOR'S FEEDBACK HERE>>
+Kylor sent the team the update below. The exec team's reaction to it is the main input to this
+review. Weigh it above the written plan.
 
-For each point, say whether the work so far supports it, conflicts with it, or doesn't touch it.
+**The update Kylor sent:**
+
+> The end product: a data assistant that lives inside SuperCat's Admin Console. Every morning it tells
+> a customer's admin, in plain sentences, whether their data actually got where it was supposed to go.
+> When something fell through, it says so before a sales rep, a buyer or the customer's ERP team finds
+> out the hard way. Think of it as Felix's sibling. Felix helps reps sell. This one makes sure the data
+> Felix and the reps rely on is true.
+>
+> One page in the Admin Console and one daily email, watching three things: orders that have not
+> reached the ERP ("Today 141 orders sit like this, silently"); a file rejected with no good file since;
+> order emails switched on with nobody set to receive them ("true today for 17 orgs"). It only reads
+> data. It never fixes anything itself, and it always says what it checked. One design partner uses it
+> for two weeks: at most one false alarm, and the partner says it saved them a check.
+>
+> The bigger end state is one assistant for the whole data lifecycle: getting data in (profile, block a
+> wrong file, map columns, confirm the import landed), connecting the ERP feed, and watching after
+> go-live. Each new check adds one rule, one test case and one alert sentence. Internally, onboarding
+> checks become tested rules, and the same rules serve onboarding (internal) and the customer's morning
+> email (commercial).
+
+**The exec team's feedback, verbatim except for one customer name:**
+
+> This reads LLM-y and feels like its shaky. I would suggest we dig into data pipeline issues a bit more
+> to understand them in the "here and now" a bit more. Specifically, what broken feeds actually represent
+> or mean to a business and why they tolerate it (see [a customer the exec named] as example - they have
+> no choice).
+>
+> Or focus our attention on agentic solutions to these problem. Ex: "Yes, my inventory feed is broken -
+> can you help me just patch a fix and make anything missing 0"
+>
+> ie its great we are surfacing these issues but how do we flag AND fix for them automatically versus
+> just saying it's broken or failing, good luck, etc
+
+**Two facts you need on the update.** Both come from the drift review, and you should check them.
+- The 141 stuck orders and the 17 orgs are fleet counts. On active customers they are 120 stuck orders,
+  of which only 36 are confirmed orders (at 8 orgs), and 4 orgs.
+- The current plan's no-gos forbid the agent from resubmitting, voiding or importing anything. That is
+  the opposite of the exec ask.
+
+For each exec point, say whether the work so far supports it, conflicts with it, or doesn't touch it.
+Then answer the two questions the exec team is really asking:
+
+- **A. Here and now.** What does each failure the checks find (an order stuck before the ERP, a file
+  rejected whole, rows refused inside an accepted file, order email going to nobody) cost a customer's
+  business, and why do customers live with it? Separate what the material shows (Confirmed) from what it
+  only suggests. Name the evidence that would settle it, for example how long failures stay broken
+  before someone fixes them, who fixes them, and support tickets. Kylor can pull that evidence.
+- **B. Flag and fix.** For each check, what would "fix it for me" mean? Who approves it, what server
+  path or Admin Console action exists to do it (read supercat_server: it's read-only for you), and what
+  could go wrong? Example: "make anything missing in my inventory feed 0". Does the importer replace or
+  merge inventory? What happens to items left out of the file? Rank the fixes by value to the customer
+  and by risk, and say which one should come first.
 
 ## Read in this order
 
@@ -97,7 +149,7 @@ Write `~/scratch/dataops/review/ALIGNMENT_REVIEW.md`, creating the folder if nee
 1. A one-paragraph verdict: aligned, partly aligned or drifted.
 2. A table with one row each for goal, agentic, commercial and plan. Columns: verdict (Aligned, Drifted
    or Unclear), the evidence, and what would change the verdict.
-3. Kylor's feedback, point by point.
+3. The exec feedback point by point, then answers to A (here and now) and B (flag and fix).
 4. Stop / continue / start lists, at most five items each.
 5. The top five risks.
 6. Questions only Kylor, Kjael (CEO) or Kevin (acting CTO) can answer.
