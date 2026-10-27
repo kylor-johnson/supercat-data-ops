@@ -62,8 +62,14 @@ def evaluate(fx: dict) -> Result:
     counted = [t for t in types if t["exported"] > 0 and t["stuck"] > 0]
     not_counted = sum(t["stuck"] for t in types if t["exported"] == 0)
     stuck = sum(t["stuck"] for t in counted)
-    skipped = (f"; {not_counted} are order types your ERP has taken none of in that time, so they "
-               "are not counted") if not_counted else ""
+    if not_counted == 1:
+        skipped = ("; 1 is of an order type your ERP has taken none of in that time, so it is "
+                   "not counted")
+    elif not_counted:
+        skipped = (f"; {not_counted} are order types your ERP has taken none of in that time, so "
+                   "they are not counted")
+    else:
+        skipped = ""
     facts = [f"counted {stuck}, not counted {not_counted} (order type never exported in the window)"]
 
     if stuck == 0:

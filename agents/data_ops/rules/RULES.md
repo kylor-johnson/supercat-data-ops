@@ -28,13 +28,17 @@ with the factory runner on the frozen fixtures. Result on 2026-10-27: PASS 6/6, 
   none of, sent because `skip_nonconfirmed_orders` is off; they go to the internal config check. An
   order type is "accepted" by data, not by name: some ERPs take quotes and hold-for-confirmation orders
   (11,553 of 11,759 quotes in active push orgs were exported). Open: a type the ERP accepts but sends
-  rarely, with none in the window, is not counted.
-- A2: D6, who sends the files. Until it is answered, A2 runs in the internal lane only.
+  rarely, with none in the window, is not counted. Live run (L2): 3 of 9 counted orders had more than one
+  failed attempt, so "nothing retries" is not absolute (a manual resend also counts as an attempt); the
+  sentence drops "on their one attempt" then. The oldest counted order was 146 days old: no age cap yet.
+- A2: D6, who sends the files. Until it is answered, A2 runs in the internal lane only. Live run: A2 is silent
+  when a file is accepted but rows inside it are refused (L1: 50 customer rows and 73 product rows in 30
+  days). Whether "did my files load?" should name refused rows is Kylor's call. `LIVE_SQL` reads 8 days;
+  the live run read 30. Window to be set with that call.
 - A3: an org with no account recipient but a recipient on some user groups is silent today. Reps in the
   other groups send email to nobody. Not yet a case; needs a fixture before the rule changes.
 
 ## Not yet a rule
 
 DO-04, DO-11 and DO-13 have fixtures but no rule. DO-03, DO-05, DO-07, DO-08 and DO-09 are NOT CHECKED
-(`../evals/QUESTIONS_for_Brent.md`). The rules have run on fixtures only; no live org has been read
-through `LIVE_SQL` yet.
+(`../evals/QUESTIONS_for_Brent.md`). Live run 2026-10-27 on two active orgs (L1, L2): `../evals/LIVE_RUN_2026-10-27.md`.
