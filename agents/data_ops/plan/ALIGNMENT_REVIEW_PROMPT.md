@@ -76,6 +76,51 @@ Then answer the two questions the exec team is really asking:
   merge inventory? What happens to items left out of the file? Rank the fixes by value to the customer
   and by risk, and say which one should come first.
 
+## Kylor's worry: is the lane too narrow?
+
+Kylor worries the work is still centred on small post-live alerts, order email in particular, while
+SuperCat's strategy points somewhere bigger. Read the two strategy pages. Both are public, so fetch them
+with `curl` and strip the HTML:
+
+- The strategy thesis, "SuperCat as the Agentic Commercial Truth Layer":
+  https://ceosystem.supercatsolutions.com/projects/agentic-commercial-truth-layer-strategy. Its root
+  wedges are product ingestion and normalization, and catalog QA and governance. It says "read first,
+  write later", with review state and approvals.
+- The agent research board for 2026-10-23: https://ceosystem.io/ceo-system/agent-research-2026-10-23.
+  Its candidates include "Data Health Monitor" (post-live sync integrity, 48.4) and "Product Ingestion &
+  Normalization" (customer-operated pre-live and post-live validation and ingestion, 37.4).
+
+**A live case to test against: HelpScout #15487.** It's an onboarding customer whose ERP integrator, a
+third party, builds and sends every data file by SFTP. Facts Kylor and the lead read from Postgres, the
+FTP folder and the files on 2026-10-26:
+- **Products.** The integrator's product file holds the same 1,387 items three times over (4,161
+  rows), and covers only 2 of the customer's 5 brands. Image filenames are blank, and every price is zero.
+- **Taxonomy.** The integrator's taxonomy file would replace all of eCat's brands and collections. It
+  holds 28 collections; eCat has 170 that the customer set up by hand.
+- **Pricing.** The integrator asked about "exception pricing". It had already been answered months
+  earlier: the contract price file.
+- **A promise not kept.** A taxonomy fix the integrator promised for a Monday never landed. No file has
+  arrived since.
+- **Where the time goes.** The ticket is weeks of back-and-forth between the customer, the integrator and
+  SuperCat. It ends with the customer's CEO asking for a go-live date.
+
+Kylor's picture of the ideal: the agent profiles every file the integrator sends against what is live in
+eCat. It says what each file would do, for example "this would delete most of your collections" or "this blanks
+images on every item". It proposes the fix, and drafts the reply that tells the integrator exactly what
+is needed. Better still, the customer or the integrator uses the agent directly, or the agent connects
+to their ERP. Kylor doesn't want this to be a distraction if it isn't applicable yet.
+
+Answer **C. The lane.**
+- Measured against the strategy thesis and the research board, is the right first product the post-live
+  alerts (A1, A2, A3 and R1)? Or is it a file-landing agent for incoming feeds, which profiles, predicts
+  the effect of a file, proposes a fix, drafts what to ask the sender, and applies it on approval? Or a
+  mix?
+- Does the order-email check belong in the first product at all?
+- Which parts of the current foundation carry over to the alternative: the rule format, "evaluated N of
+  M", the golden-set cases and the R1 approve step? Name what would be thrown away.
+- Would #15487 make a good first design case? Say what's missing to run the agent on that customer's
+  next file.
+
 ## Read in this order
 
 Form your own one-sentence statement of the goal from the first two items before you read the reviews
@@ -149,7 +194,7 @@ Write `~/scratch/dataops/review/ALIGNMENT_REVIEW.md`, creating the folder if nee
 1. A one-paragraph verdict: aligned, partly aligned or drifted.
 2. A table with one row each for goal, agentic, commercial and plan. Columns: verdict (Aligned, Drifted
    or Unclear), the evidence, and what would change the verdict.
-3. The exec feedback point by point, then answers to A (here and now) and B (flag and fix).
+3. The exec feedback point by point, then answers to A (here and now), B (flag and fix) and C (the lane).
 4. Stop / continue / start lists, at most five items each.
 5. The top five risks.
 6. Questions only Kylor, Kjael (CEO) or Kevin (acting CTO) can answer.
