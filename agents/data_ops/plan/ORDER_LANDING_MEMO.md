@@ -4,11 +4,13 @@ For Kjael. This answers the 23 October research board's request and brings you u
 
 ## The short version
 
-Orders and data files fail silently at our customers, and our existing warnings rarely catch it first. Your CEO System has ranked this problem in its top two for weeks. I've joined it with the onboarding tools I built into one plan: a data ops agent that tells a customer's admin when something they sent did not land. The groundwork is built and measured. The next steps need you, Kevin and Brent.
+A customer wrote 24 orders at its first trade show on our platform. None reached its ERP, and nobody at SuperCat or the customer was warned. That is not a one-off: across 7 real failures we tested, our existing warnings caught 2 before the customer noticed.
+
+Your CEO System has ranked this problem in its top two for weeks. I've joined it with the onboarding tools I built into one plan: a data ops agent that tells a customer's admin when something they sent did not land. The groundwork is built and measured. The next steps need you, Kevin and Brent.
 
 ## What your CEO System found
 
-The research board ranks Data Health Monitor second (50 points), behind pricing truth; it was first on 9 October. It has been flagged as unbuilt for 13 weeks. The sharpest case: a customer wrote 24 orders at its first trade show on our platform, and none reached its ERP. They said re-keying orders by hand is exactly what they bought us to avoid.
+The research board ranks Data Health Monitor second (50 points), behind pricing truth; it was first on 9 October. It has been flagged as unbuilt for 13 weeks. Its sharpest case is the trade-show customer above, who said re-keying orders by hand is exactly what they bought us to avoid.
 
 The board asked which of five cases a customer's admin could be alerted to. The answer:
 
@@ -21,6 +23,8 @@ The board asked which of five cases a customer's admin could be alerted to. The 
 | An import broke for every customer at once (SERV-2482) | No – alert SuperCat staff instead | Repair it; alert SuperCat when an import fails everywhere |
 
 Only the unsent orders fit a customer-facing product. The other four are SuperCat engineering work.
+
+Our own counts added two more alerts the board didn't list: rejected files nobody fixed, and order email nobody receives.
 
 ## What I built for onboarding
 
@@ -37,11 +41,11 @@ The onboarding tools already know what bad data looks like. Their checks become 
 
 One foundation serves both sides: SuperCat uses it internally, and customers buy the alerts. We build it once.
 
-The agent copies Felix's standard and runs in Rails like Felix. It avoids Felix's two gaps: a single approver at the August gate, and usefulness tested only at the end.
+It copies Felix's standard and builds in two of Felix's lessons from day one: two approvers, and usefulness tested early.
 
 ## What I've done on the data ops agent
 
-**Measured the problem across all 260 customer accounts**, read-only. A second, independent pass recounted every number, and all matched.
+**Measured the problem across all 260 accounts on the platform (93 are active customers)**, read-only. A second, independent pass recounted every number, and all matched.
 
 - 141 orders failed to reach the ERP and were never resent. Nothing retries a failed send, and the error email fires only after three failures; that happened 3 times in six months.
 - About $979,000 sits in 138 unsent orders, 65% of it at one customer. Unsent is not lost: some may have been keyed in by hand. Not yet confirmed.
@@ -56,7 +60,7 @@ The agent copies Felix's standard and runs in Rails like Felix. It avoids Felix'
 
 **Found a possible duplicate-order problem.** At least 15 active customers have orders repeated more than 30 days later. In the one customer examined, nearly all were sent to the ERP twice. Not yet confirmed; engineering should look.
 
-Nothing is in the Agent Factory repo yet. All of it sits on my machine.
+Nothing is in the Agent Factory repo yet. All of it is in a private repo, ready to move into the Agent Factory.
 
 ## Why you should see it now
 

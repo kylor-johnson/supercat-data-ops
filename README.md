@@ -24,7 +24,7 @@ Exit code 0 = pass, 1 = fail, 2 = incomplete. The last recorded result is in
 - Real org names, org ids, raw database rows and ticket details. They live outside this repo in
   `~/scratch/dataops/private/`, which `.gitignore` also blocks.
 - Anything that names a client. Fixtures use F-codes (F1, F2 …). Before every commit, check the
-  files against the active customer list (supercat-4.0 `ttfv/active_orgs.csv`, plus 111 Mercer).
+  files against the active customer list (supercat-4.0 `ttfv/active_orgs.csv`, plus the recent go-lives listed in `~/scratch/dataops/private/MAL_EXCEPTIONS.md`).
 
 ## Sources of truth
 
