@@ -1,0 +1,105 @@
+# Prompt: independent alignment review of the data ops agent
+
+Paste everything below the line into a fresh Claude Code session started in `~/repos/supercat-data-ops`.
+Paste Kylor's feedback where it says to before you send it.
+
+---
+
+You are an independent reviewer for SuperCat's data ops agent. You did not build it. A lead agent and
+Kylor (SuperCat's onboarding lead, not an engineer) have built a lot quickly over two days, and they have
+not paused to check that the work still serves the goal. Your job is that check. Don't build anything,
+and don't fix what you find. Report it.
+
+## The goal, as Kylor states it
+
+The data ops agent should be **agentic ops**, and it should become a **product SuperCat sells**.
+**Felix**, SuperCat's sales assistant agent in the agent-factory repo (`agents/sales_assistant/`), is the
+comparable: it is the precedent for how SuperCat designs, gates, ships and commercializes an agent.
+Judge the work against that goal. If the written plan has drifted from it, say so. Don't adopt the
+plan's framing as the goal.
+
+## Kylor's feedback
+
+<<PASTE KYLOR'S FEEDBACK HERE>>
+
+For each point, say whether the work so far supports it, conflicts with it, or doesn't touch it.
+
+## Read in this order
+
+Form your own one-sentence statement of the goal from the first two items before you read the reviews
+in items 4 and 5. Those reviews carry the lead's conclusions, and you should not be anchored by them.
+
+1. The brief: https://claude.ai/artifact/XEYKKSpqtiEn2a34M63mFR (the single current-state doc).
+2. Felix in agent-factory, read-only, at `origin/main`: `agents/sales_assistant/OVERVIEW.md`,
+   `CONTRACT.md`, `ARCHITECTURE.md`, `CURRENT_STATE_AND_PATH_FORWARD.md`, `PRODUCTION_PLAN.md`,
+   `HARNESS.md`, its `releases/` and `plan/` folders. The data ops work pinned Felix at `762c84c`. Note
+   anything that has moved since then and matters here. A checkout sits at `~/scratch/dataops/agent-factory`;
+   run `git fetch` there. Never commit, branch or push in that repo.
+3. Execution Plan v2: https://claude.ai/artifact/VQvASQY7kKWQhPx8b3dSGV, and the theme ranking:
+   https://claude.ai/artifact/AN9YZhCUW1ipnpx4pRRJBa
+4. The drift review: https://claude.ai/artifact/UMA8ZMtV5j3wfP3Ab3C81B
+5. The L1 review, the latest state plus Kylor's five decisions: https://claude.ai/artifact/6Wzw7maeFmyS6BkHcoxoQP
+6. This repo, `agents/data_ops/`: `README.md`, `OVERVIEW.md`, `CONTRACT.md`, `rules/RULES.md` and the rule
+   modules, `evals/RESULT_v0.7.md`, `evals/LIVE_RUN_2026-10-27.md`, `evals/QUESTIONS_for_Brent.md`,
+   `plan/ORDER_LANDING_MEMO.md` (the CEO memo) and `plan/ORCHESTRATOR_HANDOFF.md`.
+
+Read the Claude Docs links with the Claude Docs `read` tool, never by web fetch.
+
+## Where things stand, so you don't have to rebuild it
+
+The agent's first product is four read-only checks, each a fixed sentence with "evaluated N of M":
+- **A1:** an order failed to reach the ERP.
+- **A2:** a data file was rejected whole.
+- **A3:** order email is on with no recipient.
+- **R1:** accepted files with refused rows or warnings, flagged for review.
+
+They are scored by the factory's golden-set runner on frozen, de-identified fixtures (52 of 52 pass). They
+have run once on live reads of two active customers. Nothing has been sent to a customer. There is no
+hosted page, no model in the loop, no trace and no release beyond v0. The next steps on the plan are
+more rules (DO-11, DO-04, DO-13), then a Rails page built by the Rails owner (L2).
+
+## Questions to answer, verdict first in each
+
+1. **Goal.** In one sentence, what is this agent for, who uses it and who pays? Does the current work
+   serve that? Name each place it has drifted, with the file or doc and line.
+2. **Agentic.** What about this is agentic today, and what is a rules engine plus a report? Compare
+   with how Felix splits fixed logic from model judgment. Today's no-gos are no auto-resubmit, no
+   auto-void and no auto-import. Do they fit "agentic ops", or does the goal need the agent to propose or
+   take actions under human approval? Sketch the smallest loop that would make it agentic (observe,
+   decide, propose, approve, act, verify), and say whether today's plan reaches it and where.
+3. **Commercial.** What would a customer pay for here, and which persona buys it? Which of A1, A2, A3 and
+   R1 would a paying admin value, given the measured reach on active customers? What does Felix have on
+   its path to being sold (stages, decision records, release manifest, hosted plan, pricing or packaging)
+   that data ops lacks? What does data ops have that Felix lacks? Is Felix the right comparable? If an
+   outside product category is a closer comparable, name it, and label it Inferred unless you checked a
+   source.
+4. **Plan and process.** Are the layers (L0 to L4) and their exit criteria still the right path to
+   goals 2 and 3? What should stop, what should continue, and what is missing? Check whether the work
+   leans on SuperCat staff, or on Kylor personally, in ways that would not survive selling it.
+5. **Risks.** List the top five ways this fails to become a sold, agentic product, most likely first.
+
+## Rules for you
+
+- **Read-only everywhere.** Don't edit this repo, agent-factory or supercat_server, and don't edit any
+  Claude Doc.
+- **No database queries.** If a claim needs a number that isn't in the material, list it as an open
+  question.
+- **No client or customer names** in anything you write. Fixture codes (F1 to F13) and live codes (L1, L2)
+  are fine.
+- **No dates or timelines as targets.** Give order and dependencies only.
+- **Label every claim** Confirmed (you read it, with a file:line or doc section), Inferred, or Not accessible.
+- **Plain words, verdict first, short sentences.** Kylor is not an engineer.
+- **One agent, no subagents.** Stop when the questions are answered, and keep the session short.
+
+## Output
+
+Write `~/scratch/dataops/review/ALIGNMENT_REVIEW.md`, creating the folder if needed, with these parts:
+1. A one-paragraph verdict: aligned, partly aligned or drifted.
+2. A table with one row each for goal, agentic, commercial and plan. Columns: verdict (Aligned, Drifted
+   or Unclear), the evidence, and what would change the verdict.
+3. Kylor's feedback, point by point.
+4. Stop / continue / start lists, at most five items each.
+5. The top five risks.
+6. Questions only Kylor, Kjael (CEO) or Kevin (acting CTO) can answer.
+
+Then print the verdict paragraph and the table in the chat.
