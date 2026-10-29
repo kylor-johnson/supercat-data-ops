@@ -39,6 +39,8 @@ not travel; what matters from them is copied here.
   marks current vs historical files; `PORTING.md` lists what blocks a clean move to agent-factory.
 - **Where this stands against Felix** (`plan/FELIX_FOUNDATION_CHECK.md`, read 2026-10-29): Explore done,
   Repeat in part; before Felix's M0; Felix Review Plan phase 2 (experience north star) not done.
+- **Step 1 drafted 2026-10-29:** `plan/EXPERIENCE_NORTH_STAR.md`, `plan/BEHAVIOR_CONTRACTS.md` (BC-DO-01 to 04,
+  HC-DO-01). Ends when Kylor has reviewed it and Kevin has given feedback on BC-DO-04 against his checklist.
 - **Next, in order:** (1) experience north star and behavior contracts in Felix's format; (2) the
   first-wave data check (commercialization program, Kylor's team, Kevin's checklist) as the first real
   use, internal lane; (3) owners and gates written honestly; (4) Gate 3 contract after the launch;
