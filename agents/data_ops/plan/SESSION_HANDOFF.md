@@ -31,9 +31,9 @@ not travel; what matters from them is copied here.
     No rule yet.
   - Release record pins golden set v0.8 and, under a new `upstreams` field, supercat-4.0 `ca5e93e` (A1, B6,
     B7, pre-upload runner).
-- **B7 taxonomy fix (supercat-4.0):** written and tested, not yet on supercat-4.0 main. It sits staged on
-  branch `b7-taxonomy-code-or-name` in a worktree at the session scratchpad (`s40`); pushing to
-  supercat-4.0 main was blocked by a permission check and needs Kylor's go-ahead. The fix compares
+- **B7 taxonomy fix (supercat-4.0):** written and tested, not yet on supercat-4.0 main. It is commit `db8affc` on
+  local branch `b7-taxonomy-code-or-name` in `~/repos/supercat-4.0` (not pushed); pushing to supercat-4.0
+  main was blocked by a permission check and needs Kylor's go-ahead. The fix compares
   taxonomy columns on code OR name (standard orgs send codes, X6-method orgs send names);
   measured on F14's file, brand agreed 0 of 20 before and 20 of 20 after.
 - **Front door:** root `README.md` and `AGENTS.md` (plus `CLAUDE.md`) say where to start; `plan/README.md`
