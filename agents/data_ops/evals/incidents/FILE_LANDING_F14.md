@@ -79,12 +79,35 @@ Three more accepted files arrived after the demo run: inventory 27 Oct 20:59 (27
 (277,763 bytes). **Verified** [FTP listing, names and sizes only]. Their contents were not read, so
 whether they carry images or prices is not known here.
 
+## What the ticket shows (HelpScout mirror in BigQuery, read 2026-10-29)
+
+37 threads, 14 Oct to 28 Oct. People by role only: the integrator (the client's ERP software vendor), the
+client's catalog lead, the client's owner, SuperCat onboarding. **Verified** [ticket threads].
+
+- **The rules were told in prose and broken the same morning.** On 27 Oct at 00:00 SuperCat wrote that the
+  import replaces photos with what is in the file, so a blank removes them, and that a taxonomy file
+  replaces the whole brand and collection list, with the current list attached to build from. The 11:06
+  taxonomy and 11:17 products files arrived about 11 hours later; the products file had no image names.
+  A prose warning did not prevent it; a check on the file before load would have.
+- **Images: Finding 2 is now Verified.** The same 27 Oct 00:00 message says the photos were attached in
+  eCat; after the 11:17 file live had 0 with an image [demo, query]. On 27 Oct at 16:47 SuperCat sent the
+  integrator an image cross-reference (8,447 of 10,079 items have photos). The 28 Oct 14:56 file carried
+  it: live now has 8,447 of 10,079 products with an image. **Verified** [query 2026-10-29].
+- **The multi-brand collections were already answered.** On 27 Oct at 16:47 SuperCat told the integrator
+  that three collection codes sit under more than one brand and to use one code per brand. Live still has
+  373 collections [query 2026-10-29], so that file has not arrived.
+- **Some shrinkage is intended.** The integrator treats samples with 5 or fewer and broadloom with 75 feet or
+  fewer as zero stock, and the catalog lead plans a list of products to hide. A file that zeroes or hides
+  those is correct. This is the context a DO-14 review item has to carry (`F14_DECISION1_TEST.md`).
+- **Timing confirmed from the sender's side:** "the new inventory just hit eCat about 30 seconds ago."
+- **Prices:** still 0 on every live product [query 2026-10-29]. The open question is the client's (which
+  customers keep exception pricing), being worked in the ticket.
+
 ## Draft reply to the integrator
 
 A draft asks for five things: image names and the image files; prices plus the contract price file; no
-duplicate taxonomy lines; always the complete inventory file; an email before files go on the FTP. It has
-date placeholders and two Inferred claims (Findings 2 and 4) and a timing claim ("about a minute") that
-the Code check below settles. The draft stays in the private folder. Nothing was sent.
+duplicate taxonomy lines; always the complete inventory file; an email before files go on the FTP. It is superseded: the ticket shows SuperCat had already sent the integrator the images, taxonomy and
+replace-rule points on 27 Oct. The draft stays in the private folder, marked superseded. Nothing was sent.
 
 ## Not known
 
