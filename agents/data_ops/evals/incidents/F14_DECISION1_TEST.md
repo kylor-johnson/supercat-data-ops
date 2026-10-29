@@ -4,6 +4,9 @@ Decision 1 (`rules/RULES.md`, 2026-10-27): only a fatal import is an alert; file
 refused rows or warnings are review items (RV1). This note tests it against `FILE_LANDING_F14.md`.
 Recommendation only. No rule is changed.
 
+Revised 2026-10-29 after reading supercat-4.0 `origin/main` `ca5e93e`: the pattern is already
+checked file-side there (A1, B6, B7), and two active orgs show it. Sections below the pattern are rewritten.
+
 Labels: **Verified** (source given), **Inferred**. Code: supercat_server `origin/master` `66c0651`.
 
 ## Verdict
@@ -52,37 +55,58 @@ the products soft-delete uses `update_all`, which sets no timestamp (Inferred fr
 The before-state lives only in the previous `.bak` file, and on F14's FTP those go back to early 2025
 (`QUESTIONS_for_Brent.md`, leftover 3).
 
+## The checks already exist, file-side (supercat-4.0, onboarding agents)
+
+Read from `kylor-johnson/supercat-4.0` `origin/main` `ca5e93e` with `git show`. Paths under
+`onboarding-agents/1-ingestion/`.
+
+| Check | Question | Shape it covers | Status there | Source |
+|---|---|---|---|---|
+| A1 org fingerprint | Is this the right org, and how many live records would the import delete? | 3 (replace drops records) | Shipped; four cases measured live, including a right-org, wrong-file case that would hard-delete 2,997 of 3,418 live customers | `acceptance/README.md` (A1 section), `acceptance/a1_fingerprint.py` |
+| B6 carry-forward diff | What differs from the file that produced live state? Blanked columns are counted first. | 1 (blanked field), 3 | Done; reports NOT CHECKED when the key column is missing | `ecatlib/carryforward.py:105` (`diff_against_previous`), `mapping/preupload_check.py` |
+| B7 lossy regeneration | Is the file poorer than the live rows it replaces? Per-column fill rate against live, then a 50-key value spot-check. | 1, plus wrong values at full fill | Shipped; "evaluated N of M columns"; NOT CHECKED named per column | `acceptance/b7_lossy.py` |
+
+They read Postgres through emitted SQL and the same read-only MCP, and they follow the same law as data
+ops: evaluated N of M, NOT CHECKED never a pass. **Verified**, the files above. They run before upload,
+by hand, in the implementation lane; they are not scheduled and not in a golden set (only
+`acceptance/test_dbexec_wiring.py` is a test file). **Verified** by file listing.
+
 ## Proposed golden pair: DO-14, "accepted file that shrinks the catalog"
+
+Built on two active orgs, F15 and F16 (on `active_orgs.csv`; key in the private folder; checked against
+the F1-F13 key when that key is back on this machine). F14 stays an incident org and a third instance.
 
 | Role | Built on | Input | Expected |
 |---|---|---|---|
-| Failure | F14, products 27 Oct 11:17 against the previous accepted products file (26 Oct 23:19), and inventory 27 Oct 11:18 against the live item count | The two files' column profiles (rows, distinct items, filled share per column), not their rows | **Review item, before load where a hold exists:** "This products file clears image names on 1,305 items that had them (0 of 10,079 rows filled; the last file filled 1,305 of 1,387)." And: "This inventory file covers 3,209 of 10,079 live items; every inventory file replaces all stock, so 6,870 items would have no inventory." Evaluated N of M = columns compared / columns in both files. |
-| Counterexample | F14, inventory 27 Oct 13:17 | Covers 10,079 of 10,079 live items, 5,673 at 0 | **Silent:** a complete file with zeros is the right shape. |
+| Failure | F16, a customers file regenerated from the export on hand, against live (found 2026-09-05 and 2026-09-09) | Column profile of the file and live (fill counts per column) plus the 50-key spot-check result; no rows | **Review item before upload, upload blocked:** the file fills the bill-to address on 749 of 3,517 rows where live fills 3,418 of 3,418; customers hard-delete and reload, so about 2,669 live addresses would be blanked; the default price code differs on 49 of 49 sampled customers (every customer moves from a discount level to a list level). Evaluated N of M columns. |
+| Counterexample | F15, a products file byte-identical to the one that produced live state | Column profile of the file and live, taxonomy codes resolved to names | **Silent.** Trips if the check compares the file's taxonomy names with stored codes: B7 once reported 100% disagreement on this file for that reason. Fixed for brand codes; still open for collection, category and group codes. |
 
-Second counterexample (to rule out "any big change fires"): a first products file into an empty catalog.
-F14 cannot supply it (the 16 Sep file already existed). NOT FOUND.
+Sources (supercat-4.0 `ca5e93e`): `ground-truth/OPEN_ITEMS.md` items A26 and A26a (failure; the 749,
+3,517, 3,418 and 49-of-49 figures are from `acceptance/b7_lossy.py`'s header and A26a); `ground-truth/SESSION_HANDOFF.md:420-434`
+(counterexample). **Verified** as recorded there; not re-run here. The failure was caught before upload,
+so nothing was lost: it tests the prediction, which is the job.
 
-Fixtures would be column profiles only: counts and shares, no item codes, brand codes or names.
+A third case, with real damage and no figures beyond the count: F15 lost live images on 19 products when
+a regenerated products file blanked the image column (`ecatlib/carryforward.py` header). **Verified** as
+recorded; no date or file kept, so not a fixture.
 
-## Search in active customers: NOT FOUND
+The F14 pair (products 27 Oct 11:17 against 26 Oct 23:19; inventory 27 Oct 13:17 as the counter) stays as
+a design pair, the integrator-sent instance.
 
-- **Postgres: NOT FOUND, and not findable there.** The pattern needs the catalog's state before the file,
-  which the database does not keep (above). No query was run; one would only find today's gaps (items
-  with no image or no inventory row), not the file that caused them.
-- **File-side: NOT CHECKED.** Finding it in an active customer needs the previous `.bak` files, which
-  are on the FTP host and S3 dropbox, not in Postgres. That is the same FTP access Task A2 is waiting
-  on, or the S3 read access already listed in `QUESTIONS_for_Brent.md` (leftover 2).
-- **Lane: onboarding (file landing).** The check compares an incoming file to the previous file and to
-  live counts, before or right after load. That is `plan/SPEC_FILE_LANDING.md`'s "profile the file, predict
-  its effect", not the post-live monitor. F14 stays an incident org, so the pair is a design pair until an
-  active customer's files show the pattern, or until the onboarding lane accepts incident orgs as fixtures.
+## Search in active customers: FOUND, file-side
+
+- **Postgres: not findable there.** The before-state is not kept (above). No query was run.
+- **File-side: FOUND** in two active orgs, from the onboarding agents' recorded runs (above). Not a
+  fleet count: these are the orgs the implementation work touched.
+- **Lane: onboarding (file landing).** DO-14 runs before upload and needs the file, the previous file
+  and live counts. That is `plan/SPEC_FILE_LANDING.md`'s "profile the file, predict its effect".
 
 ## Recommendation
 
 1. Keep decision 1 as it is for the monitor. A2 and RV1 behave as intended on F14.
-2. Add DO-14 to the file-landing lane, not to the monitor, as the first "predict its effect" check, with
-   the pair above.
-3. Add one sentence to the RV1 meaning line, not a rule change: "`.failed` files with only non-fatal errors
-   did load." It explains to an admin why a "failed" file still changed their catalog.
-4. Next evidence: with FTP or S3 read access, profile consecutive `.bak` files for a few active customers
-   that send inventory or taxonomy files. That turns NOT FOUND into a count.
+2. Make DO-14 the first file-landing check by adopting A1, B6 and B7 from supercat-4.0, not by writing
+   new ones. The data ops side adds the pair above, a run record and a fixed sentence per outcome.
+3. Fix the open taxonomy-code join (collection, category, group) before DO-14 runs on any org; the
+   counterexample above exists to catch it.
+4. Add one sentence to the RV1 meaning line, not a rule change: "`.failed` files with only non-fatal errors
+   did load."

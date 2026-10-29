@@ -6,12 +6,24 @@ not travel; what matters from them is copied here.
 
 ## State
 
-- **Paused after the alignment review** (`plan/ALIGNMENT_REVIEW.md`). The last session was a
-  file-landing demo on one onboarding org, read-only (`evals/incidents/FILE_LANDING_F14.md`).
-- **Next:** Tasks A-D in `plan/NEXT_SESSION_PROMPT.md`.
-- **Working machine:** the Mac mini holds the private files (`~/scratch/dataops/private/`). The MacBook
-  runs `plan/NEXT_SESSION_PROMPT.md` in PULL mode and never holds client data.
-- **Always `git pull --rebase` before starting**, on either machine.
+- **Main session: the Mac mini** (from 2026-10-29; the MacBook session is closed). It holds
+  `~/scratch/dataops/private/`. Any other machine runs `plan/NEXT_SESSION_PROMPT.md` in PULL mode and never
+  holds client data. **Always `git pull --rebase` before starting.**
+- **Done 2026-10-29:** Step 2 and Tasks A1, B and C of `plan/NEXT_SESSION_PROMPT.md`.
+  - A1, importer facts from code: `evals/incidents/FILE_LANDING_F14.md` (Code check, supercat_server `66c0651`).
+    A `.failed` file still loads its non-fatal lines; taxonomy, inventory and products all replace.
+  - B, decision 1 tested: `evals/incidents/F14_DECISION1_TEST.md`. DO-14 pair proposed on active orgs F15/F16,
+    built on supercat-4.0's A1/B6/B7 checks. No rule changed.
+  - C, data ops on Felix's R1-R6/C1-C3: `plan/FELIX_PARTS_MAP.md`. Release record and schema unchanged.
+- **Waiting on Kylor:** a yes or no on the Task B recommendation and on the Task C mapping; then the
+  release record re-key (order in `plan/FELIX_PARTS_MAP.md`). Task A2: the FTP listing needs access (ask;
+  never write a password to a file); the corrected integrator draft is private, with open questions Q1-Q6
+  (Q3: do the multi-brand collections belong under each brand?).
+- **Private folder state:** `fixture_orgs.md` holds F14-F16 and the X1-X6 exporter key. The F1-F13 key and
+  `MAL_EXCEPTIONS.md` are not on the Mac mini; rebuild from Postgres or GitHub if needed. The MacBook zip
+  was skipped.
+- **Reading supercat-4.0:** `~/repos/supercat-4.0` or `git show origin/main:<path>` only. Never
+  `~/supercat-4.0` or any iCloud copy (stale).
 - The alignment review is done. Direction (Kylor, 2026-10-27): a fixer under approval; the person
   whose data it is approves a fix, then the agent acts and verifies. Monitor core is A1, A2 and RV1;
   order email is an internal go-live check; file landing is next, with HelpScout #15487 as the design
