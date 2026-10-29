@@ -37,8 +37,13 @@ not travel; what matters from them is copied here.
   measured on F14's file, brand agreed 0 of 20 before and 20 of 20 after.
 - **Front door:** root `README.md` and `AGENTS.md` (plus `CLAUDE.md`) say where to start; `plan/README.md`
   marks current vs historical files; `PORTING.md` lists what blocks a clean move to agent-factory.
-- **Next:** vendor A1, B6, B7 into `agents/data_ops/file_landing/`
-  (PORTING block 1) and wire DO-14; a run record (C1); a written context recipe (R2).
+- **Where this stands against Felix** (`plan/FELIX_FOUNDATION_CHECK.md`, read 2026-10-29): Explore done,
+  Repeat in part; before Felix's M0; Felix Review Plan phase 2 (experience north star) not done.
+- **Next, in order:** (1) experience north star and behavior contracts in Felix's format; (2) the
+  first-wave data check (commercialization program, Kylor's team, Kevin's checklist) as the first real
+  use, internal lane; (3) owners and gates written honestly; (4) Gate 3 contract after the launch;
+  (5) first observable run with a trace. Not now: wiring DO-14, the Admin page, the resend fixer, new
+  rules. Vendoring A1/B6/B7 waits for step 4.
 - **FTP:** listed read-only on 2026-10-29 (`evals/incidents/FILE_LANDING_F14.md`). Kylor shares access in
   chat when needed; pass it through an environment variable, never into a file.
 - **Private folder state:** `fixture_orgs.md` holds F14-F16 and the X1-X6 exporter key. The F1-F13 key and

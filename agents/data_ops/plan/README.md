@@ -7,6 +7,7 @@ Read `SESSION_HANDOFF.md` first. It is the only file kept current every session.
 | File | What it is |
 |---|---|
 | `SESSION_HANDOFF.md` | State, what is waiting, standing rules, traps. Updated after every push. |
+| `FELIX_FOUNDATION_CHECK.md` | Where data ops stands in Felix's process, which Felix lessons it carries, and the next steps in order (2026-10-29). |
 | `FELIX_PARTS_MAP.md` | Data ops mapped onto Felix's parts (R1-R6, C1-C3); applied to the release record 2026-10-29. |
 | `SPEC_FILE_LANDING.md` | The file-landing job (profile a file, predict its effect, draft the ask). DO-14 is its first check. |
 | `SPEC_A1_RESEND.md` | The first fix: resend a stuck order after the admin approves. |
