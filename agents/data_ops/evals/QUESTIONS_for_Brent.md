@@ -42,7 +42,7 @@ Read from `supercat_server` master `69181e6` and production Postgres, read-only,
 
 - **Does a resend duplicate in the ERP? By export type.** NetSuite: no. It sends `externalId`
   `sc-order-<id>` and checks `sales_order_exists?` first (`app/services/netsuite/sales_order_payload.rb:29`,
-  `api_client.rb:32-34`). QuickBooks, Libco, Coaster: no existence check or idempotency key anywhere in the
+  `api_client.rb:32-34`). QuickBooks, X4, X1: no existence check or idempotency key anywhere in the
   exporter (keyword search), so a second send can create a second document (Inferred; depends on the ERP's
   own uniqueness setting). StdJSON and the custom exporters POST a payload to the customer's endpoint
   (StdJSON carries `uuid`, `std_json.rb:165`); what the receiver does with a second post is on the
@@ -72,7 +72,15 @@ Read from `supercat_server` master `69181e6` and production Postgres, read-only,
    emit-SQL route.
 2. **Access: S3 access logs, CloudTrail or versioning status** for the FTP bucket (infrastructure, not in
    the repo). Needed to say who sent each file and to know whether a prior file can be recovered.
-3. **Fact: where do the `.bak` copies live in production?** Code keeps 10 per type on the importer host; the staging harness says `.bak` returns to S3. Decides whether "re-apply the last good file" is possible.
+3. **Fact: how long are the `.bak` and `.failed` copies kept?** On one customer's FTP, renamed copies sit in `data/` going back to early 2025, so a prior file can be recovered from there (seen 2026-10-27). Still open: whether that holds for every org.
 4. **Fact: iPad display of an item with no inventory row.** The iPad client is not in supercat_server; only
    the server path is answered above.
 5. **Access: a deploy path** for the scheduled Rails job and the Admin page.
+
+## Seen on a customer's FTP, 2026-10-27
+
+- A taxonomy file marked `.failed` (5 duplicate-code errors) was still applied: live taxonomy matched that file exactly and was written at the import minute. Only the erroring lines are skipped.
+- The FTP `images` folder was empty after images had been referenced, so FTP folder contents do not show which images are live.
+- SFTP is on port 22 (legacy `ssh-rsa` host key); port 2222 accepts public keys only.
+
+X1 to X6 are custom order exporters; their names can identify a client, so the key is in the private folder only.

@@ -29,14 +29,14 @@ One page. Labels: Confirmed (read in supercat_server `origin/master` 69181e6, fi
 | Export type | Does a second send create a second order? | Source |
 |---|---|---|
 | NetSuite | **No.** It sends `externalId` `sc-order-<id>` and skips the create if it exists. | `netsuite/sales_order_payload.rb:29`, `api_client.rb:32-34` (Confirmed) |
-| QuickBooks, Libco, Coaster | **Probably yes.** No existence check or idempotency key in the exporter. Depends on the ERP's own uniqueness setting. | keyword search of each `order_exporter.rb` (Inferred) |
-| StdJSON, StdJSONv2, Abaline, Bluelink, FurnishWeb, Websan | **Not visible.** The payload goes to the customer's endpoint (StdJSON carries `uuid`, `std_json.rb:165`). What the receiver does is on their side. | Not accessible |
+| QuickBooks, X4, X1 | **Probably yes.** No existence check or idempotency key in the exporter. Depends on the ERP's own uniqueness setting. | keyword search of each `order_exporter.rb` (Inferred) |
+| StdJSON, StdJSONv2, X2, X3, X6, X5 | **Not visible.** The payload goes to the customer's endpoint (StdJSON carries `uuid`, `std_json.rb:165`). What the receiver does is on their side. | Not accessible |
 
 So: batch resend only for NetSuite orders. For every other type, propose one order at a time, with the sentence "Check your ERP for an existing copy of order N before approving." Postgres cannot see the ERP side, so I did not query for it. The 91 repeat orders that reached the ERP twice are iPad uuid repeats, not resends.
 
 ## What the 36 confirmed orders look like (query, 2026-10-27)
 
-36 confirmed orders at 8 active customers (about $151,000) are stuck. None uses NetSuite, QuickBooks or Libco, so the batch-safe case covers none of them today. By export type: StdJSONv2 11, Coaster 9, Bluelink 8, StdJSON 4, Abaline 3, WebSan 1. By error text (keyword classes, Inferred):
+36 confirmed orders at 8 active customers (about $151,000) are stuck. None uses NetSuite, QuickBooks or X4, so the batch-safe case covers none of them today. By export type: StdJSONv2 11, X1 9, X3 8, StdJSON 4, X2 3, X5 1. By error text (keyword classes, Inferred):
 
 | Class | Orders | Example text | Proposal |
 |---|---|---|---|
@@ -61,3 +61,5 @@ So resend alone fixes at most 3 to 7 of 36. The first fix for most is upstream (
 2. The agent's own action log (a table on Rails; a private file until then).
 3. The Admin page with the approve button (needs a deploy path).
 4. The size of the opportunity by class and export type for the 36 confirmed orders at 8 orgs. One read-only count each; not yet run.
+
+X1 to X6 are custom order exporters; their names can identify a client, so the key is in the private folder only.

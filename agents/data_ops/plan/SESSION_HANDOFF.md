@@ -6,6 +6,12 @@ not travel; what matters from them is copied here.
 
 ## State
 
+- **Paused after the alignment review** (`plan/ALIGNMENT_REVIEW.md`). The last session was a
+  file-landing demo on one onboarding org, read-only (`evals/incidents/FILE_LANDING_F14.md`).
+- **Next:** Tasks A-D in `plan/NEXT_SESSION_PROMPT.md`.
+- **Working machine:** the Mac mini holds the private files (`~/scratch/dataops/private/`). The MacBook
+  runs `plan/NEXT_SESSION_PROMPT.md` in PULL mode and never holds client data.
+- **Always `git pull --rebase` before starting**, on either machine.
 - The alignment review is done. Direction (Kylor, 2026-10-27): a fixer under approval; the person
   whose data it is approves a fix, then the agent acts and verifies. Monitor core is A1, A2 and RV1;
   order email is an internal go-live check; file landing is next, with HelpScout #15487 as the design
