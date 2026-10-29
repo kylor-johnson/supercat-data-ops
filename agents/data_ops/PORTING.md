@@ -22,9 +22,8 @@ Target: `SuperCatSolutionsLLC/agent-factory`, `agents/data_ops/` (beside `agents
 1. **Upstream code in a personal repo.** DO-14 adopts supercat-4.0's A1, B6 and B7 checks, pinned under
    `upstreams` in the release record. The factory cannot depend on `kylor-johnson/supercat-4.0`. Before
    the port, copy those files into `agents/data_ops/file_landing/` with their source commit in a header,
-   drop the `upstreams` entry, and pin them as ordinary `sources`. Pending fix to carry over: B7
-   compares taxonomy columns on code or name (branch `b7-taxonomy-code-or-name`, not yet on supercat-4.0
-   main).
+   drop the `upstreams` entry, and pin them as ordinary `sources`. Pinned at supercat-4.0 `db8affc`,
+   which includes B7's code-or-name taxonomy comparison and its test (`test_b7_taxonomy.py`).
 2. **Paths that assume this repo's root.** Fixture and contract paths are written relative to the repo
    root (`agents/data_ops/...`), which matches the factory layout, so they need no change. The test
    command's runner path changes from `~/scratch/dataops/agent-factory/standards/...` to

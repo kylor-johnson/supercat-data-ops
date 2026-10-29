@@ -8,8 +8,8 @@ This release is a tested definition and a test set. There is no running agent.
 
 - It pins the contract, the overview, the four rule modules and their runners, the golden set and its
   rule-output set, every fixture and every extractor (42 files) by `git hash-object` and sha256.
-- Under `upstreams` it pins supercat-4.0 `ca5e93e`: the onboarding agents' A1, B6 and B7 checks and the
-  pre-upload runner (4 files), adopted for DO-14 but not yet wired.
+- Under `upstreams` it pins supercat-4.0 `db8affc`: the onboarding agents' A1, B6 and B7 checks, B7's
+  taxonomy test and the pre-upload runner (5 files), adopted for DO-14 but not yet wired.
 - It pins supercat_server at `66c0651` and agent-factory at `2c175d8`.
 - The golden set passes on the factory runner: `DATA_OPS GOLDEN SET: PASS (57/57)`, exit 0 (`../evals/RESULT_v0.8.md`).
   Rule output: PASS 8/8 (`../rules/run_rules.py`).

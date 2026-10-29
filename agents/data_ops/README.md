@@ -16,7 +16,7 @@ agent-factory: `PORTING.md`.
 | Incidents and decision tests | `evals/incidents/` | F14 file landing (#15487), decision 1 tested |
 | Baseline (what existing warnings catch today) | `evals/BASELINE.md` | 2 of 7 |
 | Open facts and access items | `evals/QUESTIONS_for_Brent.md` | Leftovers only |
-| Release record | `releases/data-ops-v0.yaml` | R1-R6 and C1-C3 (ADR 006); pins supercat_server 66c0651, agent-factory 2c175d8, 42 files, and supercat-4.0 ca5e93e under `upstreams` |
+| Release record | `releases/data-ops-v0.yaml` | R1-R6 and C1-C3 (ADR 006); pins supercat_server 66c0651, agent-factory 2c175d8, 42 files, and supercat-4.0 db8affc under `upstreams` |
 | Map onto Felix's parts | `plan/FELIX_PARTS_MAP.md` | Applied |
 | Detection rules | `rules/`, `rules/RULES.md` | L1 started: A1 v0.2, A2 v0.2, A3 v0.1, RV1 v0.1, PASS 8/8 on fixtures |
 | Update for the exec team | `plan/ORDER_LANDING_MEMO.md`, `plan/TEAM_UPDATE.md` | Draft |

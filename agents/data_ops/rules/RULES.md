@@ -69,7 +69,7 @@ A3 v0.1, RV1 v0.1).
   context, never an alert or a fix. Says what would be dropped, blanked or changed, grouped by brand and
   collection (or, for customers, by field and price level), against the previous file or live, with N of M,
   and asks "intended or missed?"; "intended" is recorded and not flagged again. File-landing lane, before
-  load. Built on supercat-4.0's A1, B6 and B7 once adopted. Cases in `../evals/golden_set.json` (v0.8);
+  load. Built on supercat-4.0's A1, B6 and B7 once adopted (pinned at `db8affc`; B7 compares taxonomy columns on code or name). Cases in `../evals/golden_set.json` (v0.8);
   background `../evals/incidents/F14_DECISION1_TEST.md`.
 - DO-04 has fixtures but no rule. DO-03, DO-05, DO-07, DO-08 and DO-09 are NOT CHECKED
   (`../evals/QUESTIONS_for_Brent.md`).

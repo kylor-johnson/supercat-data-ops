@@ -34,8 +34,8 @@ sources:
   git_blob_sha: 1f5d4f2c5246a00c74cf919ef6644b7376f14227
   sha256: e7aaffc07b8d5e961d99b169d4ce378450c5bc4a02e474627e10475c23075d41
 - path: agents/data_ops/rules/RULES.md
-  git_blob_sha: c4bdd78013063053270d088dd5ea97b6d7d01fb3
-  sha256: 1f39da713b2e0e5dd53ae384d1e0d36092b6e98a9865b2bd15d48747e5595edc
+  git_blob_sha: 5f7266d12213ba41500729f6e8eda9c6e242a60a
+  sha256: ac968c9c6d92cbc2254e02d983fe055b9bd8e328313d0285d849b8fabb8133f4
 - path: agents/data_ops/rules/run_rules.py
   git_blob_sha: c59da2c58988d408e0758925530b4410baa82a94
   sha256: 2de501923bafb9c4dd25c89ec26fd68bb8a716fe5e5a4305d278a65779bc453f
@@ -159,8 +159,8 @@ runtime_layers:
       git_blob_sha: 1f5d4f2c5246a00c74cf919ef6644b7376f14227
       sha256: e7aaffc07b8d5e961d99b169d4ce378450c5bc4a02e474627e10475c23075d41
     - path: agents/data_ops/rules/RULES.md
-      git_blob_sha: c4bdd78013063053270d088dd5ea97b6d7d01fb3
-      sha256: 1f39da713b2e0e5dd53ae384d1e0d36092b6e98a9865b2bd15d48747e5595edc
+      git_blob_sha: 5f7266d12213ba41500729f6e8eda9c6e242a60a
+      sha256: ac968c9c6d92cbc2254e02d983fe055b9bd8e328313d0285d849b8fabb8133f4
     evidence:
     - One read-only SQL read per rule, one org per run (LIVE_SQL in each module); meaning lines and sources in agents/data_ops/rules/RULES.md.
     - 'File-landing reads adopted, not yet wired: supercat-4.0 A1 fingerprint, B6 carry-forward diff, B7 lossy check (see upstreams).'
@@ -191,8 +191,8 @@ runtime_layers:
       git_blob_sha: 1f5d4f2c5246a00c74cf919ef6644b7376f14227
       sha256: e7aaffc07b8d5e961d99b169d4ce378450c5bc4a02e474627e10475c23075d41
     - path: agents/data_ops/rules/RULES.md
-      git_blob_sha: c4bdd78013063053270d088dd5ea97b6d7d01fb3
-      sha256: 1f39da713b2e0e5dd53ae384d1e0d36092b6e98a9865b2bd15d48747e5595edc
+      git_blob_sha: 5f7266d12213ba41500729f6e8eda9c6e242a60a
+      sha256: ac968c9c6d92cbc2254e02d983fe055b9bd8e328313d0285d849b8fabb8133f4
     evidence:
     - 'No model (model: null). Wording is a fixed sentence per outcome inside each rule''s evaluate(); voice and limits in agents/data_ops/CONTRACT.md. Templates are not yet kept apart from rule code.'
   R4:
@@ -227,8 +227,8 @@ runtime_layers:
       git_blob_sha: 1f5d4f2c5246a00c74cf919ef6644b7376f14227
       sha256: e7aaffc07b8d5e961d99b169d4ce378450c5bc4a02e474627e10475c23075d41
     - path: agents/data_ops/rules/RULES.md
-      git_blob_sha: c4bdd78013063053270d088dd5ea97b6d7d01fb3
-      sha256: 1f39da713b2e0e5dd53ae384d1e0d36092b6e98a9865b2bd15d48747e5595edc
+      git_blob_sha: 5f7266d12213ba41500729f6e8eda9c6e242a60a
+      sha256: ac968c9c6d92cbc2254e02d983fe055b9bd8e328313d0285d849b8fabb8133f4
     - path: agents/data_ops/CONTRACT.md
       git_blob_sha: 7671838f99261479f86ddde476ce40ce994f95e0
       sha256: a59bb2bc72041baefff2c362fe0e277086084bf18a2994e9c6a4aee277907c1a
@@ -363,7 +363,7 @@ controls:
     - This record. Development baseline; no promotion rule or rollback target yet (agents/data_ops/releases/data-ops-v0.notes.md).
 upstreams:
 - repository: kylor-johnson/supercat-4.0
-  commit_sha: ca5e93ea274bcb9a0c36109c49f7dea1111f23d0
+  commit_sha: db8affcca452ddfe93b4dd74e14dfc7dfc8ba32c
   sources:
   - path: onboarding-agents/1-ingestion/acceptance/a1_fingerprint.py
     git_blob_sha: 153f92327cb0c296d75e30db5d5d372569312214
@@ -372,8 +372,11 @@ upstreams:
     git_blob_sha: 7caa6c3bf0bb7ee70d66f5509af52900a449e421
     sha256: '059be87237eb72b7579cbfa06506779e9d8eac3a60fac966f6cf281afb976c66'
   - path: onboarding-agents/1-ingestion/acceptance/b7_lossy.py
-    git_blob_sha: 756d07bd641cf27a43110b231c1e742d05932442
-    sha256: 24269afb7cd9c7559a92e65d5af3aab48b39d4f22ce146337d9e3ceb7db01e7b
+    git_blob_sha: c5c8edf7d894b2a71d83112c9f7418964362df77
+    sha256: f12bc801f4d1aa40c0a2d3beeba8cd8edc21cb7d35aa738718d07053788310a6
+  - path: onboarding-agents/1-ingestion/acceptance/test_b7_taxonomy.py
+    git_blob_sha: 19d1bdbf8e660c0c780022e3f0a494b51eb67d3c
+    sha256: a1f7d9001c962fc02928a69b63078c05262e0308bf0120d7852dda66c5c32fac
   - path: onboarding-agents/1-ingestion/mapping/preupload_check.py
     git_blob_sha: 420f6d2c287cc312d96ba9f95a75369365ce7cc5
     sha256: aca4dffe5e393a36bec002c9eb5ec64c84d4626c6ca75baee52c6fcc9fbdeced
