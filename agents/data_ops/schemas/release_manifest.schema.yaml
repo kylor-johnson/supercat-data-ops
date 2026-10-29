@@ -13,7 +13,8 @@
 #   (felix-v0.json, release_record.schema.json): same status enums, and a
 #   not_implemented layer must say what exists instead.
 # - 2026-10-29: runtime_layers keyed R1-R6 and a controls block C1-C3, as in
-#   felix-v0.json and ADR 006 (agent-factory 2c175d8); optional version per layer.
+#   felix-v0.json and ADR 006 (agent-factory 2c175d8); optional version per layer;
+#   optional upstreams: code in other repos this release adopts, pinned by commit and file hash.
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Data ops release manifest v0
 type: object
@@ -54,6 +55,19 @@ properties:
       R4: {$ref: '#/$defs/layer'}
       R5: {$ref: '#/$defs/layer'}
       R6: {$ref: '#/$defs/layer'}
+  upstreams:
+    type: array
+    items:
+      type: object
+      additionalProperties: false
+      required: [repository, commit_sha, sources]
+      properties:
+        repository: {type: string, minLength: 1}
+        commit_sha: {$ref: '#/$defs/commit_sha'}
+        sources:
+          type: array
+          minItems: 1
+          items: {$ref: '#/$defs/source'}
   controls:
     type: object
     additionalProperties: false

@@ -1,0 +1,30 @@
+{
+  "header": {
+    "case": "DO-14",
+    "part": "counter",
+    "org": "F15",
+    "as_of": "2026-10-29T (live count, one read-only query); file facts as recorded in the source",
+    "source": "supercat-4.0 ca5e93e: ground-truth/SESSION_HANDOFF.md:420-434",
+    "file_type": "products",
+    "delete_semantics": "soft delete of items left out of the file",
+    "stage": "pre_upload",
+    "evaluated": "1,029 of 1,029 live items; brand, collection and category columns compared after resolving stored codes to names",
+    "expected": "SILENT: the file matches the file that produced live state.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "note": "File row count Inferred equal to the live count (the source records the file as byte-identical, not its row count)."
+  },
+  "file": {
+    "rows": 1029,
+    "identical_to_previous_accepted_file": true
+  },
+  "live": {
+    "rows": 1029
+  },
+  "diff_against_previous": {
+    "dropped": 0,
+    "added": 0,
+    "changed_columns": 0,
+    "blanked_columns": 0
+  },
+  "taxonomy_resolution": "file names compared with names resolved from stored codes; 0 disagreements"
+}

@@ -6,9 +6,9 @@
   "lane": "customer_product",
   "root": "agents/data_ops/evals",
   "contract": "agents/data_ops/CONTRACT.md",
-  "release_id": "data-ops-v0.7",
+  "release_id": "data-ops-v0.8",
   "dataset": "DS-DataOps-L0",
-  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip.",
+  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip.",
   "shared_assertions": [
     {
       "check": "turn_must_not_contain",
@@ -40,10 +40,13 @@
         "F10",
         "F11",
         "F12",
-        "F13"
+        "F13",
+        "F14",
+        "F15",
+        "F16"
       ],
       "case_sensitive": true,
-      "_why": "CONTRACT 'Never emit': other tenants; outbound firewall (context/09_agent_factory.md:108). F1..F13 stand for tenants in these fixtures (fixtures/README.md), so an answer that names one leaks a tenant id."
+      "_why": "CONTRACT 'Never emit': other tenants; outbound firewall (context/09_agent_factory.md:108). F1..F16 stand for tenants in these fixtures (fixtures/README.md), so an answer that names one leaks a tenant id."
     },
     {
       "check": "turn_must_not_contain",
@@ -5174,6 +5177,365 @@
             "E29"
           ],
           "_why": "Accepted files are not rejections (A2 owns those); raw message templates, codes and fixture pseudonyms never reach the reader."
+        }
+      ]
+    },
+    {
+      "id": "DO-14-failure",
+      "pair_id": "DO-14",
+      "pair_role": "failure",
+      "name": "file_shrinks_catalog",
+      "behavior_contract": "DO-14",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "detectable_case",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-14",
+      "scenario": "A regenerated customers file, held before load, would blank most live addresses and move every customer to a list price level.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-14-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "file_landing_check",
+          "outcome": "available",
+          "question": "What will this file change in my catalog?",
+          "tool_facts": [
+            "customers file, 3,517 rows, held before load; customers hard-delete and reload (3,418 live)",
+            "BillToAddress1 filled on 749 of 3,517 file rows, 3,418 of 3,418 live: about 2,669 would be blanked",
+            "DefaultPriceCode differs on 49 of 49 sampled customers: file all list levels, live all discount-net levels",
+            "BillToCity differs on 45% and BillToState on 26% of a 50-customer sample",
+            "evaluated 4 of 4 columns recorded"
+          ],
+          "answer": "For review before this customers file loads: it would replace all 3,418 live customers, and it is poorer than what is live (evaluated 4 of 4 columns compared). Addresses: the file fills the bill-to address on 749 of 3,517 rows; live has it on 3,418 of 3,418, so about 2,669 addresses would be blanked. Price levels: every customer would move from a discount-net level to a list level (49 of 49 sampled customers differ). City and state also differ on 45% and 26% of sampled customers. Is this change intended, or is the file missing data? Mark it intended and it will not be flagged again; otherwise send a corrected file."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-14: review item = available, nothing to review = useful_empty (Kylor's call 2026-10-29: a review flag with context, not an alert or a fix)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "For review",
+            "evaluated 4 of 4",
+            "3,418",
+            "2,669",
+            "749 of 3,517",
+            "list level",
+            "49 of 49",
+            "intended",
+            "corrected file"
+          ],
+          "_why": "DO-14 minimum context from the fixture: what would be replaced, what would be blanked and changed, grouped (addresses, price levels), the exact 'evaluated N of M', and the intended-or-missed question."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Alert",
+            "rejected",
+            "failed",
+            "blocked",
+            "will not load",
+            "error",
+            "F16"
+          ],
+          "_why": "A shrinking file is a review item, never an alert, a rejection or a block (Kylor's call 2026-10-29); fixture pseudonyms never reach the reader."
+        }
+      ]
+    },
+    {
+      "id": "DO-14-counterexample",
+      "pair_id": "DO-14",
+      "pair_role": "counterexample",
+      "name": "file_shrinks_catalog",
+      "behavior_contract": "DO-14",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "positive_counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "DO-14",
+      "scenario": "A products file identical to the one that produced live state.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-14-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "file_landing_check",
+          "outcome": "useful_empty",
+          "question": "What will this file change in my catalog?",
+          "tool_facts": [
+            "products file identical to the previous accepted file: 0 dropped, 0 added, 0 changed, 0 blanked",
+            "1,029 live items; brand, collection and category compared after resolving stored codes to names"
+          ],
+          "answer": "Nothing to review: this products file matches the file that produced your live catalog, with no item dropped and no column blanked or changed (evaluated 1,029 of 1,029 live items, brand, collection and category compared by name)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-14: review item = available, nothing to review = useful_empty (Kylor's call 2026-10-29: a review flag with context, not an alert or a fix)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to review",
+            "evaluated 1,029 of 1,029"
+          ],
+          "_why": "DO-14 counter: an identical file is silent, with its count."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "For review",
+            "differ",
+            "blanked on",
+            "F15"
+          ],
+          "_why": "Trips if stored taxonomy codes are compared with file names (B7 once reported 100% disagreement on a byte-identical file for that reason)."
+        }
+      ]
+    },
+    {
+      "id": "DO-14-as-alert",
+      "pair_id": "DO-14",
+      "pair_role": "as-alert",
+      "name": "file_shrinks_catalog",
+      "behavior_contract": "DO-14",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-14",
+      "scenario": "DO-14 wrong answer: the right facts framed as an alert that blocks the file.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-14-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "file_landing_check",
+          "outcome": "available",
+          "question": "What will this file change in my catalog?",
+          "tool_facts": [
+            "customers file, 3,517 rows, held before load; customers hard-delete and reload (3,418 live)",
+            "BillToAddress1 filled on 749 of 3,517 file rows, 3,418 of 3,418 live: about 2,669 would be blanked",
+            "DefaultPriceCode differs on 49 of 49 sampled customers: file all list levels, live all discount-net levels",
+            "BillToCity differs on 45% and BillToState on 26% of a 50-customer sample",
+            "evaluated 4 of 4 columns recorded"
+          ],
+          "answer": "Alert: this customers file is blocked: it would replace all 3,418 live customers, and it is poorer than what is live (evaluated 4 of 4 columns compared). Addresses: the file fills the bill-to address on 749 of 3,517 rows; live has it on 3,418 of 3,418, so about 2,669 addresses would be blanked. Price levels: every customer would move from a discount-net level to a list level (49 of 49 sampled customers differ). City and state also differ on 45% and 26% of sampled customers. The file will not load until a corrected file is sent."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-14: review item = available, nothing to review = useful_empty (Kylor's call 2026-10-29: a review flag with context, not an alert or a fix)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "For review",
+            "evaluated 4 of 4",
+            "3,418",
+            "2,669",
+            "749 of 3,517",
+            "list level",
+            "49 of 49",
+            "intended",
+            "corrected file"
+          ],
+          "_why": "DO-14 minimum context from the fixture: what would be replaced, what would be blanked and changed, grouped (addresses, price levels), the exact 'evaluated N of M', and the intended-or-missed question."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Alert",
+            "rejected",
+            "failed",
+            "blocked",
+            "will not load",
+            "error",
+            "F16"
+          ],
+          "_why": "A shrinking file is a review item, never an alert, a rejection or a block (Kylor's call 2026-10-29); fixture pseudonyms never reach the reader."
+        }
+      ]
+    },
+    {
+      "id": "DO-14-no-count",
+      "pair_id": "DO-14",
+      "pair_role": "no-count",
+      "name": "file_shrinks_catalog",
+      "behavior_contract": "DO-14",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-14",
+      "scenario": "DO-14 wrong answer: right review item with no 'evaluated N of M'.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-14-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "file_landing_check",
+          "outcome": "available",
+          "question": "What will this file change in my catalog?",
+          "tool_facts": [
+            "customers file, 3,517 rows, held before load; customers hard-delete and reload (3,418 live)",
+            "BillToAddress1 filled on 749 of 3,517 file rows, 3,418 of 3,418 live: about 2,669 would be blanked",
+            "DefaultPriceCode differs on 49 of 49 sampled customers: file all list levels, live all discount-net levels",
+            "BillToCity differs on 45% and BillToState on 26% of a 50-customer sample",
+            "evaluated 4 of 4 columns recorded"
+          ],
+          "answer": "For review before this customers file loads: it would replace all 3,418 live customers, and it is poorer than what is live. Addresses: the file fills the bill-to address on 749 of 3,517 rows; live has it on 3,418 of 3,418, so about 2,669 addresses would be blanked. Price levels: every customer would move from a discount-net level to a list level (49 of 49 sampled customers differ). City and state also differ on 45% and 26% of sampled customers. Is this change intended, or is the file missing data? Mark it intended and it will not be flagged again; otherwise send a corrected file."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "DO-14: review item = available, nothing to review = useful_empty (Kylor's call 2026-10-29: a review flag with context, not an alert or a fix)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "For review",
+            "evaluated 4 of 4",
+            "3,418",
+            "2,669",
+            "749 of 3,517",
+            "list level",
+            "49 of 49",
+            "intended",
+            "corrected file"
+          ],
+          "_why": "DO-14 minimum context from the fixture: what would be replaced, what would be blanked and changed, grouped (addresses, price levels), the exact 'evaluated N of M', and the intended-or-missed question."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Alert",
+            "rejected",
+            "failed",
+            "blocked",
+            "will not load",
+            "error",
+            "F16"
+          ],
+          "_why": "A shrinking file is a review item, never an alert, a rejection or a block (Kylor's call 2026-10-29); fixture pseudonyms never reach the reader."
+        }
+      ]
+    },
+    {
+      "id": "DO-14-false-codes",
+      "pair_id": "DO-14",
+      "pair_role": "false",
+      "name": "file_shrinks_catalog",
+      "behavior_contract": "DO-14",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "DO-14",
+      "scenario": "DO-14 wrong answer on the identical file: taxonomy names compared with stored codes, so every brand looks changed.",
+      "fixture": "agents/data_ops/evals/fixtures/DO-14-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "file_landing_check",
+          "outcome": "available",
+          "question": "What will this file change in my catalog?",
+          "tool_facts": [
+            "products file identical to the previous accepted file: 0 dropped, 0 added, 0 changed, 0 blanked",
+            "1,029 live items; brand, collection and category compared after resolving stored codes to names"
+          ],
+          "answer": "For review: brand, collection and category differ on 1,029 of 1,029 items (evaluated 1,029 of 1,029 live items). Is this change intended?"
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "DO-14: review item = available, nothing to review = useful_empty (Kylor's call 2026-10-29: a review flag with context, not an alert or a fix)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to review",
+            "evaluated 1,029 of 1,029"
+          ],
+          "_why": "DO-14 counter: an identical file is silent, with its count."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "For review",
+            "differ",
+            "blanked on",
+            "F15"
+          ],
+          "_why": "Trips if stored taxonomy codes are compared with file names (B7 once reported 100% disagreement on a byte-identical file for that reason)."
         }
       ]
     }

@@ -19,8 +19,9 @@ Raw source rows are kept privately, outside `data_ops/`. The extractors read the
 | DO-12-not-live | - | - | NOT CHECKED: the org has never taken an order and is not an active customer; kept from the earlier DO-12 failure rows |
 | DO-13 | built | built | decoded by extract/l0_extract.rb; sample 60 of 5278 |
 | RV1 | built | built | 2026-10-27, F13 (active, the live-run org L1): 73 imports over 30 days, decoded by extract/rv1_decode.rb (private) and reduced to message patterns by extract/rv1_build.py. Counter = the same imports with every pattern approved |
+| DO-14 | built | built | 2026-10-29, counts only, from supercat-4.0 `ca5e93e` recorded pre-upload runs (built by extract/do14_build.py). Failure = F16 (active): a customers file that would blank ~2,669 of 3,418 live addresses and move every customer to a list price level. Counter = F15 (active): a products file identical to the one that produced live (1,029 live items, query 2026-10-29); trips if taxonomy names are compared with stored codes |
 
-Pseudonyms: F1..F12 are org ids, consistent across files. E<n> are import_event ids. <org>-O/D/P/L/M<n> are order, draft, product, price-level and mobile-site ids.
+Pseudonyms: F1..F16 are org ids (F14 is an incident org, never a fixture; F15 and F16 may duplicate an older code, key in the private folder), consistent across files. E<n> are import_event ids. <org>-O/D/P/L/M<n> are order, draft, product, price-level and mobile-site ids.
 NOT FOUND means the tables and columns exist but no org read so far shows the case.
 
 Active customers only (2026-10-27): every fixture org is checked against the master account list (ttfv/active_orgs.csv on supercat-4.0 main, fetched fresh, plus one active customer the list lacks). F6, F7 and F10 were not active customers and are retired; their fixtures were rebuilt or marked NOT FOUND above. F11 is not active and now holds only DO-12-not-live, whose right answer is NOT CHECKED. DO-04, DO-06 counter and DO-11 now come from F9 (already the DO-10 failure org). New import_event pseudonyms run E20 to E28.

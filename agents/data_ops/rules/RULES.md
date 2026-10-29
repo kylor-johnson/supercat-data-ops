@@ -65,6 +65,12 @@ A3 v0.1, RV1 v0.1).
 - **DO-13, imported prices did not land** (drift edit 2): fire only on a visible imported level that at
   least one customer defaults to and that is priced on fewer than half of active products; a level priced
   through contract prices, and a mostly unpriced level no customer uses, stay silent.
+- **DO-14, a file that shrinks the catalog** (Kylor's call, 2026-10-29): an admin review item with
+  context, never an alert or a fix. Says what would be dropped, blanked or changed, grouped by brand and
+  collection (or, for customers, by field and price level), against the previous file or live, with N of M,
+  and asks "intended or missed?"; "intended" is recorded and not flagged again. File-landing lane, before
+  load. Built on supercat-4.0's A1, B6 and B7 once adopted. Cases in `../evals/golden_set.json` (v0.8);
+  background `../evals/incidents/F14_DECISION1_TEST.md`.
 - DO-04 has fixtures but no rule. DO-03, DO-05, DO-07, DO-08 and DO-09 are NOT CHECKED
   (`../evals/QUESTIONS_for_Brent.md`).
 

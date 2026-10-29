@@ -23,6 +23,16 @@ not travel; what matters from them is copied here.
     Not yet built; supercat-4.0 not yet pinned.
   - The integrator email is the client's business, not this agent's work. Build the agent; do not run the
     onboarding. Draft-the-ask stays a template job.
+- **Later 2026-10-29:**
+  - Ticket #15487 read from the HelpScout mirror in BigQuery (`helpscout.conversations`, threads in
+    `_embedded.threads`; look up by `number`). Summary without names in `evals/incidents/FILE_LANDING_F14.md`.
+    The integrator email work was already done in the ticket; the private draft is marked superseded.
+  - DO-14 pair in the golden set: v0.8, PASS 57/57 (`evals/RESULT_v0.8.md`, `evals/extract/do14_build.py`).
+    No rule yet.
+  - Release record pins golden set v0.8 and, under a new `upstreams` field, supercat-4.0 `ca5e93e` (A1, B6,
+    B7, pre-upload runner).
+- **Next:** wire DO-14 on the supercat-4.0 checks (after the taxonomy code-to-name fix for collection,
+  category and group); a run record (C1); a written context recipe (R2).
 - **FTP:** listed read-only on 2026-10-29 (`evals/incidents/FILE_LANDING_F14.md`). Kylor shares access in
   chat when needed; pass it through an environment variable, never into a file.
 - **Private folder state:** `fixture_orgs.md` holds F14-F16 and the X1-X6 exporter key. The F1-F13 key and
@@ -37,7 +47,7 @@ not travel; what matters from them is copied here.
   Specs: `plan/SPEC_FILE_LANDING.md`, `plan/SPEC_A1_RESEND.md`.
 - **Rules:** A1 v0.2, A2 v0.2, A3 v0.1 and RV1 v0.1 (renamed from R1, which clashed with ADR 006). Meaning lines and Kylor's five decisions are in
   `rules/RULES.md`.
-- **Tests:** golden set v0.7 passes 52/52, and the rule output passes 8/8 (`evals/RESULT_v0.7.md`).
+- **Tests:** golden set v0.8 passes 57/57, and the rule output passes 8/8 (`evals/RESULT_v0.8.md`).
 - **Live run:** two active orgs, L1 and L2 (`evals/LIVE_RUN_2026-10-27.md`).
 - **GitHub:** `main` and `l1-rules` are at the same commit. Work on `main`. The release record
   `releases/data-ops-v0.yaml` still pins v0.5 on purpose.

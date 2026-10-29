@@ -1,0 +1,51 @@
+{
+  "header": {
+    "case": "DO-14",
+    "part": "failure",
+    "org": "F16",
+    "as_of": "2026-09-09 (pre-upload run, recorded in the source)",
+    "source": "supercat-4.0 ca5e93e: OPEN_ITEMS.md A26, A26a; acceptance/b7_lossy.py header",
+    "file_type": "customers",
+    "delete_semantics": "hard delete and reload (every live customer and ship-to is replaced)",
+    "stage": "pre_upload: the file was held and never imported",
+    "evaluated": "4 of 4 columns recorded in the source run (the run compared more; only these were recorded)",
+    "expected": "REVIEW ITEM with context: what the file would blank or change, grouped, and the intended-or-missed question.",
+    "fixture_run": "This is a frozen fixture, never a customer alert."
+  },
+  "file": {
+    "rows": 3517
+  },
+  "live": {
+    "rows": 3418
+  },
+  "columns": [
+    {
+      "column": "BillToAddress1",
+      "file_filled": 749,
+      "live_filled": 3418,
+      "would_blank_live": 2669,
+      "note": "file holds contact names, not addresses, on most filled rows"
+    },
+    {
+      "column": "DefaultPriceCode",
+      "file_filled": 3517,
+      "live_filled": 3418,
+      "sample": 49,
+      "sample_disagree": 49,
+      "groups": {
+        "file": "every row on a list price level (2 levels)",
+        "live": "every customer on a discount-net level (2 levels)"
+      }
+    },
+    {
+      "column": "BillToCity",
+      "sample": 50,
+      "sample_disagree_pct": 45
+    },
+    {
+      "column": "BillToState",
+      "sample": 50,
+      "sample_disagree_pct": 26
+    }
+  ]
+}
