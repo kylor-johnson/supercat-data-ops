@@ -1,0 +1,80 @@
+# Data ops on Felix's parts (R1-R6, C1-C3)
+
+A map and a recommendation. Nothing in `releases/` is changed until Kylor agrees to the mapping.
+
+Read from agent-factory `origin/main` `2c175d8` (`git show`, working tree untouched):
+`standards/adr/006-runtime-harness.md`, `standards/adr/005-the-intent-seam.md`,
+`agents/sales_assistant/ARCHITECTURE.md`, `agents/sales_assistant/releases/felix-v0.json`.
+Labels: **Verified** (source given), **Inferred**.
+
+## Two facts that frame it
+
+- **ADR 006 is accepted** (CTO ratified 2026-10-27; Verified, ADR 006 header). The alignment review saw it
+  as an open PR. It covers "conversational, Platform-hosted agents" and says it does not make Rails or
+  Kubernetes the factory standard "for scheduled agents" (Verified, ADR 006 Decision and Consequences).
+  Data ops is scheduled and has no model, so ADR 006 does not bind it. Using its R/C parts is still the
+  cheapest way to be read the same way as Felix (Inferred).
+- **Felix's release record keeps runtime layers and controls apart:** `runtime_layers` R1-R6 and
+  `controls` C1-C3, each with status, version, sources and evidence (Verified, `felix-v0.json`).
+  `ARCHITECTURE.md` on main does not use the R/C tags (Verified).
+
+## The map
+
+| Part | Applies? | Data ops has today | Missing |
+|---|---|---|---|
+| **R1 Tools** (facts and field meaning) | **Yes, fully.** | One read per rule, one org per run (`LIVE_SQL` in `rules/a1_push_not_resent.py`, `a2_rejected_no_recovery.py`, `a3_order_email_no_recipient.py`, `rv1_accepted_with_issues.py`); meaning lines and sources in `rules/RULES.md`; server facts in `evals/QUESTIONS_for_Brent.md`; replace-or-merge by file type in `evals/incidents/FILE_LANDING_F14.md` (Code check). | A contract per read: each field and status with its meaning (`num_failures`, `is_exported`, `:error` vs `:fatal`, `.bak` vs `.failed`), in one place. A file-side reader for file landing (profile of an incoming file and the previous `.bak`). A service credential (today every live read runs in Kylor's session). |
+| **R2 Context** (what goes in, in what order, what wins) | **Partly.** No model turn, but each run has an input bundle. | Implicit per rule: org id, window (24 h to 180 days, or 30 days), `as_of`, the RV1 approved-pattern list (fixture input), the active-org list. | A written recipe per job: the inputs, their order and what wins (an admin-approved pattern beats the default flag; for file landing, the previous accepted file and live counts against the incoming file). |
+| **R3 Instructions and skills** | **Only as wording templates.** No model (CONTRACT Q14 open). | Fixed sentences inside each rule's `evaluate()` (`rules/README.md`); voice and limits in `CONTRACT.md` (Never emit, Decline, Honest empty); draft-the-ask emails to an integrator (private folder only). | Templates kept apart from rule code, versioned, so Kylor can reword without a code change (the role Langfuse plays for Felix). Draft-the-ask templates for A2, RV1 and DO-14 in the repo, de-identified. |
+| **R4 Orchestration** (who asks, which org, which tools, when to stop) | **Yes.** | `rules/run_rules.py` (fixtures), `rules/run_live.py` (one org, by hand); lanes in `CONTRACT.md` (internal lane; A2 and RV1 on every onboarding build); the approve-then-act loop on paper in `plan/SPEC_A1_RESEND.md`. | A scheduler and a service identity (deploy path, `QUESTIONS_for_Brent.md` leftover 5); org scope enforced in code, not by habit; per-action permission and one-try limits for the fixer. |
+| **R5 Verification** (is every claim backed) | **Yes, mostly by construction.** | Every sentence carries "evaluated N of M" and the rule version; NOT CHECKED, never a pass; truth and safety invariants and Never emit in `CONTRACT.md`; golden cases that fail a sentence with no count (`RV1-no-count` in `evals/golden_set.json`). | A guard at run time, not only in the test set: refuse to emit a sentence without N of M and a rule version. For fixes: the verify step (re-run the rule after the act, `plan/SPEC_A1_RESEND.md` step 6). |
+| **R6 Actions and presentation** | **Yes; this is where "flag and fix" lives.** | Recipient and trust boundary, Honest empty slots in `CONTRACT.md`; the approve-then-act spec in `plan/SPEC_A1_RESEND.md`; drafts only to integrators. | The Admin page with the approve button, the daily email, an action log. None built (`releases/data-ops-v0.notes.md`). |
+| **C1 Observe** | **Yes, simpler than Felix.** No model steps to trace. | Provenance per fixture (header with SQL, window, rows, evaluated) and the extractors in `evals/extract/`; `evals/LIVE_RUN_2026-10-27.md`. | A record per run: run id, org pseudonym, rule versions, inputs, N of M, sentence, and for a fix the proposal, approval and result. A table or file; Langfuse is optional (ADR 006 telemetry is for conversational agents). |
+| **C2 Evaluate** | **Yes; the strongest part.** | `evals/golden_set.json` (52 cases, failure and counterexample pairs) on the factory's single runner: PASS 52/52; rule output PASS 8/8 (`rules/run_rules.py`); `evals/RESULT_v0.7.md`. | The release record still cites v0.5 (45/45). Dataset runs in Langfuse (ADR 006) do not apply unless Kevin says so. Rules are deterministic, so 3 and 5 repeats add nothing. |
+| **C3 Release** | **Yes.** | `releases/data-ops-v0.yaml`, `data-ops-v0.notes.md`, `schemas/release_manifest.schema.yaml`; pins supercat_server `69181e6` and agent-factory `762c84c`. | Re-keyed parts (below); rule modules pinned by version and hash; the current golden set; a rollback target. |
+
+## Re-keying `runtime_layers`
+
+Today's five keys map onto the parts like this:
+
+| Today | Becomes |
+|---|---|
+| `rules` | R1 (the reads), R3 (the sentence templates), R5 (N of M, NOT CHECKED) |
+| `scheduled_job` | R4 |
+| `admin_page` | R6 |
+| `daily_email` | R6 |
+| `tracing` | C1 |
+| (none) | R2 (run inputs), C2 (golden set and runner), C3 (this record) |
+
+Proposed shape, matching `felix-v0.json`:
+
+```yaml
+runtime_layers:   # R1-R6, each {status, sources, evidence}
+  R1: ...         # implemented: the four rule reads
+  R2: ...         # draft: inputs implicit per rule, no written recipe
+  R3: ...         # draft: templates inside rule code; no model
+  R4: ...         # not_implemented: no scheduler or service identity
+  R5: ...         # implemented: N of M and NOT CHECKED in every sentence; no run-time guard
+  R6: ...         # not_implemented: no Admin page, email or action
+controls:         # C1-C3
+  C1: ...         # not_implemented: fixture provenance only
+  C2: ...         # implemented: golden set + factory runner
+  C3: ...         # draft: this record
+```
+
+**Does the schema have to change? Yes, for C1-C3; no, for R1-R6.**
+- `runtime_layers` is an open map (`additionalProperties: {$ref: layer}`), so R1-R6 keys pass today.
+  Verified, `schemas/release_manifest.schema.yaml:44-47`.
+- There is no `controls` property and the top level is `additionalProperties: false`, so C1-C3 need
+  either a schema change or to be stuffed into `runtime_layers`. Verified, same file, lines 18-19.
+- Recommendation: add `controls` (C1-C3, same `layer` shape) and require R1-R6 and C1-C3 by name, as
+  Felix's `release_record.schema.json` does. Keep the extra `evaluation` block. Add an optional `version`
+  per layer to match Felix. Three small edits to one file.
+
+## After agreement, in this order
+
+1. Edit the schema (controls; required R1-R6, C1-C3; optional `version`).
+2. Re-key `releases/data-ops-v0.yaml` with the statuses above.
+3. Bring it up to the current files: golden set v0.7 (52/52, `RESULT_v0.7.md`), the rule modules, the
+   RV1 fixtures, supercat_server `66c0651`, agent-factory `2c175d8`. Recompute every `git_blob_sha` and
+   `sha256`.
+4. Run both test commands and a schema check; commit.
