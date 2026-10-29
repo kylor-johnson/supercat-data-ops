@@ -31,8 +31,15 @@ not travel; what matters from them is copied here.
     No rule yet.
   - Release record pins golden set v0.8 and, under a new `upstreams` field, supercat-4.0 `ca5e93e` (A1, B6,
     B7, pre-upload runner).
-- **Next:** wire DO-14 on the supercat-4.0 checks (after the taxonomy code-to-name fix for collection,
-  category and group); a run record (C1); a written context recipe (R2).
+- **B7 taxonomy fix (supercat-4.0):** written and tested, not yet on supercat-4.0 main. It sits staged on
+  branch `b7-taxonomy-code-or-name` in a worktree at the session scratchpad (`s40`); pushing to
+  supercat-4.0 main was blocked by a permission check and needs Kylor's go-ahead. The fix compares
+  taxonomy columns on code OR name (standard orgs send codes, X6-method orgs send names);
+  measured on F14's file, brand agreed 0 of 20 before and 20 of 20 after.
+- **Front door:** root `README.md` and `AGENTS.md` (plus `CLAUDE.md`) say where to start; `plan/README.md`
+  marks current vs historical files; `PORTING.md` lists what blocks a clean move to agent-factory.
+- **Next:** land the B7 fix on supercat-4.0; then vendor A1, B6, B7 into `agents/data_ops/file_landing/`
+  (PORTING block 1) and wire DO-14; a run record (C1); a written context recipe (R2).
 - **FTP:** listed read-only on 2026-10-29 (`evals/incidents/FILE_LANDING_F14.md`). Kylor shares access in
   chat when needed; pass it through an environment variable, never into a file.
 - **Private folder state:** `fixture_orgs.md` holds F14-F16 and the X1-X6 exporter key. The F1-F13 key and

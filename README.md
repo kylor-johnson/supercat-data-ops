@@ -1,33 +1,31 @@
 # supercat-data-ops
 
-Working home for SuperCat's data ops agent until it moves into
+Working home for SuperCat's **data ops agent** until it moves into
 [agent-factory](https://github.com/SuperCatSolutionsLLC/agent-factory). The agent tells a customer's
-admin whether data they sent actually landed. It covers onboarding data, the ERP feed and
-post-go-live monitoring. It is not a bug tracker or backlog tool.
+admin whether the data they sent actually landed (orders reaching the ERP, files that loaded or did
+not, files that would shrink the catalog), and proposes fixes the admin approves.
 
-`agents/data_ops/` mirrors the factory's `agents/sales_assistant/` layout. Moving the agent into the
-factory means copying that one folder, and only after the factory owner says yes in writing.
+**Start here:** [`agents/data_ops/plan/SESSION_HANDOFF.md`](agents/data_ops/plan/SESSION_HANDOFF.md)
+(current state and next step), then [`agents/data_ops/README.md`](agents/data_ops/README.md) (what
+exists and where). An agent or LLM session reads [`AGENTS.md`](AGENTS.md) first.
 
-## Run the test set
+`agents/data_ops/` mirrors agent-factory's `agents/sales_assistant/` layout, so moving the agent means
+copying that one folder: [`agents/data_ops/PORTING.md`](agents/data_ops/PORTING.md).
 
-From the repo root, with a clone of agent-factory beside it:
+## Run the tests
+
+From the repo root, with agent-factory cloned at `~/scratch/dataops/agent-factory`:
 
 ```
-python3 -I ../agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json
+python3 -I agents/data_ops/rules/run_rules.py
+python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json
 ```
 
-Exit code 0 = pass, 1 = fail, 2 = incomplete. The last recorded result is in
-`agents/data_ops/evals/RESULT_v0.5.md`.
+Exit 0 = pass, 1 = fail, 2 = incomplete. Latest result: `agents/data_ops/evals/RESULT_v0.8.md`.
 
 ## What is never committed
 
-- Real org names, org ids, raw database rows and ticket details. They live outside this repo in
-  `~/scratch/dataops/private/`, which `.gitignore` also blocks.
-- Anything that names a client. Fixtures use F-codes (F1, F2 …). Before every commit, check the
-  files against the active customer list (supercat-4.0 `ttfv/active_orgs.csv`, plus the recent go-lives listed in `~/scratch/dataops/private/MAL_EXCEPTIONS.md`).
-
-## Sources of truth
-
-- Brief (current state, decisions, evidence): https://claude.ai/artifact/XEYKKSpqtiEn2a34M63mFR
-- Execution plan: https://claude.ai/artifact/VQvASQY7kKWQhPx8b3dSGV
-- Active customers: https://github.com/kylor-johnson/supercat-4.0/blob/main/ttfv/active_orgs.csv
+- Real org names, org ids, raw database rows, client files and ticket details. They live in
+  `~/scratch/dataops/private/` on the Mac mini, which `.gitignore` also blocks.
+- Anything that names a client. Before every commit, scan the changed files against the active customer
+  list (supercat-4.0 `ttfv/active_orgs.csv`) and the private pseudonym key.
