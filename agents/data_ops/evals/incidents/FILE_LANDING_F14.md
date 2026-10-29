@@ -42,25 +42,29 @@ Row and item counts are **Verified** [files], except brand and collection splits
 
 ## Findings
 
-1. **Rejected files did no harm; accepted files did the damage.** The six rejected files each left the
-   catalog as it was. The accepted 27 Oct 11:17 products file and the 11:18 inventory file are the ones that
-   left the catalog without images and most items without stock. **Verified** for what each file held and
-   whether it was accepted [files, import log]; the effect on live is Finding 2.
+1. **The accepted files did the damage, and "rejected" does not mean "not applied".** The accepted
+   27 Oct 11:17 products file and the 11:18 inventory file left the catalog without images and most items
+   without stock. **Verified** for what each file held and its `.bak` or `.failed` label [files, import log].
+   A `.failed` label means the file had at least one `:error` line; only a `:fatal` error stops the load (see
+   Code check). So the 15 Oct `.failed` products files with one bad line most likely loaded every other row:
+   **Inferred**, because the next accepted file held the same items, so live cannot tell them apart. The
+   inventory file with the misspelled header was a `:fatal` (required column missing) and did not load:
+   **Verified** in code (`active_record_importer.rb:49-50`).
 2. **Images.** Every products file has blank image names except 26 Oct 23:19 (1,305 items named). Live has
    no images. That the 27 Oct 11:17 file blanked them: **Inferred** (no snapshot of live before 11:17). The
    FTP `images` folder was empty at the time of the run. **Verified** [demo, listing].
 3. **Prices.** NetPrice is zero in every products file, including the 16 Sep file, and no file has price-level
    columns. Live has no price on any product. **Verified** [files, query].
 4. **Taxonomy.** A `.failed` taxonomy file still applied: live matches the 11:06 file exactly and was written
-   at the import minute. **Verified** [demo, query]. That only the erroring lines are skipped:
-   **Inferred** from the match (to be checked against the importer code, Task A1).
+   at the import minute. **Verified** [demo, query] and **Verified** in code: every `:error` line is skipped,
+   the rest replaces the whole taxonomy (Code check, questions 1 and 2).
 5. **Hand-built collections.** The org had 170 collections built by hand before the taxonomy files.
    Whether they are among the 373: **unknown**. The database keeps no history, and no taxonomy file from
    before 27 Oct was in the download. **Verified** that no earlier taxonomy file was downloaded [files];
    whether one exists on the FTP is open.
 6. **Inventory is a full replace.** A partial file (only items in stock) left most items with no inventory
    row for about 2 hours until a full file arrived. **Verified** [files, import log]; full replace
-   **Verified** in code by the alignment review (`active_record_importer.rb:195-198`).
+   **Verified** in code (`app/services/importer/active_record_importer.rb:196-197`, `66c0651`).
 7. **Duplicate rows.** The importer warned and kept the last copy of each repeated item; duplicates alone
    did not cause a rejection. **Verified** [demo, import log messages].
 
@@ -69,10 +73,26 @@ Row and item counts are **Verified** [files], except brand and collection splits
 A draft asks for five things: image names and the image files; prices plus the contract price file; no
 duplicate taxonomy lines; always the complete inventory file; an email before files go on the FTP. It has
 date placeholders and two Inferred claims (Findings 2 and 4) and a timing claim ("about a minute") that
-Task A checks. The draft stays in the private folder. Nothing was sent.
+the Code check below settles. The draft stays in the private folder. Nothing was sent.
 
 ## Not known
 
 - What the hand-built collections were, and whether the 373 include them.
 - Who sent the 27 Oct files: no sender is recorded, and every file is owned by the FTP user.
 - Whether live had images or prices before 15 Oct: no history in the database. The 16 Sep file had neither.
+
+## Code check (Task A1)
+
+Read from supercat_server `origin/master` `66c0651` (read-only, `git show`). Paths are under `app/`.
+
+| Question | Answer | Source |
+|---|---|---|
+| Does a `.failed` taxonomy file still apply? | **Yes, unless the error is fatal.** The file is renamed `.failed` when any `:error` or `:fatal` exists, but the CSV load stops only on `:fatal`. A line with an `:error` is left out of the load; every other line is loaded. A duplicate code is an `:error` on the later line, so the first copy wins. A collection whose parent brand is missing is still saved, with no parent. | `models/importer/org_importer.rb:1171-1179` (rename on `errors_exist?`); `models/importer.rb:171-177` (`:error` vs `:fatal`); `models/importer/csv_importer.rb:15` (stops only on fatal); `models/importer/csv_copyable_csvs_creator.rb:30-33` (error lines skipped); `models/importer/taxonomy_importer/validator.rb:46-51` (duplicate = `:error`); `models/importer/taxonomy_importer/transactional_importer.rb:64-76` (missing parent: `:error`, record kept with no parent); `models/importer/taxonomy_importer.rb:28-38` (second pass runs regardless) |
+| Is `taxonomies.csv` a full replace? | **Yes.** Every taxonomy row for the org is deleted, then the file's rows are inserted, in one transaction. The delta path applies only to models with a `delta_column`, and only portal order and invoice models have one. Restrict-to-admin and user-type settings carry over only for codes that are in the new file. | `models/importer/import_strategy.rb:51-75`; `models/importer/csv_importer.rb:24-26`; `delta_column` defined only in `models/portal_*.rb`; `models/importer/taxonomy_importer.rb:23-25,44-73` |
+| How are duplicate rows in `products.csv` handled? | **A warning, not an error; the last copy wins.** Each copy is saved in file order onto the same product (found by item number), so the last row's values stay. The file is not marked `.failed` for duplicates alone. | `services/importer/product_importer_lib/validators.rb:135-139` (`:warning`); `services/importer/delta_importer.rb:37-47` (`find_or_initialize_by` then save); `models/importer/product_importer_orig.rb:454` (same warning in the old importer) |
+| Products: what else does an accepted file do? | **Items not in the file are soft-deleted.** The "delta" importer updates rows in place, then marks every active product whose item number is not in the file as deleted. Item numbers are read from the whole file, including lines that errored. Unused brands and collections are removed only for orgs on the X6 import method; F14's import method is blank (query), so not here. | `services/importer/product_importer.rb:97-113`; `services/importer/product_importer_lib/helpers.rb:11-14,62-76,107-109`; `services/importer/active_record_importer.rb:74-77,100-120` (error rows skipped, the rest commits) |
+| How soon does an FTP file get imported? | **Within about a minute, with no hold.** The code has no per-org hold or preview step. The only delay is a global switch that defers all import jobs 30 minutes (off = 0). The repo's pipeline doc says the FTP sync runs every 10 seconds and the import poll every ~60 seconds; those schedules live in deploy config outside the repo. The F14 import log matched the FTP file times to the minute. | `models/cron_task.rb:51-66` (poll, queue with deferral); `controllers/admin_reporting_controller.rb:60-67` (global 30-min switch); `docs/IMPORT_PIPELINE_INFRASTRUCTURE.md:39-64` (10 s / ~60 s, doc, not code); [demo, import log] |
+
+Not settled by code: whether F14 has the new product importer on (`enable_new_product_importer`, default
+on, `models/organization.rb:963`; stored in a property not read here). Both importers give the same
+duplicate warning; the `.failed`-still-loads path above is for the new one.
