@@ -60,13 +60,24 @@ Row and item counts are **Verified** [files], except brand and collection splits
    the rest replaces the whole taxonomy (Code check, questions 1 and 2).
 5. **Hand-built collections.** The org had 170 collections built by hand before the taxonomy files.
    Whether they are among the 373: **unknown**. The database keeps no history, and no taxonomy file from
-   before 27 Oct was in the download. **Verified** that no earlier taxonomy file was downloaded [files];
-   whether one exists on the FTP is open.
+   before 27 Oct was in the download. The FTP `data/` folder holds three earlier taxonomy files, all accepted
+   (`.bak`): 15 Nov 2024 (1,040 bytes), 8 Oct 2025 (1,063 bytes) and 3 Dec 2025 (1,074 bytes, after a
+   `.failed` copy of the same size). **Verified** [FTP listing 2026-10-29, read-only, nothing downloaded].
+   At about 1 KB each they hold a short list, a few dozen lines at most (**Inferred** from the size; the
+   27 Oct files run about 30 bytes a line). So the 170 hand-built collections did not come from a taxonomy
+   file; if the 27 Oct file replaced them, no file on the FTP holds them.
 6. **Inventory is a full replace.** A partial file (only items in stock) left most items with no inventory
    row for about 2 hours until a full file arrived. **Verified** [files, import log]; full replace
    **Verified** in code (`app/services/importer/active_record_importer.rb:196-197`, `66c0651`).
 7. **Duplicate rows.** The importer warned and kept the last copy of each repeated item; duplicates alone
    did not cause a rejection. **Verified** [demo, import log messages].
+
+## Since the demo (FTP listing 2026-10-29)
+
+Three more accepted files arrived after the demo run: inventory 27 Oct 20:59 (277,763 bytes), products
+28 Oct 14:56 (1,531,362 bytes, about 27% larger than the 27 Oct 11:17 file) and inventory 28 Oct 14:57
+(277,763 bytes). **Verified** [FTP listing, names and sizes only]. Their contents were not read, so
+whether they carry images or prices is not known here.
 
 ## Draft reply to the integrator
 

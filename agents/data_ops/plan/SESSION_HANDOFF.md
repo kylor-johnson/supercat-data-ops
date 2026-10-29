@@ -15,10 +15,16 @@ not travel; what matters from them is copied here.
   - B, decision 1 tested: `evals/incidents/F14_DECISION1_TEST.md`. DO-14 pair proposed on active orgs F15/F16,
     built on supercat-4.0's A1/B6/B7 checks. No rule changed.
   - C, data ops on Felix's R1-R6/C1-C3: `plan/FELIX_PARTS_MAP.md`. Release record and schema unchanged.
-- **Waiting on Kylor:** a yes or no on the Task B recommendation and on the Task C mapping; then the
-  release record re-key (order in `plan/FELIX_PARTS_MAP.md`). Task A2: the FTP listing needs access (ask;
-  never write a password to a file); the corrected integrator draft is private, with open questions Q1-Q6
-  (Q3: do the multi-brand collections belong under each brand?).
+- **Kylor's calls, 2026-10-29:**
+  - Task C yes: `releases/data-ops-v0.yaml` is re-keyed to R1-R6 and C1-C3, schema updated, pinned to golden
+    set v0.7, supercat_server `66c0651`, agent-factory `2c175d8`.
+  - Task B: DO-14 ("a file that shrinks the catalog") is an admin review flag with context (discontinued
+    line or missed line?), never an alert or a fix. Written up in `evals/incidents/F14_DECISION1_TEST.md`.
+    Not yet built; supercat-4.0 not yet pinned.
+  - The integrator email is the client's business, not this agent's work. Build the agent; do not run the
+    onboarding. Draft-the-ask stays a template job.
+- **FTP:** listed read-only on 2026-10-29 (`evals/incidents/FILE_LANDING_F14.md`). Kylor shares access in
+  chat when needed; pass it through an environment variable, never into a file.
 - **Private folder state:** `fixture_orgs.md` holds F14-F16 and the X1-X6 exporter key. The F1-F13 key and
   `MAL_EXCEPTIONS.md` are not on the Mac mini; rebuild from Postgres or GitHub if needed. The MacBook zip
   was skipped.

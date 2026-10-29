@@ -12,11 +12,13 @@
 #   runtime_layers follow the factory's historical release record
 #   (felix-v0.json, release_record.schema.json): same status enums, and a
 #   not_implemented layer must say what exists instead.
+# - 2026-10-29: runtime_layers keyed R1-R6 and a controls block C1-C3, as in
+#   felix-v0.json and ADR 006 (agent-factory 2c175d8); optional version per layer.
 $schema: https://json-schema.org/draft/2020-12/schema
 title: Data ops release manifest v0
 type: object
 additionalProperties: false
-required: [schema_version, release_id, status, application, factory, model, sources, runtime_layers, evaluation]
+required: [schema_version, release_id, status, application, factory, model, sources, runtime_layers, controls, evaluation]
 properties:
   schema_version: {const: 0}
   release_id: {type: string, pattern: '^data-ops-[a-z0-9][a-z0-9._-]*$'}
@@ -43,8 +45,23 @@ properties:
     items: {$ref: '#/$defs/source'}
   runtime_layers:
     type: object
-    minProperties: 1
-    additionalProperties: {$ref: '#/$defs/layer'}
+    additionalProperties: false
+    required: [R1, R2, R3, R4, R5, R6]
+    properties:
+      R1: {$ref: '#/$defs/layer'}
+      R2: {$ref: '#/$defs/layer'}
+      R3: {$ref: '#/$defs/layer'}
+      R4: {$ref: '#/$defs/layer'}
+      R5: {$ref: '#/$defs/layer'}
+      R6: {$ref: '#/$defs/layer'}
+  controls:
+    type: object
+    additionalProperties: false
+    required: [C1, C2, C3]
+    properties:
+      C1: {$ref: '#/$defs/layer'}
+      C2: {$ref: '#/$defs/layer'}
+      C3: {$ref: '#/$defs/layer'}
   evaluation:
     type: object
     additionalProperties: false
@@ -71,6 +88,7 @@ $defs:
     required: [status, evidence]
     properties:
       status: {enum: [implemented, draft, not_implemented]}
+      version: {type: [string, 'null']}
       sources:
         type: array
         items: {$ref: '#/$defs/source'}

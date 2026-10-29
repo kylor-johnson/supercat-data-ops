@@ -78,7 +78,7 @@ the F1-F13 key when that key is back on this machine). F14 stays an incident org
 
 | Role | Built on | Input | Expected |
 |---|---|---|---|
-| Failure | F16, a customers file regenerated from the export on hand, against live (found 2026-09-05 and 2026-09-09) | Column profile of the file and live (fill counts per column) plus the 50-key spot-check result; no rows | **Review item before upload, upload blocked:** the file fills the bill-to address on 749 of 3,517 rows where live fills 3,418 of 3,418; customers hard-delete and reload, so about 2,669 live addresses would be blanked; the default price code differs on 49 of 49 sampled customers (every customer moves from a discount level to a list level). Evaluated N of M columns. |
+| Failure | F16, a customers file regenerated from the export on hand, against live (found 2026-09-05 and 2026-09-09) | Column profile of the file and live (fill counts per column) plus the 50-key spot-check result; no rows | **Review item for the admin, not an alert:** the file fills the bill-to address on 749 of 3,517 rows where live fills 3,418 of 3,418; customers hard-delete and reload, so about 2,669 live addresses would be blanked; the default price code differs on 49 of 49 sampled customers (every customer moves from a discount level to a list level). Evaluated N of M columns. |
 | Counterexample | F15, a products file byte-identical to the one that produced live state | Column profile of the file and live, taxonomy codes resolved to names | **Silent.** Trips if the check compares the file's taxonomy names with stored codes: B7 once reported 100% disagreement on this file for that reason. Fixed for brand codes; still open for collection, category and group codes. |
 
 Sources (supercat-4.0 `ca5e93e`): `ground-truth/OPEN_ITEMS.md` items A26 and A26a (failure; the 749,
@@ -101,11 +101,33 @@ a design pair, the integrator-sent instance.
 - **Lane: onboarding (file landing).** DO-14 runs before upload and needs the file, the previous file
   and live counts. That is `plan/SPEC_FILE_LANDING.md`'s "profile the file, predict its effect".
 
+## Kylor's call, 2026-10-29: a review flag with context, not an alert or a fix
+
+A shrinking catalog is not wrong by itself. A brand may have dropped a product line on purpose, or the
+file may simply have missed one. So DO-14 is a review item for the admin, the same tier as RV1: it never
+fires as an alert and never blocks or reverses anything on its own. Its job is to give enough context for
+the admin to say "intended" or "missed" quickly:
+
+- **What shrank, grouped the way an admin thinks:** by brand and collection first, then the count of
+  scattered items. "All 46 items in one collection are gone" reads as a discontinued line; "212 items
+  across 9 collections" reads as a missed or partial file.
+- **Which way it moved:** records dropped (replace or soft-delete), or a column blanked or changed on
+  records that stay (images, prices, default price code).
+- **Against what:** the previous accepted file (B6) or live (B7), and how many columns or records were
+  evaluated, N of M.
+- **What happens if nothing is done:** for a file already loaded, that is the current state; for a file
+  held before load, what loading it will remove.
+
+The admin's answer works like RV1's approve step: "intended" is recorded and the same change is not
+flagged again; "missed" is the admin's to fix by sending a corrected file. The fixer path (agent sends the
+fix) does not apply here.
+
 ## Recommendation
 
 1. Keep decision 1 as it is for the monitor. A2 and RV1 behave as intended on F14.
-2. Make DO-14 the first file-landing check by adopting A1, B6 and B7 from supercat-4.0, not by writing
-   new ones. The data ops side adds the pair above, a run record and a fixed sentence per outcome.
+2. Make DO-14 a review item in the file-landing lane, with the context above, built on supercat-4.0's A1,
+   B6 and B7 rather than new code. The pair above tests it; the expected output for the failure case is a
+   review item with context, and for the counterexample, silence.
 3. Fix the open taxonomy-code join (collection, category, group) before DO-14 runs on any org; the
    counterexample above exists to catch it.
 4. Add one sentence to the RV1 meaning line, not a rule change: "`.failed` files with only non-fatal errors
