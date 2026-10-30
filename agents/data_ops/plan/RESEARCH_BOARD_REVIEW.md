@@ -1,5 +1,8 @@
 # Data ops against the agent research board
 
+> **Superseded in part by `ORDER_TRUTH.md` (2026-10-30)** for everything about lost and duplicate
+> orders, and for the plan forward.
+
 A read of every Agent Research POV page (16 weekly pages, 17 Jul to 30 Oct 2026, ceosystem.io) for what
 should change in this agent, what to push back on, and the plan forward. A map and a recommendation:
 nothing below has been applied to the contracts or rules yet.
@@ -26,8 +29,8 @@ Labels: **Verified** (source given), **Inferred**.
 
 | Board evidence | When | Here | Change |
 |---|---|---|---|
-| SERV-2435: 942 lost orders across 65 orgs | 17 Jul | A1, BC-DO-01 (order did not reach the ERP) | Cite it in BC-DO-01 as the scale case. No rule change |
-| Aug 4: 208 duplicate orders at 31 orgs, 42 exported to the ERP; one org's 8 duplicate POs (F24, Oct) | 7 Aug, 2 Oct | DO-11 (same order again under a new number), parked 27 Oct. Our own post-fix data: 91 repeats exported twice at 5 orgs (`rules/RULES.md`) | **Unpark as BC-DO-06, after BC-DO-05.** Two independent sources now agree |
+| SERV-2435: 942 lost orders across 65 orgs | 17 Jul | **Corrected 2026-10-30:** not BC-DO-01. These orders reached SuperCat only as drafts and never became orders (class L2 in `ORDER_TRUTH.md`) | New BC-DO-06, see `ORDER_TRUTH.md` |
+| Aug 4: 208 duplicate orders at 31 orgs, 42 exported to the ERP; one org's 8 duplicate POs (F24, Oct) | 7 Aug, 2 Oct | **Corrected 2026-10-30:** the storm (D1) and DO-11 (D4) are different things; they do not corroborate each other | See `ORDER_TRUTH.md` §2. DO-11 stays parked as BC-DO-08 |
 | SERV-2482: one code change broke Portal Invoice imports at 8+ orgs on 11 Sep; support reprocessed by hand | 18 Sep | A2/RV1 check one org at a time, so each org looks like its own problem | **New internal-only read**: the same file type failing at many orgs on the same day is a platform break, for engineering, never shown to a customer |
 | Image-to-SKU mismatches | 30 Oct (theme card) | BC-DO-05 | Done (`931440c`). The theme card is not on the POV pages; its source page was not found |
 | Wrong identical prices on 3 SKUs within 2 hours of go-live (F21) | 25 Sep | DO-13 (imported prices did not land) is a different shape | Watch; n=1 |

@@ -48,6 +48,11 @@ not travel; what matters from them is copied here.
   the Admin's missing-images and extra-images reports are never paired; its "did you mean" message is
   never produced (supercat_server staging `7fcaffb`, `app/models/images.rb`). Step 1 ends when Kylor has
   reviewed this version.
+- **Order truth 2026-10-30** (`plan/ORDER_TRUTH.md`, the current plan): "lost order" is six classes (L1-L6),
+  "duplicate" five (D1-D5). SERV-2435's 942 are drafts that never became orders (L2), not BC-DO-01. The replay
+  guard and export hold in production code still create silent cases (L3, L4); A1 misses L4. Proposed BC-DO-06
+  (sent, never stored), BC-DO-07 (reps on a build that can lose orders), BC-DO-08 (parked DO-11). Order truth
+  moves ahead of pictures, Kylor's call. Fleet counts need Kylor's OK. F26 queried read-only (3 queries).
 - **Research board read 2026-10-30** (`plan/RESEARCH_BOARD_REVIEW.md`): the board's Data Health Monitor is
   this agent. Take: DO-11 duplicates as BC-DO-06 after pictures; an internal-only fleet read. Updates listed,
   not applied, pending Kylor. Pages saved in `~/scratch/dataops/review/research/`.
