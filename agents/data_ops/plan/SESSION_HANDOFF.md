@@ -48,7 +48,10 @@ not travel; what matters from them is copied here.
   the Admin's missing-images and extra-images reports are never paired; its "did you mean" message is
   never produced (supercat_server staging `7fcaffb`, `app/models/images.rb`). Step 1 ends when Kylor has
   reviewed this version.
-- **Next, in order** (`plan/FELIX_FOUNDATION_CHECK.md`): (1) step 1 review; (2) picture matching as the
+- **Research board read 2026-10-30** (`plan/RESEARCH_BOARD_REVIEW.md`): the board's Data Health Monitor is
+  this agent. Take: DO-11 duplicates as BC-DO-06 after pictures; an internal-only fleet read. Updates listed,
+  not applied, pending Kylor. Pages saved in `~/scratch/dataops/review/research/`.
+- **Next, in order** (`plan/FELIX_FOUNDATION_CHECK.md`, extended in `RESEARCH_BOARD_REVIEW.md`): (1) step 1 review; (2) picture matching as the
   first real use: golden cases first, then a read-only check run on the ticket orgs and compared with
   support's hand answers; (3) owners and gates written honestly; (4) Gate 3 contract after the launch;
   (5) first observable run with a trace. Then onboarding (phase 2). Not now: wiring DO-14, the Admin
