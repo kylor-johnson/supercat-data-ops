@@ -84,18 +84,19 @@ evidence "independent agreement" with the storm; the storm (D1) and DO-11 (D4) a
 
 ## 4. The plan, on Felix's parts
 
-The same parts Felix is graded on (ADR 006), filled in for this agent. Owner today is Kylor for every
-part; step 6 below writes who can hold each after the launch.
+The same parts Felix is graded on (ADR 006), filled in for this agent, using only the Felix plumbing that
+fits a read-only data agent with no model (`FELIX_PARTS_MAP.md`, "Take and skip"). Owner today is Kylor
+for every part; step 5 below writes who can hold each.
 
 | Part | What it decides here | Work to do |
 |---|---|---|
-| **R1 Tools** | Which facts exist and what each field means | A field legend for the order chain: `isSubmitted = 1` means the iPad marked it, not that SuperCat stored it; `to_export = false` means held only in push orgs; `num_failures`; `ipad_release` builds mapped to known defects; Done in Jira is not fixed. Reads: `orders`, `shared_order_drafts`, `login_events`, `import_events`, `product_images` |
+| **R1 Tools** | Which facts exist and what each field means | A field legend for the order chain: `isSubmitted = 1` means the iPad marked it, not that SuperCat stored it; `to_export = false` means held only in push orgs; `num_failures`; `ipad_release` builds mapped to known defects; Done in Jira is not fixed. The meaning travels with every result, not only in this table. Reads: `orders`, `shared_order_drafts`, `login_events`, `import_events`, `product_images` |
 | **R2 Context** | What the agent is told about each org before it speaks | An org briefing: export method (push, pull, none), builds in use, open tickets the admin already knows about, guard bypass on or off, patterns marked intended |
 | **R3 Instructions** | How it says it | One sentence template per class (L1 to L5, D2, D4, pictures, files). Banned words: "lost" without a class, "duplicate" for a revision, "none reached your ERP" without export evidence |
-| **R4 Orchestration** | Which checks run, for whom, when to stop | One org per run. Checks chosen by org type (push vs pull). Fleet reads only for SuperCat, never shown to a customer. Stop and say NOT CHECKED when a read fails |
-| **R5 Verification** | Is each claim backed | N of M on every result; class named; build-to-defect mapping cited; no cause the data does not show |
+| **R4 Orchestration** | Which checks run, for whom, when to stop | One org per run, set by code when the run starts and passed to every read; never a value a check picks. Checks chosen by org type (push vs pull). Fleet reads only for SuperCat, never shown to a customer. Stop and say NOT CHECKED when a read fails |
+| **R5 Verification** | Is each claim backed | N of M on every result; class named; build-to-defect mapping cited; no cause the data does not show. Banned words checked on every output before it is shown |
 | **R6 Actions and presentation** | What the admin sees and may do | Lead with the count and the one next step (update these reps; open Order Recovery; resend). Read-only; drafts only; the admin acts |
-| **C1 Observe** | Every run recorded | HC-DO-01 run record as a JSON file per run now; Felix's telemetry wrapper pattern when there is a runtime |
+| **C1 Observe** | Every run recorded | HC-DO-01 run record, one JSON file per run, gaps marked on purpose. Kept in the private folder only: it holds client order data |
 | **C2 Evaluate** | Cases and the runner | New golden pairs from these tickets (below); the factory runner, unchanged |
 | **C3 Release** | What ships together | Release record pins rules, golden set, build-to-defect map, upstream checks |
 
@@ -113,8 +114,7 @@ part; step 6 below writes who can hold each after the launch.
 
 Each step ends on evidence. No dates.
 
-1. **Kylor reviews this and step 1.** *Ends when:* the classes and the contract changes above are
-   accepted or corrected.
+1. **Kylor reviews this and step 1.** Done 2026-10-30; see "Kylor's calls" below.
 2. **Build-to-defect map** (R1). From the Jira tickets and release branches: which builds carry the
    identity fix, the failure-surfacing fix, the replay migration, the crash fix. *Ends when:* every build
    seen in `login_events` in the last 30 days at the ticket orgs is mapped or marked unknown, and
@@ -129,13 +129,27 @@ Each step ends on evidence. No dates.
    (`FELIX_FOUNDATION_CHECK.md` steps 3 to 5).
 
 Order truth moves ahead of pictures: higher severity (orders and revenue), fixtures already exist
-(DO-04), and the platform fixes have never been measured as a whole. Kylor's call.
+(DO-04), and the platform fixes have never been measured as a whole.
+
+### Kylor's calls, 2026-10-30
+
+1. **Order truth before pictures.** Yes.
+2. **One fleet count of L2 to L4 across active orgs,** read-only, once. Yes. It is the one allowed
+   exception to one org at a time; say how many queries before running them.
+3. **No model in phase 1.** The checks are fixed rules with sentence templates.
+4. **Read-only in phase 1.** The A1 resend fixer (`SPEC_A1_RESEND.md`) is parked until a decision on
+   writes. The admin resends; the agent says what to resend.
+5. **Run records stay in the private folder** until there is a capture policy.
+6. **Engineering questions** go in `../evals/QUESTIONS_for_Brent.md` for Kylor to send. Assume Kylor
+   alone holds every part in phase 1 until he says otherwise.
+7. **Felix is the foundation, not the template.** Take its plumbing where it fits a data agent; skip
+   and do not cite what is about a sales assistant (`FELIX_PARTS_MAP.md`, "Take and skip").
 
 ## 7. Open, for feedback or access
 
-- **Fleet counts.** Every number above for F26 came from one org. Measuring L2 to L4 across active orgs
-  needs Kylor's OK (it breaks the one-org-at-a-time rule).
-- **Engineering:** the build-to-defect map; whether the replay guard can now be lifted fleet-wide (it
+- **Fleet counts.** Every number above for F26 came from one org. A one-time count of L2 to L4 across
+  active orgs is approved (Kylor, 2026-10-30); not yet run.
+- **Engineering** (in `../evals/QUESTIONS_for_Brent.md`, for Kylor to send): the build-to-defect map; whether the replay guard can now be lifted fleet-wide (it
   creates L3); whether a hold reason can be stored on the order rather than only in Rollbar (L4).
 - **Support:** whether the August duplicates reached any ERP (D1 sources conflict).
 - **ERP connectors:** whether a second payload with the same order id updates or duplicates (D4).

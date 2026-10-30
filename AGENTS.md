@@ -1,7 +1,7 @@
 # Instructions for an agent or LLM session in this repo
 
 This repo is the working home of SuperCat's **data ops agent**: it tells a customer's admin whether the
-data they sent actually landed, and proposes fixes the admin approves. It is built to move into
+data they sent actually landed, and what to do about it. Phase 1 is read-only; fixes are parked. It is built to move into
 SuperCat's agent-factory as one folder (`agents/data_ops/`). Read `agents/data_ops/PORTING.md` for that.
 
 ## Start every session like this
@@ -40,7 +40,7 @@ SuperCat's agent-factory as one folder (`agents/data_ops/`). Read `agents/data_o
 |---|---|
 | This agent (definition, checks, tests, release record) | this repo, `agents/data_ops/` |
 | File-landing checks it adopts (A1 org fingerprint, B6 carry-forward diff, B7 lossy check) | `kylor-johnson/supercat-4.0`, `onboarding-agents/1-ingestion/` (pinned in `agents/data_ops/releases/data-ops-v0.yaml`, `upstreams`) |
-| Felix, the model it follows | `SuperCatSolutionsLLC/agent-factory`, `agents/sales_assistant/`, ADR 005 and 006 |
+| Felix, the foundation it builds on (only what `agents/data_ops/plan/FELIX_PARTS_MAP.md` lists under Take) | `SuperCatSolutionsLLC/agent-factory`, `agents/sales_assistant/`, ADR 005 and 006 |
 | The running app | `SuperCatSolutionsLLC/supercat_server` |
 | Private files (Mac mini only) | `~/scratch/dataops/private/` (pseudonym keys in `fixture_orgs.md`) |
 

@@ -84,3 +84,20 @@ Read from `supercat_server` master `69181e6` and production Postgres, read-only,
 - SFTP is on port 22 (legacy `ssh-rsa` host key); port 2222 accepts public keys only.
 
 X1 to X6 are custom order exporters; their names can identify a client, so the key is in the private folder only.
+
+## Order truth, 2026-10-30 (for Kylor to send)
+
+From `plan/ORDER_TRUTH.md`. Code read on supercat_server master `66c0651`.
+
+1. **Build-to-defect map.** Which iPad builds carry each fix: the order identity fix, the failure-surfacing
+   fix (SERV-2435, iPad 20260717), the queue migration (`QUEUE_MIGRATION_BUILD = "20260808"`), and the
+   OrderHeadView crash fix (SERV-2467, `4ca06962e`, shipped in 2026.3.1 build 20260909 per support). The
+   repo's plist is not bumped per branch, so builds cannot be mapped from the repo alone. Needed for
+   BC-DO-07 (reps on a build that can lose or duplicate orders).
+2. **Replay guard.** `uuid_already_received?` returns success without storing an order when the uuid is
+   older than 30 days and the build is older than 20260808 (`app/services/orders/create.rb`). Can it now
+   be lifted for every org, as it already is for one (`REPLAY_SUPPRESSION_BYPASS`)? While it stays, a
+   resent old order disappears without a trace (class L3).
+3. **Hold reason.** `hold_from_export` sets `to_export = false`, and the reason goes only to error logs.
+   Can the reason be stored on the order? Without it the agent cannot tell a held order (L4) from an org
+   that never pushes.

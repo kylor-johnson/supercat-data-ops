@@ -1,5 +1,9 @@
 # Data ops against Felix's foundation
 
+> **2026-10-30:** the sequence below is superseded by `ORDER_TRUTH.md` §6. What to take from Felix and
+> what to skip is in `FELIX_PARTS_MAP.md`, "Take and skip"; rows below about Felix's milestones, prompts
+> and traces are kept for the record only.
+
 Where this agent stands in the process Felix went through, which of Felix's lessons it already carries,
 and the order of the next steps. Written so nothing is skipped before building more.
 
@@ -50,9 +54,8 @@ observable turn on real infrastructure. **Inferred** from the dated documents.
 | 14 | Observe real use first; no numbers without instrumentation; first value is a useful answer someone acted on | Foundation §12; program §6-7 | Live run on two orgs; no design partner | Comes with step 2's real use |
 
 Felix's reusable pieces for this agent, so they are not rebuilt: the behavior-contract format; the
-release-manifest shape (already adopted); the Rails telemetry wrapper pattern on staging (one wrapper,
-layer-tagged spans, per-tool contract hash, content off by default, export never blocks the user); the
-single factory runner (already used); the DS Admin import page.
+release-manifest shape (already adopted); the single factory runner (already used); the DS Admin import
+page. The full list is in `FELIX_PARTS_MAP.md`, "Take and skip".
 
 ## Direction for phase 1 (Kylor, 2026-10-30)
 
@@ -74,13 +77,13 @@ No dates; each step has the evidence that ends it.
    answers on those orgs (counts and groups), its gate cases pass, and one ticket has been answered
    from its output.
 3. **Owners and gates written honestly.** Who can actually hold each part after the launch; a gate list
-   with evidence types; every golden case tagged with a primary part. *Ends when:* a scorecard like
-   Felix's exists with every gate open.
+   with evidence types; every golden case tagged with a primary part. *Ends when:* the gate list exists
+   with every gate's state written.
 4. **Gate 3 contract, after the launch.** Production home for the internal lane and the customer page;
-   reuse of Felix's telemetry wrapper pattern and the DS import page; accept, merge, release record.
+   the DS import page; accept, merge, release record.
    *Ends when:* the roundup has decided.
-5. **First observable run** on real infrastructure with a manifest id and a trace. *Ends when:* the
-   trace opens and a dead-telemetry test passes.
+5. **First observable run** on real infrastructure with a manifest id and a run record. *Ends when:*
+   the run record opens and a run with recording broken still gives the admin the result.
 
 Then, each through the loop: onboarding (phase 2); DO-14 wired on the vendored checks, the admin review item, the A1 resend
 fixer.
@@ -89,8 +92,7 @@ fixer.
 
 ## Open, for feedback or access
 
-- The internal lane's runtime: Windmill (the factory default for scheduled agents) or a Rails job, and
-  whether Felix's telemetry wrapper pattern carries over.
+- The internal lane's runtime: Windmill (the factory default for scheduled agents) or a Rails job.
 - One agent or two. File landing differs from the Stage 0 lock on moment (before load, not the morning
   after) and input authority (files, not Postgres); the playbook says that makes a new folder. Kylor
   chose one agent with two jobs on 27 Oct. Recorded here so the tension is visible, not reopened.

@@ -54,13 +54,25 @@ not travel; what matters from them is copied here.
   (sent, never stored), BC-DO-07 (reps on a build that can lose orders), BC-DO-08 (parked DO-11). Order truth
   moves ahead of pictures, Kylor's call. Fleet counts need Kylor's OK. F26 queried read-only (3 queries).
 - **Research board read 2026-10-30** (`plan/RESEARCH_BOARD_REVIEW.md`): the board's Data Health Monitor is
-  this agent. Take: DO-11 duplicates as BC-DO-06 after pictures; an internal-only fleet read. Updates listed,
-  not applied, pending Kylor. Pages saved in `~/scratch/dataops/review/research/`.
-- **Next, in order** (`plan/FELIX_FOUNDATION_CHECK.md`, extended in `RESEARCH_BOARD_REVIEW.md`): (1) step 1 review; (2) picture matching as the
-  first real use: golden cases first, then a read-only check run on the ticket orgs and compared with
-  support's hand answers; (3) owners and gates written honestly; (4) Gate 3 contract after the launch;
-  (5) first observable run with a trace. Then onboarding (phase 2). Not now: wiring DO-14, the Admin
-  page, the resend fixer. Vendoring A1/B6/B7 waits for step 4.
+  this agent. Superseded in part by `ORDER_TRUTH.md`. Pages saved in `~/scratch/dataops/review/research/`.
+- **Kylor's calls, 2026-10-30, end of session** (all recorded in `ORDER_TRUTH.md` §6):
+  - Order truth before pictures.
+  - One read-only count of L2 to L4 across active orgs is approved, once; say the query count first.
+  - No model in phase 1: fixed rules and sentence templates.
+  - Read-only in phase 1. The A1 resend fixer is parked until a decision on writes.
+  - Run records stay in the private folder until there is a capture policy.
+  - Engineering questions are in `evals/QUESTIONS_for_Brent.md` ("Order truth") for Kylor to send. Kylor
+    alone holds every part in phase 1 until he says otherwise.
+  - **Felix is the foundation, not the template.** Take its plumbing where it fits a read-only data
+    agent with no model; skip what is about a sales assistant and don't cite it. The list is in
+    `plan/FELIX_PARTS_MAP.md`, "Take and skip".
+- **Next, in order** (`plan/ORDER_TRUTH.md` §6): (1) the build-to-defect map, then send the engineering
+  questions; (2) the one fleet count of L2 to L4; (3) order truth as the first real use: golden pairs for
+  BC-DO-06 and BC-DO-07 first, then read-only checks org by org on the ticket orgs, ending when they
+  reproduce support's summer findings at F26 and F31 and one admin has acted on a BC-DO-07 result;
+  then BC-DO-01's L4; (4) pictures (BC-DO-05); (5) owners and gates, Gate 3, first observable run. Then
+  onboarding (phase 2). Not now: wiring DO-14, the Admin page, the resend fixer. Vendoring A1/B6/B7 waits
+  for step 5.
 - **FTP:** listed read-only on 2026-10-29 (`evals/incidents/FILE_LANDING_F14.md`). Kylor shares access in
   chat when needed; pass it through an environment variable, never into a file.
 - **Private folder state:** `fixture_orgs.md` holds F14-F21 and the X1-X6 exporter key. The F1-F13 key and

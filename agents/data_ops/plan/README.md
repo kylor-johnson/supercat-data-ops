@@ -7,14 +7,15 @@ Read `SESSION_HANDOFF.md` first. It is the only file kept current every session.
 | File | What it is |
 |---|---|
 | `SESSION_HANDOFF.md` | State, what is waiting, standing rules, traps. Updated after every push. |
+| `FRESH_AGENT_PROMPT.md` | The prompt to start a new session on order truth (2026-10-30). |
 | `EXPERIENCE_NORTH_STAR.md` | The promise, who it serves (phase 1 current clients, phase 2 onboarding), three responsibilities, five moments, principles (step 1, revised 2026-10-30). |
 | `BEHAVIOR_CONTRACTS.md` | BC-DO-01 to 05 and HC-DO-01 in Felix's format, with existing and missing cases. BC-DO-05 (pictures) is next to build. |
-| `ORDER_TRUTH.md` | What "lost" and "duplicate" orders actually mean (six and five classes, from Jira, HelpScout, code, iOS branches), the plan on Felix's parts, and the sequence. **Current plan forward** (2026-10-30). |
+| `ORDER_TRUTH.md` | What "lost" and "duplicate" orders actually mean (six and five classes, from Jira, HelpScout, code, iOS branches), the plan on Felix's parts, the sequence and Kylor's calls. **Current plan forward** (2026-10-30). |
 | `RESEARCH_BOARD_REVIEW.md` | All 16 agent research POV pages read for this agent: what to take, push back, updates to make (not applied), plan forward (2026-10-30). |
-| `FELIX_FOUNDATION_CHECK.md` | Where data ops stands in Felix's process, which Felix lessons it carries, and the next steps in order (2026-10-29). |
-| `FELIX_PARTS_MAP.md` | Data ops mapped onto Felix's parts (R1-R6, C1-C3); applied to the release record 2026-10-29. |
+| `FELIX_FOUNDATION_CHECK.md` | Where data ops stands in Felix's process (2026-10-29). Its sequence is superseded by `ORDER_TRUTH.md`. |
+| `FELIX_PARTS_MAP.md` | What to take from Felix and what to skip (2026-10-30); data ops mapped onto R1-R6, C1-C3. |
 | `SPEC_FILE_LANDING.md` | The file-landing job (profile a file, predict its effect, draft the ask). DO-14 is its first check. |
-| `SPEC_A1_RESEND.md` | The first fix: resend a stuck order after the admin approves. |
+| `SPEC_A1_RESEND.md` | The resend fixer. Parked: phase 1 is read-only (2026-10-30). |
 | `ALIGNMENT_REVIEW.md` | Independent review, 2026-10-27: partly aligned, drifting at the destination. Its lane advice was taken. |
 
 Incidents and decision tests live with the evidence, in `../evals/incidents/`.

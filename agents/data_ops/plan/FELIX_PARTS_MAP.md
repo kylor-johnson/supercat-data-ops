@@ -9,6 +9,36 @@ Also read: `kylor-johnson/supercat-4.0` `origin/main` `ca5e93e`, `onboarding-age
 onboarding agents' acceptance checks). Revised 2026-10-29 to add them.
 Labels: **Verified** (source given), **Inferred**.
 
+## Take and skip (Kylor, 2026-10-30)
+
+Felix is a sales assistant; this is a data ops assistant. Felix is the foundation because much of the
+plumbing is built. Take what fits a read-only data agent with no model; skip what is about a sales
+assistant, and do not cite it in this agent's plans.
+
+**Take**
+
+- The behavior-contract format: situation, must, must not, cases with a counterexample.
+- Scope set by code when a run starts, frozen, passed to every read; never a value a check chooses
+  (Felix R4). Here the scope is one org.
+- Reads limited to allowed tables, with a time limit, written to an audit log (Felix R1's SQL check).
+- A status on every read result, and field meanings that travel with the result rather than living in
+  a document (Felix R1's lesson). Here: NOT CHECKED, never a quiet pass.
+- A banned-claims list checked on every output before it is shown (Felix R5).
+- Read-only unless a write is decided explicitly (Felix R6).
+- One record per run, with missing pieces marked on purpose and identities fingerprinted (Felix C1).
+- Case files run against frozen snapshots, never today's data; pass, fail or incomplete, and incomplete
+  is not a pass; a severe failure fails the run outright (Felix C2). The factory's single runner.
+- A release record that pins the commit, each file by fingerprint and the checks, verified before use,
+  with older records kept for rollback (Felix C3).
+
+**Skip**
+
+The model loop and tool rounds; the conversation folder and token trimming; prompts, prompt serving and
+pinning; buyer types, job briefs and starter buttons; chat streaming and product cards; note, PDF and
+cart writes; Langfuse traces and dataset runs; Felix's milestones and scorecard; model choice.
+
+Source: the Felix Runtime Reference (staging release `felix-m1-frozen-staging-df7c82f9`, read 2026-10-30).
+
 ## Two facts that frame it
 
 - **ADR 006 is accepted** (CTO ratified 2026-10-27; Verified, ADR 006 header). The alignment review saw it
@@ -26,12 +56,12 @@ Labels: **Verified** (source given), **Inferred**.
 |---|---|---|---|
 | **R1 Tools** (facts and field meaning) | **Yes, fully.** | One read per rule, one org per run (`LIVE_SQL` in `rules/a1_push_not_resent.py`, `a2_rejected_no_recovery.py`, `a3_order_email_no_recipient.py`, `rv1_accepted_with_issues.py`); meaning lines and sources in `rules/RULES.md`; server facts in `evals/QUESTIONS_for_Brent.md`; replace-or-merge by file type in `evals/incidents/FILE_LANDING_F14.md` (Code check). | A contract per read: each field and status with its meaning (`num_failures`, `is_exported`, `:error` vs `:fatal`, `.bak` vs `.failed`), in one place. File-side readers exist in supercat-4.0 (`acceptance/a1_fingerprint.py`, `acceptance/b7_lossy.py`, `ecatlib/carryforward.py`: file against org, previous file and live); not yet adopted here. A service credential (today every live read runs in Kylor's session). |
 | **R2 Context** (what goes in, in what order, what wins) | **Partly.** No model turn, but each run has an input bundle. | Implicit per rule: org id, window (24 h to 180 days, or 30 days), `as_of`, the RV1 approved-pattern list (fixture input), the active-org list. | A written recipe per job: the inputs, their order and what wins (an admin-approved pattern beats the default flag; for file landing, the previous accepted file and live counts against the incoming file). |
-| **R3 Instructions and skills** | **Only as wording templates.** No model (CONTRACT Q14 open). | Fixed sentences inside each rule's `evaluate()` (`rules/README.md`); voice and limits in `CONTRACT.md` (Never emit, Decline, Honest empty); draft-the-ask emails to an integrator (private folder only). | Templates kept apart from rule code, versioned, so Kylor can reword without a code change (the role Langfuse plays for Felix). Draft-the-ask templates for A2, RV1 and DO-14 in the repo, de-identified. |
+| **R3 Instructions and skills** | **Only as wording templates.** No model (CONTRACT Q14 open). | Fixed sentences inside each rule's `evaluate()` (`rules/README.md`); voice and limits in `CONTRACT.md` (Never emit, Decline, Honest empty); draft-the-ask emails to an integrator (private folder only). | Templates kept apart from rule code, versioned, so Kylor can reword without a code change. Draft-the-ask templates for A2, RV1 and DO-14 in the repo, de-identified. |
 | **R4 Orchestration** (who asks, which org, which tools, when to stop) | **Yes.** | `rules/run_rules.py` (fixtures), `rules/run_live.py` (one org, by hand); lanes in `CONTRACT.md` (internal lane; A2 and RV1 on every onboarding build); the approve-then-act loop on paper in `plan/SPEC_A1_RESEND.md`. | A scheduler and a service identity (deploy path, `QUESTIONS_for_Brent.md` leftover 5); a pre-upload entry point for file landing (supercat-4.0 has one, `mapping/preupload_check.py`, run by hand: B6, then B7, then A1); org scope enforced in code, not by habit; per-action permission and one-try limits for the fixer. |
 | **R5 Verification** (is every claim backed) | **Yes, mostly by construction.** | Every sentence carries "evaluated N of M" and the rule version; NOT CHECKED, never a pass; truth and safety invariants and Never emit in `CONTRACT.md`; golden cases that fail a sentence with no count (`RV1-no-count` in `evals/golden_set.json`). | File-landing checks exist in supercat-4.0 (A1 deletion forecast, B6 blanked-column diff, B7 fill rate and value spot-check; all print N of M and NOT CHECKED); one known defect, the taxonomy code-to-name join for collection, category and group. A guard at run time, not only in the test set: refuse to emit a sentence without N of M and a rule version. For fixes: the verify step (re-run the rule after the act, `plan/SPEC_A1_RESEND.md` step 6). |
-| **R6 Actions and presentation** | **Yes; this is where "flag and fix" lives.** | Recipient and trust boundary, Honest empty slots in `CONTRACT.md`; the approve-then-act spec in `plan/SPEC_A1_RESEND.md`; drafts only to integrators. | The Admin page with the approve button, the daily email, an action log. None built (`releases/data-ops-v0.notes.md`). |
-| **C1 Observe** | **Yes, simpler than Felix.** No model steps to trace. | Provenance per fixture (header with SQL, window, rows, evaluated) and the extractors in `evals/extract/`; `evals/LIVE_RUN_2026-10-27.md`. | A record per run: run id, org pseudonym, rule versions, inputs, N of M, sentence, and for a fix the proposal, approval and result. A table or file; Langfuse is optional (ADR 006 telemetry is for conversational agents). |
-| **C2 Evaluate** | **Yes; the strongest part.** | `evals/golden_set.json` (52 cases, failure and counterexample pairs) on the factory's single runner: PASS 52/52; rule output PASS 8/8 (`rules/run_rules.py`); `evals/RESULT_v0.7.md`. | The release record still cites v0.5 (45/45). The supercat-4.0 checks have live-measured cases but no golden set; DO-14 (`evals/incidents/F14_DECISION1_TEST.md`) is the first pair for them. Dataset runs in Langfuse (ADR 006) do not apply unless Kevin says so. Rules are deterministic, so 3 and 5 repeats add nothing. |
+| **R6 Actions and presentation** | **Yes; this is where "flag and fix" lives.** | Recipient and trust boundary, Honest empty slots in `CONTRACT.md`; the approve-then-act spec in `plan/SPEC_A1_RESEND.md`; drafts only to integrators. | The Admin page, the daily email. None built (`releases/data-ops-v0.notes.md`). Phase 1 is read-only: the approve-then-act fixer is parked (Kylor, 2026-10-30). |
+| **C1 Observe** | **Yes, simpler than Felix.** No model steps to trace. | Provenance per fixture (header with SQL, window, rows, evaluated) and the extractors in `evals/extract/`; `evals/LIVE_RUN_2026-10-27.md`. | A record per run: run id, org pseudonym, rule versions, inputs, N of M, sentence, and for a fix the proposal, approval and result. A file per run, in the private folder (Kylor, 2026-10-30). |
+| **C2 Evaluate** | **Yes; the strongest part.** | `evals/golden_set.json` (52 cases, failure and counterexample pairs) on the factory's single runner: PASS 52/52; rule output PASS 8/8 (`rules/run_rules.py`); `evals/RESULT_v0.7.md`. | The release record still cites v0.5 (45/45). The supercat-4.0 checks have live-measured cases but no golden set; DO-14 (`evals/incidents/F14_DECISION1_TEST.md`) is the first pair for them. Rules are deterministic, so 3 and 5 repeats add nothing. |
 | **C3 Release** | **Yes.** | `releases/data-ops-v0.yaml`, `data-ops-v0.notes.md`, `schemas/release_manifest.schema.yaml`; pins supercat_server `69181e6` and agent-factory `762c84c`. | Re-keyed parts (below); rule modules pinned by version and hash; the current golden set; a rollback target. |
 
 ## Re-keying `runtime_layers`
