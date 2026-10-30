@@ -53,6 +53,13 @@ not travel; what matters from them is copied here.
   guard and export hold in production code still create silent cases (L3, L4); A1 misses L4. Proposed BC-DO-06
   (sent, never stored), BC-DO-07 (reps on a build that can lose orders), BC-DO-08 (parked DO-11). Order truth
   moves ahead of pictures, Kylor's call. Fleet counts need Kylor's OK. F26 queried read-only (3 queries).
+- **Build-to-defect map drafted 2026-10-30** (`plan/BUILD_DEFECT_MAP.md`; step 1 of the fresh-agent prompt).
+  From sarreid_ios release branches (blobless clone, read-only, at `~/scratch/dataops/sarreid_ios`), Jira and
+  HelpScout. Main findings: 20260909 is the only build with every fix; 20260808 lacks the July failure
+  notice; the stuck-order re-queue is on no build after 20260728; 20260828 is Conflicting for the crash
+  fix (branch has it, field reports say it crashes). Questions 1a-1g in `evals/QUESTIONS_for_Brent.md` for
+  Kylor to send. **Not done:** builds seen in `login_events` at the ticket orgs (needs Kylor's OK on the
+  query count), and engineering feedback. Fleet count (step 2) not run.
 - **Research board read 2026-10-30** (`plan/RESEARCH_BOARD_REVIEW.md`): the board's Data Health Monitor is
   this agent. Superseded in part by `ORDER_TRUTH.md`. Pages saved in `~/scratch/dataops/review/research/`.
 - **Kylor's calls, 2026-10-30, end of session** (all recorded in `ORDER_TRUTH.md` §6):

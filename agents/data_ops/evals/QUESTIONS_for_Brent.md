@@ -89,11 +89,23 @@ X1 to X6 are custom order exporters; their names can identify a client, so the k
 
 From `plan/ORDER_TRUTH.md`. Code read on supercat_server master `66c0651`.
 
-1. **Build-to-defect map.** Which iPad builds carry each fix: the order identity fix, the failure-surfacing
-   fix (SERV-2435, iPad 20260717), the queue migration (`QUEUE_MIGRATION_BUILD = "20260808"`), and the
-   OrderHeadView crash fix (SERV-2467, `4ca06962e`, shipped in 2026.3.1 build 20260909 per support). The
-   repo's plist is not bumped per branch, so builds cannot be mapped from the repo alone. Needed for
-   BC-DO-07 (reps on a build that can lose or duplicate orders).
+1. **Build-to-defect map.** A draft is in `../plan/BUILD_DEFECT_MAP.md`, built from the release branches,
+   Jira and HelpScout. Is it right? Specifically:
+   - a. **20260828** (App Store 2026.2.10, per a client admin): `release/2026.2.10` carries the crash fix
+     `4ca06962`, but reps on 20260828 still crashed after Submit (SERV-2467 9 Sep comment; #15233; #15397).
+     What commit was 20260828 built from? Does `4ca06962` alone fix the crash, or was `f2e9877b` also needed?
+   - b. **20260805** ("2025.2.6"): no branch or plist carries it. What commit was it built from? Does it have
+     the failure notice and the identity guard?
+   - c. **20260808** (2026.2.7) was cut from `master` and lacks the July failure notice (`48a0a81c`). Was
+     that intended? SERV-2466 is an order on this build that never reached the server.
+   - d. **Stuck-order re-queue** (`StuckOrderRecovery`, `291ba85c`, `c3be3b1e`) is only on 2026.2.5 and was
+     pulled with the rollback. Does any current build re-send or flag an order the server never confirmed?
+     If not, an order whose background send never completes is still invisible on every build.
+   - e. **2026.2.9** (live 23 Aug): which build number? The branch is the same commit as 2.8 (20260818).
+   - f. **Forced update**: what minimum build does it enforce today?
+   - g. **The replay guard compares builds as strings** (`suppression_bypassed?`, `>= "20260808"`). The
+     2026.2.3 plist says `2026522` (seven digits), which sorts above "20260808". Harmless now; worth an
+     integer compare?
 2. **Replay guard.** `uuid_already_received?` returns success without storing an order when the uuid is
    older than 30 days and the build is older than 20260808 (`app/services/orders/create.rb`). Can it now
    be lifted for every org, as it already is for one (`REPLAY_SUPPRESSION_BYPASS`)? While it stays, a
