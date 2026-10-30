@@ -39,16 +39,23 @@ not travel; what matters from them is copied here.
   marks current vs historical files; `PORTING.md` lists what blocks a clean move to agent-factory.
 - **Where this stands against Felix** (`plan/FELIX_FOUNDATION_CHECK.md`, read 2026-10-29): Explore done,
   Repeat in part; before Felix's M0; Felix Review Plan phase 2 (experience north star) not done.
-- **Step 1 drafted 2026-10-29:** `plan/EXPERIENCE_NORTH_STAR.md`, `plan/BEHAVIOR_CONTRACTS.md` (BC-DO-01 to 04,
-  HC-DO-01). Ends when Kylor has reviewed it and Kevin has given feedback on BC-DO-04 against his checklist.
-- **Next, in order:** (1) experience north star and behavior contracts in Felix's format; (2) the
-  first-wave data check (commercialization program, Kylor's team, Kevin's checklist) as the first real
-  use, internal lane; (3) owners and gates written honestly; (4) Gate 3 contract after the launch;
-  (5) first observable run with a trace. Not now: wiring DO-14, the Admin page, the resend fixer, new
-  rules. Vendoring A1/B6/B7 waits for step 4.
+- **Step 1 revised 2026-10-30** (Kylor's review): phase 1 is current clients, the customer admin reads;
+  phase 2 is onboarding, same agent. "Did my files load" split into BC-DO-02 (rejected whole) and BC-DO-03
+  (loaded with issues); DO-14 is now BC-DO-04. Go-live readiness dropped: go-live documents and the
+  commercialization program's first-wave check are stale for this agent. New BC-DO-05, products point at
+  pictures that are not there, from the agent research board's image-to-SKU theme and six HelpScout
+  tickets (F17-F21; key in private `fixture_orgs.md`). Code check: matching is exact except letter case;
+  the Admin's missing-images and extra-images reports are never paired; its "did you mean" message is
+  never produced (supercat_server staging `7fcaffb`, `app/models/images.rb`). Step 1 ends when Kylor has
+  reviewed this version.
+- **Next, in order** (`plan/FELIX_FOUNDATION_CHECK.md`): (1) step 1 review; (2) picture matching as the
+  first real use: golden cases first, then a read-only check run on the ticket orgs and compared with
+  support's hand answers; (3) owners and gates written honestly; (4) Gate 3 contract after the launch;
+  (5) first observable run with a trace. Then onboarding (phase 2). Not now: wiring DO-14, the Admin
+  page, the resend fixer. Vendoring A1/B6/B7 waits for step 4.
 - **FTP:** listed read-only on 2026-10-29 (`evals/incidents/FILE_LANDING_F14.md`). Kylor shares access in
   chat when needed; pass it through an environment variable, never into a file.
-- **Private folder state:** `fixture_orgs.md` holds F14-F16 and the X1-X6 exporter key. The F1-F13 key and
+- **Private folder state:** `fixture_orgs.md` holds F14-F21 and the X1-X6 exporter key. The F1-F13 key and
   `MAL_EXCEPTIONS.md` are not on the Mac mini; rebuild from Postgres or GitHub if needed. The MacBook zip
   was skipped.
 - **Reading supercat-4.0:** `~/repos/supercat-4.0` or `git show origin/main:<path>` only. Never

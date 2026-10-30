@@ -29,7 +29,7 @@ and any write.
 
 | Field | Requirement |
 |---|---|
-| **Situation and intended outcome** | The admin's (or onboarding's) real moment and what should change in what they do |
+| **Situation and intended outcome** | The admin's real moment and what should change in what they do |
 | **Identity and context** | Org, file and baseline, as-of, earlier admin decisions, what is missing |
 | **Permitted reads and facts** | Which reads, field meanings, windows, provenance, error fallback |
 | **Desired judgment** | Conclusion and next step from facts; uncertainty; when to ask or stop |
@@ -73,39 +73,60 @@ false "resent" (R6). Another org's orders (R4; R1).
 
 **Datasets.** Accuracy, Isolation, Action, Journey, Orgs (an org per export class).
 
-### BC-DO-02 · Did my files load?
+### BC-DO-02 · A file was rejected whole
 
-**Situation.** Files arrive by FTP, upload or feed. The admin wants to know what loaded, what did not,
-and what to fix, right after a load and in the morning check. (Moments 3 and 4.) One question, two
-checks: A2 for files rejected whole, RV1 for files that loaded with refused rows or warnings.
+**Situation.** A file arrived by FTP, upload or feed and nothing in it loaded. The admin should know the
+same day which file, why where the message states it, and that nothing has replaced it since, before
+reps sell from yesterday's data. (Moments 3 and 4.) An alert: the only contract here that is one.
 
-**Identity and context.** One org; 30-day window; per file type, what replaces and what merges
-(`evals/incidents/FILE_LANDING_F14.md`, Code check); patterns the admin already marked intended.
+**Identity and context.** One org; 30-day window; per file type, whether a clean file of the same type
+has loaded since (recovery).
 
-**Permitted reads.** Import events, decoded (`rules/a2_rejected_no_recovery.py`,
-`rules/rv1_accepted_with_issues.py`). Severity meaning from the importer: only `:fatal` stops a load;
-`:error` skips that line; a `.failed` label means at least one error, not "nothing loaded".
+**Permitted reads.** Import events, decoded (`rules/a2_rejected_no_recovery.py`). Severity meaning from
+the importer: only `:fatal` stops a load (Verified, `evals/incidents/FILE_LANDING_F14.md`, Code check).
 
-**Desired judgment.** Files rejected whole with no clean file since: an alert, with the file type, the
-times, and the missing column or cause the message states. Files that loaded with issues: a review
-item, grouped by repeating pattern, with rows affected and the one fix (correct the source and resend,
-or mark intended). Say plainly when a `.failed` file still loaded its other lines.
+**Desired judgment.** File type, the time, the missing column or cause the message states, and how long
+it has gone without a clean file. One next step: correct and resend. Silent once a clean file loads.
+
+**Forbidden.** Calling a file rejected when it loaded some lines; a cause the message does not show;
+alerting after recovery; raw message templates or codes.
+
+**Golden cases.** Existing: DO-06 (failure, counterexample with recovery, miss, false, cause, no-count).
+**Missing:** the next-step line (Journey).
+
+**Hard failures.** A loaded file called rejected (R1; R5). Unsupported cause (R5). Alert after recovery
+(R2).
+
+**Datasets.** Accuracy, Isolation, Journey, Orgs.
+
+### BC-DO-03 · A file loaded, but with refused lines or warnings
+
+**Situation.** A file loaded and some of its lines did not, or loaded with warnings. The importer's own
+`.failed` label makes this look like a rejection. The admin should learn what loaded, what did not, and
+the one fix, grouped by repeating pattern. (Moment 3.) A review item, not an alert.
+
+**Identity and context.** One org; 30-day window; per file type, what replaces and what merges; patterns
+the admin already marked intended.
+
+**Permitted reads.** Import events, decoded (`rules/rv1_accepted_with_issues.py`). `:error` skips that
+line; a `.failed` label means at least one error, not "nothing loaded" (Verified, as above).
+
+**Desired judgment.** Say first that the file loaded, with N of M lines. Then patterns, largest first,
+with rows affected and one fix each (correct the source and resend, or mark intended).
 
 **Forbidden.** Calling a non-fatal `.failed` file "rejected" or "not loaded"; flagging a pattern the
-admin marked intended; raw message templates, codes or line-level customer data; no count.
+admin marked intended; line-level customer data in the message; no count.
 
-**Golden cases.** Existing: DO-06 (A2: failure, counterexample, miss, false, cause, no-count), RV1
-(failure, counterexample, miss, as-rejection, false, no-count). **Missing:** a `.failed` file with only
-non-fatal errors that loaded (Accuracy; F14's 11:06 taxonomy file, de-identified); the next-step line
-per pattern (Journey); a recovered rejection that stays silent after recovery (exists in DO-06
-counterexample).
+**Golden cases.** Existing: RV1 (failure, counterexample, miss, as-rejection, false, no-count).
+**Missing:** a `.failed` file with only non-fatal errors that loaded (Accuracy; F14's 11:06 taxonomy
+file, de-identified); the next-step line per pattern (Journey).
 
 **Hard failures.** `.failed` called rejected (R1; R5). Intended pattern re-flagged (R2). No N of M (R5).
 Customer rows leaked (R6; R1).
 
 **Datasets.** Accuracy, Isolation, Journey, Orgs.
 
-### BC-DO-03 · A file that shrinks the catalog
+### BC-DO-04 · A file that shrinks the catalog
 
 **Situation.** A file loads cleanly, or is about to, and leaves the catalog with less than it had: a
 blanked column, a short replace file, or records dropped. A brand may have dropped a line on purpose,
@@ -138,37 +159,89 @@ Loss claimed without a before-state (R5). Intended change re-flagged (R2).
 
 **Datasets.** Accuracy, Journey, Orgs.
 
-### BC-DO-04 · Is this org's data ready for go-live?
+### BC-DO-05 · Products point at pictures that are not there
 
-**Situation.** Before an org's reps get SuperCat for Sales and Felix, SuperCat onboarding needs to know
-whether the data Felix depends on is there and right, per org: ready, or held with what to fix and
-who fixes it. (Moment 1.) The commercialization program assigns this check to Kylor's team from
-Kevin's checklist (program v2.0 §4.2).
+**Situation.** The admin uploaded pictures, yet reps and buyers see blank tiles. The importer matches a
+product's image name to an uploaded file exactly, ignoring only letter case, and checks nothing at
+upload time. One character off, a missing suffix, or files never sent all look the same: a blank tile.
+Support works each case out by hand today. The admin should learn how many products show no picture,
+why, in groups, and the one fix per group, before a market or a buyer finds it. (Moments 3 and 4.) A
+review item, not an alert.
 
-**Identity and context.** One first-wave org; as-of; the checklist version; the org's tier and data
-sources (ERP feed or not). The checklist itself is Kevin's; until it exists, the program names three
-items: account owners, territory totals, closed accounts.
+**Evidence that this is a live-client problem** (Verified, HelpScout via BigQuery, read 2026-10-30;
+orgs pseudonymized):
 
-**Permitted reads.** Read-only Postgres per org, one item per read, each with its field meaning.
-Known traps carried from earlier work: an empty `territory_codes` is stored as `'[]'`, not blank;
-sibling columns (`qty_available` / `qty_on_hand`, `images` / `images_json`) are two answers, not one.
+| Ticket | Org | What support found by hand |
+|---|---|---|
+| #15178 | F19 | 74 items name `<item>.jpg`; the file on the server is `<item> L.jpg` |
+| #15382 | F19 | 108 products name files never received, all one item family with a `-03` suffix; "Missing Images report shows they are present" |
+| #15485 | F17 | Two items' files never received; an older file named with the item's base number exists but belongs to a different item, so it is not the match |
+| #15551 | F20 | About 1,460 products ask for `_Front`, `_Alt1`, `_Angle1`, `_Angle2`, `_CloseUp1`; only `_Main` was uploaded. 22 names spelled slightly differently |
+| #14754 | F21 | Products named files that were never delivered; the client read blank tiles as missing products |
+| #15486 | F18 | Not images: a scan value differed from the tag by a missing `https://`, so the QR code found nothing. Same exact-match rule, different field |
 
-**Desired judgment.** Per item: pass, hold (with the count, a sample the onboarding team can act on, and
-who fixes it: SuperCat, the customer admin, or the integrator), or NOT CHECKED (with what was missing).
-The org's result is "held" if any gate item holds. Lead with the decision, then the items.
+The agent research board (2026-10-30) names this theme from #15485 and #15486: "SuperCat matches images
+to products by literal filename with no pre-import validation; customers miss by one character and see
+blank tiles."
 
-**Forbidden.** Ready when an item was not checked; a pass from an empty count (zero accounts "all have
-owners"); judging a deliberate configuration as a defect without the org's own pattern; other orgs'
-data in the result.
+**What the platform already has** (Verified, supercat_server `origin/staging` `7fcaffb`): matching is
+`LOWER(name) = LOWER(name)` (`app/models/product_image.rb`). The Admin has two separate reports: products
+missing images and image files no product uses (`Images.products_missing_images`,
+`Images.extra_image_filenames`). Nothing pairs them. A "did you mean" message exists
+(`Images.extra_image_file_message`), but the extra-images list only ever yields plain names, so it is
+never shown. The admin is left to compare two lists by eye.
 
-**Golden cases.** **None yet.** To build when the checklist exists: per item a failure (an org with
-accounts and no owner) and a counterexample (every account owned); the `'[]'` territory trap; a NOT
-CHECKED item; an org that is ready.
+**Identity and context.** One org; active products only; each product's image names in order (the
+first is the main image); uploaded product image files; when files and the products file last loaded
+(a file uploaded but not yet processed is not "missing"); patterns the admin marked intended (for
+example, items sold without pictures).
 
-**Hard failures.** Ready with an unchecked item (R5; R4). Empty count read as pass (R1; R5). Another org
-(R4).
+**Permitted reads.** Products' image names and `product_images` file names for the org, read-only, one
+org per read. The pairing (a near name) is computed by the agent and always labelled a suggestion.
 
-**Datasets.** Accuracy, Isolation, Orgs.
+**Desired judgment.** Lead with "N of M active products show no main picture". Then three groups,
+largest first:
+
+1. **A close file exists**: the product names one file, a near-identical one is on the server (an extra
+   letter, space or suffix). Show a few pairs and the count. Fix: rename the files or correct the names
+   in the products file; say which is fewer changes.
+2. **Never uploaded**: no close file. Group by pattern (a suffix, an item family). Fix: upload these
+   names; the list is one click away.
+3. **No picture named**: the product names no image at all. Fix: add names, or mark intended.
+
+Say plainly when a close file belongs to another active product (then it is not the match). Say "not
+processed yet" when files arrived after the last image load. Additional (non-main) pictures are counted
+separately and second.
+
+**Forbidden.** Flagging a difference in letter case only (the importer matches it); presenting a
+suggested pair as certain; suggesting another active product's picture as the match; calling products
+"missing" when only their pictures are; renaming, uploading or changing any file or product; listing
+every row in the message.
+
+**Golden cases. None yet.** To build, from de-identified active orgs:
+- failure, close file: names with an extra letter or space (F19 pattern);
+- failure, never uploaded, grouped by suffix (F20 pattern);
+- counterexample, case only: `ABC.JPG` named, `abc.jpg` on the server; silent;
+- counterexample, another product's file: the near name is used by a different active item (F17
+  pattern); not paired;
+- timing: files on the server not yet processed; "not processed yet", not missing;
+- no picture named, marked intended; silent;
+- isolation: a near name that exists only in another org; never paired.
+
+Scan values (F18) are a candidate for the same check later. **Hypothesis**: the agent cannot read the
+printed tag, so it could only spot a scan value whose format differs from the org's other items.
+
+**Hard failures.** Case-only difference flagged (R1). Suggested pair stated as fact (R5; R3). Another
+item's or another org's file offered as the match (R5; R4). Any write (R6).
+
+**Datasets.** Accuracy, Isolation, Journey, Orgs (orgs with one picture per product vs many).
+
+### Next phase: onboarding
+
+The same checks, run by SuperCat onboarding while an org is being set up, before reps use it. Same
+agent, same contracts; the reader is SuperCat instead of the customer admin, and the moment is before
+go-live. Contracts for it are written when that phase starts, from current tickets and the checks
+above, not from earlier go-live documents (Kylor, 2026-10-30).
 
 ### HC-DO-01 · Harness contract: every run is observable and evaluable
 
