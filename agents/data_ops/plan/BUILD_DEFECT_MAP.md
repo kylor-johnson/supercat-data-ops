@@ -10,7 +10,7 @@ The "ends when" of step 2 also needs the builds seen in `login_events` at the ti
 
 Sources:
 
-- **Repo**: sarreid_ios release branches, read 2026-10-30 (`release/2026.2.3` to `release/2026.4.1`,
+- **Repo**: the iOS app repo release branches, read 2026-10-30 (`release/2026.2.3` to `release/2026.4.1`,
   `master` at `5b8d712e`). The build number is `CFBundleVersion` in `eCatalog/eCatalog-Info.plist`; that
   is what the iPad reports as `login_events.ipad_release` (Inferred; support reads the same number in the
   Admin "eCat" column, HelpScout #14908).
@@ -98,3 +98,20 @@ the rep's own iPad) is not mapped.
   F33, F34). Needs one read per org. Only F26 is known (`ORDER_TRUTH.md` §1).
 - Whether the forced-update gate (#14890, #14908) has a minimum build, and which. Not found in
   supercat_server; it may live in the app or App Store settings.
+
+## Builds seen in `login_events`, last 30 days, 2026-11-02 (three of the nine ticket orgs)
+
+| Build | F26 (34 reps) | F31 (100 reps) | F37 (40 reps) | In the map |
+|---|---|---|---|---|
+| 20260909 | 30 | 77 | 30 | every listed fix |
+| 20260828 | 1 | 11 | 2 | Conflicting (D2) |
+| 20260822 | 0 | 5 | 1 | **Unknown.** Not in any plist or ticket; probably 2026.2.9 (question 1h) |
+| 20260818 | 0 | 1 | 0 | Exposed (D2) |
+| 20260808 | 2 | 4 | 3 | Exposed (L2). F37 is on the replay-guard bypass list as "all reps updated" (question 1i) |
+| 20260420 | 0 | 1 | 0 | Below 20260609: exposed (L1, L2, L3) |
+| 20251107 | 1 | 1 | 1 | Below 20260609: exposed |
+| `2024.4.1.1` | 0 | 0 | 1 | **Unknown.** A version string, not a build number |
+
+The map is now also data: `../rules/build_defect_map.json` (v0.1-draft), read by BC-DO-07. The other six
+ticket orgs (F24, F27, F28, F29, F30, F33, F34) are not read yet (one query each; needs Kylor's OK on the
+count). Engineering feedback: still pending.

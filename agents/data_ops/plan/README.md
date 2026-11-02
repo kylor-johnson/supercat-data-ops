@@ -10,6 +10,7 @@ Read `SESSION_HANDOFF.md` first. It is the only file kept current every session.
 | `FRESH_AGENT_PROMPT.md` | The prompt to start a new session on order truth (2026-10-30). |
 | `EXPERIENCE_NORTH_STAR.md` | The promise, who it serves (phase 1 current clients, phase 2 onboarding), three responsibilities, five moments, principles (step 1, revised 2026-10-30). |
 | `BEHAVIOR_CONTRACTS.md` | BC-DO-01 to 05 and HC-DO-01 in Felix's format, with existing and missing cases. BC-DO-05 (pictures) is next to build. |
+| `HARNESS_INVENTORY_ORDER_TRUTH.md` | Per contract (BC-DO-06, BC-DO-07) and part: ready, missing, blocks or improves; the three-column test lines; what the checks found at the ticket orgs (2026-11-02). |
 | `ORDER_TRUTH.md` | What "lost" and "duplicate" orders actually mean (six and five classes, from Jira, HelpScout, code, iOS branches), the plan on Felix's parts, the sequence and Kylor's calls. **Current plan forward** (2026-10-30). |
 | `RESEARCH_BOARD_REVIEW.md` | All 16 agent research POV pages read for this agent: what to take, push back, updates to make (not applied), plan forward (2026-10-30). |
 | `FELIX_FOUNDATION_CHECK.md` | Where data ops stands in Felix's process (2026-10-29). Its sequence is superseded by `ORDER_TRUTH.md`. |

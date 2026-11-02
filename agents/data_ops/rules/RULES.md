@@ -6,8 +6,8 @@ the server code and Postgres; the Rails owner is asked only what those cannot an
 (`LIVE_SQL`, one org per run) and `evaluate()`, which turns the read into one fixed sentence.
 
 Run: `python3 -I agents/data_ops/rules/run_rules.py` from the repo root. It scores the rule output
-with the factory runner on the frozen fixtures. Result on 2026-10-27: PASS 8/8, exit 0 (A1 v0.2, A2 v0.2,
-A3 v0.1, RV1 v0.1).
+with the factory runner on the frozen fixtures. Result on 2026-11-02: PASS 13/13, exit 0 (A1 v0.2, A2 v0.2,
+A3 v0.1, RV1 v0.1, OT6 v0.1, OT7 v0.1).
 
 | Rule | Case | Question asked | Fires when | Silent when | NOT CHECKED when | Evaluated N of M |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,6 +15,8 @@ A3 v0.1, RV1 v0.1).
 | A2 v0.2 | DO-06 | Did the data files I sent load? | A file type was rejected whole (fatal) and no clean file of that type arrived within 24 hours | Every whole-file rejection was followed by a clean file within 24 hours; nothing rejected whole | No import in the last 30 days | Imports of that file type, out of all imports in the window |
 | A3 v0.1 | DO-10 | Is anyone receiving my order emails? | Order email is on (device setting, or the web flag) and no recipient is set at the account, backup or any user group, with orders submitted in 180 days | A recipient is set; order email is off; no orders in 180 days | Never: every input is a stored setting | Recipient settings: account, backup, one per user group |
 | RV1 v0.1 | RV1 | Which accepted files need a review? | A file was accepted (not rejected whole) with refused rows or warnings, and the issue's pattern has not been approved. Not an alert: a review item. Patterns in 2 or more files are marked repeating | No accepted file has an unapproved issue; approved patterns are counted and named as approved | No import in the last 30 days | Imports in the last 30 days |
+| OT6 v0.1 | BC-DO-06 | Did every order my reps sent from the iPad get stored? | A submission the server received (its own audit record) has no stored order and no later version stored: a revision not stored, or nothing stored. Repeat sends of stored orders and revisions renumbered by the server are named and not counted | Every number sent is stored or renumbered | The audit record could not be read; no order sent in the window | Distinct order numbers sent in the window |
+| OT7 v0.1 | BC-DO-07 | Are my reps on an app build that can lose an order or send one twice? | A rep's latest login in 30 days is on a build the map marks exposed or conflicting, or on a build older than the first fix | Every rep seen is on a build with every listed fix; unmapped builds are named as not checked, never safe | No rep seen in 30 days; every build unmapped | Reps seen in 30 days, minus those on unmapped builds |
 
 ## Sources
 
@@ -25,6 +27,16 @@ A3 v0.1, RV1 v0.1).
   codes and line numbers taken out (`rv1_accepted_with_issues.pattern()`).
 - A3: recipients per `app/models/order_builder.rb:186-191`; web flag fallback per
   `app/models/mobile_site.rb:171-179`.
+- OT6: `audit_log_entries` event `order submission` is written before the order is created
+  (`app/services/orders/create.rb`, `create_audit_log_entry`); renumbering per `Order.valid_incoming_order_number?`;
+  drafts' timestamps are the last sync (`../plan/HARNESS_INVENTORY_ORDER_TRUTH.md`, facts).
+- OT7: `rules/build_defect_map.json` (from `../plan/BUILD_DEFECT_MAP.md`); the server reads the same
+  table for its guard (`app/models/user.rb:48`, `ecat_login_events`).
+
+**Templates and banned claims (2026-11-02).** OT6 and OT7 do not hold sentences in code: `templates.json`
+names each fact (`{open.count}`), `common.fill()` fills it from the read and refuses a missing fact, and
+`common.check_banned()` runs `banned_claims.json` on every sentence before it is returned. Reword in the
+JSON, not in the rule. A1 to RV1 still hold their sentences in code; moving them is a later step.
 
 ## Kylor's decisions, 2026-10-27
 

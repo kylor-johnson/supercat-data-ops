@@ -1,0 +1,235 @@
+{
+  "header": {
+    "case": "BC-DO-07",
+    "part": "failure",
+    "expected": "ALERT: 4 of 34 reps seen in 30 days are on an exposed build (2 on 20260808, 1 on 20260828, 1 on 20251107); 30 on 20260909.",
+    "as_of": "2026-11-02T21:45Z (DB clock)",
+    "tables_read": {
+      "login_events": [
+        "organization_id",
+        "user_id",
+        "created_at",
+        "ipad_release",
+        "device_id"
+      ]
+    },
+    "sql": "SELECT user_id, max(created_at) AS last_login, (array_agg(ipad_release ORDER BY created_at DESC))[1] AS latest_build, count(*) AS logins, count(DISTINCT device_id) AS devices FROM login_events WHERE organization_id = <org> AND created_at >= now() - interval '30 days' GROUP BY user_id ORDER BY last_login DESC LIMIT 500",
+    "window": "login_events.created_at >= now()-30d",
+    "row_count": 34,
+    "evaluated": "evaluated 34 of 34 reps seen",
+    "org": "F26",
+    "map_version": "0.1-draft",
+    "rule_basis": "rules/build_defect_map.json (plan/BUILD_DEFECT_MAP.md): a build is exposed when any class is exposed or conflicting; unmapped builds are not checked.",
+    "pseudonyms": "Org ids -> F<n>; reps (users) -> <org>-R<n>; order numbers -> <org>-O<n> with the revision suffix kept.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy."
+  },
+  "org": "F26",
+  "window_days": 30,
+  "reps": [
+    {
+      "id": "F26-R1",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R2",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R3",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R4",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R5",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R6",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 2
+    },
+    {
+      "id": "F26-R7",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R8",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R9",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R10",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R11",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R12",
+      "last_login": "2026-11-02",
+      "latest_build": "20260808",
+      "devices": 1
+    },
+    {
+      "id": "F26-R13",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 4
+    },
+    {
+      "id": "F26-R14",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R15",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R16",
+      "last_login": "2026-11-02",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R17",
+      "last_login": "2026-11-01",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R18",
+      "last_login": "2026-10-30",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R19",
+      "last_login": "2026-10-30",
+      "latest_build": "20260808",
+      "devices": 1
+    },
+    {
+      "id": "F26-R20",
+      "last_login": "2026-10-30",
+      "latest_build": "20260909",
+      "devices": 2
+    },
+    {
+      "id": "F26-R21",
+      "last_login": "2026-10-30",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R22",
+      "last_login": "2026-10-30",
+      "latest_build": "20260909",
+      "devices": 2
+    },
+    {
+      "id": "F26-R23",
+      "last_login": "2026-10-30",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R24",
+      "last_login": "2026-10-30",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R25",
+      "last_login": "2026-10-28",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R26",
+      "last_login": "2026-10-28",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R27",
+      "last_login": "2026-10-28",
+      "latest_build": "20251107",
+      "devices": 3
+    },
+    {
+      "id": "F26-R28",
+      "last_login": "2026-10-19",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R29",
+      "last_login": "2026-10-17",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R30",
+      "last_login": "2026-10-15",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R31",
+      "last_login": "2026-10-15",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R32",
+      "last_login": "2026-10-09",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R33",
+      "last_login": "2026-10-09",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F26-R34",
+      "last_login": "2026-10-08",
+      "latest_build": "20260828",
+      "devices": 1
+    }
+  ]
+}

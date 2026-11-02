@@ -1,0 +1,21 @@
+{
+  "version": "0.1-draft",
+  "status": "draft, awaiting engineering feedback (evals/QUESTIONS_for_Brent.md, Order truth 1a-1i)",
+  "source": "plan/BUILD_DEFECT_MAP.md (2026-10-30; the iOS app repo release branches, Jira, HelpScout, supercat_server create.rb)",
+  "current_build": "20260909",
+  "about": "Per build (login_events.ipad_release): which order defects it is exposed to. exposure values: 'exposed' (Verified), 'conflicting' (branch says fixed, field reports say not; treated as exposed), 'fixed', 'bypassed', null (not applicable). A build not listed and not older than 'older_than_first_fix' is unknown: NOT CHECKED, never safe. Classes: L1 never reached SuperCat (no identity guard); L2 emailed, background submit failed silently (no failure notice); L3 server replay guard drops new orders for builds below 20260808; D1 replay storm; D2 preview crash after Submit, reps resubmit. No build has the stuck-order re-queue, so an order whose send never completes is open on every build (Inferred).",
+  "older_than_first_fix": {"below": "20260609", "exposure": {"L1": "exposed", "L2": "exposed", "L3": "exposed", "D1": "fixed", "D2": "fixed"}, "note": "Verified: none of the fixes is on release/2026.2.3 or older"},
+  "builds": {
+    "2026522": {"app_store": "2026.2.3", "exposure": {"L1": "exposed", "L2": "exposed", "L3": "bypassed", "D1": "fixed", "D2": "fixed"}, "note": "Seven digits; the server's string compare bypasses the guard by accident"},
+    "20260609": {"app_store": "2026.2.4", "exposure": {"L1": "fixed", "L2": "exposed", "L3": "exposed", "D1": "fixed", "D2": "fixed"}},
+    "20260714": {"app_store": "2026.2.5 interim", "exposure": {"L1": "fixed", "L2": "fixed", "L3": "exposed", "D1": "conflicting", "D2": "fixed"}, "note": "D1 unknown for this build; treated as exposed"},
+    "20260717": {"app_store": "2026.2.5 interim", "exposure": {"L1": "fixed", "L2": "fixed", "L3": "exposed", "D1": "conflicting", "D2": "fixed"}},
+    "20260728": {"app_store": "2026.2.5", "exposure": {"L1": "fixed", "L2": "fixed", "L3": "exposed", "D1": "exposed", "D2": "conflicting"}, "note": "The storm build; should have been forced off"},
+    "20260805": {"app_store": "2026.2.6", "exposure": {"L1": "conflicting", "L2": "conflicting", "L3": "exposed", "D1": "fixed", "D2": "conflicting"}, "note": "No branch or plist carries it; contents unknown; treated as exposed"},
+    "20260808": {"app_store": "2026.2.7", "exposure": {"L1": "fixed", "L2": "exposed", "L3": "bypassed", "D1": "fixed", "D2": "fixed"}},
+    "20260818": {"app_store": "2026.2.8", "exposure": {"L1": "fixed", "L2": "fixed", "L3": "bypassed", "D1": "fixed", "D2": "exposed"}},
+    "20260828": {"app_store": "2026.2.10", "exposure": {"L1": "fixed", "L2": "fixed", "L3": "bypassed", "D1": "fixed", "D2": "conflicting"}},
+    "20260909": {"app_store": "2026.3.1", "exposure": {"L1": "fixed", "L2": "fixed", "L3": "bypassed", "D1": "fixed", "D2": "fixed"}}
+  },
+  "unknown_seen_in_login_events": {"20260822": "seen at two ticket orgs on 2026-11-02; not in any plist or ticket; may be 2026.2.9 (question 1h)", "20260604": "plist only", "20260727": "named once by support", "2024.4.1.1": "a version string, not a build number; seen once"}
+}

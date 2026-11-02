@@ -54,7 +54,7 @@ not travel; what matters from them is copied here.
   (sent, never stored), BC-DO-07 (reps on a build that can lose orders), BC-DO-08 (parked DO-11). Order truth
   moves ahead of pictures, Kylor's call. Fleet counts need Kylor's OK. F26 queried read-only (3 queries).
 - **Build-to-defect map drafted 2026-10-30** (`plan/BUILD_DEFECT_MAP.md`; step 1 of the fresh-agent prompt).
-  From sarreid_ios release branches (blobless clone, read-only, at `~/scratch/dataops/sarreid_ios`), Jira and
+  From the iOS app repo release branches (blobless clone, read-only, at `~/scratch/dataops/the iOS app repo`), Jira and
   HelpScout. Main findings: 20260909 is the only build with every fix; 20260808 lacks the July failure
   notice; the stuck-order re-queue is on no build after 20260728; 20260828 is Conflicting for the crash
   fix (branch has it, field reports say it crashes). Questions 1a-1g in `evals/QUESTIONS_for_Brent.md` for
@@ -74,13 +74,48 @@ not travel; what matters from them is copied here.
   - **Felix is the foundation, not the template.** Take its plumbing where it fits a read-only data
     agent with no model; skip what is about a sales assistant and don't cite it. The list is in
     `plan/FELIX_PARTS_MAP.md`, "Take and skip".
-- **Next, in order** (`plan/ORDER_TRUTH.md` §6): (1) the build-to-defect map, then send the engineering
-  questions; (2) the one fleet count of L2 to L4; (3) order truth as the first real use: golden pairs for
-  BC-DO-06 and BC-DO-07 first, then read-only checks org by org on the ticket orgs, ending when they
-  reproduce support's summer findings at F26 and F31 and one admin has acted on a BC-DO-07 result;
-  then BC-DO-01's L4; (4) pictures (BC-DO-05); (5) owners and gates, Gate 3, first observable run. Then
-  onboarding (phase 2). Not now: wiring DO-14, the Admin page, the resend fixer. Vendoring A1/B6/B7 waits
-  for step 5.
+- **2026-11-02, order truth step 3 run** (`plan/HARNESS_INVENTORY_ORDER_TRUTH.md`, `evals/FLEET_COUNT_2026-11-02.md`,
+  `evals/RESULT_v0.9.md`). Fresh-agent prompt steps 1 to 3:
+  - **Step 1, map:** builds seen at three ticket orgs added to `BUILD_DEFECT_MAP.md`; the map is also data
+    (`rules/build_defect_map.json`, v0.1-draft). New unknowns: 20260822 (6 reps at two orgs), `2024.4.1.1`.
+    Questions 1h, 1i and 4 to 6 added to `evals/QUESTIONS_for_Brent.md` for Kylor to send. Six ticket orgs
+    (F24, F27, F28, F29, F30, F33, F34) not read: one query each, needs Kylor's OK on the count. Engineering
+    feedback still pending, so step 2 of §6 is not ended.
+  - **Step 2, fleet count:** done, 2 queries (`evals/FLEET_COUNT_2026-11-02.md`, counts only). L2 by the
+    Admin's Order Recovery rule: 137 in 26 orgs (87 since 13 Aug in 20 orgs; 29 since Oct; a floor, LIMIT hit,
+    58 of 93 orgs reached). L4: 3 held orders in 3 of 16 push orgs since 13 Aug. L3 fleet-wide NOT CHECKED
+    (audit log has no date index). 14,711 storm-era revision drafts across 52 orgs that Order Recovery cannot show.
+  - **Step 3:** harness inventory per contract (no blocking gap for a support-read, 30-day, per-org run; the
+    draft map blocks a customer-facing BC-DO-07), three-column test lines, BC-DO-06 and BC-DO-07 contracts
+    added to `BEHAVIOR_CONTRACTS.md`, rules OT6 and OT7 on `rules/templates.json` with `rules/banned_claims.json`
+    checked at run time, five fixtures from real reads (F26, F31), golden set v0.9 PASS 72/72, rule output
+    PASS 13/13, seven run records in `~/scratch/dataops/private/runs/` (`rules/run_order_truth.py`).
+    **"Ends when":** support's summer findings reproduced in aggregate at F26 and F31, not row-matched to
+    the tickets' numbers (one query per org to finish); no admin has acted on a BC-DO-07 result yet (F26's
+    result, 4 reps, is in its run record for support to relay).
+  - **Findings that change `ORDER_TRUTH.md`** (its new §8): "sent" has one record, the audit log, and drafts
+    carry sync times, not submissions (DO-04's read is a presence signal); L3 after the fixes is zero at the
+    three orgs (every candidate was a revision the server stored a second later under its own next number);
+    L2 continues after the fixes; SERV-2459 and SERV-2466 are still To Do (not in the bulk close).
+  - **Queries this session:** 18 single-org (F26 8, F31 4, F37 5), 2 fleet, 1 connectivity, 3 table-shape;
+    all SELECT, under 30 s, LIMIT and date window; one timed out and was narrowed. More than a handful: say so
+    to Kylor (this handoff does).
+  - **Release record** is now generated: `releases/build_record.py` (edit its SPEC, run it, never edit hashes).
+    Pins supercat_server `1ee67b8`, agent-factory `b1be64d`, golden set v0.9, 54 files.
+  - **Name scan** exists now: `python3 -I agents/data_ops/evals/extract/name_scan.py` (reads the active list
+    from supercat-4.0; nothing from it enters the repo). It found the iOS app repo's name in three plan files
+    (it is a client's name); replaced with "the iOS app repo". Run it before every commit.
+  - **Private folder:** `raw/live_2026-11-02/` (login, drafts, audit reads for 164, 69, 87), `runs/` (7 run
+    records). `fixture_orgs.md`: F31 = the family's first org specifically; F37 = its wholesale org.
+- **Next, in order** (`plan/ORDER_TRUTH.md` §6, after 2026-11-02): (a) Kylor sends the engineering questions
+  (1a-1i, 2-6) and reads the OT6/OT7 sentences and `banned_claims.json`; (b) with Kylor's OK on the count:
+  one login read at each of the six unread ticket orgs (step 2's "ends when") and one row-level read per org
+  at F26 and F31 against the tickets' order numbers (step 3's "ends when"); a BC-DO-07 silent counterexample
+  needs an org with every rep on 20260909; (c) support relays F26's BC-DO-07 result so one admin acts;
+  (d) BC-DO-01's L4 (3 held orders fleet-wide: a per-org read in push orgs); (e) the reviewed-period input
+  (R2) so storm-era counts are never re-flagged; then (4) pictures (BC-DO-05); (5) owners and gates, Gate 3,
+  first observable run. Then onboarding (phase 2). Not now: wiring DO-14, the Admin page, the resend fixer.
+  Vendoring A1/B6/B7 waits for step 5.
 - **FTP:** listed read-only on 2026-10-29 (`evals/incidents/FILE_LANDING_F14.md`). Kylor shares access in
   chat when needed; pass it through an environment variable, never into a file.
 - **Private folder state:** `fixture_orgs.md` holds F14-F21 and the X1-X6 exporter key. The F1-F13 key and
@@ -95,7 +130,7 @@ not travel; what matters from them is copied here.
   Specs: `plan/SPEC_FILE_LANDING.md`, `plan/SPEC_A1_RESEND.md`.
 - **Rules:** A1 v0.2, A2 v0.2, A3 v0.1 and RV1 v0.1 (renamed from R1, which clashed with ADR 006). Meaning lines and Kylor's five decisions are in
   `rules/RULES.md`.
-- **Tests:** golden set v0.8 passes 57/57, and the rule output passes 8/8 (`evals/RESULT_v0.8.md`).
+- **Tests:** golden set v0.9 passes 72/72, and the rule output passes 13/13 (`evals/RESULT_v0.9.md`).
 - **Live run:** two active orgs, L1 and L2 (`evals/LIVE_RUN_2026-10-27.md`).
 - **GitHub:** `main` and `l1-rules` are at the same commit. Work on `main`. The release record
   `releases/data-ops-v0.yaml` still pins v0.5 on purpose.
@@ -122,8 +157,8 @@ git clone https://github.com/kylor-johnson/supercat-data-ops ~/repos/supercat-da
 git clone https://github.com/SuperCatSolutionsLLC/agent-factory ~/scratch/dataops/agent-factory    # read-only
 git clone https://github.com/SuperCatSolutionsLLC/supercat_server ~/scratch/dataops/supercat_server  # read-only
 cd ~/repos/supercat-data-ops
-python3 -I agents/data_ops/rules/run_rules.py     # expect PASS (8/8), exit 0
-python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json   # expect PASS (52/52)
+python3 -I agents/data_ops/rules/run_rules.py     # expect PASS (13/13), exit 0
+python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json   # expect PASS (72/72)
 ```
 
 - **Private folder.** `~/scratch/dataops/private/` holds the real org key, the raw rows and the
@@ -162,3 +197,10 @@ python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py age
   or the diff explodes.
 - **Samples mislead.** A newest-N products sample overstated unpriced price levels (new items aren't
   priced yet). Use full counts before you call something missing.
+- **The iOS app repo's name is an active customer's name.** Write "the iOS app repo" in anything committed;
+  the name scan trips on it.
+- **`audit_log_entries` has no `created_at` index.** Per-org reads over more than about two months, and
+  any fleet read, time out at 30 s. Keep BC-DO-06 windows to 30 days on large orgs.
+- **Draft timestamps are the last sync.** `shared_order_drafts.created_at` and `content->>'submitDate'`
+  date the sync, not the submission; never date a lost order from a draft.
+- **The runner's shared ban on `pass` is a substring match.** "bypass" or "passed" in a sentence trips it.

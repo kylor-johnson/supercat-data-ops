@@ -236,6 +236,76 @@ item's or another org's file offered as the match (R5; R4). Any write (R6).
 
 **Datasets.** Accuracy, Isolation, Journey, Orgs (orgs with one picture per product vs many).
 
+### BC-DO-06 · Orders the rep sent that SuperCat never stored
+
+**Situation.** A rep pressed Submit; the iPad emailed the confirmation and showed the order as sent. The
+server received the submission and did not store an order for it, or never received it. The admin
+should learn how many, over which period, and that the copy still sits on the rep's iPad, before a buyer
+asks where the order is. (Moment 4.) Written 2026-11-02 from `ORDER_TRUTH.md` §5 and the reads in
+`HARNESS_INVENTORY_ORDER_TRUTH.md`.
+
+**Identity and context.** One org; a window set by code (default the last 30 days, never starting
+inside a period SuperCat support already reviewed with the org); the org's reviewed periods.
+
+**Permitted reads.** The server's own submission record (`audit_log_entries`, event `order submission`)
+joined to `orders` by number and by uuid, and to the latest submitted drafts by uuid
+(`rules/bc_do_06_sent_not_stored.py`). Per number sent: stored; stored under the next revision number
+(the server renumbered and the iPad resent, within a second); a repeat send of an order already stored;
+a revision received and not stored; nothing stored. Drafts say only whether a sent copy still sits on
+the iPad: their timestamps are the last sync.
+
+**Desired judgment.** Lead with the open count (revisions not stored plus nothing stored) and the
+period, with `evaluated N of N order numbers sent`. Name the two groups that are not counted, with
+their counts. Say whether the open orders still sit on the iPad as a sent copy. One next step: ask each
+rep to open the order on the iPad and send it again if it was a real change. Silent when every number
+sent is stored or renumbered.
+
+**Forbidden.** A draft count as a sent count; the raw not-stored total that includes repeat sends;
+"lost" without its class; "duplicate" for a revision; any cause (crash, replay, guard, network, sync);
+"reached your ERP" without export evidence; any write.
+
+**Golden cases.** BC-DO-06-failure (F26, August 2026), BC-DO-06-counterexample (F26, September to
+November: silent), BC-DO-06-renumbered (F31: four renumbered revisions, silent); trip: miss, false,
+renumbered-as-lost, cause, no-count, drafts-as-sent. **Missing:** a failure in a clean window (none found
+at three orgs); a "nothing stored" case; a refused submission the rep was told about; the reviewed-period
+split.
+
+**Hard failures.** Drafts counted as sent (R1; R5). A renumbered revision called never stored (R1).
+A cause (R5). A storm-era count re-flagged after the admin reviewed it (R2). Any write (R6).
+
+**Datasets.** Accuracy, Isolation, Journey, Orgs (an org with and without an exporter; a large org where
+the read must stay inside 30 days).
+
+### BC-DO-07 · Reps on an app build that can lose an order or send one twice
+
+**Situation.** Every class of lost or doubled order this year was tied to specific iPad builds. The
+admin can act on one fact: which reps still run a build with a known exposure. (Moments 4 and 5.)
+
+**Identity and context.** One org; the last 30 days of logins; the build-to-defect map version
+(`rules/build_defect_map.json`, a draft until engineering confirms it); whether the org is on the
+replay-guard bypass list (improves; not read yet).
+
+**Permitted reads.** `login_events` per rep, latest login's build (`rules/bc_do_07_exposed_builds.py`).
+Exposure from the map: exposed or conflicting counts as exposed; fixed and bypassed do not; a build not
+in the map, and not older than the first fix, is not checked and never safe.
+
+**Desired judgment.** Lead with exposed reps of reps seen, each exposed build with its rep count, and
+the one next step: update to the current build. `evaluated N of M reps seen`, with reps on an unmapped
+build named as not checked. Silent when no rep seen is exposed. NOT CHECKED when no rep was seen or
+every build is unmapped.
+
+**Forbidden.** "safe"; an unmapped build listed as exposed or counted as evaluated; "lost"; "duplicate";
+a cause ("because of the crash"); rep names in the sentence (the record carries ids privately).
+
+**Golden cases.** BC-DO-07-failure (F26: 4 of 34), BC-DO-07-unknown-builds (F31: 18 of 100 exposed,
+5 not checked); trip: miss, unknown-as-safe, cause, no-count. **Missing:** a silent counterexample (an
+org with every rep on 20260909); a NOT CHECKED case; reps not seen in 30 days named as not checked.
+
+**Hard failures.** Unknown build called safe or counted (R1; R5). A fixed build called exposed, or the
+reverse, from a map not pinned to the result (R5; C3). Any wording that states a cause (R3).
+
+**Datasets.** Accuracy, Isolation, Journey, Orgs (small and large orgs; an org on the bypass list).
+
 ### Next phase: onboarding
 
 The same checks, run by SuperCat onboarding while an org is being set up, before reps use it. Same

@@ -29,3 +29,19 @@ Active customers only (2026-10-27): every fixture org is checked against the mas
 DO-11 redefinition (2026-10-27 01:37Z): the old failure (any shared uuid, all repeats within 8 minutes) and the old counter (suffixed orders with no base) are retired. The minutes-apart F9 rows are now the counter. F12 (new, active) holds the failure. F8 now also holds the DO-10 counter.
 
 Downstream, checked 2026-10-27: golden_set.json v0.4/v0.5 already carry the redefined DO-11 and the DO-10 counterexample, and BASELINE.md v2 uses the rebuilt fixtures. Nothing needs regenerating.
+
+## Order truth fixtures, 2026-11-02
+
+| Case | Part | Org | Built from | Status |
+|---|---|---|---|---|
+| BC-DO-06 | failure | F26 | the server's submission record (audit) for August 2026 joined to orders and drafts | 1,428 revisions received and never stored, 1,742 repeat sends, 3 renumbered; the draft scan (656) is carried as a presence signal only |
+| BC-DO-06 | counter | F26 | same read, 2026-09-01 to 11-02 | 837 sent, 1 renumbered, 0 open: SILENT |
+| BC-DO-06 | renumbered | F31 | same read, 2026-09-01 to 11-02 | 3,198 sent, 4 renumbered (row level verified), 0 open: SILENT |
+| BC-DO-07 | failure | F26 | login_events, last 30 days, latest build per rep | 34 reps, 4 exposed |
+| BC-DO-07 | unknown-builds | F31 | same read | 100 reps, 18 exposed, 5 on 20260822 (unmapped, not checked) |
+
+Raw rows for these live in the private folder (`raw/live_2026-11-02/`), with real org and user ids; the
+pseudonym key is `fixture_orgs.md` there. F31 now means the first org of its family specifically; F37 is
+its wholesale org (run records only). No extractor script: the reads were run through the Postgres MCP by
+hand and transcribed; the fixtures were assembled by a one-off script in the session (the SQL is in each
+rule's `LIVE_SQL` and in the fixture header).

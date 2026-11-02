@@ -1,0 +1,24 @@
+{
+  "version": "0.1",
+  "about": "Sentence templates for the order-truth contracts. A template names its facts as {path}; rules/common.py fill() puts the value in and refuses a template with a fact the read did not produce. No number is ever typed here. Reworded here, not in rule code (FELIX_PARTS_MAP.md, Take).",
+  "BC-DO-06": {
+    "contract_version": "0.1",
+    "alert": "{open.count} {open.noun} your reps sent between {window.from} and {window.to} {open.verb} received and never stored in your account (evaluated {sent.numbers} of {sent.numbers} order numbers sent in that period{renumbered.clause}{copies.clause}). {open.draft_sentence} Ask each rep to open the order on the iPad and send it again if it was a real change.",
+    "draft_sentence_some": "{open.with_draft} of them still sit on the iPad as a sent copy.",
+    "draft_sentence_all": "All of them still sit on the iPad as a sent copy.",
+    "draft_sentence_none": "None of them is still on the iPad as a sent copy.",
+    "renumbered_clause": "; {renumbered.count} {renumbered.verb} stored under the next revision number and not counted",
+    "copies_clause": "; {copies.count} {copies.verb} repeat sends of orders already stored and not counted",
+    "nothing": "Nothing to report: evaluated {sent.numbers} of {sent.numbers} order numbers your reps sent between {window.from} and {window.to}, none found that was received and not stored{renumbered.clause}{copies.clause}.",
+    "not_checked_no_sends": "NOT CHECKED: no order was sent from the iPad between {window.from} and {window.to}, so there was nothing to check (evaluated 0 of 0).",
+    "not_checked_read_failed": "NOT CHECKED: the record of orders sent could not be read for {window.from} to {window.to}, so this check did not run (evaluated 0 of {sent.numbers})."
+  },
+  "BC-DO-07": {
+    "contract_version": "0.1",
+    "alert": "{reps.exposed} of {reps.total} reps who used the iPad in the last {window.days} days are on an app build that can lose an order or send one twice ({builds.exposed_list}); ask them to update to build {builds.current} (evaluated {reps.checked} of {reps.total} reps seen{reps.unknown_clause}).",
+    "unknown_clause": "; {reps.unknown} on a build not yet mapped were not checked",
+    "nothing": "Nothing to report: evaluated {reps.checked} of {reps.total} reps who used the iPad in the last {window.days} days, none found on a build that can lose an order or send one twice{reps.unknown_clause}.",
+    "not_checked_no_logins": "NOT CHECKED: no rep used the iPad in the last {window.days} days, so this check did not run (evaluated 0 of 0).",
+    "not_checked_all_unknown": "NOT CHECKED: every rep seen in the last {window.days} days is on an app build not yet mapped, so this check did not run (evaluated 0 of {reps.total} reps seen)."
+  }
+}

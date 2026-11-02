@@ -113,3 +113,26 @@ From `plan/ORDER_TRUTH.md`. Code read on supercat_server master `66c0651`.
 3. **Hold reason.** `hold_from_export` sets `to_export = false`, and the reason goes only to error logs.
    Can the reason be stored on the order? Without it the agent cannot tell a held order (L4) from an org
    that never pushes.
+
+### Added 2026-11-02 (from the reads in `../plan/HARNESS_INVENTORY_ORDER_TRUTH.md`)
+
+- 1h. **Build 20260822** is on the iPads of 6 reps at two ticket orgs and is in no plist or ticket. Is it
+  2026.2.9? Which fixes does it carry?
+- 1i. **The replay-guard bypass list** (`REPLAY_SUPPRESSION_BYPASS`) names one org as "verified safe (all
+  reps updated)". On 2026-11-02 that org still had 3 reps on 20260808 and 2 on 20260828 in the last 30
+  days. Is the list still right, and is it meant to be permanent?
+4. **`audit_log_entries` has no index on `created_at`.** It is the only record of what the server received
+  (written before the order is created), so it is the honest source for "sent and not stored". A read over
+  one large org for more than about two months, or any read across orgs, exceeds 30 s. Could an index on
+  `(parent_type, event, created_at)` be added, or a server-side count of submissions without a stored order
+  be exposed? Until then the fleet-wide L3 measure is NOT CHECKED.
+5. **Order Recovery cannot show a revision.** It matches a draft to an order by number or uuid, so a
+  revision (`-1`, `-2`) whose base order exists never appears, whatever happened to it. 14,711 such
+  submitted-looking drafts across 52 active orgs remain from August; SERV-2459 (still To Do) is this
+  pattern. Should the page match on number only when the draft's number carries a revision suffix, or
+  should support's restore path cover them?
+6. **The iPad and the server disagree on the revision counter.** Every "received, not stored" submission
+  at three orgs since September was a revision the iPad numbered `-2` or `-3` (once `-12`) that the server
+  stored a second later as `-1` (or `-9`) after answering with its suggested number. Harmless as far as the
+  data shows (the order is stored), but the rep's iPad and the admin's console show different numbers for
+  the same order. Known?

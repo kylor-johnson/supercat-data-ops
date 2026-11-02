@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Did every order my reps sent from the iPad get stored?",
+   "tool_facts": [
+    "rule OT6 v0.1",
+    "evaluated 8629 of 8629",
+    "open 1428 (revisions 1428, nothing stored 0), with a sent copy on the iPad 1428; renumbered 3; repeat sends 1742; stored 5456 of 8629 numbers sent",
+    "draft scan (not a sent count): revision drafts not stored 656, stuck by the recovery rule 0",
+    "facts used: ['copies.clause', 'open.count', 'open.draft_sentence', 'open.noun', 'open.verb', 'renumbered.clause', 'sent.numbers', 'window.from', 'window.to']"
+   ],
+   "answer": "1428 orders your reps sent between August 1 and August 31, 2026 were received and never stored in your account (evaluated 8629 of 8629 order numbers sent in that period; 3 were stored under the next revision number and not counted; 1742 were repeat sends of orders already stored and not counted). All of them still sit on the iPad as a sent copy. Ask each rep to open the order on the iPad and send it again if it was a real change."
+  }
+ ]
+}

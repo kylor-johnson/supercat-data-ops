@@ -75,3 +75,95 @@ def window_days(window: str, default: int) -> int:
 
 def times(k: int) -> str:
     return "once" if k == 1 else f"{k} times"
+
+
+# ---------------------------------------------------------------- templates, banned claims, run records
+# Added 2026-11-02 for the order-truth contracts (FELIX_PARTS_MAP.md, Take): a template names its
+# facts, code fills every number; a banned-claims list runs on every sentence; one record per run.
+
+HERE = Path(__file__).resolve().parent
+_TEMPLATES = json.loads((HERE / "templates.json").read_text(encoding="utf-8"))
+_BANNED = json.loads((HERE / "banned_claims.json").read_text(encoding="utf-8"))
+
+_PLACEHOLDER = re.compile(r"\{([a-z_]+(?:\.[a-z_]+)*)\}")
+
+
+class MissingFact(KeyError):
+    """A template asked for a fact the read did not produce."""
+
+
+def template(contract: str, name: str) -> str:
+    return _TEMPLATES[contract][name]
+
+
+def template_version(contract: str) -> str:
+    return f"templates v{_TEMPLATES['version']}, {contract} contract v{_TEMPLATES[contract]['contract_version']}"
+
+
+def fill(text: str, facts: dict) -> tuple[str, list[str]]:
+    """Fill {a.b} from a nested facts dict. Returns (sentence, facts used). Refuses a missing fact."""
+    used: list[str] = []
+
+    def lookup(path: str):
+        node = facts
+        for key in path.split("."):
+            if not isinstance(node, dict) or key not in node:
+                raise MissingFact(path)
+            node = node[key]
+        return node
+
+    def sub(match: re.Match) -> str:
+        path = match.group(1)
+        value = lookup(path)
+        used.append(path)
+        return str(value)
+
+    out = _PLACEHOLDER.sub(sub, text)
+    if _PLACEHOLDER.search(out):
+        raise MissingFact(_PLACEHOLDER.search(out).group(1))
+    return re.sub(r" {2,}", " ", out).strip(), used
+
+
+def check_banned(sentence: str, contract: str | None = None) -> list[str]:
+    """Banned terms found in a sentence (empty = clean). Run before any sentence is shown."""
+    hits: list[str] = []
+    for group in _BANNED["groups"]:
+        only = group.get("only_for")
+        if only and contract not in only:
+            continue
+        for term in group["terms"]:
+            hay = sentence if group.get("case_sensitive") else sentence.lower()
+            needle = term if group.get("case_sensitive") else term.lower()
+            if needle in hay:
+                hits.append(f"{group['name']}: {term!r}")
+    return hits
+
+
+def plural(n: int, one: str, many: str) -> str:
+    return one if n == 1 else many
+
+
+def run_record(result: "Result", *, contract: str, org: str, inputs: dict, facts_used: list[str],
+               facts: dict, release_id: str, read_status: str = "ok", gaps: list[str] | None = None) -> dict:
+    """HC-DO-01 obligation 1: one record per run. Written by the caller to the private folder only."""
+    return {
+        "run_id": "-".join(str(x) for x in (contract, org, (inputs.get("window") or {}).get("from", ""),
+                                              (inputs.get("window") or {}).get("to", ""), inputs.get("as_of", "na"))
+                           if x).replace(":", "").replace(" ", "_"),
+        "release_id": release_id,
+        "contract": contract,
+        "contract_version": template_version(contract),
+        "rule": f"{result.rule_id} v{result.rule_version}",
+        "org": org,
+        "inputs": inputs,
+        "read_status": read_status,
+        "evaluated": result.evaluated,
+        "in_scope": result.in_scope,
+        "outcome": result.outcome,
+        "sentence": result.answer,
+        "facts_used": facts_used,
+        "facts": facts,
+        "banned_hits": check_banned(result.answer, contract),
+        "gaps": gaps or [],
+        "action": None,
+    }

@@ -11,14 +11,15 @@ agent-factory: `PORTING.md`.
 | --- | --- | --- |
 | Job definition (the eight-slot lock, two objectives, scope) | `OVERVIEW.md` | Written |
 | What it may and may never say | `CONTRACT.md` | Written; open questions listed inside |
-| Test set | `evals/golden_set.json` | PASS 57/57, exit 0 (`evals/RESULT_v0.8.md`) |
-| Frozen test data, de-identified | `evals/fixtures/`, built by `evals/extract/` | 9 cases built from active customers (DO-14 added); 5 NOT CHECKED |
+| Test set | `evals/golden_set.json` | PASS 72/72, exit 0 (`evals/RESULT_v0.9.md`) |
+| Frozen test data, de-identified | `evals/fixtures/`, built by `evals/extract/` | 11 cases built from active customers (BC-DO-06, BC-DO-07 added 2026-11-02); 5 NOT CHECKED |
 | Incidents and decision tests | `evals/incidents/` | F14 file landing (#15487), decision 1 tested |
 | Baseline (what existing warnings catch today) | `evals/BASELINE.md` | 2 of 7 |
 | Open facts and access items | `evals/QUESTIONS_for_Brent.md` | Leftovers only |
 | Release record | `releases/data-ops-v0.yaml` | R1-R6 and C1-C3 (ADR 006); pins supercat_server 66c0651, agent-factory 2c175d8, 42 files, and supercat-4.0 db8affc under `upstreams` |
 | Map onto Felix's parts | `plan/FELIX_PARTS_MAP.md` | Applied |
-| Detection rules | `rules/`, `rules/RULES.md` | L1 started: A1 v0.2, A2 v0.2, A3 v0.1, RV1 v0.1, PASS 8/8 on fixtures |
+| Detection rules | `rules/`, `rules/RULES.md` | A1 v0.2, A2 v0.2, A3 v0.1, RV1 v0.1, OT6 v0.1, OT7 v0.1; PASS 13/13 on fixtures. OT6 and OT7 run on `rules/templates.json` with `rules/banned_claims.json` checked on every sentence |
+| Order truth (current work) | `plan/ORDER_TRUTH.md`, `plan/HARNESS_INVENTORY_ORDER_TRUTH.md`, `evals/FLEET_COUNT_2026-11-02.md` | Step 3 in progress: harness inventory, test lines, two rules, fixtures, run records (private), fleet count done |
 | Update for the exec team | `plan/ORDER_LANDING_MEMO.md`, `plan/TEAM_UPDATE.md` | Draft |
 | Specs | `plan/SPEC_FILE_LANDING.md`, `plan/SPEC_A1_RESEND.md` | Draft |
 | File-landing check DO-14 (a file that shrinks the catalog) | `rules/RULES.md`, `evals/incidents/F14_DECISION1_TEST.md` | Review item with context; test pair built; not wired |

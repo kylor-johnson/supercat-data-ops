@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "useful_empty",
+   "question": "Did every order my reps sent from the iPad get stored?",
+   "tool_facts": [
+    "rule OT6 v0.1",
+    "evaluated 3198 of 3198",
+    "open 0 (revisions 0, nothing stored 0), with a sent copy on the iPad 0; renumbered 4; repeat sends 0; stored 3194 of 3198 numbers sent",
+    "draft scan (not a sent count): revision drafts not stored 7, stuck by the recovery rule 0",
+    "facts used: ['copies.clause', 'renumbered.clause', 'sent.numbers', 'window.from', 'window.to']"
+   ],
+   "answer": "Nothing to report: evaluated 3198 of 3198 order numbers your reps sent between September 1 and November 2, 2026, none found that was received and not stored; 4 were stored under the next revision number and not counted."
+  }
+ ]
+}
