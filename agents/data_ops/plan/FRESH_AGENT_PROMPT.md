@@ -36,8 +36,16 @@ the same agent. No model in phase 1: checks are fixed rules with sentence templa
 2. **One fleet count of L2 to L4** across the active orgs (the list is in `SESSION_HANDOFF.md`). This is
    approved once, read-only. Tell Kylor how many queries it takes before running them. Results are
    counts only; anything that names an org goes in `~/scratch/dataops/private/`.
-3. **Order truth as the first real use.** Golden pairs (a failure and a counterexample) for BC-DO-06
-   and BC-DO-07 first, then read-only checks run org by org on the ticket orgs. Done when they
+3. **Order truth as the first real use.** For BC-DO-06 and BC-DO-07, in this order:
+   - A harness inventory per contract: for each part (reads, org briefing, verification, what the admin
+     sees, evaluation, run record), what is ready, what is missing, and whether the gap **blocks** the
+     contract or only improves it. Show Kylor the blocking gaps before building.
+   - Test lines in three columns (must say, must not say, opposite that must still pass), then golden
+     pairs from them.
+   - Sentence templates that name their facts (`{orders.held.count}`); code fills every number, never
+     the template.
+   - Then read-only checks run org by org on the ticket orgs; each run record names the contract
+     version and the facts each sentence used. Done when they
    reproduce what support found by hand at F26 and F31 this summer, and one admin has acted on a
    BC-DO-07 result. Then BC-DO-01's L4.
 

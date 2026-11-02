@@ -62,6 +62,7 @@ not travel; what matters from them is copied here.
   query count), and engineering feedback. Fleet count (step 2) not run.
 - **Research board read 2026-10-30** (`plan/RESEARCH_BOARD_REVIEW.md`): the board's Data Health Monitor is
   this agent. Superseded in part by `ORDER_TRUTH.md`. Pages saved in `~/scratch/dataops/review/research/`.
+- **2026-11-02:** three pieces of the "Felix skills" doc (30 Oct) added to Take and to the fresh-agent prompt: harness inventory per contract, named-fact templates, three-column test lines.
 - **Kylor's calls, 2026-10-30, end of session** (all recorded in `ORDER_TRUTH.md` §6):
   - Order truth before pictures.
   - One read-only count of L2 to L4 across active orgs is approved, once; say the query count first.

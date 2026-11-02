@@ -18,6 +18,12 @@ assistant, and do not cite it in this agent's plans.
 **Take**
 
 - The behavior-contract format: situation, must, must not, cases with a counterexample.
+- Per contract, a harness inventory before building (from "Felix skills", 30 Oct): for each part, what
+  is ready, what is missing, and whether the gap blocks the contract or only improves it.
+- Sentences never contain a typed number: a template names its facts (`{orders.held.count}`) and code
+  fills the value from the read that produced it, with its N of M.
+- Test lines in three columns: must say, must not say, and the opposite case that must still pass.
+  Banned words live in "must not say".
 - Scope set by code when a run starts, frozen, passed to every read; never a value a check chooses
   (Felix R4). Here the scope is one org.
 - Reads limited to allowed tables, with a time limit, written to an audit log (Felix R1's SQL check).
@@ -26,6 +32,7 @@ assistant, and do not cite it in this agent's plans.
 - A banned-claims list checked on every output before it is shown (Felix R5).
 - Read-only unless a write is decided explicitly (Felix R6).
 - One record per run, with missing pieces marked on purpose and identities fingerprinted (Felix C1).
+  It names the contract version and the facts each sentence used, so a bad sentence points to one read.
 - Case files run against frozen snapshots, never today's data; pass, fail or incomplete, and incomplete
   is not a pass; a severe failure fails the run outright (Felix C2). The factory's single runner.
 - A release record that pins the commit, each file by fingerprint and the checks, verified before use,
@@ -34,7 +41,8 @@ assistant, and do not cite it in this agent's plans.
 **Skip**
 
 The model loop and tool rounds; the conversation folder and token trimming; prompts, prompt serving and
-pinning; buyer types, job briefs and starter buttons; chat streaming and product cards; note, PDF and
+pinning; buyer types, job briefs and starter buttons; selling craft, experiment cards, repeat runs and
+judge rubrics; chat streaming and product cards; note, PDF and
 cart writes; Langfuse traces and dataset runs; Felix's milestones and scorecard; model choice.
 
 Source: the Felix Runtime Reference (staging release `felix-m1-frozen-staging-df7c82f9`, read 2026-10-30).
