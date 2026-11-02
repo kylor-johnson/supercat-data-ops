@@ -45,9 +45,9 @@ the same agent. No model in phase 1: checks are fixed rules with sentence templa
    - Sentence templates that name their facts (`{orders.held.count}`); code fills every number, never
      the template.
    - Then read-only checks run org by org on the ticket orgs; each run record names the contract
-     version and the facts each sentence used. Done when they
-   reproduce what support found by hand at F26 and F31 this summer, and one admin has acted on a
-   BC-DO-07 result. Then BC-DO-01's L4.
+     version and the facts each sentence used.
+   - Done when the checks reproduce what support found by hand at F26 and F31 this summer, and one
+     admin has acted on a BC-DO-07 result. Then BC-DO-01's L4.
 
 **Rules that trip new sessions** (all are in `SESSION_HANDOFF.md`; these are the ones most often missed):
 
