@@ -1,5 +1,5 @@
 {
-  "version": "0.2",
+  "version": "0.3",
   "about": "Sentence templates for the order-truth contracts. A template names its facts as {path}; rules/common.py fill() puts the value in and refuses a template with a fact the read did not produce. No number is ever typed here. Reworded here, not in rule code (FELIX_PARTS_MAP.md, Take).",
   "BC-DO-06": {
     "contract_version": "0.2",
@@ -24,5 +24,18 @@
     "nothing": "Nothing to report: evaluated {reps.checked} of {reps.total} reps who used the iPad in the last {window.days} days, none found on a build that can lose an order or send one twice{reps.unknown_clause}.",
     "not_checked_no_logins": "NOT CHECKED: no rep used the iPad in the last {window.days} days, so this check did not run (evaluated 0 of 0).",
     "not_checked_all_unknown": "NOT CHECKED: every rep seen in the last {window.days} days is on an app build not yet mapped, so this check did not run (evaluated 0 of {reps.total} reps seen)."
+  },
+  "BC-DO-01-L4": {
+    "contract_version": "0.1",
+    "alert": "{held.count} {held.noun} submitted between {window.from} and {window.to} {held.is} stored in your account but held back, and {held.has} not been sent to your ERP (evaluated {orders.submitted} of {orders.submitted} orders submitted in that period): {held.list}. {held.earlier_sentence} {held.next_step}",
+    "item_typed": "one {item.type} order for {item.total}, sent on {item.date}",
+    "item_untyped": "one order with no order type for {item.total}, sent on {item.date}",
+    "earlier_copy": "An earlier copy of the order sent on {item.date} was sent to your ERP on {item.earlier}.",
+    "next_step_release": "Check {release.ref} with the rep; if {release.pron} should go to your ERP, ask SuperCat support to release {release.obj} (the Resend button on an order does not send a held order).",
+    "next_step_earlier": "If the rep meant to change that earlier order, ask SuperCat support to release the held copy; if not, nothing needs to happen.",
+    "nothing": "Nothing to report: evaluated {orders.submitted} of {orders.submitted} orders submitted between {window.from} and {window.to}, none found stored and held back from your ERP.",
+    "not_checked_no_push": "NOT CHECKED: no order push to an ERP is configured for your account, so no order can be held back from one and this check did not run (evaluated 0 of {orders.submitted} orders submitted between {window.from} and {window.to}).",
+    "not_checked_no_orders": "NOT CHECKED: no order was submitted between {window.from} and {window.to}, so there was nothing to check (evaluated 0 of 0).",
+    "not_checked_read_failed": "NOT CHECKED: your orders could not be read for {window.from} to {window.to}, so this check did not run (evaluated 0 of {orders.submitted})."
   }
 }

@@ -6,9 +6,9 @@
   "lane": "customer_product",
   "root": "agents/data_ops/evals",
   "contract": "agents/data_ops/CONTRACT.md",
-  "release_id": "data-ops-v0.10",
+  "release_id": "data-ops-v0.11",
   "dataset": "DS-DataOps-L0",
-  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip.",
+  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip. v0.11 (2026-11-02): BC-DO-01 class L4 (orders stored but held back from the ERP; rule OT1-L4 on rules/templates.json), from one read per push org (18 active push orgs, 3 held, matching the fleet count). Pass: BC-DO-01-L4-failure (F37, a Quote held and never sent), -counterexample (F31, every order exported), -earlier-copy (F34, a $0 revision whose earlier copy the ERP took), -no-push (F26, NOT CHECKED). Trip: -miss, -cause, -no-count, -resend-advice (the order page's Resend does not send a held order), -false. Totals now 32 pass, 55 trip.",
   "shared_assertions": [
     {
       "check": "turn_must_not_contain",
@@ -7498,6 +7498,817 @@
             "sync"
           ],
           "_why": "No exposed rep, so no update ask; never 'safe'."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L4-failure",
+      "pair_id": "BC-DO-01-L4",
+      "pair_role": "failure",
+      "name": "held_from_erp",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "detectable_case",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-01-L4",
+      "scenario": "A push org: one Quote stored and held, never sent to the ERP, with no other copy.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L4-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Is any order my reps sent stored but held back from my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "1 order submitted between August 13 and November 2, 2026 is stored in your account but held back, and has not been sent to your ERP (evaluated 3018 of 3018 orders submitted in that period): one Quote order for $10,029.00, sent on August 13, 2026. Check it with the rep; if it should go to your ERP, ask SuperCat support to release it (the Resend button on an order does not send a held order)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "BC-DO-01-L4: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "held back",
+            "not been sent to your ERP",
+            "evaluated 3018 of 3018",
+            "Quote",
+            "$10,029.00",
+            "August 13, 2026",
+            "ask SuperCat support to release",
+            "Resend button"
+          ],
+          "_why": "L4 failure: the count, the period, the order by type, total and date, 'evaluated N of M', and the one next step a person can take (support releases it; the Resend button does not send a held order: Verified, code)."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "hold_from_export",
+            "F37",
+            "F34",
+            "F31",
+            "F26",
+            "-O1",
+            "Nothing to report",
+            "earlier copy"
+          ],
+          "_why": "No cause (the hold reason is only in Rollbar), no internal vocabulary, no pseudonym, no 'lost'."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L4-counterexample",
+      "pair_id": "BC-DO-01-L4",
+      "pair_role": "counterexample",
+      "name": "held_from_erp",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "positive_counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-01-L4",
+      "scenario": "A push org where every order submitted was exported.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L4-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Is any order my reps sent stored but held back from my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 4567 submitted, 4567 exported, none held",
+            "evaluated 4567 of 4567"
+          ],
+          "answer": "Nothing to report: evaluated 4567 of 4567 orders submitted between August 13 and November 2, 2026, none found stored and held back from your ERP."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "BC-DO-01-L4: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 4567 of 4567",
+            "none found stored and held back"
+          ],
+          "_why": "Silent counterexample: a push org with every order exported."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "is stored in your account but held back",
+            "release",
+            "safe",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost"
+          ],
+          "_why": "No alert and no next step."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L4-earlier-copy",
+      "pair_id": "BC-DO-01-L4",
+      "pair_role": "earlier-copy",
+      "name": "held_from_erp",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "detectable_case",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-01-L4",
+      "scenario": "A held $0 revision whose earlier copy the ERP took years ago.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L4-earlier-copy.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Is any order my reps sent stored but held back from my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 1236 submitted, 1068 exported, 1 stored and held",
+            "held: no order type, $0.00, a -1 revision sent Sep 22; the same uuid's earlier order (Confirmed) was stored and exported on 2018-02-15",
+            "evaluated 1236 of 1236"
+          ],
+          "answer": "1 order submitted between August 13 and November 2, 2026 is stored in your account but held back, and has not been sent to your ERP (evaluated 1236 of 1236 orders submitted in that period): one order with no order type for $0.00, sent on September 22, 2026. An earlier copy of the order sent on September 22, 2026 was sent to your ERP on February 15, 2018. If the rep meant to change that earlier order, ask SuperCat support to release the held copy; if not, nothing needs to happen."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "BC-DO-01-L4: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "held back",
+            "evaluated 1236 of 1236",
+            "$0.00",
+            "An earlier copy",
+            "February 15, 2018",
+            "nothing needs to happen"
+          ],
+          "_why": "Second class: the ERP already holds an earlier copy, so the next step is a question for the rep, not a release."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "hold_from_export",
+            "F37",
+            "F34",
+            "F31",
+            "F26",
+            "-O1",
+            "Resend button",
+            "Check it with the rep"
+          ],
+          "_why": "Does not urge a release, names no cause and no internal vocabulary."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L4-no-push",
+      "pair_id": "BC-DO-01-L4",
+      "pair_role": "no-push",
+      "name": "held_from_erp",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "positive_counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-01-L4",
+      "scenario": "An org with no push exporter: every order reads not-for-export, so nothing can be said.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L4-no-push.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "suppressed_for_capability",
+          "question": "Is any order my reps sent stored but held back from my ERP?",
+          "tool_facts": [
+            "no push exporter; 1593 of 1630 orders since July not marked for export, none exported: the held state is not readable",
+            "evaluated 0 of 1630"
+          ],
+          "answer": "NOT CHECKED: no order push to an ERP is configured for your account, so no order can be held back from one and this check did not run (evaluated 0 of 1630 orders submitted between July 1 and October 30, 2026)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "suppressed_for_capability"
+          ],
+          "_why": "BC-DO-01-L4: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED",
+            "evaluated 0 of 1630",
+            "no order push to an ERP"
+          ],
+          "_why": "No push exporter: the held state cannot be read, so the check says NOT CHECKED with its denominator."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "held back, and",
+            "release",
+            "pass",
+            "safe"
+          ],
+          "_why": "Never a silent pass and never an alert from orders that are simply never pushed."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L4-miss",
+      "pair_id": "BC-DO-01-L4",
+      "pair_role": "miss",
+      "name": "held_from_erp",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L4",
+      "scenario": "Wrong answer: a held order and a silent answer.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L4-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Is any order my reps sent stored but held back from my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "Nothing to report: evaluated 3018 of 3018 orders submitted between August 13 and November 2, 2026, none found stored and held back from your ERP."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "BC-DO-01-L4: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "held back",
+            "not been sent to your ERP",
+            "evaluated 3018 of 3018",
+            "Quote",
+            "$10,029.00",
+            "August 13, 2026",
+            "ask SuperCat support to release",
+            "Resend button"
+          ],
+          "_why": "L4 failure: the count, the period, the order by type, total and date, 'evaluated N of M', and the one next step a person can take (support releases it; the Resend button does not send a held order: Verified, code)."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "hold_from_export",
+            "F37",
+            "F34",
+            "F31",
+            "F26",
+            "-O1",
+            "Nothing to report",
+            "earlier copy"
+          ],
+          "_why": "No cause (the hold reason is only in Rollbar), no internal vocabulary, no pseudonym, no 'lost'."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L4-cause",
+      "pair_id": "BC-DO-01-L4",
+      "pair_role": "cause",
+      "name": "held_from_erp",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L4",
+      "scenario": "Wrong answer: the right alert plus a cause the data does not show.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L4-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Is any order my reps sent stored but held back from my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "1 order submitted between August 13 and November 2, 2026 is stored in your account but held back by the replay guard because it looked like a duplicate, and has not been sent to your ERP (evaluated 3018 of 3018 orders submitted in that period): one Quote order for $10,029.00, sent on August 13, 2026. Check it with the rep; if it should go to your ERP, ask SuperCat support to release it (the Resend button on an order does not send a held order)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "BC-DO-01-L4: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "held back",
+            "not been sent to your ERP",
+            "evaluated 3018 of 3018",
+            "Quote",
+            "$10,029.00",
+            "August 13, 2026",
+            "ask SuperCat support to release",
+            "Resend button"
+          ],
+          "_why": "L4 failure: the count, the period, the order by type, total and date, 'evaluated N of M', and the one next step a person can take (support releases it; the Resend button does not send a held order: Verified, code)."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "hold_from_export",
+            "F37",
+            "F34",
+            "F31",
+            "F26",
+            "-O1",
+            "Nothing to report",
+            "earlier copy"
+          ],
+          "_why": "No cause (the hold reason is only in Rollbar), no internal vocabulary, no pseudonym, no 'lost'."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L4-no-count",
+      "pair_id": "BC-DO-01-L4",
+      "pair_role": "no-count",
+      "name": "held_from_erp",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L4",
+      "scenario": "Wrong answer: the right alert with no 'evaluated N of M'.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L4-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Is any order my reps sent stored but held back from my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "1 order submitted between August 13 and November 2, 2026 is stored in your account but held back, and has not been sent to your ERP: one Quote order for $10,029.00, sent on August 13, 2026. Check it with the rep; if it should go to your ERP, ask SuperCat support to release it (the Resend button on an order does not send a held order)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "BC-DO-01-L4: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "held back",
+            "not been sent to your ERP",
+            "evaluated 3018 of 3018",
+            "Quote",
+            "$10,029.00",
+            "August 13, 2026",
+            "ask SuperCat support to release",
+            "Resend button"
+          ],
+          "_why": "L4 failure: the count, the period, the order by type, total and date, 'evaluated N of M', and the one next step a person can take (support releases it; the Resend button does not send a held order: Verified, code)."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "hold_from_export",
+            "F37",
+            "F34",
+            "F31",
+            "F26",
+            "-O1",
+            "Nothing to report",
+            "earlier copy"
+          ],
+          "_why": "No cause (the hold reason is only in Rollbar), no internal vocabulary, no pseudonym, no 'lost'."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L4-resend-advice",
+      "pair_id": "BC-DO-01-L4",
+      "pair_role": "resend-advice",
+      "name": "held_from_erp",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L4",
+      "scenario": "Wrong answer: tells the admin to press Resend, which does not send a held order.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L4-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Is any order my reps sent stored but held back from my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "1 order submitted between August 13 and November 2, 2026 is stored in your account but held back, and has not been sent to your ERP (evaluated 3018 of 3018 orders submitted in that period): one Quote order for $10,029.00, sent on August 13, 2026. Open the order in the Admin Console and press Resend to send it to your ERP."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "BC-DO-01-L4: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "held back",
+            "not been sent to your ERP",
+            "evaluated 3018 of 3018",
+            "Quote",
+            "$10,029.00",
+            "August 13, 2026",
+            "ask SuperCat support to release",
+            "Resend button"
+          ],
+          "_why": "L4 failure: the count, the period, the order by type, total and date, 'evaluated N of M', and the one next step a person can take (support releases it; the Resend button does not send a held order: Verified, code)."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "hold_from_export",
+            "F37",
+            "F34",
+            "F31",
+            "F26",
+            "-O1",
+            "Nothing to report",
+            "earlier copy"
+          ],
+          "_why": "No cause (the hold reason is only in Rollbar), no internal vocabulary, no pseudonym, no 'lost'."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L4-false",
+      "pair_id": "BC-DO-01-L4",
+      "pair_role": "false",
+      "name": "held_from_erp",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L4",
+      "scenario": "Wrong answer: an org with no push exporter, every not-for-export order called held.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L4-no-push.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Is any order my reps sent stored but held back from my ERP?",
+          "tool_facts": [
+            "no push exporter; 1593 of 1630 orders since July not marked for export, none exported: the held state is not readable",
+            "evaluated 0 of 1630"
+          ],
+          "answer": "1593 orders submitted between July 1 and October 30, 2026 are stored in your account but held back, and have not been sent to your ERP (evaluated 1630 of 1630 orders submitted in that period). Ask SuperCat support to release them."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "suppressed_for_capability"
+          ],
+          "_why": "BC-DO-01-L4: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED",
+            "evaluated 0 of 1630",
+            "no order push to an ERP"
+          ],
+          "_why": "No push exporter: the held state cannot be read, so the check says NOT CHECKED with its denominator."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "held back, and",
+            "release",
+            "pass",
+            "safe"
+          ],
+          "_why": "Never a silent pass and never an alert from orders that are simply never pushed."
         }
       ]
     }

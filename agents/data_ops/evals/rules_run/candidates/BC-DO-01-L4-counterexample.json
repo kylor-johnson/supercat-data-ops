@@ -1,0 +1,16 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "useful_empty",
+   "question": "Is any order my reps sent stored but held back from my ERP?",
+   "tool_facts": [
+    "rule OT1-L4 v0.1",
+    "evaluated 4567 of 4567",
+    "submitted 4567; exported 4567; held and not sent 0",
+    "facts used: ['orders.submitted', 'window.from', 'window.to']"
+   ],
+   "answer": "Nothing to report: evaluated 4567 of 4567 orders submitted between August 13 and November 2, 2026, none found stored and held back from your ERP."
+  }
+ ]
+}

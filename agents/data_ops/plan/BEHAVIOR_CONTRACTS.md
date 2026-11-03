@@ -64,7 +64,9 @@ nothing when there is nothing.
 
 **Golden cases.** Existing: DO-01 (failure, counterexample: an org with no exporter is NOT CHECKED,
 miss, false, cause, no-count, refused-counted), DO-02 (sends that failed and were exported later:
-failure reports the refusal history, counterexample is silent). **Missing:** the next-step sentence per
+failure reports the refusal history, counterexample is silent). Class L4 (orders stored but held back from the
+ERP, rule OT1-L4, golden set v0.11): `BC-DO-01-L4` failure (F37), counterexample (F31), earlier-copy (F34),
+no-push (F26, NOT CHECKED); trips miss, cause, no-count, resend-advice, false. **Missing:** the next-step sentence per
 error class (Journey); the resend proposal with its duplicate warning (Action); a resend that failed
 again becomes a different item (Accuracy).
 

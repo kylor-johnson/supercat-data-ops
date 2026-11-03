@@ -1,4 +1,4 @@
-"""Run the order-truth rules (BC-DO-06, BC-DO-07) on live reads of the ticket orgs and write one
+"""Run the order-truth rules (BC-DO-06, BC-DO-07, BC-DO-01 L4) on live reads of the ticket orgs and write one
 run record per run to the private folder (HC-DO-01 obligation 1; Kylor's call 2026-10-30: run records
 stay private until there is a capture policy).
 
@@ -19,6 +19,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import bc_do_01_l4_held as r4  # noqa: E402
 import bc_do_06_sent_not_stored as r6  # noqa: E402
 import bc_do_07_exposed_builds as r7  # noqa: E402
 from common import run_record  # noqa: E402
@@ -27,9 +28,12 @@ RUN = "live_2026-11-02"
 PRIVATE = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser()
 RAW = PRIVATE / RUN
 RUNS = PRIVATE.parent / "runs"
-RELEASE = "data-ops-v0.10"
+RELEASE = "data-ops-v0.11"
 # Pseudonym key is private (fixture_orgs.md); only the codes appear here.
 PSEUDONYMS = {164: "F26", 69: "F31", 87: "F37", 76: "F24", 107: "F27", 287: "F28", 90: "F29", 248: "F30", 161: "F33", 22: "F34", 55: "F38", 88: "F39"}
+# The push orgs read for L4 that are not ticket orgs (BC-DO-01 L4 runs only).
+L4_ONLY = {11: "F40", 34: "F41", 89: "F42", 94: "F43", 120: "F44", 124: "F45", 136: "F46", 168: "F47", 227: "F48", 232: "F49", 250: "F50"}
+CODES = {**PSEUDONYMS, **L4_ONLY}
 
 
 def load(name: str) -> dict:
@@ -57,6 +61,20 @@ def audit_input(org_id: int, window: dict, c: dict, read_status: str = "ok") -> 
             "sent": {"orders": c.get("orders", 0)}, "stored": c.get("stored"), "repeats_same_total": c.get("repeats", 0),
             "open": {"changed_revisions": c.get("changed", 0), "nothing_stored": c.get("nothing", 0),
                      "with_draft": c.get("with_draft", 0), "restorable_from_admin": c.get("restorable", 0)}}
+
+
+def l4_input(org_id: int, counts: dict, rows: list[dict]) -> dict:
+    """One push org's L4 read: counts plus the held rows, with order numbers replaced by pseudonyms."""
+    code = CODES[org_id]
+    held = []
+    for i, r in enumerate(rows):
+        suffix = r["n"].rsplit("-", 1)[-1] if r["n"].count("-") >= 3 else ""
+        sent = next((c["created"] for c in r.get("same_uuid", []) if c.get("is_exported")), None)
+        held.append({"number": f"{code}-O{i + 1}" + (f"-{suffix}" if suffix else ""), "submitted": r["submit"],
+                     "total": r["total"], "type": r["type"], "earlier_copy_sent": sent})
+    return {"org": code, "window": {"from": "2026-08-13", "to": "2026-11-02", "days": 81}, "read_status": "ok",
+            "export": {"push": True}, "orders": {"submitted": counts["submitted"], "exported": counts["exported"]},
+            "held": held}
 
 
 def main() -> int:
@@ -90,9 +108,17 @@ def main() -> int:
     runs.append((r6, "BC-DO-06", 164, audit_input(164, aug, {"orders": 5438, "stored": 4001, "repeats": 1169, "changed": 268, "with_draft": 268}), {"window": aug, "as_of": "2026-11-03T00:40Z"}, ["reviewed window Aug 4-12 not split per item"]))
     runs.append((r6, "BC-DO-06", 69, audit_input(69, aug, {"orders": 7270, "stored": 6525, "repeats": 518, "changed": 227, "with_draft": 227}), {"window": aug, "as_of": "2026-11-03T00:40Z"}, ["reviewed window Aug 4-12 not split per item"]))
 
+    # BC-DO-01 L4, every active push org, 13 Aug to 2 Nov (one read per org; held rows from per-order reads)
+    l4 = load("l4_push_orgs")
+    for org_id_s, counts in l4["orgs"].items():
+        org_id = int(org_id_s)
+        runs.append((r4, "BC-DO-01-L4", org_id, l4_input(org_id, counts, l4["held_rows"].get(org_id_s, [])),
+                     {"window": {"from": "2026-08-13", "to": "2026-11-02", "days": 81}, "as_of": "2026-11-03T01:00Z"},
+                     ["held rows LIMIT 20 not hit", "hold reason not stored on the order (Rollbar only): not read"]))
+
     for rule, contract, org_id, fx, inputs, gaps in runs:
         result = rule.evaluate(fx)
-        org = PSEUDONYMS[org_id]
+        org = CODES[org_id]
         facts_used = next((f for f in result.facts if f.startswith("facts used")), "")
         record = run_record(result, contract=contract, org=org, inputs=inputs, facts_used=[facts_used], facts=fx,
                             release_id=RELEASE, gaps=gaps)

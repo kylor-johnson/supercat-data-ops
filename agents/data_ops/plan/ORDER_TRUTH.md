@@ -172,11 +172,16 @@ Corrections to §1 to §3, read-only, one org per query, plus the one approved f
 4. **The storm's residual is still open.** August by order: F26 5,438 sent, 268 changed revisions received
    and never stored; F31 7,270 sent, 227. Every one still has a sent copy on the iPad and none is on Order
    Recovery (the page matches by uuid, so a revision of a stored order never shows). Support's own August
-   cases are among them: three at F26, Karen Glass's `-1` to `-5` at F31, one at F39, all still not stored on
+   cases are among them: three at F26, one rep's `-1` to `-5` at F31, one at F39, all still not stored on
    3 Nov. Whether each was a real change or a replay with a wrong total is Inferred either way.
 5. **L2 continues after the fixes fleet-wide**: by the Admin's rule, 87 submitted drafts with no order synced
    since 13 Aug in 20 orgs, 29 since October (a floor). Restorable from the Admin page; nobody is told.
-6. **L4 is rare**: 3 held orders in 3 of 16 push orgs since 13 Aug. A1 cannot see them.
+6. **L4 is rare**: 3 held orders in 3 of 16 push orgs since 13 Aug. A1 cannot see them. Read per org on
+   2 Nov (18 active push orgs; rule OT1-L4): two are Quotes ($506.00 at F38, $10,029.00 at F37) never sent to
+   an ERP that took every other Quote; the third (F34) is a $0, typeless revision of an order the ERP took in
+   2018. The two Quotes do not meet the submit path's hold rule (no older uuid copy, one day old) and were
+   created 15 ms apart in two orgs, so a batch made them, not the iPad (Inferred). The order page's Resend
+   sends nothing for a held order (Verified, code).
 7. **Builds**: at twelve orgs, 78 of 526 reps seen in 30 days are on an exposed build; 12 on builds the map
    does not know. F29 is the one org fully on 20260909. Fleet-wide, 66 of 1,949 reps are still on builds
    the replay guard affects. **No forced update is in force**: the per-org gate was cleared after the storm

@@ -20,6 +20,7 @@ folder). Claims are **Verified** (source given) or **Inferred**.
 | `audit_log_entries` has no index on `created_at`; a per-org read over more than about two months, or any fleet read, exceeds 30 s | Verified | `db/structure.sql`; F37 read timed out on a June-to-now window |
 | `to_export` is true at creation for any org with an exporter (Pull included) and false only when held | Verified | `OrderBuilder`, `Orders::Build`, `Orders::Create#hold_from_export` |
 | A rep's build is read from the latest login; a rep on several devices may run another build elsewhere | Inferred | `login_events` has `device_id`; not read per device |
+| A held order (push org, not marked for export) is not released by the order page's Resend: `export_order?` requires `to_export`; the page still says "Order queued successfully". Release is engineering's `replay` rake task | Verified | `orders_controller#resend_order`, `OrderExporting.export_order?`, `lib/tasks/replay.rake` (supercat_server `1ee67b8`) |
 | Builds 20260822 and 20260420 and the string `2024.4.1.1` appear in `login_events` and are not in the map | Verified | reads at F31, F37 |
 
 ## BC-DO-06 · Orders the rep sent that SuperCat never stored
@@ -97,7 +98,7 @@ numbers, 268 orders).
   today**, and each still has a sent copy on the iPad; the order found nowhere was never received (no audit
   entry); SERV-2467's 8 Sep order was resent on 10 Sep and stored. The three open ones are in the 268. **Reproduced
   at row level.**
-- *F31 family, support's 18 (SERV-2459):* at F31, Karen Glass's `-1` to `-4` (and a `-5`) were received 5 to 6
+- *F31 family, support's 18 (SERV-2459):* at F31, one rep's `-1` to `-4` (and a `-5`) were received 5 to 6
   Aug and none is stored; the `7114` revision likewise; both still have a sent copy. Three numbers were never
   received (no audit entry since January), so they are not server losses. At F38 all three are stored now
   (resent). At F39 the `-2` revision is still not stored. At F37, two of the nine are still not stored and

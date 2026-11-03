@@ -22,7 +22,8 @@ from pathlib import Path
 PRIVATE = Path(os.environ.get("DATAOPS_PRIVATE", "~/scratch/dataops/private")).expanduser()
 OUTCOME = {"available": ("Needs attention", "attn"), "useful_empty": ("Nothing to report", "ok"),
            "suppressed_for_capability": ("Not checked", "nc")}
-CONTRACT_TITLE = {"BC-DO-06": "Orders sent from the iPad that were never stored",
+CONTRACT_TITLE = {"BC-DO-01-L4": "Orders stored but held back from the ERP",
+                  "BC-DO-06": "Orders sent from the iPad that were never stored",
                   "BC-DO-07": "Reps on an app build that can lose an order or send one twice"}
 
 CSS = """

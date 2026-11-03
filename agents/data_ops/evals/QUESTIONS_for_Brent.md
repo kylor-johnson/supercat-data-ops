@@ -108,13 +108,18 @@ everywhere since the storm cleanup), 6 (the revision counter mismatch is by desi
 - 2. Lifting the guard fleet-wide: 66 of 1,949 reps seen in the last 30 days are on builds below 20260808
   (44 below 20260609). A decision, not a fact we can read.
 - 3. A hold reason on the order: since 13 Aug, 3 held orders in 3 of 16 push orgs. The reason lives only in
-  Rollbar, which this agent cannot read. A product decision.
+  Rollbar, which this agent cannot read. A product decision. Facts added 2026-11-02 (rule OT1-L4): two of the
+  three are Quotes created 15 ms apart in two orgs on 14 Aug, a day after they were sent, with no older copy by
+  uuid or base number, so the submit path's hold rule does not explain them (a batch did, Inferred); and the
+  order page's Resend does nothing for a held order while saying "Order queued successfully" (`export_order?`
+  requires `to_export`). Release today is the `replay` rake task. Whether Resend should release a held order, or
+  say it cannot, is a product decision.
 - 4. `audit_log_entries` has no `created_at` index. Three reads timed out at 30 s on 2026-11-02 (one org from
   June, one org from September, one from the fleet). It is the only record of what the server received. An
   index on `(parent_type, event, created_at)` or a server-side count would make the fleet-wide L3 measure
   possible; until then it is NOT CHECKED.
 - 5. Order Recovery cannot show a revision (it matches by number or uuid). On 2026-11-03 three of the
-  revisions support named at F26 on 10 Aug, Karen Glass's `-1` to `-5` at F31 and one at F39 are still not
+  revisions support named at F26 on 10 Aug, one rep's `-1` to `-5` at F31 and one at F39 are still not
   stored, each with a sent copy still on the iPad that the page hides. SERV-2459 is still To Do. A product
   decision: match on number only when the draft carries a revision suffix, or route these to a restore path.
 

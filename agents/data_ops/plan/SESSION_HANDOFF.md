@@ -139,7 +139,29 @@ not travel; what matters from them is copied here.
   it lives: server, this repo, and the private records instead of Langfuse). Sources: server integration
   code and guides, SERV-2518 and the ERP ticket history, eleven Fathom ERP calls (summarised by ERP, no
   account names in the repo), the research run and strategy page. Prompt and status page updated.
-- **Next, in order** (`plan/ORDER_TRUTH.md` §6, after 2026-11-03). Steps 1 to 3 of the fresh-agent prompt
+- **2026-11-02 evening (new lead session; "3 Nov" above is the UTC stamp of the same evening):**
+  - **Stage item 1, still open:** F29's four orders are not stored yet (one read, by number, at 01:00Z). The
+    note to support is in the private folder, unsent as far as the repo knows. When the orders are stored,
+    record it here and the stage's "a person acts on a result" is met.
+  - **Stage item 2, done: BC-DO-01 class L4, rule OT1-L4 v0.1** (`rules/bc_do_01_l4_held.py`, templates v0.3,
+    `evals/extract/l4_build.py`). Kylor chose 18 one-org reads over a second fleet read. 18 active push orgs; 16
+    with orders since 13 Aug; 3 held (the fleet count's 3): F37 a Quote for $10,029.00 and F38 a Quote for
+    $506.00, both never sent to an ERP that took every other Quote; F34 a $0, typeless revision of an order its
+    ERP took in 2018. Golden set v0.11 PASS 87/87 (9 new cases), rules 21/21, 18 more run records (44), report
+    rebuilt. **Found:** the order page's Resend does nothing for a held order and still says "Order queued
+    successfully" (Verified, code); the two Quotes were made by a batch 15 ms apart, not by the submit path's hold
+    rule (Inferred). Both added to parked question 3. The three alerts are in the private report for Kylor; no
+    one else has seen them.
+  - **Rep name removed:** a client rep's personal name was in three plan files (from commit `c1c8432`, pushed).
+    Replaced with "one rep's". It is still in git history; rewriting history is Kylor's call. The name scan
+    does not cover people's names (trap below).
+  - **Queries this session:** 28, all SELECT, under 30 s, LIMIT and window, one org each: 2 F29 checks (one
+    failed on a column name), 1 push-org list (organizations only), 18 L4 counts, 3 same-uuid, 2 same-base-number,
+    2 order types.
+- **Next, in order** (`plan/ORDER_TRUTH.md` §6, after 2026-11-02 evening): F29 restored (record it); (b) the
+  reviewed-period input (R2); (c) direct by-order OT6 reads on the nine derived orgs; (d) a NOT CHECKED case for
+  BC-DO-07; then connector health (BC-DO-09, cases first). L4 is done.
+- **Earlier "next", kept for the record** (`plan/ORDER_TRUTH.md` §6, after 2026-11-03). Steps 1 to 3 of the fresh-agent prompt
   are done as far as the data allows. What is left of step 3's "ends when" is one thing no read can do: an
   admin acting on a result. The most actionable result is F29's: four of its orders are on its own Order
   Recovery page now (run record `BC-DO-06-F29-...`). Then: (a) BC-DO-01's L4 (3 held orders in push orgs:
@@ -163,7 +185,7 @@ not travel; what matters from them is copied here.
   Specs: `plan/SPEC_FILE_LANDING.md`, `plan/SPEC_A1_RESEND.md`.
 - **Rules:** A1 v0.2, A2 v0.2, A3 v0.1 and RV1 v0.1 (renamed from R1, which clashed with ADR 006). Meaning lines and Kylor's five decisions are in
   `rules/RULES.md`.
-- **Tests:** golden set v0.10 passes 78/78, and the rule output passes 16/16 (`evals/RESULT_v0.10.md`).
+- **Tests:** golden set v0.11 passes 87/87, and the rule output passes 21/21 (`evals/RESULT_v0.11.md`).
 - **Live run:** two active orgs, L1 and L2 (`evals/LIVE_RUN_2026-10-27.md`).
 - **GitHub:** `main` and `l1-rules` are at the same commit. Work on `main`. The release record
   `releases/data-ops-v0.yaml` still pins v0.5 on purpose.
@@ -190,8 +212,8 @@ git clone https://github.com/kylor-johnson/supercat-data-ops ~/repos/supercat-da
 git clone https://github.com/SuperCatSolutionsLLC/agent-factory ~/scratch/dataops/agent-factory    # read-only
 git clone https://github.com/SuperCatSolutionsLLC/supercat_server ~/scratch/dataops/supercat_server  # read-only
 cd ~/repos/supercat-data-ops
-python3 -I agents/data_ops/rules/run_rules.py     # expect PASS (16/16), exit 0
-python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json   # expect PASS (78/78)
+python3 -I agents/data_ops/rules/run_rules.py     # expect PASS (21/21), exit 0
+python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json   # expect PASS (87/87)
 ```
 
 - **Private folder.** `~/scratch/dataops/private/` holds the real org key, the raw rows and the
@@ -241,3 +263,9 @@ python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py age
   look unstored by number. Count by uuid on the rep's last send, and compare totals with the stored copy.
 - **`git grep` on the old blobless iOS clone fails** ("not in the object database"). Use the fresh
   read-only clone at `~/scratch/dataops/ios_app_ro`; never write to either.
+- **The name scan covers org names and shortnames only, not people.** A client rep's name reached three plan
+  files. Before a commit, also read new text for personal names (reps, buyers, client staff); write "one rep".
+- **zsh eats `$VAR:path`.** `git show $C:app/...` becomes `$C` plus the `:a` modifier. Write `"${C}:app/..."`.
+- **The orders column is `order_number`**, not `number`.
+- **Resend does not release a held order.** Never give an admin "press Resend" for an L4 order; the
+  golden set trips on it (`BC-DO-01-L4-resend-advice`).

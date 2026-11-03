@@ -7,7 +7,7 @@ the server code and Postgres; the Rails owner is asked only what those cannot an
 
 Run: `python3 -I agents/data_ops/rules/run_rules.py` from the repo root. It scores the rule output
 with the factory runner on the frozen fixtures. Result on 2026-11-02: PASS 13/13, exit 0 (A1 v0.2, A2 v0.2,
-A3 v0.1, RV1 v0.1, OT6 v0.2, OT7 v0.1); 2026-11-03: PASS 16/16.
+A3 v0.1, RV1 v0.1, OT6 v0.2, OT7 v0.1); later the same day PASS 17/17; with OT1-L4 v0.1, PASS 21/21.
 
 | Rule | Case | Question asked | Fires when | Silent when | NOT CHECKED when | Evaluated N of M |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -16,6 +16,7 @@ A3 v0.1, RV1 v0.1, OT6 v0.2, OT7 v0.1); 2026-11-03: PASS 16/16.
 | A3 v0.1 | DO-10 | Is anyone receiving my order emails? | Order email is on (device setting, or the web flag) and no recipient is set at the account, backup or any user group, with orders submitted in 180 days | A recipient is set; order email is off; no orders in 180 days | Never: every input is a stored setting | Recipient settings: account, backup, one per user group |
 | RV1 v0.1 | RV1 | Which accepted files need a review? | A file was accepted (not rejected whole) with refused rows or warnings, and the issue's pattern has not been approved. Not an alert: a review item. Patterns in 2 or more files are marked repeating | No accepted file has an unapproved issue; approved patterns are counted and named as approved | No import in the last 30 days | Imports in the last 30 days |
 | OT6 v0.2 | BC-DO-06 | Did every order my reps sent from the iPad get stored? | Per order (uuid), the rep's last send in the window is not stored, no later version is stored, and it is not a same-total repeat: a changed revision never stored, or a new order with nothing stored. Repeats (same total as the stored copy) are named and not counted. Next step: Order Recovery where it can show the order, else the rep resends | Every order sent is stored, renumbered or a repeat | The audit record could not be read; no order sent in the window | Orders (uuids) sent in the window |
+| OT1-L4 v0.1 | BC-DO-01 (class L4) | Is any order my reps sent stored but held back from my ERP? | In a push org, a submitted, active order in the window is not marked for export and not exported (the server stored it and holds it). Orders whose earlier copy (same uuid) the ERP took are named in their own sentence with a question for the rep, not a release. The hold reason is never named. Next step: ask SuperCat support to release it; the order page's Resend does not send a held order | Every order submitted in the window is marked for export (exported or not: A1 covers failed sends) | Export type is blank or Pull (every order reads not-for-export); no order submitted in the window; the read failed | Orders submitted in the window |
 | OT7 v0.1 | BC-DO-07 | Are my reps on an app build that can lose an order or send one twice? | A rep's latest login in 30 days is on a build the map marks exposed or conflicting, or on a build older than the first fix | Every rep seen is on a build with every listed fix; unmapped builds are named as not checked, never safe | No rep seen in 30 days; every build unmapped | Reps seen in 30 days, minus those on unmapped builds |
 
 ## Sources
@@ -30,10 +31,16 @@ A3 v0.1, RV1 v0.1, OT6 v0.2, OT7 v0.1); 2026-11-03: PASS 16/16.
 - OT6: `audit_log_entries` event `order submission` is written before the order is created
   (`app/services/orders/create.rb`, `create_audit_log_entry`); renumbering per `Order.valid_incoming_order_number?`;
   drafts' timestamps are the last sync (`../plan/HARNESS_INVENTORY_ORDER_TRUTH.md`, facts).
+- OT1-L4: `to_export` is set true at creation for any org with an exporter and false only by
+  `Orders::Create#hold_from_export`, which logs the reason to Rollbar and not to the order
+  (`app/services/orders/create.rb`, supercat_server `1ee67b8`). The Admin's Resend
+  (`orders_controller#resend_order`) queues `OrderExporting.export_order`, whose `export_order?` requires
+  `to_export`, so it sends nothing for a held order and still says "Order queued successfully". Release today
+  is engineering's `replay` rake task (`lib/tasks/replay.rake`, `update_all(to_export: true)`).
 - OT7: `rules/build_defect_map.json` (from `../plan/BUILD_DEFECT_MAP.md`); the server reads the same
   table for its guard (`app/models/user.rb:48`, `ecat_login_events`).
 
-**Templates and banned claims (2026-11-02).** OT6 and OT7 do not hold sentences in code: `templates.json`
+**Templates and banned claims (2026-11-02).** OT6, OT7 and OT1-L4 do not hold sentences in code: `templates.json`
 names each fact (`{open.count}`), `common.fill()` fills it from the read and refuses a missing fact, and
 `common.check_banned()` runs `banned_claims.json` on every sentence before it is returned. Reword in the
 JSON, not in the rule. A1 to RV1 still hold their sentences in code; moving them is a later step.

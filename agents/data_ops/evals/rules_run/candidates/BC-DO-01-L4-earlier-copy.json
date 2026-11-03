@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Is any order my reps sent stored but held back from my ERP?",
+   "tool_facts": [
+    "rule OT1-L4 v0.1",
+    "evaluated 1236 of 1236",
+    "submitted 1236; exported 1068; held and not sent 1",
+    "held with an earlier copy sent to the ERP 1; held with no copy sent 0",
+    "facts used: ['held.count', 'held.earlier_sentence', 'held.has', 'held.is', 'held.list', 'held.next_step', 'held.noun', 'orders.submitted', 'window.from', 'window.to']"
+   ],
+   "answer": "1 order submitted between August 13 and November 2, 2026 is stored in your account but held back, and has not been sent to your ERP (evaluated 1236 of 1236 orders submitted in that period): one order with no order type for $0.00, sent on September 22, 2026. An earlier copy of the order sent on September 22, 2026 was sent to your ERP on February 15, 2018. If the rep meant to change that earlier order, ask SuperCat support to release the held copy; if not, nothing needs to happen."
+  }
+ ]
+}

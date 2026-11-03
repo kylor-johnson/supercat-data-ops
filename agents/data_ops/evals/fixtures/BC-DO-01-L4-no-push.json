@@ -1,0 +1,52 @@
+{
+  "header": {
+    "case": "BC-DO-01-L4",
+    "tables_read": {
+      "organizations": [
+        "id",
+        "export_type (push or not only; the value is never copied)"
+      ],
+      "orders": [
+        "organization_id",
+        "order_number",
+        "uuid",
+        "order_type",
+        "submit_date",
+        "created_at",
+        "total",
+        "to_export",
+        "is_exported",
+        "is_submitted",
+        "order_state",
+        "is_marked_deleted"
+      ]
+    },
+    "rule_basis": "In a push org to_export is set true at creation and false only by Orders::Create#hold_from_export (supercat_server 1ee67b8); the hold reason goes to Rollbar only, never to the order. The order page's Resend does not send a held order (OrderExporting.export_order? requires to_export).",
+    "pseudonyms": "Org ids -> F<n>; order numbers -> <org>-O<n> with the revision suffix kept.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw rows are kept privately, outside data_ops/ (private raw/live_2026-11-02/l4_push_orgs.json).",
+    "part": "no-push",
+    "org": "F26",
+    "expected": "NOT CHECKED: no push exporter, so a held order cannot be told from any other.",
+    "evaluated": "evaluated 0 of 1630 orders submitted",
+    "as_of": "2026-10-30 (ORDER_TRUTH.md §3.5)",
+    "sql": "rules/bc_do_01_l4_held.py LIVE_SQL v0.1 (orders, submitted, active, not deleted, submit_date in the window; held = stored, not marked for export and not exported; push org only), one org per query, LIMIT 20 held rows not hit",
+    "window": "orders since 2026-07-01, read 2026-10-30"
+  },
+  "org": "F26",
+  "window": {
+    "from": "2026-07-01",
+    "to": "2026-10-30",
+    "days": 121
+  },
+  "read_status": "ok",
+  "export": {
+    "push": false
+  },
+  "orders": {
+    "submitted": 1630,
+    "exported": 0,
+    "not_marked_for_export": 1593
+  },
+  "held": []
+}
