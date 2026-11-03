@@ -37,6 +37,7 @@ RULES = {
     "BC-DO-01-L4": bc_do_01_l4_held,
     "BC-DO-06": bc_do_06_sent_not_stored,
     "BC-DO-07": bc_do_07_exposed_builds,
+    "BC-DO-01-L5": a1_push_not_resent,
 }
 
 DATA_OPS = HERE.parent

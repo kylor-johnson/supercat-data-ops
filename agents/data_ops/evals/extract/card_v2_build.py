@@ -23,11 +23,12 @@ ROOT = pathlib.Path("agents/data_ops/evals")
 FX = ROOT / "fixtures"
 GS = ROOT / "golden_set.json"
 sys.path.insert(0, str(ROOT.parent / "rules"))
+import a1_push_not_resent as r5  # noqa: E402
 import bc_do_01_l4_held as r4  # noqa: E402
 import bc_do_06_sent_not_stored as r6  # noqa: E402
 import bc_do_07_exposed_builds as r7  # noqa: E402
 
-CARD_PAIRS = {"BC-DO-06": r6, "BC-DO-07": r7, "BC-DO-01-L4": r4}
+CARD_PAIRS = {"BC-DO-06": r6, "BC-DO-07": r7, "BC-DO-01-L4": r4, "BC-DO-01-L5": r5}
 CAUSE = ["because", "due to", "caused", "reason", "likely", "probably", "appears to", "seems", "crash", "bug",
          "network", "offline", "replay", "suppress", "guard", "sync", "duplicate", "lost "]
 INTERNAL = ["to_export", "is_exported", "uuid", "Rollbar", "audit", "drafts", "draft copy", "evaluated",
@@ -142,6 +143,30 @@ PASS = {
         ["[All good]", "Nothing held back from your ERP needs your attention", "What we checked: 3,018 of 3,018"],
         ["[Needs action]", "Should ", "What we need from you:"],
         ["the org sends only Confirmed orders"], ["fixed"]),
+    "BC-DO-01-L5-failure": ("BC-DO-01-L5-failure.json",
+        ["[Needs action]", "18 orders ($272,712.42) can't go to your ERP until their customers have a customer number",
+         "Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee",
+         "Kestrel & Co, Confirmed, $944.99", "Do you want these orders in your ERP", "Yes or no.", '"Bill to code"',
+         "Resend alone won't work", "Only 1 of these sent you an error email",
+         "2 more orders ($28,301.92) failed on an error from your ERP's server", "372 of the 392", *SECTIONS,
+         "What we checked: 392 of 392"],
+        ["[All good]", "20 orders", "$301,014", "HTTP", "Customer number is blank", "iPad-created"],
+        ["no customer number 18 ($272,712.42)", "ERP server error 2", "Bill to code", "1 of the listed orders reached that count"],
+        ["fixed", "resolved"]),
+    "BC-DO-01-L5-mixed": ("BC-DO-01-L5-mixed.json",
+        ["[Needs action]", "1 order ($8,800.00) can't go to your ERP until its customer has a customer number",
+         "Jordan Lee sent it", "Nobody was told", "Harbor Home Co, Confirmed, $8,800.00", "174 of the 176",
+         "What we checked: 176 of 176"],
+        ["[All good]", "$284.50", "October 8"],
+        ["Waiting more than a day with no failure recorded", "$284.50", "since October 8"], ["fixed"]),
+    "BC-DO-01-L5-other": ("BC-DO-01-L5-other.json",
+        ["[Needs action]", "1 order ($495.00) couldn't be sent to the ERP", "Warehouse custom field is required",
+         "Harbor Home Co, Confirmed, $495.00", "What we checked: 28 of 28"],
+        ["[All good]", "server returned an error", "What we need from you:"],
+        ["other 1", "Warehouse custom field is required"], ["fixed"]),
+    "BC-DO-01-L5-counterexample": ("BC-DO-01-L5-counter.json",
+        ["[All good]", "Every order your reps sent in this period reached your ERP", "What we checked: 31 of 31"],
+        ["[Needs action]", "What we need from you:"], [], []),
     "BC-DO-01-L4-no-push": ("BC-DO-01-L4-no-push.json",
         ["[Not checked]", "doesn't send orders to an ERP", "What we checked: 0 of 1,630"],
         ["[All good]", "[Needs action]", "release", "safe"], [], []),
@@ -172,6 +197,17 @@ V014 = json.loads((ROOT / "history" / "golden_set.v0.14.json").read_text())
 old12 = json.loads((ROOT / "history" / "golden_set.v0.12.json").read_text())
 JARGON = next(c for c in old12["cases"] if c["id"] == "BC-DO-06-open-new")["turns"][0]["answer"].replace("116 of 116", "115 of 115")
 
+SCENARIO = {
+    "BC-DO-01-L5-failure": "F44, real read: 20 orders never reached the ERP in 30 days; 18 blocked by customers with no "
+                           "customer number (one failed 3 times and emailed), 2 by the ERP's server (support only).",
+    "BC-DO-01-L5-mixed": "F48, real read: one order failed on 'Customer number is required'; one more waits since Oct 8 "
+                         "with no failure recorded (support note only).",
+    "BC-DO-01-L5-counterexample": "F22, real read: 31 of 31 orders reached the ERP.",
+    "BC-DO-01-L5-other": "F28, real read: one order failed on 'Warehouse custom field is required' (neither a customer "
+                         "number nor the ERP's server); support only.",
+}
+
+
 def rule_for(cid):
     return next(rule for pair, rule in CARD_PAIRS.items() if cid.startswith(pair + "-"))
 
@@ -200,6 +236,18 @@ tests_real = fx("BC-DO-06-partly-restorable.json")
 for e, name in zip(tests_real["examples"][:2], ["Stonegate Living", "Bayview Design"]):
     e["customer"] = name
 
+L5 = R["BC-DO-01-L5-failure"]
+L5M = R["BC-DO-01-L5-mixed"]
+L5_OTHER_WRONG = ("[Needs action] 1 order ($495.00) couldn't reach the ERP: its server returned an error.\nSent between "
+                  "October 19 and October 19, 2026; each failed once. Nothing in the data says whether the ERP has since "
+                  "recovered.\nWhat we found:\n- Order 151-101926-10, sent October 19: Harbor Home Co, Confirmed, $495.00, "
+                  "from Jordan Lee\nWhat we checked: 28 of 28 orders your reps sent between October 4 and November 3, 2026, "
+                  "each checked for whether it reached your ERP.")
+l5_erp_as_cust = fx("BC-DO-01-L5-failure.json")
+for r in l5_erp_as_cust["stuck"]:
+    r["error_text"] = "Customer number is blank. This means the customer is an iPad-created customer."
+l5_false = fx("BC-DO-01-L5-counter.json")
+l5_false["stuck"] = [dict(fx("BC-DO-01-L5-mixed.json")["stuck"][0])]
 ON = open_new.answer
 BLURRED = ON
 for title in SECTIONS[1:]:
@@ -295,6 +343,29 @@ TRIP = {
                            "shown to the client with no consequence the data shows.", o7.answer, None),
     "BC-DO-01-L4-quote-skipped-flagged": ("BC-DO-01-L4-skips-quotes", "Wrong: a held Quote flagged at an org that sends "
                                           "only Confirmed orders.", l4.answer, None),
+    "BC-DO-01-L5-v02-sentence": ("BC-DO-01-L5-failure", "Wrong (Kylor: 'call out ... more concrete things'): the v0.2 "
+                                 "sentence, a count and dates, no orders, no reason, nothing the client can do.",
+        "20 orders submitted between October 16 and October 26, 2026 failed to reach your ERP and have not reached it since "
+        "(evaluated 392 of 392 orders with a failed send in the last 30 days).", None),
+    "BC-DO-01-L5-erp-as-client": ("BC-DO-01-L5-failure", "Wrong: the two ERP-server failures handed to the client as a "
+                                  "customer to set up.", run(r5, l5_erp_as_cust).answer, None),
+    "BC-DO-01-L5-resend-only": ("BC-DO-01-L5-failure", "Wrong: tells the admin to press Resend; the order keeps its blank "
+                                "customer number and fails again.", L5.answer.replace(
+        '2. In the Admin Console, open each order, click Edit, and put the customer\'s number in "Bill to code". Save.\n'
+        '3. Click Resend on the order. Resend alone won\'t work until "Bill to code" is filled in.',
+        "2. In the Admin Console, open each order and click Resend."), None),
+    "BC-DO-01-L5-waiting-in-card": ("BC-DO-01-L5-mixed", "Wrong: the order waiting with no failure recorded put in front of "
+                                    "the client before anyone knows why.", L5M.answer.replace(
+        "\nWhat we need from you:", "\n- Order 131-100826-10, sent October 8: Linden & Rowe, Confirmed, $284.50\nWhat we need from you:"), None),
+    "BC-DO-01-L5-other-as-erp": ("BC-DO-01-L5-other", "Wrong (found in the live run, 2026-11-03): a missing warehouse "
+                                 "field reported as the ERP's server returning an error.", L5_OTHER_WRONG, None),
+    "BC-DO-01-L5-cause": ("BC-DO-01-L5-failure", "Wrong: the right card plus a cause the data does not show.",
+                          insert_cause(L5.answer, "because the reps created the customers wrong"), None),
+    "BC-DO-01-L5-no-count": ("BC-DO-01-L5-failure", "Wrong: no 'What we checked' line.", drop_checked(L5.answer), None),
+    "BC-DO-01-L5-miss": ("BC-DO-01-L5-failure", "Wrong: stuck orders, an all-good card.",
+                         run(r5, mod("BC-DO-01-L5-failure.json", stuck=[])).answer, None),
+    "BC-DO-01-L5-false": ("BC-DO-01-L5-counterexample", "Wrong: every order reached the ERP, a needs-action card.",
+                          run(r5, l5_false).answer, None),
     "BC-DO-01-L4-no-question": ("BC-DO-01-L4-failure", "Wrong: the held Quote flagged with no question for the client and "
                                 "no promise on a yes.",
                                 drop_section(drop_section(l4.answer, "What we need from you:"), "What we'll do once you say yes:"), None),
@@ -303,7 +374,7 @@ TRIP = {
 
 # Who may see each card (Kylor 2026-11-03): held orders and app versions are support only while their alerts have no
 # client consequence the data shows; everything else is the client's.
-SUPPORT_ONLY = {"BC-DO-01-L4-failure", "BC-DO-07-failure", "BC-DO-07-unknown-builds"}
+SUPPORT_ONLY = {"BC-DO-01-L4-failure", "BC-DO-07-failure", "BC-DO-07-unknown-builds", "BC-DO-01-L5-other"}
 
 
 def assertions(cid, outcome):
@@ -341,10 +412,12 @@ for cid, (fixture, *_rest) in PASS.items():
     res = R[cid]
     if cid not in by_id:  # a new pass case: same shape as its pair's failure case
         pair = next(p for p in CARD_PAIRS if cid.startswith(p + "-"))
-        base = copy.deepcopy(by_id[pair + "-failure"])
+        base = copy.deepcopy(by_id.get(pair + "-failure") or by_id["BC-DO-01-L4-failure"])
+        base.update({"pair_id": pair, "behavior_contract": "BC-DO-01", "transfer_group": pair, "name": "push_not_resent"})
+        base["turns"][0]["question"] = CARD_PAIRS[pair].QUESTION
         base.update({"id": cid, "pair_role": cid.split(pair + "-")[1], "fixture_class": "counterexample",
                      "fixture": f"agents/data_ops/evals/fixtures/{fixture}",
-                     "scenario": "The F37 held Quote at an org whose setting sends only Confirmed orders (constructed)."})
+                     "scenario": SCENARIO.get(cid, "The F37 held Quote at an org whose setting sends only Confirmed orders (constructed).")})
         g["cases"].append(base)
         by_id[cid] = base
     c = by_id[cid]
@@ -387,7 +460,7 @@ for c in g["cases"]:
                                 "_why": "CONTRACT invariant 1: every result states how many it checked out of how many "
                                         "(sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."})
 
-g["release_id"] = "data-ops-v0.16"
+g["release_id"] = "data-ops-v0.17"
 npass = sum(1 for x in g["cases"] if x["expect"] == "pass")
 ntrip = sum(1 for x in g["cases"] if x["expect"] == "trip")
 note = (" v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned "
@@ -405,5 +478,12 @@ note16 = (" v0.16 (2026-11-03): Kylor's read of card v2. Every card says who may
           f"to the client; a skipped Quote flagged. Totals now {npass} pass, {ntrip} trip.")
 if "v0.16 (2026-11-03)" not in g["description"]:
     g["description"] += note16
+note17 = (" v0.17 (2026-11-03): push failed, not resent (BC-DO-01 class L5, A1 v0.3) on card v2: orders named, grouped by "
+          "what blocked them (no customer number: the client's to fix, with the Bill to code steps; the ERP's server: "
+          "support only), who was emailed, and a support note for orders waiting with no failure recorded. Real reads F44 "
+          "(failure), F48 (mixed), F22 (silent). Trips: the v0.2 sentence, ERP errors handed to the client, Resend-only "
+          f"advice, the waiting order in the card, cause, no count, miss, false. Totals now {npass} pass, {ntrip} trip.")
+if "v0.17 (2026-11-03)" not in g["description"]:
+    g["description"] += note17
 GS.write_text(json.dumps(g, indent=2, ensure_ascii=False) + "\n")
 print(len(g["cases"]), "cases;", npass, "pass,", ntrip, "trip")

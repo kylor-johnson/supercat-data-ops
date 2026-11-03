@@ -1,0 +1,287 @@
+{
+  "header": {
+    "tables_read": {
+      "orders": [
+        "organization_id",
+        "order_number",
+        "order_type",
+        "total",
+        "created_at",
+        "num_failures",
+        "export_errors",
+        "to_export",
+        "is_exported",
+        "is_submitted",
+        "order_state",
+        "bill_to_company_name",
+        "customer_num",
+        "rep_first_name",
+        "rep_last_name"
+      ],
+      "organizations": [
+        "id",
+        "export_type (push or not; value not copied)",
+        "skip_nonconfirmed_orders",
+        "properties -> error_email_recipients (count only)"
+      ]
+    },
+    "sql": "rules/a1_push_not_resent.py ROWS_SQL v0.3 and a per-org count read (submitted, exported, waiting with and without a recorded failure, type states), one org per query, 2026-11-03",
+    "window": "orders.created_at in [now()-30d, now()]",
+    "pseudonyms": "Reps, customers and order numbers are neutral stand-ins (evals/extract/a1_v3_fixtures.py); totals, types, dates, try counts and error texts are real.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Private raw/live_2026-11-03/connectors_2026-11-03.json.",
+    "as_of": "2026-11-03 (DB clock)",
+    "case": "BC-DO-01-L5",
+    "part": "failure",
+    "org": "F44",
+    "expected": "ALERT (client): 18 orders, $272,712.42, never sent: no customer number (customers set up on the iPad), Oct 16 to 21; 1 of them failed 3 times (error email sent), 17 once. 2 more ($28,301.92) failed on the ERP's server: support note only. 372 of 392 reached the ERP.",
+    "evaluated": "392 of 392 orders sent"
+  },
+  "org": {
+    "code": "X3",
+    "push": true,
+    "skip_nonconfirmed": false,
+    "error_recipients": 3
+  },
+  "window": {
+    "from": "2026-10-04",
+    "to": "2026-11-03",
+    "days": 30
+  },
+  "read_status": "ok",
+  "orders": {
+    "submitted": 392,
+    "exported": 372
+  },
+  "types_taken": [
+    "Confirmed",
+    "Container",
+    "HFC",
+    "Hold Future",
+    "Quote",
+    "Quote (rep approval)"
+  ],
+  "stuck": [
+    {
+      "number": "481-101626-10",
+      "type": "Quote",
+      "total": 15710.68,
+      "created": "2026-10-16",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Harbor Home Co",
+      "rep_name": "Jordan Lee",
+      "has_customer_number": false
+    },
+    {
+      "number": "482-101626-11",
+      "type": "Quote",
+      "total": 10405.0,
+      "created": "2026-10-16",
+      "num_failures": 1,
+      "error_text": "HTTP error: non-2xx status code sending request to the ERP's order service",
+      "customer": "Maple Street Gallery",
+      "rep_name": "Sam Ortiz",
+      "has_customer_number": true
+    },
+    {
+      "number": "481-101626-12",
+      "type": "Quote",
+      "total": 6610.0,
+      "created": "2026-10-16",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Northfield & Co",
+      "rep_name": "Jordan Lee",
+      "has_customer_number": false
+    },
+    {
+      "number": "482-101726-13",
+      "type": "Quote",
+      "total": 17804.0,
+      "created": "2026-10-17",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Cedar Lane Interiors",
+      "rep_name": "Sam Ortiz",
+      "has_customer_number": false
+    },
+    {
+      "number": "483-101726-14",
+      "type": "Quote (rep approval)",
+      "total": 78800.88,
+      "created": "2026-10-17",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Brightline Supply",
+      "rep_name": "Casey Morgan",
+      "has_customer_number": false
+    },
+    {
+      "number": "484-101726-15-1",
+      "type": "Quote",
+      "total": 13929.0,
+      "created": "2026-10-17",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Willow Creek Homes",
+      "rep_name": "Riley Chen",
+      "has_customer_number": false
+    },
+    {
+      "number": "485-101726-16",
+      "type": "Quote",
+      "total": 8377.89,
+      "created": "2026-10-17",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Stonegate Living",
+      "rep_name": "Avery Brooks",
+      "has_customer_number": false
+    },
+    {
+      "number": "486-101726-17-1",
+      "type": "Quote",
+      "total": 9501.0,
+      "created": "2026-10-17",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Bayview Design",
+      "rep_name": "Drew Patel",
+      "has_customer_number": false
+    },
+    {
+      "number": "486-101726-18",
+      "type": "Quote",
+      "total": 1209.0,
+      "created": "2026-10-17",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Oakridge Studio",
+      "rep_name": "Drew Patel",
+      "has_customer_number": false
+    },
+    {
+      "number": "485-101726-19",
+      "type": "Quote",
+      "total": 1692.0,
+      "created": "2026-10-17",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Fairhaven House",
+      "rep_name": "Avery Brooks",
+      "has_customer_number": false
+    },
+    {
+      "number": "481-101726-20",
+      "type": "Quote",
+      "total": 15152.0,
+      "created": "2026-10-17",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Linden & Rowe",
+      "rep_name": "Jordan Lee",
+      "has_customer_number": false
+    },
+    {
+      "number": "482-101826-21",
+      "type": "Quote",
+      "total": 1931.0,
+      "created": "2026-10-18",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Pinecrest Interiors",
+      "rep_name": "Sam Ortiz",
+      "has_customer_number": false
+    },
+    {
+      "number": "485-101826-22",
+      "type": "Quote",
+      "total": 37476.0,
+      "created": "2026-10-18",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Silverleaf Design",
+      "rep_name": "Avery Brooks",
+      "has_customer_number": false
+    },
+    {
+      "number": "485-102026-23",
+      "type": "Quote",
+      "total": 42821.99,
+      "created": "2026-10-20",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Juniper Hall",
+      "rep_name": "Avery Brooks",
+      "has_customer_number": false
+    },
+    {
+      "number": "484-102026-24",
+      "type": "Quote",
+      "total": 17474.0,
+      "created": "2026-10-20",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Marlow Living",
+      "rep_name": "Riley Chen",
+      "has_customer_number": false
+    },
+    {
+      "number": "484-102026-25",
+      "type": "Quote",
+      "total": 887.99,
+      "created": "2026-10-20",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Marlow Living",
+      "rep_name": "Riley Chen",
+      "has_customer_number": false
+    },
+    {
+      "number": "483-102026-26",
+      "type": "Quote",
+      "total": 1440.0,
+      "created": "2026-10-20",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Ashford Rooms",
+      "rep_name": "Casey Morgan",
+      "has_customer_number": false
+    },
+    {
+      "number": "484-102126-27",
+      "type": "Confirmed",
+      "total": 944.99,
+      "created": "2026-10-21",
+      "num_failures": 3,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer. | HTTP error: non-2xx status code sending request to the ERP's order service",
+      "customer": "Kestrel & Co",
+      "rep_name": "Riley Chen",
+      "has_customer_number": false
+    },
+    {
+      "number": "487-102126-28",
+      "type": "Quote",
+      "total": 950.0,
+      "created": "2026-10-21",
+      "num_failures": 1,
+      "error_text": "Customer number is blank. This means the customer is an iPad-created customer.",
+      "customer": "Elm Court Design",
+      "rep_name": "Morgan Hale",
+      "has_customer_number": false
+    },
+    {
+      "number": "488-102626-29",
+      "type": "Quote",
+      "total": 17896.92,
+      "created": "2026-10-26",
+      "num_failures": 1,
+      "error_text": "HTTP error: non-2xx status code sending request to the ERP's order service",
+      "customer": "Wren Interiors",
+      "rep_name": "Taylor Quinn",
+      "has_customer_number": true
+    }
+  ],
+  "waiting_no_failure": []
+}

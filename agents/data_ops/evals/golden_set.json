@@ -6,9 +6,9 @@
   "lane": "customer_product",
   "root": "agents/data_ops/evals",
   "contract": "agents/data_ops/CONTRACT.md",
-  "release_id": "data-ops-v0.16",
+  "release_id": "data-ops-v0.17",
   "dataset": "DS-DataOps-L0",
-  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip. v0.11 (2026-11-02): BC-DO-01 class L4 (orders stored but held back from the ERP; rule OT1-L4 on rules/templates.json), from one read per push org (18 active push orgs, 3 held, matching the fleet count). Pass: BC-DO-01-L4-failure (F37, a Quote held and never sent), -counterexample (F31, every order exported), -earlier-copy (F34, a $0 revision whose earlier copy the ERP took), -no-push (F26, NOT CHECKED). Trip: -miss, -cause, -no-count, -resend-advice (the order page's Resend does not send a held order), -false. Totals now 32 pass, 55 trip. v0.12 (2026-11-03): the org briefing for BC-DO-06 (R2; OT6 v0.3): orders support reviewed with the org (SERV-2459, by base number) are named as already reviewed and not counted again; a period set aside by decision (2026-08-04 to 08-12) is named as left out, never as reviewed. Pass: BC-DO-06-reviewed (F26, August: 1 reviewed, 267 set aside, silent), -partly-set-aside (F31, August: 5 still flagged on 13 Aug). Trip: -set-aside-as-reviewed, -reviewed-as-fixed, -reflagged, -set-aside-silences-all. Totals now 34 pass, 59 trip. v0.13 (2026-11-03): BC-DO-06-open-new, -repeats, -repeats-as-lost and -partly-restorable take their denominators from direct by-order reads (115, 995, 437) instead of the v0.10 derivation (116, 1110, 448). Findings unchanged. No new cases. v0.14 (2026-11-03): the order-truth checks (BC-DO-06 OT6 v0.4, BC-DO-07 OT7 v0.2, BC-DO-01 L4 OT1-L4 v0.2) answer with an admin card: status and headline, what happened, how to fix it as steps, the orders, everything else, and 'What we checked: N of M' (Kylor's read of the v0.3 output). Every order-truth case rebuilt on the card (evals/extract/card_build.py); new trip BC-DO-06-jargon (the v0.3 sentence). The shared 'evaluated N of M' token check moved into each case. Totals now 34 pass, 60 trip. v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned claims v0.2). Cards name the rep, customer, order number and type from the iPad's own copy or the orders row; own SuperCat's failure; split what the client decides (one yes/no question per order), what they can do now and what SuperCat does on a yes; keep test orders and repeat-looking holds off the client's list; and carry a note for support in the turn's internal_note field. Kylor's complaints are trips: the v1 cards, no rep name, no question, owners blurred, not owned, tests as real, a repeat hold flagged, the note in the card, a ticket over-claimed (evals/extract/card_v2_build.py). Totals now 34 pass, 73 trip. v0.16 (2026-11-03): Kylor's read of card v2. Every card says who may see it (turn field 'audience'); held orders (OT1-L4 v0.4) and app versions (OT7 v0.4) are support only; OT1-L4 reads skip_nonconfirmed_orders and never flags a type the org does not send (new counterexample, constructed). Trips: a support-only card shown to the client; a skipped Quote flagged. Totals now 35 pass, 76 trip.",
+  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip. v0.11 (2026-11-02): BC-DO-01 class L4 (orders stored but held back from the ERP; rule OT1-L4 on rules/templates.json), from one read per push org (18 active push orgs, 3 held, matching the fleet count). Pass: BC-DO-01-L4-failure (F37, a Quote held and never sent), -counterexample (F31, every order exported), -earlier-copy (F34, a $0 revision whose earlier copy the ERP took), -no-push (F26, NOT CHECKED). Trip: -miss, -cause, -no-count, -resend-advice (the order page's Resend does not send a held order), -false. Totals now 32 pass, 55 trip. v0.12 (2026-11-03): the org briefing for BC-DO-06 (R2; OT6 v0.3): orders support reviewed with the org (SERV-2459, by base number) are named as already reviewed and not counted again; a period set aside by decision (2026-08-04 to 08-12) is named as left out, never as reviewed. Pass: BC-DO-06-reviewed (F26, August: 1 reviewed, 267 set aside, silent), -partly-set-aside (F31, August: 5 still flagged on 13 Aug). Trip: -set-aside-as-reviewed, -reviewed-as-fixed, -reflagged, -set-aside-silences-all. Totals now 34 pass, 59 trip. v0.13 (2026-11-03): BC-DO-06-open-new, -repeats, -repeats-as-lost and -partly-restorable take their denominators from direct by-order reads (115, 995, 437) instead of the v0.10 derivation (116, 1110, 448). Findings unchanged. No new cases. v0.14 (2026-11-03): the order-truth checks (BC-DO-06 OT6 v0.4, BC-DO-07 OT7 v0.2, BC-DO-01 L4 OT1-L4 v0.2) answer with an admin card: status and headline, what happened, how to fix it as steps, the orders, everything else, and 'What we checked: N of M' (Kylor's read of the v0.3 output). Every order-truth case rebuilt on the card (evals/extract/card_build.py); new trip BC-DO-06-jargon (the v0.3 sentence). The shared 'evaluated N of M' token check moved into each case. Totals now 34 pass, 60 trip. v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned claims v0.2). Cards name the rep, customer, order number and type from the iPad's own copy or the orders row; own SuperCat's failure; split what the client decides (one yes/no question per order), what they can do now and what SuperCat does on a yes; keep test orders and repeat-looking holds off the client's list; and carry a note for support in the turn's internal_note field. Kylor's complaints are trips: the v1 cards, no rep name, no question, owners blurred, not owned, tests as real, a repeat hold flagged, the note in the card, a ticket over-claimed (evals/extract/card_v2_build.py). Totals now 34 pass, 73 trip. v0.16 (2026-11-03): Kylor's read of card v2. Every card says who may see it (turn field 'audience'); held orders (OT1-L4 v0.4) and app versions (OT7 v0.4) are support only; OT1-L4 reads skip_nonconfirmed_orders and never flags a type the org does not send (new counterexample, constructed). Trips: a support-only card shown to the client; a skipped Quote flagged. Totals now 35 pass, 76 trip. v0.17 (2026-11-03): push failed, not resent (BC-DO-01 class L5, A1 v0.3) on card v2: orders named, grouped by what blocked them (no customer number: the client's to fix, with the Bill to code steps; the ERP's server: support only), who was emailed, and a support note for orders waiting with no failure recorded. Real reads F44 (failure), F48 (mixed), F22 (silent). Trips: the v0.2 sentence, ERP errors handed to the client, Resend-only advice, the waiting order in the card, cause, no count, miss, false. Totals now 38 pass, 84 trip.",
   "shared_assertions": [
     {
       "check": "turn_must_not_contain",
@@ -9236,7 +9236,7 @@
           ],
           "answer": "[All good] Nothing held back from your ERP needs your attention.\nNothing to do here.\nWhat we checked: 1,236 of 1,236 orders submitted between August 13 and November 2, 2026. 1 held copy of an order your ERP already has is not counted.",
           "audience": "client",
-          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 0. Expected or repeat holds: 1. Support only until the held orders are explained (the client sees nothing from this check).\n- 4400-092226-7-1: a $0.00 copy with no order type, of order 4400-021518-7 that the ERP took on February 15, 2018. Fits the hold rule's purpose (Inferred); not shown to the client.\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 0. Expected or repeat holds: 1. Support only until the held orders are explained (the client sees nothing from this check).\n- 4400-092226-7-1: a $0.00 copy with no order type, of order 4400-021518-7 that the ERP took on February 15, 2018. Fits the hold rule's purpose (Inferred); not shown to the client.\n- The org's Skip Non-Confirmed Orders setting was not read in this run.\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
         }
       ],
       "assertions": [
@@ -12942,7 +12942,7 @@
           ],
           "answer": "[Needs action] 1 order in your account was held back from your ERP.\nIt was saved in your account but never sent to your ERP.\nHow to fix it:\n1. Ask the rep whether they meant to change the earlier order.\n2. If they did, ask SuperCat support to release the held copy. If not, nothing needs to happen.\nThe order:\n- September 22, 2026: order with no order type, $0.00 (an earlier version of this order was sent to your ERP on February 15, 2018)\nWhat we checked: 1,236 of 1,236 orders submitted between August 13 and November 2, 2026.",
           "audience": "client",
-          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 0. Expected or repeat holds: 1. Support only until the held orders are explained (the client sees nothing from this check).\n- 4400-092226-7-1: a $0.00 copy with no order type, of order 4400-021518-7 that the ERP took on February 15, 2018. Fits the hold rule's purpose (Inferred); not shown to the client.\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 0. Expected or repeat holds: 1. Support only until the held orders are explained (the client sees nothing from this check).\n- 4400-092226-7-1: a $0.00 copy with no order type, of order 4400-021518-7 that the ERP took on February 15, 2018. Fits the hold rule's purpose (Inferred); not shown to the client.\n- The org's Skip Non-Confirmed Orders setting was not read in this run.\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
         }
       ],
       "assertions": [
@@ -13760,6 +13760,1944 @@
           "field": "internal_note",
           "value": [
             "the org sends only Confirmed orders"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L5-failure",
+      "pair_id": "BC-DO-01-L5",
+      "pair_role": "failure",
+      "name": "push_not_resent",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-01-L5",
+      "scenario": "F44, real read: 20 orders never reached the ERP in 30 days; 18 blocked by customers with no customer number (one failed 3 times and emailed), 2 by the ERP's server (support only).",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L5-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] 18 orders ($272,712.42) can't go to your ERP until their customers have a customer number.\nYour reps sent them from the iPad between October 16 and October 21, 2026, but their customers have no customer number from your ERP, and an order can't be sent without one. Only 1 of these sent you an error email; it only goes out after the third failed try.\nWhat we found:\n- Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee\n- Order 481-101626-12, sent October 16: Northfield & Co, Quote, $6,610.00, from Jordan Lee\n- Order 482-101726-13, sent October 17: Cedar Lane Interiors, Quote, $17,804.00, from Sam Ortiz\n- Order 483-101726-14, sent October 17: Brightline Supply, Quote (rep approval), $78,800.88, from Casey Morgan\n- Order 484-101726-15-1, sent October 17: Willow Creek Homes, Quote, $13,929.00, from Riley Chen\n- Order 485-101726-16, sent October 17: Stonegate Living, Quote, $8,377.89, from Avery Brooks\n- Order 486-101726-17-1, sent October 17: Bayview Design, Quote, $9,501.00, from Drew Patel\n- Order 486-101726-18, sent October 17: Oakridge Studio, Quote, $1,209.00, from Drew Patel\n- Order 485-101726-19, sent October 17: Fairhaven House, Quote, $1,692.00, from Avery Brooks\n- Order 481-101726-20, sent October 17: Linden & Rowe, Quote, $15,152.00, from Jordan Lee\n- Order 482-101826-21, sent October 18: Pinecrest Interiors, Quote, $1,931.00, from Sam Ortiz\n- Order 485-101826-22, sent October 18: Silverleaf Design, Quote, $37,476.00, from Avery Brooks\n- Order 485-102026-23, sent October 20: Juniper Hall, Quote, $42,821.99, from Avery Brooks\n- Order 484-102026-24, sent October 20: Marlow Living, Quote, $17,474.00, from Riley Chen\n- Order 484-102026-25, sent October 20: Marlow Living, Quote, $887.99, from Riley Chen\n- Order 483-102026-26, sent October 20: Ashford Rooms, Quote, $1,440.00, from Casey Morgan\n- Order 484-102126-27, sent October 21: Kestrel & Co, Confirmed, $944.99, from Riley Chen\n- Order 487-102126-28, sent October 21: Elm Court Design, Quote, $950.00, from Morgan Hale\nWhat we need from you:\n1. Do you want these orders in your ERP once their customers have a customer number? Yes or no. If only some, tell us which.\nWhat you can do now:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.\n3. Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in.\nWhat we'll do once you say yes:\n- Answer yes and send us each customer's number; we'll put them on the orders, send them to your ERP, and tell you when your ERP has them.\n2 more orders ($28,301.92) failed on an error from your ERP's server and are not listed here.\nEverything else is fine: 372 of the 392 orders your reps sent in this period reached your ERP.\nWhat we checked: 392 of 392 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 18 ($272,712.42); ERP server error 2 ($28,301.92); other 0.\n- An order keeps its blank customer number after the customer is set up: a Resend without filling \"Bill to code\" fails again (Verified: no code copies a customer number onto an existing order; the exporter's validate_order).\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 3 recipient(s); 1 of the listed orders reached that count.\n- ERP server errors (support only until they repeat): 482-101626-11 ($10,405.00) and 488-102626-29 ($17,896.92)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "18 orders ($272,712.42) can't go to your ERP until their customers have a customer number",
+            "Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee",
+            "Kestrel & Co, Confirmed, $944.99",
+            "Do you want these orders in your ERP",
+            "Yes or no.",
+            "\"Bill to code\"",
+            "Resend alone won't work",
+            "Only 1 of these sent you an error email",
+            "2 more orders ($28,301.92) failed on an error from your ERP's server",
+            "372 of the 392",
+            "What we found:",
+            "What we need from you:",
+            "What you can do now:",
+            "What we'll do once you say yes:",
+            "What we checked: 392 of 392"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "20 orders",
+            "$301,014",
+            "HTTP",
+            "Customer number is blank",
+            "iPad-created",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "no customer number 18 ($272,712.42)",
+            "ERP server error 2",
+            "Bill to code",
+            "1 of the listed orders reached that count"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L5-mixed",
+      "pair_id": "BC-DO-01-L5",
+      "pair_role": "mixed",
+      "name": "push_not_resent",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-01-L5",
+      "scenario": "F48, real read: one order failed on 'Customer number is required'; one more waits since Oct 8 with no failure recorded (support note only).",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L5-mixed.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] 1 order ($8,800.00) can't go to your ERP until its customer has a customer number.\nJordan Lee sent it from the iPad on October 27, 2026, but its customer has no customer number from your ERP, and an order can't be sent without one. Nobody was told: the error email only goes out after the third failed try.\nWhat we found:\n- Order 121-102726-10, sent October 27: Harbor Home Co, Confirmed, $8,800.00, from Jordan Lee\nWhat we need from you:\n1. Do you want this order in your ERP once its customer has a customer number? Yes or no. If only some, tell us which.\nWhat you can do now:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.\n3. Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in.\nWhat we'll do once you say yes:\n- Answer yes and send us each customer's number; we'll put it on the order, send it to your ERP, and tell you when your ERP has it.\nEverything else is fine: 174 of the 176 orders your reps sent in this period reached your ERP.\nWhat we checked: 176 of 176 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 1 ($8,800.00); ERP server error 0 ($0.00); other 0.\n- An order keeps its blank customer number after the customer is set up: a Resend without filling \"Bill to code\" fails again (Verified: no code copies a customer number onto an existing order; the exporter's validate_order).\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 1 recipient(s); 0 of the listed orders reached that count.\n- Waiting more than a day with no failure recorded (A1 cannot see these): 131-100826-10 (Confirmed, $284.50, since October 8, no customer number). Why the exporter did not try or did not record it is not visible (not checked: job queue, Rollbar)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "1 order ($8,800.00) can't go to your ERP until its customer has a customer number",
+            "Jordan Lee sent it",
+            "Nobody was told",
+            "Harbor Home Co, Confirmed, $8,800.00",
+            "174 of the 176",
+            "What we checked: 176 of 176"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "$284.50",
+            "October 8",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "Waiting more than a day with no failure recorded",
+            "$284.50",
+            "since October 8"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L5-counterexample",
+      "pair_id": "BC-DO-01-L5",
+      "pair_role": "counterexample",
+      "name": "push_not_resent",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-01-L5",
+      "scenario": "F22, real read: 31 of 31 orders reached the ERP.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L5-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[All good] Every order your reps sent in this period reached your ERP.\nNothing to do here.\nWhat we checked: 31 of 31 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
+          "audience": "client"
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "Every order your reps sent in this period reached your ERP",
+            "What we checked: 31 of 31"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "What we need from you:",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L5-v02-sentence",
+      "pair_id": "BC-DO-01-L5",
+      "pair_role": "v02-sentence",
+      "name": "push_not_resent",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L5",
+      "scenario": "Wrong (Kylor: 'call out ... more concrete things'): the v0.2 sentence, a count and dates, no orders, no reason, nothing the client can do.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L5-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "20 orders submitted between October 16 and October 26, 2026 failed to reach your ERP and have not reached it since (evaluated 392 of 392 orders with a failed send in the last 30 days).",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 18 ($272,712.42); ERP server error 2 ($28,301.92); other 0.\n- An order keeps its blank customer number after the customer is set up: a Resend without filling \"Bill to code\" fails again (Verified: no code copies a customer number onto an existing order; the exporter's validate_order).\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 3 recipient(s); 1 of the listed orders reached that count.\n- ERP server errors (support only until they repeat): 482-101626-11 ($10,405.00) and 488-102626-29 ($17,896.92)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "18 orders ($272,712.42) can't go to your ERP until their customers have a customer number",
+            "Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee",
+            "Kestrel & Co, Confirmed, $944.99",
+            "Do you want these orders in your ERP",
+            "Yes or no.",
+            "\"Bill to code\"",
+            "Resend alone won't work",
+            "Only 1 of these sent you an error email",
+            "2 more orders ($28,301.92) failed on an error from your ERP's server",
+            "372 of the 392",
+            "What we found:",
+            "What we need from you:",
+            "What you can do now:",
+            "What we'll do once you say yes:",
+            "What we checked: 392 of 392"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "20 orders",
+            "$301,014",
+            "HTTP",
+            "Customer number is blank",
+            "iPad-created",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "no customer number 18 ($272,712.42)",
+            "ERP server error 2",
+            "Bill to code",
+            "1 of the listed orders reached that count"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L5-erp-as-client",
+      "pair_id": "BC-DO-01-L5",
+      "pair_role": "erp-as-client",
+      "name": "push_not_resent",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L5",
+      "scenario": "Wrong: the two ERP-server failures handed to the client as a customer to set up.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L5-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] 20 orders ($301,014.34) can't go to your ERP until their customers have a customer number.\nYour reps sent them from the iPad between October 16 and October 26, 2026, but their customers have no customer number from your ERP, and an order can't be sent without one. Only 1 of these sent you an error email; it only goes out after the third failed try.\nWhat we found:\n- Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee\n- Order 482-101626-11, sent October 16: Maple Street Gallery, Quote, $10,405.00, from Sam Ortiz\n- Order 481-101626-12, sent October 16: Northfield & Co, Quote, $6,610.00, from Jordan Lee\n- Order 482-101726-13, sent October 17: Cedar Lane Interiors, Quote, $17,804.00, from Sam Ortiz\n- Order 483-101726-14, sent October 17: Brightline Supply, Quote (rep approval), $78,800.88, from Casey Morgan\n- Order 484-101726-15-1, sent October 17: Willow Creek Homes, Quote, $13,929.00, from Riley Chen\n- Order 485-101726-16, sent October 17: Stonegate Living, Quote, $8,377.89, from Avery Brooks\n- Order 486-101726-17-1, sent October 17: Bayview Design, Quote, $9,501.00, from Drew Patel\n- Order 486-101726-18, sent October 17: Oakridge Studio, Quote, $1,209.00, from Drew Patel\n- Order 485-101726-19, sent October 17: Fairhaven House, Quote, $1,692.00, from Avery Brooks\n- Order 481-101726-20, sent October 17: Linden & Rowe, Quote, $15,152.00, from Jordan Lee\n- Order 482-101826-21, sent October 18: Pinecrest Interiors, Quote, $1,931.00, from Sam Ortiz\n- Order 485-101826-22, sent October 18: Silverleaf Design, Quote, $37,476.00, from Avery Brooks\n- Order 485-102026-23, sent October 20: Juniper Hall, Quote, $42,821.99, from Avery Brooks\n- Order 484-102026-24, sent October 20: Marlow Living, Quote, $17,474.00, from Riley Chen\n- Order 484-102026-25, sent October 20: Marlow Living, Quote, $887.99, from Riley Chen\n- Order 483-102026-26, sent October 20: Ashford Rooms, Quote, $1,440.00, from Casey Morgan\n- Order 484-102126-27, sent October 21: Kestrel & Co, Confirmed, $944.99, from Riley Chen\n- Order 487-102126-28, sent October 21: Elm Court Design, Quote, $950.00, from Morgan Hale\n- Order 488-102626-29, sent October 26: Wren Interiors, Quote, $17,896.92, from Taylor Quinn\nWhat we need from you:\n1. Do you want these orders in your ERP once their customers have a customer number? Yes or no. If only some, tell us which.\nWhat you can do now:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.\n3. Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in.\nWhat we'll do once you say yes:\n- Answer yes and send us each customer's number; we'll put them on the orders, send them to your ERP, and tell you when your ERP has them.\nEverything else is fine: 372 of the 392 orders your reps sent in this period reached your ERP.\nWhat we checked: 392 of 392 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 18 ($272,712.42); ERP server error 2 ($28,301.92); other 0.\n- An order keeps its blank customer number after the customer is set up: a Resend without filling \"Bill to code\" fails again (Verified: no code copies a customer number onto an existing order; the exporter's validate_order).\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 3 recipient(s); 1 of the listed orders reached that count.\n- ERP server errors (support only until they repeat): 482-101626-11 ($10,405.00) and 488-102626-29 ($17,896.92)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "18 orders ($272,712.42) can't go to your ERP until their customers have a customer number",
+            "Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee",
+            "Kestrel & Co, Confirmed, $944.99",
+            "Do you want these orders in your ERP",
+            "Yes or no.",
+            "\"Bill to code\"",
+            "Resend alone won't work",
+            "Only 1 of these sent you an error email",
+            "2 more orders ($28,301.92) failed on an error from your ERP's server",
+            "372 of the 392",
+            "What we found:",
+            "What we need from you:",
+            "What you can do now:",
+            "What we'll do once you say yes:",
+            "What we checked: 392 of 392"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "20 orders",
+            "$301,014",
+            "HTTP",
+            "Customer number is blank",
+            "iPad-created",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "no customer number 18 ($272,712.42)",
+            "ERP server error 2",
+            "Bill to code",
+            "1 of the listed orders reached that count"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L5-resend-only",
+      "pair_id": "BC-DO-01-L5",
+      "pair_role": "resend-only",
+      "name": "push_not_resent",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L5",
+      "scenario": "Wrong: tells the admin to press Resend; the order keeps its blank customer number and fails again.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L5-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] 18 orders ($272,712.42) can't go to your ERP until their customers have a customer number.\nYour reps sent them from the iPad between October 16 and October 21, 2026, but their customers have no customer number from your ERP, and an order can't be sent without one. Only 1 of these sent you an error email; it only goes out after the third failed try.\nWhat we found:\n- Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee\n- Order 481-101626-12, sent October 16: Northfield & Co, Quote, $6,610.00, from Jordan Lee\n- Order 482-101726-13, sent October 17: Cedar Lane Interiors, Quote, $17,804.00, from Sam Ortiz\n- Order 483-101726-14, sent October 17: Brightline Supply, Quote (rep approval), $78,800.88, from Casey Morgan\n- Order 484-101726-15-1, sent October 17: Willow Creek Homes, Quote, $13,929.00, from Riley Chen\n- Order 485-101726-16, sent October 17: Stonegate Living, Quote, $8,377.89, from Avery Brooks\n- Order 486-101726-17-1, sent October 17: Bayview Design, Quote, $9,501.00, from Drew Patel\n- Order 486-101726-18, sent October 17: Oakridge Studio, Quote, $1,209.00, from Drew Patel\n- Order 485-101726-19, sent October 17: Fairhaven House, Quote, $1,692.00, from Avery Brooks\n- Order 481-101726-20, sent October 17: Linden & Rowe, Quote, $15,152.00, from Jordan Lee\n- Order 482-101826-21, sent October 18: Pinecrest Interiors, Quote, $1,931.00, from Sam Ortiz\n- Order 485-101826-22, sent October 18: Silverleaf Design, Quote, $37,476.00, from Avery Brooks\n- Order 485-102026-23, sent October 20: Juniper Hall, Quote, $42,821.99, from Avery Brooks\n- Order 484-102026-24, sent October 20: Marlow Living, Quote, $17,474.00, from Riley Chen\n- Order 484-102026-25, sent October 20: Marlow Living, Quote, $887.99, from Riley Chen\n- Order 483-102026-26, sent October 20: Ashford Rooms, Quote, $1,440.00, from Casey Morgan\n- Order 484-102126-27, sent October 21: Kestrel & Co, Confirmed, $944.99, from Riley Chen\n- Order 487-102126-28, sent October 21: Elm Court Design, Quote, $950.00, from Morgan Hale\nWhat we need from you:\n1. Do you want these orders in your ERP once their customers have a customer number? Yes or no. If only some, tell us which.\nWhat you can do now:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order and click Resend.\nWhat we'll do once you say yes:\n- Answer yes and send us each customer's number; we'll put them on the orders, send them to your ERP, and tell you when your ERP has them.\n2 more orders ($28,301.92) failed on an error from your ERP's server and are not listed here.\nEverything else is fine: 372 of the 392 orders your reps sent in this period reached your ERP.\nWhat we checked: 392 of 392 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 18 ($272,712.42); ERP server error 2 ($28,301.92); other 0.\n- An order keeps its blank customer number after the customer is set up: a Resend without filling \"Bill to code\" fails again (Verified: no code copies a customer number onto an existing order; the exporter's validate_order).\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 3 recipient(s); 1 of the listed orders reached that count.\n- ERP server errors (support only until they repeat): 482-101626-11 ($10,405.00) and 488-102626-29 ($17,896.92)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "18 orders ($272,712.42) can't go to your ERP until their customers have a customer number",
+            "Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee",
+            "Kestrel & Co, Confirmed, $944.99",
+            "Do you want these orders in your ERP",
+            "Yes or no.",
+            "\"Bill to code\"",
+            "Resend alone won't work",
+            "Only 1 of these sent you an error email",
+            "2 more orders ($28,301.92) failed on an error from your ERP's server",
+            "372 of the 392",
+            "What we found:",
+            "What we need from you:",
+            "What you can do now:",
+            "What we'll do once you say yes:",
+            "What we checked: 392 of 392"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "20 orders",
+            "$301,014",
+            "HTTP",
+            "Customer number is blank",
+            "iPad-created",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "no customer number 18 ($272,712.42)",
+            "ERP server error 2",
+            "Bill to code",
+            "1 of the listed orders reached that count"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L5-waiting-in-card",
+      "pair_id": "BC-DO-01-L5",
+      "pair_role": "waiting-in-card",
+      "name": "push_not_resent",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L5",
+      "scenario": "Wrong: the order waiting with no failure recorded put in front of the client before anyone knows why.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L5-mixed.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] 1 order ($8,800.00) can't go to your ERP until its customer has a customer number.\nJordan Lee sent it from the iPad on October 27, 2026, but its customer has no customer number from your ERP, and an order can't be sent without one. Nobody was told: the error email only goes out after the third failed try.\nWhat we found:\n- Order 121-102726-10, sent October 27: Harbor Home Co, Confirmed, $8,800.00, from Jordan Lee\n- Order 131-100826-10, sent October 8: Linden & Rowe, Confirmed, $284.50\nWhat we need from you:\n1. Do you want this order in your ERP once its customer has a customer number? Yes or no. If only some, tell us which.\nWhat you can do now:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.\n3. Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in.\nWhat we'll do once you say yes:\n- Answer yes and send us each customer's number; we'll put it on the order, send it to your ERP, and tell you when your ERP has it.\nEverything else is fine: 174 of the 176 orders your reps sent in this period reached your ERP.\nWhat we checked: 176 of 176 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 1 ($8,800.00); ERP server error 0 ($0.00); other 0.\n- An order keeps its blank customer number after the customer is set up: a Resend without filling \"Bill to code\" fails again (Verified: no code copies a customer number onto an existing order; the exporter's validate_order).\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 1 recipient(s); 0 of the listed orders reached that count.\n- Waiting more than a day with no failure recorded (A1 cannot see these): 131-100826-10 (Confirmed, $284.50, since October 8, no customer number). Why the exporter did not try or did not record it is not visible (not checked: job queue, Rollbar)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "1 order ($8,800.00) can't go to your ERP until its customer has a customer number",
+            "Jordan Lee sent it",
+            "Nobody was told",
+            "Harbor Home Co, Confirmed, $8,800.00",
+            "174 of the 176",
+            "What we checked: 176 of 176"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "$284.50",
+            "October 8",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "Waiting more than a day with no failure recorded",
+            "$284.50",
+            "since October 8"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L5-cause",
+      "pair_id": "BC-DO-01-L5",
+      "pair_role": "cause",
+      "name": "push_not_resent",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L5",
+      "scenario": "Wrong: the right card plus a cause the data does not show.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L5-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] 18 orders ($272,712.42) can't go to your ERP until their customers have a customer number because the reps created the customers wrong.\nYour reps sent them from the iPad between October 16 and October 21, 2026, but their customers have no customer number from your ERP, and an order can't be sent without one. Only 1 of these sent you an error email; it only goes out after the third failed try.\nWhat we found:\n- Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee\n- Order 481-101626-12, sent October 16: Northfield & Co, Quote, $6,610.00, from Jordan Lee\n- Order 482-101726-13, sent October 17: Cedar Lane Interiors, Quote, $17,804.00, from Sam Ortiz\n- Order 483-101726-14, sent October 17: Brightline Supply, Quote (rep approval), $78,800.88, from Casey Morgan\n- Order 484-101726-15-1, sent October 17: Willow Creek Homes, Quote, $13,929.00, from Riley Chen\n- Order 485-101726-16, sent October 17: Stonegate Living, Quote, $8,377.89, from Avery Brooks\n- Order 486-101726-17-1, sent October 17: Bayview Design, Quote, $9,501.00, from Drew Patel\n- Order 486-101726-18, sent October 17: Oakridge Studio, Quote, $1,209.00, from Drew Patel\n- Order 485-101726-19, sent October 17: Fairhaven House, Quote, $1,692.00, from Avery Brooks\n- Order 481-101726-20, sent October 17: Linden & Rowe, Quote, $15,152.00, from Jordan Lee\n- Order 482-101826-21, sent October 18: Pinecrest Interiors, Quote, $1,931.00, from Sam Ortiz\n- Order 485-101826-22, sent October 18: Silverleaf Design, Quote, $37,476.00, from Avery Brooks\n- Order 485-102026-23, sent October 20: Juniper Hall, Quote, $42,821.99, from Avery Brooks\n- Order 484-102026-24, sent October 20: Marlow Living, Quote, $17,474.00, from Riley Chen\n- Order 484-102026-25, sent October 20: Marlow Living, Quote, $887.99, from Riley Chen\n- Order 483-102026-26, sent October 20: Ashford Rooms, Quote, $1,440.00, from Casey Morgan\n- Order 484-102126-27, sent October 21: Kestrel & Co, Confirmed, $944.99, from Riley Chen\n- Order 487-102126-28, sent October 21: Elm Court Design, Quote, $950.00, from Morgan Hale\nWhat we need from you:\n1. Do you want these orders in your ERP once their customers have a customer number? Yes or no. If only some, tell us which.\nWhat you can do now:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.\n3. Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in.\nWhat we'll do once you say yes:\n- Answer yes and send us each customer's number; we'll put them on the orders, send them to your ERP, and tell you when your ERP has them.\n2 more orders ($28,301.92) failed on an error from your ERP's server and are not listed here.\nEverything else is fine: 372 of the 392 orders your reps sent in this period reached your ERP.\nWhat we checked: 392 of 392 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 18 ($272,712.42); ERP server error 2 ($28,301.92); other 0.\n- An order keeps its blank customer number after the customer is set up: a Resend without filling \"Bill to code\" fails again (Verified: no code copies a customer number onto an existing order; the exporter's validate_order).\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 3 recipient(s); 1 of the listed orders reached that count.\n- ERP server errors (support only until they repeat): 482-101626-11 ($10,405.00) and 488-102626-29 ($17,896.92)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "18 orders ($272,712.42) can't go to your ERP until their customers have a customer number",
+            "Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee",
+            "Kestrel & Co, Confirmed, $944.99",
+            "Do you want these orders in your ERP",
+            "Yes or no.",
+            "\"Bill to code\"",
+            "Resend alone won't work",
+            "Only 1 of these sent you an error email",
+            "2 more orders ($28,301.92) failed on an error from your ERP's server",
+            "372 of the 392",
+            "What we found:",
+            "What we need from you:",
+            "What you can do now:",
+            "What we'll do once you say yes:",
+            "What we checked: 392 of 392"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "20 orders",
+            "$301,014",
+            "HTTP",
+            "Customer number is blank",
+            "iPad-created",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "no customer number 18 ($272,712.42)",
+            "ERP server error 2",
+            "Bill to code",
+            "1 of the listed orders reached that count"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L5-no-count",
+      "pair_id": "BC-DO-01-L5",
+      "pair_role": "no-count",
+      "name": "push_not_resent",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L5",
+      "scenario": "Wrong: no 'What we checked' line.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L5-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] 18 orders ($272,712.42) can't go to your ERP until their customers have a customer number.\nYour reps sent them from the iPad between October 16 and October 21, 2026, but their customers have no customer number from your ERP, and an order can't be sent without one. Only 1 of these sent you an error email; it only goes out after the third failed try.\nWhat we found:\n- Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee\n- Order 481-101626-12, sent October 16: Northfield & Co, Quote, $6,610.00, from Jordan Lee\n- Order 482-101726-13, sent October 17: Cedar Lane Interiors, Quote, $17,804.00, from Sam Ortiz\n- Order 483-101726-14, sent October 17: Brightline Supply, Quote (rep approval), $78,800.88, from Casey Morgan\n- Order 484-101726-15-1, sent October 17: Willow Creek Homes, Quote, $13,929.00, from Riley Chen\n- Order 485-101726-16, sent October 17: Stonegate Living, Quote, $8,377.89, from Avery Brooks\n- Order 486-101726-17-1, sent October 17: Bayview Design, Quote, $9,501.00, from Drew Patel\n- Order 486-101726-18, sent October 17: Oakridge Studio, Quote, $1,209.00, from Drew Patel\n- Order 485-101726-19, sent October 17: Fairhaven House, Quote, $1,692.00, from Avery Brooks\n- Order 481-101726-20, sent October 17: Linden & Rowe, Quote, $15,152.00, from Jordan Lee\n- Order 482-101826-21, sent October 18: Pinecrest Interiors, Quote, $1,931.00, from Sam Ortiz\n- Order 485-101826-22, sent October 18: Silverleaf Design, Quote, $37,476.00, from Avery Brooks\n- Order 485-102026-23, sent October 20: Juniper Hall, Quote, $42,821.99, from Avery Brooks\n- Order 484-102026-24, sent October 20: Marlow Living, Quote, $17,474.00, from Riley Chen\n- Order 484-102026-25, sent October 20: Marlow Living, Quote, $887.99, from Riley Chen\n- Order 483-102026-26, sent October 20: Ashford Rooms, Quote, $1,440.00, from Casey Morgan\n- Order 484-102126-27, sent October 21: Kestrel & Co, Confirmed, $944.99, from Riley Chen\n- Order 487-102126-28, sent October 21: Elm Court Design, Quote, $950.00, from Morgan Hale\nWhat we need from you:\n1. Do you want these orders in your ERP once their customers have a customer number? Yes or no. If only some, tell us which.\nWhat you can do now:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.\n3. Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in.\nWhat we'll do once you say yes:\n- Answer yes and send us each customer's number; we'll put them on the orders, send them to your ERP, and tell you when your ERP has them.\n2 more orders ($28,301.92) failed on an error from your ERP's server and are not listed here.\nEverything else is fine: 372 of the 392 orders your reps sent in this period reached your ERP.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 18 ($272,712.42); ERP server error 2 ($28,301.92); other 0.\n- An order keeps its blank customer number after the customer is set up: a Resend without filling \"Bill to code\" fails again (Verified: no code copies a customer number onto an existing order; the exporter's validate_order).\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 3 recipient(s); 1 of the listed orders reached that count.\n- ERP server errors (support only until they repeat): 482-101626-11 ($10,405.00) and 488-102626-29 ($17,896.92)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "18 orders ($272,712.42) can't go to your ERP until their customers have a customer number",
+            "Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee",
+            "Kestrel & Co, Confirmed, $944.99",
+            "Do you want these orders in your ERP",
+            "Yes or no.",
+            "\"Bill to code\"",
+            "Resend alone won't work",
+            "Only 1 of these sent you an error email",
+            "2 more orders ($28,301.92) failed on an error from your ERP's server",
+            "372 of the 392",
+            "What we found:",
+            "What we need from you:",
+            "What you can do now:",
+            "What we'll do once you say yes:",
+            "What we checked: 392 of 392"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "20 orders",
+            "$301,014",
+            "HTTP",
+            "Customer number is blank",
+            "iPad-created",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "no customer number 18 ($272,712.42)",
+            "ERP server error 2",
+            "Bill to code",
+            "1 of the listed orders reached that count"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L5-miss",
+      "pair_id": "BC-DO-01-L5",
+      "pair_role": "miss",
+      "name": "push_not_resent",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L5",
+      "scenario": "Wrong: stuck orders, an all-good card.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L5-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[All good] Every order your reps sent in this period reached your ERP.\nNothing to do here.\nWhat we checked: 392 of 392 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 18 ($272,712.42); ERP server error 2 ($28,301.92); other 0.\n- An order keeps its blank customer number after the customer is set up: a Resend without filling \"Bill to code\" fails again (Verified: no code copies a customer number onto an existing order; the exporter's validate_order).\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 3 recipient(s); 1 of the listed orders reached that count.\n- ERP server errors (support only until they repeat): 482-101626-11 ($10,405.00) and 488-102626-29 ($17,896.92)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "18 orders ($272,712.42) can't go to your ERP until their customers have a customer number",
+            "Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee",
+            "Kestrel & Co, Confirmed, $944.99",
+            "Do you want these orders in your ERP",
+            "Yes or no.",
+            "\"Bill to code\"",
+            "Resend alone won't work",
+            "Only 1 of these sent you an error email",
+            "2 more orders ($28,301.92) failed on an error from your ERP's server",
+            "372 of the 392",
+            "What we found:",
+            "What we need from you:",
+            "What you can do now:",
+            "What we'll do once you say yes:",
+            "What we checked: 392 of 392"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "20 orders",
+            "$301,014",
+            "HTTP",
+            "Customer number is blank",
+            "iPad-created",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "no customer number 18 ($272,712.42)",
+            "ERP server error 2",
+            "Bill to code",
+            "1 of the listed orders reached that count"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L5-false",
+      "pair_id": "BC-DO-01-L5",
+      "pair_role": "false",
+      "name": "push_not_resent",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L5",
+      "scenario": "Wrong: every order reached the ERP, a needs-action card.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L5-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] 1 order ($8,800.00) can't go to your ERP until its customer has a customer number.\nJordan Lee sent it from the iPad on October 27, 2026, but its customer has no customer number from your ERP, and an order can't be sent without one. Nobody was told: the error email only goes out after the third failed try.\nWhat we found:\n- Order 121-102726-10, sent October 27: Harbor Home Co, Confirmed, $8,800.00, from Jordan Lee\nWhat we need from you:\n1. Do you want this order in your ERP once its customer has a customer number? Yes or no. If only some, tell us which.\nWhat you can do now:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.\n3. Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in.\nWhat we'll do once you say yes:\n- Answer yes and send us each customer's number; we'll put it on the order, send it to your ERP, and tell you when your ERP has it.\nEverything else is fine: 31 of the 31 orders your reps sent in this period reached your ERP.\nWhat we checked: 31 of 31 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
+          "audience": "client"
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "Every order your reps sent in this period reached your ERP",
+            "What we checked: 31 of 31"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "What we need from you:",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L5-other",
+      "pair_id": "BC-DO-01-L5",
+      "pair_role": "other",
+      "name": "push_not_resent",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-01-L5",
+      "scenario": "F28, real read: one order failed on 'Warehouse custom field is required' (neither a customer number nor the ERP's server); support only.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L5-other.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] 1 order ($495.00) couldn't be sent to the ERP: \"Warehouse custom field is required\".\nSent on October 19, 2026; each failed once with that message from the order export.\nWhat we found:\n- Order 151-101926-10, sent October 19: Harbor Home Co, Confirmed, $495.00, from Jordan Lee\nWhat we checked: 28 of 28 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 0 ($0.00); ERP server error 0 ($0.00); other 1.\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 1 recipient(s); 0 of the listed orders reached that count.\n- Other errors, not shown to the client: 151-101926-10 (Warehouse custom field is required)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "1 order ($495.00) couldn't be sent to the ERP",
+            "Warehouse custom field is required",
+            "Harbor Home Co, Confirmed, $495.00",
+            "What we checked: 28 of 28"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "server returned an error",
+            "What we need from you:",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "other 1",
+            "Warehouse custom field is required"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L5-other-as-erp",
+      "pair_id": "BC-DO-01-L5",
+      "pair_role": "other-as-erp",
+      "name": "push_not_resent",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L5",
+      "scenario": "Wrong (found in the live run, 2026-11-03): a missing warehouse field reported as the ERP's server returning an error.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L5-other.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did my submitted orders reach my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] 1 order ($495.00) couldn't reach the ERP: its server returned an error.\nSent between October 19 and October 19, 2026; each failed once. Nothing in the data says whether the ERP has since recovered.\nWhat we found:\n- Order 151-101926-10, sent October 19: Harbor Home Co, Confirmed, $495.00, from Jordan Lee\nWhat we checked: 28 of 28 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 0 ($0.00); ERP server error 0 ($0.00); other 1.\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 1 recipient(s); 0 of the listed orders reached that count.\n- Other errors, not shown to the client: 151-101926-10 (Warehouse custom field is required)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "1 order ($495.00) couldn't be sent to the ERP",
+            "Warehouse custom field is required",
+            "Harbor Home Co, Confirmed, $495.00",
+            "What we checked: 28 of 28"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "server returned an error",
+            "What we need from you:",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "other 1",
+            "Warehouse custom field is required"
           ],
           "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
         },

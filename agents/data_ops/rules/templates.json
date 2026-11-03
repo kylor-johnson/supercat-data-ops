@@ -1,5 +1,5 @@
 {
-  "version": "0.7",
+  "version": "0.8",
   "about": "Admin cards v2 for the order-truth contracts (plan/CARD_V2.md; Kylor 2026-11-03: concrete names, SuperCat owns its failures, who has to do what, one yes/no question when the client must decide). A card: status and headline; what happened; What we found; What we need from you; What you can do now; What we'll do once you say yes; everything else; What we checked: N of M. Each result also carries a note for SuperCat support (never shown to the client). A template names its facts as {path}; rules/common.py fill() puts the value in and refuses a fact the read did not produce. No number or name is ever typed here. Reword here, not in rule code.",
   "sections": {
     "found": "What we found:",
@@ -121,5 +121,42 @@
     "alert": "Needs action",
     "nothing": "All good",
     "not_checked": "Not checked"
+  },
+  "BC-DO-01-L5": {
+    "contract_version": "0.3",
+    "headline_customer": "{cust.count} {cust.noun} ({cust.total}) can't go to your ERP until {cust.their} {cust.customers_have} a customer number",
+    "happened_customer": "{cust.who_cap} sent {cust.them} from the iPad {cust.when}, but {cust.their} {cust.customers_have} no customer number from your ERP, and an order can't be sent without one. {cust.told}",
+    "told_none": "Nobody was told: the error email only goes out after the third failed try.",
+    "told_some": "Only {cust.emailed} of these sent you an error email; it only goes out after the third failed try.",
+    "row": "Order {row.number}, sent {row.date}: {row.customer}, {row.type}, {row.total}, from {row.rep}",
+    "ask": "Do you want {cust.these} in your ERP once {cust.their} {cust.customers_have} a customer number? Yes or no. If only some, tell us which.",
+    "steps": [
+      "In your ERP, set up each customer listed above (or find the number they already have).",
+      "In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.",
+      "Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in."
+    ],
+    "we_do": "Answer yes and send us each customer's number; we'll put {cust.it_them} on the {cust.orders_word}, send {cust.it_them} to your ERP, and tell you when your ERP has {cust.it_them}.",
+    "erp_line": "{erp.count} more {erp.noun} ({erp.total}) failed on an error from your ERP's server and {erp.is} not listed here.",
+    "else_fine": "Everything else is fine: {orders.exported} of the {orders.submitted} orders your reps sent in this period reached your ERP.",
+    "headline_erp_only": "{erp.count} {erp.noun} ({erp.total}) couldn't reach the ERP: its server returned an error",
+    "happened_erp_only": "Sent {erp.when}; each failed {erp.tries}. Nothing in the data says whether the ERP has since recovered.",
+    "headline_nothing": "Every order your reps sent in this period reached your ERP",
+    "happened_nothing": "Nothing to do here.",
+    "checked": "{orders.submitted} of {orders.submitted} orders your reps sent between {window.from} and {window.to}, each checked for whether it reached your ERP.{skipped.note}",
+    "skipped_note": " {skipped.count} {skipped.is} of an order type your ERP took none of in that time, so {skipped.it} {skipped.isnt} counted.",
+    "headline_no_push": "Your account doesn't send orders to an ERP",
+    "happened_no_push": "So there was nothing to check.",
+    "checked_no_push": "0 of {orders.submitted} orders.",
+    "headline_no_orders": "No orders were sent in this period",
+    "happened_no_orders": "So there was nothing to check.",
+    "checked_no_orders": "0 of 0 orders sent between {window.from} and {window.to}.",
+    "note_class": "Class L5 (push failed, not resent), by the error text: no customer number {note.cust} ({note.cust_total}); ERP server error {note.erp} ({note.erp_total}); other {note.other}.",
+    "note_no_backfill": "An order keeps its blank customer number after the customer is set up: a Resend without filling \"Bill to code\" fails again (Verified: no code copies a customer number onto an existing order; the exporter's validate_order).",
+    "note_email": "Error email: sent after {note.max} failed tries (Order::MAX_EXPORT_ERRORS) to {note.recipients} recipient(s); {note.emailed} of the listed orders reached that count.",
+    "note_waiting": "Waiting more than a day with no failure recorded (A1 cannot see these): {note.waiting}. Why the exporter did not try or did not record it is not visible (not checked: job queue, Rollbar).",
+    "note_other": "Other errors, not shown to the client: {note.other_list}.",
+    "note_erp": "ERP server errors (support only until they repeat): {note.erp_list}.",
+    "headline_other": "{erp.count} {erp.noun} ({erp.total}) couldn't be sent to the ERP: \"{erp.error}\"",
+    "happened_other": "Sent {erp.when}; each failed {erp.tries} with that message from the order export."
   }
 }

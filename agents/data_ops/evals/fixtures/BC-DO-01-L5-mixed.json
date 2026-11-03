@@ -1,0 +1,84 @@
+{
+  "header": {
+    "tables_read": {
+      "orders": [
+        "organization_id",
+        "order_number",
+        "order_type",
+        "total",
+        "created_at",
+        "num_failures",
+        "export_errors",
+        "to_export",
+        "is_exported",
+        "is_submitted",
+        "order_state",
+        "bill_to_company_name",
+        "customer_num",
+        "rep_first_name",
+        "rep_last_name"
+      ],
+      "organizations": [
+        "id",
+        "export_type (push or not; value not copied)",
+        "skip_nonconfirmed_orders",
+        "properties -> error_email_recipients (count only)"
+      ]
+    },
+    "sql": "rules/a1_push_not_resent.py ROWS_SQL v0.3 and a per-org count read (submitted, exported, waiting with and without a recorded failure, type states), one org per query, 2026-11-03",
+    "window": "orders.created_at in [now()-30d, now()]",
+    "pseudonyms": "Reps, customers and order numbers are neutral stand-ins (evals/extract/a1_v3_fixtures.py); totals, types, dates, try counts and error texts are real.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Private raw/live_2026-11-03/connectors_2026-11-03.json.",
+    "as_of": "2026-11-03 (DB clock)",
+    "case": "BC-DO-01-L5",
+    "part": "mixed",
+    "org": "F48",
+    "expected": "ALERT (client): 1 Confirmed order, $8,800.00, failed once on 'Customer number is required'. Support note: 1 more ($284.50, since Oct 8, no customer number) waits with no failure recorded. 174 of 176 reached the ERP.",
+    "evaluated": "176 of 176 orders sent"
+  },
+  "org": {
+    "code": "QuickBooks",
+    "push": true,
+    "skip_nonconfirmed": false,
+    "error_recipients": 1
+  },
+  "window": {
+    "from": "2026-10-04",
+    "to": "2026-11-03",
+    "days": 30
+  },
+  "read_status": "ok",
+  "orders": {
+    "submitted": 176,
+    "exported": 174
+  },
+  "types_taken": [
+    "Confirmed"
+  ],
+  "stuck": [
+    {
+      "number": "121-102726-10",
+      "type": "Confirmed",
+      "total": 8800.0,
+      "created": "2026-10-27",
+      "num_failures": 1,
+      "error_text": "Customer number is required",
+      "customer": "Harbor Home Co",
+      "rep_name": "Jordan Lee",
+      "has_customer_number": false
+    }
+  ],
+  "waiting_no_failure": [
+    {
+      "number": "131-100826-10",
+      "type": "Confirmed",
+      "total": 284.5,
+      "created": "2026-10-08",
+      "num_failures": 0,
+      "customer": "Harbor Home Co",
+      "rep_name": "Jordan Lee",
+      "has_customer_number": false
+    }
+  ]
+}

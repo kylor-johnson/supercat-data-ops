@@ -21,6 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
+import a1_push_not_resent as r5  # noqa: E402
 import bc_do_01_l4_held as r4  # noqa: E402
 import bc_do_06_sent_not_stored as r6  # noqa: E402
 import bc_do_07_exposed_builds as r7  # noqa: E402
@@ -181,6 +182,29 @@ def main() -> int:
         runs.append((r4, "BC-DO-01-L4", org_id, l4_input(org_id, counts, l4["held_rows"].get(org_id_s, [])),
                      {"window": {"from": "2026-08-13", "to": "2026-11-02", "days": 81}, "as_of": "2026-11-03T01:00Z"},
                      ["held rows LIMIT 20 not hit", "hold reason not stored on the order (Rollbar only): not read"]))
+
+    # BC-DO-01 L5 (A1 v0.3), the four connector orgs read 2026-11-03 (private connectors_2026-11-03.json)
+    conn = load_v2("connectors_2026-11-03")
+    codes5 = {287: "F28", 227: "F48", 120: "F44", 302: "F22"}
+    for org_id, code in codes5.items():
+        o = (conn.get("orgs") or {}).get(str(org_id))
+        if not o:
+            continue
+        rows = [r for r in o.get("stuck", []) if r.get("num_failures")]
+        waiting = [r for r in o.get("stuck", []) if not r.get("num_failures")]
+        conv = lambda r: {"number": r["number"], "type": r["type"], "total": r["total"], "created": r["created"],  # noqa: E731
+                          "num_failures": r.get("num_failures", 0), "error_text": r.get("error_text") or r.get("error"),
+                          "customer": r.get("customer"), "rep_name": r.get("rep"),
+                          "has_customer_number": r.get("customer_num") is not None if "customer_num" in r else None}
+        CODES.setdefault(org_id, code)
+        fx5 = {"org": {"code": code, "push": True, "skip_nonconfirmed": False,
+                       **({"error_recipients": o["error_recipients"]} if "error_recipients" in o else {})},
+               "window": {"from": "2026-10-04", "to": "2026-11-03", "days": 30}, "read_status": "ok",
+               "orders": {"submitted": o["orders_30d"]["submitted"], "exported": o["orders_30d"]["exported"]},
+               "types_taken": o.get("types_taken") or [], "stuck": [conv(r) for r in rows],
+               "waiting_no_failure": [conv(r) for r in waiting]}
+        runs.append((r5, "BC-DO-01-L5", org_id, fx5, {"window": fx5["window"], "as_of": "2026-11-03T20:00Z"},
+                     ["orders by created_at, 30 days", "skip_nonconfirmed read for these orgs: false"]))
 
     for rule, contract, org_id, fx, inputs, gaps in runs:
         result = rule.evaluate(fx)

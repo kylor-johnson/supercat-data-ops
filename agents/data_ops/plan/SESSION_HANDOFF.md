@@ -6,8 +6,8 @@ not travel; what matters from them is copied here.
 
 ## Current state (2026-11-03, card v2 session; read this first, the log below is history)
 
-**Tests:** golden set v0.16 PASS 111/111 (35 pass, 76 trip), also on agent-factory `origin/main`'s newer runner with
-`--require-complete`; rule output PASS 24/24; name scan clean on changed files and on every tracked file. Release record
+**Tests:** golden set v0.17 PASS 124/124 (39 pass, 85 trip), also on agent-factory `origin/main`'s newer runner with
+`--require-complete`; rule output PASS 28/28; name scan clean on changed files and on every tracked file. Release record
 regenerated (`releases/data-ops-v0.yaml`; pins supercat_server `1ee67b8`, agent-factory `b1be64d`, supercat-4.0
 `db8affc`; the four server commits since `1ee67b8` are a freight calculator and touch nothing this agent reads). Last
 result record: `evals/RESULT_v0.15.md`.
@@ -16,7 +16,7 @@ result record: `evals/RESULT_v0.15.md`.
 
 | Check | Rule | What it answers | State |
 |---|---|---|---|
-| BC-DO-01 L5 | A1 v0.2 | Order push to the ERP failed and was not resent | Sentence in code; fixtures, cases |
+| BC-DO-01 L5 | A1 v0.3 | Order push to the ERP failed and was not resent | **Card v2** by error class (no customer number: client; ERP server or other: support; waiting with no failure: support note); 4 connector orgs run live |
 | BC-DO-01 L4 | OT1-L4 v0.3 | Order saved but held back from the ERP (push orgs only) | **Card v2**; only real-looking holds reach the client; 18 push orgs; 18 run records |
 | BC-DO-02 | A2 v0.2 | A data file rejected whole, no clean file within 24 h | Sentence in code |
 | BC-DO-03 | RV1 v0.1 | Accepted files with refused rows or warnings (review item) | Sentence in code |
@@ -80,7 +80,8 @@ and client-facing lists are not started. End state of flag-and-fix: `NORTH_STAR_
    timestamp. Reads (F28 X1, F48 QuickBooks, F44 X3, F22 NetSuite): **F44 has 20 orders ($301,014) that never reached
    its ERP since Oct 16, 18 of them ($272,712) blocked by customers created on the iPad**; F48 has one order waiting
    since Oct 8 with no failure recorded (A1's blind spot); F28's catalog feed missed Oct 1 and 2 (a real pair for
-   "the feed stopped"). **Next build: A1 v0.3 on card v2 with error classes** (pair F44 failure / F22 silent / F48).
+   "the feed stopped"). **A1 v0.3 built** (`evals/RESULT_v0.17.md`). Kylor: support is not told about F44 (2026-11-03).
+   Next: **the feed stopped** (pair from F28's Oct 1 to 2 gap), then F44's Sep 12 to 14 fatal runs for A2.
 4. Then pictures (BC-DO-05), "the feed stopped" and inbound email, owners and gates, phase 2 onboarding, the fix loop
    once writes are decided, a customer surface when a design partner is chosen. Move A1 to RV1 to card v2 when each is
    next touched. Candidate theme: Bill-To/Ship-To/territory attribution (not placed by Kylor).
@@ -349,7 +350,7 @@ git clone https://github.com/SuperCatSolutionsLLC/agent-factory ~/scratch/dataop
 git clone https://github.com/SuperCatSolutionsLLC/supercat_server ~/scratch/dataops/supercat_server  # read-only
 cd ~/repos/supercat-data-ops
 python3 -I agents/data_ops/rules/run_rules.py     # expect PASS (23/23), exit 0
-python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json   # expect PASS (111/111)
+python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json   # expect PASS (124/124)
 ```
 
 - **Private folder.** `~/scratch/dataops/private/` holds the real org key, the raw rows and the
