@@ -12,6 +12,7 @@ and some sources are private. Read this at the start of every session, after the
 | `plan/DATA_HEALTH_POV.md` | **The plan**: what the agent is (the Data Health Monitor), the order of work, Kylor's open decisions |
 | `plan/REVIEW_PROMPT.md` | How a fresh reviewer session stamps a worker session's output |
 | `plan/BEHAVIOR_CONTRACTS.md` | One contract per check (BC-DO-xx): situation, judgment, forbidden, cases |
+| `FOUNDATION.md` | Where this agent sits in the strategy of record (Operations, Wave 2) and the agent factory (layer, lane, topology, ADR 006 harness); what it shares with Felix and where it diverges; unwind risks |
 | `rules/RULES.md`, `CONTRACT.md`, `OVERVIEW.md`, `README.md` | What each rule means; what the agent may and may never say; what exists with test results |
 
 History, read only when a task points at it: `ORDER_TRUTH.md`, `CARD_V2.md`, `CONNECTOR_HEALTH.md`,
@@ -28,7 +29,9 @@ History, read only when a task points at it: `ORDER_TRUTH.md`, `CARD_V2.md`, `CO
 4. **Engineering's Confluence pages** (integration docs and runbooks).
 5. **The CEO System pages**: signals and named accounts. They set *what matters*, not *what is true*. Check every
    claim against 2 to 4. For their known blind spots (ranking by ticket heat, tone), see `plan/RESEARCH_BOARD_REVIEW.md`.
-6. **The strategy thesis**: direction, not facts about clients.
+6. **The platform transformation blueprint** (agent-factory `context/platform_transformation_ref/`, dated Oct 29):
+   strategy of record, wins on direction. Then the April strategy thesis, as background. Neither is fact about a client.
+   The **agent factory constitution** and ADRs set how agents are built (see `FOUNDATION.md`).
 7. Older plan docs.
 
 ## Sources
@@ -48,6 +51,9 @@ History, read only when a task points at it: `ORDER_TRUTH.md`, `CARD_V2.md`, `CO
 | Postgres (live data) | MCP `supercat-postgres-vpn` (needs the VPN) | Reads, one org per query | Live |
 | HelpScout tickets | BigQuery `helpscout.conversations`, by `number` | The design case behind a check | Live |
 | Jira and Confluence search | `mcp__atlassian__*` | Has engineering fixed or tracked it | Live |
+| **Strategy of record** | agent-factory `context/platform_transformation_ref/` (blueprint v2.4, Oct 29) and its synthesis `context/05_strategic_direction.md` | Where this agent belongs: Operations, Wave 2, "import and ERP integrity"; no external agent name | Re-check each session |
+| **Agent factory constitution and ADRs** | agent-factory `standards/agent_factory_constitution.md`, `standards/adr/` (005, 006), `standards/topologies/`, `standards/skill-standard/` | Layers, lanes, topologies, the runtime harness every agent inherits | Re-check each session |
+| **Felix, plan and status** | Execution guide v14: https://claude.ai/code/artifact/9a9d2023-bd16-47e5-94a3-808aa3a69e73 (read it with the Artifact tool); "Felix in plain English" (Oct 22) and "Felix skills" (Oct 30): saved in `~/scratch/dataops/review/felix/`; L10 SuperCat for Sales notes (Nov 2, Notion): https://app.notion.com/p/svcapital/L10-Supercat-for-Sales-Discussion-40c231dbcd7080879b34c1f1ac336bd7 | Felix's harness principles, status and freeze dates (so asks to engineering don't collide with Dec 1) | Guide versions move weekly |
 | **Foundation: Felix** | `~/scratch/dataops/agent-factory` (`SuperCatSolutionsLLC/agent-factory`), `agents/sales_assistant/`; ADRs 005, 006; `standards/evals/run_golden_set.py` | The harness this agent inherits: contracts, golden sets on the factory runner, release records. **Foundation, not template**: take only what `plan/FELIX_PARTS_MAP.md` lists under Take | Pull `origin/main` before relying on the runner |
 | Onboarding agents (file-landing checks) | `~/repos/supercat-4.0` `onboarding-agents/1-ingestion/` (never `~/supercat-4.0` or iCloud) | Upstream checks A1, B6, B7 (pinned in `releases/data-ops-v0.yaml`) | Pinned |
 | **Private folder** | `~/scratch/dataops/private/` (Mac mini only) | `fixture_orgs.md` (pseudonym key), `px1_key.json`, `raw/` reads, `runs/`, `reports/` (pages for Kylor), the newest `HANDOFF_ADDENDUM_*.md` | Never commit |

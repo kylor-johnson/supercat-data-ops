@@ -10,6 +10,7 @@ SuperCat's agent-factory as one folder (`agents/data_ops/`). Read `agents/data_o
 2. Read, in order:
    1. `agents/data_ops/plan/NEXT_SESSION_PROMPT.md`: how a session starts, stops and ends (follow it).
    2. `agents/data_ops/CONTEXT.md`: every source, which documents are current, which source wins.
+      Then `agents/data_ops/FOUNDATION.md`: the strategy of record, the agent factory, and what this agent shares with Felix.
    3. `agents/data_ops/plan/SESSION_HANDOFF.md`: current state, what is waiting, standing rules, traps.
    4. `agents/data_ops/README.md`: what exists and where, with test results.
    5. `agents/data_ops/rules/RULES.md`: what each check means and Kylor's decisions.

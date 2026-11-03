@@ -16,10 +16,11 @@ until Kylor or Kyla flag something.
 ## Start (in this order, every session)
 
 1. `cd ~/repos/supercat-data-ops && git pull --rebase`. Run both tests from the repo root; both must pass:
-   `python3 -I agents/data_ops/rules/run_rules.py` (expect 36/36) and
-   `python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json`
-   (expect 148/148).
-2. Read `CONTEXT.md` (every source, which documents are current, which source wins on a conflict), then
+   `python3 -I agents/data_ops/rules/run_rules.py` and
+   `python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json`.
+   Expect the totals the handoff's "Current state" names.
+2. Read `CONTEXT.md` (every source, which documents are current, which source wins on a conflict) and `FOUNDATION.md`
+   (where this agent sits in the strategy of record and the agent factory; what it shares with Felix), then
    `plan/SESSION_HANDOFF.md` (the "Current state" section only), then `plan/DATA_HEALTH_POV.md`.
 3. **Read the latest CEO System pages before planning anything.** Get the list from
    `https://ceosystem.supercatsolutions.com/dashboard` (curl works, no login), then fetch the newest of each:
@@ -69,7 +70,9 @@ wipe guard for full-replace loads, starting with F21 customers.)
 5. **Reads:** SELECT only, under 30 s, a LIMIT, a date window, one org per query. Tell Kylor before running more than
    5. A correlated query over thousands of rows times out: pull the lists and match in Python.
 6. **No new check until the last one is shown to Kylor** on a private page and he has read it.
-7. **Updates to Kylor:** verdict first, plain words, 5 lines or fewer plus the page when he asks for brevity. Real
+7. **One working tree, more than one session.** A reviewer or another session may be working in the same repo folder.
+   Before committing, run `git status`. Stage files by explicit path, never `git add -A`. Commit only your own changes.
+8. **Updates to Kylor:** verdict first, plain words, 5 lines or fewer plus the page when he asks for brevity. Real
    client names in chat and private pages only.
 
 ## Standing rules (unchanged; the full list is in SESSION_HANDOFF.md)

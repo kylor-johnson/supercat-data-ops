@@ -48,6 +48,9 @@ verdict and paste your reply back to the worker.
   of this item: update the handoff, rewrite NEXT_SESSION_PROMPT.md for the next POV item, commit, push and report." Or
   "Go on to <next POV item>" if this session still has room and nothing is open.
 
+**You share the worker's working tree.** Don't edit files the worker is changing, and don't run `git add -A`. If you
+must commit (only a fix Kylor asks you for), stage by explicit path, after `git status` shows what is the worker's.
+
 Don't propose new checks, redesign the plan, or re-ask Kylor's open decisions. If you think the plan itself is wrong,
 say so in one line, separately, with the evidence.
 
