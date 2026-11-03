@@ -5,7 +5,7 @@
    "outcome": "suppressed_for_capability",
    "question": "Is any order my reps sent stored but held back from my ERP?",
    "tool_facts": [
-    "rule OT1-L4 v0.2",
+    "rule OT1-L4 v0.3",
     "evaluated 0 of 1630",
     "no push exporter: held state not readable"
    ],

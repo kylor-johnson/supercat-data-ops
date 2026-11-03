@@ -20,7 +20,7 @@ import subprocess
 import sys
 from pathlib import Path
 
-ALLOWED_CONTEXTS = [re.compile(r"`gh` CLI"), re.compile(r"\bgh CLI\b"), re.compile(r"sc-order-")]  # GitHub CLI; a SuperCat id prefix in server code
+ALLOWED_CONTEXTS = [re.compile(r"`gh` CLI"), re.compile(r"\bgh CLI\b"), re.compile(r"`g[h] pr (view|diff) "), re.compile(r"sc-order-")]  # GitHub CLI; a SuperCat id prefix in server code
 SKIP_SUFFIXES = (".png", ".jpg", ".pdf")
 
 

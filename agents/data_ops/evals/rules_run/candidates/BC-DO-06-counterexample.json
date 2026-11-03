@@ -5,9 +5,9 @@
    "outcome": "useful_empty",
    "question": "Did every order my reps sent from the iPad get stored?",
    "tool_facts": [
-    "rule OT6 v0.4",
+    "rule OT6 v0.5",
     "evaluated 836 of 836",
-    "open 0 (changed revisions 0, nothing stored 0); with a sent copy on the iPad 0; restorable from Order Recovery 0; repeats with the same total 0; stored 836 of 836 orders sent"
+    "open 0 (changed revisions 0, nothing stored 0); with a sent copy on the iPad 0; restorable from Order Recovery 0; repeats with the same total 0; stored 836 of 836 orders sent; test orders kept off the list 0"
    ],
    "answer": "[All good] Every order your reps sent from the iPad is in your account.\nNothing to do here.\nWhat we checked: 836 of 836 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list."
   }

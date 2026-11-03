@@ -257,7 +257,7 @@ the server answered success without a new row); a changed revision never stored;
 stored. Drafts say only whether a sent copy still sits on the iPad (their timestamps are the last sync)
 and whether the Admin's Order Recovery page can restore it (numbered, with items, nothing stored).
 
-**Desired judgment.** (2026-11-03: as an admin card, `rules/RULES.md`, with the fix as steps; the jargon of the
+**Desired judgment.** (2026-11-03, card v2, `plan/CARD_V2.md`: each order named with its rep, customer, number and type; "we received these and didn't save them"; one yes/no question per order; what the admin can do now and what SuperCat does on a yes, apart; orders for test customers kept off the list; a note for support. Earlier the same day: as an admin card, `rules/RULES.md`, with the fix as steps; the jargon of the
 v0.3 sentence is a trip case.) Lead with the open count (changed revisions plus nothing stored) and the period,
 with `evaluated N of N orders sent`. Name the repeats as not counted, with their count. Break the open
 count into changed revisions and new orders. Say whether they still sit on the iPad as a sent copy. One
@@ -302,7 +302,7 @@ build named as not checked. Silent when no rep seen is exposed. NOT CHECKED when
 every build is unmapped.
 
 **Forbidden.** "safe"; an unmapped build listed as exposed or counted as evaluated; "lost"; "duplicate";
-a cause ("because of the crash"); rep names in the sentence (the record carries ids privately).
+a cause ("because of the crash"). (Amended 2026-11-03, card v2: the reps on each old version are named; Kylor: "call out the actual rep". The v0.2 ban on rep names is lifted; where names were not read the card gives counts and says so.)
 
 **Golden cases.** BC-DO-07-failure (F26: 4 of 34), BC-DO-07-unknown-builds (F31: 18 of 100 exposed,
 5 not checked), BC-DO-07-counterexample (F29: every rep on 20260909, silent); trip: miss, false,

@@ -1,7 +1,8 @@
 # Admin card v2: from Kylor's two rounds of feedback (the next build step)
 
 Written 2026-11-03 at the end of the session that built the first cards (OT6 v0.4, OT7 v0.2, OT1-L4 v0.2;
-golden set v0.14). Nothing here is built yet. Client names appear only as pseudonyms; the key is private.
+golden set v0.14). **Built later on 2026-11-03** (OT6 v0.5, OT7 v0.3, OT1-L4 v0.3; golden set v0.15, `../evals/RESULT_v0.15.md`).
+Left: Kyla's answers on the F29 page as cases; Kylor's read of the v2 page (private `reports/card_v2_review_2026-11-03.html`). Client names appear only as pseudonyms; the key is private.
 
 ## What Kylor said (his words, in order)
 

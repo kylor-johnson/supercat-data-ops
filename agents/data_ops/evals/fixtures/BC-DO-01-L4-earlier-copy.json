@@ -31,7 +31,8 @@
     "evaluated": "evaluated 1236 of 1236 orders submitted",
     "as_of": "2026-11-03T01:00Z (DB clock)",
     "sql": "rules/bc_do_01_l4_held.py LIVE_SQL v0.1 (orders, submitted, active, not deleted, submit_date in the window; held = stored, not marked for export and not exported; push org only), one org per query, LIMIT 20 held rows not hit",
-    "window": "orders.submit_date in [2026-08-13, 2026-11-02]"
+    "window": "orders.submit_date in [2026-08-13, 2026-11-02]",
+    "card_v2": "2026-11-03: the earlier copy read (orders, same base number): a Confirmed order for $1,689.80 from 2018 the ERP took; the held copy is $0 with no type. Neutral stand-ins."
   },
   "org": "F34",
   "window": {
@@ -49,19 +50,23 @@
   },
   "held": [
     {
-      "number": "F34-O1-1",
+      "number": "4400-092226-7-1",
       "submitted": "2026-09-22T13:33:36",
       "stored": "2026-09-22T19:55:29",
       "total": 0.0,
       "type": null,
       "same_uuid_copies": 1,
       "earlier_copy": {
-        "number": "F34-O1",
+        "number": "4400-021518-7",
         "type": "Confirmed",
         "stored": "2018-02-15T16:40:33",
-        "exported": true
+        "exported": true,
+        "total": 1689.8
       },
-      "earlier_copy_sent": "2018-02-15T16:40:33"
+      "earlier_copy_sent": "2018-02-15T16:40:33",
+      "rep_name": "Casey Morgan",
+      "customer": null,
+      "has_customer_number": true
     }
   ]
 }

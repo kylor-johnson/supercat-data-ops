@@ -31,7 +31,8 @@
     "evaluated": "evaluated 3018 of 3018 orders submitted",
     "as_of": "2026-11-03T01:00Z (DB clock)",
     "sql": "rules/bc_do_01_l4_held.py LIVE_SQL v0.1 (orders, submitted, active, not deleted, submit_date in the window; held = stored, not marked for export and not exported; push org only), one org per query, LIMIT 20 held rows not hit",
-    "window": "orders.submit_date in [2026-08-13, 2026-11-02]"
+    "window": "orders.submit_date in [2026-08-13, 2026-11-02]",
+    "card_v2": "2026-11-03: rep and customer added from the orders row (rep_first_name, rep_last_name, bill_to_company_name), one read; neutral stand-ins. The ERP took 749 of 750 Quotes in the window (types), so a Quote is a type it takes."
   },
   "org": "F37",
   "window": {
@@ -59,14 +60,17 @@
   },
   "held": [
     {
-      "number": "F37-O1-1",
+      "number": "7300-081326-1",
       "submitted": "2026-08-13T15:38:47",
       "stored": "2026-08-14T21:49:59",
       "total": 10029.0,
       "type": "Quote",
       "same_uuid_copies": 0,
       "same_base_number_copies": 0,
-      "earlier_copy_sent": null
+      "earlier_copy_sent": null,
+      "rep_name": "Sam Ortiz",
+      "customer": "Willow Creek Homes",
+      "has_customer_number": true
     }
   ]
 }

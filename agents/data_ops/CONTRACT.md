@@ -63,6 +63,8 @@ proposed fix; then it acts through an existing server action and verifies
   the Admin Console (brief §4a, Recipient).
 - The buyer is the manufacturer's operations, catalog or systems lead (brief §4a,
   Buyer).
+- Each result carries a note for SuperCat support (card v2, 2026-11-03: the class, the trail, the ticket, what was
+  not checked). It is never part of the admin's card; the golden set fails a card that contains it.
 - Internal users may inspect rules, fixtures and traces. Admins do not receive
   them. Pattern copied from `CONTRACT.md:17`.
 - A fixture run is never a customer alert and must say so. Adapted from

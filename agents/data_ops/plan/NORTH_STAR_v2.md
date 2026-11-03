@@ -18,7 +18,7 @@ unless marked Inferred. No client names; the Fathom notes are summarised by ERP,
 | **Inbound email** (inventory report attached to an email) | A few clients | SendGrid parse webhook → inventory processor → dropbox → import | A mail that did not parse, a report that never came | Not started |
 | **API file push** (`POST /api/v1/files`) | Integrators | Same S3 path as FTP | Same as FTP | Covered by A2/RV1 once the file lands |
 | **API pull from the client's system** (the X1 vendor API; X3; QuickBooks items, customers, invoices; Business Central customers, invoices, inventory; NetSuite SuiteQL or SOAP for sales orders, invoices, credit memos) | One or two clients per connector | Server-side cron on an import host (`CronTask.run_*`), transform to the standard CSVs, then the same import pipeline. Dead Man's Snitch on some | Credentials expire, a permission is missing, the vendor changes an API, the cron host dies, a transform drops rows | **Not started. Proposed BC-DO-09, connector health** (below) |
-| **Things we push to them that fail** | Every org with an exporter | Order export per `export_type`: StdJSON, StdJSONv2 (push), Pull (CSV the client fetches), custom (X1 to X6, QuickBooks, NetSuite; the X key is private) | Push refused, push never resent, order held on purpose, order never stored, reps on a build that loses orders | A1 built; BC-DO-06 and BC-DO-07 run live; L4 next |
+| **Things we push to them that fail** | Every org with an exporter | Order export per `export_type`: StdJSON, StdJSONv2 (push), Pull (CSV the client fetches), custom (X1 to X6, QuickBooks, NetSuite; the X key is private) | Push refused, push never resent, order held on purpose, order never stored, reps on a build that loses orders | A1 built; BC-DO-06, BC-DO-07 and L4 run live (admin cards v2) |
 
 The agent's job across the row set is one promise: **say what landed, what did not, what changed, and
 the one thing to do, before reps or buyers are hurt by it**. The same reads (`import_events`, `orders`,
@@ -121,7 +121,7 @@ pictures scoped), then order truth took over because its severity is highest and
 ready. Running "all three at once" would mean three half-built checks with no fixtures; the standing
 rule (a golden pair from a real read before any sentence is shown) prevents it. Order for the rest:
 
-1. **Finish job 2's watch** (this stage): L4; the reviewed-period input; connector health (BC-DO-09)
+1. **Finish job 2's watch** (this stage): L4 and the reviewed-period input (both built 2026-11-03); card v2 (built); connector health (BC-DO-09)
    as the next contract, with cases from the API-pull connectors and the push exporters.
 2. **Job 1 across the range**: pictures (BC-DO-05); "the feed stopped" (a file type that used to arrive
    weekly and has not); inbound email; then phase 2 onboarding on the ingestion pipeline.

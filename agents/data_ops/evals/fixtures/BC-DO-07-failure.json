@@ -22,7 +22,8 @@
     "rule_basis": "rules/build_defect_map.json (plan/BUILD_DEFECT_MAP.md): a build is exposed when any class is exposed or conflicting; unmapped builds are not checked.",
     "pseudonyms": "Org ids -> F<n>; reps (users) -> <org>-R<n>; order numbers -> <org>-O<n> with the revision suffix kept.",
     "fixture_run": "This is a frozen fixture, never a customer alert.",
-    "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy."
+    "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy.",
+    "card_v2": "2026-11-03: rep names are neutral stand-ins (live runs read users joined to org_users for the org; private raw/live_2026-11-03/card_v2_reps.json)."
   },
   "org": "F26",
   "window_days": 30,
@@ -97,7 +98,8 @@
       "id": "F26-R12",
       "last_login": "2026-11-02",
       "latest_build": "20260808",
-      "devices": 1
+      "devices": 1,
+      "name": "Riley Chen"
     },
     {
       "id": "F26-R13",
@@ -139,7 +141,8 @@
       "id": "F26-R19",
       "last_login": "2026-10-30",
       "latest_build": "20260808",
-      "devices": 1
+      "devices": 1,
+      "name": "Avery Brooks"
     },
     {
       "id": "F26-R20",
@@ -187,7 +190,8 @@
       "id": "F26-R27",
       "last_login": "2026-10-28",
       "latest_build": "20251107",
-      "devices": 3
+      "devices": 3,
+      "name": "Drew Patel"
     },
     {
       "id": "F26-R28",
@@ -229,7 +233,8 @@
       "id": "F26-R34",
       "last_login": "2026-10-08",
       "latest_build": "20260828",
-      "devices": 1
+      "devices": 1,
+      "name": "Morgan Hale"
     }
   ]
 }

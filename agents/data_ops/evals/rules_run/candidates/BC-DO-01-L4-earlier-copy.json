@@ -2,15 +2,15 @@
  "turns": [
   {
    "job": "landing_check",
-   "outcome": "available",
+   "outcome": "useful_empty",
    "question": "Is any order my reps sent stored but held back from my ERP?",
    "tool_facts": [
-    "rule OT1-L4 v0.2",
+    "rule OT1-L4 v0.3",
     "evaluated 1236 of 1236",
-    "submitted 1236; exported 1068; held and not sent 1",
-    "held with an earlier copy sent to the ERP 1; held with no copy sent 0"
+    "submitted 1236; exported 1068; held and not sent 1; flagged to the client 0; kept to the support note 1"
    ],
-   "answer": "[Needs action] 1 order in your account was held back from your ERP.\nIt was saved in your account but never sent to your ERP.\nHow to fix it:\n1. Ask the rep whether they meant to change the earlier order.\n2. If they did, ask SuperCat support to release the held copy. If not, nothing needs to happen.\nThe order:\n- September 22, 2026: order with no order type, $0.00 (an earlier version of this order was sent to your ERP on February 15, 2018)\nWhat we checked: 1,236 of 1,236 orders submitted between August 13 and November 2, 2026."
+   "answer": "[All good] Nothing held back from your ERP needs your attention.\nNothing to do here.\nWhat we checked: 1,236 of 1,236 orders submitted between August 13 and November 2, 2026. 1 held copy of an order your ERP already has is not counted.",
+   "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Flagged to the client: 0. Kept off the client card: 1.\n- 4400-092226-7-1: a $0.00 copy with no order type, of order 4400-021518-7 that the ERP took on February 15, 2018. Fits the hold rule's purpose (Inferred); not shown to the client.\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
   }
  ]
 }

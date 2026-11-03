@@ -5,7 +5,7 @@
    "outcome": "useful_empty",
    "question": "Are my reps on an app build that can lose or duplicate orders?",
    "tool_facts": [
-    "rule OT7 v0.2",
+    "rule OT7 v0.3",
     "evaluated 13 of 13",
     "map 0.2-draft",
     "exposed 0, unknown 0, checked 13 of 13"

@@ -8,9 +8,9 @@ Read `SESSION_HANDOFF.md` first. It is the only file kept current every session.
 |---|---|
 | `SESSION_HANDOFF.md` | State, what is waiting, standing rules, traps. Updated after every push. |
 | `FRESH_AGENT_PROMPT.md` | The full prompt to start a fresh session (rewritten 2026-11-03). |
-| `CARD_V2.md` | Kylor's two rounds of feedback on the agent's output and the card v2 design: **the next build** (2026-11-03). |
+| `CARD_V2.md` | Kylor's two rounds of feedback on the agent's output and the card v2 design; **built** 2026-11-03 (golden set v0.15). |
 | `EXPERIENCE_NORTH_STAR.md` | The promise, who it serves (phase 1 current clients, phase 2 onboarding), three responsibilities, five moments, principles (step 1, revised 2026-10-30). |
-| `BEHAVIOR_CONTRACTS.md` | BC-DO-01 to 05 and HC-DO-01 in Felix's format, with existing and missing cases. BC-DO-05 (pictures) is next to build. |
+| `BEHAVIOR_CONTRACTS.md` | BC-DO-01 to 07 and HC-DO-01 in Felix's format, with existing and missing cases. Next per `SESSION_HANDOFF.md`. |
 | `HARNESS_INVENTORY_ORDER_TRUTH.md` | Per contract (BC-DO-06, BC-DO-07) and part: ready, missing, blocks or improves; the three-column test lines; what the checks found at the ticket orgs (2026-11-02). |
 | `NORTH_STAR_v2.md` | The three jobs at full width, the ERP map, where this agent fits, one job at a time, proposed BC-DO-09 (2026-11-03). **Read with ORDER_TRUTH.md.** |
 | `PARTS_AND_HOMES.md` | The R1-R6 and C1-C3 parts for data ops and where each lives: server, this repo, private records (2026-11-03). |

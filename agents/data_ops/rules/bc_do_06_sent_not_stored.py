@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
-from common import ALERT, NOT_CHECKED, NOTHING, Result, card, check_banned, day, day_range, fill, parse_ts, plural, template
+import re
+
+from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, day, day_range, fill, internal_note, parse_ts,
+                    plural, template)
 
 RULE_ID = "OT6"
-VERSION = "0.4"
+VERSION = "0.5"
 CONTRACT = "BC-DO-06"
 QUESTION = "Did every order my reps sent from the iPad get stored?"
 WINDOW_DAYS = 30
@@ -32,6 +35,11 @@ WINDOW_DAYS = 30
 #             an open order last sent inside one is named as left out, never as reviewed.
 # The split needs per-item dates: fx["open_groups"] = [{"day", "class": changed|nothing, "reviewed": bool,
 # "n", "with_draft", "restorable"}], from GROUPS_SQL. Without a briefing the rule behaves as v0.2.
+#
+# v0.5, card v2 (plan/CARD_V2.md): each open new order names its rep, customer and order type, read from the
+# iPad's own copy (NAMES_SQL); one yes/no question per order; the self-serve steps and what SuperCat does on a
+# yes are separate; an order for a customer named as a test is kept off the list and named in one line; a note for
+# support carries the class, Order Recovery, customers with no number, the ticket (fx["briefing"]["tickets"]).
 LIVE_SQL = """
 WITH a AS (
   SELECT a.created_at,
@@ -81,6 +89,19 @@ FROM op GROUP BY 1, 2, 3 ORDER BY 1 LIMIT 500
 """
 
 
+# Card v2: who sent each open new order, for which customer, as what type. One org per run; bind :org_id and
+# :numbers (the open order numbers from GROUPS_SQL's rows). The latest submitted draft is the iPad's own copy.
+NAMES_SQL = """
+SELECT d.content->>'orderNumber' AS number, d.content->>'repFirstName' AS rep_first, d.content->>'repLastName' AS rep_last,
+       d.content->>'billToAddressCompanyName' AS customer, d.content->>'customerNum' AS customer_num,
+       d.content->>'orderType' AS type, json_array_length(COALESCE(d.content->'orderItems', '[]'::json)) AS items
+FROM shared_order_drafts d
+WHERE d.organization_id = :org_id AND d.latest_draft_id IS NULL AND d.content->>'orderNumber' = ANY(:numbers)
+  AND d.created_at >= :from
+LIMIT 50
+"""
+
+
 def _days(dates: list[str]) -> str:
     named = [day(parse_ts(d)) for d in sorted(set(dates))]
     return named[0] if len(named) == 1 else ", ".join(named[:-1]) + " and " + named[-1]
@@ -125,15 +146,27 @@ def split_by_briefing(fx: dict, facts: dict) -> dict:
     return counted
 
 
+TEST = re.compile(r"(?i)\btest")
+
+
 def _money(v) -> str:
     return f"${float(v):,.2f}"
 
 
 def _rows(fx: dict, open_count: int) -> tuple[list[dict], bool]:
-    """The open orders, when the read listed every one with its total; else none (never a partial list)."""
-    ex = [e for e in (fx.get("examples") or []) if e.get("total") is not None and not e.get("stored_as")]
+    """The open new orders, when the read listed every one with its total; else none (never a partial list)."""
+    ex = [e for e in (fx.get("examples") or []) if e.get("total") is not None and not e.get("stored_as")
+          and not e.get("base_stored")]
     complete = open_count > 0 and len(ex) == open_count
     return (ex if complete else []), complete
+
+
+def _and(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def _is_test(row: dict) -> bool:
+    return bool(TEST.search(str(row.get("customer") or "")))
 
 
 def evaluate(fx: dict) -> Result:
@@ -146,10 +179,11 @@ def evaluate(fx: dict) -> Result:
     F = lambda name: fill(T(name), facts)[0]  # noqa: E731
 
     if fx.get("read_status", "ok") != "ok":
-        answer = card("not_checked", F("headline_read_failed"), [T("body_read_failed")], checked=F("checked_read_failed"))
+        answer = card2("not_checked", F("headline_read_failed"), happened=[T("happened_read_failed")],
+                       checked=F("checked_read_failed"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, orders, answer, [f"read status: {fx['read_status']}"])
     if orders == 0:
-        answer = card("not_checked", F("headline_no_sends"), [T("body_no_sends")], checked=F("checked_no_sends"))
+        answer = card2("not_checked", F("headline_no_sends"), happened=[T("happened_no_sends")], checked=F("checked_no_sends"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, 0, answer)
 
     op = fx["open"]
@@ -162,82 +196,154 @@ def evaluate(fx: dict) -> Result:
     if split:
         changed, nothing = split["changed"], split["nothing"]
         with_draft, restorable = split["with_draft"], split["restorable"]
-    open_count = changed + nothing
     repeats = int(fx.get("repeats_same_total") or 0)
     facts["repeats"] = {"count": f"{repeats:,}", "was": plural(repeats, "was", "were"), "note": ""}
     if repeats:
         facts["repeats"]["note"] = " " + F("repeats_note")
     facts["sent"]["fine"] = f"{orders - open_all:,}"
-    base = [f"open {open_count} (changed revisions {changed}, nothing stored {nothing}); with a sent copy on the iPad "
-            f"{with_draft}; restorable from Order Recovery {restorable}; repeats with the same total {repeats}; "
-            f"stored {fx.get('stored')} of {orders} orders sent"]
-    if split:
-        base.append(f"briefing: already reviewed {split['reviewed']}, in a set-aside period {split['set_aside']}, counted {open_count}")
     checked = F("checked")
 
+    rows, complete = _rows(fx, nothing)
+    tests = [r for r in rows if _is_test(r)]
+    real = [r for r in rows if not _is_test(r)]
+    if complete:  # restorable and on-iPad counts follow the real rows; tests are named once and kept off the list
+        nothing = len(real)
+        restorable = sum(1 for r in real if r.get("restorable", True))
+    open_count = changed + nothing
+    base = [f"open {open_count} (changed revisions {changed}, nothing stored {nothing}); with a sent copy on the iPad "
+            f"{with_draft}; restorable from Order Recovery {restorable}; repeats with the same total {repeats}; "
+            f"stored {fx.get('stored')} of {orders} orders sent; test orders kept off the list {len(tests)}"]
+    if split:
+        base.append(f"briefing: already reviewed {split['reviewed']}, in a set-aside period {split['set_aside']}, counted {open_count}")
+
+    tail: list[str] = []
+    if tests:
+        facts["test"] = {"count": len(tests), "noun": plural(len(tests), "order", "orders"),
+                         "customers": _and([str(r["customer"]) for r in tests]), "them": plural(len(tests), "it", "them"),
+                         "they_cap": plural(len(tests), "It", "They"), "look": plural(len(tests), "looks", "look"),
+                         "tests": plural(len(tests), "a test", "tests"), "was": plural(len(tests), "it was", "any were")}
+        tail.append(F("test_line"))
+
+    note_lines: list[str] = []
     if open_count == 0:
         excluded = bool(split and (split["reviewed"] or split["set_aside"]))
-        answer = card("nothing", T("headline_nothing_excluded" if excluded else "headline_nothing"), [T("body_nothing")],
-                      checked=checked)
+        head = "headline_test_only" if tests else "headline_nothing_excluded" if excluded else "headline_nothing"
+        answer = card2("nothing", T(head), happened=[T("happened_nothing")], tail=tail, checked=checked)
         outcome = NOTHING
     else:
-        rows, complete = _rows(fx, open_count)
-        one_rep = complete and len({r.get("rep") for r in rows}) == 1
+        reps = {(r.get("rep_name") or "").strip() for r in real}
+        named = complete and "" not in reps and all(r.get("customer") for r in real)
+        one_rep = complete and len({r.get("rep") for r in real}) == 1
+        rep_name = next(iter(reps)) if named and len(reps) == 1 else None
+        facts["rep"] = {"name": rep_name or "your reps", "who": rep_name or ("the rep" if one_rep else "your reps")}
+        facts["rep"]["who_cap"] = facts["rep"]["who"][0].upper() + facts["rep"]["who"][1:]
         facts["open"] = {"count": open_count, "changed": changed, "nothing": nothing, "with_draft": with_draft,
                          "noun": plural(open_count, "order", "orders"), "change_noun": plural(open_count, "change", "changes"),
-                         "nothing_was": plural(nothing, "was a", "were"), "nothing_noun": plural(nothing, "order", "orders"),
-                         "nothing_obj": plural(nothing, "it", "them"), "nothing_subj": plural(nothing, "it is", "they are"),
-                         "changed_was": plural(changed, "was a", "were"), "changed_noun": plural(changed, "change", "changes"),
-                         "changed_obj": plural(changed, "an order", "orders"), "changed_short": plural(changed, "change", "changes"),
-                         "changed_it": plural(changed, "it", "them"),
-                         "changed_cap": plural(changed, "It was a change", "They were changes"),
-                         "ipad": "the rep's iPad" if one_rep else "your reps' iPads",
+                         "them": plural(open_count, "it", "them"), "they_are": plural(open_count, "it is", "they are"),
+                         "as_orders": plural(open_count, "an order", "orders"),
+                         "changed_noun": plural(changed, "change", "changes"),
+                         "changed_obj": plural(changed, "an order", "orders"),
+                         "ipad": f"{rep_name}'s iPad" if rep_name else "the rep's iPad" if one_rep else "your reps' iPads",
                          "they": plural(open_count, "it", "they"), "show": plural(open_count, "shows", "show")}
-        head = T("headline_new") if not changed else T("headline_changed") if not nothing else T("headline_mixed")
-        body = []
-        if nothing and changed:
-            body += [F("body_new"), F("body_changed")]
-        elif nothing:
-            body.append(F("body_new_only"))
-        else:
-            body.append(F("body_changed_only"))
-        if complete:
-            dates = sorted(r["sent"][:10] for r in rows)
+        if real:
+            dates = sorted(r["sent"][:10] for r in real)
             f2, l2 = day_range(parse_ts(dates[0]), parse_ts(dates[-1]))
-            if dates[0] == dates[-1]:
-                f2 = day(parse_ts(dates[0]))
-            facts["open"].update({"first": f2, "last": l2, "total": _money(sum(float(r["total"]) for r in rows))})
-            body.append(F("body_total_one_day") if dates[0] == dates[-1] else F("body_total"))
-            if len({r.get("rep") for r in rows}) == 1 and open_count > 1:
-                body.append(T("body_one_rep"))
-        body.append(F("draft_all") if with_draft == open_count else F("draft_none") if with_draft == 0 else F("draft_some"))
-
-        resend = open_count - restorable
-        facts["fix"] = {"restorable": restorable, "restorable_ref": "order" if restorable == 1 else f"{restorable} orders",
-                        "restorable_cap": plural(restorable, "It", "They"), "show": plural(restorable, "shows", "show"),
-                        "restorable_pron": plural(restorable, "it", "they"), "resend": resend,
-                        "who": "the rep" if one_rep else "your reps", "who_each": "the rep" if one_rep else "each rep",
-                        "resend_ref": plural(resend, "the order", "each order") if one_rep or resend == 1 else "their orders",
-                        "resend_what": "the change is" if changed and not nothing else "it is"}
-        steps = []
-        if restorable:
-            steps = [fill(x, facts)[0] for x in T("steps_recovery")]
-            if resend:
-                steps[-1:] = [steps[-1], F("steps_resend_after_recovery")]
+            facts["open"]["when"] = (f"on {day(parse_ts(dates[0]))}" if dates[0] == dates[-1]
+                                     else f"between {f2} and {l2}")
         else:
-            steps = [fill(x, facts)[0] for x in T("steps_resend")]
-        tail = [T("note_changed_not_in_recovery")] if changed and not restorable else []
-        row_text = []
-        for r in rows:
+            facts["open"]["when"] = f"between {first} and {last}"
+        if nothing and changed:
+            head = "headline_mixed"
+        elif nothing:
+            head = "headline_one_rep" if rep_name else "headline_reps"
+        else:
+            head = "headline_changed"
+        happened = []
+        if nothing:
+            happened.append(F("happened_new"))
+        if changed:
+            happened.append(F("happened_changed"))
+        happened.append(F("draft_all") if with_draft >= open_count else F("draft_none") if with_draft == 0 else F("draft_some"))
+
+        found, ask, self_serve, we_do = [], [], [], []
+        resend_rows = []
+        for r in real:
             n_items = int(r.get("items") or 0)
-            facts["row"] = {"date": day(parse_ts(r["sent"]), year=False), "total": _money(r["total"]),
-                            "items": "no items" if n_items == 0 else f"{n_items} {plural(n_items, 'item', 'items')}"}
-            row_text.append(F("row") + ("" if r.get("restorable", True) or not restorable else " (send again from the iPad)"))
+            facts["row"] = {"number": r["number"], "date": day(parse_ts(r["sent"]), year=False),
+                            "customer": r.get("customer") or "a customer we couldn't read",
+                            "type": f"{r['type']} order" if r.get("type") else "no order type",
+                            "items": "no items" if n_items == 0 else f"{n_items} {plural(n_items, 'item', 'items')}",
+                            "total": _money(r["total"]), "rep_name": (r.get("rep_name") or "").strip(), "rep": ""}
+            if not rep_name and facts["row"]["rep_name"]:
+                facts["row"]["rep"] = F("row_rep")
+            restorable_row = bool(r.get("restorable", True)) and n_items > 0
+            line = F("row") + ("" if restorable_row else T("row_no_items"))
+            found.append(line)
+            ask.append(F("ask_restore") if restorable_row else F("ask_real"))
+            if not restorable_row:
+                resend_rows.append(dict(facts["row"]))
+        if not complete and nothing:
+            found.append(f"{nothing} new {plural(nothing, 'order', 'orders')} with nothing saved; "
+                         "the list is on your Order Recovery page.")
+        if changed:
+            found.append(F("found_changed"))
+            ask.append(F("ask_changed"))
+
+        if restorable:
+            restore_rows = [r for r in real if r.get("restorable", True) and int(r.get("items") or 0) > 0]
+            types = {}
+            for r in restore_rows:
+                types.setdefault(r.get("type") or "no type", []).append(r["number"])
+            if restore_rows:
+                nums = [r["number"] for r in restore_rows]
+                refs = (f"order {nums[0]}" if len(nums) == 1 else f"orders {_and(nums)}" if len(nums) <= 4
+                        else f"the {len(nums)} orders listed above")
+                type_txt = (next(iter(types)) if len(types) == 1
+                            else "; ".join(f"{k} for {_and(v)}" for k, v in types.items()))
+            else:
+                refs, type_txt = f"the {restorable} orders listed there", "as sent"
+            n = restorable
+            facts["fix"] = {"refs": refs, "types": type_txt, "each_keeps": plural(n, "it keeps", "each keeps"),
+                            "they_cap": plural(n, "It", "They"), "they": plural(n, "it", "they"), "show": plural(n, "shows", "show"),
+                            "it_them": plural(n, "it", "them"), "they_are": plural(n, "it is", "they are"),
+                            "each_as": plural(n, "as", "each as")}
+            self_serve += [fill(x, facts)[0] for x in T("steps_recovery")]
+            if not restore_rows:
+                facts["fix"].update({"restorable": restorable, "order_noun": plural(n, "order", "orders")})
+                ask.append(F("ask_restore_unlisted"))
+            we_do.append(F("we_do_restore"))
+        for row in resend_rows:
+            facts["row"] = row
+            self_serve.append(F("step_resend"))
+        if changed:
+            self_serve.append(T("step_changed"))
+            we_do.append(T("we_do_changed"))
         tail.append(F("else_fine"))
-        answer = card("alert", fill(head, facts)[0], body, steps, row_text,
-                      T("rows_title_one" if len(row_text) == 1 else "rows_title"), tail, checked)
+        answer = card2("alert", F(head), happened=happened, found=found, ask=ask, self_serve=self_serve,
+                       we_do=we_do, tail=tail, checked=checked)
         outcome = ALERT
+
+        facts["note"] = {"nothing": nothing, "changed": f"{changed:,}", "repeats": f"{repeats:,}", "restorable": restorable}
+        note_lines.append(fill(T("note_class"), facts)[0])
+        if nothing:
+            note_lines.append(fill(T("note_recovery"), facts)[0])
+        no_num = [r["number"] for r in real if r.get("has_customer_number") is False]
+        if no_num:
+            facts["note"].update({"no_num": len(no_num), "no_num_list": _and(no_num)})
+            note_lines.append(fill(T("note_no_customer_number"), facts)[0])
+        if nothing and not named:
+            note_lines.append(T("note_names_missing"))
+        if changed:
+            note_lines.append(T("note_changed"))
+        note_lines.append(T("note_why"))
+    if tests:
+        facts.setdefault("note", {})["tests"] = _and([f"order {r['number']} ({r['customer']})" for r in tests])
+        note_lines.append(fill(T("note_tests"), facts)[0])
+    for tk in ((fx.get("briefing") or {}).get("tickets") or []):
+        facts["ticket"] = tk
+        note_lines.append(F("note_ticket"))
+    note = internal_note(CONTRACT, note_lines) if note_lines else ""
     hits = check_banned(answer, CONTRACT)
     if hits:
         raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
-    return Result(RULE_ID, VERSION, outcome, orders, orders, answer, base, fx.get("examples") or [])
+    return Result(RULE_ID, VERSION, outcome, orders, orders, answer, base, fx.get("examples") or [], note)

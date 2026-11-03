@@ -65,7 +65,7 @@ and verifies. The first fix is A1 resend (`plan/SPEC_A1_RESEND.md`).
 
 | ID | Alert | Rule (brief §4b) |
 |---|---|---|
-| **A1** | Push failed once, not resent | An order submitted in a push-type org, with a failed push, still unexported after 24 hours. Excludes quotes, hold-for-confirmation orders, blank export types and pull orgs. |
+| **A1** | Push failed once, not resent | An order submitted in a push-type org, with a failed push, still unexported after 24 hours. Counts only order types the org's ERP took in the window (Quotes included where the ERP takes them; A1 v0.2, `rules/RULES.md`); excludes blank export types and pull orgs. |
 | **A2** | Rejected file, no recovery | A whole-file fatal import of a file type, with no clean import of that type in the next 24 hours. Reads the serialized `import_events.data` column (`app/models/import_event.rb:13`). |
 | **RV1** | Accepted files with refused rows or warnings | A file was accepted with refused rows or warnings and the issue's pattern is not yet approved by the admin. A review item, not an alert; internal lane first (`rules/RULES.md`). |
 | **A3** | Order email with no recipient (internal go-live check, not a customer alert) | `send_order_email_on_submit` is on (for web orders, the mobile site flag `send_confirmation_email_to_order_email_recipient`, `app/models/order_builder.rb:38`), and neither the organization nor any user group has a recipient (`app/models/order_builder.rb:186-191`). |

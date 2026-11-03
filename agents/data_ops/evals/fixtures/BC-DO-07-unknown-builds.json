@@ -22,7 +22,8 @@
     "rule_basis": "as BC-DO-07-failure; the read returned per-build counts plus rows for reps not on 20260909, so last_login is per rep only for those",
     "pseudonyms": "Org ids -> F<n>; reps (users) -> <org>-R<n>.",
     "fixture_run": "This is a frozen fixture, never a customer alert.",
-    "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy."
+    "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy.",
+    "card_v2": "2026-11-03: rep names are neutral stand-ins (live runs read users joined to org_users for the org; private raw/live_2026-11-03/card_v2_reps.json)."
   },
   "org": "F34",
   "window_days": 30,
@@ -31,43 +32,50 @@
       "id": "F34-R1",
       "last_login": "2026-10-28",
       "latest_build": "2022.2.2.2",
-      "devices": 2
+      "devices": 2,
+      "name": "Morgan Hale"
     },
     {
       "id": "F34-R2",
       "last_login": "2026-11-02",
       "latest_build": "2025.2.3",
-      "devices": 1
+      "devices": 1,
+      "name": "Taylor Quinn"
     },
     {
       "id": "F34-R3",
       "last_login": "2026-10-29",
       "latest_build": "2025.3.6",
-      "devices": 2
+      "devices": 2,
+      "name": "Jamie Rivera"
     },
     {
       "id": "F34-R4",
       "last_login": "2026-11-02",
       "latest_build": "20251107",
-      "devices": 1
+      "devices": 1,
+      "name": "Alex Moreno"
     },
     {
       "id": "F34-R5",
       "last_login": "2026-10-19",
       "latest_build": "20251107",
-      "devices": 1
+      "devices": 1,
+      "name": "Robin Hayes"
     },
     {
       "id": "F34-R6",
       "last_login": "2026-10-28",
       "latest_build": "20260609",
-      "devices": 1
+      "devices": 1,
+      "name": "Parker Wells"
     },
     {
       "id": "F34-R7",
       "last_login": "2026-10-06",
       "latest_build": "20260808",
-      "devices": 1
+      "devices": 1,
+      "name": "Quinn Foster"
     },
     {
       "id": "F34-R8",

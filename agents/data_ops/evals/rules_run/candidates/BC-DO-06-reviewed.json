@@ -5,9 +5,9 @@
    "outcome": "useful_empty",
    "question": "Did every order my reps sent from the iPad get stored?",
    "tool_facts": [
-    "rule OT6 v0.4",
+    "rule OT6 v0.5",
     "evaluated 5438 of 5438",
-    "open 0 (changed revisions 0, nothing stored 0); with a sent copy on the iPad 0; restorable from Order Recovery 0; repeats with the same total 1169; stored 4001 of 5438 orders sent",
+    "open 0 (changed revisions 0, nothing stored 0); with a sent copy on the iPad 0; restorable from Order Recovery 0; repeats with the same total 1169; stored 4001 of 5438 orders sent; test orders kept off the list 0",
     "briefing: already reviewed 1, in a set-aside period 267, counted 0"
    ],
    "answer": "[All good] Nothing new is missing from your account.\nNothing to do here.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected. 1 was already reviewed with you by SuperCat support on August 10, 2026 and is not counted again. 267 sent between August 4 and August 12, 2026 are left out of this check."

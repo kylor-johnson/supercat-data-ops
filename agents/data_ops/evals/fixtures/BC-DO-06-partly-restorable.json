@@ -41,7 +41,8 @@
     "pseudonyms": "Org ids -> F<n>; reps (users) -> <org>-R<n>; order numbers -> <org>-O<n> with the revision suffix kept.",
     "fixture_run": "This is a frozen fixture, never a customer alert.",
     "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy.",
-    "derivation": "Replaced 2026-11-03 by a direct by-order read in two halves, 2026-11-03: Oct 1-17 179 sent, Oct 17-Nov 3 258 sent; the whole window timed out. Open, repeat and restorable counts unchanged."
+    "derivation": "Replaced 2026-11-03 by a direct by-order read in two halves, 2026-11-03: Oct 1-17 179 sent, Oct 17-Nov 3 258 sent; the whole window timed out. Open, repeat and restorable counts unchanged.",
+    "card_v2": "2026-11-03: rep, customer and order type added from the iPad's own copy of each order (the latest submitted draft: repFirstName/repLastName, billToAddressCompanyName, customerNum, orderType), one read for this org; neutral names and numbers stand in for the real ones (evals/extract/card_v2_fixtures.py). A customer named as a test keeps 'Test' in its stand-in."
   },
   "org": "F24",
   "window": {
@@ -63,31 +64,43 @@
   },
   "examples": [
     {
-      "number": "F24-O1",
+      "number": "6200-101626-11",
       "sent": "2026-10-16",
       "rep": "F24-R9",
       "stored_as": null,
       "items": 0,
       "total": "1232.00",
-      "restorable": false
+      "restorable": false,
+      "rep_name": "Jamie Rivera",
+      "customer": "Test Store A",
+      "has_customer_number": false,
+      "type": "Quote"
     },
     {
-      "number": "F24-O2",
+      "number": "6200-101626-12",
       "sent": "2026-10-16",
       "rep": "F24-R9",
       "stored_as": null,
       "items": 5,
       "total": "3538.00",
-      "restorable": true
+      "restorable": true,
+      "rep_name": "Jamie Rivera",
+      "customer": "Test Store B",
+      "has_customer_number": true,
+      "type": "HFC"
     },
     {
-      "number": "F24-O3",
+      "number": "6200-101626-13",
       "sent": "2026-10-16",
       "rep": "F24-R9",
       "stored_as": null,
       "items": 25,
       "total": "8983.00",
-      "restorable": true
+      "restorable": true,
+      "rep_name": "Jamie Rivera",
+      "customer": "Harbor Home Co",
+      "has_customer_number": true,
+      "type": "Confirmed"
     }
   ]
 }

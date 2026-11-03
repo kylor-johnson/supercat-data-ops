@@ -2,10 +2,13 @@
 
 from __future__ import annotations
 
-from common import ALERT, NOT_CHECKED, NOTHING, Result, card, check_banned, day, day_range, fill, parse_ts, plural, template
+import re
+
+from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, day, day_range, fill, internal_note, parse_ts,
+                    plural, template)
 
 RULE_ID = "OT1-L4"
-VERSION = "0.2"
+VERSION = "0.3"
 CONTRACT = "BC-DO-01-L4"
 QUESTION = "Is any order my reps sent stored but held back from my ERP?"
 
@@ -42,10 +45,35 @@ LIMIT 1
 # Per held row, a second read (one per order): other orders with the same uuid, and with the same base
 # number (the number without its -n suffix), with their type, created_at, to_export and is_exported.
 # An earlier copy with is_exported = true means the ERP already holds a version of that order.
+#
+# v0.3, card v2 (plan/CARD_V2.md, Kylor: "if it is marked as do not send to the ERP, why would we call that out?"):
+# a hold is SuperCat's server guessing, so only a hold that looks like a real order reaches the client: a non-zero
+# total, an order type (one the ERP took in the window, when fx["types"] has the counts), no earlier copy the ERP
+# already has, and a customer not named as a test. It is asked as one yes/no question per order, with the rep and
+# the customer named (rep_first_name, rep_last_name, bill_to_company_name on the orders row). Any other hold goes
+# to the note for support only, and the client's "What we checked" line counts it as not counted.
+
+
+TEST = re.compile(r"(?i)\btest")
 
 
 def money(value: float) -> str:
     return f"${value:,.2f}"
+
+
+def looks_real(h: dict, types: dict | None) -> tuple[bool, str]:
+    """(flag it to the client?, why not). Kylor 2026-11-03: flag a hold only when it looks like a real order."""
+    if h.get("earlier_copy_sent"):
+        return False, "repeat"
+    if not float(h.get("total") or 0):
+        return False, "zero"
+    if not h.get("type"):
+        return False, "no type"
+    if TEST.search(str(h.get("customer") or "")):
+        return False, "test"
+    if types and h["type"] in types and not int(types[h["type"]].get("exported") or 0):
+        return False, "type the ERP never took"
+    return True, ""
 
 
 def evaluate(fx: dict) -> Result:
@@ -53,49 +81,96 @@ def evaluate(fx: dict) -> Result:
     first, last = day_range(parse_ts(win["from"]), parse_ts(win["to"]))
     orders = fx.get("orders") or {}
     submitted = int(orders.get("submitted") or 0)
-    facts: dict = {"window": {"from": first, "to": last}, "orders": {"submitted": f"{submitted:,}"}}
+    facts: dict = {"window": {"from": first, "to": last}, "orders": {"submitted": f"{submitted:,}"},
+                   "repeat": {"note": ""}}
     T = lambda name: template(CONTRACT, name)  # noqa: E731
     F = lambda name: fill(T(name), facts)[0]  # noqa: E731
 
     if fx.get("read_status", "ok") != "ok":
-        answer = card("not_checked", F("headline_read_failed"), [T("body_read_failed")], checked=F("checked_read_failed"))
+        answer = card2("not_checked", F("headline_read_failed"), happened=[T("happened_read_failed")],
+                       checked=F("checked_read_failed"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, submitted, answer, [f"read status: {fx['read_status']}"])
     if not (fx.get("export") or {}).get("push"):
-        answer = card("not_checked", F("headline_no_push"), [T("body_no_push")], checked=F("checked_no_push"))
+        answer = card2("not_checked", F("headline_no_push"), happened=[T("happened_no_push")], checked=F("checked_no_push"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, submitted, answer, ["no push exporter: held state not readable"])
     if submitted == 0:
-        answer = card("not_checked", F("headline_no_orders"), [T("body_no_orders")], checked=F("checked_no_orders"))
+        answer = card2("not_checked", F("headline_no_orders"), happened=[T("happened_no_orders")],
+                       checked=F("checked_no_orders"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, 0, answer)
 
     held = fx.get("held") or []
-    base = [f"submitted {submitted}; exported {orders.get('exported')}; held and not sent {len(held)}"]
-    if not held:
-        answer = card("nothing", T("headline_nothing"), [T("body_nothing")], checked=F("checked"))
+    types = fx.get("types")
+    real, kept = [], []
+    for h in held:
+        ok, why = looks_real(h, types)
+        (real if ok else kept).append((h, why))
+    base = [f"submitted {submitted}; exported {orders.get('exported')}; held and not sent {len(held)}; "
+            f"flagged to the client {len(real)}; kept to the support note {len(kept)}"]
+
+    def row_facts(h: dict) -> dict:
+        typ = h.get("type")
+        return {"number": h["number"], "date": day(parse_ts(h["submitted"])), "total": money(float(h.get("total") or 0)),
+                "type": typ or "order", "type_lower": (typ or "order").lower(), "type_or_none": f"type {typ}" if typ else "no order type",
+                "customer": h.get("customer") or "a customer we couldn't read",
+                "rep_name": (h.get("rep_name") or "").strip() or "the rep",
+                "stored": day(parse_ts(h["stored"])) if h.get("stored") else "a date we couldn't read"}
+
+    repeats = [h for h, why in kept if why == "repeat"]
+    if repeats:
+        n = len(repeats)
+        facts["repeat"] = {"count": n, "copy": plural(n, "copy", "copies"), "orders": plural(n, "an order", "orders"),
+                           "is": plural(n, "is", "are")}
+        facts["repeat"]["note"] = " " + F("repeat_note")
+    checked = F("checked")
+
+    note_lines: list[str] = []
+    if not real:
+        answer = card2("nothing", T("headline_nothing_kept" if kept else "headline_nothing"), happened=[T("happened_nothing")],
+                       checked=checked)
         outcome = NOTHING
     else:
-        n = len(held)
-        facts["held"] = {"count": n, "noun": plural(n, "order", "orders"), "was": plural(n, "was", "were"),
-                         "cap": plural(n, "It was", "They were")}
-        rows, unsent, earlier = [], 0, 0
-        for h in held:
-            facts["row"] = {"date": day(parse_ts(h["submitted"])), "total": money(float(h.get("total") or 0)),
-                            "type": f"{h['type']} order" if h.get("type") else "order with no order type"}
-            if h.get("earlier_copy_sent"):
-                facts["row"]["earlier"] = day(parse_ts(h["earlier_copy_sent"]))
-                rows.append(F("row_earlier"))
-                earlier += 1
-            else:
-                rows.append(F("row"))
-                unsent += 1
-        facts["release"] = {"ref": plural(unsent, "it", "each one")}
-        steps = [fill(x, facts)[0] for x in T("steps_release")] if unsent else []
-        if earlier:
-            steps += [fill(x, facts)[0] for x in T("steps_earlier")]
-        answer = card("alert", F("headline_alert"), [F("body_alert")], steps, rows,
-                      T("rows_title_one" if n == 1 else "rows_title"), checked=F("checked"))
+        n = len(real)
+        facts["held"] = {"count": n, "it_them": plural(n, "it", "them")}
+        found, ask, self_serve = [], [], []
+        for h, _ in real:
+            facts["row"] = row_facts(h)
+            found.append(F("row"))
+            ask.append(F("ask"))
+        reps = {row_facts(h)["rep_name"] for h, _ in real}
+        if len(reps) == 1 and "the rep" not in reps:
+            facts["row"] = row_facts(real[0][0])
+            self_serve.append(F("step_check"))
+        facts["row"] = row_facts(real[0][0])
+        head, happened = ("headline_one", "happened_one") if n == 1 else ("headline_many", "happened_many")
+        answer = card2("alert", F(head), happened=[F(happened)], found=found, ask=ask, self_serve=self_serve,
+                       we_do=[F("we_do")], checked=checked)
         outcome = ALERT
-        base.append(f"held with an earlier copy sent to the ERP {earlier}; held with no copy sent {unsent}")
+    if held:
+        facts["note"] = {"real": len(real), "kept": len(kept)}
+        note_lines.append(fill(T("note_class"), facts)[0])
+        for h, _ in real:
+            facts["row"] = row_facts(h)
+            note_lines.append(F("note_rule"))
+            t = (types or {}).get(h["type"])
+            if t:
+                facts["row"].update({"type_exported": f"{int(t['exported']):,}", "type_submitted": f"{int(t['submitted']):,}"})
+                note_lines.append(F("note_type"))
+            else:
+                note_lines.append(f"Whether the ERP takes {h['type']} orders was not checked in this run.")
+        for h, why in kept:
+            facts["row"] = row_facts(h)
+            if why == "repeat":
+                ec = h.get("earlier_copy") or {}
+                facts["row"].update({"earlier_number": ec.get("number") or "an earlier copy",
+                                     "earlier": day(parse_ts(h["earlier_copy_sent"]))})
+                note_lines.append(F("note_kept_repeat"))
+            else:
+                note_lines.append(f"{h['number']}: held, kept off the client card ({why}).")
+        if real:
+            note_lines.append(T("note_release"))
+        note_lines.append(T("note_why"))
+    note = internal_note(CONTRACT, note_lines) if note_lines else ""
     hits = check_banned(answer, CONTRACT)
     if hits:
         raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
-    return Result(RULE_ID, VERSION, outcome, submitted, submitted, answer, base, fx.get("held") or [])
+    return Result(RULE_ID, VERSION, outcome, submitted, submitted, answer, base, held, note)

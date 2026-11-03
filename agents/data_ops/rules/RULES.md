@@ -7,7 +7,7 @@ the server code and Postgres; the Rails owner is asked only what those cannot an
 
 Run: `python3 -I agents/data_ops/rules/run_rules.py` from the repo root. It scores the rule output
 with the factory runner on the frozen fixtures. Result on 2026-11-02: PASS 13/13, exit 0 (A1 v0.2, A2 v0.2,
-A3 v0.1, RV1 v0.1, OT6 v0.2, OT7 v0.1); later the same day PASS 17/17; with OT1-L4 v0.1, PASS 21/21; 2026-11-03 with OT6 v0.3, PASS 23/23; admin cards (OT6 v0.4, OT7 v0.2, OT1-L4 v0.2), PASS 23/23.
+A3 v0.1, RV1 v0.1, OT6 v0.2, OT7 v0.1); later the same day PASS 17/17; with OT1-L4 v0.1, PASS 21/21; 2026-11-03 with OT6 v0.3, PASS 23/23; admin cards (OT6 v0.4, OT7 v0.2, OT1-L4 v0.2), PASS 23/23; card v2 (OT6 v0.5, OT7 v0.3, OT1-L4 v0.3), PASS 23/23.
 
 | Rule | Case | Question asked | Fires when | Silent when | NOT CHECKED when | Evaluated N of M |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -51,6 +51,13 @@ A3 v0.1, RV1 v0.1, OT6 v0.2, OT7 v0.1); later the same day PASS 17/17; with OT1-
 (`common.card()`): a status tag and plain headline; what happened; how to fix it as numbered steps (Order Recovery
 steps Verified in code: Orders → Order Recovery, admins only, "Restore as", "Restore selected"); the orders when the
 read listed every one; everything else; one "What we checked: N of M" line. `card()` refuses any unfilled fact.
+
+**Card v2 (2026-11-03, `../plan/CARD_V2.md`, `../evals/RESULT_v0.15.md`).** The cards name the rep, customer, order number
+and type; say SuperCat received and did not save (or held) the order; split What we need from you (one yes/no question
+per order), What you can do now and What we'll do once you say yes (`common.card2()` refuses a promise with no
+question); keep orders for customers named as a test, and holds that do not look like real orders (zero total, no
+type, an earlier copy the ERP has, a type the ERP never took), off the client's list; and carry a note for support
+(`common.internal_note()`, guarded by the banned-claims groups marked `internal`; a guess must say Inferred).
 
 **Templates and banned claims (2026-11-02).** OT6, OT7 and OT1-L4 do not hold sentences in code: `templates.json`
 names each fact (`{open.count}`), `common.fill()` fills it from the read and refuses a missing fact, and

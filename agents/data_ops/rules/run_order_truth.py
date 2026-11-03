@@ -4,7 +4,9 @@ stay private until there is a capture policy).
 
 The reads were run through the Postgres MCP by hand (one org per query) and saved under
 $DATAOPS_RAW/live_<date> with real org ids. This script maps them to the fixture shape, runs
-evaluate(), prints the answers under pseudonyms only, and writes $DATAOPS_RAW/../runs/<run_id>.json.
+evaluate(), and writes $DATAOPS_RAW/../runs/<run_id>.json. Card v2 (2026-11-03): the cards name real reps,
+customers and order numbers from the private card v2 reads, so what it prints is private too: never paste it into
+the repo.
 
     python3 -I agents/data_ops/rules/run_order_truth.py            # from the repo root
 """
@@ -28,7 +30,9 @@ RUN = "live_2026-11-02"
 PRIVATE = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser()
 RAW = PRIVATE / RUN
 RUNS = PRIVATE.parent / "runs"
-RELEASE = "data-ops-v0.14"
+RELEASE = "data-ops-v0.15"
+# Card v2 reads (2026-11-03): rep, customer and type per open or held order; rep names per exposed rep; tickets.
+V2 = PRIVATE / "live_2026-11-03"
 # Pseudonym key is private (fixture_orgs.md); only the codes appear here.
 PSEUDONYMS = {164: "F26", 69: "F31", 87: "F37", 76: "F24", 107: "F27", 287: "F28", 90: "F29", 248: "F30", 161: "F33", 22: "F34", 55: "F38", 88: "F39"}
 # The push orgs read for L4 that are not ticket orgs (BC-DO-01 L4 runs only).
@@ -40,14 +44,31 @@ def load(name: str) -> dict:
     return json.loads((RAW / f"{name}.json").read_text(encoding="utf-8"))
 
 
+def load_v2(name: str) -> dict:
+    """Card v2 reads, when present (private). Without them the cards name no one and say so."""
+    path = V2 / f"{name}.json"
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+NAMES = load_v2("card_v2_names")
+REP_NAMES = load_v2("card_v2_reps")
+TICKETS = json.loads((PRIVATE.parent / "briefing" / "tickets.json").read_text(encoding="utf-8")) \
+    if (PRIVATE.parent / "briefing" / "tickets.json").exists() else {}
+
+
+def base_number(n: str) -> str:
+    return n.rsplit("-", 1)[0] if n.count("-") >= 3 else n
+
+
 def login_input(raw: dict) -> dict:
     code = PSEUDONYMS[raw["org_id"]]
+    names = REP_NAMES.get(str(raw["org_id"]), {})
     if "rows" in raw:
         reps = [{"id": f"{code}-R{i + 1}", "last_login": r["last_login"][:10], "latest_build": r["latest_build"],
-                 "devices": r.get("devices")} for i, r in enumerate(raw["rows"])]
+                 "devices": r.get("devices"), "name": names.get(str(r.get("user_id")))} for i, r in enumerate(raw["rows"])]
     else:  # per-build counts plus rows for reps not on the current build
         reps = [{"id": f"{code}-R{i + 1}", "last_login": r["last_login"], "latest_build": r["latest_build"],
-                 "devices": r.get("devices")} for i, r in enumerate(raw["reps_not_current"])]
+                 "devices": r.get("devices"), "name": names.get(str(r.get("user_id")))} for i, r in enumerate(raw["reps_not_current"])]
         n = len(reps)
         for build, count in raw["builds"].items():
             if build == "20260909":
@@ -70,8 +91,13 @@ def l4_input(org_id: int, counts: dict, rows: list[dict]) -> dict:
     for i, r in enumerate(rows):
         suffix = r["n"].rsplit("-", 1)[-1] if r["n"].count("-") >= 3 else ""
         sent = next((c["created"] for c in r.get("same_uuid", []) if c.get("is_exported")), None)
-        held.append({"number": f"{code}-O{i + 1}" + (f"-{suffix}" if suffix else ""), "submitted": r["submit"],
-                     "total": r["total"], "type": r["type"], "earlier_copy_sent": sent})
+        v2 = NAMES.get("l4", {}).get(str(org_id), {})
+        earlier = next(({"number": c["n"], "type": c.get("type"), "total": c.get("total")}
+                        for c in r.get("same_uuid", []) if c.get("is_exported")), None)
+        held.append({"number": r["n"], "submitted": r["submit"], "stored": r.get("created"),
+                     "total": r["total"], "type": r["type"], "earlier_copy_sent": sent, "earlier_copy": earlier,
+                     "rep_name": v2.get("rep") if v2.get("number") == r["n"] else None,
+                     "customer": v2.get("customer") if v2.get("number") == r["n"] else None})
     return {"org": code, "window": {"from": "2026-08-13", "to": "2026-11-02", "days": 81}, "read_status": "ok",
             "export": {"push": True}, "orders": {"submitted": counts["submitted"], "exported": counts["exported"]},
             "held": held}
@@ -112,8 +138,12 @@ def main() -> int:
                 continue
             m = re.search(r"items=(\d+)", str(row[7]))
             items = int(m.group(1)) if m else None
+            v2 = next((x for x in NAMES.get("ot6", {}).get(str(org_id), [])
+                       if base_number(x["number"]) == base_number(row[0]) or x["number"] == row[0]), {})
             out.append({"number": row[0], "sent": row[1][:10], "rep": row[4], "total": row[3], "items": items,
-                        "restorable": bool(items), "stored_as": None})
+                        "restorable": bool(items), "stored_as": None, "rep_name": v2.get("rep"),
+                        "customer": v2.get("customer"), "type": v2.get("type"),
+                        "has_customer_number": bool(v2.get("customer_num")) if v2 else None})
         return out
 
     for org_id, (win, counts) in audit.items():
@@ -121,6 +151,8 @@ def main() -> int:
         fx6 = audit_input(org_id, win, counts)
         if examples(org_id):
             fx6["examples"] = examples(org_id)
+        if TICKETS.get(str(org_id)):
+            fx6["briefing"] = {"tickets": TICKETS[str(org_id)]}
         runs.append((r6, "BC-DO-06", org_id, fx6,
                      {"window": win, "as_of": "2026-11-03T18:00Z" if direct else "2026-11-03T00:30Z"},
                      ["LIMIT not hit", "drafts used as presence only",

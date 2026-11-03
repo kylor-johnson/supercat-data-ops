@@ -5,12 +5,13 @@
    "outcome": "available",
    "question": "Are my reps on an app build that can lose or duplicate orders?",
    "tool_facts": [
-    "rule OT7 v0.2",
+    "rule OT7 v0.3",
     "evaluated 34 of 34",
     "map 0.2-draft",
     "exposed 4, unknown 0, checked 34 of 34"
    ],
-   "answer": "[Needs action] 4 of your reps are on an old version of the iPad app.\nThese versions can lose an order or send one twice. By version: 2 on build 20260808, 1 on build 20251107, 1 on build 20260828.\nHow to fix it:\n1. Ask these reps to update the eCat app from the App Store to the latest version (build 20260909).\nEverything else is fine: your other 30 reps are on the current version.\nWhat we checked: 34 of 34 reps who used the iPad in the last 30 days, by the app version on their latest login."
+   "answer": "[Needs action] 4 of your reps are on an old version of the iPad app.\nThese versions can drop an order or send one twice. The current version, build 20260909, has every fix we know of.\nWhat we found:\n- Build 20260808 (2 reps): Riley Chen and Avery Brooks\n- Build 20251107 (1 rep): Drew Patel\n- Build 20260828 (1 rep): Morgan Hale\nWhat you can do now:\n1. Ask Riley Chen, Avery Brooks, Drew Patel and Morgan Hale to update the eCat app from the App Store.\n2. Next time this check runs, each of them should show on build 20260909.\nEverything else is fine: your other 30 reps are on the current version.\nWhat we checked: 34 of 34 reps who used the iPad in the last 30 days, by the app version on their latest login.",
+   "internal_note": "For SuperCat support (not shown to the client):\n- Build map 0.2-draft (a draft; engineering has not confirmed it). Exposure by build: 20260808 L2; 20251107 L1/L2/L3; 20260828 D2.\n- Reps with no login in 30 days are not in this check.\n- 1 of the named reps logged in on more than one device; only the latest login's build is read."
   }
  ]
 }

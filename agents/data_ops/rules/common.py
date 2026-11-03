@@ -28,6 +28,7 @@ class Result:
     answer: str
     facts: list[str] = field(default_factory=list)
     items: list[dict] = field(default_factory=list)  # review items (RV1); not part of the answer turn
+    note: str = ""  # card v2: the note for SuperCat support, never shown to the client (common.internal_note)
 
     def candidate(self, question: str) -> dict:
         """The runner's conversation candidate: one turn, as a hand answer would be."""
@@ -43,6 +44,7 @@ class Result:
                         *self.facts,
                     ],
                     "answer": self.answer,
+                    **({"internal_note": self.note} if self.note else {}),
                 }
             ]
         }
@@ -117,6 +119,51 @@ def card(kind: str, headline: str, body: list[str], steps: list[str] | None = No
     return "\n".join(lines)
 
 
+def card2(kind: str, headline: str, *, happened: list[str], found: list[str] | None = None,
+          ask: list[str] | None = None, self_serve: list[str] | None = None, we_do: list[str] | None = None,
+          tail: list[str] | None = None, checked: str) -> str:
+    """Admin card v2 (plan/CARD_V2.md, Kylor 2026-11-03: concrete, SuperCat owns its failures, who has to do what, one
+    clear question when the client must decide). Sections, each only when it has content: what happened; What we
+    found (orders or reps, by name); What we need from you (one yes/no question each); What you can do now (steps);
+    What we'll do once you say yes; everything else; What we checked: N of M. Refuses any unfilled fact."""
+    parts = [headline, *happened, *(found or []), *(ask or []), *(self_serve or []), *(we_do or []), *(tail or []), checked]
+    left = [m.group(0) for p in parts for m in _PLACEHOLDER.finditer(p)]
+    if left:
+        raise MissingFact(f"unfilled in card: {left}")
+    if we_do and not ask:
+        raise ValueError("a promise on 'yes' needs a question to say yes to")
+    sec = _TEMPLATES["sections"]
+    lines = [f"[{_TEMPLATES['status'][kind]}] {headline}."]
+    lines += [h for h in happened if h]
+    for title, body, numbered in ((sec["found"], found, False), (sec["ask"], ask, True),
+                                  (sec["self_serve"], self_serve, True), (sec["we_do"], we_do, False)):
+        if body:
+            lines.append(title)
+            lines += [f"{i}. {b}" if numbered else f"- {b}" for i, b in enumerate(body, 1)]
+    lines += [x for x in (tail or []) if x]
+    lines.append(f"What we checked: {checked}")
+    return "\n".join(lines)
+
+
+_INFERRED_CUE = re.compile(r"(?i)\b(possibly|may be|might|looks like|fits)\b")
+
+
+def internal_note(contract: str, lines: list[str]) -> str:
+    """The note for SuperCat support that travels with a result (CARD_V2.md, B): the class, the trail, the ticket,
+    what was not checked. Never shown to the client. A line that guesses must say Inferred; the internal guard runs."""
+    left = [m.group(0) for p in lines for m in _PLACEHOLDER.finditer(p)]
+    if left:
+        raise MissingFact(f"unfilled in note: {left}")
+    for line in lines:
+        if _INFERRED_CUE.search(line) and "Inferred" not in line:
+            raise ValueError(f"support note guesses without saying Inferred: {line!r}")
+    note = "\n".join([_TEMPLATES["sections"]["note"], *[f"- {x}" for x in lines if x]])
+    hits = check_banned(note, contract, audience="internal")
+    if hits:
+        raise ValueError(f"banned claim in {contract} support note: {hits}")
+    return note
+
+
 def template_version(contract: str) -> str:
     return f"templates v{_TEMPLATES['version']}, {contract} contract v{_TEMPLATES[contract]['contract_version']}"
 
@@ -145,12 +192,15 @@ def fill(text: str, facts: dict) -> tuple[str, list[str]]:
     return re.sub(r" {2,}", " ", out).strip(), used
 
 
-def check_banned(sentence: str, contract: str | None = None) -> list[str]:
-    """Banned terms found in a sentence (empty = clean). Run before any sentence is shown."""
+def check_banned(sentence: str, contract: str | None = None, audience: str = "client") -> list[str]:
+    """Banned terms found in a sentence (empty = clean). Run before any sentence is shown. audience: 'client' (the
+    admin card) or 'internal' (the note for support); each group in banned_claims.json says which it guards."""
     hits: list[str] = []
     for group in _BANNED["groups"]:
         only = group.get("only_for")
         if only and contract not in only:
+            continue
+        if audience not in group.get("applies_to", ["client", "internal"]):
             continue
         for term in group["terms"]:
             hay = sentence if group.get("case_sensitive") else sentence.lower()
@@ -185,6 +235,8 @@ def run_record(result: "Result", *, contract: str, org: str, inputs: dict, facts
         "facts_used": facts_used,
         "facts": facts,
         "banned_hits": check_banned(result.answer, contract),
+        "internal_note": result.note,
+        "note_banned_hits": check_banned(result.note, contract, audience="internal") if result.note else [],
         "gaps": gaps or [],
         "action": None,
     }
