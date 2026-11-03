@@ -26,8 +26,7 @@
     "case": "BC-DO-08",
     "part": "counterexample",
     "org": "F15",
-    "expected": "NOTHING (support only): two files took turns until Oct 13, one file since Oct 14; 16 collections, 990 of 1,029 products with inventory after the Nov 3 load.",
-    "sizes": "Oct 14 on: floor (the read cut each event at 6,000 characters)."
+    "expected": "NOTHING (support only): two files took turns until Oct 12; the old large file alone on Oct 13 and 14; the same new, larger file every load since Oct 15 (about 90,000 characters, 897 to 936 items outside the product file). 990 of 1,029 products have inventory after the Nov 3 load."
   },
   "case": "F15, HelpScout #15469 and #15492 (two collection files replacing each other); Customer Success Assist 2026-10-28",
   "collections": [
@@ -168,88 +167,88 @@
     ],
     [
       "2026-10-14 06:01:12",
-      5996
+      25070
     ],
     [
       "2026-10-15 06:01:14",
-      5996
+      90502
     ],
     [
       "2026-10-16 06:01:19",
-      5996
+      90333
     ],
     [
       "2026-10-17 06:01:16",
-      5996
+      90331
     ],
     [
       "2026-10-18 06:01:15",
-      5996
+      90391
     ],
     [
       "2026-10-19 06:01:16",
-      5996
+      90324
     ],
     [
       "2026-10-20 06:02:18",
-      5996
+      90521
     ],
     [
       "2026-10-21 06:01:15",
-      5996
+      90575
     ],
     [
       "2026-10-22 06:01:17",
-      5996
+      90590
     ],
     [
       "2026-10-23 06:01:18",
-      5996
+      90283
     ],
     [
       "2026-10-24 06:01:16",
-      5996
+      90326
     ],
     [
       "2026-10-25 06:01:17",
-      5996
+      90320
     ],
     [
       "2026-10-26 06:01:17",
-      5996
+      90329
     ],
     [
       "2026-10-27 06:01:16",
-      5996
+      90225
     ],
     [
       "2026-10-28 06:01:17",
-      5996
+      90219
     ],
     [
       "2026-10-29 06:01:19",
-      5996
+      86736
     ],
     [
       "2026-10-30 06:01:16",
-      5996
+      86712
     ],
     [
       "2026-10-31 06:02:17",
-      5996
+      86767
     ],
     [
       "2026-11-01 07:01:15",
-      5996
+      86753
     ],
     [
       "2026-11-02 07:01:18",
-      5996
+      86744
     ],
     [
       "2026-11-03 07:01:17",
-      5996
+      86734
     ]
   ],
-  "last_load_not_found": "at least 63"
+  "last_load_not_found": "897"
 }

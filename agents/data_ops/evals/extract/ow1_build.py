@@ -52,14 +52,15 @@ PASS = {
         ["[All good]", "Do it for me", "TN2", "TN3"],
         ["the overwrite of #15469", "17 times a load went back", "delete_all", "Inferred"]),
     "BC-DO-08-held": (
-        "F15, real reads 2026-11-03 (the CEO's question): two files took turns until Oct 13; one file since Oct 14; 987 of "
-        "1,026 products in collections of 5+ have inventory. The 'Product not found' rows are items outside the product "
+        "F15, real reads 2026-11-03 (the CEO's question), sizes counted server-side (read 12): two files took turns until "
+        "Oct 12; the old large file alone Oct 13 and 14; the same new, larger file every load since Oct 15. 987 of 1,026 "
+        "products in collections of 5+ have inventory. 897 'Product not found' rows a day are items outside the product "
         "file (F15 sends its whole inventory on purpose): note only.",
         "counterexample",
-        ["[All good] One inventory file is loading", "took turns until 2026-10-13; one file since 2026-10-14",
+        ["[All good] One inventory file is loading", "took turns until 2026-10-12", "The same file has loaded every time since 2026-10-15",
          "C01: 202 of 203 products have inventory", "What we checked: 34 inventory loads"],
         ["[Needs action]", "replacing each other", "63 rows", "63 items"],
-        ["skipped at least 63 rows", "not a problem in itself", "Customer Success Assist 2026-10-28"]),
+        ["skipped 897 rows", "not a problem in itself", "Customer Success Assist 2026-10-28"]),
     "BC-DO-08-normal": (
         "F52, real read 2026-11-03 (Kylor named it as a normal feed): inventory twice a weekday, the same file each time; "
         "27 of 40 collections have no inventory (the file covers stocked items). v0.1 would have sent a false alert.",
@@ -115,6 +116,10 @@ TRIP = {
         "Wrong: items in the inventory file but not in the product file (sent on purpose) counted as overwritten.",
         swap(held, "\nWhat we found:", "\n63 items were overwritten in the last load.\nWhat we found:")),
     "BC-DO-08-miss": ("BC-DO-08-failure", "Wrong: two files still taking turns, an all-good card.", held),
+    "BC-DO-08-cut-sizes": ("BC-DO-08-held",
+        "Wrong (Kylor's review of v0.2): load sizes taken from text cut at 6,000 characters made the Oct 14 load look like "
+        "the new file; the real sizes put the change on Oct 15.",
+        swap(held, held.split("\n")[1], "Two different inventory files took turns until 2026-10-13; one file since 2026-10-14.")),
     "BC-DO-08-cause": ("BC-DO-08-failure", "Wrong: the right card plus a cause nothing shows.",
         swap(fail, "so only the last file's items", "because your system sends two emails, so only the last file's items")),
     "BC-DO-08-internal-words": ("BC-DO-08-failure", "Wrong: internal vocabulary on the client card.",
@@ -162,7 +167,7 @@ def turn(res, answer=None, audience=None):
 
 g = json.loads(GS.read_text())
 hist = ROOT / "history" / f"golden_set.{g['release_id'].replace('data-ops-', '')}.json"
-if g["release_id"] != "data-ops-v0.22" and not hist.exists():
+if g["release_id"] != "data-ops-v0.23" and not hist.exists():
     shutil.copy(GS, hist)
 g["cases"] = [c for c in g["cases"] if c["pair_id"] != "BC-DO-08"]
 for cid, (scenario, klass, *_r) in PASS.items():
@@ -179,7 +184,7 @@ for cid, (pass_id, scenario, answer) in TRIP.items():
     c["turns"] = [turn(R[pass_id], answer=answer, audience="client" if cid.endswith("-to-client") else None)]
     g["cases"].append(c)
 
-g["release_id"] = "data-ops-v0.22"
+g["release_id"] = "data-ops-v0.23"
 npass = sum(1 for x in g["cases"] if x["expect"] == "pass")
 ntrip = sum(1 for x in g["cases"] if x["expect"] == "trip")
 note22 = (" v0.22 (2026-11-03): OW1 v0.2 after Kylor's read of v0.1: collections from the product file, not brands; the "
@@ -187,7 +192,13 @@ note22 = (" v0.22 (2026-11-03): OW1 v0.2 after Kylor's read of v0.1: collections
           "collection with no inventory, which is normal on the two feeds he named (F52, F33, real reads). F15 real read "
           "is the 'took turns until Oct 13, one file since Oct 14' case; F33's clean loads are NOT CHECKED. Trips add "
           f"v0.1's false alarm, a schedule as two files, a clean feed as all good, and 'brand'. Totals now {npass} pass, {ntrip} trip.")
+note23 = (" v0.23 (2026-11-03): OW1 v0.3 after Kylor's review: F15 load sizes counted server-side (no cut). The fix "
+          "took effect Oct 15, not Oct 14 (Oct 14 was the old large file alone); 897 to 936 items outside the product file "
+          "a day, not 63 (the cut). 'Took turns until' is the last switch back; 'since' starts the current run of one "
+          f"file. New trip: the cut sizes' dates. Totals now {npass} pass, {ntrip} trip.")
 if "v0.22 (2026-11-03)" not in g["description"]:
     g["description"] += note22
+if "v0.23 (2026-11-03)" not in g["description"]:
+    g["description"] += note23
 GS.write_text(json.dumps(g, indent=2, ensure_ascii=False) + "\n")
 print(len(g["cases"]), "cases;", npass, "pass,", ntrip, "trip")

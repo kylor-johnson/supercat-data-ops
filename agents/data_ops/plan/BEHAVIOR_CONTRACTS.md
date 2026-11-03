@@ -333,7 +333,7 @@ last; any org that sends more than one inventory file can hit it.
 
 **Situation.** Every inventory load deletes the org's inventory before inserting the file (Verified, supercat_server
 `314cafcf0`, `ActiveRecordImporter#before_import`). F15 emailed one file per collection group to an address that drops
-it on the FTP; the last file loaded was the only one kept. Since Oct 14 F15 sends its whole inventory in one file,
+it on the FTP; the last file loaded was the only one kept. Since Oct 15 F15 sends its whole inventory in one file,
 including items outside its product file (Kylor 2026-11-03).
 
 **Identity and context.** One org; the current product file's collections (`products.collection_code`) with products
@@ -345,7 +345,8 @@ weekday, F33 every 4 hours: real reads 2026-11-03).
 
 **Desired judgment.** The signal is two different files taking turns, never coverage alone: loads grouped by the size
 of their warning block (a new group when the size more than doubles; Inferred proxy for a different file), and a load
-that goes back to a group seen before another is a return. Two groups on 3+ days each, 4+ returns, the last within 3
+that goes back to a group seen before another is a return. Sizes are measured on the full event text server-side; a read
+that cuts the text makes every load the same size. Two groups on 3+ days each, 4+ returns, the last within 3
 days of the last load: client card, with the collections that have no stock right now as context, asking for one file
 with all items. Took turns and stopped: nothing to report, with the dates. No load with warnings: NOT CHECKED. Every
 collection empty: the wipe guard's case, support only.
@@ -355,11 +356,11 @@ same file called two files; saying a fix held or failed, or that the overwrite "
 rows (items outside the product file, sometimes sent on purpose) as overwritten; a cause; internal names.
 
 **Golden cases.** BC-DO-08-failure (F15 before the fix, derived from the real loads), BC-DO-08-held (F15 real: took
-turns until Oct 13, one file since Oct 14), BC-DO-08-normal (F52 real), BC-DO-08-clean (F33 real, NOT CHECKED),
-BC-DO-08-counterexample (every collection empty, support); 13 trips (v0.1's false alarm on F52, a schedule as two
+turns until Oct 12, the same file every load since Oct 15; sizes counted server-side), BC-DO-08-normal (F52 real), BC-DO-08-clean (F33 real, NOT CHECKED),
+BC-DO-08-counterexample (every collection empty, support); 14 trips (dates from text cut at 6,000 characters, v0.1's false alarm on F52, a schedule as two
 files, a clean feed as all good, "brand", overwrite called back, fix claimed, product-file gaps as overwritten, miss,
 cause, internal words, no count, wipe to the client, wipe as an overwrite). **Missing:** a real failure read (per-load
-contents before Oct 14 were not stored); clean feeds (F33) need each run's collection counts stored (the health
+contents before Oct 15 were not stored); clean feeds (F33) need each run's collection counts stored (the health
 record); collection display names.
 
 **Hard failures.** A normal feed flagged (R1; R5). Two files still taking turns called all good (R5). A fix claimed (R3).

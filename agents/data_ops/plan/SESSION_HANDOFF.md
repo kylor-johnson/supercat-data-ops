@@ -7,25 +7,28 @@ not travel; what matters from them is copied here.
 ## Current state (2026-11-03, end of session; read this first, the log below is history)
 
 **Start the next session with `plan/NEXT_SESSION_PROMPT.md`.** The plan is `plan/DATA_HEALTH_POV.md`: this agent is
-the Data Health Monitor. **F15 answered and the overwrite check built (2026-11-03, later):** the fix held (two collection files took turns
-until Oct 13; one file a day since Oct 14; the Oct 28 warning was a products load). **BC-DO-08, OW1 v0.2**
-(`evals/RESULT_v0.22.md`), rebuilt after Kylor's read of v0.1: collections from the product file, not brands; the
-trigger is two inventory files taking turns (warning-block size), because his two normal feeds (F52, F33) have
-collections with no inventory and several loads a day. Kylor on v0.1: "otherwise, this looks great". Private page:
-`reports/inventory_overwrite_2026-11-03.html` (v0.2). **Waiting on Kylor's read of v0.2 before the next check** (the
-wipe guard for full-replace loads, F21 customers, POV item 1).
+the Data Health Monitor. **Next check: the wipe guard for full-replace loads, starting with F21 customers** (the task
+note in `NEXT_SESSION_PROMPT.md`). Start it in a fresh session.
 
-**Reviewer, 2026-11-03 (fix before the next check):** (1) F15's inventory loads from Oct 14 on were measured from text cut at
-6,000 characters: every one of those events hit the cut, so "one file a day since Oct 14" and the 62–63 warnings a
-day are unproven. Re-read with server-side counts (warning occurrences and length of `data`, no `left()`), then
-re-run OW1 on the real sizes. (2) BC-DO-08 was reserved for the parked "same order in the ERP twice": that one is
-now BC-DO-10 (ORDER_TRUTH.md, RESEARCH_BOARD_REVIEW.md); OW1 keeps BC-DO-08. The next free id is BC-DO-11.
+**Done (2026-11-03): F15 answered, the overwrite check built (BC-DO-08, OW1 v0.3, `evals/RESULT_v0.23.md`).**
+- **The fix held.** Read 12 (server-side lengths and counts, no `left()`): two inventory files took turns until Oct 12;
+  the old large file alone Oct 13 and 14; one combined file (about 90,000 characters, 897 to 936 items outside the
+  product file, sent on purpose) every load since **Oct 15**; every collection has inventory on Nov 3. The Oct 28
+  warning was a products load. Earlier "since Oct 14" and "62 to 63 a day" came from text cut at 6,000 characters:
+  corrected everywhere current; RESULT_v0.21 and v0.22 are history.
+- **OW1 v0.3:** collections from the product file (Kylor: not brands); the trigger is two inventory files taking turns
+  (warning-block size measured server-side), never a collection with no inventory, which is normal on his two normal
+  feeds (F52 twice a weekday, F33 every 4 hours: real reads). Clean feeds (F33) are NOT CHECKED until the health record
+  stores each run's collection counts. Client card only while two files still take turns.
+- Reviewer fixes applied: the cut re-read (above); BC-DO-08 stays OW1's (the parked "same order in the ERP twice" is
+  BC-DO-10); next free id **BC-DO-11**.
+- Kylor on v0.1: "otherwise, this looks great". Private page (v0.3): `reports/inventory_overwrite_2026-11-03.html`.
 
-**Tests:** golden set v0.22 PASS 166/166 (52 pass, 114 trip); rule output PASS 41/41; name scan clean. Release record
-regenerated. Private raw for OW1: `raw/live_2026-11-03/erp/f15_*`.
-Reads this part of the session (11): HelpScout #15469/#15492, F15 inventory per trade name and per collection, F15
-inventory loads Sep 20 to Oct 13, F52 and F33 collections and loads (raw `raw/live_2026-11-03/inventory_normal/`; F52 keyed in
-the private key), three schema lookups (the trade-name table was not found by name: brand display names NOT CHECKED in OW1 v0.1).
+**Tests:** golden set v0.23 PASS 167/167 (52 pass, 115 trip); rule output PASS 41/41; name scan clean. Release record
+regenerated. Private raw for OW1: `raw/live_2026-11-03/erp/f15_*` (read 12: `f15_inventory_loads_counts.json`) and
+`raw/live_2026-11-03/inventory_normal/` (F52, F33; F52 keyed in the private key).
+Reads for this check (12): HelpScout #15469/#15492; F15 inventory per trade name, per collection, loads Sep 20 to Oct
+13, and loads Sep 20 to Nov 3 server-side; F52 and F33 collections and loads; three schema lookups.
 
 **Done this session (2026-11-03):**
 - Client cards in the wireframe layout (card3) for unsaved orders and push failed. Kylor: "looks good". Kyla's read

@@ -3,9 +3,8 @@ raw/live_2026-11-03/: erp/f15_* for F15, inventory_normal/f52_inventory.json and
 feeds Kylor named).
 
 Collection codes are replaced by C01, C02, ... per org (some codes are names); counts and times are real. Load sizes are
-the characters of each load's inventory warning block (F15 before Oct 14: event length minus 4, Inventory-only events,
-Inferred from the heads; F15 from Oct 14: the read cut each event at 6,000 characters, so those sizes are a floor; F52:
-event length minus the empty blocks shown with it). Derived fixtures say what was changed.
+the characters of each load's inventory warning block (F15: server-side event length minus 4, every event Inventory
+only, read 12 of 2026-11-03; F52: event length minus the empty blocks shown with it). Derived fixtures say what was changed.
 
 Run from the repo root: python3 -I agents/data_ops/evals/extract/ow1_fixtures.py
 """
@@ -29,8 +28,12 @@ def pseudo(rows):
 f15 = json.loads((RAW / "erp/f15_inventory_by_collection.json").read_text())
 f15_rows = [(c, p, w) for c, _tn, p, w in f15["collections"]]
 f15_tn2 = {c for c, tn, _p, _w in f15["collections"] if tn == "TN2"}
-before = [[t, n - 4] for t, n, _k in json.loads((RAW / "erp/f15_inventory_loads_before.json").read_text())]
-after = [[t, 6000 - 4] for t, _fp in json.loads((RAW / "erp/f15_loads_after_fp.json").read_text())]
+# Read 12 (Kylor's review): server-side length and warning counts of every F15 inventory load, no cut. Each event holds
+# only the Inventory block, so its block size is the event length minus the 4-character "---\n" header.
+COUNTS = json.loads((RAW / "erp/f15_inventory_loads_counts.json").read_text())["loads"]
+before = [[x["at"], x["len"] - 4] for x in COUNTS if x["at"] < "2026-10-14"]
+after = [[x["at"], x["len"] - 4] for x in COUNTS if x["at"] >= "2026-10-14"]
+NOT_FOUND_LAST = COUNTS[-1]["not_found"]
 window = sorted([x for x in before if x[0] >= "2026-10-04"] + after)
 f52 = json.loads((RAW / "inventory_normal/f52_inventory.json").read_text())
 f33 = json.loads((RAW / "inventory_normal/f33_inventory.json").read_text())
@@ -58,11 +61,11 @@ for old in ("BC-DO-08-left-out.json", "BC-DO-08-one-brand.json"):  # v0.1 cases,
 
 write("BC-DO-08-held.json", {
     "header": {**HEADER, "case": "BC-DO-08", "part": "counterexample", "org": "F15",
-               "expected": "NOTHING (support only): two files took turns until Oct 13, one file since Oct 14; 16 "
-                           "collections, 990 of 1,029 products with inventory after the Nov 3 load.",
-               "sizes": "Oct 14 on: floor (the read cut each event at 6,000 characters)."},
+               "expected": "NOTHING (support only): two files took turns until Oct 12; the old large file alone on Oct 13 "
+                           "and 14; the same new, larger file every load since Oct 15 (about 90,000 characters, 897 to 936 "
+                           "items outside the product file). 990 of 1,029 products have inventory after the Nov 3 load."},
     "case": CASE, "collections": pseudo(f15_rows), "inv_rows_total": f15["inv_rows_total"], "loads": window,
-    "last_load_not_found": "at least 63"})
+    "last_load_not_found": f"{NOT_FOUND_LAST:,}"})
 
 # Before the fix (derived): the real Sep 20 to Oct 13 loads; the real Nov 3 collection counts with the TN2 collections
 # emptied, as after a load of the other file (which file carried which collections per day was not stored).
@@ -93,8 +96,8 @@ write("BC-DO-08-clean.json", {
 
 write("BC-DO-08-empty.json", {
     "header": {**HEADER, "case": "BC-DO-08", "part": "counterexample", "org": "F15",
-               "derived": "BC-DO-08-held.json's collections with every count set to no inventory; loads from Oct 14 only.",
+               "derived": "BC-DO-08-held.json's collections with every count set to no inventory; loads from Oct 14 on.",
                "expected": "ALERT (support only): every collection empty is the wipe guard's case, not one file replacing "
                            "another; nothing reaches the client from this check."},
     "case": CASE, "collections": pseudo([(c, p, 0) for c, p, _w in f15_rows]), "inv_rows_total": 0, "loads": after})
-print("OW1 v0.2 fixtures written: held", len(window), "before", len(before), "F52", len(f52["loads"]), "F33", len(f33["loads"]))
+print("OW1 v0.3 fixtures written: held", len(window), "before", len(before), "F52", len(f52["loads"]), "F33", len(f33["loads"]))

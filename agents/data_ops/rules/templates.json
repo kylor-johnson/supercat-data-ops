@@ -262,7 +262,7 @@
     "note_not_checked": "Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
   },
   "BC-DO-08": {
-    "contract_version": "0.2",
+    "contract_version": "0.3",
     "v3_head": "Two different inventory files are replacing each other",
     "v3_line_empty": "Each inventory file replaces all the inventory before it, so only the last file's items keep their stock. Right now {empty.n} {empty.noun} ({empty.products} products) {empty.show} no stock loaded.",
     "v3_line_none_empty": "Each inventory file replaces all the inventory before it, so only the last file's items keep their stock. Right now every collection has stock, until the other file loads again.",
@@ -285,7 +285,7 @@
     "headline_empty": "No collection has inventory loaded",
     "happened_empty": "Every collection is empty after the last inventory load ({last} UTC), so this is not one file replacing another. Support only: nothing goes to the client from this check.",
     "headline_nothing": "One inventory file is loading",
-    "happened_stopped": "Two different inventory files took turns until {until}; one file since {since}.",
+    "happened_stopped": "Two different inventory files took turns until {until}. The same file has loaded every time since {since}.",
     "happened_one_shape": "{loads} inventory loads from {first} to {last} UTC, the same file each time.",
     "note_mechanism": "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
     "note_loads": "{loads} inventory loads ({first} to {last} UTC); {warned} with warnings, grouped by the size of their warning block (a new group when the size more than doubles: Inferred proxy for a different file).",
@@ -293,7 +293,7 @@
     "note_returns": "{returns} times a load went back to a file shape seen before another; same-day different files on {same_day} days ({same_days}).",
     "note_not_in_file": "The last inventory load skipped {not_in_file} rows as 'Product not found' (items in the inventory file but not in the product file). Some orgs send their whole inventory on purpose; not a problem in itself, not on the card.",
     "note_alternating": "Two file shapes are still taking turns: the overwrite of #15469. Which collections each file carries is not in the import log (Inferred from the pattern).",
-    "note_stopped": "Two file shapes took turns until {until}; one shape since {since}.",
+    "note_stopped": "Two file shapes took turns until {until} (last switch back); one shape every load since {since}.",
     "note_clean": "No load had a warning, so the log cannot tell one file from another. The health record (each run's counts per collection) will.",
     "note_empty": "Every collection empty: the wipe guard's case (POV order of work, item 1). No client card from this check.",
     "note_empty_colls": "{empty.n} collections of 5+ products have no inventory with one file loading: normal when the file covers stocked items only; not flagged.",

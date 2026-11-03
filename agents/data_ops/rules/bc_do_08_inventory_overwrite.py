@@ -8,7 +8,7 @@ How an inventory load lands (Verified, supercat_server origin/master 314cafcf0):
 - Every inventory load deletes the org's whole inventory and inserts the file (Importer::ActiveRecordImporter
   #before_import: delete_all; Importer::InventoryImporter does not override it).
 - A row whose item is not in the product file is skipped with "Product not found, record ignored."
-  (InventoryImporter#validate_base_item_code). Some orgs send their whole inventory on purpose (F15 since Oct 14,
+  (InventoryImporter#validate_base_item_code). Some orgs send their whole inventory on purpose (F15 since Oct 15,
   Kylor 2026-11-03), so these rows are not a problem in themselves.
 - inventories keeps only the last load; import_events keeps each load's warnings, not its rows.
 
@@ -19,7 +19,9 @@ taking turns: each load's warning block has a size; loads within a factor of SIZ
 shape (Inferred proxy: two files naming different items have warning blocks of very different size); a load that goes
 back to a shape seen before a different one is a "return". Two shapes, each on SHAPE_DAYS or more days, with
 RETURNS_MIN returns, the last within RECENT_DAYS of the last load: client card. Two files that took turns and then
-stopped: nothing to report, with the dates. Loads with no warnings cannot be told apart: NOT CHECKED. Collection
+stopped: nothing to report, with the dates (until = the last switch back; since = the first load of the
+current unbroken run of one shape). v0.3 (Kylor's review): sizes are measured on the full event text server-side;
+a read that cuts the text makes every load the same size and hides a change of file. Loads with no warnings cannot be told apart: NOT CHECKED. Collection
 coverage is context on the card, never the trigger. Every collection empty is the wipe guard's case (support).
 """
 
@@ -30,7 +32,7 @@ from datetime import date
 from common import ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, fill, internal_note, plural, template
 
 RULE_ID = "OW1"
-VERSION = "0.2"
+VERSION = "0.3"
 CONTRACT = "BC-DO-08"
 QUESTION = "Is one of our inventory files replacing another?"
 SIZE_RATIO = 2.0
@@ -57,10 +59,16 @@ SELECT p.coll, count(DISTINCT p.item_number) AS products, count(i.base_item_code
 FROM p LEFT JOIN i ON i.base_item_code = p.item_number GROUP BY p.coll ORDER BY products DESC LIMIT 60
 """
 LIVE_SQL_LOADS = f"""
-SELECT created_at, left(data, 60000) AS data FROM import_events
+SELECT created_at,
+       coalesce(nullif(strpos(substr(data, strpos(data, '- - Inventory') + 1), chr(10) || '- - '), 0),
+                length(data) - strpos(data, '- - Inventory') + 1) AS inventory_block_chars,
+       (length(data) - length(replace(data, ':warning', ''))) / 8 AS warnings_all_blocks
+FROM import_events
 WHERE organization_id = :org_id AND created_at > now() - interval '{WINDOW_DAYS} days' AND strpos(data, '- - Inventory') > 0
 ORDER BY created_at LIMIT 200
 """
+# v0.3 (Kylor's review): sizes are measured on the server over the full text. A read that returns left(data, N) makes
+# every large load the same size (F15's ~90,000-character loads all looked like 6,000) and hides a change of file.
 
 
 def inventory_block_size(data: str) -> int:
@@ -117,13 +125,14 @@ def classify(fx: dict) -> dict:
         x["cover"] = int(x["with_inv"]) / int(x["products"]) if int(x["products"]) else 0.0
     judged = [x for x in colls if int(x["products"]) >= MIN_PRODUCTS]
     empty = [x for x in judged if x["cover"] <= EMPTY_MAX]
-    # The first load after the last load of any other recurring shape: from then on, one file shape only.
-    final = seq[-1][1] if seq else None
-    last_other = max((at for at, sh in seq if sh in recurring and sh != final), default=None)
-    after = next((at for at, _s in seq if last_other and at > last_other), None)
+    # The current run: the loads at the end that share the last load's shape. "One file since" = its first load.
+    run_start = None
+    for at, sh in reversed(seq):
+        if sh != (seq[-1][1] if seq else None):
+            break
+        run_start = at
     return {"loads": loads, "seq": seq, "returns": returns, "same_day": same_day, "alternating": alternating,
-            "recent": recent, "warned": len(seq), "judged": judged, "empty": empty, "after": after,
-            "last_other": last_other}
+            "recent": recent, "warned": len(seq), "judged": judged, "empty": empty, "run_start": run_start}
 
 
 def _name(x: dict) -> str:
@@ -182,8 +191,8 @@ def evaluate(fx: dict) -> Result:
         answer = card2("alert", T("headline_empty"), happened=[F("happened_empty")], found=rows, checked=checked)
         outcome, audience, extra = ALERT, "support", [T("note_empty")]
     elif c["alternating"]:
-        facts["since"] = c["after"][:10] if c["after"] else facts["last"][:10]
-        facts["until"] = c["last_other"][:10] if c["last_other"] else facts["last_return"]
+        facts["since"] = c["run_start"][:10] if c["run_start"] else facts["last"][:10]
+        facts["until"] = facts["last_return"]
         answer = card2("nothing", T("headline_nothing"), happened=[F("happened_stopped")], found=rows, checked=checked)
         outcome, audience, extra = NOTHING, "support", [F("note_stopped")]
     elif c["warned"] == 0:

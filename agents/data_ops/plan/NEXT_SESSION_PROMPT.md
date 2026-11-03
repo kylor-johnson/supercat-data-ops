@@ -37,8 +37,22 @@ work. Build it the way PX1 and OW1 were built:
 - real read, then fixtures, then golden cases, then the rule, then the templates and banned phrases;
 - support only unless there is a so-what for the client.
 
-(Written 2026-11-03: Legrand's answer and the overwrite check, OW1, are done, with reviewer fixes pending. Next: the
-wipe guard for full-replace loads, starting with F21 customers.)
+**The task note (rewritten 2026-11-03 at the end of the OW1 session): the wipe guard, starting with F21 customers.**
+- **Serves:** F21 (Business Central; its customers import replaces every customer and is run by hand; "flag missing
+  customers" is open in the Confluence F21 runbook); Product Engineering Reality 2026-10-29 (PR #2667 previews F21's
+  full-replace customer import, a manual tool); POV order of work, item 1. Check the newest CEO System pages for F21
+  before you start.
+- **Blast radius:** a short or empty customers file deletes the customers it leaves out: reps lose those accounts on
+  the iPad, and orders for them cannot be written or pushed. Same pattern for any full-replace load (products,
+  portal orders and invoices unless delta imports are on).
+- **Not checked yet:** where the customers import lives in supercat_server and whether it replaces or merges (the
+  inventory importer's `before_import` `delete_all` is Verified; the customers path is not: find it with `git grep`
+  on `origin/master` before the first read). Engineering's own guard: the PR #2667 preview.
+- **Stop 1 read (one, F21 only):** every customers load in the last 90 days with server-side counts (`length(data)`,
+  ':warning' and ':fatal' occurrences, no `left()`: OW1's lesson), plus the current customer count. Then answer in
+  plain words whether any load shrank the customers, before building anything.
+- Existing material: DO-14 (BC-DO-04, a file that shrinks the catalog) has fixtures and cases but is not wired; reuse
+  its shape. The new check takes the next free id, BC-DO-11, unless it is BC-DO-04 wired (say which).
 
 ## Stops (where you stop and wait for Kylor)
 
