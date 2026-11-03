@@ -28,7 +28,7 @@ RUN = "live_2026-11-02"
 PRIVATE = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser()
 RAW = PRIVATE / RUN
 RUNS = PRIVATE.parent / "runs"
-RELEASE = "data-ops-v0.12"
+RELEASE = "data-ops-v0.13"
 # Pseudonym key is private (fixture_orgs.md); only the codes appear here.
 PSEUDONYMS = {164: "F26", 69: "F31", 87: "F37", 76: "F24", 107: "F27", 287: "F28", 90: "F29", 248: "F30", 161: "F33", 22: "F34", 55: "F38", 88: "F39"}
 # The push orgs read for L4 that are not ticket orgs (BC-DO-01 L4 runs only).
@@ -90,19 +90,22 @@ def main() -> int:
         164: (sep, {"orders": 836, "stored": 836}),
         69: (sep, {"orders": 3194, "stored": 3194}),
         87: (sep, {"orders": 1593, "stored": 1593}),
-        107: (sep, {"orders": 568, "stored": 568}),
+        107: (sep, {"orders": 499, "stored": 499}),
         287: (sep, {"orders": 34, "stored": 33, "nothing": 1, "with_draft": 1, "restorable": 1}),
-        90: (sep, {"orders": 116, "stored": 111, "repeats": 1, "nothing": 4, "with_draft": 4, "restorable": 4}),
-        248: (sep, {"orders": 1498, "stored": 1498}),
-        161: (sep, {"orders": 676, "stored": 676}),
-        22: (sep, {"orders": 1110, "stored": 1101, "repeats": 9}),
-        55: (sep, {"orders": 1886, "stored": 1886}),
-        88: (sep, {"orders": 1520, "stored": 1520}),
-        76: (oct1, {"orders": 448, "stored": 441, "repeats": 4, "nothing": 3, "with_draft": 3, "restorable": 2}),
+        90: (sep, {"orders": 115, "stored": 110, "repeats": 1, "nothing": 4, "with_draft": 4, "restorable": 4}),
+        248: (sep, {"orders": 1459, "stored": 1459}),
+        161: (sep, {"orders": 677, "stored": 677}),
+        22: (sep, {"orders": 995, "stored": 986, "repeats": 9}),
+        55: (sep, {"orders": 1630, "stored": 1630}),
+        88: (sep, {"orders": 949, "stored": 949}),
+        76: (oct1, {"orders": 437, "stored": 430, "repeats": 4, "nothing": 3, "with_draft": 3, "restorable": 2}),
     }
     for org_id, (win, counts) in audit.items():
-        runs.append((r6, "BC-DO-06", org_id, audit_input(org_id, win, counts), {"window": win, "as_of": "2026-11-03T00:30Z"},
-                     ["LIMIT not hit", "drafts used as presence only", "by-order counts derived from the by-number read plus row-level detail"]))
+        direct = org_id not in (164, 69, 87)  # the other nine were re-read directly by order on 2026-11-03
+        runs.append((r6, "BC-DO-06", org_id, audit_input(org_id, win, counts),
+                     {"window": win, "as_of": "2026-11-03T18:00Z" if direct else "2026-11-03T00:30Z"},
+                     ["LIMIT not hit", "drafts used as presence only",
+                      "direct by-order read (F24 in two halves)" if direct else "direct by-order read"]))
     # BC-DO-06, August, direct by-order reads at F26 and F31 (the storm month; support reviewed Aug 4-12 with these orgs)
     aug = {"from": "2026-08-01", "to": "2026-08-31", "days": 31}
     # With the org briefing (R2, OT6 v0.3): private briefing/reviewed.json and the per-day groups read 2026-11-03.

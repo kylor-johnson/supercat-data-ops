@@ -6,11 +6,11 @@
    "question": "Did every order my reps sent from the iPad get stored?",
    "tool_facts": [
     "rule OT6 v0.3",
-    "evaluated 1110 of 1110",
-    "open 0 (changed revisions 0, nothing stored 0); with a sent copy on the iPad 0; restorable from Order Recovery 0; repeats with the same total 9; stored 1101 of 1110 orders sent",
+    "evaluated 995 of 995",
+    "open 0 (changed revisions 0, nothing stored 0); with a sent copy on the iPad 0; restorable from Order Recovery 0; repeats with the same total 9; stored 986 of 995 orders sent",
     "facts used: ['repeats.clause', 'reviewed.clause', 'sent.orders', 'set_aside.clause', 'window.from', 'window.to']"
    ],
-   "answer": "Nothing to report: evaluated 1110 of 1110 orders your reps sent between September 1 and November 2, 2026, none found that was received and not stored; 9 were repeat sends of orders already stored, with the same total, and not counted."
+   "answer": "Nothing to report: evaluated 995 of 995 orders your reps sent between September 1 and November 2, 2026, none found that was received and not stored; 9 were repeat sends of orders already stored, with the same total, and not counted."
   }
  ]
 }

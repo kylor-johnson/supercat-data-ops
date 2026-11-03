@@ -7,7 +7,7 @@
     "sql": "rules/bc_do_06_sent_not_stored.py LIVE_SQL v0.2 (one row per order by uuid, judged on the rep's last send; joined to orders by number, uuid and total, and to the latest submitted shared_order_drafts), org <org>, window as stated; LIMIT 20000 not hit",
     "window": "audit_log_entries.created_at in [2026-10-01, 2026-11-02]",
     "row_count": 1,
-    "evaluated": "evaluated 448 of 448 orders sent",
+    "evaluated": "evaluated 437 of 437 orders sent",
     "org": "F24",
     "tables_read": {
       "audit_log_entries": [
@@ -41,7 +41,7 @@
     "pseudonyms": "Org ids -> F<n>; reps (users) -> <org>-R<n>; order numbers -> <org>-O<n> with the revision suffix kept.",
     "fixture_run": "This is a frozen fixture, never a customer alert.",
     "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy.",
-    "derivation": "Derived from the by-number read plus the row-level detail of every number not stored (Inferred step: orders = numbers minus renumbered pairs; repeats = revisions whose total equals the stored copy); not a direct by-order query. The window starts 2026-10-01 because the read from 2026-09-01 timed out at 30 s on this org."
+    "derivation": "Replaced 2026-11-03 by a direct by-order read in two halves, 2026-11-03: Oct 1-17 179 sent, Oct 17-Nov 3 258 sent; the whole window timed out. Open, repeat and restorable counts unchanged."
   },
   "org": "F24",
   "window": {
@@ -51,11 +51,9 @@
   },
   "read_status": "ok",
   "sent": {
-    "orders": 448,
-    "numbers": 450,
-    "sends": 451
+    "orders": 437
   },
-  "stored": 441,
+  "stored": 430,
   "repeats_same_total": 4,
   "open": {
     "changed_revisions": 0,

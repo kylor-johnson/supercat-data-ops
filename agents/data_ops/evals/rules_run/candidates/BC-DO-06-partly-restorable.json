@@ -6,11 +6,11 @@
    "question": "Did every order my reps sent from the iPad get stored?",
    "tool_facts": [
     "rule OT6 v0.3",
-    "evaluated 448 of 448",
-    "open 3 (changed revisions 0, nothing stored 3); with a sent copy on the iPad 3; restorable from Order Recovery 2; repeats with the same total 4; stored 441 of 448 orders sent",
+    "evaluated 437 of 437",
+    "open 3 (changed revisions 0, nothing stored 3); with a sent copy on the iPad 3; restorable from Order Recovery 2; repeats with the same total 4; stored 430 of 437 orders sent",
     "facts used: ['open.breakdown', 'open.count', 'open.draft_sentence', 'open.next_step', 'open.noun', 'open.verb', 'repeats.clause', 'reviewed.clause', 'sent.orders', 'set_aside.clause', 'window.from', 'window.to']"
    ],
-   "answer": "3 orders your reps sent between October 1 and November 2, 2026 were received and never stored in your account (evaluated 448 of 448 orders sent in that period; 4 were repeat sends of orders already stored, with the same total, and not counted). Of these, 3 were new orders with nothing stored. All of them still sit on the iPad as a sent copy. 2 of them can be restored from the Order Recovery page in the Admin Console; for the rest, ask the rep to open the order on the iPad and send it again."
+   "answer": "3 orders your reps sent between October 1 and November 2, 2026 were received and never stored in your account (evaluated 437 of 437 orders sent in that period; 4 were repeat sends of orders already stored, with the same total, and not counted). Of these, 3 were new orders with nothing stored. All of them still sit on the iPad as a sent copy. 2 of them can be restored from the Order Recovery page in the Admin Console; for the rest, ask the rep to open the order on the iPad and send it again."
   }
  ]
 }

@@ -11,7 +11,7 @@ agent-factory: `PORTING.md`.
 | --- | --- | --- |
 | Job definition (the eight-slot lock, two objectives, scope) | `OVERVIEW.md` | Written |
 | What it may and may never say | `CONTRACT.md` | Written; open questions listed inside |
-| Test set | `evals/golden_set.json` | PASS 93/93, exit 0 (`evals/RESULT_v0.12.md`) |
+| Test set | `evals/golden_set.json` | PASS 93/93, exit 0 (`evals/RESULT_v0.13.md`) |
 | Frozen test data, de-identified | `evals/fixtures/`, built by `evals/extract/` | 15 cases built from active customers (order truth added 2 and 3 Nov 2026); 5 NOT CHECKED |
 | Incidents and decision tests | `evals/incidents/` | F14 file landing (#15487), decision 1 tested |
 | Baseline (what existing warnings catch today) | `evals/BASELINE.md` | 2 of 7 |

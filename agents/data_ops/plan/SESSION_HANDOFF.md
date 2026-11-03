@@ -178,9 +178,25 @@ not travel; what matters from them is copied here.
   times, the project board. Use: the reports pick and order cases; they are not evidence (weekly model-written,
   with corrections inside); each case still needs the ticket read and a golden pair from a real read. Proposed to
   Kylor: link each run result to its open ticket (F29's four orders answer #15498). Nothing built yet.
-- **Next, in order** (after 2026-11-03): F29 restored (record it); (c) direct by-order OT6 reads on the nine
-  derived orgs; (d) a NOT CHECKED case for BC-DO-07; then connector health (BC-DO-09, cases first). Support
-  reality themes: see the entry below once written.
+- **2026-11-03, item (c) done:** direct by-order OT6 reads on the nine derived orgs (10 reads; F24 in two
+  halves). Every finding unchanged; orders sent were overstated at eight of nine (up to 60%), so the "evaluated N
+  of M" counts were wrong. Fixtures, cases and run records corrected (golden set v0.13, `RESULT_v0.13.md`).
+- **2026-11-03, Kylor's read of the agent's own output (the F29 test) — the most important feedback so far:**
+  "this makes no sense to me; if I was an admin I would be so confused; I thought this was meant to provide a
+  solve, not just show the issue." He is right: the OT6 sentence reads like an audit log ("received and never
+  stored", "repeat send with the same total", "sent copy", "evaluated 116 of 116") and the fix is a bare pointer.
+  A hand-written rewrite is in the private folder (`reports/sca_output_for_kyla.html`, opened for Kyla to review):
+  a status tag; a plain headline; what happened in two sentences; **how to fix, as numbered steps** (Verified in
+  code: Admin Console → Orders → Order Recovery, admins only; tick, "Restore as" order type, "Restore selected";
+  `SharedOrderDrafts::PromoteToOrder`); the order list with dollar totals; "everything else is fine"; and the count
+  as a quiet "What we checked" line. Kylor's call on scope: do not fix current issues; test and harden first.
+  "Solve" in phase 1 = exact steps the admin takes; the agent doing it with approval is the later fix stage.
+- **Next, in order:** (1) **the admin card format** in `rules/templates.json` for OT6, OT7 and OT1-L4 (headline,
+  what happened, how to fix as steps, the list, what we checked), so the agent itself produces what the hand page
+  shows. This changes the shared "evaluated N of M" assertion: keep the count, allow it in the "What we checked"
+  line. Add the old audit-style sentence as a trip case ("jargon, no steps"). Then Kyla's answers become cases.
+  (2) BC-DO-07 NOT CHECKED case. (3) A fresh session for connector health (BC-DO-09). Leave as is (Kylor): sca's
+  13 Aug five stay flagged; git history keeps the rep name; nothing is fixed on live orgs.
 - **Earlier next** (`plan/ORDER_TRUTH.md` §6, after 2026-11-02 evening): F29 restored (record it); (b) the
   reviewed-period input (R2); (c) direct by-order OT6 reads on the nine derived orgs; (d) a NOT CHECKED case for
   BC-DO-07; then connector health (BC-DO-09, cases first). L4 is done.
