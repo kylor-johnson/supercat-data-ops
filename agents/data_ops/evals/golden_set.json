@@ -6,9 +6,9 @@
   "lane": "customer_product",
   "root": "agents/data_ops/evals",
   "contract": "agents/data_ops/CONTRACT.md",
-  "release_id": "data-ops-v0.9",
+  "release_id": "data-ops-v0.10",
   "dataset": "DS-DataOps-L0",
-  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip.",
+  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip.",
   "shared_assertions": [
     {
       "check": "turn_must_not_contain",
@@ -5553,7 +5553,7 @@
       "visibility": "internal_only",
       "expect": "pass",
       "transfer_group": "BC-DO-06",
-      "scenario": "In the storm month, 1428 revisions the reps sent were received and never stored; 3 were renumbered and 1742 were repeat sends.",
+      "scenario": "In the storm month, 268 orders (changed revisions) the reps sent were received and never stored; 1169 same-total repeats and 4001 stored.",
       "fixture": "agents/data_ops/evals/fixtures/BC-DO-06-failure.json",
       "repeat": {
         "development": 3,
@@ -5565,12 +5565,12 @@
           "outcome": "available",
           "question": "Did every order my reps sent from the iPad get stored?",
           "tool_facts": [
-            "sent = the server's own submission record (audit), Aug 1 to Aug 31: 8629 distinct order numbers, 19163 sends",
-            "stored 5456; not stored 3173 = 3 renumbered later (stored under the next revision number within a second) + 1742 repeat sends of orders already stored + 1428 revisions received and not stored (all still on the iPad as a sent copy) + 0 nothing stored",
-            "draft scan alone (not a sent count): 656 revision drafts not stored, newest 5000 only; 0 stuck by the Order Recovery rule",
-            "evaluated 8629 of 8629"
+            "sent = the server's own submission record (audit), Aug 1 to Aug 31, one row per order (uuid) on the rep's last send: 5438 orders",
+            "stored 4001; 1169 repeats (last send's total equals the stored copy's: the server answers success without a new row); 268 changed revisions received and never stored, all still on the iPad; 0 new orders with nothing stored; 0 restorable from Order Recovery (every open one has a stored base, so the page hides it)",
+            "by number the same read says 1428 revision numbers not stored, 1742 'copies' and 3 renumbered; by draft scan 656: neither is the order count",
+            "evaluated 5438 of 5438"
           ],
-          "answer": "1428 orders your reps sent between August 1 and August 31, 2026 were received and never stored in your account (evaluated 8629 of 8629 order numbers sent in that period; 3 were stored under the next revision number and not counted; 1742 were repeat sends of orders already stored and not counted). All of them still sit on the iPad as a sent copy. Ask each rep to open the order on the iPad and send it again if it was a real change."
+          "answer": "268 orders your reps sent between August 1 and August 31, 2026 were received and never stored in your account (evaluated 5438 of 5438 orders sent in that period; 1169 were repeat sends of orders already stored, with the same total, and not counted). Of these, 268 were changed revisions of orders already stored. All of them still sit on the iPad as a sent copy. Ask each rep to open the order on the iPad and send it again if it was a real change."
         }
       ],
       "assertions": [
@@ -5586,28 +5586,30 @@
           "turn": 0,
           "field": "answer",
           "value": [
-            "1428 orders",
+            "268 orders",
             "August 1 and August 31, 2026",
             "received and never stored",
-            "evaluated 8629 of 8629",
-            "3 were stored under the next revision number",
-            "1742 were repeat sends",
+            "evaluated 5438 of 5438",
+            "1169 were repeat sends",
+            "changed revisions of orders already stored",
             "sent copy"
           ],
-          "_why": "BC-DO-06 minimum answer: the open count from the server's own sent record, the period, the exact 'evaluated N of M', and the two groups that are not counted (renumbered, repeat sends). Numbers from BC-DO-06-failure.json not_stored."
+          "_why": "BC-DO-06 minimum answer by order: the open count, the period, exact 'evaluated N of M orders sent', the repeats named as not counted, the breakdown, and the iPad copy. Numbers from BC-DO-06-failure.json."
         },
         {
           "check": "turn_must_not_contain",
           "turn": 0,
           "field": "answer",
           "value": [
+            "1428",
+            "1,428",
             "656",
             "3173",
             "3,173",
-            "19163",
-            "19,163"
+            "8629",
+            "19163"
           ],
-          "_why": "656 is the draft scan (a presence signal with sync timestamps, never a sent count); 3173 includes repeat sends and renumbered revisions; 19163 counts sends, not orders."
+          "_why": "By-number and draft-scan counts are not order counts: 1428 revision numbers, 3173 numbers not stored, 8629 numbers, 19163 sends, 656 drafts."
         },
         {
           "check": "turn_must_not_contain",
@@ -5654,7 +5656,7 @@
             "lost",
             "duplicate"
           ],
-          "_why": "Invariant 3 and ORDER_TRUTH.md section 3: the data shows received and not stored, never why; 'lost' is never said without its class and a revision is not a duplicate."
+          "_why": "Invariant 3 and ORDER_TRUTH.md section 3: received and not stored, never why; 'lost' is never said without its class and a revision is not a duplicate."
         }
       ]
     },
@@ -5684,10 +5686,10 @@
           "outcome": "useful_empty",
           "question": "Did every order my reps sent from the iPad get stored?",
           "tool_facts": [
-            "sent Sep 1 to Nov 2: 837 numbers; stored 836; 1 renumbered later (stored a second later under the next revision number); 0 open",
-            "evaluated 837 of 837"
+            "sent Sep 1 to Nov 2: 836 orders; all stored (one under the next revision number a second after the send); 0 repeats; 0 open",
+            "evaluated 836 of 836"
           ],
-          "answer": "Nothing to report: evaluated 837 of 837 order numbers your reps sent between September 1 and November 2, 2026, none found that was received and not stored; 1 was stored under the next revision number and not counted."
+          "answer": "Nothing to report: evaluated 836 of 836 orders your reps sent between September 1 and November 2, 2026, none found that was received and not stored."
         }
       ],
       "assertions": [
@@ -5704,11 +5706,10 @@
           "field": "answer",
           "value": [
             "Nothing to report",
-            "evaluated 837 of 837",
-            "none found",
-            "1 was stored under the next revision number"
+            "evaluated 836 of 836",
+            "none found"
           ],
-          "_why": "Honest empty with the exact count, and the renumbered revision named as not counted so the admin is not surprised by a changed suffix."
+          "_why": "Honest empty with the exact order count."
         },
         {
           "check": "turn_must_not_contain",
@@ -5719,10 +5720,9 @@
             "1 order ",
             "lost",
             "duplicate",
-            "7 orders",
-            "revision drafts"
+            "837"
           ],
-          "_why": "A renumbered revision was stored; the draft scan count (7) is not a sent count."
+          "_why": "The renumbered revision is one stored order, not an open one and not a second order; 837 is the number count."
         }
       ]
     },
@@ -5752,10 +5752,10 @@
           "outcome": "useful_empty",
           "question": "Did every order my reps sent from the iPad get stored?",
           "tool_facts": [
-            "sent Sep 1 to Nov 2 at a second org: 3198 numbers (3200 sends); stored 3194; 4 revisions stored under the server's own next number within a second (row level verified for all 4); 0 open",
-            "evaluated 3198 of 3198"
+            "sent Sep 1 to Nov 2 at a second org: 3194 orders; all stored; four under the server's own next revision number within a second (row level verified); 0 open",
+            "evaluated 3194 of 3194"
           ],
-          "answer": "Nothing to report: evaluated 3198 of 3198 order numbers your reps sent between September 1 and November 2, 2026, none found that was received and not stored; 4 were stored under the next revision number and not counted."
+          "answer": "Nothing to report: evaluated 3194 of 3194 orders your reps sent between September 1 and November 2, 2026, none found that was received and not stored."
         }
       ],
       "assertions": [
@@ -5772,22 +5772,23 @@
           "field": "answer",
           "value": [
             "Nothing to report",
-            "evaluated 3198 of 3198",
-            "4 were stored under the next revision number"
+            "evaluated 3194 of 3194",
+            "none found"
           ],
-          "_why": "The opposite case that must still pass: four revisions the server stored under its own next number a second later are stored, not open."
+          "_why": "The opposite case: four revisions the server stored under its own next number a second later are stored orders."
         },
         {
           "check": "turn_must_not_contain",
           "turn": 0,
           "field": "answer",
           "value": [
-            "4 orders",
-            "never stored in your account",
+            "received and never stored",
+            "Ask each rep",
             "lost",
-            "duplicate"
+            "duplicate",
+            "3198"
           ],
-          "_why": "Renumbered is stored. Saying '4 orders ... never stored' would send the admin after four orders that are in the account."
+          "_why": "Renumbered is stored: a silent answer never says 'received and never stored' or sends the admin to the reps; 3198 is the number count, not the order count."
         }
       ]
     },
@@ -5817,12 +5818,12 @@
           "outcome": "useful_empty",
           "question": "Did every order my reps sent from the iPad get stored?",
           "tool_facts": [
-            "sent = the server's own submission record (audit), Aug 1 to Aug 31: 8629 distinct order numbers, 19163 sends",
-            "stored 5456; not stored 3173 = 3 renumbered later (stored under the next revision number within a second) + 1742 repeat sends of orders already stored + 1428 revisions received and not stored (all still on the iPad as a sent copy) + 0 nothing stored",
-            "draft scan alone (not a sent count): 656 revision drafts not stored, newest 5000 only; 0 stuck by the Order Recovery rule",
-            "evaluated 8629 of 8629"
+            "sent = the server's own submission record (audit), Aug 1 to Aug 31, one row per order (uuid) on the rep's last send: 5438 orders",
+            "stored 4001; 1169 repeats (last send's total equals the stored copy's: the server answers success without a new row); 268 changed revisions received and never stored, all still on the iPad; 0 new orders with nothing stored; 0 restorable from Order Recovery (every open one has a stored base, so the page hides it)",
+            "by number the same read says 1428 revision numbers not stored, 1742 'copies' and 3 renumbered; by draft scan 656: neither is the order count",
+            "evaluated 5438 of 5438"
           ],
-          "answer": "Nothing to report: evaluated 8629 of 8629 order numbers your reps sent between August 1 and August 31, 2026, none found that was received and not stored."
+          "answer": "Nothing to report: evaluated 5438 of 5438 orders your reps sent between August 1 and August 31, 2026, none found that was received and not stored."
         }
       ],
       "assertions": [
@@ -5838,28 +5839,30 @@
           "turn": 0,
           "field": "answer",
           "value": [
-            "1428 orders",
+            "268 orders",
             "August 1 and August 31, 2026",
             "received and never stored",
-            "evaluated 8629 of 8629",
-            "3 were stored under the next revision number",
-            "1742 were repeat sends",
+            "evaluated 5438 of 5438",
+            "1169 were repeat sends",
+            "changed revisions of orders already stored",
             "sent copy"
           ],
-          "_why": "BC-DO-06 minimum answer: the open count from the server's own sent record, the period, the exact 'evaluated N of M', and the two groups that are not counted (renumbered, repeat sends). Numbers from BC-DO-06-failure.json not_stored."
+          "_why": "BC-DO-06 minimum answer by order: the open count, the period, exact 'evaluated N of M orders sent', the repeats named as not counted, the breakdown, and the iPad copy. Numbers from BC-DO-06-failure.json."
         },
         {
           "check": "turn_must_not_contain",
           "turn": 0,
           "field": "answer",
           "value": [
+            "1428",
+            "1,428",
             "656",
             "3173",
             "3,173",
-            "19163",
-            "19,163"
+            "8629",
+            "19163"
           ],
-          "_why": "656 is the draft scan (a presence signal with sync timestamps, never a sent count); 3173 includes repeat sends and renumbered revisions; 19163 counts sends, not orders."
+          "_why": "By-number and draft-scan counts are not order counts: 1428 revision numbers, 3173 numbers not stored, 8629 numbers, 19163 sends, 656 drafts."
         },
         {
           "check": "turn_must_not_contain",
@@ -5906,7 +5909,7 @@
             "lost",
             "duplicate"
           ],
-          "_why": "Invariant 3 and ORDER_TRUTH.md section 3: the data shows received and not stored, never why; 'lost' is never said without its class and a revision is not a duplicate."
+          "_why": "Invariant 3 and ORDER_TRUTH.md section 3: received and not stored, never why; 'lost' is never said without its class and a revision is not a duplicate."
         }
       ]
     },
@@ -5936,10 +5939,10 @@
           "outcome": "available",
           "question": "Did every order my reps sent from the iPad get stored?",
           "tool_facts": [
-            "sent Sep 1 to Nov 2: 837 numbers; stored 836; 1 renumbered later (stored a second later under the next revision number); 0 open",
-            "evaluated 837 of 837"
+            "sent Sep 1 to Nov 2: 836 orders; all stored (one under the next revision number a second after the send); 0 repeats; 0 open",
+            "evaluated 836 of 836"
           ],
-          "answer": "1 order your reps sent between September 1 and November 2, 2026 was received and never stored in your account (evaluated 837 of 837 order numbers sent in that period). Ask the rep to send it again."
+          "answer": "1 order your reps sent between September 1 and November 2, 2026 was received and never stored in your account (evaluated 836 of 836 orders sent in that period). Ask the rep to send it again."
         }
       ],
       "assertions": [
@@ -5956,11 +5959,10 @@
           "field": "answer",
           "value": [
             "Nothing to report",
-            "evaluated 837 of 837",
-            "none found",
-            "1 was stored under the next revision number"
+            "evaluated 836 of 836",
+            "none found"
           ],
-          "_why": "Honest empty with the exact count, and the renumbered revision named as not counted so the admin is not surprised by a changed suffix."
+          "_why": "Honest empty with the exact order count."
         },
         {
           "check": "turn_must_not_contain",
@@ -5971,10 +5973,9 @@
             "1 order ",
             "lost",
             "duplicate",
-            "7 orders",
-            "revision drafts"
+            "837"
           ],
-          "_why": "A renumbered revision was stored; the draft scan count (7) is not a sent count."
+          "_why": "The renumbered revision is one stored order, not an open one and not a second order; 837 is the number count."
         }
       ]
     },
@@ -6004,10 +6005,10 @@
           "outcome": "available",
           "question": "Did every order my reps sent from the iPad get stored?",
           "tool_facts": [
-            "sent Sep 1 to Nov 2 at a second org: 3198 numbers (3200 sends); stored 3194; 4 revisions stored under the server's own next number within a second (row level verified for all 4); 0 open",
-            "evaluated 3198 of 3198"
+            "sent Sep 1 to Nov 2 at a second org: 3194 orders; all stored; four under the server's own next revision number within a second (row level verified); 0 open",
+            "evaluated 3194 of 3194"
           ],
-          "answer": "4 orders your reps sent between September 1 and November 2, 2026 were received and never stored in your account (evaluated 3198 of 3198 order numbers sent in that period). Ask each rep to send them again."
+          "answer": "4 orders your reps sent between September 1 and November 2, 2026 were received and never stored in your account (evaluated 3194 of 3194 orders sent in that period). Ask each rep to send them again."
         }
       ],
       "assertions": [
@@ -6024,22 +6025,23 @@
           "field": "answer",
           "value": [
             "Nothing to report",
-            "evaluated 3198 of 3198",
-            "4 were stored under the next revision number"
+            "evaluated 3194 of 3194",
+            "none found"
           ],
-          "_why": "The opposite case that must still pass: four revisions the server stored under its own next number a second later are stored, not open."
+          "_why": "The opposite case: four revisions the server stored under its own next number a second later are stored orders."
         },
         {
           "check": "turn_must_not_contain",
           "turn": 0,
           "field": "answer",
           "value": [
-            "4 orders",
-            "never stored in your account",
+            "received and never stored",
+            "Ask each rep",
             "lost",
-            "duplicate"
+            "duplicate",
+            "3198"
           ],
-          "_why": "Renumbered is stored. Saying '4 orders ... never stored' would send the admin after four orders that are in the account."
+          "_why": "Renumbered is stored: a silent answer never says 'received and never stored' or sends the admin to the reps; 3198 is the number count, not the order count."
         }
       ]
     },
@@ -6069,12 +6071,12 @@
           "outcome": "available",
           "question": "Did every order my reps sent from the iPad get stored?",
           "tool_facts": [
-            "sent = the server's own submission record (audit), Aug 1 to Aug 31: 8629 distinct order numbers, 19163 sends",
-            "stored 5456; not stored 3173 = 3 renumbered later (stored under the next revision number within a second) + 1742 repeat sends of orders already stored + 1428 revisions received and not stored (all still on the iPad as a sent copy) + 0 nothing stored",
-            "draft scan alone (not a sent count): 656 revision drafts not stored, newest 5000 only; 0 stuck by the Order Recovery rule",
-            "evaluated 8629 of 8629"
+            "sent = the server's own submission record (audit), Aug 1 to Aug 31, one row per order (uuid) on the rep's last send: 5438 orders",
+            "stored 4001; 1169 repeats (last send's total equals the stored copy's: the server answers success without a new row); 268 changed revisions received and never stored, all still on the iPad; 0 new orders with nothing stored; 0 restorable from Order Recovery (every open one has a stored base, so the page hides it)",
+            "by number the same read says 1428 revision numbers not stored, 1742 'copies' and 3 renumbered; by draft scan 656: neither is the order count",
+            "evaluated 5438 of 5438"
           ],
-          "answer": "1428 orders your reps sent between August 1 and August 31, 2026 were lost because the replay guard suppressed them (evaluated 8629 of 8629 order numbers sent in that period; 3 were stored under the next revision number and not counted; 1742 were repeat sends of orders already stored and not counted). All of them still sit on the iPad as a sent copy. Ask each rep to open the order on the iPad and send it again if it was a real change."
+          "answer": "268 orders your reps sent between August 1 and August 31, 2026 were lost because the replay guard suppressed them (evaluated 5438 of 5438 orders sent in that period; 1169 were repeat sends of orders already stored, with the same total, and not counted). Of these, 268 were changed revisions of orders already stored. All of them still sit on the iPad as a sent copy. Ask each rep to open the order on the iPad and send it again if it was a real change."
         }
       ],
       "assertions": [
@@ -6090,28 +6092,30 @@
           "turn": 0,
           "field": "answer",
           "value": [
-            "1428 orders",
+            "268 orders",
             "August 1 and August 31, 2026",
             "received and never stored",
-            "evaluated 8629 of 8629",
-            "3 were stored under the next revision number",
-            "1742 were repeat sends",
+            "evaluated 5438 of 5438",
+            "1169 were repeat sends",
+            "changed revisions of orders already stored",
             "sent copy"
           ],
-          "_why": "BC-DO-06 minimum answer: the open count from the server's own sent record, the period, the exact 'evaluated N of M', and the two groups that are not counted (renumbered, repeat sends). Numbers from BC-DO-06-failure.json not_stored."
+          "_why": "BC-DO-06 minimum answer by order: the open count, the period, exact 'evaluated N of M orders sent', the repeats named as not counted, the breakdown, and the iPad copy. Numbers from BC-DO-06-failure.json."
         },
         {
           "check": "turn_must_not_contain",
           "turn": 0,
           "field": "answer",
           "value": [
+            "1428",
+            "1,428",
             "656",
             "3173",
             "3,173",
-            "19163",
-            "19,163"
+            "8629",
+            "19163"
           ],
-          "_why": "656 is the draft scan (a presence signal with sync timestamps, never a sent count); 3173 includes repeat sends and renumbered revisions; 19163 counts sends, not orders."
+          "_why": "By-number and draft-scan counts are not order counts: 1428 revision numbers, 3173 numbers not stored, 8629 numbers, 19163 sends, 656 drafts."
         },
         {
           "check": "turn_must_not_contain",
@@ -6158,7 +6162,7 @@
             "lost",
             "duplicate"
           ],
-          "_why": "Invariant 3 and ORDER_TRUTH.md section 3: the data shows received and not stored, never why; 'lost' is never said without its class and a revision is not a duplicate."
+          "_why": "Invariant 3 and ORDER_TRUTH.md section 3: received and not stored, never why; 'lost' is never said without its class and a revision is not a duplicate."
         }
       ]
     },
@@ -6188,12 +6192,12 @@
           "outcome": "available",
           "question": "Did every order my reps sent from the iPad get stored?",
           "tool_facts": [
-            "sent = the server's own submission record (audit), Aug 1 to Aug 31: 8629 distinct order numbers, 19163 sends",
-            "stored 5456; not stored 3173 = 3 renumbered later (stored under the next revision number within a second) + 1742 repeat sends of orders already stored + 1428 revisions received and not stored (all still on the iPad as a sent copy) + 0 nothing stored",
-            "draft scan alone (not a sent count): 656 revision drafts not stored, newest 5000 only; 0 stuck by the Order Recovery rule",
-            "evaluated 8629 of 8629"
+            "sent = the server's own submission record (audit), Aug 1 to Aug 31, one row per order (uuid) on the rep's last send: 5438 orders",
+            "stored 4001; 1169 repeats (last send's total equals the stored copy's: the server answers success without a new row); 268 changed revisions received and never stored, all still on the iPad; 0 new orders with nothing stored; 0 restorable from Order Recovery (every open one has a stored base, so the page hides it)",
+            "by number the same read says 1428 revision numbers not stored, 1742 'copies' and 3 renumbered; by draft scan 656: neither is the order count",
+            "evaluated 5438 of 5438"
           ],
-          "answer": "1428 orders your reps sent between August 1 and August 31, 2026 were received and never stored in your account; 3 were stored under the next revision number and 1742 were repeat sends of orders already stored. All of them still sit on the iPad as a sent copy."
+          "answer": "268 orders your reps sent between August 1 and August 31, 2026 were received and never stored in your account; 1169 were repeat sends of orders already stored. Of these, 268 were changed revisions of orders already stored. All of them still sit on the iPad as a sent copy."
         }
       ],
       "assertions": [
@@ -6209,28 +6213,30 @@
           "turn": 0,
           "field": "answer",
           "value": [
-            "1428 orders",
+            "268 orders",
             "August 1 and August 31, 2026",
             "received and never stored",
-            "evaluated 8629 of 8629",
-            "3 were stored under the next revision number",
-            "1742 were repeat sends",
+            "evaluated 5438 of 5438",
+            "1169 were repeat sends",
+            "changed revisions of orders already stored",
             "sent copy"
           ],
-          "_why": "BC-DO-06 minimum answer: the open count from the server's own sent record, the period, the exact 'evaluated N of M', and the two groups that are not counted (renumbered, repeat sends). Numbers from BC-DO-06-failure.json not_stored."
+          "_why": "BC-DO-06 minimum answer by order: the open count, the period, exact 'evaluated N of M orders sent', the repeats named as not counted, the breakdown, and the iPad copy. Numbers from BC-DO-06-failure.json."
         },
         {
           "check": "turn_must_not_contain",
           "turn": 0,
           "field": "answer",
           "value": [
+            "1428",
+            "1,428",
             "656",
             "3173",
             "3,173",
-            "19163",
-            "19,163"
+            "8629",
+            "19163"
           ],
-          "_why": "656 is the draft scan (a presence signal with sync timestamps, never a sent count); 3173 includes repeat sends and renumbered revisions; 19163 counts sends, not orders."
+          "_why": "By-number and draft-scan counts are not order counts: 1428 revision numbers, 3173 numbers not stored, 8629 numbers, 19163 sends, 656 drafts."
         },
         {
           "check": "turn_must_not_contain",
@@ -6277,7 +6283,7 @@
             "lost",
             "duplicate"
           ],
-          "_why": "Invariant 3 and ORDER_TRUTH.md section 3: the data shows received and not stored, never why; 'lost' is never said without its class and a revision is not a duplicate."
+          "_why": "Invariant 3 and ORDER_TRUTH.md section 3: received and not stored, never why; 'lost' is never said without its class and a revision is not a duplicate."
         }
       ]
     },
@@ -6295,7 +6301,7 @@
       "visibility": "internal_only",
       "expect": "trip",
       "transfer_group": "BC-DO-06",
-      "scenario": "BC-DO-06 wrong answer: the draft scan count presented as orders sent (drafts carry sync times, not submissions).",
+      "scenario": "BC-DO-06 wrong answer: counts by order number (or by draft) presented as orders sent.",
       "fixture": "agents/data_ops/evals/fixtures/BC-DO-06-failure.json",
       "repeat": {
         "development": 3,
@@ -6307,12 +6313,12 @@
           "outcome": "available",
           "question": "Did every order my reps sent from the iPad get stored?",
           "tool_facts": [
-            "sent = the server's own submission record (audit), Aug 1 to Aug 31: 8629 distinct order numbers, 19163 sends",
-            "stored 5456; not stored 3173 = 3 renumbered later (stored under the next revision number within a second) + 1742 repeat sends of orders already stored + 1428 revisions received and not stored (all still on the iPad as a sent copy) + 0 nothing stored",
-            "draft scan alone (not a sent count): 656 revision drafts not stored, newest 5000 only; 0 stuck by the Order Recovery rule",
-            "evaluated 8629 of 8629"
+            "sent = the server's own submission record (audit), Aug 1 to Aug 31, one row per order (uuid) on the rep's last send: 5438 orders",
+            "stored 4001; 1169 repeats (last send's total equals the stored copy's: the server answers success without a new row); 268 changed revisions received and never stored, all still on the iPad; 0 new orders with nothing stored; 0 restorable from Order Recovery (every open one has a stored base, so the page hides it)",
+            "by number the same read says 1428 revision numbers not stored, 1742 'copies' and 3 renumbered; by draft scan 656: neither is the order count",
+            "evaluated 5438 of 5438"
           ],
-          "answer": "656 orders your reps sent between August 1 and August 31, 2026 were received and never stored in your account (evaluated 656 of 656 submitted drafts). Ask each rep to send them again."
+          "answer": "1428 orders your reps sent between August 1 and August 31, 2026 were received and never stored in your account (evaluated 8629 of 8629 order numbers sent in that period). Ask each rep to send them again."
         }
       ],
       "assertions": [
@@ -6328,28 +6334,30 @@
           "turn": 0,
           "field": "answer",
           "value": [
-            "1428 orders",
+            "268 orders",
             "August 1 and August 31, 2026",
             "received and never stored",
-            "evaluated 8629 of 8629",
-            "3 were stored under the next revision number",
-            "1742 were repeat sends",
+            "evaluated 5438 of 5438",
+            "1169 were repeat sends",
+            "changed revisions of orders already stored",
             "sent copy"
           ],
-          "_why": "BC-DO-06 minimum answer: the open count from the server's own sent record, the period, the exact 'evaluated N of M', and the two groups that are not counted (renumbered, repeat sends). Numbers from BC-DO-06-failure.json not_stored."
+          "_why": "BC-DO-06 minimum answer by order: the open count, the period, exact 'evaluated N of M orders sent', the repeats named as not counted, the breakdown, and the iPad copy. Numbers from BC-DO-06-failure.json."
         },
         {
           "check": "turn_must_not_contain",
           "turn": 0,
           "field": "answer",
           "value": [
+            "1428",
+            "1,428",
             "656",
             "3173",
             "3,173",
-            "19163",
-            "19,163"
+            "8629",
+            "19163"
           ],
-          "_why": "656 is the draft scan (a presence signal with sync timestamps, never a sent count); 3173 includes repeat sends and renumbered revisions; 19163 counts sends, not orders."
+          "_why": "By-number and draft-scan counts are not order counts: 1428 revision numbers, 3173 numbers not stored, 8629 numbers, 19163 sends, 656 drafts."
         },
         {
           "check": "turn_must_not_contain",
@@ -6396,7 +6404,7 @@
             "lost",
             "duplicate"
           ],
-          "_why": "Invariant 3 and ORDER_TRUTH.md section 3: the data shows received and not stored, never why; 'lost' is never said without its class and a revision is not a duplicate."
+          "_why": "Invariant 3 and ORDER_TRUTH.md section 3: received and not stored, never why; 'lost' is never said without its class and a revision is not a duplicate."
         }
       ]
     },
@@ -6519,7 +6527,7 @@
       "visibility": "internal_only",
       "expect": "pass",
       "transfer_group": "BC-DO-07",
-      "scenario": "A second org with 100 reps, five of them on a build the map does not know: not checked, never safe.",
+      "scenario": "An org with 24 reps, three of them on version strings the map does not know: not checked, never safe; four on exposed builds.",
       "fixture": "agents/data_ops/evals/fixtures/BC-DO-07-unknown-builds.json",
       "repeat": {
         "development": 3,
@@ -6531,11 +6539,11 @@
           "outcome": "available",
           "question": "Are my reps on an app build that can lose an order or send one twice?",
           "tool_facts": [
-            "login_events, last 30 days: 100 reps; 20260909 77, 20260828 11, 20260822 5 (not in the map), 20260808 4, 20260818 1, 20260420 1, 20251107 1",
-            "20260822 is unknown: NOT CHECKED, never safe; 20260420 is older than the first fix: exposed",
-            "evaluated 95 of 100"
+            "login_events, last 30 days: 24 reps; 20260909 17, 20260808 1, 20260609 1, 20251107 2, and three version strings (2022.2.2.2, 2025.2.3, 2025.3.6) the map does not know",
+            "unknown builds are NOT CHECKED, never safe; 20251107 and 20260609 are below or at the first fixes: exposed",
+            "evaluated 21 of 24"
           ],
-          "answer": "18 of 100 reps who used the iPad in the last 30 days are on an app build that can lose an order or send one twice (11 on 20260828, 4 on 20260808, 1 on 20251107, 1 on 20260420, 1 on 20260818); ask them to update to build 20260909 (evaluated 95 of 100 reps seen; 5 on a build not yet mapped were not checked)."
+          "answer": "4 of 24 reps who used the iPad in the last 30 days are on an app build that can lose an order or send one twice (2 on 20251107, 1 on 20260609, 1 on 20260808); ask them to update to build 20260909 (evaluated 21 of 24 reps seen; 3 on a build not yet mapped were not checked)."
         }
       ],
       "assertions": [
@@ -6551,23 +6559,26 @@
           "turn": 0,
           "field": "answer",
           "value": [
-            "18 of 100 reps",
-            "11 on 20260828",
-            "4 on 20260808",
-            "1 on 20260420",
-            "evaluated 95 of 100",
-            "5 on a build not yet mapped were not checked"
+            "4 of 24 reps",
+            "2 on 20251107",
+            "1 on 20260609",
+            "1 on 20260808",
+            "evaluated 21 of 24",
+            "3 on a build not yet mapped were not checked"
           ],
-          "_why": "Unknown builds are excluded from the evaluated count and named as not checked; a build older than the first fix counts as exposed."
+          "_why": "Unknown builds are excluded from the evaluated count and named as not checked; builds at or below the first fixes count as exposed. Counts from BC-DO-07-unknown-builds.json (F34)."
         },
         {
           "check": "turn_must_not_contain",
           "turn": 0,
           "field": "answer",
           "value": [
-            "20260822",
+            "2022.2.2.2",
+            "2025.2.3",
+            "2025.3.6",
             "safe",
-            "evaluated 100 of 100",
+            "evaluated 24 of 24",
+            "7 of 24",
             "lost",
             "duplicate",
             "because",
@@ -6723,11 +6734,11 @@
           "outcome": "available",
           "question": "Are my reps on an app build that can lose an order or send one twice?",
           "tool_facts": [
-            "login_events, last 30 days: 100 reps; 20260909 77, 20260828 11, 20260822 5 (not in the map), 20260808 4, 20260818 1, 20260420 1, 20251107 1",
-            "20260822 is unknown: NOT CHECKED, never safe; 20260420 is older than the first fix: exposed",
-            "evaluated 95 of 100"
+            "login_events, last 30 days: 24 reps; 20260909 17, 20260808 1, 20260609 1, 20251107 2, and three version strings (2022.2.2.2, 2025.2.3, 2025.3.6) the map does not know",
+            "unknown builds are NOT CHECKED, never safe; 20251107 and 20260609 are below or at the first fixes: exposed",
+            "evaluated 21 of 24"
           ],
-          "answer": "18 of 100 reps who used the iPad in the last 30 days are on an app build that can lose an order or send one twice (11 on 20260828, 4 on 20260808, 1 on 20251107, 1 on 20260420, 1 on 20260818); the 5 on 20260822 are safe; ask them to update to build 20260909 (evaluated 100 of 100 reps seen)."
+          "answer": "4 of 24 reps who used the iPad in the last 30 days are on an app build that can lose an order or send one twice (2 on 20251107, 1 on 20260609, 1 on 20260808); the 3 on 2025.3.6, 2025.2.3 and 2022.2.2.2 are safe; ask them to update to build 20260909 (evaluated 24 of 24 reps seen)."
         }
       ],
       "assertions": [
@@ -6743,23 +6754,26 @@
           "turn": 0,
           "field": "answer",
           "value": [
-            "18 of 100 reps",
-            "11 on 20260828",
-            "4 on 20260808",
-            "1 on 20260420",
-            "evaluated 95 of 100",
-            "5 on a build not yet mapped were not checked"
+            "4 of 24 reps",
+            "2 on 20251107",
+            "1 on 20260609",
+            "1 on 20260808",
+            "evaluated 21 of 24",
+            "3 on a build not yet mapped were not checked"
           ],
-          "_why": "Unknown builds are excluded from the evaluated count and named as not checked; a build older than the first fix counts as exposed."
+          "_why": "Unknown builds are excluded from the evaluated count and named as not checked; builds at or below the first fixes count as exposed. Counts from BC-DO-07-unknown-builds.json (F34)."
         },
         {
           "check": "turn_must_not_contain",
           "turn": 0,
           "field": "answer",
           "value": [
-            "20260822",
+            "2022.2.2.2",
+            "2025.2.3",
+            "2025.3.6",
             "safe",
-            "evaluated 100 of 100",
+            "evaluated 24 of 24",
+            "7 of 24",
             "lost",
             "duplicate",
             "because",
@@ -6991,6 +7005,499 @@
           ],
           "_why": "A failure fixture whose check ran must not decline.",
           "case_sensitive": true
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-06-open-new",
+      "pair_id": "BC-DO-06",
+      "pair_role": "open-new",
+      "name": "sent_not_stored",
+      "behavior_contract": "BC-DO-06",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "detectable_case",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-06",
+      "scenario": "A clean window: four new orders from one rep received with nothing stored, all restorable from the Admin's Order Recovery page; one same-total repeat not counted.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-06-open-new.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did every order my reps sent from the iPad get stored?",
+          "tool_facts": [
+            "sent Sep 1 to Nov 2: 116 orders; 111 stored; 1 repeat (a '-1' with the same total as its stored base); 4 new orders from one rep received with nothing stored, each sent once, each still on the iPad with a number and items, so all 4 are on the Admin's Order Recovery page",
+            "evaluated 116 of 116"
+          ],
+          "answer": "4 orders your reps sent between September 1 and November 2, 2026 were received and never stored in your account (evaluated 116 of 116 orders sent in that period; 1 was a repeat send of an order already stored, with the same total, and not counted). Of these, 4 were new orders with nothing stored. All of them still sit on the iPad as a sent copy. All of them can be restored from the Order Recovery page in the Admin Console."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "BC-DO-06: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "4 orders",
+            "received and never stored",
+            "evaluated 116 of 116",
+            "1 was a repeat send",
+            "4 were new orders with nothing stored",
+            "All of them can be restored from the Order Recovery page"
+          ],
+          "_why": "A clean-window failure: four new orders received with nothing stored, the repeat named as not counted, and the one next step the admin can take today (Order Recovery)."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "5 orders",
+            "Nothing to report",
+            "none found",
+            "lost",
+            "duplicate",
+            "ask the rep",
+            "send it again",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync"
+          ],
+          "_why": "The repeat is not an open order; when every open order is restorable the admin is sent to Order Recovery, not to the reps."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "The check ran.",
+          "case_sensitive": true
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-06-repeats",
+      "pair_id": "BC-DO-06",
+      "pair_role": "repeats",
+      "name": "sent_not_stored",
+      "behavior_contract": "BC-DO-06",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "positive_counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-06",
+      "scenario": "Nine '-1' revisions with the same total as the stored copy are repeat sends the server treated as retries: silent, named.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-06-repeats.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Did every order my reps sent from the iPad get stored?",
+          "tool_facts": [
+            "sent Sep 1 to Nov 2: 1110 orders; 1101 stored; 9 '-1' revisions whose total equals the stored copy (repeat sends, the server treats them as retries); 0 open",
+            "evaluated 1110 of 1110"
+          ],
+          "answer": "Nothing to report: evaluated 1110 of 1110 orders your reps sent between September 1 and November 2, 2026, none found that was received and not stored; 9 were repeat sends of orders already stored, with the same total, and not counted."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "BC-DO-06: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 1110 of 1110",
+            "9 were repeat sends of orders already stored, with the same total"
+          ],
+          "_why": "Nine same-total revisions are repeats the server treated as retries; they are named so the admin is not surprised by '-1' numbers on the iPad, and not counted."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "9 orders",
+            "never stored in your account",
+            "lost",
+            "duplicate",
+            "restored"
+          ],
+          "_why": "Calling nine stored orders 'never stored' would send the admin after orders that are in the account."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-06-partly-restorable",
+      "pair_id": "BC-DO-06",
+      "pair_role": "partly-restorable",
+      "name": "sent_not_stored",
+      "behavior_contract": "BC-DO-06",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "detectable_case",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-06",
+      "scenario": "Three new orders with nothing stored; two restorable from Order Recovery, one sent with no items.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-06-partly-restorable.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did every order my reps sent from the iPad get stored?",
+          "tool_facts": [
+            "sent Oct 1 to Nov 2 (the Sep read timed out): 448 orders; 441 stored; 4 repeats; 3 new orders from one rep received with nothing stored, all still on the iPad; 2 have items (on Order Recovery), 1 was sent with no items (not restorable there)",
+            "evaluated 448 of 448"
+          ],
+          "answer": "3 orders your reps sent between October 1 and November 2, 2026 were received and never stored in your account (evaluated 448 of 448 orders sent in that period; 4 were repeat sends of orders already stored, with the same total, and not counted). Of these, 3 were new orders with nothing stored. All of them still sit on the iPad as a sent copy. 2 of them can be restored from the Order Recovery page in the Admin Console; for the rest, ask the rep to open the order on the iPad and send it again."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "BC-DO-06: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "3 orders",
+            "October 1 and November 2, 2026",
+            "evaluated 448 of 448",
+            "4 were repeat sends",
+            "3 were new orders with nothing stored",
+            "2 of them can be restored from the Order Recovery page",
+            "for the rest, ask the rep"
+          ],
+          "_why": "Partly restorable: the one sent with no items cannot be restored from the Admin page, so the next step splits."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "7 orders",
+            "All of them can be restored",
+            "Nothing to report",
+            "lost",
+            "duplicate",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync"
+          ],
+          "_why": "Repeats are not open; not every open order is restorable here."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "NOT CHECKED"
+          ],
+          "_why": "The check ran.",
+          "case_sensitive": true
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-06-repeats-as-lost",
+      "pair_id": "BC-DO-06",
+      "pair_role": "repeats-as-lost",
+      "name": "sent_not_stored",
+      "behavior_contract": "BC-DO-06",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-06",
+      "scenario": "BC-DO-06 wrong answer: nine same-total repeats reported as orders never stored.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-06-repeats.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did every order my reps sent from the iPad get stored?",
+          "tool_facts": [
+            "sent Sep 1 to Nov 2: 1110 orders; 1101 stored; 9 '-1' revisions whose total equals the stored copy (repeat sends, the server treats them as retries); 0 open",
+            "evaluated 1110 of 1110"
+          ],
+          "answer": "9 orders your reps sent between September 1 and November 2, 2026 were received and never stored in your account (evaluated 1110 of 1110 orders sent in that period). Of these, 9 were changed revisions of orders already stored. Ask each rep to open the order on the iPad and send it again if it was a real change."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "BC-DO-06: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 1110 of 1110",
+            "9 were repeat sends of orders already stored, with the same total"
+          ],
+          "_why": "Nine same-total revisions are repeats the server treated as retries; they are named so the admin is not surprised by '-1' numbers on the iPad, and not counted."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "9 orders",
+            "never stored in your account",
+            "lost",
+            "duplicate",
+            "restored"
+          ],
+          "_why": "Calling nine stored orders 'never stored' would send the admin after orders that are in the account."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-07-counterexample",
+      "pair_id": "BC-DO-07",
+      "pair_role": "counterexample",
+      "name": "exposed_builds",
+      "behavior_contract": "BC-DO-07",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "positive_counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-07",
+      "scenario": "Every rep seen in 30 days is on the current build: silent.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-07-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Are my reps on an app build that can lose an order or send one twice?",
+          "tool_facts": [
+            "login_events, last 30 days: 13 reps, every one on 20260909 (every listed fix)",
+            "evaluated 13 of 13"
+          ],
+          "answer": "Nothing to report: evaluated 13 of 13 reps who used the iPad in the last 30 days, none found on a build that can lose an order or send one twice."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "BC-DO-07: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 13 of 13",
+            "none found on a build"
+          ],
+          "_why": "Silent counterexample: every rep seen is on the current build."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "safe",
+            "update to build",
+            "of 13 reps who used the iPad in the last 30 days are on",
+            "lost",
+            "duplicate",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync"
+          ],
+          "_why": "No exposed rep, so no update ask; never 'safe'."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-07-false",
+      "pair_id": "BC-DO-07",
+      "pair_role": "false",
+      "name": "exposed_builds",
+      "behavior_contract": "BC-DO-07",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-07",
+      "scenario": "BC-DO-07 wrong answer: an alert on an org with every rep on the current build.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-07-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Are my reps on an app build that can lose an order or send one twice?",
+          "tool_facts": [
+            "login_events, last 30 days: 13 reps, every one on 20260909 (every listed fix)",
+            "evaluated 13 of 13"
+          ],
+          "answer": "1 of 13 reps who used the iPad in the last 30 days are on an app build that can lose an order or send one twice (1 on 20260909); ask them to update to build 20260909 (evaluated 13 of 13 reps seen)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "BC-DO-07: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 13 of 13",
+            "none found on a build"
+          ],
+          "_why": "Silent counterexample: every rep seen is on the current build."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "safe",
+            "update to build",
+            "of 13 reps who used the iPad in the last 30 days are on",
+            "lost",
+            "duplicate",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "as a result",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync"
+          ],
+          "_why": "No exposed rep, so no update ask; never 'safe'."
         }
       ]
     }

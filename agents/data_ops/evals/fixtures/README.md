@@ -34,14 +34,18 @@ Downstream, checked 2026-10-27: golden_set.json v0.4/v0.5 already carry the rede
 
 | Case | Part | Org | Built from | Status |
 |---|---|---|---|---|
-| BC-DO-06 | failure | F26 | the server's submission record (audit) for August 2026 joined to orders and drafts | 1,428 revisions received and never stored, 1,742 repeat sends, 3 renumbered; the draft scan (656) is carried as a presence signal only |
-| BC-DO-06 | counter | F26 | same read, 2026-09-01 to 11-02 | 837 sent, 1 renumbered, 0 open: SILENT |
-| BC-DO-06 | renumbered | F31 | same read, 2026-09-01 to 11-02 | 3,198 sent, 4 renumbered (row level verified), 0 open: SILENT |
+| BC-DO-06 | failure | F26 | the server's submission record (audit) for August 2026, by order on the rep's last send, joined to orders (number, uuid, total) and drafts | 5,438 orders sent; 268 changed revisions received and never stored; 1,169 same-total repeats; by number the same read says 1,428 (kept privately) |
+| BC-DO-06 | counter | F26 | same read, 2026-09-01 to 11-02 (derived from the by-number read plus row detail) | 836 orders, all stored: SILENT |
+| BC-DO-06 | renumbered | F31 | same, 2026-09-01 to 11-02 | 3,194 orders, all stored (four under the server's next number): SILENT |
+| BC-DO-06 | open-new | F29 | same, 2026-09-01 to 11-02 | 116 orders; 4 new orders with nothing stored, all restorable from Order Recovery; 1 repeat |
+| BC-DO-06 | repeats | F34 | same, 2026-09-01 to 11-02 | 1,110 orders; 9 same-total repeats: SILENT |
+| BC-DO-06 | partly-restorable | F24 | same, 2026-10-01 to 11-02 | 448 orders; 3 new orders with nothing stored, 2 restorable, 1 sent with no items; 4 repeats |
 | BC-DO-07 | failure | F26 | login_events, last 30 days, latest build per rep | 34 reps, 4 exposed |
 | BC-DO-07 | unknown-builds | F31 | same read | 100 reps, 18 exposed, 5 on 20260822 (unmapped, not checked) |
+| BC-DO-07 | counter | F29 | same read (per-build counts) | 13 reps, every one on 20260909: SILENT |
 
 Raw rows for these live in the private folder (`raw/live_2026-11-02/`), with real org and user ids; the
 pseudonym key is `fixture_orgs.md` there. F31 now means the first org of its family specifically; F37 is
-its wholesale org (run records only). No extractor script: the reads were run through the Postgres MCP by
+its wholesale org; F24, F27, F28, F29, F30, F33, F34, F38, F39 are the other ticket-family orgs (key private). No extractor script: the reads were run through the Postgres MCP by
 hand and transcribed; the fixtures were assembled by a one-off script in the session (the SQL is in each
 rule's `LIVE_SQL` and in the fixture header).

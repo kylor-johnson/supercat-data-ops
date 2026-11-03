@@ -1,0 +1,16 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Did every order my reps sent from the iPad get stored?",
+   "tool_facts": [
+    "rule OT6 v0.2",
+    "evaluated 116 of 116",
+    "open 4 (changed revisions 0, nothing stored 4); with a sent copy on the iPad 4; restorable from Order Recovery 4; repeats with the same total 1; stored 111 of 116 orders sent",
+    "facts used: ['open.breakdown', 'open.count', 'open.draft_sentence', 'open.next_step', 'open.noun', 'open.verb', 'repeats.clause', 'sent.orders', 'window.from', 'window.to']"
+   ],
+   "answer": "4 orders your reps sent between September 1 and November 2, 2026 were received and never stored in your account (evaluated 116 of 116 orders sent in that period; 1 was a repeat send of an order already stored, with the same total, and not counted). Of these, 4 were new orders with nothing stored. All of them still sit on the iPad as a sent copy. All of them can be restored from the Order Recovery page in the Admin Console."
+  }
+ ]
+}

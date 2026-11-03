@@ -7,7 +7,7 @@ the server code and Postgres; the Rails owner is asked only what those cannot an
 
 Run: `python3 -I agents/data_ops/rules/run_rules.py` from the repo root. It scores the rule output
 with the factory runner on the frozen fixtures. Result on 2026-11-02: PASS 13/13, exit 0 (A1 v0.2, A2 v0.2,
-A3 v0.1, RV1 v0.1, OT6 v0.1, OT7 v0.1).
+A3 v0.1, RV1 v0.1, OT6 v0.2, OT7 v0.1); 2026-11-03: PASS 16/16.
 
 | Rule | Case | Question asked | Fires when | Silent when | NOT CHECKED when | Evaluated N of M |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -15,7 +15,7 @@ A3 v0.1, RV1 v0.1, OT6 v0.1, OT7 v0.1).
 | A2 v0.2 | DO-06 | Did the data files I sent load? | A file type was rejected whole (fatal) and no clean file of that type arrived within 24 hours | Every whole-file rejection was followed by a clean file within 24 hours; nothing rejected whole | No import in the last 30 days | Imports of that file type, out of all imports in the window |
 | A3 v0.1 | DO-10 | Is anyone receiving my order emails? | Order email is on (device setting, or the web flag) and no recipient is set at the account, backup or any user group, with orders submitted in 180 days | A recipient is set; order email is off; no orders in 180 days | Never: every input is a stored setting | Recipient settings: account, backup, one per user group |
 | RV1 v0.1 | RV1 | Which accepted files need a review? | A file was accepted (not rejected whole) with refused rows or warnings, and the issue's pattern has not been approved. Not an alert: a review item. Patterns in 2 or more files are marked repeating | No accepted file has an unapproved issue; approved patterns are counted and named as approved | No import in the last 30 days | Imports in the last 30 days |
-| OT6 v0.1 | BC-DO-06 | Did every order my reps sent from the iPad get stored? | A submission the server received (its own audit record) has no stored order and no later version stored: a revision not stored, or nothing stored. Repeat sends of stored orders and revisions renumbered by the server are named and not counted | Every number sent is stored or renumbered | The audit record could not be read; no order sent in the window | Distinct order numbers sent in the window |
+| OT6 v0.2 | BC-DO-06 | Did every order my reps sent from the iPad get stored? | Per order (uuid), the rep's last send in the window is not stored, no later version is stored, and it is not a same-total repeat: a changed revision never stored, or a new order with nothing stored. Repeats (same total as the stored copy) are named and not counted. Next step: Order Recovery where it can show the order, else the rep resends | Every order sent is stored, renumbered or a repeat | The audit record could not be read; no order sent in the window | Orders (uuids) sent in the window |
 | OT7 v0.1 | BC-DO-07 | Are my reps on an app build that can lose an order or send one twice? | A rep's latest login in 30 days is on a build the map marks exposed or conflicting, or on a build older than the first fix | Every rep seen is on a build with every listed fix; unmapped builds are named as not checked, never safe | No rep seen in 30 days; every build unmapped | Reps seen in 30 days, minus those on unmapped builds |
 
 ## Sources

@@ -27,9 +27,9 @@ RUN = "live_2026-11-02"
 PRIVATE = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser()
 RAW = PRIVATE / RUN
 RUNS = PRIVATE.parent / "runs"
-RELEASE = "data-ops-v0.9"
+RELEASE = "data-ops-v0.10"
 # Pseudonym key is private (fixture_orgs.md); only the codes appear here.
-PSEUDONYMS = {164: "F26", 69: "F31", 87: "F37"}
+PSEUDONYMS = {164: "F26", 69: "F31", 87: "F37", 76: "F24", 107: "F27", 287: "F28", 90: "F29", 248: "F30", 161: "F33", 22: "F34", 55: "F38", 88: "F39"}
 
 
 def load(name: str) -> dict:
@@ -38,40 +38,57 @@ def load(name: str) -> dict:
 
 def login_input(raw: dict) -> dict:
     code = PSEUDONYMS[raw["org_id"]]
-    return {"org": code, "window_days": 30,
-            "reps": [{"id": f"{code}-R{i + 1}", "last_login": r["last_login"][:10], "latest_build": r["latest_build"],
-                      "devices": r.get("devices")} for i, r in enumerate(raw["rows"])]}
+    if "rows" in raw:
+        reps = [{"id": f"{code}-R{i + 1}", "last_login": r["last_login"][:10], "latest_build": r["latest_build"],
+                 "devices": r.get("devices")} for i, r in enumerate(raw["rows"])]
+    else:  # per-build counts plus rows for reps not on the current build
+        reps = [{"id": f"{code}-R{i + 1}", "last_login": r["last_login"], "latest_build": r["latest_build"],
+                 "devices": r.get("devices")} for i, r in enumerate(raw["reps_not_current"])]
+        n = len(reps)
+        for build, count in raw["builds"].items():
+            if build == "20260909":
+                reps += [{"id": f"{code}-R{n + k + 1}", "last_login": None, "latest_build": build, "devices": None} for k in range(count)]
+    return {"org": code, "window_days": 30, "reps": reps}
 
 
-def audit_input(org_id: int, window: dict, counts: dict, read_status: str = "ok") -> dict:
+def audit_input(org_id: int, window: dict, c: dict, read_status: str = "ok") -> dict:
+    """c: orders (by uuid), stored, repeats, changed, nothing, with_draft, restorable."""
     return {"org": PSEUDONYMS[org_id], "window": window, "read_status": read_status,
-            "sent": {"numbers": counts.get("numbers_sent", 0), "sends": counts.get("sends", 0)},
-            "stored": counts.get("stored"),
-            "not_stored": {k: counts.get(k, 0) for k in ("total", "renumbered_later", "copy_of_stored_order",
-                                                         "revision_not_stored", "nothing_stored",
-                                                         "revision_not_stored_with_draft", "nothing_stored_with_draft")}}
+            "sent": {"orders": c.get("orders", 0)}, "stored": c.get("stored"), "repeats_same_total": c.get("repeats", 0),
+            "open": {"changed_revisions": c.get("changed", 0), "nothing_stored": c.get("nothing", 0),
+                     "with_draft": c.get("with_draft", 0), "restorable_from_admin": c.get("restorable", 0)}}
 
 
 def main() -> int:
     RUNS.mkdir(parents=True, exist_ok=True)
     runs = []
-    for org_id in (164, 69, 87):
-        runs.append((r7, "BC-DO-07", org_id, login_input(load(f"login_{org_id}")), {"window_days": 30, "as_of": "2026-11-02T23:05Z"}, []))
-    # BC-DO-06, Sep 1 to Nov 2, from the audit reads (row level verified: every not-stored number was renumbered)
+    for org_id in PSEUDONYMS:
+        runs.append((r7, "BC-DO-07", org_id, login_input(load(f"login_{org_id}")), {"window_days": 30, "as_of": "2026-11-03T00:20Z"}, []))
+    # BC-DO-06, Sep 1 to Nov 2 (Oct 1 for F24: the Sep read timed out). By order; derived from the by-number
+    # reads plus row-level detail where no direct by-order read was run (fixture headers say which).
     sep = {"from": "2026-09-01", "to": "2026-11-02", "days": 63}
+    oct1 = {"from": "2026-10-01", "to": "2026-11-02", "days": 33}
     audit = {
-        164: {"numbers_sent": 837, "sends": 837, "stored": 836, "total": 1, "renumbered_later": 1},
-        69: {"numbers_sent": 3198, "sends": 3200, "stored": 3194, "total": 4, "renumbered_later": 4},
-        87: {"numbers_sent": 1596, "sends": 1599, "stored": 1593, "total": 3, "renumbered_later": 3},
+        164: (sep, {"orders": 836, "stored": 836}),
+        69: (sep, {"orders": 3194, "stored": 3194}),
+        87: (sep, {"orders": 1593, "stored": 1593}),
+        107: (sep, {"orders": 568, "stored": 568}),
+        287: (sep, {"orders": 34, "stored": 33, "nothing": 1, "with_draft": 1, "restorable": 1}),
+        90: (sep, {"orders": 116, "stored": 111, "repeats": 1, "nothing": 4, "with_draft": 4, "restorable": 4}),
+        248: (sep, {"orders": 1498, "stored": 1498}),
+        161: (sep, {"orders": 676, "stored": 676}),
+        22: (sep, {"orders": 1110, "stored": 1101, "repeats": 9}),
+        55: (sep, {"orders": 1886, "stored": 1886}),
+        88: (sep, {"orders": 1520, "stored": 1520}),
+        76: (oct1, {"orders": 448, "stored": 441, "repeats": 4, "nothing": 3, "with_draft": 3, "restorable": 2}),
     }
-    for org_id, counts in audit.items():
-        runs.append((r6, "BC-DO-06", org_id, audit_input(org_id, sep, counts), {"window": sep, "as_of": "2026-11-02T23:30Z"},
-                     ["LIMIT 20000 not hit", "drafts used as presence only"]))
-    # BC-DO-06, August, F26 only (the storm month; support reviewed Aug 4-12 with this org)
+    for org_id, (win, counts) in audit.items():
+        runs.append((r6, "BC-DO-06", org_id, audit_input(org_id, win, counts), {"window": win, "as_of": "2026-11-03T00:30Z"},
+                     ["LIMIT not hit", "drafts used as presence only", "by-order counts derived from the by-number read plus row-level detail"]))
+    # BC-DO-06, August, direct by-order reads at F26 and F31 (the storm month; support reviewed Aug 4-12 with these orgs)
     aug = {"from": "2026-08-01", "to": "2026-08-31", "days": 31}
-    runs.append((r6, "BC-DO-06", 164, audit_input(164, aug, {"numbers_sent": 8629, "sends": 19163, "stored": 5456, "total": 3173,
-                 "renumbered_later": 3, "copy_of_stored_order": 1742, "revision_not_stored": 1428, "revision_not_stored_with_draft": 1428}),
-                 {"window": aug, "as_of": "2026-11-02T23:30Z"}, ["reviewed window Aug 4-12 not split per item"]))
+    runs.append((r6, "BC-DO-06", 164, audit_input(164, aug, {"orders": 5438, "stored": 4001, "repeats": 1169, "changed": 268, "with_draft": 268}), {"window": aug, "as_of": "2026-11-03T00:40Z"}, ["reviewed window Aug 4-12 not split per item"]))
+    runs.append((r6, "BC-DO-06", 69, audit_input(69, aug, {"orders": 7270, "stored": 6525, "repeats": 518, "changed": 227, "with_draft": 227}), {"window": aug, "as_of": "2026-11-03T00:40Z"}, ["reviewed window Aug 4-12 not split per item"]))
 
     for rule, contract, org_id, fx, inputs, gaps in runs:
         result = rule.evaluate(fx)

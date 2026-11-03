@@ -154,34 +154,34 @@ Order truth moves ahead of pictures: higher severity (orders and revenue), fixtu
 - **Support:** whether the August duplicates reached any ERP (D1 sources conflict).
 - **ERP connectors:** whether a second payload with the same order id updates or duplicates (D4).
 
-## 8. Measured 2026-11-02 (step 3 run; details in `HARNESS_INVENTORY_ORDER_TRUTH.md` and `../evals/FLEET_COUNT_2026-11-02.md`)
+## 8. Measured 2 and 3 November 2026 (step 3 run on all twelve ticket-family orgs; details in `HARNESS_INVENTORY_ORDER_TRUTH.md`, `BUILD_DEFECT_MAP.md` and `../evals/FLEET_COUNT_2026-11-02.md`)
 
-Corrections to §1 to §3 from reads at F26, F31 (the first org of the family) and F37 (its wholesale
-org), read-only, one org per query, plus the one approved fleet count.
+Corrections to §1 to §3, read-only, one org per query, plus the one approved fleet count.
 
 1. **"Sent" has one record: the server's audit log** (`order submission`, written before the order is
    created). Drafts cannot date a submission: a draft's `created_at` and `submitDate` are its last sync
-   (a draft dated 28 Oct held a revision the server received once, on 5 Aug). DO-04's read (drafts with no
-   order) is therefore a presence signal, not a sent count; BC-DO-06 reads the audit log.
-2. **L3 after the fixes is zero at the three orgs** (September to 2 November: 837, 3,198 and 1,596 numbers
-   sent; every candidate was a revision the server stored a second later under its own next number,
-   because the iPad and server disagree on the revision counter; Verified at row level, 8 of 8). The
-   guard still creates L3 for reps on builds below 20260808 (unchanged in code), but none of the three
-   orgs' reps on those builds sent an old-uuid revision in the window.
-3. **The storm left revisions nobody can see.** At F26 in August, 1,428 revisions were received and never
-   stored, all still on the iPad as sent copies; 1,742 "not stored" numbers were repeat sends of orders
-   already stored. Fleet-wide (58 of 93 orgs reached), 14,711 submitted-looking revision drafts match a
-   stored order by uuid, so the Admin's Order Recovery page never lists them. Whether a given one was a
-   rep's real change or a replay re-send is Inferred (support restored the ones clients reported).
-4. **L2 continues after the fixes**: by the Admin's own Order Recovery rule, 87 submitted drafts with no
-   order synced since 13 August in 20 orgs, 29 since October (a floor: the scan hit its limit). They are
-   restorable from the Admin page; nobody is told they are there.
-5. **L4 is rare**: 3 held orders in 3 of 16 push orgs since 13 August. A1 cannot see them.
-6. **Builds in use at the ticket orgs today** (last 30 days): F26 4 of 34 reps exposed; F31 18 of 100,
-   with 5 on 20260822 (not in the map); F37 6 of 40, including 3 on 20260808 although the org is on the
-   replay-guard bypass list "verified safe (all reps updated)".
-7. **Jira:** SERV-2459 (revisions not syncing) and SERV-2466 (order never received) are still To Do; they
-   were not part of the 26 October bulk close. SERV-2459's own finding ("the data IS reaching the server
-   as drafts but is not being promoted") is the Order Recovery blind spot in item 3.
-8. **The audit log has no date index.** A per-org read over more than about two months, or any fleet
-   read, times out at 30 s. L3 fleet-wide is NOT CHECKED; engineering question 4.
+   (a draft dated 28 Oct held a revision the server received once, on 5 Aug). DO-04's read is a presence
+   signal; BC-DO-06 reads the audit log, **by order, on the rep's last send**.
+2. **A same-content resend is a repeat, not a loss.** The server answers success without a new row when the
+   header and lines match (`is_order_resubmission?`); the iPad numbers it `-1`. Nine at F34, four at F24, one
+   at F29 since September. Counting by order number calls them lost; counting by order does not.
+3. **After the fixes, "received and never stored" is small and concrete.** Twelve orgs, 1 Sep to 2 Nov:
+   8 orders (F29 4, F24 3, F28 1), each a new order from one rep, each still on the iPad, 7 of them on the
+   org's own Order Recovery page right now. Zero swallowed revisions. L3 by the guard needs a rep on a build
+   below 20260808 sending an old-uuid revision; none did in the window.
+4. **The storm's residual is still open.** August by order: F26 5,438 sent, 268 changed revisions received
+   and never stored; F31 7,270 sent, 227. Every one still has a sent copy on the iPad and none is on Order
+   Recovery (the page matches by uuid, so a revision of a stored order never shows). Support's own August
+   cases are among them: three at F26, Karen Glass's `-1` to `-5` at F31, one at F39, all still not stored on
+   3 Nov. Whether each was a real change or a replay with a wrong total is Inferred either way.
+5. **L2 continues after the fixes fleet-wide**: by the Admin's rule, 87 submitted drafts with no order synced
+   since 13 Aug in 20 orgs, 29 since October (a floor). Restorable from the Admin page; nobody is told.
+6. **L4 is rare**: 3 held orders in 3 of 16 push orgs since 13 Aug. A1 cannot see them.
+7. **Builds**: at twelve orgs, 78 of 526 reps seen in 30 days are on an exposed build; 12 on builds the map
+   does not know. F29 is the one org fully on 20260909. Fleet-wide, 66 of 1,949 reps are still on builds
+   the replay guard affects. **No forced update is in force**: the per-org gate was cleared after the storm
+   and is empty everywhere. 20260822 is 2.9 (inferred); 20260805 is 2.5 plus the restricted re-queue
+   (verified). From 20260818 the iPad marks an unconfirmed order with a status text after an hour; nothing
+   resends.
+8. **Jira:** SERV-2459 and SERV-2466 are still To Do; not part of the 26 Oct bulk close.
+9. **The audit log has no date index.** Three reads timed out at 30 s. L3 fleet-wide is NOT CHECKED.

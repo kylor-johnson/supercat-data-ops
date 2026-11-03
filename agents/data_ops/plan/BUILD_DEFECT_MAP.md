@@ -115,3 +115,40 @@ the rep's own iPad) is not mapped.
 The map is now also data: `../rules/build_defect_map.json` (v0.1-draft), read by BC-DO-07. The other six
 ticket orgs (F24, F27, F28, F29, F30, F33, F34) are not read yet (one query each; needs Kylor's OK on the
 count). Engineering feedback: still pending.
+
+## Answers from code and data, 2026-11-03 (questions 1a to 1i, 2 and 6 of `../evals/QUESTIONS_for_Brent.md`)
+
+Kylor's call, 2026-11-02: engineering questions are parked; answer what the code and data can, do not guess.
+Sources: the iOS app repo (fresh read-only clone, release branches 2.5 to 4.1), supercat_server `origin/master`
+`1ee67b8`, `login_events` and `organizations` on 2026-11-03. Map as data: `../rules/build_defect_map.json` v0.2.
+
+| Q | Answer | Status |
+|---|---|---|
+| 1a, 20260828 | The notes-crash fix (`4ca06962`, 26 Aug 13:19) is the head of `release/2026.2.10`; nothing was committed to any branch between 26 and 28 Aug; the build first appears in `login_events` on 28 Aug. A build cut from that branch on 28 Aug carries the fix. The crashes reported on 20260828 afterwards (F26 9 Sep; #15397 29 Sep) fit the second post-submit crash, fixed by `f2e9877b` on 9 Sep and shipped only in 20260909. The plist on the branch still says 20260818, so which commit CI built is not in the repo | Inferred (dates); exposure unchanged (D2 until 20260909) |
+| 1b, 20260805 | The only commits dated 4 to 5 Aug are `4b9437b0` "Only recover orders from the last 10 months" and `28706287` "Recover only orders the server says it does not have", on `fix/recover-only-what-the-server-denies`, parented on the 2.5 head `129242b0` (20260728). So 20260805 = 20260728 plus a re-queue restricted to orders the server denies: identity guard and failure notice present, L3 exposed (below 20260808). First seen 5 Aug; 1,100 users through September | Verified (ancestry) |
+| 1c, 20260808 | `release/2026.2.7` was cut from `master` (June state) plus the replay migration `5b8d712e`. The July failure notice (`27dce0a5`) lived only on the 2.5 branch; `master` never had it; it was re-applied on the 2.8 line on 14 Aug (`48a0a81c`). 20260808 lacks it because of where the branch was cut, not because a cherry-pick was dropped. Whether that was intended is not in the repo | Verified (effect); intent not visible |
+| 1d, stuck re-queue | No build after 20260805 re-sends a stuck order. From 20260818 on, `UpdatesOrderSubmittedness.flagPotentiallyStuckOrders` runs after each sync: an order the iPad marked submitted whose uuid is not in the server's `submitted_orders` list, and older than one hour, gets the status text "Submission may have failed. This order was marked submitted on the iPad but has not been confirmed by the server." The user alert for it was replaced by a log line on 14 Aug (`13911275`). Where that status text appears in the rep's screens was not found by code search. Effect: a "nothing stored" order is flagged on the iPad after an hour; a swallowed revision is not (its base uuid is on the server's list) | Verified (code); UI display NOT CHECKED |
+| 1e and 1h, 2026.2.9 and 20260822 | 20260822 first appears on 22 Aug and reached 1,195 users by the end of September; it sits between 2.8 (20260818) and 2.10 (20260828); `release/2026.2.9`'s only own commit is dated 22 Aug 18:49; support said 2.9 went live 23 Aug. 20260822 = 2026.2.9 = 2.8 plus "Removes local customer code number": same exposures as 20260818. Added to the map as inferred | Inferred |
+| 1f, forced update | The gate is per org: `organizations.properties->>'minimum_ecat_version'`, sent to the iPad in the org hash and compared at login against the app's version string (`HandlesMinimumEcatVersion`, "Your eCat version is too old"). It is shown only to orgs with the `minimum_ecat_version` feature on (nine orgs in `config/initializers/enabled_features.rb`). It was set during the storm and cleared by the rake task `replay:remove_version_gate`. On 2026-11-03 no org has a value (251 null, 9 empty). There is no forced update in force today | Verified |
+| 1g, string compare | Fact stands; a suggestion for engineering, not a question | Parked |
+| 1i, bypass list | On 2026-11-03 the one org on the list still has 3 reps on 20260808 and 2 on 20260828 in the last 30 days. Whether the list stays is engineering's | Parked, fact attached |
+| 2, lift the guard | For the decision: 66 of 1,949 reps seen fleet-wide in the last 30 days are on builds below 20260808 (the only builds the guard affects); 44 of them below 20260609; 82 on 20260808; 1,675 on 20260909 | Parked, fact attached |
+| 6, revision counter | By design. The iPad increments its own last number (`GeneratesOrderNumber.getResubmissionNumber`), including revisions the server never stored, so it proposes `-2`; the server proposes from its newest stored copy (`-1`), answers 422 `invalid_order_number_sequence` with `suggested_order_number`, and the iPad adopts it and resends (`OrderTransmitManager`). Harmless; after the resend the iPad shows the server's number | Verified (code and data) |
+
+**Builds seen at all twelve ticket-family orgs, last 30 days, 2026-11-03** (reps on each build; F26, F31, F37 from
+the 2 Nov read):
+
+| Build | F24 | F26 | F27 | F28 | F29 | F30 | F31 | F33 | F34 | F37 | F38 | F39 | Map |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 20260909 | 46 | 30 | 28 | 44 | 13 | 61 | 77 | 37 | 17 | 30 | 34 | 21 | every listed fix |
+| 20260828 | 1 | 1 | 0 | 1 | 0 | 1 | 11 | 0 | 0 | 2 | 2 | 1 | exposed (D2) |
+| 20260822 | 0 | 0 | 0 | 0 | 0 | 0 | 5 | 0 | 0 | 1 | 1 | 3 | exposed (D2), inferred 2.9 |
+| 20260818 | 1 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 0 | exposed (D2) |
+| 20260808 | 4 | 2 | 3 | 5 | 0 | 6 | 4 | 4 | 1 | 3 | 3 | 1 | exposed (L2) |
+| 20260805 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | exposed (L3) |
+| 20260609 | 1 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | exposed (L2, L3) |
+| below 20260609 | 0 | 1 | 0 | 3 | 0 | 0 | 2 | 2 | 2 | 1 | 1 | 0 | exposed (L1, L2, L3) |
+| version strings | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 3 | 1 | 1 | 0 | not checked |
+
+F29 is the one org with every rep on 20260909 (the BC-DO-07 silent counterexample). Step 2's "ends when" (every
+build seen at the ticket orgs mapped or marked unknown) is met for builds; engineering feedback is parked.

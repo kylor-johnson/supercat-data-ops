@@ -2,8 +2,8 @@
   "header": {
     "case": "BC-DO-07",
     "part": "unknown-builds",
-    "expected": "ALERT with a not-checked clause: builds seen 20251107: 1, 20260420: 1, 20260808: 4, 20260818: 1, 20260822: 5, 20260828: 11, 20260909: 77. 20260822 is not in the map (not checked, never safe); 20260420 is older than the first fix (exposed).",
-    "as_of": "2026-11-02T23:05Z (DB clock)",
+    "expected": "ALERT with a not-checked clause: 24 reps; 17 on 20260909, 1 on 20260808 (exposed L2), 1 on 20260609 (exposed L2, L3), 2 on 20251107 (older than the first fix), 3 on version strings the map does not know (2022.2.2.2, 2025.2.3, 2025.3.6: not checked, never safe).",
+    "as_of": "2026-11-03T00:20Z (DB clock)",
     "tables_read": {
       "login_events": [
         "organization_id",
@@ -13,619 +13,163 @@
         "device_id"
       ]
     },
-    "sql": "SELECT user_id, max(created_at) AS last_login, (array_agg(ipad_release ORDER BY created_at DESC))[1] AS latest_build, count(*) AS logins, count(DISTINCT device_id) AS devices FROM login_events WHERE organization_id = <org> AND created_at >= now() - interval '30 days' GROUP BY user_id ORDER BY last_login DESC LIMIT 500",
+    "sql": "SELECT user_id, max(created_at) AS last_login, (array_agg(ipad_release ORDER BY created_at DESC))[1] AS latest_build, count(DISTINCT device_id) AS devices FROM login_events WHERE organization_id = <org> AND created_at >= now() - interval '30 days' GROUP BY user_id ORDER BY last_login DESC LIMIT 500",
     "window": "login_events.created_at >= now()-30d",
-    "row_count": 100,
-    "evaluated": "evaluated 95 of 100 reps seen; 5 on an unmapped build (20260822) not checked",
-    "org": "F31",
-    "map_version": "0.1-draft",
-    "rule_basis": "as BC-DO-07-failure",
-    "pseudonyms": "Org ids -> F<n>; reps (users) -> <org>-R<n>; order numbers -> <org>-O<n> with the revision suffix kept.",
+    "row_count": 24,
+    "evaluated": "evaluated 21 of 24 reps seen; 3 on an unmapped build not checked",
+    "org": "F34",
+    "map_version": "0.2-draft",
+    "rule_basis": "as BC-DO-07-failure; the read returned per-build counts plus rows for reps not on 20260909, so last_login is per rep only for those",
+    "pseudonyms": "Org ids -> F<n>; reps (users) -> <org>-R<n>.",
     "fixture_run": "This is a frozen fixture, never a customer alert.",
     "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy."
   },
-  "org": "F31",
+  "org": "F34",
   "window_days": 30,
   "reps": [
     {
-      "id": "F31-R1",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R2",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R3",
-      "last_login": "2026-11-02",
-      "latest_build": "20260822",
-      "devices": 1
-    },
-    {
-      "id": "F31-R4",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R5",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R6",
-      "last_login": "2026-11-02",
-      "latest_build": "20260808",
-      "devices": 1
-    },
-    {
-      "id": "F31-R7",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R8",
-      "last_login": "2026-11-02",
-      "latest_build": "20260828",
-      "devices": 1
-    },
-    {
-      "id": "F31-R9",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R10",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R11",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R12",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R13",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R14",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R15",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R16",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 2
-    },
-    {
-      "id": "F31-R17",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R18",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R19",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R20",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R21",
-      "last_login": "2026-11-02",
-      "latest_build": "20260822",
-      "devices": 1
-    },
-    {
-      "id": "F31-R22",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R23",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R24",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R25",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R26",
-      "last_login": "2026-11-02",
-      "latest_build": "20260828",
-      "devices": 1
-    },
-    {
-      "id": "F31-R27",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R28",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R29",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R30",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R31",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R32",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R33",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 2
-    },
-    {
-      "id": "F31-R34",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R35",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R36",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R37",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R38",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R39",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R40",
-      "last_login": "2026-11-02",
-      "latest_build": "20260828",
-      "devices": 2
-    },
-    {
-      "id": "F31-R41",
-      "last_login": "2026-11-02",
-      "latest_build": "20260828",
-      "devices": 1
-    },
-    {
-      "id": "F31-R42",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R43",
-      "last_login": "2026-11-02",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R44",
-      "last_login": "2026-11-01",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R45",
-      "last_login": "2026-11-01",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R46",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R47",
-      "last_login": "2026-10-31",
-      "latest_build": "20260822",
-      "devices": 1
-    },
-    {
-      "id": "F31-R48",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R49",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R50",
-      "last_login": "2026-10-31",
-      "latest_build": "20260828",
-      "devices": 1
-    },
-    {
-      "id": "F31-R51",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R52",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R53",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R54",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R55",
-      "last_login": "2026-10-31",
-      "latest_build": "20260828",
-      "devices": 1
-    },
-    {
-      "id": "F31-R56",
-      "last_login": "2026-10-31",
-      "latest_build": "20260828",
-      "devices": 1
-    },
-    {
-      "id": "F31-R57",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R58",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R59",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R60",
-      "last_login": "2026-10-31",
-      "latest_build": "20260818",
-      "devices": 1
-    },
-    {
-      "id": "F31-R61",
-      "last_login": "2026-10-31",
-      "latest_build": "20260808",
-      "devices": 1
-    },
-    {
-      "id": "F31-R62",
-      "last_login": "2026-10-31",
-      "latest_build": "20260808",
-      "devices": 1
-    },
-    {
-      "id": "F31-R63",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R64",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R65",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R66",
-      "last_login": "2026-10-31",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R67",
-      "last_login": "2026-10-30",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R68",
-      "last_login": "2026-10-30",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R69",
-      "last_login": "2026-10-30",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R70",
-      "last_login": "2026-10-30",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R71",
-      "last_login": "2026-10-30",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R72",
-      "last_login": "2026-10-30",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R73",
-      "last_login": "2026-10-30",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R74",
-      "last_login": "2026-10-30",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R75",
-      "last_login": "2026-10-30",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R76",
-      "last_login": "2026-10-30",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R77",
-      "last_login": "2026-10-30",
-      "latest_build": "20260808",
-      "devices": 1
-    },
-    {
-      "id": "F31-R78",
-      "last_login": "2026-10-30",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R79",
-      "last_login": "2026-10-29",
-      "latest_build": "20260828",
-      "devices": 1
-    },
-    {
-      "id": "F31-R80",
-      "last_login": "2026-10-29",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R81",
+      "id": "F34-R1",
       "last_login": "2026-10-28",
-      "latest_build": "20260828",
+      "latest_build": "2022.2.2.2",
+      "devices": 2
+    },
+    {
+      "id": "F34-R2",
+      "last_login": "2026-11-02",
+      "latest_build": "2025.2.3",
       "devices": 1
     },
     {
-      "id": "F31-R82",
-      "last_login": "2026-10-28",
-      "latest_build": "20260822",
-      "devices": 1
+      "id": "F34-R3",
+      "last_login": "2026-10-29",
+      "latest_build": "2025.3.6",
+      "devices": 2
     },
     {
-      "id": "F31-R83",
-      "last_login": "2026-10-27",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R84",
-      "last_login": "2026-10-27",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R85",
-      "last_login": "2026-10-27",
-      "latest_build": "20260420",
-      "devices": 1
-    },
-    {
-      "id": "F31-R86",
-      "last_login": "2026-10-26",
-      "latest_build": "20260828",
-      "devices": 1
-    },
-    {
-      "id": "F31-R87",
-      "last_login": "2026-10-26",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R88",
-      "last_login": "2026-10-26",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R89",
-      "last_login": "2026-10-22",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R90",
-      "last_login": "2026-10-22",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R91",
-      "last_login": "2026-10-21",
+      "id": "F34-R4",
+      "last_login": "2026-11-02",
       "latest_build": "20251107",
-      "devices": 3
-    },
-    {
-      "id": "F31-R92",
-      "last_login": "2026-10-20",
-      "latest_build": "20260909",
       "devices": 1
     },
     {
-      "id": "F31-R93",
+      "id": "F34-R5",
       "last_login": "2026-10-19",
-      "latest_build": "20260822",
+      "latest_build": "20251107",
       "devices": 1
     },
     {
-      "id": "F31-R94",
-      "last_login": "2026-10-17",
-      "latest_build": "20260909",
+      "id": "F34-R6",
+      "last_login": "2026-10-28",
+      "latest_build": "20260609",
       "devices": 1
     },
     {
-      "id": "F31-R95",
-      "last_login": "2026-10-15",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R96",
-      "last_login": "2026-10-12",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R97",
-      "last_login": "2026-10-12",
-      "latest_build": "20260828",
-      "devices": 1
-    },
-    {
-      "id": "F31-R98",
-      "last_login": "2026-10-11",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R99",
-      "last_login": "2026-10-08",
-      "latest_build": "20260909",
-      "devices": 1
-    },
-    {
-      "id": "F31-R100",
+      "id": "F34-R7",
       "last_login": "2026-10-06",
-      "latest_build": "20260909",
+      "latest_build": "20260808",
       "devices": 1
+    },
+    {
+      "id": "F34-R8",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R9",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R10",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R11",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R12",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R13",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R14",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R15",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R16",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R17",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R18",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R19",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R20",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R21",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R22",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R23",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
+    },
+    {
+      "id": "F34-R24",
+      "last_login": null,
+      "latest_build": "20260909",
+      "devices": null
     }
   ]
 }

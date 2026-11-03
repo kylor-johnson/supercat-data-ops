@@ -2,12 +2,12 @@
   "header": {
     "case": "BC-DO-06",
     "part": "counter",
-    "expected": "SILENT: 837 numbers sent from Sep 1 to Nov 2, 836 stored, 1 renumbered (stored under the next revision number a second later), 0 open.",
-    "as_of": "2026-11-02T23:30Z (DB clock)",
-    "sql": "rules/bc_do_06_sent_not_stored.py LIVE_SQL (audit_log_entries 'order submission' per order number sent, joined to orders by number and uuid, and to the latest submitted shared_order_drafts by uuid), org <org>, window as stated; LIMIT 20000 not hit",
-    "window": "audit_log_entries.created_at in [2026-09-01, 2026-11-02 21:19]",
+    "expected": "SILENT: 836 orders sent from Sep 1 to Nov 2, all stored (one of them under the next revision number a second after the send); 0 repeats; 0 open.",
+    "as_of": "2026-11-03T00:40Z (DB clock)",
+    "sql": "rules/bc_do_06_sent_not_stored.py LIVE_SQL v0.2 (one row per order by uuid, judged on the rep's last send; joined to orders by number, uuid and total, and to the latest submitted shared_order_drafts), org <org>, window as stated; LIMIT 20000 not hit",
+    "window": "audit_log_entries.created_at in [2026-09-01, 2026-11-02]",
     "row_count": 1,
-    "evaluated": "evaluated 837 of 837 order numbers sent",
+    "evaluated": "evaluated 836 of 836 orders sent",
     "org": "F26",
     "tables_read": {
       "audit_log_entries": [
@@ -15,29 +15,33 @@
         "parent_id",
         "event",
         "created_at",
-        "data: order_number, uuid"
+        "data: order_number, uuid, total"
       ],
       "orders": [
         "organization_id",
         "order_number",
         "uuid",
-        "created_at"
+        "created_at",
+        "total"
       ],
       "shared_order_drafts": [
         "organization_id",
         "uuid",
         "latest_draft_id",
-        "content->>'isSubmitted'"
+        "content->>'isSubmitted'",
+        "content->>'orderNumber'",
+        "content->'orderItems' (length only)"
       ],
       "org_users": [
         "id",
         "organization_id"
       ]
     },
-    "rule_basis": "Sent = the server's own submission record. Open = received and not stored, with no later version stored. Renumbered = the server stored the revision under its own next number within a second (validate_incoming_order_number, Orders::Create). Copy = a non-revision number whose uuid already had an order before the send (a repeat send). Drafts are a presence signal only: their timestamps are the last sync.",
+    "rule_basis": "Sent = the server's own submission record. Per order, the last send: stored; renumbered (an order with the same uuid created after it); repeat (same total as the stored copy: the server answers success without a new row, Orders::Create#is_order_resubmission?); open = a changed revision never stored, or a new order with nothing stored. Restorable = nothing stored and a submitted, numbered draft with items (the Admin's Order Recovery rule).",
     "pseudonyms": "Org ids -> F<n>; reps (users) -> <org>-R<n>; order numbers -> <org>-O<n> with the revision suffix kept.",
     "fixture_run": "This is a frozen fixture, never a customer alert.",
-    "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy."
+    "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy.",
+    "derivation": "Derived from the by-number read plus the row-level detail of every number not stored (Inferred step: orders = numbers minus renumbered pairs; repeats = revisions whose total equals the stored copy); not a direct by-order query."
   },
   "org": "F26",
   "window": {
@@ -47,26 +51,18 @@
   },
   "read_status": "ok",
   "sent": {
+    "orders": 836,
     "numbers": 837,
     "sends": 837
   },
   "stored": 836,
-  "not_stored": {
-    "total": 1,
-    "renumbered_later": 1,
-    "copy_of_stored_order": 0,
-    "revision_not_stored": 0,
+  "repeats_same_total": 0,
+  "open": {
+    "changed_revisions": 0,
     "nothing_stored": 0,
-    "revision_not_stored_with_draft": 0,
-    "nothing_stored_with_draft": 0
+    "with_draft": 0,
+    "restorable_from_admin": 0
   },
-  "drafts": {
-    "revision_drafts_not_stored": 7,
-    "stuck_recovery_rule": 0,
-    "scan_limit_hit": true,
-    "scan_note": "revision drafts synced since Sep 1 in the same scan; none is a sent order in this window"
-  },
-  "reviewed": null,
   "examples": [
     {
       "number": "F26-O4-2",
@@ -74,8 +70,7 @@
       "rep": "F26-R38",
       "stored_as": "F26-O4-1",
       "stored_after_seconds": 1,
-      "base_stored": "F26-O4",
-      "draft_sent_copy": true
+      "note": "the iPad's revision counter ran ahead of the server's; the server answered with its own next number and the iPad resent"
     }
   ]
 }

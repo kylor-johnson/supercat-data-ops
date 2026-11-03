@@ -1,0 +1,109 @@
+{
+  "header": {
+    "case": "BC-DO-07",
+    "part": "counter",
+    "expected": "SILENT: 13 reps seen in 30 days, every one on 20260909.",
+    "as_of": "2026-11-03T00:20Z (DB clock)",
+    "tables_read": {
+      "login_events": [
+        "organization_id",
+        "user_id",
+        "created_at",
+        "ipad_release",
+        "device_id"
+      ]
+    },
+    "sql": "SELECT user_id, max(created_at) AS last_login, (array_agg(ipad_release ORDER BY created_at DESC))[1] AS latest_build, count(DISTINCT device_id) AS devices FROM login_events WHERE organization_id = <org> AND created_at >= now() - interval '30 days' GROUP BY user_id ORDER BY last_login DESC LIMIT 500",
+    "window": "login_events.created_at >= now()-30d",
+    "row_count": 13,
+    "evaluated": "evaluated 13 of 13 reps seen",
+    "org": "F29",
+    "map_version": "0.2-draft",
+    "rule_basis": "as BC-DO-07-failure; the read returned per-build counts only (13 on 20260909), so last_login is the month and devices is not known per rep",
+    "pseudonyms": "Org ids -> F<n>; reps (users) -> <org>-R<n>; order numbers -> <org>-O<n> with the revision suffix kept.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy."
+  },
+  "org": "F29",
+  "window_days": 30,
+  "reps": [
+    {
+      "id": "F29-R1",
+      "last_login": "2026-10",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F29-R2",
+      "last_login": "2026-10",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F29-R3",
+      "last_login": "2026-10",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F29-R4",
+      "last_login": "2026-10",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F29-R5",
+      "last_login": "2026-10",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F29-R6",
+      "last_login": "2026-10",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F29-R7",
+      "last_login": "2026-10",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F29-R8",
+      "last_login": "2026-10",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F29-R9",
+      "last_login": "2026-10",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F29-R10",
+      "last_login": "2026-10",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F29-R11",
+      "last_login": "2026-10",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F29-R12",
+      "last_login": "2026-10",
+      "latest_build": "20260909",
+      "devices": 1
+    },
+    {
+      "id": "F29-R13",
+      "last_login": "2026-10",
+      "latest_build": "20260909",
+      "devices": 1
+    }
+  ]
+}

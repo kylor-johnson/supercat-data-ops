@@ -5,13 +5,12 @@
    "outcome": "useful_empty",
    "question": "Did every order my reps sent from the iPad get stored?",
    "tool_facts": [
-    "rule OT6 v0.1",
-    "evaluated 837 of 837",
-    "open 0 (revisions 0, nothing stored 0), with a sent copy on the iPad 0; renumbered 1; repeat sends 0; stored 836 of 837 numbers sent",
-    "draft scan (not a sent count): revision drafts not stored 7, stuck by the recovery rule 0",
-    "facts used: ['copies.clause', 'renumbered.clause', 'sent.numbers', 'window.from', 'window.to']"
+    "rule OT6 v0.2",
+    "evaluated 836 of 836",
+    "open 0 (changed revisions 0, nothing stored 0); with a sent copy on the iPad 0; restorable from Order Recovery 0; repeats with the same total 0; stored 836 of 836 orders sent",
+    "facts used: ['repeats.clause', 'sent.orders', 'window.from', 'window.to']"
    ],
-   "answer": "Nothing to report: evaluated 837 of 837 order numbers your reps sent between September 1 and November 2, 2026, none found that was received and not stored; 1 was stored under the next revision number and not counted."
+   "answer": "Nothing to report: evaluated 836 of 836 orders your reps sent between September 1 and November 2, 2026, none found that was received and not stored."
   }
  ]
 }

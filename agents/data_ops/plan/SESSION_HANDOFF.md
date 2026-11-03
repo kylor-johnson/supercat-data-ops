@@ -107,15 +107,31 @@ not travel; what matters from them is copied here.
     (it is a client's name); replaced with "the iOS app repo". Run it before every commit.
   - **Private folder:** `raw/live_2026-11-02/` (login, drafts, audit reads for 164, 69, 87), `runs/` (7 run
     records). `fixture_orgs.md`: F31 = the family's first org specifically; F37 = its wholesale org.
-- **Next, in order** (`plan/ORDER_TRUTH.md` §6, after 2026-11-02): (a) Kylor sends the engineering questions
-  (1a-1i, 2-6) and reads the OT6/OT7 sentences and `banned_claims.json`; (b) with Kylor's OK on the count:
-  one login read at each of the six unread ticket orgs (step 2's "ends when") and one row-level read per org
-  at F26 and F31 against the tickets' order numbers (step 3's "ends when"); a BC-DO-07 silent counterexample
-  needs an org with every rep on 20260909; (c) support relays F26's BC-DO-07 result so one admin acts;
-  (d) BC-DO-01's L4 (3 held orders fleet-wide: a per-org read in push orgs); (e) the reviewed-period input
-  (R2) so storm-era counts are never re-flagged; then (4) pictures (BC-DO-05); (5) owners and gates, Gate 3,
-  first observable run. Then onboarding (phase 2). Not now: wiring DO-14, the Admin page, the resend fixer.
-  Vendoring A1/B6/B7 waits for step 5.
+- **2026-11-03, Kylor's call ("wrap this up, read what you can, don't ask me robot questions"):** all twelve
+  ticket-family orgs read (F24, F27, F28, F29, F30, F33, F34, F38, F39 added); engineering questions parked
+  and first worked from code and data (`BUILD_DEFECT_MAP.md`, "Answers from code and data": 1b, 1c, 1d, 1e/1h,
+  1f, 6 answered; 1a, 1g, 1i, 2, 3, 4, 5 parked with facts). OT6 v0.2 counts **by order** on the rep's last
+  send and names same-total repeats (the v0.1 by-number count overstated F26's August from 268 to 1,428).
+  Findings: after the fixes, "received and never stored" at twelve orgs since 1 Sep is 8 new orders (F29 4,
+  F24 3, F28 1), 7 of them on their org's own Order Recovery page today; zero swallowed revisions; August's
+  residual is 268 (F26) and 227 (F31) changed revisions still open, including the ones support named, which
+  Order Recovery cannot show. No forced update is in force (the per-org gate is empty everywhere). F29 is
+  fully on 20260909 (the BC-DO-07 silent case). Golden set v0.10 PASS 78/78, rules 16/16, 26 run records.
+  Queries on 3 Nov: 9 build reads, 12 sent-vs-stored reads (2 timed out and were narrowed), 7 ticket-number
+  matches, 2 by-order August reads, 4 platform facts (builds first seen; reps on old builds fleet-wide; the
+  forced-update property; a column lookup), 3 row-detail reads. All SELECT, under 30 s, LIMIT and window.
+  A fresh read-only clone of the iOS repo is at `~/scratch/dataops/ios_app_ro` (the old blobless clone
+  is corrupt for file reads).
+- **Next, in order** (`plan/ORDER_TRUTH.md` §6, after 2026-11-03). Steps 1 to 3 of the fresh-agent prompt
+  are done as far as the data allows. What is left of step 3's "ends when" is one thing no read can do: an
+  admin acting on a result. The most actionable result is F29's: four of its orders are on its own Order
+  Recovery page now (run record `BC-DO-06-F29-...`). Then: (a) BC-DO-01's L4 (3 held orders in push orgs:
+  a per-org read); (b) the reviewed-period input (R2) so August counts are never re-flagged; (c) the OT6 read
+  run directly by order on the remaining orgs (today's Sep-Nov numbers for nine orgs are derived from
+  by-number reads plus row detail); (d) a NOT CHECKED case for BC-DO-07 (no logins); then (4) pictures
+  (BC-DO-05); (5) owners and gates, Gate 3, first observable run. Then onboarding (phase 2). Not now: wiring
+  DO-14, the Admin page, the resend fixer. Vendoring A1/B6/B7 waits for step 5. Engineering questions stay
+  parked in `evals/QUESTIONS_for_Brent.md` with the facts attached.
 - **FTP:** listed read-only on 2026-10-29 (`evals/incidents/FILE_LANDING_F14.md`). Kylor shares access in
   chat when needed; pass it through an environment variable, never into a file.
 - **Private folder state:** `fixture_orgs.md` holds F14-F21 and the X1-X6 exporter key. The F1-F13 key and
@@ -130,7 +146,7 @@ not travel; what matters from them is copied here.
   Specs: `plan/SPEC_FILE_LANDING.md`, `plan/SPEC_A1_RESEND.md`.
 - **Rules:** A1 v0.2, A2 v0.2, A3 v0.1 and RV1 v0.1 (renamed from R1, which clashed with ADR 006). Meaning lines and Kylor's five decisions are in
   `rules/RULES.md`.
-- **Tests:** golden set v0.9 passes 72/72, and the rule output passes 13/13 (`evals/RESULT_v0.9.md`).
+- **Tests:** golden set v0.10 passes 78/78, and the rule output passes 16/16 (`evals/RESULT_v0.10.md`).
 - **Live run:** two active orgs, L1 and L2 (`evals/LIVE_RUN_2026-10-27.md`).
 - **GitHub:** `main` and `l1-rules` are at the same commit. Work on `main`. The release record
   `releases/data-ops-v0.yaml` still pins v0.5 on purpose.
@@ -157,8 +173,8 @@ git clone https://github.com/kylor-johnson/supercat-data-ops ~/repos/supercat-da
 git clone https://github.com/SuperCatSolutionsLLC/agent-factory ~/scratch/dataops/agent-factory    # read-only
 git clone https://github.com/SuperCatSolutionsLLC/supercat_server ~/scratch/dataops/supercat_server  # read-only
 cd ~/repos/supercat-data-ops
-python3 -I agents/data_ops/rules/run_rules.py     # expect PASS (13/13), exit 0
-python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json   # expect PASS (72/72)
+python3 -I agents/data_ops/rules/run_rules.py     # expect PASS (16/16), exit 0
+python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json   # expect PASS (78/78)
 ```
 
 - **Private folder.** `~/scratch/dataops/private/` holds the real org key, the raw rows and the
@@ -204,3 +220,7 @@ python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py age
 - **Draft timestamps are the last sync.** `shared_order_drafts.created_at` and `content->>'submitDate'`
   date the sync, not the submission; never date a lost order from a draft.
 - **The runner's shared ban on `pass` is a substring match.** "bypass" or "passed" in a sentence trips it.
+- **Counting orders by order number overstates losses.** A renumbered revision and a same-total resend each
+  look unstored by number. Count by uuid on the rep's last send, and compare totals with the stored copy.
+- **`git grep` on the old blobless iOS clone fails** ("not in the object database"). Use the fresh
+  read-only clone at `~/scratch/dataops/ios_app_ro`; never write to either.

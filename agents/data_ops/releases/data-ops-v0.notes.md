@@ -12,8 +12,8 @@ This release is a tested definition and a test set. There is no running agent.
 - Under `upstreams` it pins supercat-4.0 `db8affc`: the onboarding agents' A1, B6 and B7 checks, B7's
   taxonomy test and the pre-upload runner (5 files), adopted for DO-14 but not yet wired.
 - It pins supercat_server at `1ee67b8` and agent-factory at `b1be64d`.
-- The golden set passes on the factory runner: `DATA_OPS GOLDEN SET: PASS (72/72)`, exit 0 (`../evals/RESULT_v0.9.md`).
-  Rule output: PASS 13/13 (`../rules/run_rules.py`).
+- The golden set passes on the factory runner: `DATA_OPS GOLDEN SET: PASS (78/78)`, exit 0 (`../evals/RESULT_v0.10.md`).
+  Rule output: PASS 16/16 (`../rules/run_rules.py`).
 - No model is used (`model: null`).
 - Parts follow Felix's (ADR 006): R1 reads and R5 checks implemented (OT6 and OT7 add a run-time banned-claims
   guard); R2 recipe draft; R3 templates draft (OT6 and OT7 on templates.json, A1 to RV1 still in code);
@@ -29,7 +29,7 @@ data. There is no earlier release to fall back to (`previous_release_id` would b
 ## Open
 
 - **Rules.** A1, A2, A3, RV1, OT6 and OT7 are in code (`../rules/`), scored on fixtures. A1 to A3 ran live by hand on two
-  orgs; OT6 and OT7 on three (run records private, 2026-11-02).
+  orgs; OT6 and OT7 on twelve (run records private, 2026-11-03).
 - **Trace.** No trace contract or trace is written. Every alert must trace to a row and a window before L2.
 - **Rails page.** There is no Admin page, no daily email and no scheduled job. Access items: a deploy path and a read-only credential. Specs: `../plan/SPEC_A1_RESEND.md`, `../plan/SPEC_FILE_LANDING.md`.
 - **Design partner.** None is named. L2 exit needs one partner admin who gets a true alert on their own org, with at

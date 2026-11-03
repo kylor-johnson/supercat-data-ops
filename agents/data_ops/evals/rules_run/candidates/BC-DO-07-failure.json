@@ -7,7 +7,7 @@
    "tool_facts": [
     "rule OT7 v0.1",
     "evaluated 34 of 34",
-    "map 0.1-draft",
+    "map 0.2-draft",
     "exposed 4, unknown 0, checked 34 of 34",
     "facts used: ['builds.current', 'builds.exposed_list', 'reps.checked', 'reps.exposed', 'reps.total', 'reps.unknown_clause', 'window.days']"
    ],

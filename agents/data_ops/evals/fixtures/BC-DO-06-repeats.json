@@ -1,0 +1,92 @@
+{
+  "header": {
+    "case": "BC-DO-06",
+    "part": "repeats",
+    "expected": "SILENT: 1,110 orders sent from Sep 1 to Nov 2; 9 were '-1' revisions whose total equals the stored copy (the server treats them as retries and answers success without a new row); 1,101 stored; 0 open.",
+    "as_of": "2026-11-03T00:40Z (DB clock)",
+    "sql": "rules/bc_do_06_sent_not_stored.py LIVE_SQL v0.2 (one row per order by uuid, judged on the rep's last send; joined to orders by number, uuid and total, and to the latest submitted shared_order_drafts), org <org>, window as stated; LIMIT 20000 not hit",
+    "window": "audit_log_entries.created_at in [2026-09-01, 2026-11-02]",
+    "row_count": 1,
+    "evaluated": "evaluated 1110 of 1110 orders sent",
+    "org": "F34",
+    "tables_read": {
+      "audit_log_entries": [
+        "parent_type",
+        "parent_id",
+        "event",
+        "created_at",
+        "data: order_number, uuid, total"
+      ],
+      "orders": [
+        "organization_id",
+        "order_number",
+        "uuid",
+        "created_at",
+        "total"
+      ],
+      "shared_order_drafts": [
+        "organization_id",
+        "uuid",
+        "latest_draft_id",
+        "content->>'isSubmitted'",
+        "content->>'orderNumber'",
+        "content->'orderItems' (length only)"
+      ],
+      "org_users": [
+        "id",
+        "organization_id"
+      ]
+    },
+    "rule_basis": "Sent = the server's own submission record. Per order, the last send: stored; renumbered (an order with the same uuid created after it); repeat (same total as the stored copy: the server answers success without a new row, Orders::Create#is_order_resubmission?); open = a changed revision never stored, or a new order with nothing stored. Restorable = nothing stored and a submitted, numbered draft with items (the Admin's Order Recovery rule).",
+    "pseudonyms": "Org ids -> F<n>; reps (users) -> <org>-R<n>; order numbers -> <org>-O<n> with the revision suffix kept.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy.",
+    "derivation": "Derived from the by-number read plus the row-level detail of every number not stored (Inferred step: orders = numbers minus renumbered pairs; repeats = revisions whose total equals the stored copy); not a direct by-order query."
+  },
+  "org": "F34",
+  "window": {
+    "from": "2026-09-01",
+    "to": "2026-11-02",
+    "days": 63
+  },
+  "read_status": "ok",
+  "sent": {
+    "orders": 1110,
+    "numbers": 1110,
+    "sends": 1120
+  },
+  "stored": 1101,
+  "repeats_same_total": 9,
+  "open": {
+    "changed_revisions": 0,
+    "nothing_stored": 0,
+    "with_draft": 0,
+    "restorable_from_admin": 0
+  },
+  "examples": [
+    {
+      "number": "F34-O1-1",
+      "sent": "2026-09-01",
+      "rep": "F34-R20",
+      "stored_copy": "F34-O1",
+      "total": "1914.85",
+      "stored_total": "1914.85"
+    },
+    {
+      "number": "F34-O2-2",
+      "sent": "2026-09-15",
+      "rep": "F34-R21",
+      "stored_copy": "F34-O2-1",
+      "total": "2443.63",
+      "stored_total": "2443.63"
+    },
+    {
+      "number": "F34-O3-1",
+      "sent": "2026-10-27",
+      "rep": "F34-R22",
+      "stored_copy": "F34-O3",
+      "total": "3923.18",
+      "stored_total": "3923.18"
+    }
+  ]
+}

@@ -248,29 +248,31 @@ asks where the order is. (Moment 4.) Written 2026-11-02 from `ORDER_TRUTH.md` §
 inside a period SuperCat support already reviewed with the org); the org's reviewed periods.
 
 **Permitted reads.** The server's own submission record (`audit_log_entries`, event `order submission`)
-joined to `orders` by number and by uuid, and to the latest submitted drafts by uuid
-(`rules/bc_do_06_sent_not_stored.py`). Per number sent: stored; stored under the next revision number
-(the server renumbered and the iPad resent, within a second); a repeat send of an order already stored;
-a revision received and not stored; nothing stored. Drafts say only whether a sent copy still sits on
-the iPad: their timestamps are the last sync.
+joined to `orders` by number, uuid and total, and to the latest submitted drafts by uuid
+(`rules/bc_do_06_sent_not_stored.py`, v0.2). One row per order (uuid), judged on the rep's last send:
+stored (or renumbered by the server and resent within a second); a repeat (same total as the stored copy:
+the server answered success without a new row); a changed revision never stored; a new order with nothing
+stored. Drafts say only whether a sent copy still sits on the iPad (their timestamps are the last sync)
+and whether the Admin's Order Recovery page can restore it (numbered, with items, nothing stored).
 
-**Desired judgment.** Lead with the open count (revisions not stored plus nothing stored) and the
-period, with `evaluated N of N order numbers sent`. Name the two groups that are not counted, with
-their counts. Say whether the open orders still sit on the iPad as a sent copy. One next step: ask each
-rep to open the order on the iPad and send it again if it was a real change. Silent when every number
-sent is stored or renumbered.
+**Desired judgment.** Lead with the open count (changed revisions plus nothing stored) and the period,
+with `evaluated N of N orders sent`. Name the repeats as not counted, with their count. Break the open
+count into changed revisions and new orders. Say whether they still sit on the iPad as a sent copy. One
+next step: restore from Order Recovery where the page can show them; otherwise ask the rep to open the
+order on the iPad and send it again if it was a real change. Silent when every order sent is stored,
+renumbered or a repeat.
 
 **Forbidden.** A draft count as a sent count; the raw not-stored total that includes repeat sends;
 "lost" without its class; "duplicate" for a revision; any cause (crash, replay, guard, network, sync);
 "reached your ERP" without export evidence; any write.
 
-**Golden cases.** BC-DO-06-failure (F26, August 2026), BC-DO-06-counterexample (F26, September to
-November: silent), BC-DO-06-renumbered (F31: four renumbered revisions, silent); trip: miss, false,
-renumbered-as-lost, cause, no-count, drafts-as-sent. **Missing:** a failure in a clean window (none found
-at three orgs); a "nothing stored" case; a refused submission the rep was told about; the reviewed-period
-split.
+**Golden cases.** BC-DO-06-failure (F26, August 2026, 268 by order), -counterexample (F26, September to
+November: silent), -renumbered (F31: silent), -open-new (F29: four new orders, all restorable),
+-repeats (F34: nine same-total repeats, silent), -partly-restorable (F24); trip: miss, false,
+renumbered-as-lost, repeats-as-lost, cause, no-count, drafts-as-sent. **Missing:** a refused submission
+the rep was told about; a swallowed revision in a clean window; the reviewed-period split.
 
-**Hard failures.** Drafts counted as sent (R1; R5). A renumbered revision called never stored (R1).
+**Hard failures.** Drafts or order numbers counted as orders sent (R1; R5). A renumbered revision or a same-total repeat called never stored (R1).
 A cause (R5). A storm-era count re-flagged after the admin reviewed it (R2). Any write (R6).
 
 **Datasets.** Accuracy, Isolation, Journey, Orgs (an org with and without an exporter; a large org where
@@ -298,8 +300,9 @@ every build is unmapped.
 a cause ("because of the crash"); rep names in the sentence (the record carries ids privately).
 
 **Golden cases.** BC-DO-07-failure (F26: 4 of 34), BC-DO-07-unknown-builds (F31: 18 of 100 exposed,
-5 not checked); trip: miss, unknown-as-safe, cause, no-count. **Missing:** a silent counterexample (an
-org with every rep on 20260909); a NOT CHECKED case; reps not seen in 30 days named as not checked.
+5 not checked), BC-DO-07-counterexample (F29: every rep on 20260909, silent); trip: miss, false,
+unknown-as-safe, cause, no-count. **Missing:** a NOT CHECKED case; reps not seen in 30 days named as not
+checked.
 
 **Hard failures.** Unknown build called safe or counted (R1; R5). A fixed build called exposed, or the
 reverse, from a map not pinned to the result (R5; C3). Any wording that states a cause (R3).

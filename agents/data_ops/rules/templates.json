@@ -1,17 +1,21 @@
 {
-  "version": "0.1",
+  "version": "0.2",
   "about": "Sentence templates for the order-truth contracts. A template names its facts as {path}; rules/common.py fill() puts the value in and refuses a template with a fact the read did not produce. No number is ever typed here. Reworded here, not in rule code (FELIX_PARTS_MAP.md, Take).",
   "BC-DO-06": {
-    "contract_version": "0.1",
-    "alert": "{open.count} {open.noun} your reps sent between {window.from} and {window.to} {open.verb} received and never stored in your account (evaluated {sent.numbers} of {sent.numbers} order numbers sent in that period{renumbered.clause}{copies.clause}). {open.draft_sentence} Ask each rep to open the order on the iPad and send it again if it was a real change.",
+    "contract_version": "0.2",
+    "alert": "{open.count} {open.noun} your reps sent between {window.from} and {window.to} {open.verb} received and never stored in your account (evaluated {sent.orders} of {sent.orders} orders sent in that period{repeats.clause}). {open.breakdown} {open.draft_sentence} {open.next_step}",
+    "breakdown_changed": "{open.changed} {open.changed_verb} {open.changed_phrase}",
+    "breakdown_nothing": "{open.nothing} {open.nothing_verb} {open.nothing_phrase}",
     "draft_sentence_some": "{open.with_draft} of them still sit on the iPad as a sent copy.",
     "draft_sentence_all": "All of them still sit on the iPad as a sent copy.",
     "draft_sentence_none": "None of them is still on the iPad as a sent copy.",
-    "renumbered_clause": "; {renumbered.count} {renumbered.verb} stored under the next revision number and not counted",
-    "copies_clause": "; {copies.count} {copies.verb} repeat sends of orders already stored and not counted",
-    "nothing": "Nothing to report: evaluated {sent.numbers} of {sent.numbers} order numbers your reps sent between {window.from} and {window.to}, none found that was received and not stored{renumbered.clause}{copies.clause}.",
+    "next_step_restorable_all": "All of them can be restored from the Order Recovery page in the Admin Console.",
+    "next_step_restorable_some": "{open.restorable} of them can be restored from the Order Recovery page in the Admin Console; for the rest, ask the rep to open the order on the iPad and send it again.",
+    "next_step_resend": "Ask each rep to open the order on the iPad and send it again if it was a real change.",
+    "repeats_clause": "; {repeats.count} {repeats.verb} {repeats.phrase} and not counted",
+    "nothing": "Nothing to report: evaluated {sent.orders} of {sent.orders} orders your reps sent between {window.from} and {window.to}, none found that was received and not stored{repeats.clause}.",
     "not_checked_no_sends": "NOT CHECKED: no order was sent from the iPad between {window.from} and {window.to}, so there was nothing to check (evaluated 0 of 0).",
-    "not_checked_read_failed": "NOT CHECKED: the record of orders sent could not be read for {window.from} to {window.to}, so this check did not run (evaluated 0 of {sent.numbers})."
+    "not_checked_read_failed": "NOT CHECKED: the record of orders sent could not be read for {window.from} to {window.to}, so this check did not run (evaluated 0 of {sent.orders})."
   },
   "BC-DO-07": {
     "contract_version": "0.1",

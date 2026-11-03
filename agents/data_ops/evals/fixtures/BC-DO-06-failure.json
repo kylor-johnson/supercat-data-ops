@@ -2,43 +2,47 @@
   "header": {
     "case": "BC-DO-06",
     "part": "failure",
-    "expected": "ALERT: 1,428 revisions sent in August 2026 were received and never stored, every one still on the iPad as a sent copy; 3 renumbered and 1,742 repeat sends are not counted. The draft scan alone would say 656 (revision drafts synced since Aug 7, LIMIT hit), which is not a sent count.",
-    "as_of": "2026-11-02T23:30Z (DB clock)",
-    "sql": "rules/bc_do_06_sent_not_stored.py LIVE_SQL (audit_log_entries 'order submission' per order number sent, joined to orders by number and uuid, and to the latest submitted shared_order_drafts by uuid), org <org>, window as stated; LIMIT 20000 not hit",
-    "window": "audit_log_entries.created_at in [2026-08-01, 2026-09-01)",
+    "expected": "ALERT: 268 orders sent in August 2026 were received and never stored, every one a revision whose total differs from the stored copy and every one still on the iPad; 1,169 same-total repeat sends and 4,001 stored. By number the same read says 1,428 revisions, which overstates it; by draft scan 656, which is not a sent count.",
+    "as_of": "2026-11-03T00:40Z (DB clock)",
+    "sql": "rules/bc_do_06_sent_not_stored.py LIVE_SQL v0.2 (one row per order by uuid, judged on the rep's last send; joined to orders by number, uuid and total, and to the latest submitted shared_order_drafts), org <org>, window as stated; LIMIT 20000 not hit",
+    "window": "audit_log_entries.created_at in [2026-08-01, 2026-08-31]",
     "row_count": 1,
-    "evaluated": "evaluated 8629 of 8629 order numbers sent (19163 sends)",
+    "evaluated": "evaluated 5438 of 5438 orders sent",
     "org": "F26",
-    "caveat": "August 4 to 12 is the replay-storm window SuperCat support reviewed with this org and cleaned by deleting duplicate orders; the deletions make 'copy of stored order' and part of 'revision not stored' look as they do. Per-item dates for a reviewed-window split were not read (improves, not blocks).",
     "tables_read": {
       "audit_log_entries": [
         "parent_type",
         "parent_id",
         "event",
         "created_at",
-        "data: order_number, uuid"
+        "data: order_number, uuid, total"
       ],
       "orders": [
         "organization_id",
         "order_number",
         "uuid",
-        "created_at"
+        "created_at",
+        "total"
       ],
       "shared_order_drafts": [
         "organization_id",
         "uuid",
         "latest_draft_id",
-        "content->>'isSubmitted'"
+        "content->>'isSubmitted'",
+        "content->>'orderNumber'",
+        "content->'orderItems' (length only)"
       ],
       "org_users": [
         "id",
         "organization_id"
       ]
     },
-    "rule_basis": "Sent = the server's own submission record. Open = received and not stored, with no later version stored. Renumbered = the server stored the revision under its own next number within a second (validate_incoming_order_number, Orders::Create). Copy = a non-revision number whose uuid already had an order before the send (a repeat send). Drafts are a presence signal only: their timestamps are the last sync.",
+    "rule_basis": "Sent = the server's own submission record. Per order, the last send: stored; renumbered (an order with the same uuid created after it); repeat (same total as the stored copy: the server answers success without a new row, Orders::Create#is_order_resubmission?); open = a changed revision never stored, or a new order with nothing stored. Restorable = nothing stored and a submitted, numbered draft with items (the Admin's Order Recovery rule).",
     "pseudonyms": "Org ids -> F<n>; reps (users) -> <org>-R<n>; order numbers -> <org>-O<n> with the revision suffix kept.",
     "fixture_run": "This is a frozen fixture, never a customer alert.",
-    "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy."
+    "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy.",
+    "caveat": "August 4 to 12 is the replay-storm window SuperCat support reviewed with this org. Whether each changed revision was a rep's real change or a replay with a wrong total is Inferred either way; the three support named are among them. The by-number counts (8,629 numbers, 19,163 sends, 3,173 not stored, 1,428 revision numbers not stored) are kept in the private raw folder.",
+    "drafts_note": "draft scan of the same org: 656 revision drafts not stored (newest 5000 since 2026-06-01, LIMIT hit), 0 stuck by the recovery rule; a presence signal only"
   },
   "org": "F26",
   "window": {
@@ -48,26 +52,18 @@
   },
   "read_status": "ok",
   "sent": {
+    "orders": 5438,
     "numbers": 8629,
     "sends": 19163
   },
-  "stored": 5456,
-  "not_stored": {
-    "total": 3173,
-    "renumbered_later": 3,
-    "copy_of_stored_order": 1742,
-    "revision_not_stored": 1428,
+  "stored": 4001,
+  "repeats_same_total": 1169,
+  "open": {
+    "changed_revisions": 268,
     "nothing_stored": 0,
-    "revision_not_stored_with_draft": 1428,
-    "nothing_stored_with_draft": 0
+    "with_draft": 268,
+    "restorable_from_admin": 0
   },
-  "drafts": {
-    "revision_drafts_not_stored": 656,
-    "stuck_recovery_rule": 0,
-    "scan_limit_hit": true,
-    "scan_note": "newest 5000 latest drafts since 2026-06-01, oldest reached 2026-08-07"
-  },
-  "reviewed": null,
   "examples": [
     {
       "number": "F26-O1-1",
@@ -76,25 +72,25 @@
       "stored_as": null,
       "base_stored": "F26-O1",
       "draft_sent_copy": true,
-      "totals_equal_base": true
+      "note": "one of the three revisions support named on 2026-08-10, still not stored on 2026-11-02"
     },
     {
-      "number": "F26-O2-1",
-      "sent": "2026-08-05",
+      "number": "F26-O2-2",
+      "sent": "2026-08-07",
       "rep": "F26-R36",
       "stored_as": null,
       "base_stored": "F26-O2",
       "draft_sent_copy": true,
-      "totals_equal_base": true
+      "note": "named by support; still not stored"
     },
     {
-      "number": "F26-O3-2",
+      "number": "F26-O3-3",
       "sent": "2026-08-07",
       "rep": "F26-R37",
       "stored_as": null,
       "base_stored": "F26-O3",
       "draft_sent_copy": true,
-      "totals_equal_base": true
+      "note": "named by support; still not stored"
     }
   ]
 }

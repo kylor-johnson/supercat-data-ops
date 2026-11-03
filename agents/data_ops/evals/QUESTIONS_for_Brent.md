@@ -85,7 +85,41 @@ Read from `supercat_server` master `69181e6` and production Postgres, read-only,
 
 X1 to X6 are custom order exporters; their names can identify a client, so the key is in the private folder only.
 
-## Order truth, 2026-10-30 (for Kylor to send)
+## Order truth: parked (Kylor, 2026-11-02); what code and data answered on 2026-11-03
+
+Engineering is not asked anything now. Each item below was first worked from the code and the data; the
+answers are in `../plan/BUILD_DEFECT_MAP.md`, "Answers from code and data". What is left here is what the
+repos and the database cannot show, with the facts attached so the ask is small if it is ever made.
+
+**Answered (no longer questions):** 1b (20260805 is 2.5 plus the two 4-5 Aug re-queue commits), 1c (20260808
+was cut from master, which never had the July failure notice), 1d (no re-queue after 20260805; from 20260818
+the iPad marks an unconfirmed order with a status text after an hour), 1e and 1h (20260822 is 2.9, inferred
+from dates and the branch), 1f (the forced update is a per-org property, feature-flagged to nine orgs, empty
+everywhere since the storm cleanup), 6 (the revision counter mismatch is by design and resolves on the resend).
+
+**Parked, with the facts attached:**
+
+- 1a. Which commit 20260828 was built from is not in the repo (the branch plist says 20260818). Dates say it
+  carries the notes-crash fix and not the second crash fix; the map keeps it exposed until 20260909 either way.
+- 1g. The replay guard compares builds as strings; a seven-digit build sorts above "20260808". Harmless today.
+  A suggestion, not a question.
+- 1i. The bypass list says one org is "verified safe (all reps updated)"; on 2026-11-03 it has 3 reps on
+  20260808 and 2 on 20260828. Whether the list stays is engineering's call.
+- 2. Lifting the guard fleet-wide: 66 of 1,949 reps seen in the last 30 days are on builds below 20260808
+  (44 below 20260609). A decision, not a fact we can read.
+- 3. A hold reason on the order: since 13 Aug, 3 held orders in 3 of 16 push orgs. The reason lives only in
+  Rollbar, which this agent cannot read. A product decision.
+- 4. `audit_log_entries` has no `created_at` index. Three reads timed out at 30 s on 2026-11-02 (one org from
+  June, one org from September, one from the fleet). It is the only record of what the server received. An
+  index on `(parent_type, event, created_at)` or a server-side count would make the fleet-wide L3 measure
+  possible; until then it is NOT CHECKED.
+- 5. Order Recovery cannot show a revision (it matches by number or uuid). On 2026-11-03 three of the
+  revisions support named at F26 on 10 Aug, Karen Glass's `-1` to `-5` at F31 and one at F39 are still not
+  stored, each with a sent copy still on the iPad that the page hides. SERV-2459 is still To Do. A product
+  decision: match on number only when the draft carries a revision suffix, or route these to a restore path.
+
+## Order truth, 2026-10-30 (the original list, kept for the record)
+
 
 From `plan/ORDER_TRUTH.md`. Code read on supercat_server master `66c0651`.
 
