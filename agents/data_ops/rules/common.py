@@ -92,8 +92,29 @@ class MissingFact(KeyError):
     """A template asked for a fact the read did not produce."""
 
 
-def template(contract: str, name: str) -> str:
+def template(contract: str, name: str):
     return _TEMPLATES[contract][name]
+
+
+def card(kind: str, headline: str, body: list[str], steps: list[str] | None = None, rows: list[str] | None = None,
+         rows_title: str = "", tail: list[str] | None = None, checked: str = "") -> str:
+    """An admin card (Kylor, 2026-11-03): status and headline; what happened; how to fix it as numbered steps;
+    the rows; everything else; one 'What we checked' line with the N of M. Plain text, one part per line."""
+    parts = [headline, *body, *(steps or []), *(rows or []), *(tail or []), checked]
+    left = [m.group(0) for p in parts for m in _PLACEHOLDER.finditer(p)]
+    if left:
+        raise MissingFact(f"unfilled in card: {left}")
+    lines = [f"[{_TEMPLATES['status'][kind]}] {headline}."]
+    lines += [b for b in body if b]
+    if steps:
+        lines.append("How to fix it:")
+        lines += [f"{i}. {s}" for i, s in enumerate(steps, 1)]
+    if rows:
+        lines.append(rows_title)
+        lines += [f"- {r}" for r in rows]
+    lines += [t for t in (tail or []) if t]
+    lines.append(f"What we checked: {checked}")
+    return "\n".join(lines)
 
 
 def template_version(contract: str) -> str:

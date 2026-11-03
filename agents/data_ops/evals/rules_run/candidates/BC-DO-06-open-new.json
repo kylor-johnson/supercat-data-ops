@@ -5,12 +5,11 @@
    "outcome": "available",
    "question": "Did every order my reps sent from the iPad get stored?",
    "tool_facts": [
-    "rule OT6 v0.3",
+    "rule OT6 v0.4",
     "evaluated 115 of 115",
-    "open 4 (changed revisions 0, nothing stored 4); with a sent copy on the iPad 4; restorable from Order Recovery 4; repeats with the same total 1; stored 110 of 115 orders sent",
-    "facts used: ['open.breakdown', 'open.count', 'open.draft_sentence', 'open.next_step', 'open.noun', 'open.verb', 'repeats.clause', 'reviewed.clause', 'sent.orders', 'set_aside.clause', 'window.from', 'window.to']"
+    "open 4 (changed revisions 0, nothing stored 4); with a sent copy on the iPad 4; restorable from Order Recovery 4; repeats with the same total 1; stored 110 of 115 orders sent"
    ],
-   "answer": "4 orders your reps sent between September 1 and November 2, 2026 were received and never stored in your account (evaluated 115 of 115 orders sent in that period; 1 was a repeat send of an order already stored, with the same total, and not counted). Of these, 4 were new orders with nothing stored. All of them still sit on the iPad as a sent copy. All of them can be restored from the Order Recovery page in the Admin Console."
+   "answer": "[Needs action] 4 orders your reps sent never made it into your account.\nSuperCat received them but never saved them, so they are not in your Orders list.\nSent between October 2 and October 17, 2026, $7,029.00 in total.\nAll of them came from one rep.\nOn the rep's iPad they still show as sent.\nHow to fix it:\n1. In the Admin Console, open Orders \u2192 Order Recovery.\n2. Tick the 4 orders listed there.\n3. Under \"Restore as\", pick the order type, then click \"Restore selected\".\n4. They now show in your Orders list like any other order. Let the rep know they went through.\nThe orders:\n- October 2: 13 items, $3,803.50\n- October 15: 1 item, $289.50\n- October 17: 2 items, $459.00\n- October 17: 6 items, $2,477.00\nEverything else is fine: the other 111 orders your reps sent in that period are in your account.\nWhat we checked: 115 of 115 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 1 was sent twice with the same total; the second copy was not saved again, which is expected."
   }
  ]
 }

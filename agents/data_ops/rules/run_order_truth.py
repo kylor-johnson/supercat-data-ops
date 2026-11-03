@@ -28,7 +28,7 @@ RUN = "live_2026-11-02"
 PRIVATE = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser()
 RAW = PRIVATE / RUN
 RUNS = PRIVATE.parent / "runs"
-RELEASE = "data-ops-v0.13"
+RELEASE = "data-ops-v0.14"
 # Pseudonym key is private (fixture_orgs.md); only the codes appear here.
 PSEUDONYMS = {164: "F26", 69: "F31", 87: "F37", 76: "F24", 107: "F27", 287: "F28", 90: "F29", 248: "F30", 161: "F33", 22: "F34", 55: "F38", 88: "F39"}
 # The push orgs read for L4 that are not ticket orgs (BC-DO-01 L4 runs only).
@@ -100,9 +100,28 @@ def main() -> int:
         88: (sep, {"orders": 949, "stored": 949}),
         76: (oct1, {"orders": 437, "stored": 430, "repeats": 4, "nothing": 3, "with_draft": 3, "restorable": 2}),
     }
+    # The open new orders' rows (read 2026-11-02/03, private), so the card can list them with totals. A row is an
+    # open new order when it is not a revision; items from the draft; restorable needs items (Order Recovery's rule).
+    import re
+    open_rows = load("audit_open_rows")["rows"]
+
+    def examples(org_id: int) -> list[dict]:
+        out = []
+        for row in open_rows.get(str(org_id), []):
+            if row[5] is not False:
+                continue
+            m = re.search(r"items=(\d+)", str(row[7]))
+            items = int(m.group(1)) if m else None
+            out.append({"number": row[0], "sent": row[1][:10], "rep": row[4], "total": row[3], "items": items,
+                        "restorable": bool(items), "stored_as": None})
+        return out
+
     for org_id, (win, counts) in audit.items():
         direct = org_id not in (164, 69, 87)  # the other nine were re-read directly by order on 2026-11-03
-        runs.append((r6, "BC-DO-06", org_id, audit_input(org_id, win, counts),
+        fx6 = audit_input(org_id, win, counts)
+        if examples(org_id):
+            fx6["examples"] = examples(org_id)
+        runs.append((r6, "BC-DO-06", org_id, fx6,
                      {"window": win, "as_of": "2026-11-03T18:00Z" if direct else "2026-11-03T00:30Z"},
                      ["LIMIT not hit", "drafts used as presence only",
                       "direct by-order read (F24 in two halves)" if direct else "direct by-order read"]))

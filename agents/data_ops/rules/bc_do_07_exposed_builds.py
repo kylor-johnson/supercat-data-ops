@@ -5,10 +5,10 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from common import ALERT, NOT_CHECKED, NOTHING, Result, check_banned, fill, template
+from common import ALERT, NOT_CHECKED, NOTHING, Result, card, check_banned, fill, plural, template
 
 RULE_ID = "OT7"
-VERSION = "0.1"
+VERSION = "0.2"
 CONTRACT = "BC-DO-07"
 QUESTION = "Are my reps on an app build that can lose or duplicate orders?"
 WINDOW_DAYS = 30
@@ -49,10 +49,12 @@ def evaluate(fx: dict) -> Result:
     days = fx.get("window_days", WINDOW_DAYS)
     total = len(reps)
     facts: dict = {"window": {"days": days}, "builds": {"current": MAP["current_build"]},
-                   "map_version": MAP["version"], "reps": {"total": total}}
+                   "map_version": MAP["version"], "reps": {"total": total, "unknown_note": ""}}
+    T = lambda name: template(CONTRACT, name)  # noqa: E731
+    F = lambda name: fill(T(name), facts)[0]  # noqa: E731
 
     if total == 0:
-        answer, used = fill(template(CONTRACT, "not_checked_no_logins"), facts)
+        answer = card("not_checked", F("headline_no_logins"), [T("body_no_logins")], checked=F("checked_no_logins"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, 0, answer, [f"map {MAP['version']}"])
 
     exposed: list[dict] = []
@@ -66,25 +68,32 @@ def evaluate(fx: dict) -> Result:
             exposed.append({**rep, "classes": classes})
             per_build[rep["latest_build"]] = per_build.get(rep["latest_build"], 0) + 1
     checked = total - unknown
-    facts["reps"].update({"exposed": len(exposed), "unknown": unknown, "checked": checked})
-    facts["reps"]["unknown_clause"] = fill(template(CONTRACT, "unknown_clause"), facts)[0] if unknown else ""
+    facts["reps"].update({"exposed": len(exposed), "unknown": unknown, "checked": checked,
+                          "fine": checked - len(exposed), "is": plural(len(exposed), "is", "are"),
+                          "them": plural(len(exposed), "that rep", "these reps"),
+                          "unknown_noun": plural(unknown, "rep is", "reps are"), "unknown_was": plural(unknown, "was", "were")})
+    if unknown:
+        facts["reps"]["unknown_note"] = " " + F("unknown_note")
 
     items = [{"rep": r["id"], "build": r["latest_build"], "classes": r["classes"], "last_login": r["last_login"],
               "devices": r.get("devices")} for r in exposed]
     base_facts = [f"map {MAP['version']}", f"exposed {len(exposed)}, unknown {unknown}, checked {checked} of {total}"]
 
     if checked == 0:
-        answer, used = fill(template(CONTRACT, "not_checked_all_unknown"), facts)
+        answer = card("not_checked", F("headline_all_unknown"), [T("body_all_unknown")], checked=F("checked_all_unknown"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, total, answer, base_facts, items)
 
     if not exposed:
-        answer, used = fill(template(CONTRACT, "nothing"), facts)
+        answer = card("nothing", T("headline_nothing"), [F("body_nothing")], checked=F("checked"))
     else:
-        ordered = sorted(per_build.items(), key=lambda kv: (-kv[1], kv[0]), reverse=False)
-        facts["builds"]["exposed_list"] = ", ".join(f"{n} on {b}" for b, n in ordered)
-        answer, used = fill(template(CONTRACT, "alert"), facts)
+        ordered = sorted(per_build.items(), key=lambda kv: (-kv[1], kv[0]))
+        facts["builds"]["exposed_list"] = ", ".join(f"{n} on build {b}" for b, n in ordered)
+        facts["builds"]["that"] = plural(len(per_build), "That version", "These versions")
+        steps = [fill(x, facts)[0] for x in T("steps_alert")]
+        tail = [F("else_fine")] if facts["reps"]["fine"] else []
+        answer = card("alert", F("headline_alert"), [F("body_alert")], steps, tail=tail, checked=F("checked"))
     outcome = ALERT if exposed else NOTHING
     hits = check_banned(answer, CONTRACT)
     if hits:
-        raise ValueError(f"banned claim in {CONTRACT} sentence: {hits}")
-    return Result(RULE_ID, VERSION, outcome, checked, total, answer, base_facts + [f"facts used: {sorted(set(used))}"], items)
+        raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
+    return Result(RULE_ID, VERSION, outcome, checked, total, answer, base_facts, items)

@@ -5,12 +5,11 @@
    "outcome": "useful_empty",
    "question": "Is any order my reps sent stored but held back from my ERP?",
    "tool_facts": [
-    "rule OT1-L4 v0.1",
+    "rule OT1-L4 v0.2",
     "evaluated 4567 of 4567",
-    "submitted 4567; exported 4567; held and not sent 0",
-    "facts used: ['orders.submitted', 'window.from', 'window.to']"
+    "submitted 4567; exported 4567; held and not sent 0"
    ],
-   "answer": "Nothing to report: evaluated 4567 of 4567 orders submitted between August 13 and November 2, 2026, none found stored and held back from your ERP."
+   "answer": "[All good] No orders are being held back from your ERP.\nNothing to do here.\nWhat we checked: 4,567 of 4,567 orders submitted between August 13 and November 2, 2026."
   }
  ]
 }

@@ -39,6 +39,36 @@ th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);verti
 """
 
 
+def render_card(text: str) -> str:
+    """Draw an admin card (rules/common.py card()) as HTML: tag, headline, body, steps, rows, checked line."""
+    lines = text.split("\n")
+    out, mode = [], None
+    first = lines[0]
+    if first.startswith("[") and "] " in first:
+        tag, head = first[1:].split("] ", 1)
+        cls = {"Needs action": "attn", "All good": "ok"}.get(tag, "nc")
+        out.append(f"<span class='pill {cls}'>{html.escape(tag)}</span><h3>{html.escape(head)}</h3>")
+    else:
+        out.append(f"<p>{html.escape(first)}</p>")
+    for line in lines[1:]:
+        if line == "How to fix it:":
+            out.append("<h4>How to fix it</h4><ol>"); mode = "ol"; continue
+        if line in ("The orders:", "The order:"):
+            if mode: out.append(f"</{mode}>")
+            out.append(f"<h4>{html.escape(line[:-1])}</h4><ul>"); mode = "ul"; continue
+        if mode == "ol" and line[:1].isdigit() and ". " in line:
+            out.append(f"<li>{html.escape(line.split('. ', 1)[1])}</li>"); continue
+        if mode == "ul" and line.startswith("- "):
+            out.append(f"<li>{html.escape(line[2:])}</li>"); continue
+        if mode:
+            out.append(f"</{mode}>"); mode = None
+        cls = " class='facts'" if line.startswith("What we checked:") else ""
+        out.append(f"<p{cls}>{html.escape(line)}</p>")
+    if mode:
+        out.append(f"</{mode}>")
+    return "".join(out)
+
+
 def main() -> int:
     runs_dir = PRIVATE / "runs"
     names = {}
@@ -76,12 +106,12 @@ def main() -> int:
             if r["outcome"] != "available":
                 continue
             org = names.get(r["org"], r["org"])
-            parts.append(f"<div class='sent'><strong>{html.escape(org)}</strong><br>{html.escape(r['sentence'])}"
+            parts.append(f"<div class='sent'><div class='facts'>{html.escape(org)}</div>{render_card(r['sentence'])}"
                          f"<div class='facts'>{html.escape(r['contract_version'])}; {html.escape(r['rule'])}; "
                          f"banned claims: {'none' if not r['banned_hits'] else html.escape(str(r['banned_hits']))}"
                          + (f"; gaps: {html.escape('; '.join(r['gaps']))}" if r.get("gaps") else "") + "</div></div>")
-    parts.append("<h2>How to read this</h2><p>Every sentence is produced by a fixed rule from a template that names its facts; "
-                 "no number is typed by hand. 'Evaluated N of M' is the denominator the check actually covered. 'Not checked' is never a pass. "
+    parts.append("<h2>How to read this</h2><p>Every card is produced by a fixed rule from templates that name their facts; "
+                 "no number is typed by hand. 'What we checked: N of M' is what the check actually covered. 'Not checked' is never a pass. "
                  "A sentence that needs attention is a review item for the org's admin; in phase 1 SuperCat support is the reader.</p></main>")
     out_dir = PRIVATE / "reports"
     out_dir.mkdir(parents=True, exist_ok=True)

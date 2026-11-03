@@ -124,7 +124,7 @@ not travel; what matters from them is copied here.
   is corrupt for file reads).
 - **2026-11-03, later (Kylor's calls):** do not fix existing issues; do not tell clients about the August
   leftover; wait for a proper page before giving support the fleet-wide stuck list; yes to a note to support
-  about F29's four restorable orders (drafted: private `slack_kyla_shadow_catchers.md`, Kylor sends); yes to a
+  about F29's four restorable orders (drafted in the private folder, Kylor sends); yes to a
   report he can run himself every two weeks. Done: `rules/build_report.py` (one HTML page from the run records,
   private `reports/`), `plan/BIWEEKLY_RUN.md` (the loop), `plan/NORTH_STAR_CHECK_2026-11-03.md` (the work
   checked against the 30 Oct research run, the strategy page, the supercat-4.0 onboarding agents and Felix:
@@ -191,12 +191,19 @@ not travel; what matters from them is copied here.
   `SharedOrderDrafts::PromoteToOrder`); the order list with dollar totals; "everything else is fine"; and the count
   as a quiet "What we checked" line. Kylor's call on scope: do not fix current issues; test and harden first.
   "Solve" in phase 1 = exact steps the admin takes; the agent doing it with approval is the later fix stage.
-- **Next, in order:** (1) **the admin card format** in `rules/templates.json` for OT6, OT7 and OT1-L4 (headline,
-  what happened, how to fix as steps, the list, what we checked), so the agent itself produces what the hand page
-  shows. This changes the shared "evaluated N of M" assertion: keep the count, allow it in the "What we checked"
-  line. Add the old audit-style sentence as a trip case ("jargon, no steps"). Then Kyla's answers become cases.
-  (2) BC-DO-07 NOT CHECKED case. (3) A fresh session for connector health (BC-DO-09). Leave as is (Kylor): sca's
-  13 Aug five stay flagged; git history keeps the rep name; nothing is fixed on live orgs.
+- **2026-11-03, admin cards built** (golden set v0.14 PASS 94/94, rules 23/23; `RESULT_v0.14.md`). OT6 v0.4, OT7
+  v0.2, OT1-L4 v0.2 answer with a card: status + plain headline, what happened, **how to fix it as steps**, the
+  orders (date, items, total), everything else, "What we checked: N of M". Kylor: "this output is fantastic"; he
+  is sharing the F29 review page with Kyla for feedback (private `reports/sca_output_for_kyla.html`). Her
+  answers become cases. Live records and the private report regenerated as cards.
+- **Kylor's end state for flag-and-fix (2026-11-03)**, written into `NORTH_STAR_v2.md`: spot it first; send the client
+  a note (email or HelpScout) proposing the fix and asking to confirm; fix on their reply and verify; an
+  outstanding list and a done list (audit trail) the client can see; full autonomy only after it is tested and
+  hardened to the limit. Not now; build toward it.
+- **Next, in order:** (1) BC-DO-07 NOT CHECKED case (no logins). (2) Kyla's feedback as cases when it comes.
+  (3) **A fresh session for connector health (BC-DO-09)**, cases first, one per connector family. Leave as is
+  (Kylor): sca's 13 Aug five stay flagged; git history keeps the rep name; nothing is fixed on live orgs; the old
+  A1 to RV1 sentences move to cards later, when those checks are next touched.
 - **Earlier next** (`plan/ORDER_TRUTH.md` §6, after 2026-11-02 evening): F29 restored (record it); (b) the
   reviewed-period input (R2); (c) direct by-order OT6 reads on the nine derived orgs; (d) a NOT CHECKED case for
   BC-DO-07; then connector health (BC-DO-09, cases first). L4 is done.
@@ -308,3 +315,6 @@ python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py age
 - **The orders column is `order_number`**, not `number`.
 - **Resend does not release a held order.** Never give an admin "press Resend" for an L4 order; the
   golden set trips on it (`BC-DO-01-L4-resend-advice`).
+- **The name scan misses brand forms of client names** (it caught neither a rep's personal name nor a client's
+  trading name written in full, nor a private filename that carries one). Before each commit, also grep the staged
+  diff for the names in the private `fixture_orgs.md` lines you touched, and for people's names.

@@ -257,7 +257,8 @@ the server answered success without a new row); a changed revision never stored;
 stored. Drafts say only whether a sent copy still sits on the iPad (their timestamps are the last sync)
 and whether the Admin's Order Recovery page can restore it (numbered, with items, nothing stored).
 
-**Desired judgment.** Lead with the open count (changed revisions plus nothing stored) and the period,
+**Desired judgment.** (2026-11-03: as an admin card, `rules/RULES.md`, with the fix as steps; the jargon of the
+v0.3 sentence is a trip case.) Lead with the open count (changed revisions plus nothing stored) and the period,
 with `evaluated N of N orders sent`. Name the repeats as not counted, with their count. Break the open
 count into changed revisions and new orders. Say whether they still sit on the iPad as a sent copy. One
 next step: restore from Order Recovery where the page can show them; otherwise ask the rep to open the

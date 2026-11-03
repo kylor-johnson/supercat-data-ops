@@ -5,13 +5,12 @@
    "outcome": "available",
    "question": "Are my reps on an app build that can lose or duplicate orders?",
    "tool_facts": [
-    "rule OT7 v0.1",
+    "rule OT7 v0.2",
     "evaluated 34 of 34",
     "map 0.2-draft",
-    "exposed 4, unknown 0, checked 34 of 34",
-    "facts used: ['builds.current', 'builds.exposed_list', 'reps.checked', 'reps.exposed', 'reps.total', 'reps.unknown_clause', 'window.days']"
+    "exposed 4, unknown 0, checked 34 of 34"
    ],
-   "answer": "4 of 34 reps who used the iPad in the last 30 days are on an app build that can lose an order or send one twice (2 on 20260808, 1 on 20251107, 1 on 20260828); ask them to update to build 20260909 (evaluated 34 of 34 reps seen)."
+   "answer": "[Needs action] 4 of your reps are on an old version of the iPad app.\nThese versions can lose an order or send one twice. By version: 2 on build 20260808, 1 on build 20251107, 1 on build 20260828.\nHow to fix it:\n1. Ask these reps to update the eCat app from the App Store to the latest version (build 20260909).\nEverything else is fine: your other 30 reps are on the current version.\nWhat we checked: 34 of 34 reps who used the iPad in the last 30 days, by the app version on their latest login."
   }
  ]
 }

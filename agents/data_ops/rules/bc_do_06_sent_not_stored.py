@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from common import ALERT, NOT_CHECKED, NOTHING, Result, check_banned, day, day_range, fill, parse_ts, plural, template
+from common import ALERT, NOT_CHECKED, NOTHING, Result, card, check_banned, day, day_range, fill, parse_ts, plural, template
 
 RULE_ID = "OT6"
-VERSION = "0.3"
+VERSION = "0.4"
 CONTRACT = "BC-DO-06"
 QUESTION = "Did every order my reps sent from the iPad get stored?"
 WINDOW_DAYS = 30
@@ -87,11 +87,11 @@ def _days(dates: list[str]) -> str:
 
 
 def split_by_briefing(fx: dict, facts: dict) -> dict:
-    """Apply the briefing to the per-day groups. Returns the counted totals and fills the two clauses."""
+    """Apply the briefing to the per-day groups. Returns the counted totals and fills the two notes."""
     brief = fx.get("briefing") or {}
     groups = fx.get("open_groups") or []
-    facts["reviewed"] = {"clause": ""}
-    facts["set_aside"] = {"clause": ""}
+    facts["reviewed"] = {"note": ""}
+    facts["set_aside"] = {"note": ""}
     if not brief or not groups:
         return {}
     periods = brief.get("set_aside") or []
@@ -113,15 +113,27 @@ def split_by_briefing(fx: dict, facts: dict) -> dict:
         counted["restorable"] += int(g.get("restorable") or 0)
     if reviewed_n:
         on = [r["on"] for r in brief.get("reviewed") or []]
-        facts["reviewed"].update({"count": reviewed_n, "verb": plural(reviewed_n, "was", "were"), "on": _days(on)})
-        facts["reviewed"]["clause"] = fill(template(CONTRACT, "reviewed_clause"), facts)[0]
+        facts["reviewed"].update({"count": reviewed_n, "was": plural(reviewed_n, "was", "were"),
+                                  "is": plural(reviewed_n, "is", "are"), "on": _days(on)})
+        facts["reviewed"]["note"] = " " + fill(template(CONTRACT, "reviewed_note"), facts)[0]
     if set_aside_n:
         p = hit_periods[0]
         f, t = day_range(parse_ts(p["from"]), parse_ts(p["to"]))
-        facts["set_aside"].update({"count": set_aside_n, "verb": plural(set_aside_n, "was", "were"), "from": f, "to": t})
-        facts["set_aside"]["clause"] = fill(template(CONTRACT, "set_aside_clause"), facts)[0]
+        facts["set_aside"].update({"count": set_aside_n, "is": plural(set_aside_n, "is", "are"), "from": f, "to": t})
+        facts["set_aside"]["note"] = " " + fill(template(CONTRACT, "set_aside_note"), facts)[0]
     counted.update({"reviewed": reviewed_n, "set_aside": set_aside_n})
     return counted
+
+
+def _money(v) -> str:
+    return f"${float(v):,.2f}"
+
+
+def _rows(fx: dict, open_count: int) -> tuple[list[dict], bool]:
+    """The open orders, when the read listed every one with its total; else none (never a partial list)."""
+    ex = [e for e in (fx.get("examples") or []) if e.get("total") is not None and not e.get("stored_as")]
+    complete = open_count > 0 and len(ex) == open_count
+    return (ex if complete else []), complete
 
 
 def evaluate(fx: dict) -> Result:
@@ -129,74 +141,103 @@ def evaluate(fx: dict) -> Result:
     first, last = day_range(parse_ts(win["from"]), parse_ts(win["to"]))
     sent = fx.get("sent") or {}
     orders = int(sent.get("orders") or 0)
-    facts: dict = {"window": {"from": first, "to": last}, "sent": {"orders": orders}}
+    facts: dict = {"window": {"from": first, "to": last}, "sent": {"orders": f"{orders:,}"}}
+    T = lambda name: template(CONTRACT, name)  # noqa: E731
+    F = lambda name: fill(T(name), facts)[0]  # noqa: E731
 
     if fx.get("read_status", "ok") != "ok":
-        answer, _ = fill(template(CONTRACT, "not_checked_read_failed"), facts)
+        answer = card("not_checked", F("headline_read_failed"), [T("body_read_failed")], checked=F("checked_read_failed"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, orders, answer, [f"read status: {fx['read_status']}"])
     if orders == 0:
-        answer, _ = fill(template(CONTRACT, "not_checked_no_sends"), facts)
+        answer = card("not_checked", F("headline_no_sends"), [T("body_no_sends")], checked=F("checked_no_sends"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, 0, answer)
 
     op = fx["open"]
     changed = int(op.get("changed_revisions") or 0)
     nothing = int(op.get("nothing_stored") or 0)
-    open_count = changed + nothing
+    open_all = changed + nothing
     with_draft = int(op.get("with_draft") or 0)
     restorable = int(op.get("restorable_from_admin") or 0)
     split = split_by_briefing(fx, facts)
     if split:
         changed, nothing = split["changed"], split["nothing"]
-        open_count = changed + nothing
         with_draft, restorable = split["with_draft"], split["restorable"]
+    open_count = changed + nothing
     repeats = int(fx.get("repeats_same_total") or 0)
-    facts["repeats"] = {"count": repeats, "verb": plural(repeats, "was", "were"),
-                        "phrase": plural(repeats, "a repeat send of an order already stored, with the same total,",
-                                         "repeat sends of orders already stored, with the same total,")}
-    facts["repeats"]["clause"] = fill(template(CONTRACT, "repeats_clause"), facts)[0] if repeats else ""
-    facts["open"] = {"count": open_count, "changed": changed, "nothing": nothing, "with_draft": with_draft,
-                     "restorable": restorable, "noun": plural(open_count, "order", "orders"),
-                     "verb": plural(open_count, "was", "were"), "changed_verb": plural(changed, "was", "were"),
-                     "nothing_verb": plural(nothing, "was", "were"),
-                     "changed_phrase": plural(changed, "a changed revision of an order already stored",
-                                              "changed revisions of orders already stored"),
-                     "nothing_phrase": plural(nothing, "a new order with nothing stored", "new orders with nothing stored")}
+    facts["repeats"] = {"count": f"{repeats:,}", "was": plural(repeats, "was", "were"), "note": ""}
+    if repeats:
+        facts["repeats"]["note"] = " " + F("repeats_note")
+    facts["sent"]["fine"] = f"{orders - open_all:,}"
     base = [f"open {open_count} (changed revisions {changed}, nothing stored {nothing}); with a sent copy on the iPad "
             f"{with_draft}; restorable from Order Recovery {restorable}; repeats with the same total {repeats}; "
             f"stored {fx.get('stored')} of {orders} orders sent"]
     if split:
         base.append(f"briefing: already reviewed {split['reviewed']}, in a set-aside period {split['set_aside']}, counted {open_count}")
-    drafts = fx.get("drafts") or {}
-    if drafts:
-        base.append(f"draft scan (not a sent count): revision drafts not stored {drafts.get('revision_drafts_not_stored')}, "
-                    f"stuck by the recovery rule {drafts.get('stuck_recovery_rule')}")
+    checked = F("checked")
 
     if open_count == 0:
-        answer, used = fill(template(CONTRACT, "nothing"), facts)
+        excluded = bool(split and (split["reviewed"] or split["set_aside"]))
+        answer = card("nothing", T("headline_nothing_excluded" if excluded else "headline_nothing"), [T("body_nothing")],
+                      checked=checked)
         outcome = NOTHING
     else:
-        parts = []
-        if changed:
-            parts.append(fill(template(CONTRACT, "breakdown_changed"), facts)[0])
-        if nothing:
-            parts.append(fill(template(CONTRACT, "breakdown_nothing"), facts)[0])
-        facts["open"]["breakdown"] = "Of these, " + "; ".join(parts) + "."
-        if with_draft == 0:
-            facts["open"]["draft_sentence"] = template(CONTRACT, "draft_sentence_none")
-        elif with_draft == open_count:
-            facts["open"]["draft_sentence"] = template(CONTRACT, "draft_sentence_all")
+        rows, complete = _rows(fx, open_count)
+        one_rep = complete and len({r.get("rep") for r in rows}) == 1
+        facts["open"] = {"count": open_count, "changed": changed, "nothing": nothing, "with_draft": with_draft,
+                         "noun": plural(open_count, "order", "orders"), "change_noun": plural(open_count, "change", "changes"),
+                         "nothing_was": plural(nothing, "was a", "were"), "nothing_noun": plural(nothing, "order", "orders"),
+                         "nothing_obj": plural(nothing, "it", "them"), "nothing_subj": plural(nothing, "it is", "they are"),
+                         "changed_was": plural(changed, "was a", "were"), "changed_noun": plural(changed, "change", "changes"),
+                         "changed_obj": plural(changed, "an order", "orders"), "changed_short": plural(changed, "change", "changes"),
+                         "changed_it": plural(changed, "it", "them"),
+                         "changed_cap": plural(changed, "It was a change", "They were changes"),
+                         "ipad": "the rep's iPad" if one_rep else "your reps' iPads",
+                         "they": plural(open_count, "it", "they"), "show": plural(open_count, "shows", "show")}
+        head = T("headline_new") if not changed else T("headline_changed") if not nothing else T("headline_mixed")
+        body = []
+        if nothing and changed:
+            body += [F("body_new"), F("body_changed")]
+        elif nothing:
+            body.append(F("body_new_only"))
         else:
-            facts["open"]["draft_sentence"] = fill(template(CONTRACT, "draft_sentence_some"), facts)[0]
-        if restorable == 0:
-            facts["open"]["next_step"] = template(CONTRACT, "next_step_resend")
-        elif restorable == open_count:
-            facts["open"]["next_step"] = template(CONTRACT, "next_step_restorable_all")
+            body.append(F("body_changed_only"))
+        if complete:
+            dates = sorted(r["sent"][:10] for r in rows)
+            f2, l2 = day_range(parse_ts(dates[0]), parse_ts(dates[-1]))
+            if dates[0] == dates[-1]:
+                f2 = day(parse_ts(dates[0]))
+            facts["open"].update({"first": f2, "last": l2, "total": _money(sum(float(r["total"]) for r in rows))})
+            body.append(F("body_total_one_day") if dates[0] == dates[-1] else F("body_total"))
+            if len({r.get("rep") for r in rows}) == 1 and open_count > 1:
+                body.append(T("body_one_rep"))
+        body.append(F("draft_all") if with_draft == open_count else F("draft_none") if with_draft == 0 else F("draft_some"))
+
+        resend = open_count - restorable
+        facts["fix"] = {"restorable": restorable, "restorable_ref": "order" if restorable == 1 else f"{restorable} orders",
+                        "restorable_cap": plural(restorable, "It", "They"), "show": plural(restorable, "shows", "show"),
+                        "restorable_pron": plural(restorable, "it", "they"), "resend": resend,
+                        "who": "the rep" if one_rep else "your reps", "who_each": "the rep" if one_rep else "each rep",
+                        "resend_ref": plural(resend, "the order", "each order") if one_rep or resend == 1 else "their orders",
+                        "resend_what": "the change is" if changed and not nothing else "it is"}
+        steps = []
+        if restorable:
+            steps = [fill(x, facts)[0] for x in T("steps_recovery")]
+            if resend:
+                steps[-1:] = [steps[-1], F("steps_resend_after_recovery")]
         else:
-            facts["open"]["next_step"] = fill(template(CONTRACT, "next_step_restorable_some"), facts)[0]
-        answer, used = fill(template(CONTRACT, "alert"), facts)
+            steps = [fill(x, facts)[0] for x in T("steps_resend")]
+        tail = [T("note_changed_not_in_recovery")] if changed and not restorable else []
+        row_text = []
+        for r in rows:
+            n_items = int(r.get("items") or 0)
+            facts["row"] = {"date": day(parse_ts(r["sent"]), year=False), "total": _money(r["total"]),
+                            "items": "no items" if n_items == 0 else f"{n_items} {plural(n_items, 'item', 'items')}"}
+            row_text.append(F("row") + ("" if r.get("restorable", True) or not restorable else " (send again from the iPad)"))
+        tail.append(F("else_fine"))
+        answer = card("alert", fill(head, facts)[0], body, steps, row_text,
+                      T("rows_title_one" if len(row_text) == 1 else "rows_title"), tail, checked)
         outcome = ALERT
     hits = check_banned(answer, CONTRACT)
     if hits:
-        raise ValueError(f"banned claim in {CONTRACT} sentence: {hits}")
-    return Result(RULE_ID, VERSION, outcome, orders, orders, answer, base + [f"facts used: {sorted(set(used))}"],
-                  fx.get("examples") or [])
+        raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
+    return Result(RULE_ID, VERSION, outcome, orders, orders, answer, base, fx.get("examples") or [])

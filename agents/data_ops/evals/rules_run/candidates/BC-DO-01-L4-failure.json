@@ -5,13 +5,12 @@
    "outcome": "available",
    "question": "Is any order my reps sent stored but held back from my ERP?",
    "tool_facts": [
-    "rule OT1-L4 v0.1",
+    "rule OT1-L4 v0.2",
     "evaluated 3018 of 3018",
     "submitted 3018; exported 3017; held and not sent 1",
-    "held with an earlier copy sent to the ERP 0; held with no copy sent 1",
-    "facts used: ['held.count', 'held.earlier_sentence', 'held.has', 'held.is', 'held.list', 'held.next_step', 'held.noun', 'orders.submitted', 'window.from', 'window.to']"
+    "held with an earlier copy sent to the ERP 0; held with no copy sent 1"
    ],
-   "answer": "1 order submitted between August 13 and November 2, 2026 is stored in your account but held back, and has not been sent to your ERP (evaluated 3018 of 3018 orders submitted in that period): one Quote order for $10,029.00, sent on August 13, 2026. Check it with the rep; if it should go to your ERP, ask SuperCat support to release it (the Resend button on an order does not send a held order)."
+   "answer": "[Needs action] 1 order in your account was held back from your ERP.\nIt was saved in your account but never sent to your ERP.\nHow to fix it:\n1. Check with the rep whether it should go to your ERP.\n2. If it should, ask SuperCat support to release it. The Resend button on an order won't send a held order.\nThe order:\n- August 13, 2026: Quote order, $10,029.00\nWhat we checked: 3,018 of 3,018 orders submitted between August 13 and November 2, 2026."
   }
  ]
 }

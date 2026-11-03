@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-from common import ALERT, NOT_CHECKED, NOTHING, Result, check_banned, day, day_range, fill, parse_ts, plural, template
+from common import ALERT, NOT_CHECKED, NOTHING, Result, card, check_banned, day, day_range, fill, parse_ts, plural, template
 
 RULE_ID = "OT1-L4"
-VERSION = "0.1"
+VERSION = "0.2"
 CONTRACT = "BC-DO-01-L4"
 QUESTION = "Is any order my reps sent stored but held back from my ERP?"
 
@@ -53,53 +53,49 @@ def evaluate(fx: dict) -> Result:
     first, last = day_range(parse_ts(win["from"]), parse_ts(win["to"]))
     orders = fx.get("orders") or {}
     submitted = int(orders.get("submitted") or 0)
-    facts: dict = {"window": {"from": first, "to": last}, "orders": {"submitted": submitted}}
+    facts: dict = {"window": {"from": first, "to": last}, "orders": {"submitted": f"{submitted:,}"}}
+    T = lambda name: template(CONTRACT, name)  # noqa: E731
+    F = lambda name: fill(T(name), facts)[0]  # noqa: E731
 
     if fx.get("read_status", "ok") != "ok":
-        answer, _ = fill(template(CONTRACT, "not_checked_read_failed"), facts)
+        answer = card("not_checked", F("headline_read_failed"), [T("body_read_failed")], checked=F("checked_read_failed"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, submitted, answer, [f"read status: {fx['read_status']}"])
     if not (fx.get("export") or {}).get("push"):
-        answer, _ = fill(template(CONTRACT, "not_checked_no_push"), facts)
+        answer = card("not_checked", F("headline_no_push"), [T("body_no_push")], checked=F("checked_no_push"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, submitted, answer, ["no push exporter: held state not readable"])
     if submitted == 0:
-        answer, _ = fill(template(CONTRACT, "not_checked_no_orders"), facts)
+        answer = card("not_checked", F("headline_no_orders"), [T("body_no_orders")], checked=F("checked_no_orders"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, 0, answer)
 
     held = fx.get("held") or []
     base = [f"submitted {submitted}; exported {orders.get('exported')}; held and not sent {len(held)}"]
-
     if not held:
-        answer, used = fill(template(CONTRACT, "nothing"), facts)
+        answer = card("nothing", T("headline_nothing"), [T("body_nothing")], checked=F("checked"))
         outcome = NOTHING
     else:
-        items, earlier, unsent = [], [], 0
-        for h in held:
-            item = {"type": h.get("type"), "total": money(float(h.get("total") or 0)),
-                    "date": day(parse_ts(h["submitted"]))}
-            name = "item_typed" if h.get("type") else "item_untyped"
-            items.append(fill(template(CONTRACT, name), {"item": item})[0])
-            if h.get("earlier_copy_sent"):
-                item["earlier"] = day(parse_ts(h["earlier_copy_sent"]))
-                earlier.append(fill(template(CONTRACT, "earlier_copy"), {"item": item})[0])
-            else:
-                unsent += 1
         n = len(held)
-        facts["held"] = {"count": n, "noun": plural(n, "order", "orders"), "is": plural(n, "is", "are"),
-                         "has": plural(n, "has", "have"), "list": "; ".join(items),
-                         "earlier_sentence": " ".join(earlier)}
-        steps = []
-        if unsent:
-            facts["release"] = {"ref": plural(unsent, "it", "each one"), "pron": plural(unsent, "it", "they"),
-                                "obj": plural(unsent, "it", "them")}
-            steps.append(fill(template(CONTRACT, "next_step_release"), facts)[0])
+        facts["held"] = {"count": n, "noun": plural(n, "order", "orders"), "was": plural(n, "was", "were"),
+                         "cap": plural(n, "It was", "They were")}
+        rows, unsent, earlier = [], 0, 0
+        for h in held:
+            facts["row"] = {"date": day(parse_ts(h["submitted"])), "total": money(float(h.get("total") or 0)),
+                            "type": f"{h['type']} order" if h.get("type") else "order with no order type"}
+            if h.get("earlier_copy_sent"):
+                facts["row"]["earlier"] = day(parse_ts(h["earlier_copy_sent"]))
+                rows.append(F("row_earlier"))
+                earlier += 1
+            else:
+                rows.append(F("row"))
+                unsent += 1
+        facts["release"] = {"ref": plural(unsent, "it", "each one")}
+        steps = [fill(x, facts)[0] for x in T("steps_release")] if unsent else []
         if earlier:
-            steps.append(template(CONTRACT, "next_step_earlier"))
-        facts["held"]["next_step"] = " ".join(steps)
-        answer, used = fill(template(CONTRACT, "alert"), facts)
+            steps += [fill(x, facts)[0] for x in T("steps_earlier")]
+        answer = card("alert", F("headline_alert"), [F("body_alert")], steps, rows,
+                      T("rows_title_one" if n == 1 else "rows_title"), checked=F("checked"))
         outcome = ALERT
-        base.append(f"held with an earlier copy sent to the ERP {len(earlier)}; held with no copy sent {unsent}")
+        base.append(f"held with an earlier copy sent to the ERP {earlier}; held with no copy sent {unsent}")
     hits = check_banned(answer, CONTRACT)
     if hits:
-        raise ValueError(f"banned claim in {CONTRACT} sentence: {hits}")
-    return Result(RULE_ID, VERSION, outcome, submitted, submitted, answer,
-                  base + [f"facts used: {sorted(set(used))}"], fx.get("held") or [])
+        raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
+    return Result(RULE_ID, VERSION, outcome, submitted, submitted, answer, base, fx.get("held") or [])

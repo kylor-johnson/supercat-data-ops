@@ -92,6 +92,27 @@ clicking in the Admin: restore from Order Recovery, resend an export, re-run an 
 org settings registry (`run_quickbooks_*_import`, `run_<vendor>_import`). Those registry actions are the
 natural write surface: they already exist, are per org, are logged, and refuse sandboxes.
 
+### Where flag-and-fix ends up (Kylor, 2026-11-03)
+
+The end state is an agent that runs itself, but only after it is tested and hardened to the limit. In order:
+
+1. **Spot it before the client knows.** The checks run on their own and find the issue first (today: by hand,
+   per org; the bi-weekly run).
+2. **Send the client a note** (an email or a HelpScout thread) that says what we found, what we propose to do on
+   their behalf, and asks them to confirm. Anything that touches orders, and for now anything at all, needs that
+   confirmation before a write.
+3. **Make the fix on their reply**, through the actions SuperCat staff already use (Order Recovery restore, export
+   resend, the org settings registry actions), then **verify** it landed and tell them.
+4. **Two lists the client can see** wherever this lives for them (the agent, the Admin Console): *outstanding*
+   (waiting for your confirmation, or something you can do yourself, with the steps) and *done* (everything fixed
+   or changed, when, by whom, on whose confirmation): the audit trail.
+5. **Autonomy last**: fixes without asking, class by class, only for classes with a long clean record.
+
+What exists toward it: the admin card (step 2's content and step 4's "you can do it yourself"), the run records
+(the start of step 4's trail), `SPEC_A1_RESEND.md` (step 3 for one class). Not started, by Kylor's order: writes,
+client notes, the client-facing lists. F29 is the model case: four orders, restorable in two minutes,
+found before the client asked.
+
 ## One job at a time? Yes, and that is what happened
 
 The three jobs share one harness (reads, briefing, templates, guard, run records, report), so the agent

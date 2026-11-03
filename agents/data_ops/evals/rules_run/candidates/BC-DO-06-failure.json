@@ -5,12 +5,11 @@
    "outcome": "available",
    "question": "Did every order my reps sent from the iPad get stored?",
    "tool_facts": [
-    "rule OT6 v0.3",
+    "rule OT6 v0.4",
     "evaluated 5438 of 5438",
-    "open 268 (changed revisions 268, nothing stored 0); with a sent copy on the iPad 268; restorable from Order Recovery 0; repeats with the same total 1169; stored 4001 of 5438 orders sent",
-    "facts used: ['open.breakdown', 'open.count', 'open.draft_sentence', 'open.next_step', 'open.noun', 'open.verb', 'repeats.clause', 'reviewed.clause', 'sent.orders', 'set_aside.clause', 'window.from', 'window.to']"
+    "open 268 (changed revisions 268, nothing stored 0); with a sent copy on the iPad 268; restorable from Order Recovery 0; repeats with the same total 1169; stored 4001 of 5438 orders sent"
    ],
-   "answer": "268 orders your reps sent between August 1 and August 31, 2026 were received and never stored in your account (evaluated 5438 of 5438 orders sent in that period; 1169 were repeat sends of orders already stored, with the same total, and not counted). Of these, 268 were changed revisions of orders already stored. All of them still sit on the iPad as a sent copy. Ask each rep to open the order on the iPad and send it again if it was a real change."
+   "answer": "[Needs action] 268 changes your reps made to existing orders never made it into your account.\nThey were changes to orders already in your account. SuperCat received the changes but never saved them, so your Orders list still shows the earlier version.\nOn your reps' iPads they still show as sent.\nHow to fix it:\n1. Ask each rep to open their orders on the iPad.\n2. If the change is still wanted, send it again from the iPad.\n3. Check that it now shows in your Orders list.\nOrder Recovery does not list changes to orders already in your account, so these have to be sent again from the iPad.\nEverything else is fine: the other 5,170 orders your reps sent in that period are in your account.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected."
   }
  ]
 }

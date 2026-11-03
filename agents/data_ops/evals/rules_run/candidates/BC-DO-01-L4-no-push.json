@@ -5,11 +5,11 @@
    "outcome": "suppressed_for_capability",
    "question": "Is any order my reps sent stored but held back from my ERP?",
    "tool_facts": [
-    "rule OT1-L4 v0.1",
+    "rule OT1-L4 v0.2",
     "evaluated 0 of 1630",
     "no push exporter: held state not readable"
    ],
-   "answer": "NOT CHECKED: no order push to an ERP is configured for your account, so no order can be held back from one and this check did not run (evaluated 0 of 1630 orders submitted between July 1 and October 30, 2026)."
+   "answer": "[Not checked] Your account doesn't send orders to an ERP.\nSo no order can be held back from one.\nWhat we checked: 0 of 1,630 orders submitted between July 1 and October 30, 2026."
   }
  ]
 }

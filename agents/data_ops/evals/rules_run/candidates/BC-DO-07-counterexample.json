@@ -5,13 +5,12 @@
    "outcome": "useful_empty",
    "question": "Are my reps on an app build that can lose or duplicate orders?",
    "tool_facts": [
-    "rule OT7 v0.1",
+    "rule OT7 v0.2",
     "evaluated 13 of 13",
     "map 0.2-draft",
-    "exposed 0, unknown 0, checked 13 of 13",
-    "facts used: ['reps.checked', 'reps.total', 'reps.unknown_clause', 'window.days']"
+    "exposed 0, unknown 0, checked 13 of 13"
    ],
-   "answer": "Nothing to report: evaluated 13 of 13 reps who used the iPad in the last 30 days, none found on a build that can lose an order or send one twice."
+   "answer": "[All good] Your reps' iPad app is up to date.\nAll 13 reps we could check are on the current version. Nothing to do here.\nWhat we checked: 13 of 13 reps who used the iPad in the last 30 days, by the app version on their latest login."
   }
  ]
 }

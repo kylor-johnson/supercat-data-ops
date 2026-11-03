@@ -84,7 +84,8 @@ objectives). Pattern copied from `CONTRACT.md:22`.
 
 ## Truth and safety invariants
 
-1. **Evaluated N of M.** Every alert states how many rows it checked out of how
+1. **Evaluated N of M.** (Amended 2026-11-03: an admin card states it on its "What we checked: N of M"
+   line; older sentences say "evaluated N of M".) Every alert states how many rows it checked out of how
    many were in scope (brief §4b, first line; brief §4i, "the 'evaluated N of M'
    law"). This is one of four primitives Felix does not have (brief §4i).
 2. **NOT CHECKED, never pass.** A check that did not run says NOT CHECKED. It
