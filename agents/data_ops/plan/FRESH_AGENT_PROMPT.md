@@ -11,10 +11,15 @@ talk: when you write to him, use plain words, real consequences, and the real cl
 or the private folder, never in the repo.
 
 **The north star.** The agent tells the person responsible for a customer's data what actually landed,
-what changed, and the one thing to do next, before anyone downstream is hurt. Three jobs: get us data
-(files), connect to their ERP (orders), flag and fix (flag now, fix with approval later). The research
-board calls this the Data Health Monitor and ranks ingestion and normalization first; the strategy's rule
-is read first, write later. Felix (`agent-factory/agents/sales_assistant`) is the foundation, not the
+what changed, and the one thing to do next, before anyone downstream is hurt. Three jobs, each wider than
+it first sounds (`plan/NORTH_STAR_v2.md`): **get us data**, from raw Excel at onboarding through Admin
+uploads, ten-year FTP feeds, inbound email and API pulls from the client's system, to the orders and
+files we push to them that fail; **connect to their ERP**, where engineering builds the connectors and
+installable apps and this agent is the watch that makes a managed pipeline sellable (orders out, files
+in, connector health); **flag and fix**, flag now, fix with approval later. The research board calls this
+the Data Health Monitor; the strategy's rule is read first, write later. **One job at a time**: the harness
+is shared, the checks are built in sequence, and a check needs a golden pair from a real read before any
+sentence is shown. Felix (`agent-factory/agents/sales_assistant`) is the foundation, not the
 template: take its plumbing where it fits a read-only agent with no model, skip and never cite the rest
 (`FELIX_PARTS_MAP.md`, Take and skip).
 
@@ -22,8 +27,9 @@ template: take its plumbing where it fits a read-only agent with no model, skip 
 
 1. `git pull --rebase`.
 2. `plan/SESSION_HANDOFF.md`: state, standing rules, traps. Follow the standing rules exactly.
-3. `plan/NORTH_STAR_CHECK_2026-11-03.md`: what is built, what this stage is, what is left, what comes
-   after, where to slow down. Then `plan/ORDER_TRUTH.md` §8 and `plan/HARNESS_INVENTORY_ORDER_TRUTH.md`.
+3. `plan/NORTH_STAR_v2.md` (the three jobs at full width, the ERP map, where this agent fits, the order of
+   work) and `plan/PARTS_AND_HOMES.md` (the parts of the agent and where each lives). Then
+   `plan/NORTH_STAR_CHECK_2026-11-03.md`, `plan/ORDER_TRUTH.md` §8 and `plan/HARNESS_INVENTORY_ORDER_TRUTH.md`.
 4. `plan/BIWEEKLY_RUN.md`: the loop Kylor runs himself. `rules/build_report.py` builds the page.
 5. Run both tests (`SESSION_HANDOFF.md`, Setup): rules 16/16, golden set 78/78. Run the name scan
    (`evals/extract/name_scan.py`) before every commit.
@@ -46,10 +52,14 @@ Engineering questions are parked with facts attached (`evals/QUESTIONS_for_Brent
 4. Direct by-order OT6 reads on the nine orgs whose numbers were derived (fixture headers say
    "derivation"). Nothing should change; if it does, that is a finding.
 
-**Then, in order:** pictures (BC-DO-05, cases first); owners and gates with the bi-weekly report as the
-first observable run; phase 2 onboarding on supercat-4.0's ingestion pipeline (same contracts, SuperCat
-reads); the fix loop once Kylor decides on writes; a customer surface when a design partner is chosen
-on data. Not now: scheduling, the Admin page, writes, telling clients about existing issues.
+**Then, in order** (`NORTH_STAR_v2.md`, "One job at a time"): connector health (BC-DO-09, cases first,
+one per connector family: NetSuite out, Business Central, QuickBooks, X1, X3, StdJSON push,
+Pull); pictures (BC-DO-05); "the feed stopped" and inbound email; owners and gates with the bi-weekly
+report as the first observable run; phase 2 onboarding on supercat-4.0's ingestion pipeline (same
+contracts, SuperCat reads); the fix loop once Kylor decides on writes, starting with the org settings
+registry actions and Order Recovery restores; a customer surface when a design partner is chosen on
+data. Not now: scheduling, the Admin page, writes, writing connectors, telling clients about existing
+issues.
 
 **Where to slow down.**
 

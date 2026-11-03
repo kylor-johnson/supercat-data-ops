@@ -9,6 +9,8 @@ Also read: `kylor-johnson/supercat-4.0` `origin/main` `ca5e93e`, `onboarding-age
 onboarding agents' acceptance checks). Revised 2026-10-29 to add them.
 Labels: **Verified** (source given), **Inferred**.
 
+The parts written out for this agent, with where each lives: `PARTS_AND_HOMES.md` (2026-11-03).
+
 ## Take and skip (Kylor, 2026-10-30)
 
 Felix is a sales assistant; this is a data ops assistant. Felix is the foundation because much of the

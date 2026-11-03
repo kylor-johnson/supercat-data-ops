@@ -130,6 +130,15 @@ not travel; what matters from them is copied here.
   checked against the 30 Oct research run, the strategy page, the supercat-4.0 onboarding agents and Felix:
   on track; the board's Data Health Monitor is this agent), a status page for Kylor (Claude artifact, link
   in the chat of 3 Nov), and `FRESH_AGENT_PROMPT.md` rewritten around the north star.
+- **2026-11-03, latest (Kylor: widen the north star):** `plan/NORTH_STAR_v2.md` widens the three jobs to their
+  real range (files from raw Excel to ten-year FTP feeds to API pulls and to what we push that fails; ERP as
+  the watch that makes a managed pipeline sellable, with the per-ERP map of what the platform does today,
+  what the calls say is hard, and the stated direction of installable SuiteApp and BC extension; flag and
+  fix unchanged), answers "one job at a time" (yes; that is what happened), and proposes BC-DO-09 connector
+  health. `plan/PARTS_AND_HOMES.md` is Kylor's two Felix tables for data ops (what each part decides; where
+  it lives: server, this repo, and the private records instead of Langfuse). Sources: server integration
+  code and guides, SERV-2518 and the ERP ticket history, eleven Fathom ERP calls (summarised by ERP, no
+  account names in the repo), the research run and strategy page. Prompt and status page updated.
 - **Next, in order** (`plan/ORDER_TRUTH.md` §6, after 2026-11-03). Steps 1 to 3 of the fresh-agent prompt
   are done as far as the data allows. What is left of step 3's "ends when" is one thing no read can do: an
   admin acting on a result. The most actionable result is F29's: four of its orders are on its own Order
