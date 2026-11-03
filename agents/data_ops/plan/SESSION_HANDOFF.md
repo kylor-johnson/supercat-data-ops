@@ -122,6 +122,14 @@ not travel; what matters from them is copied here.
   forced-update property; a column lookup), 3 row-detail reads. All SELECT, under 30 s, LIMIT and window.
   A fresh read-only clone of the iOS repo is at `~/scratch/dataops/ios_app_ro` (the old blobless clone
   is corrupt for file reads).
+- **2026-11-03, later (Kylor's calls):** do not fix existing issues; do not tell clients about the August
+  leftover; wait for a proper page before giving support the fleet-wide stuck list; yes to a note to support
+  about F29's four restorable orders (drafted: private `slack_kyla_shadow_catchers.md`, Kylor sends); yes to a
+  report he can run himself every two weeks. Done: `rules/build_report.py` (one HTML page from the run records,
+  private `reports/`), `plan/BIWEEKLY_RUN.md` (the loop), `plan/NORTH_STAR_CHECK_2026-11-03.md` (the work
+  checked against the 30 Oct research run, the strategy page, the supercat-4.0 onboarding agents and Felix:
+  on track; the board's Data Health Monitor is this agent), a status page for Kylor (Claude artifact, link
+  in the chat of 3 Nov), and `FRESH_AGENT_PROMPT.md` rewritten around the north star.
 - **Next, in order** (`plan/ORDER_TRUTH.md` §6, after 2026-11-03). Steps 1 to 3 of the fresh-agent prompt
   are done as far as the data allows. What is left of step 3's "ends when" is one thing no read can do: an
   admin acting on a result. The most actionable result is F29's: four of its orders are on its own Order
