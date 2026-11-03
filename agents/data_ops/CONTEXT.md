@@ -71,6 +71,9 @@ History, read only when a task points at it: `ORDER_TRUTH.md`, `CARD_V2.md`, `CO
 
 - `left(data, N)` caps the text, so any count taken from the capped text is a count of what fit (2026-11-03: "63
   warnings a day" was the 6,000-character cap). Count server-side, e.g. occurrences of `':warning'` in `data`.
+- The name scan matches full org names and shortnames from `active_orgs.csv`, so a short form slips through (2026-11-03:
+  "Legrand's" passed because the listed name is longer). Grep the staged diff for the real names in the private key
+  every time. That grep is the real guard.
 - The name scan only checks the files you pass it. Pass the staged files, and every tracked file before a release.
 - The MCP validator rejects `%`, `E''`, `LATERAL regexp_matches` and some `LIKE`/`||` shapes. Use `strpos`,
   `concat_ws`, `chr(10)`.

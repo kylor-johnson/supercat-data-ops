@@ -87,7 +87,14 @@ Our work stays read-only and self-contained.
 | Run records vs the trace contract | Two observability shapes | Align field names when C1 is built; until then keep the record per run |
 | Naming the agent externally | The blueprint forbids it before Operations is committed | At the next rule change, add the agent name and Operations promises to the client banned-claims list (not there yet). Until then, none of the templates names the agent |
 
-## 6. Decisions (Kylor, with the factory owner where named)
+## 6. Decisions
+
+**Decided by Kylor, 2026-11-03:** (1) topology: **scheduled synthesis report**, internal lane first; (2) this agent
+**stays in Kylor's personal repo (`kylor-johnson/supercat-data-ops`) until at least after Dec 1**. It has a long way
+to go before it moves to the company repo. Don't port it or open PRs to agent-factory. The rest of this section
+keeps the original recommendations for the record.
+
+### As proposed
 
 1. **Topology:** adopt "scheduled synthesis report" (closest; its sensors fit) or write a new monitor template first
    (the constitution requires the template before the row). **Recommendation: scheduled synthesis report for the

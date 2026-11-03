@@ -40,6 +40,10 @@ Reads for this check (12): HelpScout #15469/#15492; F15 inventory per trade name
   - F15: the Oct 28 warning is a missing related item, not the overwrite.
   Private: `raw/live_2026-11-03/erp/`.
 
+**Decided 2026-11-03 (Kylor):** topology = scheduled synthesis report (internal lane first); the agent stays in this
+personal repo until at least after Dec 1, with no port or PRs to agent-factory (`FOUNDATION.md` §6). Reviewer verified the
+customers import is a full replace with no row-count floor (task note in `NEXT_SESSION_PROMPT.md`).
+
 **Open with Kylor:** the POV's three decisions (ERP read access, client alert channel, who verifies F22's NetSuite
 export in production). Do not re-ask; wait.
 

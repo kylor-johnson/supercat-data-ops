@@ -45,9 +45,13 @@ work. Build it the way PX1 and OW1 were built:
 - **Blast radius:** a short or empty customers file deletes the customers it leaves out: reps lose those accounts on
   the iPad, and orders for them cannot be written or pushed. Same pattern for any full-replace load (products,
   portal orders and invoices unless delta imports are on).
-- **Not checked yet:** where the customers import lives in supercat_server and whether it replaces or merges (the
-  inventory importer's `before_import` `delete_all` is Verified; the customers path is not: find it with `git grep`
-  on `origin/master` before the first read). Engineering's own guard: the PR #2667 preview.
+- **Verified 2026-11-03 (reviewer, supercat_server `314cafcf0`):** `Importer::CustomerImporter.import`
+  (`app/models/importer/customer_importer.rb`, about lines 150–175) loads the file into temporary tables, then, if
+  there is no fatal error, runs `Customer.where(organization:).delete_all` (cascades to ship-tos) and copies the file
+  in: **a full replace with no row-count floor**. A short file with valid headers deletes everyone it leaves out.
+  Customers with no shipping location are dropped with an `:error` line. Each load bumps
+  `DataVersion` for customers. Engineering's own guard is only the manual PR #2667 preview for F21. Confirm with
+  `git show` before you cite it.
 - **Stop 1 read (one, F21 only):** every customers load in the last 90 days with server-side counts (`length(data)`,
   ':warning' and ':fatal' occurrences, no `left()`: OW1's lesson), plus the current customer count. Then answer in
   plain words whether any load shrank the customers, before building anything.
