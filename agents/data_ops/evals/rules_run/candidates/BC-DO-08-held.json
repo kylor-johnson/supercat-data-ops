@@ -3,17 +3,15 @@
   {
    "job": "landing_check",
    "outcome": "useful_empty",
-   "question": "Does every brand we sell have its inventory loaded?",
+   "question": "Is one of our inventory files replacing another?",
    "tool_facts": [
-    "rule OW1 v0.1",
-    "evaluated 2 of 2",
-    "brands judged 2 (of 2); inventory loads 34 on 31 days; days with 2+ loads 3; gone 0; kept 2",
-    "TN3: 567 of 590 products with inventory, 528 with stock",
-    "TN2: 423 of 439 products with inventory, 375 with stock"
+    "rule OW1 v0.2",
+    "evaluated 34 of 34",
+    "inventory loads 34; with warnings 34; returns 5; alternating True; recent False; collections judged 15; empty 0"
    ],
-   "answer": "[All good] Every brand has its inventory loaded.\nThe last inventory load (2026-11-03 07:01 UTC) has inventory for TN3 and TN2.\n3 days had two inventory files (2026-10-08, 2026-10-10, 2026-10-12); every brand still has inventory after the last one.\nWhat we found:\n- TN3: 567 of 590 products have inventory (528 with stock)\n- TN2: 423 of 439 products have inventory (375 with stock)\nWhat we checked: 2 of 2 brands with 20 or more products (1,029 products); 34 inventory loads from 2026-10-04 to 2026-11-03 07:01 UTC.",
+   "answer": "[All good] One inventory file is loading.\nTwo different inventory files took turns until 2026-10-13; one file since 2026-10-14.\nWhat we found:\n- C12: 18 of 27 products have inventory\n- C15: 4 of 6 products have inventory\n- C10: 35 of 41 products have inventory\n- C04: 115 of 130 products have inventory\n- C02: 129 of 134 products have inventory\n- C07: 58 of 59 products have inventory\n- C01: 202 of 203 products have inventory\n- C03: 132 of 132 products have inventory\n- C05: 68 of 68 products have inventory\n- C06: 63 of 63 products have inventory\n- C08: 58 of 58 products have inventory\n- C09: 47 of 47 products have inventory\n- And 3 more collections.\nWhat we checked: 34 inventory loads from 2026-10-04 to 2026-11-03 07:01 UTC (34 had warnings to compare); 15 collections of 5 or more products in your product file (987 of 1,026 products have inventory).",
    "audience": "support",
-   "internal_note": "For SuperCat support (not shown to the client):\n- Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).\n- 34 inventory loads on 31 days in the window (2026-10-04 to 2026-11-03 07:01 UTC); days with two or more: 3 (2026-10-08, 2026-10-10, 2026-10-12).\n- Per brand, active products with an inventory row: TN3 567 of 590 (528 with stock); TN2 423 of 439 (375 with stock).\n- The last inventory load also warned 'Product not found, record ignored.' on 63 rows: items in the file that are not in the catalog (ghost items, POV item 2). Not an overwrite; not on this card.\n- Brands are shown by code: the read has no brand display name yet (NOT CHECKED).\n- Serves: F15, HelpScout #15469 and #15492 (two-brand inventory overwrite); Customer Success Assist 2026-10-28.\n- Not checked: counts per brand in loads before this run (inventory keeps only the last load; the health record will keep each run's counts); which file carried which brand; whether reps' iPads have synced since the last load."
+   "internal_note": "For SuperCat support (not shown to the client):\n- Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).\n- 34 inventory loads (2026-10-04 to 2026-11-03 07:01 UTC); 34 with warnings, grouped by the size of their warning block (a new group when the size more than doubles: Inferred proxy for a different file).\n- 15 collections of 5+ products in the product file; 987 of 1,026 products have inventory; 1,887 inventory rows in all.\n- 5 times a load went back to a file shape seen before another; same-day different files on 3 days (2026-10-08, 2026-10-10, 2026-10-12).\n- The last inventory load skipped at least 63 rows as 'Product not found' (items in the inventory file but not in the product file). Some orgs send their whole inventory on purpose; not a problem in itself, not on the card.\n- Two file shapes took turns until 2026-10-13; one shape since 2026-10-14.\n- Serves: F15, HelpScout #15469 and #15492 (two collection files replacing each other); Customer Success Assist 2026-10-28.\n- Not checked: which collections each file carries (the import log keeps warnings, not rows); collection counts in earlier loads (the health record will keep each run's); whether reps' iPads have synced since the last load."
   }
  ]
 }

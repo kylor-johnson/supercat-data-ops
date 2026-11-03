@@ -3,17 +3,15 @@
   {
    "job": "landing_check",
    "outcome": "available",
-   "question": "Does every brand we sell have its inventory loaded?",
+   "question": "Is one of our inventory files replacing another?",
    "tool_facts": [
-    "rule OW1 v0.1",
-    "evaluated 2 of 2",
-    "brands judged 2 (of 2); inventory loads 34 on 31 days; days with 2+ loads 3; gone 2; kept 0",
-    "TN3: 0 of 590 products with inventory, 0 with stock",
-    "TN2: 0 of 439 products with inventory, 0 with stock"
+    "rule OW1 v0.2",
+    "evaluated 21 of 21",
+    "inventory loads 21; with warnings 21; returns 0; alternating False; recent False; collections judged 15; empty 15"
    ],
-   "answer": "[Needs action] No brand has inventory loaded.\nEvery brand is empty after the last inventory load (2026-11-03 07:01 UTC), not just one, so this is not one file replacing another. Support only: nothing goes to the client from this check.\nWhat we found:\n- TN3: 0 of 590 products have inventory (0 with stock)\n- TN2: 0 of 439 products have inventory (0 with stock)\nWhat we checked: 2 of 2 brands with 20 or more products (1,029 products); 34 inventory loads from 2026-10-04 to 2026-11-03 07:01 UTC.",
+   "answer": "[Needs action] No collection has inventory loaded.\nEvery collection is empty after the last inventory load (2026-11-03 07:01 UTC), so this is not one file replacing another. Support only: nothing goes to the client from this check.\nWhat we found:\n- C01: 0 of 203 products have inventory\n- C02: 0 of 134 products have inventory\n- C03: 0 of 132 products have inventory\n- C04: 0 of 130 products have inventory\n- C05: 0 of 68 products have inventory\n- C06: 0 of 63 products have inventory\n- C07: 0 of 59 products have inventory\n- C08: 0 of 58 products have inventory\n- C09: 0 of 47 products have inventory\n- C10: 0 of 41 products have inventory\n- C11: 0 of 27 products have inventory\n- C12: 0 of 27 products have inventory\n- And 3 more collections.\nWhat we checked: 21 inventory loads from 2026-10-14 to 2026-11-03 07:01 UTC (21 had warnings to compare); 15 collections of 5 or more products in your product file (0 of 1,026 products have inventory).",
    "audience": "support",
-   "internal_note": "For SuperCat support (not shown to the client):\n- Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).\n- 34 inventory loads on 31 days in the window (2026-10-04 to 2026-11-03 07:01 UTC); days with two or more: 3 (2026-10-08, 2026-10-10, 2026-10-12).\n- Per brand, active products with an inventory row: TN3 0 of 590 (0 with stock); TN2 0 of 439 (0 with stock).\n- The last inventory load also warned 'Product not found, record ignored.' on 63 rows: items in the file that are not in the catalog (ghost items, POV item 2). Not an overwrite; not on this card.\n- Brands are shown by code: the read has no brand display name yet (NOT CHECKED).\n- Every brand empty: the wipe guard's case (POV order of work, item 1), not this one. No client card from this check.\n- Serves: F15, HelpScout #15469 and #15492 (two-brand inventory overwrite); Customer Success Assist 2026-10-28.\n- Not checked: counts per brand in loads before this run (inventory keeps only the last load; the health record will keep each run's counts); which file carried which brand; whether reps' iPads have synced since the last load."
+   "internal_note": "For SuperCat support (not shown to the client):\n- Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).\n- 21 inventory loads (2026-10-14 to 2026-11-03 07:01 UTC); 21 with warnings, grouped by the size of their warning block (a new group when the size more than doubles: Inferred proxy for a different file).\n- 15 collections of 5+ products in the product file; 0 of 1,026 products have inventory; 0 inventory rows in all.\n- Every collection empty: the wipe guard's case (POV order of work, item 1). No client card from this check.\n- Serves: F15, HelpScout #15469 and #15492 (two collection files replacing each other); Customer Success Assist 2026-10-28.\n- Not checked: which collections each file carries (the import log keeps warnings, not rows); collection counts in earlier loads (the health record will keep each run's); whether reps' iPads have synced since the last load."
   }
  ]
 }

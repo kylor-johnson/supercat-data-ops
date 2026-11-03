@@ -1,0 +1,414 @@
+{
+  "header": {
+    "tables_read": {
+      "products": [
+        "item_number",
+        "collection_code",
+        "deleted"
+      ],
+      "inventories": [
+        "base_item_code",
+        "qty_on_hand",
+        "qty_available",
+        "created_at"
+      ],
+      "import_events": [
+        "created_at",
+        "data (size of the Inventory block)"
+      ]
+    },
+    "sql": "rules/bc_do_08_inventory_overwrite.py LIVE_SQL_COLLECTIONS and LIVE_SQL_LOADS, one org per read, 2026-11-03",
+    "window": "current inventory and product file; inventory loads in the 30 days before the read",
+    "pseudonyms": "Collection codes replaced by C01.. per org; counts and times are real.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Private raw/live_2026-11-03/.",
+    "as_of": "2026-11-03 (DB clock)",
+    "case": "BC-DO-08",
+    "part": "counterexample",
+    "org": "F52",
+    "expected": "NOTHING (support only): inventory twice a weekday, the same file each time; most collections have no inventory because the file covers stocked items only; not flagged.",
+    "note": "40 largest collections (LIMIT 40); load times to the second; sizes = event length minus the empty blocks shown (749/816/843 events: Customers block assumed, heads cut at 200)"
+  },
+  "case": "Kylor 2026-11-03: a normal inventory feed",
+  "collections": [
+    {
+      "code": "C01",
+      "products": 830,
+      "with_inv": 751
+    },
+    {
+      "code": "C02",
+      "products": 230,
+      "with_inv": 0
+    },
+    {
+      "code": "C03",
+      "products": 168,
+      "with_inv": 0
+    },
+    {
+      "code": "C04",
+      "products": 117,
+      "with_inv": 0
+    },
+    {
+      "code": "C05",
+      "products": 116,
+      "with_inv": 0
+    },
+    {
+      "code": "C06",
+      "products": 111,
+      "with_inv": 0
+    },
+    {
+      "code": "C07",
+      "products": 98,
+      "with_inv": 0
+    },
+    {
+      "code": "C08",
+      "products": 71,
+      "with_inv": 0
+    },
+    {
+      "code": "C09",
+      "products": 55,
+      "with_inv": 0
+    },
+    {
+      "code": "C10",
+      "products": 49,
+      "with_inv": 0
+    },
+    {
+      "code": "C11",
+      "products": 45,
+      "with_inv": 17
+    },
+    {
+      "code": "C12",
+      "products": 43,
+      "with_inv": 0
+    },
+    {
+      "code": "C13",
+      "products": 42,
+      "with_inv": 13
+    },
+    {
+      "code": "C14",
+      "products": 38,
+      "with_inv": 0
+    },
+    {
+      "code": "C15",
+      "products": 36,
+      "with_inv": 4
+    },
+    {
+      "code": "C16",
+      "products": 34,
+      "with_inv": 14
+    },
+    {
+      "code": "C17",
+      "products": 33,
+      "with_inv": 0
+    },
+    {
+      "code": "C18",
+      "products": 32,
+      "with_inv": 0
+    },
+    {
+      "code": "C19",
+      "products": 32,
+      "with_inv": 0
+    },
+    {
+      "code": "C20",
+      "products": 31,
+      "with_inv": 0
+    },
+    {
+      "code": "C21",
+      "products": 30,
+      "with_inv": 0
+    },
+    {
+      "code": "C22",
+      "products": 30,
+      "with_inv": 0
+    },
+    {
+      "code": "C23",
+      "products": 30,
+      "with_inv": 0
+    },
+    {
+      "code": "C24",
+      "products": 29,
+      "with_inv": 10
+    },
+    {
+      "code": "C25",
+      "products": 29,
+      "with_inv": 0
+    },
+    {
+      "code": "C26",
+      "products": 26,
+      "with_inv": 12
+    },
+    {
+      "code": "C27",
+      "products": 24,
+      "with_inv": 0
+    },
+    {
+      "code": "C28",
+      "products": 24,
+      "with_inv": 13
+    },
+    {
+      "code": "C29",
+      "products": 23,
+      "with_inv": 0
+    },
+    {
+      "code": "C30",
+      "products": 23,
+      "with_inv": 0
+    },
+    {
+      "code": "C31",
+      "products": 23,
+      "with_inv": 4
+    },
+    {
+      "code": "C32",
+      "products": 22,
+      "with_inv": 0
+    },
+    {
+      "code": "C33",
+      "products": 22,
+      "with_inv": 8
+    },
+    {
+      "code": "C34",
+      "products": 21,
+      "with_inv": 9
+    },
+    {
+      "code": "C35",
+      "products": 21,
+      "with_inv": 2
+    },
+    {
+      "code": "C36",
+      "products": 20,
+      "with_inv": 0
+    },
+    {
+      "code": "C37",
+      "products": 20,
+      "with_inv": 0
+    },
+    {
+      "code": "C38",
+      "products": 20,
+      "with_inv": 9
+    },
+    {
+      "code": "C39",
+      "products": 19,
+      "with_inv": 0
+    },
+    {
+      "code": "C40",
+      "products": 19,
+      "with_inv": 11
+    }
+  ],
+  "inv_rows_total": 1160,
+  "loads": [
+    [
+      "2026-10-05 16:11:40",
+      21
+    ],
+    [
+      "2026-10-05 22:13:39",
+      21
+    ],
+    [
+      "2026-10-06 16:15:58",
+      724
+    ],
+    [
+      "2026-10-06 22:18:00",
+      724
+    ],
+    [
+      "2026-10-07 16:16:03",
+      724
+    ],
+    [
+      "2026-10-07 22:10:07",
+      724
+    ],
+    [
+      "2026-10-08 16:02:41",
+      791
+    ],
+    [
+      "2026-10-08 22:02:37",
+      791
+    ],
+    [
+      "2026-10-09 16:05:02",
+      818
+    ],
+    [
+      "2026-10-09 22:03:41",
+      791
+    ],
+    [
+      "2026-10-12 16:02:46",
+      21
+    ],
+    [
+      "2026-10-12 22:03:41",
+      108
+    ],
+    [
+      "2026-10-13 16:10:17",
+      108
+    ],
+    [
+      "2026-10-13 22:07:47",
+      108
+    ],
+    [
+      "2026-10-14 16:02:46",
+      108
+    ],
+    [
+      "2026-10-14 22:01:42",
+      108
+    ],
+    [
+      "2026-10-15 16:05:18",
+      108
+    ],
+    [
+      "2026-10-15 22:07:18",
+      108
+    ],
+    [
+      "2026-10-16 16:01:41",
+      108
+    ],
+    [
+      "2026-10-16 22:02:47",
+      108
+    ],
+    [
+      "2026-10-19 16:12:40",
+      108
+    ],
+    [
+      "2026-10-19 22:13:46",
+      108
+    ],
+    [
+      "2026-10-20 16:06:20",
+      21
+    ],
+    [
+      "2026-10-20 22:08:29",
+      21
+    ],
+    [
+      "2026-10-21 16:03:48",
+      21
+    ],
+    [
+      "2026-10-21 22:04:06",
+      21
+    ],
+    [
+      "2026-10-22 16:02:45",
+      21
+    ],
+    [
+      "2026-10-22 22:04:10",
+      21
+    ],
+    [
+      "2026-10-23 16:02:44",
+      21
+    ],
+    [
+      "2026-10-23 22:01:37",
+      21
+    ],
+    [
+      "2026-10-26 16:02:50",
+      108
+    ],
+    [
+      "2026-10-26 22:04:09",
+      21
+    ],
+    [
+      "2026-10-27 16:04:08",
+      21
+    ],
+    [
+      "2026-10-27 22:05:06",
+      21
+    ],
+    [
+      "2026-10-28 16:02:36",
+      109
+    ],
+    [
+      "2026-10-28 22:04:05",
+      21
+    ],
+    [
+      "2026-10-29 16:14:37",
+      21
+    ],
+    [
+      "2026-10-29 22:03:44",
+      21
+    ],
+    [
+      "2026-10-30 16:13:44",
+      21
+    ],
+    [
+      "2026-10-30 22:04:09",
+      21
+    ],
+    [
+      "2026-11-02 17:04:47",
+      21
+    ],
+    [
+      "2026-11-02 23:02:51",
+      21
+    ],
+    [
+      "2026-11-03 17:03:05",
+      21
+    ],
+    [
+      "2026-11-03 23:04:06",
+      21
+    ]
+  ]
+}

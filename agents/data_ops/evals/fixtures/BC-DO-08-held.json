@@ -3,7 +3,7 @@
     "tables_read": {
       "products": [
         "item_number",
-        "trade_name_code",
+        "collection_code",
         "deleted"
       ],
       "inventories": [
@@ -14,75 +14,242 @@
       ],
       "import_events": [
         "created_at",
-        "length(data)",
-        "data (Inventory blocks; warnings counted)"
+        "data (size of the Inventory block)"
       ]
     },
-    "sql": "rules/bc_do_08_inventory_overwrite.py LIVE_SQL_BRANDS and LIVE_SQL_LOADS, one org per read, 2026-11-03",
-    "window": "current inventory; inventory loads in the 30 days before the read",
-    "pseudonyms": "Brand codes are generic trade-name codes; display names (where present) are pseudonyms; counts and times are real.",
+    "sql": "rules/bc_do_08_inventory_overwrite.py LIVE_SQL_COLLECTIONS and LIVE_SQL_LOADS, one org per read, 2026-11-03",
+    "window": "current inventory and product file; inventory loads in the 30 days before the read",
+    "pseudonyms": "Collection codes replaced by C01.. per org; counts and times are real.",
     "fixture_run": "This is a frozen fixture, never a customer alert.",
-    "raw_source": "Private raw/live_2026-11-03/erp/.",
-    "as_of": "2026-11-03 07:01 (DB clock)",
+    "raw_source": "Private raw/live_2026-11-03/.",
+    "as_of": "2026-11-03 (DB clock)",
     "case": "BC-DO-08",
     "part": "counterexample",
     "org": "F15",
-    "expected": "NOTHING (support only): both brands have inventory after the Nov 3 load (567 of 590, 423 of 439). The window still holds three before-fix days with two loads (Oct 8, 10, 12); every brand has inventory after the last load. The 63 'Product not found' rows are ghost items, named in the note only."
+    "expected": "NOTHING (support only): two files took turns until Oct 13, one file since Oct 14; 16 collections, 990 of 1,029 products with inventory after the Nov 3 load.",
+    "sizes": "Oct 14 on: floor (the read cut each event at 6,000 characters)."
   },
-  "case": "F15, HelpScout #15469 and #15492 (two-brand inventory overwrite); Customer Success Assist 2026-10-28",
-  "brands": [
+  "case": "F15, HelpScout #15469 and #15492 (two collection files replacing each other); Customer Success Assist 2026-10-28",
+  "collections": [
     {
-      "code": "TN3",
-      "products": 590,
-      "inv_rows": 567,
-      "rows_with_qty": 528,
-      "first_written": "2026-11-03 07:01:10",
-      "last_written": "2026-11-03 07:01:17"
+      "code": "C01",
+      "products": 203,
+      "with_inv": 202
     },
     {
-      "code": "TN2",
-      "products": 439,
-      "inv_rows": 423,
-      "rows_with_qty": 375,
-      "first_written": "2026-11-03 07:01:10",
-      "last_written": "2026-11-03 07:01:17"
+      "code": "C02",
+      "products": 134,
+      "with_inv": 129
+    },
+    {
+      "code": "C03",
+      "products": 132,
+      "with_inv": 132
+    },
+    {
+      "code": "C04",
+      "products": 130,
+      "with_inv": 115
+    },
+    {
+      "code": "C05",
+      "products": 68,
+      "with_inv": 68
+    },
+    {
+      "code": "C06",
+      "products": 63,
+      "with_inv": 63
+    },
+    {
+      "code": "C07",
+      "products": 59,
+      "with_inv": 58
+    },
+    {
+      "code": "C08",
+      "products": 58,
+      "with_inv": 58
+    },
+    {
+      "code": "C09",
+      "products": 47,
+      "with_inv": 47
+    },
+    {
+      "code": "C10",
+      "products": 41,
+      "with_inv": 35
+    },
+    {
+      "code": "C11",
+      "products": 27,
+      "with_inv": 27
+    },
+    {
+      "code": "C12",
+      "products": 27,
+      "with_inv": 18
+    },
+    {
+      "code": "C13",
+      "products": 23,
+      "with_inv": 23
+    },
+    {
+      "code": "C14",
+      "products": 8,
+      "with_inv": 8
+    },
+    {
+      "code": "C15",
+      "products": 6,
+      "with_inv": 4
+    },
+    {
+      "code": "C16",
+      "products": 3,
+      "with_inv": 3
     }
   ],
+  "inv_rows_total": 1887,
   "loads": [
-    "2026-10-04 06:01:11",
-    "2026-10-05 06:01:13",
-    "2026-10-06 06:02:14",
-    "2026-10-07 06:01:09",
-    "2026-10-08 06:00:29",
-    "2026-10-08 06:01:11",
-    "2026-10-09 06:01:14",
-    "2026-10-10 06:00:29",
-    "2026-10-10 06:01:12",
-    "2026-10-11 06:01:12",
-    "2026-10-12 06:00:46",
-    "2026-10-12 06:01:12",
-    "2026-10-13 06:02:14",
-    "2026-10-14 06:01:12",
-    "2026-10-15 06:01:14",
-    "2026-10-16 06:01:19",
-    "2026-10-17 06:01:16",
-    "2026-10-18 06:01:15",
-    "2026-10-19 06:01:16",
-    "2026-10-20 06:02:18",
-    "2026-10-21 06:01:15",
-    "2026-10-22 06:01:17",
-    "2026-10-23 06:01:18",
-    "2026-10-24 06:01:16",
-    "2026-10-25 06:01:17",
-    "2026-10-26 06:01:17",
-    "2026-10-27 06:01:16",
-    "2026-10-28 06:01:17",
-    "2026-10-29 06:01:19",
-    "2026-10-30 06:01:16",
-    "2026-10-31 06:02:17",
-    "2026-11-01 07:01:15",
-    "2026-11-02 07:01:18",
-    "2026-11-03 07:01:17"
+    [
+      "2026-10-04 06:01:11",
+      3338
+    ],
+    [
+      "2026-10-05 06:01:13",
+      3338
+    ],
+    [
+      "2026-10-06 06:02:14",
+      25070
+    ],
+    [
+      "2026-10-07 06:01:09",
+      3338
+    ],
+    [
+      "2026-10-08 06:00:29",
+      3338
+    ],
+    [
+      "2026-10-08 06:01:11",
+      25070
+    ],
+    [
+      "2026-10-09 06:01:14",
+      25070
+    ],
+    [
+      "2026-10-10 06:00:29",
+      25070
+    ],
+    [
+      "2026-10-10 06:01:12",
+      3338
+    ],
+    [
+      "2026-10-11 06:01:12",
+      3338
+    ],
+    [
+      "2026-10-12 06:00:46",
+      3338
+    ],
+    [
+      "2026-10-12 06:01:12",
+      25070
+    ],
+    [
+      "2026-10-13 06:02:14",
+      25070
+    ],
+    [
+      "2026-10-14 06:01:12",
+      5996
+    ],
+    [
+      "2026-10-15 06:01:14",
+      5996
+    ],
+    [
+      "2026-10-16 06:01:19",
+      5996
+    ],
+    [
+      "2026-10-17 06:01:16",
+      5996
+    ],
+    [
+      "2026-10-18 06:01:15",
+      5996
+    ],
+    [
+      "2026-10-19 06:01:16",
+      5996
+    ],
+    [
+      "2026-10-20 06:02:18",
+      5996
+    ],
+    [
+      "2026-10-21 06:01:15",
+      5996
+    ],
+    [
+      "2026-10-22 06:01:17",
+      5996
+    ],
+    [
+      "2026-10-23 06:01:18",
+      5996
+    ],
+    [
+      "2026-10-24 06:01:16",
+      5996
+    ],
+    [
+      "2026-10-25 06:01:17",
+      5996
+    ],
+    [
+      "2026-10-26 06:01:17",
+      5996
+    ],
+    [
+      "2026-10-27 06:01:16",
+      5996
+    ],
+    [
+      "2026-10-28 06:01:17",
+      5996
+    ],
+    [
+      "2026-10-29 06:01:19",
+      5996
+    ],
+    [
+      "2026-10-30 06:01:16",
+      5996
+    ],
+    [
+      "2026-10-31 06:02:17",
+      5996
+    ],
+    [
+      "2026-11-01 07:01:15",
+      5996
+    ],
+    [
+      "2026-11-02 07:01:18",
+      5996
+    ],
+    [
+      "2026-11-03 07:01:17",
+      5996
+    ]
   ],
-  "last_load_ghosts": 63
+  "last_load_not_found": "at least 63"
 }

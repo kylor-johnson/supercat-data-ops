@@ -3,7 +3,7 @@
     "tables_read": {
       "products": [
         "item_number",
-        "trade_name_code",
+        "collection_code",
         "deleted"
       ],
       "inventories": [
@@ -14,76 +14,189 @@
       ],
       "import_events": [
         "created_at",
-        "length(data)",
-        "data (Inventory blocks; warnings counted)"
+        "data (size of the Inventory block)"
       ]
     },
-    "sql": "rules/bc_do_08_inventory_overwrite.py LIVE_SQL_BRANDS and LIVE_SQL_LOADS, one org per read, 2026-11-03",
-    "window": "current inventory; inventory loads in the 30 days before the read",
-    "pseudonyms": "Brand codes are generic trade-name codes; display names (where present) are pseudonyms; counts and times are real.",
+    "sql": "rules/bc_do_08_inventory_overwrite.py LIVE_SQL_COLLECTIONS and LIVE_SQL_LOADS, one org per read, 2026-11-03",
+    "window": "current inventory and product file; inventory loads in the 30 days before the read",
+    "pseudonyms": "Collection codes replaced by C01.. per org; counts and times are real.",
     "fixture_run": "This is a frozen fixture, never a customer alert.",
-    "raw_source": "Private raw/live_2026-11-03/erp/.",
-    "as_of": "2026-11-03 07:01 (DB clock)",
+    "raw_source": "Private raw/live_2026-11-03/.",
+    "as_of": "2026-11-03 (DB clock)",
     "case": "BC-DO-08",
     "part": "counterexample",
     "org": "F15",
-    "derived": "BC-DO-08-held.json with every brand's inventory set to none.",
-    "expected": "ALERT (support only): every brand empty is not one file replacing another (the wipe guard's case); nothing reaches the client from this check."
+    "derived": "BC-DO-08-held.json's collections with every count set to no inventory; loads from Oct 14 only.",
+    "expected": "ALERT (support only): every collection empty is the wipe guard's case, not one file replacing another; nothing reaches the client from this check."
   },
-  "case": "F15, HelpScout #15469 and #15492 (two-brand inventory overwrite); Customer Success Assist 2026-10-28",
-  "brands": [
+  "case": "F15, HelpScout #15469 and #15492 (two collection files replacing each other); Customer Success Assist 2026-10-28",
+  "collections": [
     {
-      "code": "TN3",
-      "products": 590,
-      "inv_rows": 0,
-      "rows_with_qty": 0,
-      "first_written": null,
-      "last_written": null
+      "code": "C01",
+      "products": 203,
+      "with_inv": 0
     },
     {
-      "code": "TN2",
-      "products": 439,
-      "inv_rows": 0,
-      "rows_with_qty": 0,
-      "first_written": null,
-      "last_written": null
+      "code": "C02",
+      "products": 134,
+      "with_inv": 0
+    },
+    {
+      "code": "C03",
+      "products": 132,
+      "with_inv": 0
+    },
+    {
+      "code": "C04",
+      "products": 130,
+      "with_inv": 0
+    },
+    {
+      "code": "C05",
+      "products": 68,
+      "with_inv": 0
+    },
+    {
+      "code": "C06",
+      "products": 63,
+      "with_inv": 0
+    },
+    {
+      "code": "C07",
+      "products": 59,
+      "with_inv": 0
+    },
+    {
+      "code": "C08",
+      "products": 58,
+      "with_inv": 0
+    },
+    {
+      "code": "C09",
+      "products": 47,
+      "with_inv": 0
+    },
+    {
+      "code": "C10",
+      "products": 41,
+      "with_inv": 0
+    },
+    {
+      "code": "C11",
+      "products": 27,
+      "with_inv": 0
+    },
+    {
+      "code": "C12",
+      "products": 27,
+      "with_inv": 0
+    },
+    {
+      "code": "C13",
+      "products": 23,
+      "with_inv": 0
+    },
+    {
+      "code": "C14",
+      "products": 8,
+      "with_inv": 0
+    },
+    {
+      "code": "C15",
+      "products": 6,
+      "with_inv": 0
+    },
+    {
+      "code": "C16",
+      "products": 3,
+      "with_inv": 0
     }
   ],
+  "inv_rows_total": 0,
   "loads": [
-    "2026-10-04 06:01:11",
-    "2026-10-05 06:01:13",
-    "2026-10-06 06:02:14",
-    "2026-10-07 06:01:09",
-    "2026-10-08 06:00:29",
-    "2026-10-08 06:01:11",
-    "2026-10-09 06:01:14",
-    "2026-10-10 06:00:29",
-    "2026-10-10 06:01:12",
-    "2026-10-11 06:01:12",
-    "2026-10-12 06:00:46",
-    "2026-10-12 06:01:12",
-    "2026-10-13 06:02:14",
-    "2026-10-14 06:01:12",
-    "2026-10-15 06:01:14",
-    "2026-10-16 06:01:19",
-    "2026-10-17 06:01:16",
-    "2026-10-18 06:01:15",
-    "2026-10-19 06:01:16",
-    "2026-10-20 06:02:18",
-    "2026-10-21 06:01:15",
-    "2026-10-22 06:01:17",
-    "2026-10-23 06:01:18",
-    "2026-10-24 06:01:16",
-    "2026-10-25 06:01:17",
-    "2026-10-26 06:01:17",
-    "2026-10-27 06:01:16",
-    "2026-10-28 06:01:17",
-    "2026-10-29 06:01:19",
-    "2026-10-30 06:01:16",
-    "2026-10-31 06:02:17",
-    "2026-11-01 07:01:15",
-    "2026-11-02 07:01:18",
-    "2026-11-03 07:01:17"
-  ],
-  "last_load_ghosts": 63
+    [
+      "2026-10-14 06:01:12",
+      5996
+    ],
+    [
+      "2026-10-15 06:01:14",
+      5996
+    ],
+    [
+      "2026-10-16 06:01:19",
+      5996
+    ],
+    [
+      "2026-10-17 06:01:16",
+      5996
+    ],
+    [
+      "2026-10-18 06:01:15",
+      5996
+    ],
+    [
+      "2026-10-19 06:01:16",
+      5996
+    ],
+    [
+      "2026-10-20 06:02:18",
+      5996
+    ],
+    [
+      "2026-10-21 06:01:15",
+      5996
+    ],
+    [
+      "2026-10-22 06:01:17",
+      5996
+    ],
+    [
+      "2026-10-23 06:01:18",
+      5996
+    ],
+    [
+      "2026-10-24 06:01:16",
+      5996
+    ],
+    [
+      "2026-10-25 06:01:17",
+      5996
+    ],
+    [
+      "2026-10-26 06:01:17",
+      5996
+    ],
+    [
+      "2026-10-27 06:01:16",
+      5996
+    ],
+    [
+      "2026-10-28 06:01:17",
+      5996
+    ],
+    [
+      "2026-10-29 06:01:19",
+      5996
+    ],
+    [
+      "2026-10-30 06:01:16",
+      5996
+    ],
+    [
+      "2026-10-31 06:02:17",
+      5996
+    ],
+    [
+      "2026-11-01 07:01:15",
+      5996
+    ],
+    [
+      "2026-11-02 07:01:18",
+      5996
+    ],
+    [
+      "2026-11-03 07:01:17",
+      5996
+    ]
+  ]
 }

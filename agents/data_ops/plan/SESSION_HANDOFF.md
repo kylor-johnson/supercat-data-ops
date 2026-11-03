@@ -7,17 +7,19 @@ not travel; what matters from them is copied here.
 ## Current state (2026-11-03, end of session; read this first, the log below is history)
 
 **Start the next session with `plan/NEXT_SESSION_PROMPT.md`.** The plan is `plan/DATA_HEALTH_POV.md`: this agent is
-the Data Health Monitor. **F15 answered and the overwrite check built (2026-11-03, later):** the two-brand fix held
-(both brands have inventory after the Nov 3 load; one inventory file a day since Oct 14; the Oct 28 warning was a
-products load). **BC-DO-08, OW1 v0.1** (`evals/RESULT_v0.21.md`): client card when one brand has no inventory while
-another does; support only when every brand is empty; NOT CHECKED for one brand. Private page for Kylor:
-`reports/inventory_overwrite_2026-11-03.html`. **Waiting on Kylor's read of that page before the next check** (the wipe
-guard for full-replace loads, F21 customers, POV item 1).
+the Data Health Monitor. **F15 answered and the overwrite check built (2026-11-03, later):** the fix held (two collection files took turns
+until Oct 13; one file a day since Oct 14; the Oct 28 warning was a products load). **BC-DO-08, OW1 v0.2**
+(`evals/RESULT_v0.22.md`), rebuilt after Kylor's read of v0.1: collections from the product file, not brands; the
+trigger is two inventory files taking turns (warning-block size), because his two normal feeds (F52, F33) have
+collections with no inventory and several loads a day. Kylor on v0.1: "otherwise, this looks great". Private page:
+`reports/inventory_overwrite_2026-11-03.html` (v0.2). **Waiting on Kylor's read of v0.2 before the next check** (the
+wipe guard for full-replace loads, F21 customers, POV item 1).
 
-**Tests:** golden set v0.21 PASS 164/164 (52 pass, 112 trip); rule output PASS 41/41; name scan clean. Release record
+**Tests:** golden set v0.22 PASS 166/166 (52 pass, 114 trip); rule output PASS 41/41; name scan clean. Release record
 regenerated. Private raw for OW1: `raw/live_2026-11-03/erp/f15_*`.
-Reads this part of the session: HelpScout #15469/#15492, F15 inventory per brand, F15 inventory loads Sep 20 to Oct 13,
-three schema lookups (the trade-name table was not found by name: brand display names NOT CHECKED in OW1 v0.1).
+Reads this part of the session (11): HelpScout #15469/#15492, F15 inventory per trade name and per collection, F15
+inventory loads Sep 20 to Oct 13, F52 and F33 collections and loads (raw `raw/live_2026-11-03/inventory_normal/`; F52 keyed in
+the private key), three schema lookups (the trade-name table was not found by name: brand display names NOT CHECKED in OW1 v0.1).
 
 **Done this session (2026-11-03):**
 - Client cards in the wireframe layout (card3) for unsaved orders and push failed. Kylor: "looks good". Kyla's read

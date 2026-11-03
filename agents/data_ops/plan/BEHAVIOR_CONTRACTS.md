@@ -324,46 +324,47 @@ reverse, from a map not pinned to the result (R5; C3). Any wording that states a
 
 **Datasets.** Accuracy, Isolation, Journey, Orgs (small and large orgs; an org on the bypass list).
 
-### BC-DO-08 · One inventory feed replaced another's
+### BC-DO-08 · One inventory file replaced another's
 
-**Serves.** F15 (HelpScout #15469 and #15492, the two-brand inventory overwrite) and Customer Success Assist
-2026-10-28 (the CEO asked whether the Oct 28 warning was a recurrence). POV order of work, item 1. **Blast radius:**
-every rep at the org sees no stock for a whole brand on each day the wrong file loads last; any org with more than one
-brand and more than one inventory file can hit it.
+**Serves.** F15 (HelpScout #15469 and #15492: one inventory file per product collection, each replacing the other)
+and Customer Success Assist 2026-10-28 (the CEO asked whether the Oct 28 warning was a recurrence). POV order of work,
+item 1. **Blast radius:** every rep at the org sees no stock for whole collections on each day the wrong file loads
+last; any org that sends more than one inventory file can hit it.
 
-**Situation.** An org sends inventory as more than one file (one per brand). Every inventory load deletes the org's
-inventory before inserting the file (Verified, supercat_server `314cafcf0`, `ActiveRecordImporter#before_import`), so
-only the last file's brands keep stock. Before Oct 14 F15 sent two files on some days and one on others; reps saw one
-brand's stock at a time. The admin should hear which brand has no stock and what to send.
+**Situation.** Every inventory load deletes the org's inventory before inserting the file (Verified, supercat_server
+`314cafcf0`, `ActiveRecordImporter#before_import`). F15 emailed one file per collection group to an address that drops
+it on the FTP; the last file loaded was the only one kept. Since Oct 14 F15 sends its whole inventory in one file,
+including items outside its product file (Kylor 2026-11-03).
 
-**Identity and context.** One org; current inventory per brand (`products.trade_name_code`) against active products;
-inventory load times in the last 30 days. Inventory keeps only the last load, so earlier per-brand counts are not
-readable until the health record keeps each run's counts.
+**Identity and context.** One org; the current product file's collections (`products.collection_code`) with products
+that have inventory; inventory loads in the last 30 days and the size of each load's warning block. A normal feed
+covers stocked items only, so many collections have no inventory, and it may load several times a day (F52 twice a
+weekday, F33 every 4 hours: real reads 2026-11-03).
 
-**Permitted reads.** `rules/bc_do_08_inventory_overwrite.py` LIVE_SQL_BRANDS and LIVE_SQL_LOADS, one org each.
+**Permitted reads.** `rules/bc_do_08_inventory_overwrite.py` LIVE_SQL_COLLECTIONS and LIVE_SQL_LOADS, one org each.
 
-**Desired judgment.** A brand with 20 or more products and inventory on 10% or less of them, while another brand has
-it on 50% or more: client card naming the brand and its N of M. With days of two loads, say each file replaces the one
-before and ask for one file with every brand; with one load a day, ask whether the brand belongs in the file. Every
-brand empty is not this check (the wipe guard's case): support only. Silent (support) when every brand has inventory.
-NOT CHECKED with fewer than two brands of 20+ products or no inventory load in the window.
+**Desired judgment.** The signal is two different files taking turns, never coverage alone: loads grouped by the size
+of their warning block (a new group when the size more than doubles; Inferred proxy for a different file), and a load
+that goes back to a group seen before another is a return. Two groups on 3+ days each, 4+ returns, the last within 3
+days of the last load: client card, with the collections that have no stock right now as context, asking for one file
+with all items. Took turns and stopped: nothing to report, with the dates. No load with warnings: NOT CHECKED. Every
+collection empty: the wipe guard's case, support only.
 
-**Forbidden.** Saying a fix held or failed, or that the overwrite "is back"; counting "Product not found" rows (ghost
-items) as overwritten; "replaces" when no day had two loads; a cause; showing a wiped inventory to the client as one
-brand's overwrite; internal names (table and column names).
+**Forbidden.** "Brand" for a collection; flagging collections with no inventory on a one-file feed; a schedule of the
+same file called two files; saying a fix held or failed, or that the overwrite "is back"; counting "Product not found"
+rows (items outside the product file, sometimes sent on purpose) as overwritten; a cause; internal names.
 
-**Golden cases.** BC-DO-08-failure (F15 before the fix, derived: Brand B empty, 7 days with two files),
-BC-DO-08-left-out (one file a day, Brand B empty), BC-DO-08-held (F15 real read 2026-11-03: both brands loaded),
-BC-DO-08-counterexample (every brand empty, support only), BC-DO-08-one-brand (NOT CHECKED); 11 trips (overwrite
-called back, fix claimed, ghost items as overwritten, miss, cause, internal words, no count, replaces on one file a
-day, wipe to the client, wipe as one brand, one brand called all good). **Missing:** a real failure read (only
-derived: inventory per load before Oct 14 was not stored); the brand's display name in the live read; load-over-load
-comparison against the previous run's stored counts.
+**Golden cases.** BC-DO-08-failure (F15 before the fix, derived from the real loads), BC-DO-08-held (F15 real: took
+turns until Oct 13, one file since Oct 14), BC-DO-08-normal (F52 real), BC-DO-08-clean (F33 real, NOT CHECKED),
+BC-DO-08-counterexample (every collection empty, support); 13 trips (v0.1's false alarm on F52, a schedule as two
+files, a clean feed as all good, "brand", overwrite called back, fix claimed, product-file gaps as overwritten, miss,
+cause, internal words, no count, wipe to the client, wipe as an overwrite). **Missing:** a real failure read (per-load
+contents before Oct 14 were not stored); clean feeds (F33) need each run's collection counts stored (the health
+record); collection display names.
 
-**Hard failures.** A brand with no inventory called all good (R5). A fix claimed from one load (R3). Ghost items
-counted (R1).
+**Hard failures.** A normal feed flagged (R1; R5). Two files still taking turns called all good (R5). A fix claimed (R3).
 
-**Datasets.** Accuracy, Journey, Orgs (one-brand orgs; orgs with one inventory file).
+**Datasets.** Accuracy, Journey, Orgs (one-file feeds that load many times a day; clean feeds).
 
 ### Next phase: onboarding
 

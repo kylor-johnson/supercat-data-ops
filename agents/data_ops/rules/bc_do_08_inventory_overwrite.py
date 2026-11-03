@@ -1,159 +1,201 @@
-"""BC-DO-08 · One inventory feed replaced another's (rule OW1). Plan: plan/BEHAVIOR_CONTRACTS.md, BC-DO-08.
+"""BC-DO-08 · One inventory file replaced another's (rule OW1). Plan: plan/BEHAVIOR_CONTRACTS.md, BC-DO-08.
 
-Serves F15 (HelpScout #15469 and #15492, the two-brand inventory overwrite; Customer Success Assist 2026-10-28, which
-asked whether the Oct 28 warning was a recurrence). POV order of work, item 1 (wipe and overwrite guards).
-Blast radius: every rep at the org sees no stock for a whole brand, every day the wrong file loads last; any org that
-sells more than one brand and gets more than one inventory file can hit it.
+Serves F15 (HelpScout #15469 and #15492: two collection files, each replacing the other; Customer Success Assist
+2026-10-28, which asked whether the Oct 28 warning was a recurrence). POV order of work, item 1. Blast radius: every
+rep at the org sees no stock for whole collections on each day the wrong file loads last.
 
 How an inventory load lands (Verified, supercat_server origin/master 314cafcf0):
 - Every inventory load deletes the org's whole inventory and inserts the file (Importer::ActiveRecordImporter
-  #before_import: model.where(organization:).delete_all; Importer::InventoryImporter does not override it). Two files
-  on one day leave only the second; a brand that is only in the first has no inventory until the next load.
-- A row whose item is not in the catalog is skipped with the warning "Product not found, record ignored."
-  (InventoryImporter#validate_base_item_code). That is a ghost item (POV item 2), not an overwrite.
-- inventories keeps only the current load; import_events keeps the warnings of each load, not its rows. So the
-  per-load count per brand before the first run is not readable; each run's counts are what the health record keeps.
+  #before_import: delete_all; Importer::InventoryImporter does not override it).
+- A row whose item is not in the product file is skipped with "Product not found, record ignored."
+  (InventoryImporter#validate_base_item_code). Some orgs send their whole inventory on purpose (F15 since Oct 14,
+  Kylor 2026-11-03), so these rows are not a problem in themselves.
+- inventories keeps only the last load; import_events keeps each load's warnings, not its rows.
 
-What OW1 v0.1 flags:
-- overwrite: a brand with MIN_PRODUCTS or more active products has inventory on at most GONE_MAX of them while another
-  brand has it on OK_MIN or more. Client card: whole-brand stock is what reps look at, so it always has a "so what".
-  With days that had two inventory loads, the card says each file replaces the one before; with none, it asks whether
-  the brand should be in the file (a brand may have been left out on purpose).
-- empty: every brand at GONE_MAX or less. Not one feed replacing another; support only (the wipe guard's case).
-- nothing: every brand above GONE_MAX. Support only.
-- NOT CHECKED: fewer than two brands with MIN_PRODUCTS products, or no inventory load in the window.
-Brand = products.trade_name_code. The brand's display name is used when the read gives one; v0.1's read does not
-(the trade-name table was not found by name on 2026-11-03), so a live card shows the code: named in the support note.
+v0.2 (Kylor 2026-11-03, after v0.1): the group is the collection (from the current product file), not the brand; and
+the normal feeds he named (F52 twice a weekday, F33 every 4 hours) have collections with no inventory at all, because
+an inventory file covers stocked items only. Coverage alone is not the signal. The signal is two different files
+taking turns: each load's warning block has a size; loads within a factor of SIZE_RATIO of each other share a file
+shape (Inferred proxy: two files naming different items have warning blocks of very different size); a load that goes
+back to a shape seen before a different one is a "return". Two shapes, each on SHAPE_DAYS or more days, with
+RETURNS_MIN returns, the last within RECENT_DAYS of the last load: client card. Two files that took turns and then
+stopped: nothing to report, with the dates. Loads with no warnings cannot be told apart: NOT CHECKED. Collection
+coverage is context on the card, never the trigger. Every collection empty is the wipe guard's case (support).
 """
 
 from __future__ import annotations
 
-from collections import Counter
+from datetime import date
 
 from common import ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, fill, internal_note, plural, template
 
 RULE_ID = "OW1"
-VERSION = "0.1"
+VERSION = "0.2"
 CONTRACT = "BC-DO-08"
-QUESTION = "Does every brand we sell have its inventory loaded?"
-MIN_PRODUCTS = 20
-GONE_MAX = 0.10
-OK_MIN = 0.50
+QUESTION = "Is one of our inventory files replacing another?"
+SIZE_RATIO = 2.0
+SHAPE_DAYS = 3
+RETURNS_MIN = 4
+RECENT_DAYS = 3
+EMPTY_MAX = 0.10
+MIN_PRODUCTS = 5
+SHOW_ROWS = 12
 WINDOW_DAYS = 30
+EMPTY_BLOCK = 40  # an inventory block with no warnings is "- - Inventory\n  - []\n" (21 characters)
 
-# One org per read; bind :org_id. (1) the current inventory per brand, joined to active products (the 2026-11-03 read
-# at F15, kept as run in private raw/live_2026-11-03/erp/f15_inventory_by_brand.txt); (2) inventory load times and
-# sizes in the window (f15_events.txt and f15_inventory_loads_before.json).
-LIVE_SQL_BRANDS = """
-WITH p AS (SELECT item_number, COALESCE(trade_name_code, '(blank)') AS brand FROM products
+# One org per read; bind :org_id. (1) current inventory per collection against active products; (2) inventory loads in
+# the window with the event text, from which the rule measures the inventory warning block. The 2026-11-03 reads at
+# F15, F52 and F33 are kept as run in the private raw/live_2026-11-03/ (erp/f15_*, inventory_normal/).
+LIVE_SQL_COLLECTIONS = """
+WITH p AS (SELECT item_number, COALESCE(NULLIF(collection_code, ''), '(blank)') AS coll FROM products
            WHERE organization_id = :org_id AND NOT COALESCE(deleted, false)),
-i AS (SELECT base_item_code, qty_on_hand, qty_available, created_at FROM inventories WHERE organization_id = :org_id)
-SELECT p.brand, count(DISTINCT p.item_number) AS products, count(i.base_item_code) AS inv_rows,
-       count(*) FILTER (WHERE i.qty_on_hand > 0 OR i.qty_available > 0) AS rows_with_qty,
-       min(i.created_at) AS first_written, max(i.created_at) AS last_written
-FROM p LEFT JOIN i ON i.base_item_code = p.item_number GROUP BY p.brand ORDER BY products DESC LIMIT 30
+i AS (SELECT DISTINCT ON (base_item_code) base_item_code, qty_on_hand, qty_available, created_at FROM inventories
+      WHERE organization_id = :org_id ORDER BY base_item_code, created_at DESC)
+SELECT p.coll, count(DISTINCT p.item_number) AS products, count(i.base_item_code) AS with_inv,
+       count(*) FILTER (WHERE i.qty_on_hand > 0 OR i.qty_available > 0) AS with_qty, max(i.created_at) AS last_written,
+       (SELECT count(*) FROM inventories WHERE organization_id = :org_id) AS inv_rows_total
+FROM p LEFT JOIN i ON i.base_item_code = p.item_number GROUP BY p.coll ORDER BY products DESC LIMIT 60
 """
 LIVE_SQL_LOADS = f"""
-SELECT created_at, length(data) AS len FROM import_events
-WHERE organization_id = :org_id AND created_at > now() - interval '{WINDOW_DAYS} days'
-  AND strpos(left(data, 40), 'Inventory') > 0
+SELECT created_at, left(data, 60000) AS data FROM import_events
+WHERE organization_id = :org_id AND created_at > now() - interval '{WINDOW_DAYS} days' AND strpos(data, '- - Inventory') > 0
 ORDER BY created_at LIMIT 200
 """
 
 
-def _name(b: dict) -> str:
-    return b.get("name") or b["code"]
+def inventory_block_size(data: str) -> int:
+    """Characters of the Inventory block of one import event (live reads; fixtures carry the size)."""
+    start = data.find("- - Inventory")
+    if start < 0:
+        return 0
+    nxt = data.find("\n- - ", start + 1)
+    return (nxt if nxt > 0 else len(data)) - start
 
 
-def _list(names: list[str]) -> str:
-    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+def shapes(loads: list[list]) -> tuple[list[tuple[str, int]], dict[int, set]]:
+    """Each load with warnings gets a shape: sizes within SIZE_RATIO of the next smaller size share one."""
+    warned = [(at, int(size)) for at, size in loads if int(size) > EMPTY_BLOCK]
+    shape_of, k, prev = {}, 0, None
+    for s in sorted({s for _a, s in warned}):
+        if prev is not None and s > prev * SIZE_RATIO:
+            k += 1
+        shape_of[s], prev = k, s
+    seq = [(at, shape_of[s]) for at, s in warned]
+    days: dict[int, set] = {}
+    for at, sh in seq:
+        days.setdefault(sh, set()).add(at[:10])
+    return seq, days
+
+
+def _days(a: str, b: str) -> int:
+    return (date.fromisoformat(b) - date.fromisoformat(a)).days
 
 
 def classify(fx: dict) -> dict:
-    brands = [dict(b) for b in fx.get("brands") or []]
-    for b in brands:
-        b["cover"] = (int(b["inv_rows"]) / int(b["products"])) if int(b["products"]) else 0.0
-    judged = [b for b in brands if int(b["products"]) >= MIN_PRODUCTS]
-    small = [b for b in brands if int(b["products"]) < MIN_PRODUCTS]
-    gone = [b for b in judged if b["cover"] <= GONE_MAX]
-    kept = [b for b in judged if b["cover"] >= OK_MIN]
     loads = sorted(fx.get("loads") or [])
-    per_day = Counter(ts[:10] for ts in loads)
-    multi = sorted(d for d, n in per_day.items() if n > 1)
-    return {"judged": judged, "small": small, "gone": gone, "kept": kept, "loads": loads, "multi": multi,
-            "days": len(per_day)}
+    seq, days = shapes(loads)
+    recurring = {sh for sh, d in days.items() if len(d) >= SHAPE_DAYS}
+    returns, seen, prev = [], [], None
+    for at, sh in seq:
+        if sh not in recurring:
+            continue
+        if prev is not None and sh != prev and sh in seen:
+            returns.append(at)
+        if sh not in seen:
+            seen.append(sh)
+        prev = sh
+    by_day: dict[str, set] = {}
+    for at, sh in seq:
+        if sh in recurring:
+            by_day.setdefault(at[:10], set()).add(sh)
+    same_day = sorted(d for d, s in by_day.items() if len(s) > 1)
+    last_day = loads[-1][0][:10] if loads else ""
+    alternating = len(recurring) >= 2 and len(returns) >= RETURNS_MIN
+    recent = bool(alternating and _days(returns[-1][:10], last_day) <= RECENT_DAYS)
+    colls = [dict(x) for x in fx.get("collections") or []]
+    for x in colls:
+        x["cover"] = int(x["with_inv"]) / int(x["products"]) if int(x["products"]) else 0.0
+    judged = [x for x in colls if int(x["products"]) >= MIN_PRODUCTS]
+    empty = [x for x in judged if x["cover"] <= EMPTY_MAX]
+    # The first load after the last load of any other recurring shape: from then on, one file shape only.
+    final = seq[-1][1] if seq else None
+    last_other = max((at for at, sh in seq if sh in recurring and sh != final), default=None)
+    after = next((at for at, _s in seq if last_other and at > last_other), None)
+    return {"loads": loads, "seq": seq, "returns": returns, "same_day": same_day, "alternating": alternating,
+            "recent": recent, "warned": len(seq), "judged": judged, "empty": empty, "after": after,
+            "last_other": last_other}
+
+
+def _name(x: dict) -> str:
+    return x.get("name") or x["code"]
 
 
 def evaluate(fx: dict) -> Result:
     c = classify(fx)
-    judged, small, gone, kept, loads, multi = c["judged"], c["small"], c["gone"], c["kept"], c["loads"], c["multi"]
+    loads, judged, empty, returns = c["loads"], c["judged"], c["empty"], c["returns"]
     T = lambda name: template(CONTRACT, name)  # noqa: E731
-    products = sum(int(b["products"]) for b in judged)
-    facts: dict = {"min": MIN_PRODUCTS, "window": WINDOW_DAYS, "n": len(judged), "total": len(judged) + len(small),
-                   "products": f"{products:,}",
-                   "first": loads[0][:10] if loads else "", "last": loads[-1][:16] if loads else "",
-                   "loads": len(loads), "multi": len(multi), "multi_days": (", ".join(multi[-10:]) + (f" and {len(multi) - 10} earlier" if len(multi) > 10 else "")) or "none",
-                   "days": c["days"], "ghosts": fx.get("last_load_ghosts", 0), "case": fx.get("case", "none named")}
+    products = sum(int(x["products"]) for x in judged)
+    covered = sum(int(x["with_inv"]) for x in judged)
+    facts: dict = {
+        "window": WINDOW_DAYS, "loads": len(loads), "warned": c["warned"], "returns": len(returns),
+        "first": loads[0][0][:10] if loads else "", "last": loads[-1][0][:16] if loads else "",
+        "colls": len(judged), "products": f"{products:,}", "covered": f"{covered:,}", "min": MIN_PRODUCTS,
+        "rows_total": f"{int(fx.get('inv_rows_total') or 0):,}",
+        "same_day": len(c["same_day"]), "same_days": ", ".join(c["same_day"][-8:]) or "none",
+        "last_return": returns[-1][:10] if returns else "", "case": fx.get("case", "none named"),
+        "not_in_file": fx.get("last_load_not_found", "")}
     F = lambda name: fill(T(name), facts)[0]  # noqa: E731
-    base = [f"brands judged {len(judged)} (of {len(judged) + len(small)}); inventory loads {len(loads)} on {c['days']} "
-            f"days; days with 2+ loads {len(multi)}; gone {len(gone)}; kept {len(kept)}"]
-    base += [f"{b['code']}: {b['inv_rows']} of {b['products']} products with inventory, {b['rows_with_qty']} with stock"
-             for b in judged]
+    base = [f"inventory loads {len(loads)}; with warnings {c['warned']}; returns {len(returns)}; alternating "
+            f"{c['alternating']}; recent {c['recent']}; collections judged {len(judged)}; empty {len(empty)}"]
+
+    rows = []
+    for x in sorted(judged, key=lambda x: (x["cover"], -int(x["products"])))[:SHOW_ROWS]:
+        facts["row"] = {"name": _name(x), "inv": f"{int(x['with_inv']):,}", "products": f"{int(x['products']):,}"}
+        rows.append(F("row"))
+    if len(judged) > SHOW_ROWS:
+        facts["more"] = {"n": len(judged) - SHOW_ROWS, "noun": plural(len(judged) - SHOW_ROWS, "collection", "collections")}
+        rows.append(F("more_rows"))
 
     def note(extra: list[str]) -> str:
-        facts["brands"] = {"list": "; ".join(f"{b['code']} {b['inv_rows']} of {b['products']} ({b['rows_with_qty']} with stock)"
-                                             for b in judged) or "none"}
-        facts["small"] = {"list": ", ".join(f"{b['code']} ({b['products']})" for b in small)}
-        lines = [T("note_mechanism"), F("note_loads"), F("note_brands")]
-        if small:
-            lines.append(F("note_small"))
-        if facts["ghosts"]:
-            lines.append(F("note_ghosts"))
-        if not any(b.get("name") for b in judged):
-            lines.append(T("note_codes"))
+        lines = [T("note_mechanism"), F("note_loads"), F("note_colls")]
+        if c["alternating"]:
+            lines.append(F("note_returns"))
+        if fx.get("last_load_not_found"):
+            lines.append(F("note_not_in_file"))
         lines += extra + [F("note_case"), T("note_not_checked")]
         return internal_note(CONTRACT, lines)
 
     if not loads:
-        answer = card2("not_checked", F("headline_no_loads"), happened=[F("happened_no_loads")], checked=F("checked_none"))
-        return Result(RULE_ID, VERSION, NOT_CHECKED, 0, len(judged), answer, base, [], note([]), "support")
-    if len(judged) < 2:
-        facts["one"] = {"count": len(judged), "names": _list([_name(b) for b in judged]) if judged else "none",
-                        "is": plural(len(judged), "brand has", "brands have")}
-        answer = card2("not_checked", T("headline_one_brand"), happened=[F("happened_one_brand")], checked=F("checked_none"))
-        return Result(RULE_ID, VERSION, NOT_CHECKED, 0, len(judged), answer, base, [], note([]), "support")
-
+        answer = card2("not_checked", F("headline_no_loads"), happened=[T("happened_no_loads")], checked=F("checked_none"))
+        return Result(RULE_ID, VERSION, NOT_CHECKED, 0, 0, answer, base, [], note([]), "support")
     checked = F("checked")
-    rows = []
-    for b in judged:
-        facts["row"] = {"name": _name(b), "rows": f"{int(b['inv_rows']):,}", "products": f"{int(b['products']):,}",
-                        "qty": f"{int(b['rows_with_qty']):,}"}
-        rows.append(F("row"))
 
-    if gone and kept:
-        g_products = sum(int(b["products"]) for b in gone)
-        facts["gone"] = {"names": _list([_name(b) for b in gone]), "products": f"{g_products:,}",
-                         "noun": plural(g_products, "product", "products"),
-                         "has": plural(len(gone), "has", "have")}
-        facts["kept"] = {"names": _list([_name(b) for b in kept])}
-        if multi:
-            line, q, steps = F("v3_line_two_files"), F("v3_q_two_files"), list(T("steps_two_files"))
-        else:
-            line, q, steps = F("v3_line_one_file"), F("v3_q_one_file"), list(T("steps_one_file"))
-        answer = card3("alert", F("v3_head"), line, q, found_title=T("found_title"), found=rows, self_serve=steps,
-                       checked=checked)
-        outcome, audience = ALERT, "client"
-        extra = [F("note_overwrite") if multi else F("note_left_out")]
-    elif gone and not kept and len(gone) == len(judged):
+    if c["recent"]:
+        g = sum(int(x["products"]) for x in empty)
+        facts["empty"] = {"n": len(empty), "products": f"{g:,}", "noun": plural(len(empty), "collection", "collections"),
+                          "show": plural(len(empty), "has", "have")}
+        line = F("v3_line_empty") if empty else F("v3_line_none_empty")
+        answer = card3("alert", F("v3_head"), line, T("v3_q"), found_title=T("found_title"), found=rows,
+                       self_serve=list(T("steps")), tail=[F("tail_same_day")] if c["same_day"] else None, checked=checked)
+        outcome, audience, extra = ALERT, "client", [T("note_alternating")]
+    elif judged and len(empty) == len(judged):
         answer = card2("alert", T("headline_empty"), happened=[F("happened_empty")], found=rows, checked=checked)
         outcome, audience, extra = ALERT, "support", [T("note_empty")]
+    elif c["alternating"]:
+        facts["since"] = c["after"][:10] if c["after"] else facts["last"][:10]
+        facts["until"] = c["last_other"][:10] if c["last_other"] else facts["last_return"]
+        answer = card2("nothing", T("headline_nothing"), happened=[F("happened_stopped")], found=rows, checked=checked)
+        outcome, audience, extra = NOTHING, "support", [F("note_stopped")]
+    elif c["warned"] == 0:
+        answer = card2("not_checked", T("headline_clean"), happened=[F("happened_clean")], found=rows, checked=checked)
+        outcome, audience, extra = NOT_CHECKED, "support", [T("note_clean")]
     else:
-        facts["all"] = {"names": _list([_name(b) for b in judged])}
-        happened = [F("happened_nothing"), F("happened_nothing_multi") if multi else F("happened_nothing_one")]
-        answer = card2("nothing", T("headline_nothing"), happened=happened, found=rows, checked=checked)
-        outcome, audience, extra = NOTHING, "support", []
+        facts["empty"] = {"n": len(empty)}
+        answer = card2("nothing", T("headline_nothing"), happened=[F("happened_one_shape")], found=rows, checked=checked)
+        outcome, audience, extra = NOTHING, "support", ([F("note_empty_colls")] if empty else [])
 
     hits = check_banned(answer, CONTRACT)
     if hits:
         raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
-    return Result(RULE_ID, VERSION, outcome, len(judged), len(judged), answer, base, [], note(extra), audience)
+    n_eval = c["warned"] if outcome != NOT_CHECKED else 0
+    return Result(RULE_ID, VERSION, outcome, n_eval, len(loads), answer, base, [], note(extra), audience)
