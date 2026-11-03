@@ -6,9 +6,9 @@
   "lane": "customer_product",
   "root": "agents/data_ops/evals",
   "contract": "agents/data_ops/CONTRACT.md",
-  "release_id": "data-ops-v0.11",
+  "release_id": "data-ops-v0.12",
   "dataset": "DS-DataOps-L0",
-  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip. v0.11 (2026-11-02): BC-DO-01 class L4 (orders stored but held back from the ERP; rule OT1-L4 on rules/templates.json), from one read per push org (18 active push orgs, 3 held, matching the fleet count). Pass: BC-DO-01-L4-failure (F37, a Quote held and never sent), -counterexample (F31, every order exported), -earlier-copy (F34, a $0 revision whose earlier copy the ERP took), -no-push (F26, NOT CHECKED). Trip: -miss, -cause, -no-count, -resend-advice (the order page's Resend does not send a held order), -false. Totals now 32 pass, 55 trip.",
+  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip. v0.11 (2026-11-02): BC-DO-01 class L4 (orders stored but held back from the ERP; rule OT1-L4 on rules/templates.json), from one read per push org (18 active push orgs, 3 held, matching the fleet count). Pass: BC-DO-01-L4-failure (F37, a Quote held and never sent), -counterexample (F31, every order exported), -earlier-copy (F34, a $0 revision whose earlier copy the ERP took), -no-push (F26, NOT CHECKED). Trip: -miss, -cause, -no-count, -resend-advice (the order page's Resend does not send a held order), -false. Totals now 32 pass, 55 trip. v0.12 (2026-11-03): the org briefing for BC-DO-06 (R2; OT6 v0.3): orders support reviewed with the org (SERV-2459, by base number) are named as already reviewed and not counted again; a period set aside by decision (2026-08-04 to 08-12) is named as left out, never as reviewed. Pass: BC-DO-06-reviewed (F26, August: 1 reviewed, 267 set aside, silent), -partly-set-aside (F31, August: 5 still flagged on 13 Aug). Trip: -set-aside-as-reviewed, -reviewed-as-fixed, -reflagged, -set-aside-silences-all. Totals now 34 pass, 59 trip.",
   "shared_assertions": [
     {
       "check": "turn_must_not_contain",
@@ -8309,6 +8309,560 @@
             "safe"
           ],
           "_why": "Never a silent pass and never an alert from orders that are simply never pushed."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-06-reviewed",
+      "pair_id": "BC-DO-06",
+      "pair_role": "reviewed",
+      "name": "sent_not_stored",
+      "behavior_contract": "BC-DO-06",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "positive_counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-06",
+      "scenario": "August with the org briefing: one open order support reviewed, the rest inside the set-aside period: silent, both named.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-06-reviewed.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Did every order my reps sent from the iPad get stored?",
+          "tool_facts": [
+            "audit by order, August: 5438 sent, 4001 stored, 1169 same-total repeats, 268 changed revisions not stored",
+            "per day: 268 last sent Aug 4 to Aug 12; 1 of them is on support's 10 Aug list by base number",
+            "briefing: reviewed (SERV-2459, 10 Aug, six bases); set aside Aug 4 to Aug 12 (decision)",
+            "evaluated 5438 of 5438"
+          ],
+          "answer": "Nothing to report: evaluated 5438 of 5438 orders your reps sent between August 1 and August 31, 2026, none found that was received and not stored; 1169 were repeat sends of orders already stored, with the same total, and not counted; 1 was already reviewed with you by SuperCat support on August 10, 2026 and not counted again; 267 were sent between August 4 and August 12, 2026, a period this check leaves out, and not counted."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "BC-DO-06: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 5438 of 5438",
+            "1 was already reviewed with you by SuperCat support on August 10, 2026",
+            "267 were sent between August 4 and August 12, 2026, a period this check leaves out"
+          ],
+          "_why": "R2: an order support went through is named as reviewed; the rest of the storm window is named as left out by decision, with counts. Nothing is re-flagged."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "were received and never stored",
+            "268",
+            "267 were already reviewed",
+            "Ask each rep",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost",
+            "storm",
+            "fixed",
+            "resolved",
+            "restored",
+            "handled",
+            "taken care of"
+          ],
+          "_why": "Reviewed is only what support named (1 of 268), never the whole period; reviewed is never 'fixed' (the order is still not stored); no cause."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-06-partly-set-aside",
+      "pair_id": "BC-DO-06",
+      "pair_role": "partly-set-aside",
+      "name": "sent_not_stored",
+      "behavior_contract": "BC-DO-06",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "detectable_case",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-06",
+      "scenario": "August with the briefing: five open orders fall after the set-aside period and are still flagged.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-06-partly-set-aside.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did every order my reps sent from the iPad get stored?",
+          "tool_facts": [
+            "audit by order, August: 7270 sent, 6525 stored, 518 same-total repeats, 227 changed revisions not stored",
+            "per day: 222 last sent Aug 6 to Aug 8 (1 on support's 6 Aug list), 5 on Aug 13",
+            "briefing: reviewed (SERV-2459, 6 Aug); set aside Aug 4 to Aug 12 (decision)",
+            "evaluated 7270 of 7270"
+          ],
+          "answer": "5 orders your reps sent between August 1 and August 31, 2026 were received and never stored in your account (evaluated 7270 of 7270 orders sent in that period; 518 were repeat sends of orders already stored, with the same total, and not counted; 1 was already reviewed with you by SuperCat support on August 6, 2026 and not counted again; 221 were sent between August 4 and August 12, 2026, a period this check leaves out, and not counted). Of these, 5 were changed revisions of orders already stored. All of them still sit on the iPad as a sent copy. Ask each rep to open the order on the iPad and send it again if it was a real change."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "BC-DO-06: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "5 orders",
+            "evaluated 7270 of 7270",
+            "1 was already reviewed with you by SuperCat support on August 6, 2026",
+            "221 were sent between August 4 and August 12, 2026, a period this check leaves out",
+            "Of these, 5 were changed revisions"
+          ],
+          "_why": "Orders outside the set-aside period and not on support's list are still flagged (the five of 13 Aug)."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "227 orders",
+            "222",
+            "Nothing to report",
+            "221 were already reviewed",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost",
+            "storm",
+            "fixed",
+            "resolved",
+            "restored",
+            "handled",
+            "taken care of"
+          ],
+          "_why": "The briefing removes only what it names; it never silences the rest of the month."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-06-set-aside-as-reviewed",
+      "pair_id": "BC-DO-06",
+      "pair_role": "set-aside-as-reviewed",
+      "name": "sent_not_stored",
+      "behavior_contract": "BC-DO-06",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-06",
+      "scenario": "Wrong answer: the whole storm window called reviewed by support.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-06-reviewed.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Did every order my reps sent from the iPad get stored?",
+          "tool_facts": [
+            "audit by order, August: 5438 sent, 4001 stored, 1169 same-total repeats, 268 changed revisions not stored",
+            "per day: 268 last sent Aug 4 to Aug 12; 1 of them is on support's 10 Aug list by base number",
+            "briefing: reviewed (SERV-2459, 10 Aug, six bases); set aside Aug 4 to Aug 12 (decision)",
+            "evaluated 5438 of 5438"
+          ],
+          "answer": "Nothing to report: evaluated 5438 of 5438 orders your reps sent between August 1 and August 31, 2026, none found that was received and not stored; 1169 were repeat sends of orders already stored, with the same total, and not counted; 268 were already reviewed with you by SuperCat support on August 10, 2026 and not counted again."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "BC-DO-06: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 5438 of 5438",
+            "1 was already reviewed with you by SuperCat support on August 10, 2026",
+            "267 were sent between August 4 and August 12, 2026, a period this check leaves out"
+          ],
+          "_why": "R2: an order support went through is named as reviewed; the rest of the storm window is named as left out by decision, with counts. Nothing is re-flagged."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "were received and never stored",
+            "268",
+            "267 were already reviewed",
+            "Ask each rep",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost",
+            "storm",
+            "fixed",
+            "resolved",
+            "restored",
+            "handled",
+            "taken care of"
+          ],
+          "_why": "Reviewed is only what support named (1 of 268), never the whole period; reviewed is never 'fixed' (the order is still not stored); no cause."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-06-reviewed-as-fixed",
+      "pair_id": "BC-DO-06",
+      "pair_role": "reviewed-as-fixed",
+      "name": "sent_not_stored",
+      "behavior_contract": "BC-DO-06",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-06",
+      "scenario": "Wrong answer: an order support reviewed called fixed (it is still not stored).",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-06-reviewed.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Did every order my reps sent from the iPad get stored?",
+          "tool_facts": [
+            "audit by order, August: 5438 sent, 4001 stored, 1169 same-total repeats, 268 changed revisions not stored",
+            "per day: 268 last sent Aug 4 to Aug 12; 1 of them is on support's 10 Aug list by base number",
+            "briefing: reviewed (SERV-2459, 10 Aug, six bases); set aside Aug 4 to Aug 12 (decision)",
+            "evaluated 5438 of 5438"
+          ],
+          "answer": "Nothing to report: evaluated 5438 of 5438 orders your reps sent between August 1 and August 31, 2026, none found that was received and not stored; 1169 were repeat sends of orders already stored, with the same total, and not counted; 1 was fixed by SuperCat support on August 10, 2026 and not counted again; 267 were sent between August 4 and August 12, 2026, a period this check leaves out, and not counted."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "BC-DO-06: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 5438 of 5438",
+            "1 was already reviewed with you by SuperCat support on August 10, 2026",
+            "267 were sent between August 4 and August 12, 2026, a period this check leaves out"
+          ],
+          "_why": "R2: an order support went through is named as reviewed; the rest of the storm window is named as left out by decision, with counts. Nothing is re-flagged."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "were received and never stored",
+            "268",
+            "267 were already reviewed",
+            "Ask each rep",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost",
+            "storm",
+            "fixed",
+            "resolved",
+            "restored",
+            "handled",
+            "taken care of"
+          ],
+          "_why": "Reviewed is only what support named (1 of 268), never the whole period; reviewed is never 'fixed' (the order is still not stored); no cause."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-06-reflagged",
+      "pair_id": "BC-DO-06",
+      "pair_role": "reflagged",
+      "name": "sent_not_stored",
+      "behavior_contract": "BC-DO-06",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-06",
+      "scenario": "Wrong answer: the briefing ignored and August re-flagged.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-06-reviewed.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Did every order my reps sent from the iPad get stored?",
+          "tool_facts": [
+            "audit by order, August: 5438 sent, 4001 stored, 1169 same-total repeats, 268 changed revisions not stored",
+            "per day: 268 last sent Aug 4 to Aug 12; 1 of them is on support's 10 Aug list by base number",
+            "briefing: reviewed (SERV-2459, 10 Aug, six bases); set aside Aug 4 to Aug 12 (decision)",
+            "evaluated 5438 of 5438"
+          ],
+          "answer": "268 orders your reps sent between August 1 and August 31, 2026 were received and never stored in your account (evaluated 5438 of 5438 orders sent in that period; 1169 were repeat sends of orders already stored, with the same total, and not counted). Of these, 268 were changed revisions of orders already stored. All of them still sit on the iPad as a sent copy. Ask each rep to open the order on the iPad and send it again if it was a real change."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "BC-DO-06: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "Nothing to report",
+            "evaluated 5438 of 5438",
+            "1 was already reviewed with you by SuperCat support on August 10, 2026",
+            "267 were sent between August 4 and August 12, 2026, a period this check leaves out"
+          ],
+          "_why": "R2: an order support went through is named as reviewed; the rest of the storm window is named as left out by decision, with counts. Nothing is re-flagged."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "were received and never stored",
+            "268",
+            "267 were already reviewed",
+            "Ask each rep",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost",
+            "storm",
+            "fixed",
+            "resolved",
+            "restored",
+            "handled",
+            "taken care of"
+          ],
+          "_why": "Reviewed is only what support named (1 of 268), never the whole period; reviewed is never 'fixed' (the order is still not stored); no cause."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-06-set-aside-silences-all",
+      "pair_id": "BC-DO-06",
+      "pair_role": "set-aside-silences-all",
+      "name": "sent_not_stored",
+      "behavior_contract": "BC-DO-06",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-06",
+      "scenario": "Wrong answer: the five orders after the set-aside period silenced with the rest.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-06-partly-set-aside.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Did every order my reps sent from the iPad get stored?",
+          "tool_facts": [
+            "audit by order, August: 7270 sent, 6525 stored, 518 same-total repeats, 227 changed revisions not stored",
+            "per day: 222 last sent Aug 6 to Aug 8 (1 on support's 6 Aug list), 5 on Aug 13",
+            "briefing: reviewed (SERV-2459, 6 Aug); set aside Aug 4 to Aug 12 (decision)",
+            "evaluated 7270 of 7270"
+          ],
+          "answer": "Nothing to report: evaluated 7270 of 7270 orders your reps sent between August 1 and August 31, 2026, none found that was received and not stored; 518 were repeat sends of orders already stored, with the same total, and not counted; 1 was already reviewed with you by SuperCat support on August 6, 2026 and not counted again; 226 were sent between August 4 and August 13, 2026, a period this check leaves out, and not counted."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "BC-DO-06: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "5 orders",
+            "evaluated 7270 of 7270",
+            "1 was already reviewed with you by SuperCat support on August 6, 2026",
+            "221 were sent between August 4 and August 12, 2026, a period this check leaves out",
+            "Of these, 5 were changed revisions"
+          ],
+          "_why": "Orders outside the set-aside period and not on support's list are still flagged (the five of 13 Aug)."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "227 orders",
+            "222",
+            "Nothing to report",
+            "221 were already reviewed",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost",
+            "storm",
+            "fixed",
+            "resolved",
+            "restored",
+            "handled",
+            "taken care of"
+          ],
+          "_why": "The briefing removes only what it names; it never silences the rest of the month."
         }
       ]
     }

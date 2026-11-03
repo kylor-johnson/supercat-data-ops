@@ -5,10 +5,10 @@
    "outcome": "useful_empty",
    "question": "Did every order my reps sent from the iPad get stored?",
    "tool_facts": [
-    "rule OT6 v0.2",
+    "rule OT6 v0.3",
     "evaluated 3194 of 3194",
     "open 0 (changed revisions 0, nothing stored 0); with a sent copy on the iPad 0; restorable from Order Recovery 0; repeats with the same total 0; stored 3194 of 3194 orders sent",
-    "facts used: ['repeats.clause', 'sent.orders', 'window.from', 'window.to']"
+    "facts used: ['repeats.clause', 'reviewed.clause', 'sent.orders', 'set_aside.clause', 'window.from', 'window.to']"
    ],
    "answer": "Nothing to report: evaluated 3194 of 3194 orders your reps sent between September 1 and November 2, 2026, none found that was received and not stored."
   }

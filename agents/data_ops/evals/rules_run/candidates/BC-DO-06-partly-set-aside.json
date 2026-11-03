@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Did every order my reps sent from the iPad get stored?",
+   "tool_facts": [
+    "rule OT6 v0.3",
+    "evaluated 7270 of 7270",
+    "open 5 (changed revisions 5, nothing stored 0); with a sent copy on the iPad 5; restorable from Order Recovery 0; repeats with the same total 518; stored 6525 of 7270 orders sent",
+    "briefing: already reviewed 1, in a set-aside period 221, counted 5",
+    "facts used: ['open.breakdown', 'open.count', 'open.draft_sentence', 'open.next_step', 'open.noun', 'open.verb', 'repeats.clause', 'reviewed.clause', 'sent.orders', 'set_aside.clause', 'window.from', 'window.to']"
+   ],
+   "answer": "5 orders your reps sent between August 1 and August 31, 2026 were received and never stored in your account (evaluated 7270 of 7270 orders sent in that period; 518 were repeat sends of orders already stored, with the same total, and not counted; 1 was already reviewed with you by SuperCat support on August 6, 2026 and not counted again; 221 were sent between August 4 and August 12, 2026, a period this check leaves out, and not counted). Of these, 5 were changed revisions of orders already stored. All of them still sit on the iPad as a sent copy. Ask each rep to open the order on the iPad and send it again if it was a real change."
+  }
+ ]
+}

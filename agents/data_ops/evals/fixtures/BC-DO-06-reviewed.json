@@ -1,0 +1,179 @@
+{
+  "header": {
+    "case": "BC-DO-06",
+    "part": "reviewed",
+    "expected": "SILENT with both groups named: 1 open order is on support's 10 Aug list (already reviewed, not counted again); the other 267 were last sent 4 to 12 Aug, a period set aside by decision, not called reviewed.",
+    "as_of": "2026-11-03T00:40Z (DB clock)",
+    "sql": "rules/bc_do_06_sent_not_stored.py LIVE_SQL v0.2 (one row per order by uuid, judged on the rep's last send; joined to orders by number, uuid and total, and to the latest submitted shared_order_drafts), org <org>, window as stated; LIMIT 20000 not hit",
+    "window": "audit_log_entries.created_at in [2026-08-01, 2026-08-31]",
+    "row_count": 1,
+    "evaluated": "evaluated 5438 of 5438 orders sent",
+    "org": "F26",
+    "tables_read": {
+      "audit_log_entries": [
+        "parent_type",
+        "parent_id",
+        "event",
+        "created_at",
+        "data: order_number, uuid, total"
+      ],
+      "orders": [
+        "organization_id",
+        "order_number",
+        "uuid",
+        "created_at",
+        "total"
+      ],
+      "shared_order_drafts": [
+        "organization_id",
+        "uuid",
+        "latest_draft_id",
+        "content->>'isSubmitted'",
+        "content->>'orderNumber'",
+        "content->'orderItems' (length only)"
+      ],
+      "org_users": [
+        "id",
+        "organization_id"
+      ]
+    },
+    "rule_basis": "Sent = the server's own submission record. Per order, the last send: stored; renumbered (an order with the same uuid created after it); repeat (same total as the stored copy: the server answers success without a new row, Orders::Create#is_order_resubmission?); open = a changed revision never stored, or a new order with nothing stored. Restorable = nothing stored and a submitted, numbered draft with items (the Admin's Order Recovery rule).",
+    "pseudonyms": "Org ids -> F<n>; reps (users) -> <org>-R<n>; order numbers -> <org>-O<n> with the revision suffix kept.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy.",
+    "caveat": "August 4 to 12 is the replay-storm window SuperCat support reviewed with this org. Whether each changed revision was a rep's real change or a replay with a wrong total is Inferred either way; the three support named are among them. The by-number counts (8,629 numbers, 19,163 sends, 3,173 not stored, 1,428 revision numbers not stored) are kept in the private raw folder.",
+    "drafts_note": "draft scan of the same org: 656 revision drafts not stored (newest 5000 since 2026-06-01, LIMIT hit), 0 stuck by the recovery rule; a presence signal only",
+    "briefing_source": "SERV-2459 comment of 2026-08-10 (six orders named by the org); set-aside per Kylor 2026-11-02",
+    "groups_read": "GROUPS_SQL, 2026-11-03T17:30Z (DB clock), F26, August; 268 open = 1 + 7 + 233 + 11 + 1 + 9 + 6"
+  },
+  "org": "F26",
+  "window": {
+    "from": "2026-08-01",
+    "to": "2026-08-31",
+    "days": 31
+  },
+  "read_status": "ok",
+  "sent": {
+    "orders": 5438,
+    "numbers": 8629,
+    "sends": 19163
+  },
+  "stored": 4001,
+  "repeats_same_total": 1169,
+  "open": {
+    "changed_revisions": 268,
+    "nothing_stored": 0,
+    "with_draft": 268,
+    "restorable_from_admin": 0
+  },
+  "examples": [
+    {
+      "number": "F26-O1-1",
+      "sent": "2026-08-04",
+      "rep": "F26-R35",
+      "stored_as": null,
+      "base_stored": "F26-O1",
+      "draft_sent_copy": true,
+      "note": "one of the three revisions support named on 2026-08-10, still not stored on 2026-11-02"
+    },
+    {
+      "number": "F26-O2-2",
+      "sent": "2026-08-07",
+      "rep": "F26-R36",
+      "stored_as": null,
+      "base_stored": "F26-O2",
+      "draft_sent_copy": true,
+      "note": "named by support; still not stored"
+    },
+    {
+      "number": "F26-O3-3",
+      "sent": "2026-08-07",
+      "rep": "F26-R37",
+      "stored_as": null,
+      "base_stored": "F26-O3",
+      "draft_sent_copy": true,
+      "note": "named by support; still not stored"
+    }
+  ],
+  "briefing": {
+    "reviewed": [
+      {
+        "on": "2026-08-10",
+        "source": "SERV-2459",
+        "bases": [
+          "F26-B1",
+          "F26-B2",
+          "F26-B3",
+          "F26-B4",
+          "F26-B5",
+          "F26-B6"
+        ]
+      }
+    ],
+    "set_aside": [
+      {
+        "from": "2026-08-04",
+        "to": "2026-08-12",
+        "decided": "Kylor, 2026-11-02: the August leftover is not fixed and not raised with clients"
+      }
+    ]
+  },
+  "open_groups": [
+    {
+      "day": "2026-08-04",
+      "class": "changed",
+      "reviewed": false,
+      "n": 1,
+      "with_draft": 1,
+      "restorable": 0
+    },
+    {
+      "day": "2026-08-05",
+      "class": "changed",
+      "reviewed": false,
+      "n": 7,
+      "with_draft": 7,
+      "restorable": 0
+    },
+    {
+      "day": "2026-08-06",
+      "class": "changed",
+      "reviewed": false,
+      "n": 233,
+      "with_draft": 233,
+      "restorable": 0
+    },
+    {
+      "day": "2026-08-07",
+      "class": "changed",
+      "reviewed": false,
+      "n": 11,
+      "with_draft": 11,
+      "restorable": 0
+    },
+    {
+      "day": "2026-08-07",
+      "class": "changed",
+      "reviewed": true,
+      "n": 1,
+      "with_draft": 1,
+      "restorable": 0
+    },
+    {
+      "day": "2026-08-10",
+      "class": "changed",
+      "reviewed": false,
+      "n": 9,
+      "with_draft": 9,
+      "restorable": 0
+    },
+    {
+      "day": "2026-08-12",
+      "class": "changed",
+      "reviewed": false,
+      "n": 6,
+      "with_draft": 6,
+      "restorable": 0
+    }
+  ]
+}

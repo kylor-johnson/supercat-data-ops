@@ -271,8 +271,10 @@ renumbered or a repeat.
 **Golden cases.** BC-DO-06-failure (F26, August 2026, 268 by order), -counterexample (F26, September to
 November: silent), -renumbered (F31: silent), -open-new (F29: four new orders, all restorable),
 -repeats (F34: nine same-total repeats, silent), -partly-restorable (F24); trip: miss, false,
-renumbered-as-lost, repeats-as-lost, cause, no-count, drafts-as-sent. **Missing:** a refused submission
-the rep was told about; a swallowed revision in a clean window; the reviewed-period split.
+renumbered-as-lost, repeats-as-lost, cause, no-count, drafts-as-sent. Reviewed-period split (OT6 v0.3,
+golden set v0.12): -reviewed (F26 August: 1 reviewed, 267 set aside, silent), -partly-set-aside (F31 August:
+5 still flagged); trip: set-aside-as-reviewed, reviewed-as-fixed, reflagged, set-aside-silences-all.
+**Missing:** a refused submission the rep was told about; a swallowed revision in a clean window.
 
 **Hard failures.** Drafts or order numbers counted as orders sent (R1; R5). A renumbered revision or a same-total repeat called never stored (R1).
 A cause (R5). A storm-era count re-flagged after the admin reviewed it (R2). Any write (R6).

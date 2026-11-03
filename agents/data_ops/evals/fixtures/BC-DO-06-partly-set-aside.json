@@ -1,0 +1,100 @@
+{
+  "header": {
+    "case": "BC-DO-06",
+    "part": "partly-set-aside",
+    "org": "F31",
+    "expected": "ALERT, 5: changed revisions last sent 13 Aug, after the set-aside period and not on support's list; 1 already reviewed (6 Aug list); 221 in the set-aside period.",
+    "as_of": "2026-11-03T17:30Z (DB clock)",
+    "sql": "rules/bc_do_06_sent_not_stored.py LIVE_SQL v0.2 (totals, 2026-11-03T00:40Z) and GROUPS_SQL v0.3 (per day), org <org>, August; LIMIT not hit",
+    "window": "audit_log_entries.created_at in [2026-08-01, 2026-09-01)",
+    "evaluated": "evaluated 7270 of 7270 orders sent",
+    "briefing_source": "SERV-2459 comment of 2026-08-06 (the family's 18 orders); set-aside per Kylor 2026-11-02",
+    "groups_read": "227 open = 95 + 1 + 12 + 114 + 5",
+    "pseudonyms": "Org ids -> F<n>; base numbers -> <org>-B<n>.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw rows are kept privately, outside data_ops/."
+  },
+  "org": "F31",
+  "window": {
+    "from": "2026-08-01",
+    "to": "2026-08-31",
+    "days": 31
+  },
+  "read_status": "ok",
+  "sent": {
+    "orders": 7270
+  },
+  "stored": 6525,
+  "repeats_same_total": 518,
+  "open": {
+    "changed_revisions": 227,
+    "nothing_stored": 0,
+    "with_draft": 227,
+    "restorable_from_admin": 0
+  },
+  "briefing": {
+    "reviewed": [
+      {
+        "on": "2026-08-06",
+        "source": "SERV-2459",
+        "bases": [
+          "F31-B1",
+          "F31-B2",
+          "F31-B3",
+          "F31-B4",
+          "F31-B5",
+          "F31-B6"
+        ]
+      }
+    ],
+    "set_aside": [
+      {
+        "from": "2026-08-04",
+        "to": "2026-08-12",
+        "decided": "Kylor, 2026-11-02: the August leftover is not fixed and not raised with clients"
+      }
+    ]
+  },
+  "open_groups": [
+    {
+      "day": "2026-08-06",
+      "class": "changed",
+      "reviewed": false,
+      "n": 95,
+      "with_draft": 95,
+      "restorable": 0
+    },
+    {
+      "day": "2026-08-06",
+      "class": "changed",
+      "reviewed": true,
+      "n": 1,
+      "with_draft": 1,
+      "restorable": 0
+    },
+    {
+      "day": "2026-08-07",
+      "class": "changed",
+      "reviewed": false,
+      "n": 12,
+      "with_draft": 12,
+      "restorable": 0
+    },
+    {
+      "day": "2026-08-08",
+      "class": "changed",
+      "reviewed": false,
+      "n": 114,
+      "with_draft": 114,
+      "restorable": 0
+    },
+    {
+      "day": "2026-08-13",
+      "class": "changed",
+      "reviewed": false,
+      "n": 5,
+      "with_draft": 5,
+      "restorable": 0
+    }
+  ]
+}

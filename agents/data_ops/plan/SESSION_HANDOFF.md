@@ -158,7 +158,19 @@ not travel; what matters from them is copied here.
   - **Queries this session:** 28, all SELECT, under 30 s, LIMIT and window, one org each: 2 F29 checks (one
     failed on a column name), 1 push-org list (organizations only), 18 L4 counts, 3 same-uuid, 2 same-base-number,
     2 order types.
-- **Next, in order** (`plan/ORDER_TRUTH.md` §6, after 2026-11-02 evening): F29 restored (record it); (b) the
+- **2026-11-03, stage item 3 done: the reviewed-period input (R2), OT6 v0.3** (templates v0.4,
+  `evals/extract/reviewed_build.py`, golden set v0.12 PASS 93/93, rules 23/23). SERV-2459 shows support reviewed
+  the **orders each org named**, not a period: 1 of 268 open at F26 and 1 of 227 at F31 are on those lists. So the
+  briefing has two kinds: reviewed orders (from the tickets, by base number: "already reviewed with you", never
+  "fixed") and a period set aside by Kylor's call (4 to 12 Aug: "a period this check leaves out", never
+  "reviewed"). F26 August is now silent with both named; F31 August still flags 5 orders last sent 13 Aug,
+  outside the window (widen the set-aside if Kylor wants all of August left out). Real briefing:
+  private `briefing/reviewed.json` (8 ticket orgs). 2 reads (per-day groups, F26 and F31). Also found: 266 of
+  268 and 209 of 227 open August orders are revisions of orders more than 30 days older (Inferred: replays).
+- **Next, in order** (after 2026-11-03): F29 restored (record it); (c) direct by-order OT6 reads on the nine
+  derived orgs; (d) a NOT CHECKED case for BC-DO-07; then connector health (BC-DO-09, cases first). Support
+  reality themes: see the entry below once written.
+- **Earlier next** (`plan/ORDER_TRUTH.md` §6, after 2026-11-02 evening): F29 restored (record it); (b) the
   reviewed-period input (R2); (c) direct by-order OT6 reads on the nine derived orgs; (d) a NOT CHECKED case for
   BC-DO-07; then connector health (BC-DO-09, cases first). L4 is done.
 - **Earlier "next", kept for the record** (`plan/ORDER_TRUTH.md` §6, after 2026-11-03). Steps 1 to 3 of the fresh-agent prompt
@@ -185,7 +197,7 @@ not travel; what matters from them is copied here.
   Specs: `plan/SPEC_FILE_LANDING.md`, `plan/SPEC_A1_RESEND.md`.
 - **Rules:** A1 v0.2, A2 v0.2, A3 v0.1 and RV1 v0.1 (renamed from R1, which clashed with ADR 006). Meaning lines and Kylor's five decisions are in
   `rules/RULES.md`.
-- **Tests:** golden set v0.11 passes 87/87, and the rule output passes 21/21 (`evals/RESULT_v0.11.md`).
+- **Tests:** golden set v0.12 passes 93/93, and the rule output passes 23/23 (`evals/RESULT_v0.12.md`).
 - **Live run:** two active orgs, L1 and L2 (`evals/LIVE_RUN_2026-10-27.md`).
 - **GitHub:** `main` and `l1-rules` are at the same commit. Work on `main`. The release record
   `releases/data-ops-v0.yaml` still pins v0.5 on purpose.
@@ -212,8 +224,8 @@ git clone https://github.com/kylor-johnson/supercat-data-ops ~/repos/supercat-da
 git clone https://github.com/SuperCatSolutionsLLC/agent-factory ~/scratch/dataops/agent-factory    # read-only
 git clone https://github.com/SuperCatSolutionsLLC/supercat_server ~/scratch/dataops/supercat_server  # read-only
 cd ~/repos/supercat-data-ops
-python3 -I agents/data_ops/rules/run_rules.py     # expect PASS (21/21), exit 0
-python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json   # expect PASS (87/87)
+python3 -I agents/data_ops/rules/run_rules.py     # expect PASS (23/23), exit 0
+python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json   # expect PASS (93/93)
 ```
 
 - **Private folder.** `~/scratch/dataops/private/` holds the real org key, the raw rows and the

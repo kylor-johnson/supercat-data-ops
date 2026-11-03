@@ -28,7 +28,7 @@ RUN = "live_2026-11-02"
 PRIVATE = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser()
 RAW = PRIVATE / RUN
 RUNS = PRIVATE.parent / "runs"
-RELEASE = "data-ops-v0.11"
+RELEASE = "data-ops-v0.12"
 # Pseudonym key is private (fixture_orgs.md); only the codes appear here.
 PSEUDONYMS = {164: "F26", 69: "F31", 87: "F37", 76: "F24", 107: "F27", 287: "F28", 90: "F29", 248: "F30", 161: "F33", 22: "F34", 55: "F38", 88: "F39"}
 # The push orgs read for L4 that are not ticket orgs (BC-DO-01 L4 runs only).
@@ -105,8 +105,18 @@ def main() -> int:
                      ["LIMIT not hit", "drafts used as presence only", "by-order counts derived from the by-number read plus row-level detail"]))
     # BC-DO-06, August, direct by-order reads at F26 and F31 (the storm month; support reviewed Aug 4-12 with these orgs)
     aug = {"from": "2026-08-01", "to": "2026-08-31", "days": 31}
-    runs.append((r6, "BC-DO-06", 164, audit_input(164, aug, {"orders": 5438, "stored": 4001, "repeats": 1169, "changed": 268, "with_draft": 268}), {"window": aug, "as_of": "2026-11-03T00:40Z"}, ["reviewed window Aug 4-12 not split per item"]))
-    runs.append((r6, "BC-DO-06", 69, audit_input(69, aug, {"orders": 7270, "stored": 6525, "repeats": 518, "changed": 227, "with_draft": 227}), {"window": aug, "as_of": "2026-11-03T00:40Z"}, ["reviewed window Aug 4-12 not split per item"]))
+    # With the org briefing (R2, OT6 v0.3): private briefing/reviewed.json and the per-day groups read 2026-11-03.
+    brief = json.loads((PRIVATE.parent / "briefing" / "reviewed.json").read_text(encoding="utf-8"))
+    groups = load("groups_aug_2026-11-03")
+    for org_id, counts in ((164, {"orders": 5438, "stored": 4001, "repeats": 1169, "changed": 268, "with_draft": 268}),
+                           (69, {"orders": 7270, "stored": 6525, "repeats": 518, "changed": 227, "with_draft": 227})):
+        fx = audit_input(org_id, aug, counts)
+        org_brief = brief["orgs"].get(str(org_id), {})
+        fx["briefing"] = {"reviewed": org_brief.get("reviewed", []), "set_aside": brief["default_set_aside"]}
+        fx["open_groups"] = [{"day": d, "class": "changed", "reviewed": r, "n": n, "with_draft": n, "restorable": 0}
+                             for d, n, r in groups[str(org_id)]]
+        runs.append((r6, "BC-DO-06", org_id, fx, {"window": aug, "as_of": "2026-11-03T17:30Z", "briefing": "private briefing/reviewed.json"},
+                     ["reviewed matched by base number", "set-aside period by decision, not a review"]))
 
     # BC-DO-01 L4, every active push org, 13 Aug to 2 Nov (one read per org; held rows from per-order reads)
     l4 = load("l4_push_orgs")

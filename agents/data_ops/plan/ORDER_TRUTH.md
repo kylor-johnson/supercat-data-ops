@@ -189,4 +189,10 @@ Corrections to §1 to §3, read-only, one org per query, plus the one approved f
    (verified). From 20260818 the iPad marks an unconfirmed order with a status text after an hour; nothing
    resends.
 8. **Jira:** SERV-2459 and SERV-2466 are still To Do; not part of the 26 Oct bulk close.
+9a. **What support reviewed is orders, not a period** (SERV-2459, read 3 Nov). Support went through the orders each
+   org named (F26: six, F31 family: 18, F34: nine, F30 and F27: one each). Of August's open orders, 1 of 268 at
+   F26 and 1 of 227 at F31 match those lists by base number. All 268 at F26 and 222 at F31 were last sent 4 to 12
+   Aug; 5 at F31 on 13 Aug. 266 of 268 and 209 of 227 are revisions of an order more than 30 days older than the
+   send (the shape the replay guard was built for; what each was is Inferred). The reviewed-period input names the
+   reviewed ones as reviewed and the rest of the storm window as set aside by decision (OT6 v0.3).
 9. **The audit log has no date index.** Three reads timed out at 30 s. L3 fleet-wide is NOT CHECKED.
