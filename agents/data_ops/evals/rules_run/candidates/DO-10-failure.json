@@ -8,7 +8,8 @@
     "rule A3 v0.1",
     "evaluated 24 of 24"
    ],
-   "answer": "Order email is on for iPad orders, but no recipient is set on your account, its backup, or any of your 22 user groups, and 994 orders were submitted in the last 180 days, the latest on October 26, 2026 (evaluated 24 of 24 recipient settings)."
+   "answer": "Order email is on for iPad orders, but no recipient is set on your account, its backup, or any of your 22 user groups, and 994 orders were submitted in the last 180 days, the latest on October 26, 2026 (evaluated 24 of 24 recipient settings).",
+   "audience": "client"
   }
  ]
 }

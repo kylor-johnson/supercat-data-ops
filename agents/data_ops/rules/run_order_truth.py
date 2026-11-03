@@ -51,6 +51,7 @@ def load_v2(name: str) -> dict:
 
 
 NAMES = load_v2("card_v2_names")
+SKIP = load_v2("l4_skip")
 REP_NAMES = load_v2("card_v2_reps")
 TICKETS = json.loads((PRIVATE.parent / "briefing" / "tickets.json").read_text(encoding="utf-8")) \
     if (PRIVATE.parent / "briefing" / "tickets.json").exists() else {}
@@ -99,7 +100,8 @@ def l4_input(org_id: int, counts: dict, rows: list[dict]) -> dict:
                      "rep_name": v2.get("rep") if v2.get("number") == r["n"] else None,
                      "customer": v2.get("customer") if v2.get("number") == r["n"] else None})
     return {"org": code, "window": {"from": "2026-08-13", "to": "2026-11-02", "days": 81}, "read_status": "ok",
-            "export": {"push": True}, "orders": {"submitted": counts["submitted"], "exported": counts["exported"]},
+            "export": {"push": True, **({"skip_nonconfirmed": SKIP[str(org_id)]} if str(org_id) in SKIP else {})},
+            "orders": {"submitted": counts["submitted"], "exported": counts["exported"]},
             "held": held}
 
 

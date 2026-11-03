@@ -32,7 +32,8 @@
     "as_of": "2026-11-03T01:00Z (DB clock)",
     "sql": "rules/bc_do_01_l4_held.py LIVE_SQL v0.1 (orders, submitted, active, not deleted, submit_date in the window; held = stored, not marked for export and not exported; push org only), one org per query, LIMIT 20 held rows not hit",
     "window": "orders.submit_date in [2026-08-13, 2026-11-02]",
-    "card_v2": "2026-11-03: rep and customer added from the orders row (rep_first_name, rep_last_name, bill_to_company_name), one read; neutral stand-ins. The ERP took 749 of 750 Quotes in the window (types), so a Quote is a type it takes."
+    "card_v2": "2026-11-03: rep and customer added from the orders row (rep_first_name, rep_last_name, bill_to_company_name), one read; neutral stand-ins. The ERP took 749 of 750 Quotes in the window (types), so a Quote is a type it takes.",
+    "skip_nonconfirmed": "Read 2026-11-03 (organizations.skip_nonconfirmed_orders): false. Quotes sent since 13 Aug: 749 of 750; at F38 646 of 647, also false."
   },
   "org": "F37",
   "window": {
@@ -42,7 +43,8 @@
   },
   "read_status": "ok",
   "export": {
-    "push": true
+    "push": true,
+    "skip_nonconfirmed": false
   },
   "orders": {
     "submitted": 3018,

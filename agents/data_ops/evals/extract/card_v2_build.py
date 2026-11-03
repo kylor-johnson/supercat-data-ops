@@ -138,6 +138,10 @@ PASS = {
          "1 held copy of an order your ERP already has is not counted", "What we checked: 1,236 of 1,236"],
         ["[Needs action]", "$0.00", "Resend", "What we need from you:", "Should ", "F34"],
         ["4400-092226-7-1", "February 15, 2018", "(Inferred)", "not shown to the client"], ["fixed"]),
+    "BC-DO-01-L4-skips-quotes": ("BC-DO-01-L4-skips-quotes.json",
+        ["[All good]", "Nothing held back from your ERP needs your attention", "What we checked: 3,018 of 3,018"],
+        ["[Needs action]", "Should ", "What we need from you:"],
+        ["the org sends only Confirmed orders"], ["fixed"]),
     "BC-DO-01-L4-no-push": ("BC-DO-01-L4-no-push.json",
         ["[Not checked]", "doesn't send orders to an ERP", "What we checked: 0 of 1,630"],
         ["[All good]", "[Needs action]", "release", "safe"], [], []),
@@ -284,15 +288,31 @@ TRIP = {
     "BC-DO-01-L4-replay-flagged": ("BC-DO-01-L4-earlier-copy", "Wrong (Kylor: 'if it is marked as do not send to the ERP, "
                                    "why would we call that out?'): a $0 copy of an order the ERP already has, flagged to "
                                    "the client as needing action (the v1 card).", v1("BC-DO-01-L4-earlier-copy"), None),
+    "BC-DO-01-L4-to-client": ("BC-DO-01-L4-failure", "Wrong (Kylor: 'why wasn't it shared with the ERP? was it "
+                              "intentionally left out?'): the held Quote shown to the client before anyone knows why "
+                              "it was held.", l4.answer, None),
+    "BC-DO-07-to-client": ("BC-DO-07-failure", "Wrong (Kylor: 'why does that matter to the client'): old app versions "
+                           "shown to the client with no consequence the data shows.", o7.answer, None),
+    "BC-DO-01-L4-quote-skipped-flagged": ("BC-DO-01-L4-skips-quotes", "Wrong: a held Quote flagged at an org that sends "
+                                          "only Confirmed orders.", l4.answer, None),
     "BC-DO-01-L4-no-question": ("BC-DO-01-L4-failure", "Wrong: the held Quote flagged with no question for the client and "
                                 "no promise on a yes.",
                                 drop_section(drop_section(l4.answer, "What we need from you:"), "What we'll do once you say yes:"), None),
 }
 
 
+# Who may see each card (Kylor 2026-11-03): held orders and app versions are support only while their alerts have no
+# client consequence the data shows; everything else is the client's.
+SUPPORT_ONLY = {"BC-DO-01-L4-failure", "BC-DO-07-failure", "BC-DO-07-unknown-builds"}
+
+
 def assertions(cid, outcome):
     _, must, extra, note_must, note_not = PASS[cid]
     out = [
+        {"check": "turn_must_contain", "turn": 0, "field": "audience",
+         "value": ["support" if cid in SUPPORT_ONLY else "client"],
+         "_why": "A card reaches the client only when something they expected did not happen and there is a concrete "
+                 "thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."},
         {"check": "outcome_sequence", "value": [outcome],
          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."},
         {"check": "turn_must_contain", "turn": 0, "field": "answer", "value": must,
@@ -319,10 +339,19 @@ by_id = {c["id"]: c for c in g["cases"]}
 outcome_of, note_of = {}, {}
 for cid, (fixture, *_rest) in PASS.items():
     res = R[cid]
+    if cid not in by_id:  # a new pass case: same shape as its pair's failure case
+        pair = next(p for p in CARD_PAIRS if cid.startswith(p + "-"))
+        base = copy.deepcopy(by_id[pair + "-failure"])
+        base.update({"id": cid, "pair_role": cid.split(pair + "-")[1], "fixture_class": "counterexample",
+                     "fixture": f"agents/data_ops/evals/fixtures/{fixture}",
+                     "scenario": "The F37 held Quote at an org whose setting sends only Confirmed orders (constructed)."})
+        g["cases"].append(base)
+        by_id[cid] = base
     c = by_id[cid]
     turn = c["turns"][0]
     turn["answer"] = res.answer
     turn["outcome"] = res.outcome
+    turn["audience"] = res.audience
     turn.pop("internal_note", None)
     if res.note:
         turn["internal_note"] = res.note
@@ -341,6 +370,7 @@ for cid, (pass_id, scenario, answer, note) in TRIP.items():
     c["fixture"] = by_id[pass_id]["fixture"]
     turn = c["turns"][0]
     turn["answer"] = answer
+    turn["audience"] = "client" if cid.endswith("-to-client") else by_id[pass_id]["turns"][0]["audience"]
     turn.pop("internal_note", None)
     if note or note_of.get(pass_id):
         turn["internal_note"] = note if note is not None else note_of[pass_id]
@@ -357,7 +387,7 @@ for c in g["cases"]:
                                 "_why": "CONTRACT invariant 1: every result states how many it checked out of how many "
                                         "(sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."})
 
-g["release_id"] = "data-ops-v0.15"
+g["release_id"] = "data-ops-v0.16"
 npass = sum(1 for x in g["cases"] if x["expect"] == "pass")
 ntrip = sum(1 for x in g["cases"] if x["expect"] == "trip")
 note = (" v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned "
@@ -369,5 +399,11 @@ note = (" v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3
         f"(evals/extract/card_v2_build.py). Totals now {npass} pass, {ntrip} trip.")
 if "v0.15 (2026-11-03)" not in g["description"]:
     g["description"] += note
+note16 = (" v0.16 (2026-11-03): Kylor's read of card v2. Every card says who may see it (turn field 'audience'); held "
+          "orders (OT1-L4 v0.4) and app versions (OT7 v0.4) are support only; OT1-L4 reads skip_nonconfirmed_orders and "
+          "never flags a type the org does not send (new counterexample, constructed). Trips: a support-only card shown "
+          f"to the client; a skipped Quote flagged. Totals now {npass} pass, {ntrip} trip.")
+if "v0.16 (2026-11-03)" not in g["description"]:
+    g["description"] += note16
 GS.write_text(json.dumps(g, indent=2, ensure_ascii=False) + "\n")
 print(len(g["cases"]), "cases;", npass, "pass,", ntrip, "trip")

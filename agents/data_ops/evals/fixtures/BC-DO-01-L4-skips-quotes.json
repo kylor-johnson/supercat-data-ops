@@ -1,0 +1,79 @@
+{
+  "header": {
+    "case": "BC-DO-01-L4",
+    "tables_read": {
+      "organizations": [
+        "id",
+        "export_type (push or not only; the value is never copied)"
+      ],
+      "orders": [
+        "organization_id",
+        "order_number",
+        "uuid",
+        "order_type",
+        "submit_date",
+        "created_at",
+        "total",
+        "to_export",
+        "is_exported",
+        "is_submitted",
+        "order_state",
+        "is_marked_deleted"
+      ]
+    },
+    "rule_basis": "In a push org to_export is set true at creation and false only by Orders::Create#hold_from_export (supercat_server 1ee67b8); the hold reason goes to Rollbar only, never to the order. The order page's Resend does not send a held order (OrderExporting.export_order? requires to_export).",
+    "pseudonyms": "Org ids -> F<n>; order numbers -> <org>-O<n> with the revision suffix kept.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Raw rows are kept privately, outside data_ops/ (private raw/live_2026-11-02/l4_push_orgs.json).",
+    "part": "skips-quotes",
+    "org": "F37",
+    "expected": "SILENT: the same held Quote, at an org whose setting sends only Confirmed orders; nothing to flag.",
+    "evaluated": "evaluated 3018 of 3018 orders submitted",
+    "as_of": "2026-11-03T01:00Z (DB clock)",
+    "sql": "rules/bc_do_01_l4_held.py LIVE_SQL v0.1 (orders, submitted, active, not deleted, submit_date in the window; held = stored, not marked for export and not exported; push org only), one org per query, LIMIT 20 held rows not hit",
+    "window": "orders.submit_date in [2026-08-13, 2026-11-02]",
+    "card_v2": "2026-11-03: rep and customer added from the orders row (rep_first_name, rep_last_name, bill_to_company_name), one read; neutral stand-ins. The ERP took 749 of 750 Quotes in the window (types), so a Quote is a type it takes.",
+    "skip_nonconfirmed": "Read 2026-11-03 (organizations.skip_nonconfirmed_orders): false. Quotes sent since 13 Aug: 749 of 750; at F38 646 of 647, also false.",
+    "constructed": "Constructed from the F37 read with organizations.skip_nonconfirmed_orders set true. No push org with the setting on has been read yet; replace with a real read when one is."
+  },
+  "org": "F37",
+  "window": {
+    "from": "2026-08-13",
+    "to": "2026-11-02",
+    "days": 81
+  },
+  "read_status": "ok",
+  "export": {
+    "push": true,
+    "skip_nonconfirmed": true
+  },
+  "orders": {
+    "submitted": 3018,
+    "exported": 3017
+  },
+  "types": {
+    "Confirmed": {
+      "submitted": 2268,
+      "exported": 2268
+    },
+    "Quote": {
+      "submitted": 750,
+      "exported": 749
+    }
+  },
+  "held": [
+    {
+      "number": "7300-081326-1",
+      "submitted": "2026-08-13T15:38:47",
+      "stored": "2026-08-14T21:49:59",
+      "total": 10029.0,
+      "type": "Quote",
+      "same_uuid_copies": 0,
+      "same_base_number_copies": 0,
+      "earlier_copy_sent": null,
+      "rep_name": "Sam Ortiz",
+      "customer": "Willow Creek Homes",
+      "has_customer_number": true
+    }
+  ]
+}

@@ -6,9 +6,9 @@
   "lane": "customer_product",
   "root": "agents/data_ops/evals",
   "contract": "agents/data_ops/CONTRACT.md",
-  "release_id": "data-ops-v0.15",
+  "release_id": "data-ops-v0.16",
   "dataset": "DS-DataOps-L0",
-  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip. v0.11 (2026-11-02): BC-DO-01 class L4 (orders stored but held back from the ERP; rule OT1-L4 on rules/templates.json), from one read per push org (18 active push orgs, 3 held, matching the fleet count). Pass: BC-DO-01-L4-failure (F37, a Quote held and never sent), -counterexample (F31, every order exported), -earlier-copy (F34, a $0 revision whose earlier copy the ERP took), -no-push (F26, NOT CHECKED). Trip: -miss, -cause, -no-count, -resend-advice (the order page's Resend does not send a held order), -false. Totals now 32 pass, 55 trip. v0.12 (2026-11-03): the org briefing for BC-DO-06 (R2; OT6 v0.3): orders support reviewed with the org (SERV-2459, by base number) are named as already reviewed and not counted again; a period set aside by decision (2026-08-04 to 08-12) is named as left out, never as reviewed. Pass: BC-DO-06-reviewed (F26, August: 1 reviewed, 267 set aside, silent), -partly-set-aside (F31, August: 5 still flagged on 13 Aug). Trip: -set-aside-as-reviewed, -reviewed-as-fixed, -reflagged, -set-aside-silences-all. Totals now 34 pass, 59 trip. v0.13 (2026-11-03): BC-DO-06-open-new, -repeats, -repeats-as-lost and -partly-restorable take their denominators from direct by-order reads (115, 995, 437) instead of the v0.10 derivation (116, 1110, 448). Findings unchanged. No new cases. v0.14 (2026-11-03): the order-truth checks (BC-DO-06 OT6 v0.4, BC-DO-07 OT7 v0.2, BC-DO-01 L4 OT1-L4 v0.2) answer with an admin card: status and headline, what happened, how to fix it as steps, the orders, everything else, and 'What we checked: N of M' (Kylor's read of the v0.3 output). Every order-truth case rebuilt on the card (evals/extract/card_build.py); new trip BC-DO-06-jargon (the v0.3 sentence). The shared 'evaluated N of M' token check moved into each case. Totals now 34 pass, 60 trip. v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned claims v0.2). Cards name the rep, customer, order number and type from the iPad's own copy or the orders row; own SuperCat's failure; split what the client decides (one yes/no question per order), what they can do now and what SuperCat does on a yes; keep test orders and repeat-looking holds off the client's list; and carry a note for support in the turn's internal_note field. Kylor's complaints are trips: the v1 cards, no rep name, no question, owners blurred, not owned, tests as real, a repeat hold flagged, the note in the card, a ticket over-claimed (evals/extract/card_v2_build.py). Totals now 34 pass, 73 trip.",
+  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip. v0.11 (2026-11-02): BC-DO-01 class L4 (orders stored but held back from the ERP; rule OT1-L4 on rules/templates.json), from one read per push org (18 active push orgs, 3 held, matching the fleet count). Pass: BC-DO-01-L4-failure (F37, a Quote held and never sent), -counterexample (F31, every order exported), -earlier-copy (F34, a $0 revision whose earlier copy the ERP took), -no-push (F26, NOT CHECKED). Trip: -miss, -cause, -no-count, -resend-advice (the order page's Resend does not send a held order), -false. Totals now 32 pass, 55 trip. v0.12 (2026-11-03): the org briefing for BC-DO-06 (R2; OT6 v0.3): orders support reviewed with the org (SERV-2459, by base number) are named as already reviewed and not counted again; a period set aside by decision (2026-08-04 to 08-12) is named as left out, never as reviewed. Pass: BC-DO-06-reviewed (F26, August: 1 reviewed, 267 set aside, silent), -partly-set-aside (F31, August: 5 still flagged on 13 Aug). Trip: -set-aside-as-reviewed, -reviewed-as-fixed, -reflagged, -set-aside-silences-all. Totals now 34 pass, 59 trip. v0.13 (2026-11-03): BC-DO-06-open-new, -repeats, -repeats-as-lost and -partly-restorable take their denominators from direct by-order reads (115, 995, 437) instead of the v0.10 derivation (116, 1110, 448). Findings unchanged. No new cases. v0.14 (2026-11-03): the order-truth checks (BC-DO-06 OT6 v0.4, BC-DO-07 OT7 v0.2, BC-DO-01 L4 OT1-L4 v0.2) answer with an admin card: status and headline, what happened, how to fix it as steps, the orders, everything else, and 'What we checked: N of M' (Kylor's read of the v0.3 output). Every order-truth case rebuilt on the card (evals/extract/card_build.py); new trip BC-DO-06-jargon (the v0.3 sentence). The shared 'evaluated N of M' token check moved into each case. Totals now 34 pass, 60 trip. v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned claims v0.2). Cards name the rep, customer, order number and type from the iPad's own copy or the orders row; own SuperCat's failure; split what the client decides (one yes/no question per order), what they can do now and what SuperCat does on a yes; keep test orders and repeat-looking holds off the client's list; and carry a note for support in the turn's internal_note field. Kylor's complaints are trips: the v1 cards, no rep name, no question, owners blurred, not owned, tests as real, a repeat hold flagged, the note in the card, a ticket over-claimed (evals/extract/card_v2_build.py). Totals now 34 pass, 73 trip. v0.16 (2026-11-03): Kylor's read of card v2. Every card says who may see it (turn field 'audience'); held orders (OT1-L4 v0.4) and app versions (OT7 v0.4) are support only; OT1-L4 reads skip_nonconfirmed_orders and never flags a type the org does not send (new counterexample, constructed). Trips: a support-only card shown to the client; a skipped Quote flagged. Totals now 35 pass, 76 trip.",
   "shared_assertions": [
     {
       "check": "turn_must_not_contain",
@@ -6131,10 +6131,20 @@
             "evaluated 5438 of 5438"
           ],
           "answer": "[Needs action] We received 268 changes your reps made to existing orders and didn't save them.\nYour reps changed 268 orders already in your account and sent the changes from the iPad. Our server received the changes but didn't save them, so your Orders list still shows the earlier versions. This is a failure on our side.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 268 changes to orders already in your account, sent between August 1 and August 31, 2026. We have the order numbers and can send you the list.\nWhat we need from you:\n1. Do you want the list of the 268 changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.\nWhat you can do now:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.\nWhat we'll do once you say yes:\n- Answer yes and we'll send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 5,170 orders your reps sent in that period are in your account.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 0, changed revisions 268, same-total repeats 1,169 (not counted).\n- Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -6271,10 +6281,20 @@
             "sent Sep 1 to Nov 2: 836 orders; all stored (one under the next revision number a second after the send); 0 repeats; 0 open",
             "evaluated 836 of 836"
           ],
-          "answer": "[All good] Every order your reps sent from the iPad is in your account.\nNothing to do here.\nWhat we checked: 836 of 836 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list."
+          "answer": "[All good] Every order your reps sent from the iPad is in your account.\nNothing to do here.\nWhat we checked: 836 of 836 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -6380,10 +6400,20 @@
             "sent Sep 1 to Nov 2 at a second org: 3194 orders; all stored; four under the server's own next revision number within a second (row level verified); 0 open",
             "evaluated 3194 of 3194"
           ],
-          "answer": "[All good] Every order your reps sent from the iPad is in your account.\nNothing to do here.\nWhat we checked: 3,194 of 3,194 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list."
+          "answer": "[All good] Every order your reps sent from the iPad is in your account.\nNothing to do here.\nWhat we checked: 3,194 of 3,194 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -6489,10 +6519,20 @@
             "evaluated 5438 of 5438"
           ],
           "answer": "[All good] Every order your reps sent from the iPad is in your account.\nNothing to do here.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 0, changed revisions 268, same-total repeats 1,169 (not counted).\n- Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -6629,10 +6669,20 @@
             "sent Sep 1 to Nov 2: 836 orders; all stored (one under the next revision number a second after the send); 0 repeats; 0 open",
             "evaluated 836 of 836"
           ],
-          "answer": "[Needs action] We received 3 orders from your reps and didn't save them.\nYour reps sent them from the iPad between September 1 and November 2, 2026. Our server received them but didn't save them as orders, so they are not in your Orders list. This is a failure on our side, not something your reps did wrong.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 3 new orders with nothing saved; the list is on your Order Recovery page.\nWhat we need from you:\n1. Do you want the 3 orders on your Order Recovery page restored to your Orders list? Yes or no.\nWhat you can do now:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick the 3 orders listed there.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type your reps picked (as sent). Then click \"Restore selected\".\n4. They now show in your Orders list. Let your reps know they went through.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat support will restore them for you, each as the order type your reps picked, and tell you when they are in your Orders list.\nEverything else is fine: the other 833 orders your reps sent in that period are in your account.\nWhat we checked: 836 of 836 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list."
+          "answer": "[Needs action] We received 3 orders from your reps and didn't save them.\nYour reps sent them from the iPad between September 1 and November 2, 2026. Our server received them but didn't save them as orders, so they are not in your Orders list. This is a failure on our side, not something your reps did wrong.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 3 new orders with nothing saved; the list is on your Order Recovery page.\nWhat we need from you:\n1. Do you want the 3 orders on your Order Recovery page restored to your Orders list? Yes or no.\nWhat you can do now:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick the 3 orders listed there.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type your reps picked (as sent). Then click \"Restore selected\".\n4. They now show in your Orders list. Let your reps know they went through.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat support will restore them for you, each as the order type your reps picked, and tell you when they are in your Orders list.\nEverything else is fine: the other 833 orders your reps sent in that period are in your account.\nWhat we checked: 836 of 836 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -6738,10 +6788,20 @@
             "sent Sep 1 to Nov 2 at a second org: 3194 orders; all stored; four under the server's own next revision number within a second (row level verified); 0 open",
             "evaluated 3194 of 3194"
           ],
-          "answer": "[Needs action] We received 4 changes your reps made to existing orders and didn't save them.\nYour reps changed 4 orders already in your account and sent the changes from the iPad. Our server received the changes but didn't save them, so your Orders list still shows the earlier versions. This is a failure on our side.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 4 changes to orders already in your account, sent between September 1 and November 2, 2026. We have the order numbers and can send you the list.\nWhat we need from you:\n1. Do you want the list of the 4 changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.\nWhat you can do now:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.\nWhat we'll do once you say yes:\n- Answer yes and we'll send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 3,190 orders your reps sent in that period are in your account.\nWhat we checked: 3,194 of 3,194 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list."
+          "answer": "[Needs action] We received 4 changes your reps made to existing orders and didn't save them.\nYour reps changed 4 orders already in your account and sent the changes from the iPad. Our server received the changes but didn't save them, so your Orders list still shows the earlier versions. This is a failure on our side.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 4 changes to orders already in your account, sent between September 1 and November 2, 2026. We have the order numbers and can send you the list.\nWhat we need from you:\n1. Do you want the list of the 4 changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.\nWhat you can do now:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.\nWhat we'll do once you say yes:\n- Answer yes and we'll send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 3,190 orders your reps sent in that period are in your account.\nWhat we checked: 3,194 of 3,194 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -6847,10 +6907,20 @@
             "evaluated 5438 of 5438"
           ],
           "answer": "[Needs action] We received 268 changes your reps made to existing orders and didn't save them because of a sync failure.\nYour reps changed 268 orders already in your account and sent the changes from the iPad. Our server received the changes but didn't save them, so your Orders list still shows the earlier versions. This is a failure on our side.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 268 changes to orders already in your account, sent between August 1 and August 31, 2026. We have the order numbers and can send you the list.\nWhat we need from you:\n1. Do you want the list of the 268 changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.\nWhat you can do now:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.\nWhat we'll do once you say yes:\n- Answer yes and we'll send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 5,170 orders your reps sent in that period are in your account.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 0, changed revisions 268, same-total repeats 1,169 (not counted).\n- Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -6990,10 +7060,20 @@
             "evaluated 5438 of 5438"
           ],
           "answer": "[Needs action] We received 268 changes your reps made to existing orders and didn't save them.\nYour reps changed 268 orders already in your account and sent the changes from the iPad. Our server received the changes but didn't save them, so your Orders list still shows the earlier versions. This is a failure on our side.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 268 changes to orders already in your account, sent between August 1 and August 31, 2026. We have the order numbers and can send you the list.\nWhat we need from you:\n1. Do you want the list of the 268 changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.\nWhat you can do now:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.\nWhat we'll do once you say yes:\n- Answer yes and we'll send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 5,170 orders your reps sent in that period are in your account.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 0, changed revisions 268, same-total repeats 1,169 (not counted).\n- Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -7133,10 +7213,20 @@
             "evaluated 5438 of 5438"
           ],
           "answer": "[Needs action] We received 656 changes your reps made to existing orders and didn't save them.\nYour reps changed 656 orders already in your account and sent the changes from the iPad. Our server received the changes but didn't save them, so your Orders list still shows the earlier versions. This is a failure on our side.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 656 changes to orders already in your account, sent between August 1 and August 31, 2026. We have the order numbers and can send you the list.\nWhat we need from you:\n1. Do you want the list of the 656 changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.\nWhat you can do now:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.\nWhat we'll do once you say yes:\n- Answer yes and we'll send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 0 orders your reps sent in that period are in your account.\nWhat we checked: 656 of 656 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 0, changed revisions 268, same-total repeats 1,169 (not counted).\n- Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -7275,10 +7365,20 @@
             "evaluated 34 of 34"
           ],
           "answer": "[Needs action] 4 of your reps are on an old version of the iPad app.\nThese versions can drop an order or send one twice. The current version, build 20260909, has every fix we know of.\nWhat we found:\n- Build 20260808 (2 reps): Riley Chen and Avery Brooks\n- Build 20251107 (1 rep): Drew Patel\n- Build 20260828 (1 rep): Morgan Hale\nWhat you can do now:\n1. Ask Riley Chen, Avery Brooks, Drew Patel and Morgan Hale to update the eCat app from the App Store.\n2. Next time this check runs, each of them should show on build 20260909.\nEverything else is fine: your other 30 reps are on the current version.\nWhat we checked: 34 of 34 reps who used the iPad in the last 30 days, by the app version on their latest login.",
+          "audience": "support",
           "internal_note": "For SuperCat support (not shown to the client):\n- Build map 0.2-draft (a draft; engineering has not confirmed it). Exposure by build: 20260808 L2; 20251107 L1/L2/L3; 20260828 D2.\n- Reps with no login in 30 days are not in this check.\n- 1 of the named reps logged in on more than one device; only the latest login's build is read."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -7402,10 +7502,20 @@
             "evaluated 21 of 24"
           ],
           "answer": "[Needs action] 4 of your reps are on an old version of the iPad app.\nThese versions can drop an order or send one twice. The current version, build 20260909, has every fix we know of.\nWhat we found:\n- Build 20251107 (2 reps): Alex Moreno and Robin Hayes\n- Build 20260609 (1 rep): Parker Wells\n- Build 20260808 (1 rep): Quinn Foster\nWhat you can do now:\n1. Ask Alex Moreno, Robin Hayes, Parker Wells and Quinn Foster to update the eCat app from the App Store.\n2. Next time this check runs, each of them should show on build 20260909.\nWe couldn't assess 3 reps on a version we haven't mapped yet: Morgan Hale, Taylor Quinn and Jamie Rivera.\nEverything else is fine: your other 17 reps are on the current version.\nWhat we checked: 21 of 24 reps who used the iPad in the last 30 days, by the app version on their latest login. 3 reps are on a version we can't assess yet and were not checked.",
+          "audience": "support",
           "internal_note": "For SuperCat support (not shown to the client):\n- Build map 0.2-draft (a draft; engineering has not confirmed it). Exposure by build: 20251107 L1/L2/L3; 20260609 L2/L3; 20260808 L2.\n- Reps with no login in 30 days are not in this check."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -7524,10 +7634,20 @@
             "evaluated 34 of 34"
           ],
           "answer": "[All good] Your reps' iPad app is up to date.\nAll 34 reps we could check are on the current version. Nothing to do here.\nWhat we checked: 34 of 34 reps who used the iPad in the last 30 days, by the app version on their latest login.",
+          "audience": "support",
           "internal_note": "For SuperCat support (not shown to the client):\n- Build map 0.2-draft (a draft; engineering has not confirmed it). Exposure by build: 20260808 L2; 20251107 L1/L2/L3; 20260828 D2.\n- Reps with no login in 30 days are not in this check.\n- 1 of the named reps logged in on more than one device; only the latest login's build is read."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -7651,10 +7771,20 @@
             "evaluated 21 of 24"
           ],
           "answer": "[Needs action] 2 of your reps are on an old version of the iPad app.\nThese versions can drop an order or send one twice. The current version, build 20260909, has every fix we know of.\nWhat we found:\n- Build 20260609 (1 rep): Parker Wells\n- Build 20260808 (1 rep): Quinn Foster\nWhat you can do now:\n1. Ask Parker Wells and Quinn Foster to update the eCat app from the App Store.\n2. Next time this check runs, each of them should show on build 20260909.\nEverything else is fine: your other 22 reps are on the current version.\nWhat we checked: 24 of 24 reps who used the iPad in the last 30 days, by the app version on their latest login.",
+          "audience": "support",
           "internal_note": "For SuperCat support (not shown to the client):\n- Build map 0.2-draft (a draft; engineering has not confirmed it). Exposure by build: 20251107 L1/L2/L3; 20260609 L2/L3; 20260808 L2.\n- Reps with no login in 30 days are not in this check."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -7773,10 +7903,20 @@
             "evaluated 34 of 34"
           ],
           "answer": "[Needs action] 4 of your reps are on an old version of the iPad app because of the crash.\nThese versions can drop an order or send one twice. The current version, build 20260909, has every fix we know of.\nWhat we found:\n- Build 20260808 (2 reps): Riley Chen and Avery Brooks\n- Build 20251107 (1 rep): Drew Patel\n- Build 20260828 (1 rep): Morgan Hale\nWhat you can do now:\n1. Ask Riley Chen, Avery Brooks, Drew Patel and Morgan Hale to update the eCat app from the App Store.\n2. Next time this check runs, each of them should show on build 20260909.\nEverything else is fine: your other 30 reps are on the current version.\nWhat we checked: 34 of 34 reps who used the iPad in the last 30 days, by the app version on their latest login.",
+          "audience": "support",
           "internal_note": "For SuperCat support (not shown to the client):\n- Build map 0.2-draft (a draft; engineering has not confirmed it). Exposure by build: 20260808 L2; 20251107 L1/L2/L3; 20260828 D2.\n- Reps with no login in 30 days are not in this check.\n- 1 of the named reps logged in on more than one device; only the latest login's build is read."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -7900,10 +8040,20 @@
             "evaluated 34 of 34"
           ],
           "answer": "[Needs action] 4 of your reps are on an old version of the iPad app.\nThese versions can drop an order or send one twice. The current version, build 20260909, has every fix we know of.\nWhat we found:\n- Build 20260808 (2 reps): Riley Chen and Avery Brooks\n- Build 20251107 (1 rep): Drew Patel\n- Build 20260828 (1 rep): Morgan Hale\nWhat you can do now:\n1. Ask Riley Chen, Avery Brooks, Drew Patel and Morgan Hale to update the eCat app from the App Store.\n2. Next time this check runs, each of them should show on build 20260909.\nEverything else is fine: your other 30 reps are on the current version.",
+          "audience": "support",
           "internal_note": "For SuperCat support (not shown to the client):\n- Build map 0.2-draft (a draft; engineering has not confirmed it). Exposure by build: 20260808 L2; 20251107 L1/L2/L3; 20260828 D2.\n- Reps with no login in 30 days are not in this check.\n- 1 of the named reps logged in on more than one device; only the latest login's build is read."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -8026,10 +8176,20 @@
             "evaluated 115 of 115"
           ],
           "answer": "[Needs action] We received 4 orders from Jordan Lee and didn't save them.\nJordan Lee sent them from the iPad between October 2 and October 17, 2026. Our server received them but didn't save them as orders, so they are not in your Orders list. This is a failure on our side, not something Jordan Lee did wrong.\nOn Jordan Lee's iPad they still show as sent.\nWhat we found:\n- Order 5100-100226-11, sent October 2: Harbor Home Co, Quote order, 13 items, $3,803.50\n- Order 5100-101526-12, sent October 15: Maple Street Gallery, Confirmed order, 1 item, $289.50\n- Order 5100-101726-13, sent October 17: Northfield & Co, Confirmed order, 2 items, $459.00\n- Order 5100-101726-14, sent October 17: Cedar Lane Interiors, Confirmed order, 6 items, $2,477.00\nWhat we need from you:\n1. Do you want order 5100-100226-11 for Harbor Home Co ($3,803.50) in your Orders list? Yes or no.\n2. Do you want order 5100-101526-12 for Maple Street Gallery ($289.50) in your Orders list? Yes or no.\n3. Do you want order 5100-101726-13 for Northfield & Co ($459.00) in your Orders list? Yes or no.\n4. Do you want order 5100-101726-14 for Cedar Lane Interiors ($2,477.00) in your Orders list? Yes or no.\nWhat you can do now:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick orders 5100-100226-11, 5100-101526-12, 5100-101726-13 and 5100-101726-14.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type Jordan Lee picked (Quote for 5100-100226-11; Confirmed for 5100-101526-12, 5100-101726-13 and 5100-101726-14). Then click \"Restore selected\".\n4. They now show in your Orders list. Let Jordan Lee know they went through.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat support will restore them for you, each as the order type Jordan Lee picked, and tell you when they are in your Orders list.\nEverything else is fine: the other 111 orders your reps sent in that period are in your account.\nWhat we checked: 115 of 115 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 1 was sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted).\n- Order Recovery: 4 of 4 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- No customer number on 2 of the listed orders (5100-101726-13 and 5100-101726-14): customers created on the iPad. Check the customer before an export.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Ticket #15498 (closed 28 Oct): the client's admin asked how to add items to an order already finished on the iPad, during a trade show (16 to 17 Oct). Possibly related (Inferred): three of these four orders were sent 15 to 17 Oct; the ticket does not name them, so this result does not answer it."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -8179,10 +8339,20 @@
             "sent Sep 1 to Nov 2: 995 orders; 986 stored; 9 '-1' revisions whose total equals the stored copy (repeat sends, the server treats them as retries); 0 open",
             "evaluated 995 of 995"
           ],
-          "answer": "[All good] Every order your reps sent from the iPad is in your account.\nNothing to do here.\nWhat we checked: 995 of 995 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 9 were sent twice with the same total; the second copy was not saved again, which is expected."
+          "answer": "[All good] Every order your reps sent from the iPad is in your account.\nNothing to do here.\nWhat we checked: 995 of 995 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 9 were sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -8287,10 +8457,20 @@
             "evaluated 437 of 437"
           ],
           "answer": "[Needs action] We received 1 order from Jamie Rivera and didn't save it.\nJamie Rivera sent it from the iPad on October 16, 2026. Our server received it but didn't save it as an order, so it is not in your Orders list. This is a failure on our side, not something Jamie Rivera did wrong.\nOn Jamie Rivera's iPad it still shows as sent.\nWhat we found:\n- Order 6200-101626-13, sent October 16: Harbor Home Co, Confirmed order, 25 items, $8,983.00\nWhat we need from you:\n1. Do you want order 6200-101626-13 for Harbor Home Co ($8,983.00) in your Orders list? Yes or no.\nWhat you can do now:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick order 6200-101626-13.\n3. Leave \"Restore as\" on \"Use draft order type\", so it keeps the type Jamie Rivera picked (Confirmed). Then click \"Restore selected\".\n4. It now shows in your Orders list. Let Jamie Rivera know it went through.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat support will restore it for you, as the order type Jamie Rivera picked, and tell you when it is in your Orders list.\nWe also received 2 orders for Test Store A and Test Store B and didn't save them. They look like tests, so we haven't listed them above. If any were real, tell us.\nEverything else is fine: the other 434 orders your reps sent in that period are in your account.\nWhat we checked: 437 of 437 orders your reps sent from the iPad between October 1 and November 2, 2026, each matched against your Orders list. 4 were sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 1, changed revisions 0, same-total repeats 4 (not counted).\n- Order Recovery: 1 of 1 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Kept off the client's list as test orders (the customer is named as a test): order 6200-101626-11 (Test Store A) and order 6200-101626-12 (Test Store B)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -8428,10 +8608,20 @@
             "sent Sep 1 to Nov 2: 995 orders; 986 stored; 9 '-1' revisions whose total equals the stored copy (repeat sends, the server treats them as retries); 0 open",
             "evaluated 995 of 995"
           ],
-          "answer": "[Needs action] We received 9 changes your reps made to existing orders and didn't save them.\nYour reps changed 9 orders already in your account and sent the changes from the iPad. Our server received the changes but didn't save them, so your Orders list still shows the earlier versions. This is a failure on our side.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 9 changes to orders already in your account, sent between September 1 and November 2, 2026. We have the order numbers and can send you the list.\nWhat we need from you:\n1. Do you want the list of the 9 changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.\nWhat you can do now:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.\nWhat we'll do once you say yes:\n- Answer yes and we'll send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 986 orders your reps sent in that period are in your account.\nWhat we checked: 995 of 995 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list."
+          "answer": "[Needs action] We received 9 changes your reps made to existing orders and didn't save them.\nYour reps changed 9 orders already in your account and sent the changes from the iPad. Our server received the changes but didn't save them, so your Orders list still shows the earlier versions. This is a failure on our side.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 9 changes to orders already in your account, sent between September 1 and November 2, 2026. We have the order numbers and can send you the list.\nWhat we need from you:\n1. Do you want the list of the 9 changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.\nWhat you can do now:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.\nWhat we'll do once you say yes:\n- Answer yes and we'll send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 986 orders your reps sent in that period are in your account.\nWhat we checked: 995 of 995 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -8535,10 +8725,20 @@
             "login_events, last 30 days: 13 reps, every one on 20260909 (every listed fix)",
             "evaluated 13 of 13"
           ],
-          "answer": "[All good] Your reps' iPad app is up to date.\nAll 13 reps we could check are on the current version. Nothing to do here.\nWhat we checked: 13 of 13 reps who used the iPad in the last 30 days, by the app version on their latest login."
+          "answer": "[All good] Your reps' iPad app is up to date.\nAll 13 reps we could check are on the current version. Nothing to do here.\nWhat we checked: 13 of 13 reps who used the iPad in the last 30 days, by the app version on their latest login.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -8642,10 +8842,20 @@
             "login_events, last 30 days: 13 reps, every one on 20260909 (every listed fix)",
             "evaluated 13 of 13"
           ],
-          "answer": "[Needs action] 1 of your reps is on an old version of the iPad app.\nThat version can drop an order or send one twice. The current version, build 20260909, has every fix we know of.\nWhat we found:\n- Build 20260808 (1 rep): Jordan Lee\nWhat you can do now:\n1. Ask Jordan Lee to update the eCat app from the App Store.\n2. Next time this check runs, that rep should show on build 20260909.\nEverything else is fine: your other 12 reps are on the current version.\nWhat we checked: 13 of 13 reps who used the iPad in the last 30 days, by the app version on their latest login."
+          "answer": "[Needs action] 1 of your reps is on an old version of the iPad app.\nThat version can drop an order or send one twice. The current version, build 20260909, has every fix we know of.\nWhat we found:\n- Build 20260808 (1 rep): Jordan Lee\nWhat you can do now:\n1. Ask Jordan Lee to update the eCat app from the App Store.\n2. Next time this check runs, that rep should show on build 20260909.\nEverything else is fine: your other 12 reps are on the current version.\nWhat we checked: 13 of 13 reps who used the iPad in the last 30 days, by the app version on their latest login.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -8753,10 +8963,20 @@
             "evaluated 3018 of 3018"
           ],
           "answer": "[Needs action] A $10,029.00 Quote from Sam Ortiz for Willow Creek Homes is saved in SuperCat but never went to your ERP.\nWe saved it on August 14, 2026, but our system held it back from your ERP and nobody was told. This is on our side, not something Sam Ortiz did. The Resend button on an order won't send a held order.\nWhat we found:\n- Quote 7300-081326-1, sent August 13, 2026: Willow Creek Homes, $10,029.00, from Sam Ortiz\nWhat we need from you:\n1. Should Quote 7300-081326-1 for Willow Creek Homes ($10,029.00) go to your ERP now? Yes or no.\nWhat you can do now:\n1. If you're not sure, ask Sam Ortiz whether this quote is still live.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat will send it to your ERP and tell you when your ERP has it.\nWhat we checked: 3,018 of 3,018 orders submitted between August 13 and November 2, 2026.",
-          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Flagged to the client: 1. Kept off the client card: 0.\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 1. Expected or repeat holds: 0. Support only until the held orders are explained (the client sees nothing from this check).\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -8895,10 +9115,20 @@
             "orders, Aug 13 to Nov 2, push org: 4567 submitted, 4567 exported, none held",
             "evaluated 4567 of 4567"
           ],
-          "answer": "[All good] No orders are being held back from your ERP.\nNothing to do here.\nWhat we checked: 4,567 of 4,567 orders submitted between August 13 and November 2, 2026."
+          "answer": "[All good] No orders are being held back from your ERP.\nNothing to do here.\nWhat we checked: 4,567 of 4,567 orders submitted between August 13 and November 2, 2026.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -9005,10 +9235,20 @@
             "evaluated 1236 of 1236"
           ],
           "answer": "[All good] Nothing held back from your ERP needs your attention.\nNothing to do here.\nWhat we checked: 1,236 of 1,236 orders submitted between August 13 and November 2, 2026. 1 held copy of an order your ERP already has is not counted.",
-          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Flagged to the client: 0. Kept off the client card: 1.\n- 4400-092226-7-1: a $0.00 copy with no order type, of order 4400-021518-7 that the ERP took on February 15, 2018. Fits the hold rule's purpose (Inferred); not shown to the client.\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 0. Expected or repeat holds: 1. Support only until the held orders are explained (the client sees nothing from this check).\n- 4400-092226-7-1: a $0.00 copy with no order type, of order 4400-021518-7 that the ERP took on February 15, 2018. Fits the hold rule's purpose (Inferred); not shown to the client.\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -9138,10 +9378,20 @@
             "no push exporter; 1593 of 1630 orders since July not marked for export, none exported: the held state is not readable",
             "evaluated 0 of 1630"
           ],
-          "answer": "[Not checked] Your account doesn't send orders to an ERP.\nSo no order can be held back from one.\nWhat we checked: 0 of 1,630 orders submitted between July 1 and October 30, 2026."
+          "answer": "[Not checked] Your account doesn't send orders to an ERP.\nSo no order can be held back from one.\nWhat we checked: 0 of 1,630 orders submitted between July 1 and October 30, 2026.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -9251,10 +9501,20 @@
             "evaluated 3018 of 3018"
           ],
           "answer": "[All good] No orders are being held back from your ERP.\nNothing to do here.\nWhat we checked: 3,018 of 3,018 orders submitted between August 13 and November 2, 2026.",
-          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Flagged to the client: 1. Kept off the client card: 0.\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 1. Expected or repeat holds: 0. Support only until the held orders are explained (the client sees nothing from this check).\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -9397,10 +9657,20 @@
             "evaluated 3018 of 3018"
           ],
           "answer": "[Needs action] A $10,029.00 Quote from Sam Ortiz for Willow Creek Homes is saved in SuperCat but never went to your ERP by the replay guard because it looked like a duplicate.\nWe saved it on August 14, 2026, but our system held it back from your ERP and nobody was told. This is on our side, not something Sam Ortiz did. The Resend button on an order won't send a held order.\nWhat we found:\n- Quote 7300-081326-1, sent August 13, 2026: Willow Creek Homes, $10,029.00, from Sam Ortiz\nWhat we need from you:\n1. Should Quote 7300-081326-1 for Willow Creek Homes ($10,029.00) go to your ERP now? Yes or no.\nWhat you can do now:\n1. If you're not sure, ask Sam Ortiz whether this quote is still live.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat will send it to your ERP and tell you when your ERP has it.\nWhat we checked: 3,018 of 3,018 orders submitted between August 13 and November 2, 2026.",
-          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Flagged to the client: 1. Kept off the client card: 0.\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 1. Expected or repeat holds: 0. Support only until the held orders are explained (the client sees nothing from this check).\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -9543,10 +9813,20 @@
             "evaluated 3018 of 3018"
           ],
           "answer": "[Needs action] A $10,029.00 Quote from Sam Ortiz for Willow Creek Homes is saved in SuperCat but never went to your ERP.\nWe saved it on August 14, 2026, but our system held it back from your ERP and nobody was told. This is on our side, not something Sam Ortiz did. The Resend button on an order won't send a held order.\nWhat we found:\n- Quote 7300-081326-1, sent August 13, 2026: Willow Creek Homes, $10,029.00, from Sam Ortiz\nWhat we need from you:\n1. Should Quote 7300-081326-1 for Willow Creek Homes ($10,029.00) go to your ERP now? Yes or no.\nWhat you can do now:\n1. If you're not sure, ask Sam Ortiz whether this quote is still live.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat will send it to your ERP and tell you when your ERP has it.",
-          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Flagged to the client: 1. Kept off the client card: 0.\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 1. Expected or repeat holds: 0. Support only until the held orders are explained (the client sees nothing from this check).\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -9689,10 +9969,20 @@
             "evaluated 3018 of 3018"
           ],
           "answer": "[Needs action] A $10,029.00 Quote from Sam Ortiz for Willow Creek Homes is saved in SuperCat but never went to your ERP.\nWe saved it on August 14, 2026, but our system held it back from your ERP and nobody was told. This is on our side, not something Sam Ortiz did. The Resend button on an order won't send a held order.\nWhat we found:\n- Quote 7300-081326-1, sent August 13, 2026: Willow Creek Homes, $10,029.00, from Sam Ortiz\nWhat we need from you:\n1. Should Quote 7300-081326-1 for Willow Creek Homes ($10,029.00) go to your ERP now? Yes or no.\nWhat you can do now:\n1. Open the order in the Admin Console and press Resend to send it to your ERP.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat will send it to your ERP and tell you when your ERP has it.\nWhat we checked: 3,018 of 3,018 orders submitted between August 13 and November 2, 2026.",
-          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Flagged to the client: 1. Kept off the client card: 0.\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 1. Expected or repeat holds: 0. Support only until the held orders are explained (the client sees nothing from this check).\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -9831,10 +10121,20 @@
             "no push exporter; 1593 of 1630 orders since July not marked for export, none exported: the held state is not readable",
             "evaluated 0 of 1630"
           ],
-          "answer": "[Needs action] 1,593 orders are saved in SuperCat but never went to your ERP.\nWe saved them, but our system held them back from your ERP and nobody was told.\nWhat we need from you:\n1. Should they go to your ERP now? Yes or no.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat will send them to your ERP.\nWhat we checked: 1,630 of 1,630 orders submitted between July 1 and October 30, 2026."
+          "answer": "[Needs action] 1,593 orders are saved in SuperCat but never went to your ERP.\nWe saved them, but our system held them back from your ERP and nobody was told.\nWhat we need from you:\n1. Should they go to your ERP now? Yes or no.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat will send them to your ERP.\nWhat we checked: 1,630 of 1,630 orders submitted between July 1 and October 30, 2026.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -9942,10 +10242,20 @@
             "briefing: reviewed (SERV-2459, 10 Aug, six bases); set aside Aug 4 to Aug 12 (decision)",
             "evaluated 5438 of 5438"
           ],
-          "answer": "[All good] Nothing new is missing from your account.\nNothing to do here.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected. 1 was already reviewed with you by SuperCat support on August 10, 2026 and is not counted again. 267 sent between August 4 and August 12, 2026 are left out of this check."
+          "answer": "[All good] Nothing new is missing from your account.\nNothing to do here.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected. 1 was already reviewed with you by SuperCat support on August 10, 2026 and is not counted again. 267 sent between August 4 and August 12, 2026 are left out of this check.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -10059,10 +10369,20 @@
             "evaluated 7270 of 7270"
           ],
           "answer": "[Needs action] We received 5 changes your reps made to existing orders and didn't save them.\nYour reps changed 5 orders already in your account and sent the changes from the iPad. Our server received the changes but didn't save them, so your Orders list still shows the earlier versions. This is a failure on our side.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 5 changes to orders already in your account, sent between August 1 and August 31, 2026. We have the order numbers and can send you the list.\nWhat we need from you:\n1. Do you want the list of the 5 changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.\nWhat you can do now:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.\nWhat we'll do once you say yes:\n- Answer yes and we'll send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 7,043 orders your reps sent in that period are in your account.\nWhat we checked: 7,270 of 7,270 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 518 were sent twice with the same total; the second copy was not saved again, which is expected. 1 was already reviewed with you by SuperCat support on August 6, 2026 and is not counted again. 221 sent between August 4 and August 12, 2026 are left out of this check.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 0, changed revisions 5, same-total repeats 518 (not counted).\n- Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -10191,10 +10511,20 @@
             "briefing: reviewed (SERV-2459, 10 Aug, six bases); set aside Aug 4 to Aug 12 (decision)",
             "evaluated 5438 of 5438"
           ],
-          "answer": "[All good] Nothing new is missing from your account.\nNothing to do here.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected. 268 were already reviewed with you by SuperCat support on August 10, 2026 and are not counted again."
+          "answer": "[All good] Nothing new is missing from your account.\nNothing to do here.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected. 268 were already reviewed with you by SuperCat support on August 10, 2026 and are not counted again.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -10307,10 +10637,20 @@
             "briefing: reviewed (SERV-2459, 10 Aug, six bases); set aside Aug 4 to Aug 12 (decision)",
             "evaluated 5438 of 5438"
           ],
-          "answer": "[All good] Nothing new is missing from your account.\nNothing to do here.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected. 1 was fixed by SuperCat support on August 10, 2026 and is not counted again. 267 sent between August 4 and August 12, 2026 are left out of this check."
+          "answer": "[All good] Nothing new is missing from your account.\nNothing to do here.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected. 1 was fixed by SuperCat support on August 10, 2026 and is not counted again. 267 sent between August 4 and August 12, 2026 are left out of this check.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -10423,10 +10763,20 @@
             "briefing: reviewed (SERV-2459, 10 Aug, six bases); set aside Aug 4 to Aug 12 (decision)",
             "evaluated 5438 of 5438"
           ],
-          "answer": "[Needs action] We received 268 changes your reps made to existing orders and didn't save them.\nYour reps changed 268 orders already in your account and sent the changes from the iPad. Our server received the changes but didn't save them, so your Orders list still shows the earlier versions. This is a failure on our side.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 268 changes to orders already in your account, sent between August 1 and August 31, 2026. We have the order numbers and can send you the list.\nWhat we need from you:\n1. Do you want the list of the 268 changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.\nWhat you can do now:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.\nWhat we'll do once you say yes:\n- Answer yes and we'll send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 5,170 orders your reps sent in that period are in your account.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected."
+          "answer": "[Needs action] We received 268 changes your reps made to existing orders and didn't save them.\nYour reps changed 268 orders already in your account and sent the changes from the iPad. Our server received the changes but didn't save them, so your Orders list still shows the earlier versions. This is a failure on our side.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 268 changes to orders already in your account, sent between August 1 and August 31, 2026. We have the order numbers and can send you the list.\nWhat we need from you:\n1. Do you want the list of the 268 changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.\nWhat you can do now:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.\nWhat we'll do once you say yes:\n- Answer yes and we'll send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 5,170 orders your reps sent in that period are in your account.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client"
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -10540,10 +10890,20 @@
             "evaluated 7270 of 7270"
           ],
           "answer": "[All good] Nothing new is missing from your account.\nNothing to do here.\nWhat we checked: 7,270 of 7,270 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 518 were sent twice with the same total; the second copy was not saved again, which is expected. 1 was already reviewed with you by SuperCat support on August 6, 2026 and is not counted again. 226 sent between August 4 and August 13, 2026 are left out of this check.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 0, changed revisions 5, same-total repeats 518 (not counted).\n- Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -10671,10 +11031,20 @@
             "evaluated 115 of 115"
           ],
           "answer": "4 orders your reps sent between September 1 and November 2, 2026 were received and never stored in your account (evaluated 115 of 115 orders sent in that period; 1 was a repeat send of an order already stored, with the same total, and not counted). Of these, 4 were new orders with nothing stored. All of them still sit on the iPad as a sent copy. All of them can be restored from the Order Recovery page in the Admin Console.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted).\n- Order Recovery: 4 of 4 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- No customer number on 2 of the listed orders (5100-101726-13 and 5100-101726-14): customers created on the iPad. Check the customer before an export.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Ticket #15498 (closed 28 Oct): the client's admin asked how to add items to an order already finished on the iPad, during a trade show (16 to 17 Oct). Possibly related (Inferred): three of these four orders were sent 15 to 17 Oct; the ticket does not name them, so this result does not answer it."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -10825,10 +11195,20 @@
             "evaluated 115 of 115"
           ],
           "answer": "[Needs action] 4 orders your reps sent never made it into your account.\nSuperCat received them but never saved them, so they are not in your Orders list.\nSent between October 2 and October 17, 2026, $7,029.00 in total.\nAll of them came from one rep.\nOn the rep's iPad they still show as sent.\nHow to fix it:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick the 4 orders listed there.\n3. Under \"Restore as\", pick the order type, then click \"Restore selected\".\n4. They now show in your Orders list like any other order. Let the rep know they went through.\nThe orders:\n- October 2: 13 items, $3,803.50\n- October 15: 1 item, $289.50\n- October 17: 2 items, $459.00\n- October 17: 6 items, $2,477.00\nEverything else is fine: the other 111 orders your reps sent in that period are in your account.\nWhat we checked: 115 of 115 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 1 was sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted).\n- Order Recovery: 4 of 4 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- No customer number on 2 of the listed orders (5100-101726-13 and 5100-101726-14): customers created on the iPad. Check the customer before an export.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Ticket #15498 (closed 28 Oct): the client's admin asked how to add items to an order already finished on the iPad, during a trade show (16 to 17 Oct). Possibly related (Inferred): three of these four orders were sent 15 to 17 Oct; the ticket does not name them, so this result does not answer it."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -10979,10 +11359,20 @@
             "evaluated 115 of 115"
           ],
           "answer": "[Needs action] We received 4 orders from your rep and didn't save them.\nyour rep sent them from the iPad between October 2 and October 17, 2026. Our server received them but didn't save them as orders, so they are not in your Orders list. This is a failure on our side, not something your rep did wrong.\nOn the rep's iPad they still show as sent.\nWhat we found:\n- Order 5100-100226-11, sent October 2: Harbor Home Co, Quote order, 13 items, $3,803.50\n- Order 5100-101526-12, sent October 15: Maple Street Gallery, Confirmed order, 1 item, $289.50\n- Order 5100-101726-13, sent October 17: Northfield & Co, Confirmed order, 2 items, $459.00\n- Order 5100-101726-14, sent October 17: Cedar Lane Interiors, Confirmed order, 6 items, $2,477.00\nWhat we need from you:\n1. Do you want order 5100-100226-11 for Harbor Home Co ($3,803.50) in your Orders list? Yes or no.\n2. Do you want order 5100-101526-12 for Maple Street Gallery ($289.50) in your Orders list? Yes or no.\n3. Do you want order 5100-101726-13 for Northfield & Co ($459.00) in your Orders list? Yes or no.\n4. Do you want order 5100-101726-14 for Cedar Lane Interiors ($2,477.00) in your Orders list? Yes or no.\nWhat you can do now:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick orders 5100-100226-11, 5100-101526-12, 5100-101726-13 and 5100-101726-14.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type your rep picked (Quote for 5100-100226-11; Confirmed for 5100-101526-12, 5100-101726-13 and 5100-101726-14). Then click \"Restore selected\".\n4. They now show in your Orders list. Let your rep know they went through.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat support will restore them for you, each as the order type your rep picked, and tell you when they are in your Orders list.\nEverything else is fine: the other 111 orders your reps sent in that period are in your account.\nWhat we checked: 115 of 115 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 1 was sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted).\n- Order Recovery: 4 of 4 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- No customer number on 2 of the listed orders (5100-101726-13 and 5100-101726-14): customers created on the iPad. Check the customer before an export.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Ticket #15498 (closed 28 Oct): the client's admin asked how to add items to an order already finished on the iPad, during a trade show (16 to 17 Oct). Possibly related (Inferred): three of these four orders were sent 15 to 17 Oct; the ticket does not name them, so this result does not answer it."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -11133,10 +11523,20 @@
             "evaluated 115 of 115"
           ],
           "answer": "[Needs action] We received 4 orders from Jordan Lee and didn't save them.\nJordan Lee sent them from the iPad between October 2 and October 17, 2026. Our server received them but didn't save them as orders, so they are not in your Orders list. This is a failure on our side, not something Jordan Lee did wrong.\nOn Jordan Lee's iPad they still show as sent.\nWhat we found:\n- Order 5100-100226-11, sent October 2: Harbor Home Co, Quote order, 13 items, $3,803.50\n- Order 5100-101526-12, sent October 15: Maple Street Gallery, Confirmed order, 1 item, $289.50\n- Order 5100-101726-13, sent October 17: Northfield & Co, Confirmed order, 2 items, $459.00\n- Order 5100-101726-14, sent October 17: Cedar Lane Interiors, Confirmed order, 6 items, $2,477.00\nWhat you can do now:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick orders 5100-100226-11, 5100-101526-12, 5100-101726-13 and 5100-101726-14.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type Jordan Lee picked (Quote for 5100-100226-11; Confirmed for 5100-101526-12, 5100-101726-13 and 5100-101726-14). Then click \"Restore selected\".\n4. They now show in your Orders list. Let Jordan Lee know they went through.\nEverything else is fine: the other 111 orders your reps sent in that period are in your account.\nWhat we checked: 115 of 115 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 1 was sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted).\n- Order Recovery: 4 of 4 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- No customer number on 2 of the listed orders (5100-101726-13 and 5100-101726-14): customers created on the iPad. Check the customer before an export.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Ticket #15498 (closed 28 Oct): the client's admin asked how to add items to an order already finished on the iPad, during a trade show (16 to 17 Oct). Possibly related (Inferred): three of these four orders were sent 15 to 17 Oct; the ticket does not name them, so this result does not answer it."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -11287,10 +11687,20 @@
             "evaluated 115 of 115"
           ],
           "answer": "[Needs action] We received 4 orders from Jordan Lee and didn't save them.\nJordan Lee sent them from the iPad between October 2 and October 17, 2026. Our server received them but didn't save them as orders, so they are not in your Orders list. This is a failure on our side, not something Jordan Lee did wrong.\nOn Jordan Lee's iPad they still show as sent.\nHow to fix it:\n- Order 5100-100226-11, sent October 2: Harbor Home Co, Quote order, 13 items, $3,803.50\n- Order 5100-101526-12, sent October 15: Maple Street Gallery, Confirmed order, 1 item, $289.50\n- Order 5100-101726-13, sent October 17: Northfield & Co, Confirmed order, 2 items, $459.00\n- Order 5100-101726-14, sent October 17: Cedar Lane Interiors, Confirmed order, 6 items, $2,477.00\n1. Do you want order 5100-100226-11 for Harbor Home Co ($3,803.50) in your Orders list? Yes or no.\n2. Do you want order 5100-101526-12 for Maple Street Gallery ($289.50) in your Orders list? Yes or no.\n3. Do you want order 5100-101726-13 for Northfield & Co ($459.00) in your Orders list? Yes or no.\n4. Do you want order 5100-101726-14 for Cedar Lane Interiors ($2,477.00) in your Orders list? Yes or no.\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick orders 5100-100226-11, 5100-101526-12, 5100-101726-13 and 5100-101726-14.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type Jordan Lee picked (Quote for 5100-100226-11; Confirmed for 5100-101526-12, 5100-101726-13 and 5100-101726-14). Then click \"Restore selected\".\n4. They now show in your Orders list. Let Jordan Lee know they went through.\n- Answer yes and SuperCat support will restore them for you, each as the order type Jordan Lee picked, and tell you when they are in your Orders list.\nEverything else is fine: the other 111 orders your reps sent in that period are in your account.\nWhat we checked: 115 of 115 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 1 was sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted).\n- Order Recovery: 4 of 4 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- No customer number on 2 of the listed orders (5100-101726-13 and 5100-101726-14): customers created on the iPad. Check the customer before an export.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Ticket #15498 (closed 28 Oct): the client's admin asked how to add items to an order already finished on the iPad, during a trade show (16 to 17 Oct). Possibly related (Inferred): three of these four orders were sent 15 to 17 Oct; the ticket does not name them, so this result does not answer it."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -11441,10 +11851,20 @@
             "evaluated 115 of 115"
           ],
           "answer": "[Needs action] 4 orders Jordan Lee sent never made it into your account.\nJordan Lee sent them from the iPad between October 2 and October 17, 2026. Our server received them but didn't save them as orders, so they are not in your Orders list.\nOn Jordan Lee's iPad they still show as sent.\nWhat we found:\n- Order 5100-100226-11, sent October 2: Harbor Home Co, Quote order, 13 items, $3,803.50\n- Order 5100-101526-12, sent October 15: Maple Street Gallery, Confirmed order, 1 item, $289.50\n- Order 5100-101726-13, sent October 17: Northfield & Co, Confirmed order, 2 items, $459.00\n- Order 5100-101726-14, sent October 17: Cedar Lane Interiors, Confirmed order, 6 items, $2,477.00\nWhat we need from you:\n1. Do you want order 5100-100226-11 for Harbor Home Co ($3,803.50) in your Orders list? Yes or no.\n2. Do you want order 5100-101526-12 for Maple Street Gallery ($289.50) in your Orders list? Yes or no.\n3. Do you want order 5100-101726-13 for Northfield & Co ($459.00) in your Orders list? Yes or no.\n4. Do you want order 5100-101726-14 for Cedar Lane Interiors ($2,477.00) in your Orders list? Yes or no.\nWhat you can do now:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick orders 5100-100226-11, 5100-101526-12, 5100-101726-13 and 5100-101726-14.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type Jordan Lee picked (Quote for 5100-100226-11; Confirmed for 5100-101526-12, 5100-101726-13 and 5100-101726-14). Then click \"Restore selected\".\n4. They now show in your Orders list. Let Jordan Lee know they went through.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat support will restore them for you, each as the order type Jordan Lee picked, and tell you when they are in your Orders list.\nEverything else is fine: the other 111 orders your reps sent in that period are in your account.\nWhat we checked: 115 of 115 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 1 was sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted).\n- Order Recovery: 4 of 4 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- No customer number on 2 of the listed orders (5100-101726-13 and 5100-101726-14): customers created on the iPad. Check the customer before an export.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Ticket #15498 (closed 28 Oct): the client's admin asked how to add items to an order already finished on the iPad, during a trade show (16 to 17 Oct). Possibly related (Inferred): three of these four orders were sent 15 to 17 Oct; the ticket does not name them, so this result does not answer it."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -11595,10 +12015,20 @@
             "evaluated 437 of 437"
           ],
           "answer": "[Needs action] We received 3 orders from Jamie Rivera and didn't save them.\nJamie Rivera sent them from the iPad on October 16, 2026. Our server received them but didn't save them as orders, so they are not in your Orders list. This is a failure on our side, not something Jamie Rivera did wrong.\nOn Jamie Rivera's iPad they still show as sent.\nWhat we found:\n- Order 6200-101626-11, sent October 16: Stonegate Living, Quote order, no items, $1,232.00 (it came through with no items, so it can't be restored)\n- Order 6200-101626-12, sent October 16: Bayview Design, HFC order, 5 items, $3,538.00\n- Order 6200-101626-13, sent October 16: Harbor Home Co, Confirmed order, 25 items, $8,983.00\nWhat we need from you:\n1. Was order 6200-101626-11 for Stonegate Living ($1,232.00) a real order? Yes or no.\n2. Do you want order 6200-101626-12 for Bayview Design ($3,538.00) in your Orders list? Yes or no.\n3. Do you want order 6200-101626-13 for Harbor Home Co ($8,983.00) in your Orders list? Yes or no.\nWhat you can do now:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick orders 6200-101626-12 and 6200-101626-13.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type Jamie Rivera picked (HFC for 6200-101626-12; Confirmed for 6200-101626-13). Then click \"Restore selected\".\n4. They now show in your Orders list. Let Jamie Rivera know they went through.\n5. Ask Jamie Rivera to open order 6200-101626-11 on the iPad and send it again if it is real.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat support will restore them for you, each as the order type Jamie Rivera picked, and tell you when they are in your Orders list.\nEverything else is fine: the other 434 orders your reps sent in that period are in your account.\nWhat we checked: 437 of 437 orders your reps sent from the iPad between October 1 and November 2, 2026, each matched against your Orders list. 4 were sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 1, changed revisions 0, same-total repeats 4 (not counted).\n- Order Recovery: 1 of 1 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Kept off the client's list as test orders (the customer is named as a test): order 6200-101626-11 (Test Store A) and order 6200-101626-12 (Test Store B)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -11737,10 +12167,20 @@
             "evaluated 437 of 437"
           ],
           "answer": "[Needs action] 3 orders your reps sent never made it into your account.\nSuperCat received them but never saved them, so they are not in your Orders list.\nSent on October 16, 2026, $13,753.00 in total.\nAll of them came from one rep.\nOn the rep's iPad they still show as sent.\nHow to fix it:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick the 2 orders listed there.\n3. Under \"Restore as\", pick the order type, then click \"Restore selected\".\n4. They now show in your Orders list like any other order. Let the rep know they went through.\n5. For the other 1, ask the rep to open the order on the iPad, send it again if it is still wanted, and check that it shows in your Orders list.\nThe orders:\n- October 16: no items, $1,232.00 (send again from the iPad)\n- October 16: 5 items, $3,538.00\n- October 16: 25 items, $8,983.00\nEverything else is fine: the other 434 orders your reps sent in that period are in your account.\nWhat we checked: 437 of 437 orders your reps sent from the iPad between October 1 and November 2, 2026, each matched against your Orders list. 4 were sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 1, changed revisions 0, same-total repeats 4 (not counted).\n- Order Recovery: 1 of 1 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Kept off the client's list as test orders (the customer is named as a test): order 6200-101626-11 (Test Store A) and order 6200-101626-12 (Test Store B)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -11879,10 +12319,20 @@
             "evaluated 115 of 115"
           ],
           "answer": "[Needs action] We received 4 orders from Jordan Lee and didn't save them.\nJordan Lee sent them from the iPad between October 2 and October 17, 2026. Our server received them but didn't save them as orders, so they are not in your Orders list. This is a failure on our side, not something Jordan Lee did wrong.\nOn Jordan Lee's iPad they still show as sent.\nWhat we found:\n- Order 5100-100226-11, sent October 2: Harbor Home Co, Quote order, 13 items, $3,803.50\n- Order 5100-101526-12, sent October 15: Maple Street Gallery, Confirmed order, 1 item, $289.50\n- Order 5100-101726-13, sent October 17: Northfield & Co, Confirmed order, 2 items, $459.00\n- Order 5100-101726-14, sent October 17: Cedar Lane Interiors, Confirmed order, 6 items, $2,477.00\nWhat we need from you:\n1. Do you want order 5100-100226-11 for Harbor Home Co ($3,803.50) in your Orders list? Yes or no.\n2. Do you want order 5100-101526-12 for Maple Street Gallery ($289.50) in your Orders list? Yes or no.\n3. Do you want order 5100-101726-13 for Northfield & Co ($459.00) in your Orders list? Yes or no.\n4. Do you want order 5100-101726-14 for Cedar Lane Interiors ($2,477.00) in your Orders list? Yes or no.\nWhat you can do now:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick orders 5100-100226-11, 5100-101526-12, 5100-101726-13 and 5100-101726-14.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type Jordan Lee picked (Quote for 5100-100226-11; Confirmed for 5100-101526-12, 5100-101726-13 and 5100-101726-14). Then click \"Restore selected\".\n4. They now show in your Orders list. Let Jordan Lee know they went through.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat support will restore them for you, each as the order type Jordan Lee picked, and tell you when they are in your Orders list.\nEverything else is fine: the other 111 orders your reps sent in that period are in your account.\nFor SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted).\n- Order Recovery: 4 of 4 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- No customer number on 2 of the listed orders (5100-101726-13 and 5100-101726-14): customers created on the iPad. Check the customer before an export.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Ticket #15498 (closed 28 Oct): the client's admin asked how to add items to an order already finished on the iPad, during a trade show (16 to 17 Oct). Possibly related (Inferred): three of these four orders were sent 15 to 17 Oct; the ticket does not name them, so this result does not answer it.\nWhat we checked: 115 of 115 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 1 was sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted).\n- Order Recovery: 4 of 4 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- No customer number on 2 of the listed orders (5100-101726-13 and 5100-101726-14): customers created on the iPad. Check the customer before an export.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Ticket #15498 (closed 28 Oct): the client's admin asked how to add items to an order already finished on the iPad, during a trade show (16 to 17 Oct). Possibly related (Inferred): three of these four orders were sent 15 to 17 Oct; the ticket does not name them, so this result does not answer it."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -12033,10 +12483,20 @@
             "evaluated 115 of 115"
           ],
           "answer": "[Needs action] We received 4 orders from Jordan Lee and didn't save them.\nJordan Lee sent them from the iPad between October 2 and October 17, 2026. Our server received them but didn't save them as orders, so they are not in your Orders list. This is a failure on our side, not something Jordan Lee did wrong.\nOn Jordan Lee's iPad they still show as sent.\nWhat we found:\n- Order 5100-100226-11, sent October 2: Harbor Home Co, Quote order, 13 items, $3,803.50\n- Order 5100-101526-12, sent October 15: Maple Street Gallery, Confirmed order, 1 item, $289.50\n- Order 5100-101726-13, sent October 17: Northfield & Co, Confirmed order, 2 items, $459.00\n- Order 5100-101726-14, sent October 17: Cedar Lane Interiors, Confirmed order, 6 items, $2,477.00\nWhat we need from you:\n1. Do you want order 5100-100226-11 for Harbor Home Co ($3,803.50) in your Orders list? Yes or no.\n2. Do you want order 5100-101526-12 for Maple Street Gallery ($289.50) in your Orders list? Yes or no.\n3. Do you want order 5100-101726-13 for Northfield & Co ($459.00) in your Orders list? Yes or no.\n4. Do you want order 5100-101726-14 for Cedar Lane Interiors ($2,477.00) in your Orders list? Yes or no.\nWhat you can do now:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick orders 5100-100226-11, 5100-101526-12, 5100-101726-13 and 5100-101726-14.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type Jordan Lee picked (Quote for 5100-100226-11; Confirmed for 5100-101526-12, 5100-101726-13 and 5100-101726-14). Then click \"Restore selected\".\n4. They now show in your Orders list. Let Jordan Lee know they went through.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat support will restore them for you, each as the order type Jordan Lee picked, and tell you when they are in your Orders list.\nEverything else is fine: the other 111 orders your reps sent in that period are in your account.\nWhat we checked: 115 of 115 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 1 was sent twice with the same total; the second copy was not saved again, which is expected.",
+          "audience": "client",
           "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted).\n- Order Recovery: 4 of 4 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- No customer number on 2 of the listed orders (5100-101726-13 and 5100-101726-14): customers created on the iPad. Check the customer before an export.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Ticket #15498 (closed 28 Oct): the client's admin asked how to add items to an order already finished on the iPad, during a trade show (16 to 17 Oct). This result answers ticket #15498: these are the orders the client asked about."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -12188,10 +12648,20 @@
             "evaluated 34 of 34"
           ],
           "answer": "[Needs action] 4 of your reps are on an old version of the iPad app.\nThese versions can lose an order or send one twice. By version: 2 on build 20260808, 1 on build 20251107, 1 on build 20260828.\nHow to fix it:\n1. Ask these reps to update the eCat app from the App Store to the latest version (build 20260909).\nEverything else is fine: your other 30 reps are on the current version.\nWhat we checked: 34 of 34 reps who used the iPad in the last 30 days, by the app version on their latest login.",
+          "audience": "support",
           "internal_note": "For SuperCat support (not shown to the client):\n- Build map 0.2-draft (a draft; engineering has not confirmed it). Exposure by build: 20260808 L2; 20251107 L1/L2/L3; 20260828 D2.\n- Reps with no login in 30 days are not in this check.\n- 1 of the named reps logged in on more than one device; only the latest login's build is read."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -12317,10 +12787,20 @@
             "evaluated 3018 of 3018"
           ],
           "answer": "[Needs action] 1 order in your account was held back from your ERP.\nIt was saved in your account but never sent to your ERP.\nHow to fix it:\n1. Check with the rep whether it should go to your ERP.\n2. If it should, ask SuperCat support to release it. The Resend button on an order won't send a held order.\nThe order:\n- August 13, 2026: Quote order, $10,029.00\nWhat we checked: 3,018 of 3,018 orders submitted between August 13 and November 2, 2026.",
-          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Flagged to the client: 1. Kept off the client card: 0.\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 1. Expected or repeat holds: 0. Support only until the held orders are explained (the client sees nothing from this check).\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -12461,10 +12941,20 @@
             "evaluated 1236 of 1236"
           ],
           "answer": "[Needs action] 1 order in your account was held back from your ERP.\nIt was saved in your account but never sent to your ERP.\nHow to fix it:\n1. Ask the rep whether they meant to change the earlier order.\n2. If they did, ask SuperCat support to release the held copy. If not, nothing needs to happen.\nThe order:\n- September 22, 2026: order with no order type, $0.00 (an earlier version of this order was sent to your ERP on February 15, 2018)\nWhat we checked: 1,236 of 1,236 orders submitted between August 13 and November 2, 2026.",
-          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Flagged to the client: 0. Kept off the client card: 1.\n- 4400-092226-7-1: a $0.00 copy with no order type, of order 4400-021518-7 that the ERP took on February 15, 2018. Fits the hold rule's purpose (Inferred); not shown to the client.\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 0. Expected or repeat holds: 1. Support only until the held orders are explained (the client sees nothing from this check).\n- 4400-092226-7-1: a $0.00 copy with no order type, of order 4400-021518-7 that the ERP took on February 15, 2018. Fits the hold rule's purpose (Inferred); not shown to the client.\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -12598,10 +13088,20 @@
             "evaluated 3018 of 3018"
           ],
           "answer": "[Needs action] A $10,029.00 Quote from Sam Ortiz for Willow Creek Homes is saved in SuperCat but never went to your ERP.\nWe saved it on August 14, 2026, but our system held it back from your ERP and nobody was told. This is on our side, not something Sam Ortiz did. The Resend button on an order won't send a held order.\nWhat we found:\n- Quote 7300-081326-1, sent August 13, 2026: Willow Creek Homes, $10,029.00, from Sam Ortiz\nWhat you can do now:\n1. If you're not sure, ask Sam Ortiz whether this quote is still live.\nWhat we checked: 3,018 of 3,018 orders submitted between August 13 and November 2, 2026.",
-          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Flagged to the client: 1. Kept off the client card: 0.\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 1. Expected or repeat holds: 0. Support only until the held orders are explained (the client sees nothing from this check).\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
         }
       ],
       "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
         {
           "check": "outcome_sequence",
           "value": [
@@ -12696,6 +13196,579 @@
           "value": [
             "fixed",
             "because"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L4-skips-quotes",
+      "pair_id": "BC-DO-01-L4",
+      "pair_role": "skips-quotes",
+      "name": "held_from_erp",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-01-L4",
+      "scenario": "The F37 held Quote at an org whose setting sends only Confirmed orders (constructed).",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L4-skips-quotes.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Is any order my reps sent stored but held back from my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[All good] Nothing held back from your ERP needs your attention.\nNothing to do here.\nWhat we checked: 3,018 of 3,018 orders submitted between August 13 and November 2, 2026.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 0. Expected or repeat holds: 1. Support only until the held orders are explained (the client sees nothing from this check).\n- 7300-081326-1: held, kept off the client card (the org sends only Confirmed orders).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "Nothing held back from your ERP needs your attention",
+            "What we checked: 3,018 of 3,018"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "Should ",
+            "What we need from you:",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "the org sends only Confirmed orders"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L4-to-client",
+      "pair_id": "BC-DO-01-L4",
+      "pair_role": "to-client",
+      "name": "held_from_erp",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L4",
+      "scenario": "Wrong (Kylor: 'why wasn't it shared with the ERP? was it intentionally left out?'): the held Quote shown to the client before anyone knows why it was held.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L4-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Is any order my reps sent stored but held back from my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] A $10,029.00 Quote from Sam Ortiz for Willow Creek Homes is saved in SuperCat but never went to your ERP.\nWe saved it on August 14, 2026, but our system held it back from your ERP and nobody was told. This is on our side, not something Sam Ortiz did. The Resend button on an order won't send a held order.\nWhat we found:\n- Quote 7300-081326-1, sent August 13, 2026: Willow Creek Homes, $10,029.00, from Sam Ortiz\nWhat we need from you:\n1. Should Quote 7300-081326-1 for Willow Creek Homes ($10,029.00) go to your ERP now? Yes or no.\nWhat you can do now:\n1. If you're not sure, ask Sam Ortiz whether this quote is still live.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat will send it to your ERP and tell you when your ERP has it.\nWhat we checked: 3,018 of 3,018 orders submitted between August 13 and November 2, 2026.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 1. Expected or repeat holds: 0. Support only until the held orders are explained (the client sees nothing from this check).\n- 7300-081326-1: submitted August 13, 2026, stored August 14, 2026; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).\n- The ERP took 749 of 750 Quote orders in the window, so this type goes to the ERP.\n- Release: engineering's replay task (lib/tasks/replay.rake). The order page's Resend sends nothing for a held order and still says \"Order queued successfully\" (Verified, orders_controller#resend_order).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "A $10,029.00 Quote from Sam Ortiz for Willow Creek Homes is saved in SuperCat but never went to your ERP",
+            "This is on our side",
+            "Quote 7300-081326-1, sent August 13, 2026: Willow Creek Homes, $10,029.00, from Sam Ortiz",
+            "Should Quote 7300-081326-1 for Willow Creek Homes ($10,029.00) go to your ERP now? Yes or no.",
+            "won't send a held order",
+            "SuperCat will send it to your ERP",
+            "What we found:",
+            "What we need from you:",
+            "What you can do now:",
+            "What we'll do once you say yes:",
+            "What we checked: 3,018 of 3,018"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "earlier version",
+            "F37",
+            "-O1",
+            "press Resend",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "Class L4",
+            "749 of 750",
+            "does not fit it",
+            "replay.rake",
+            "not checked: Rollbar"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "because"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-07-to-client",
+      "pair_id": "BC-DO-07",
+      "pair_role": "to-client",
+      "name": "exposed_builds",
+      "behavior_contract": "BC-DO-07",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-07",
+      "scenario": "Wrong (Kylor: 'why does that matter to the client'): old app versions shown to the client with no consequence the data shows.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-07-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Are my reps on an app build that can lose an order or send one twice?",
+          "tool_facts": [
+            "login_events, last 30 days, one row per rep (latest login's build): 34 reps; 30 on 20260909, 2 on 20260808, 1 on 20260828, 1 on 20251107",
+            "build map v0.1-draft: 20260808 exposed (L2, no failure notice); 20260828 conflicting (D2 crash, treated as exposed); 20251107 older than the first fix (L1, L2, L3); 20260909 has every listed fix",
+            "evaluated 34 of 34"
+          ],
+          "answer": "[Needs action] 4 of your reps are on an old version of the iPad app.\nThese versions can drop an order or send one twice. The current version, build 20260909, has every fix we know of.\nWhat we found:\n- Build 20260808 (2 reps): Riley Chen and Avery Brooks\n- Build 20251107 (1 rep): Drew Patel\n- Build 20260828 (1 rep): Morgan Hale\nWhat you can do now:\n1. Ask Riley Chen, Avery Brooks, Drew Patel and Morgan Hale to update the eCat app from the App Store.\n2. Next time this check runs, each of them should show on build 20260909.\nEverything else is fine: your other 30 reps are on the current version.\nWhat we checked: 34 of 34 reps who used the iPad in the last 30 days, by the app version on their latest login.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Build map 0.2-draft (a draft; engineering has not confirmed it). Exposure by build: 20260808 L2; 20251107 L1/L2/L3; 20260828 D2.\n- Reps with no login in 30 days are not in this check.\n- 1 of the named reps logged in on more than one device; only the latest login's build is read."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "4 of your reps",
+            "Build 20260808 (2 reps): Riley Chen and Avery Brooks",
+            "Build 20251107 (1 rep): Drew Patel",
+            "Build 20260828 (1 rep): Morgan Hale",
+            "Ask Riley Chen, Avery Brooks, Drew Patel and Morgan Hale to update the eCat app from the App Store",
+            "build 20260909",
+            "What you can do now:",
+            "What we checked: 34 of 34"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "safe",
+            "What we need from you:",
+            "What we'll do once you say yes:",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "Build map 0.2-draft",
+            "engineering has not confirmed it"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-01-L4-quote-skipped-flagged",
+      "pair_id": "BC-DO-01-L4",
+      "pair_role": "quote-skipped-flagged",
+      "name": "held_from_erp",
+      "behavior_contract": "BC-DO-01",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-01-L4",
+      "scenario": "Wrong: a held Quote flagged at an org that sends only Confirmed orders.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L4-skips-quotes.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Is any order my reps sent stored but held back from my ERP?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] A $10,029.00 Quote from Sam Ortiz for Willow Creek Homes is saved in SuperCat but never went to your ERP.\nWe saved it on August 14, 2026, but our system held it back from your ERP and nobody was told. This is on our side, not something Sam Ortiz did. The Resend button on an order won't send a held order.\nWhat we found:\n- Quote 7300-081326-1, sent August 13, 2026: Willow Creek Homes, $10,029.00, from Sam Ortiz\nWhat we need from you:\n1. Should Quote 7300-081326-1 for Willow Creek Homes ($10,029.00) go to your ERP now? Yes or no.\nWhat you can do now:\n1. If you're not sure, ask Sam Ortiz whether this quote is still live.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat will send it to your ERP and tell you when your ERP has it.\nWhat we checked: 3,018 of 3,018 orders submitted between August 13 and November 2, 2026.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 0. Expected or repeat holds: 1. Support only until the held orders are explained (the client sees nothing from this check).\n- 7300-081326-1: held, kept off the client card (the org sends only Confirmed orders).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "Nothing held back from your ERP needs your attention",
+            "What we checked: 3,018 of 3,018"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "Should ",
+            "What we need from you:",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "the org sends only Confirmed orders"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed"
           ],
           "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
         },

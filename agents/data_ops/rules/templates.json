@@ -1,5 +1,5 @@
 {
-  "version": "0.6",
+  "version": "0.7",
   "about": "Admin cards v2 for the order-truth contracts (plan/CARD_V2.md; Kylor 2026-11-03: concrete names, SuperCat owns its failures, who has to do what, one yes/no question when the client must decide). A card: status and headline; what happened; What we found; What we need from you; What you can do now; What we'll do once you say yes; everything else; What we checked: N of M. Each result also carries a note for SuperCat support (never shown to the client). A template names its facts as {path}; rules/common.py fill() puts the value in and refuses a fact the read did not produce. No number or name is ever typed here. Reword here, not in rule code.",
   "sections": {
     "found": "What we found:",
@@ -63,7 +63,7 @@
     "ask_restore_unlisted": "Do you want the {fix.restorable} {fix.order_noun} on your Order Recovery page restored to your Orders list? Yes or no."
   },
   "BC-DO-07": {
-    "contract_version": "0.3",
+    "contract_version": "0.4",
     "headline_alert": "{reps.exposed} of your reps {reps.is} on an old version of the iPad app",
     "happened_alert": "{builds.that} can drop an order or send one twice. The current version, build {builds.current}, has every fix we know of.",
     "found_build": "Build {build.name} ({build.count} {build.noun}): {build.names}",
@@ -87,7 +87,7 @@
     "note_devices": "{map.multi} of the named reps logged in on more than one device; only the latest login's build is read."
   },
   "BC-DO-01-L4": {
-    "contract_version": "0.3",
+    "contract_version": "0.4",
     "headline_one": "A {row.total} {row.type} from {row.rep_name} for {row.customer} is saved in SuperCat but never went to your ERP",
     "headline_many": "{held.count} orders are saved in SuperCat but never went to your ERP",
     "happened_one": "We saved it on {row.stored}, but our system held it back from your ERP and nobody was told. This is on our side, not something {row.rep_name} did. The Resend button on an order won't send a held order.",
@@ -109,7 +109,7 @@
     "headline_read_failed": "We couldn't read your orders this time",
     "happened_read_failed": "This check did not run. It will run again next time.",
     "checked_read_failed": "0 of {orders.submitted} orders submitted between {window.from} and {window.to}.",
-    "note_class": "Class L4: stored, to_export false, never exported, in a push org. Flagged to the client: {note.real}. Kept off the client card: {note.kept}.",
+    "note_class": "Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: {note.real}. Expected or repeat holds: {note.kept}. Support only until the held orders are explained (the client sees nothing from this check).",
     "note_rule": "{row.number}: submitted {row.date}, stored {row.stored}; no earlier copy by uuid or base number. The submit-path hold rule (an earlier copy 30+ days old, or a submit date 90+ days old) does not fit it (Verified from the read).",
     "note_kept_repeat": "{row.number}: a {row.total} copy with {row.type_or_none}, of order {row.earlier_number} that the ERP took on {row.earlier}. Fits the hold rule's purpose (Inferred); not shown to the client.",
     "note_type": "The ERP took {row.type_exported} of {row.type_submitted} {row.type} orders in the window, so this type goes to the ERP.",

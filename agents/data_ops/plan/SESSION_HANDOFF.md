@@ -6,8 +6,8 @@ not travel; what matters from them is copied here.
 
 ## Current state (2026-11-03, card v2 session; read this first, the log below is history)
 
-**Tests:** golden set v0.15 PASS 107/107 (34 pass, 73 trip), also on agent-factory `origin/main`'s newer runner with
-`--require-complete`; rule output PASS 23/23; name scan clean on changed files and on every tracked file. Release record
+**Tests:** golden set v0.16 PASS 111/111 (35 pass, 76 trip), also on agent-factory `origin/main`'s newer runner with
+`--require-complete`; rule output PASS 24/24; name scan clean on changed files and on every tracked file. Release record
 regenerated (`releases/data-ops-v0.yaml`; pins supercat_server `1ee67b8`, agent-factory `b1be64d`, supercat-4.0
 `db8affc`; the four server commits since `1ee67b8` are a freight calculator and touch nothing this agent reads). Last
 result record: `evals/RESULT_v0.15.md`.
@@ -24,6 +24,14 @@ result record: `evals/RESULT_v0.15.md`.
 | BC-DO-04 | DO-14 | A file that would shrink the catalog (review item) | Fixtures and cases only, not wired |
 | BC-DO-06 | OT6 v0.5 | Orders reps sent that SuperCat received and never saved | **Card v2**; names from the iPad's own copy; test-customer orders kept off the list; reviewed-period briefing |
 | BC-DO-07 | OT7 v0.3 | Reps on an app build that can drop or double-send orders | **Card v2**; reps named per build; build map as data (draft) |
+
+**Kylor's read of card v2 (later 2026-11-03), done as v0.16 (`evals/RESULT_v0.16.md`):** too much explaining; wants
+v1's simplicity with the specifics behind a toggle; "so what" for every card; no "in your account" (say "in your Orders
+list" / "sent to your ERP" where checked); clear "do it yourself" vs "we do it"; stop flagging things that may not be
+issues; validate before assuming. Done: every card has an audience; held orders and app versions are **support only**;
+the held check reads `skip_nonconfirmed_orders` (the only per-org export type rule). Wireframe of the next layout:
+private `reports/card_v3_wireframe_sca.html` (headline + one line; one question with "add them for me / I'll do it
+myself / not all"; details under a toggle). **Not built into the templates yet**; wait for Kylor's read of it.
 
 **Card v2** (`plan/CARD_V2.md`, `evals/RESULT_v0.15.md`): rep, customer, order number and type; "we received these and
 didn't save them" (SuperCat owns it); What we need from you (one yes/no question per order), What you can do now, What
@@ -66,7 +74,7 @@ and client-facing lists are not started. End state of flag-and-fix: `NORTH_STAR_
 **Next, in order:**
 1. Kylor's read of the v2 page; anything wrong becomes a case before the rule changes. Kyla's answers on the F29 page
    become cases when they arrive.
-2. BC-DO-07 NOT CHECKED case (no iPad logins in 30 days): one read at an org with none.
+2. (Moved down: BC-DO-07 is support only now, so its NOT CHECKED case is low value.)
 3. Connector health (BC-DO-09, `NORTH_STAR_v2.md`): cases first, one per connector family (NetSuite out, BC, QuickBooks,
    X1, X3, StdJSON push, Pull), from real reads; never read a secret.
 4. Then pictures (BC-DO-05), "the feed stopped" and inbound email, owners and gates, phase 2 onboarding, the fix loop
@@ -337,7 +345,7 @@ git clone https://github.com/SuperCatSolutionsLLC/agent-factory ~/scratch/dataop
 git clone https://github.com/SuperCatSolutionsLLC/supercat_server ~/scratch/dataops/supercat_server  # read-only
 cd ~/repos/supercat-data-ops
 python3 -I agents/data_ops/rules/run_rules.py     # expect PASS (23/23), exit 0
-python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json   # expect PASS (107/107)
+python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json   # expect PASS (111/111)
 ```
 
 - **Private folder.** `~/scratch/dataops/private/` holds the real org key, the raw rows and the

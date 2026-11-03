@@ -29,6 +29,8 @@ class Result:
     facts: list[str] = field(default_factory=list)
     items: list[dict] = field(default_factory=list)  # review items (RV1); not part of the answer turn
     note: str = ""  # card v2: the note for SuperCat support, never shown to the client (common.internal_note)
+    audience: str = "client"  # who may see the card: "client", or "support" only (Kylor 2026-11-03: a card reaches the
+    # client only when something they expected did not happen and there is a concrete thing to do)
 
     def candidate(self, question: str) -> dict:
         """The runner's conversation candidate: one turn, as a hand answer would be."""
@@ -44,6 +46,7 @@ class Result:
                         *self.facts,
                     ],
                     "answer": self.answer,
+                    "audience": self.audience,
                     **({"internal_note": self.note} if self.note else {}),
                 }
             ]
@@ -236,6 +239,7 @@ def run_record(result: "Result", *, contract: str, org: str, inputs: dict, facts
         "facts": facts,
         "banned_hits": check_banned(result.answer, contract),
         "internal_note": result.note,
+        "audience": result.audience,
         "note_banned_hits": check_banned(result.note, contract, audience="internal") if result.note else [],
         "gaps": gaps or [],
         "action": None,

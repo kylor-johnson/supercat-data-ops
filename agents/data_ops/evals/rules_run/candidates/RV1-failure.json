@@ -9,7 +9,8 @@
     "evaluated 73 of 73",
     "10 review items, 5 repeating"
    ],
-   "answer": "For review: 11 accepted files from September 28 to October 27, 2026 had refused rows or warnings (evaluated 73 of 73 imports in the last 30 days). Products: 3 of 6 files, 73 rows refused, 16 warnings. Most frequent: \"Item not found\" in 2 files (73 rows); \"Related item not found\" in 2 files (16 warnings). Customers: 3 of 23 files, 50 rows refused. Most frequent: \"Billing city can't be blank, Billing state can't be blank\" in 2 files (37 rows); \"Code has already been taken\" in 2 files (6 rows), and 5 more. Inventory: 5 of 15 files, 24 warnings. Most frequent: \"Product not found, record ignored\" in 5 files (24 warnings). None was rejected whole. Approve an issue once it is expected and it will not be flagged again."
+   "answer": "For review: 11 accepted files from September 28 to October 27, 2026 had refused rows or warnings (evaluated 73 of 73 imports in the last 30 days). Products: 3 of 6 files, 73 rows refused, 16 warnings. Most frequent: \"Item not found\" in 2 files (73 rows); \"Related item not found\" in 2 files (16 warnings). Customers: 3 of 23 files, 50 rows refused. Most frequent: \"Billing city can't be blank, Billing state can't be blank\" in 2 files (37 rows); \"Code has already been taken\" in 2 files (6 rows), and 5 more. Inventory: 5 of 15 files, 24 warnings. Most frequent: \"Product not found, record ignored\" in 5 files (24 warnings). None was rejected whole. Approve an issue once it is expected and it will not be flagged again.",
+   "audience": "client"
   }
  ]
 }

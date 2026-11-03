@@ -8,7 +8,8 @@
     "rule A2 v0.2",
     "evaluated 3 of 7"
    ],
-   "answer": "Nothing to report for Portal Invoices files: evaluated 3 of 7 imports (the Portal Invoices ones), none found without a clean file within 24 hours."
+   "answer": "Nothing to report for Portal Invoices files: evaluated 3 of 7 imports (the Portal Invoices ones), none found without a clean file within 24 hours.",
+   "audience": "client"
   }
  ]
 }

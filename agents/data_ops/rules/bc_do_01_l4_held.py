@@ -8,7 +8,7 @@ from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, da
                     plural, template)
 
 RULE_ID = "OT1-L4"
-VERSION = "0.3"
+VERSION = "0.4"
 CONTRACT = "BC-DO-01-L4"
 QUESTION = "Is any order my reps sent stored but held back from my ERP?"
 
@@ -23,6 +23,7 @@ QUESTION = "Is any order my reps sent stored but held back from my ERP?"
 LIVE_SQL = """
 SELECT
   (COALESCE(g.export_type, '') NOT IN ('', 'Pull')) AS push,
+  COALESCE(g.skip_nonconfirmed_orders, false) AS skip_nonconfirmed,
   count(o.id) AS submitted,
   count(o.id) FILTER (WHERE o.is_exported) AS exported,
   count(o.id) FILTER (WHERE NOT o.to_export AND NOT o.is_exported) AS held,
@@ -39,7 +40,7 @@ LEFT JOIN orders o ON o.organization_id = g.id
   AND o.is_submitted AND o.order_state = 'active' AND NOT COALESCE(o.is_marked_deleted, false)
   AND o.submit_date >= :from AND o.submit_date < :to
 WHERE g.id = :org_id
-GROUP BY g.export_type
+GROUP BY g.export_type, g.skip_nonconfirmed_orders
 LIMIT 1
 """
 # Per held row, a second read (one per order): other orders with the same uuid, and with the same base
@@ -52,6 +53,13 @@ LIMIT 1
 # already has, and a customer not named as a test. It is asked as one yes/no question per order, with the rep and
 # the customer named (rep_first_name, rep_last_name, bill_to_company_name on the orders row). Any other hold goes
 # to the note for support only, and the client's "What we checked" line counts it as not counted.
+#
+# v0.4 (Kylor 2026-11-03, "many firms don't want quotes going to their ERP"): the org setting
+# skip_nonconfirmed_orders is read (OrderExporting.export_order?: with it on, only Confirmed orders are sent; it is
+# the only per-org order-type rule, Verified supercat_server e9ef59a; the NetSuite exporter has none). A held order
+# of a type the org does not send is not flagged. And every L4 alert is for support only until the held orders are
+# explained: the two found (F37, F38) were made by one batch on 14 Aug, not by the submit path, and are the only
+# Quotes at their orgs the ERP did not take (749 of 750, 646 of 647). A client sees nothing from this check yet.
 
 
 TEST = re.compile(r"(?i)\btest")
@@ -61,8 +69,10 @@ def money(value: float) -> str:
     return f"${value:,.2f}"
 
 
-def looks_real(h: dict, types: dict | None) -> tuple[bool, str]:
-    """(flag it to the client?, why not). Kylor 2026-11-03: flag a hold only when it looks like a real order."""
+def looks_real(h: dict, types: dict | None, skip_nonconfirmed: bool = False) -> tuple[bool, str]:
+    """(flag it?, why not). Kylor 2026-11-03: flag a hold only when it looks like a real order the ERP should get."""
+    if skip_nonconfirmed and h.get("type") != "Confirmed":
+        return False, "the org sends only Confirmed orders"
     if h.get("earlier_copy_sent"):
         return False, "repeat"
     if not float(h.get("total") or 0):
@@ -102,7 +112,7 @@ def evaluate(fx: dict) -> Result:
     types = fx.get("types")
     real, kept = [], []
     for h in held:
-        ok, why = looks_real(h, types)
+        ok, why = looks_real(h, types, bool((fx.get("export") or {}).get("skip_nonconfirmed")))
         (real if ok else kept).append((h, why))
     base = [f"submitted {submitted}; exported {orders.get('exported')}; held and not sent {len(held)}; "
             f"flagged to the client {len(real)}; kept to the support note {len(kept)}"]
@@ -166,6 +176,8 @@ def evaluate(fx: dict) -> Result:
                 note_lines.append(F("note_kept_repeat"))
             else:
                 note_lines.append(f"{h['number']}: held, kept off the client card ({why}).")
+        if "skip_nonconfirmed" not in (fx.get("export") or {}):
+            note_lines.append("The org's Skip Non-Confirmed Orders setting was not read in this run.")
         if real:
             note_lines.append(T("note_release"))
         note_lines.append(T("note_why"))
@@ -173,4 +185,5 @@ def evaluate(fx: dict) -> Result:
     hits = check_banned(answer, CONTRACT)
     if hits:
         raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
-    return Result(RULE_ID, VERSION, outcome, submitted, submitted, answer, base, held, note)
+    return Result(RULE_ID, VERSION, outcome, submitted, submitted, answer, base, held, note,
+                  "support" if outcome == ALERT else "client")

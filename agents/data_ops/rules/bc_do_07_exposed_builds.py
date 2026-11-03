@@ -8,7 +8,7 @@ from pathlib import Path
 from common import ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, fill, internal_note, plural, template
 
 RULE_ID = "OT7"
-VERSION = "0.3"
+VERSION = "0.4"
 CONTRACT = "BC-DO-07"
 QUESTION = "Are my reps on an app build that can lose or duplicate orders?"
 WINDOW_DAYS = 30
@@ -23,6 +23,10 @@ MAP = json.loads(MAP_PATH.read_text(encoding="utf-8"))
 # v0.3, card v2 (plan/CARD_V2.md, Kylor: "call out the actual rep"): the reps on each old version are named (users
 # joined to org_users for the org, NAMES_SQL); the admin's step names them. No client decision, so no question and
 # no promise. When names were not read, the card gives counts per build and says so; never a partial list.
+#
+# v0.4 (Kylor 2026-11-03, "why does that matter to the client"): support only. The data gives no client
+# consequence yet: F29's four unsaved orders came from a rep on the current build. It returns to the client only
+# when tied to a real failure (a rep on an exposed build whose order was not saved).
 LIVE_SQL = f"""
 SELECT user_id, max(created_at) AS last_login,
        (array_agg(ipad_release ORDER BY created_at DESC))[1] AS latest_build,
@@ -140,4 +144,5 @@ def evaluate(fx: dict) -> Result:
     hits = check_banned(answer, CONTRACT)
     if hits:
         raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
-    return Result(RULE_ID, VERSION, outcome, checked, total, answer, base_facts, items, note)
+    return Result(RULE_ID, VERSION, outcome, checked, total, answer, base_facts, items, note,
+                  "support" if outcome == ALERT else "client")
