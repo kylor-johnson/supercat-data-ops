@@ -7,6 +7,8 @@ Read `SESSION_HANDOFF.md` first. It is the only file kept current every session.
 | File | What it is |
 |---|---|
 | `SESSION_HANDOFF.md` | State, what is waiting, standing rules, traps. Updated after every push. |
+| `../CONTEXT.md` | **Every source** (CEO System pages, strategy, Confluence, server code, Felix, private folder), which documents are current, which source wins on a conflict. |
+| `REVIEW_PROMPT.md` | Paste into a fresh session to stamp a worker session's stop. |
 | `NEXT_SESSION_PROMPT.md` | **Start here in a fresh session** (2026-11-03): what the agent is, the first task, the guardrails. |
 | `DATA_HEALTH_POV.md` | **The plan** (2026-11-03): the agent is the Data Health Monitor; sources, what it watches, named accounts, order of work, Kylor's open decisions. |
 | `FRESH_AGENT_PROMPT.md` | Superseded 2026-11-03 by the two above. |

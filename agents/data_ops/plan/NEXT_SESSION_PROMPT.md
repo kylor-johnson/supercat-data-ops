@@ -19,7 +19,8 @@ until Kylor or Kyla flag something.
    `python3 -I agents/data_ops/rules/run_rules.py` (expect 36/36) and
    `python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json`
    (expect 148/148).
-2. Read `plan/SESSION_HANDOFF.md` (the "Current state" section only), then `plan/DATA_HEALTH_POV.md`.
+2. Read `CONTEXT.md` (every source, which documents are current, which source wins on a conflict), then
+   `plan/SESSION_HANDOFF.md` (the "Current state" section only), then `plan/DATA_HEALTH_POV.md`.
 3. **Read the latest CEO System pages before planning anything.** Get the list from
    `https://ceosystem.supercatsolutions.com/dashboard` (curl works, no login), then fetch the newest of each:
    `support-reality`, `support-ceo-assist`, `onboarding-reality`, `agent-research`, `productengineering-reality`.
@@ -28,17 +29,33 @@ until Kylor or Kyla flag something.
 4. On the Mac mini, read the private addendum `~/scratch/dataops/private/HANDOFF_ADDENDUM_2026-11-03.md` (real names,
    reads, page paths). If it is missing, you are on another machine: work only from the repo and say so.
 
-## First task
+## The task
 
-**F15, did the two-brand inventory fix hold?** One read, one org: inventory rows per brand for each inventory load
-over the last 30 days (before and after Oct 19), with the load time. Kylor owes the CEO an answer on this (CS Assist,
-Oct 28). Report in plain words. Then build that read into the **overwrite check** (POV order of work, item 1), the
-same way PX1 was built:
+Do the item the handoff's "Current state" names as next. If it names none, do the next item in the POV's order of
+work. Build it the way PX1 and OW1 were built:
 - real read, then fixtures, then golden cases, then the rule, then the templates and banned phrases;
 - support only unless there is a so-what for the client.
 
-Then continue down the POV's order of work: the wipe guard for full-replace loads, ghost items, the alert channel
-spec, order landing on the named tickets, the per-integration health record.
+(Written 2026-11-03: Legrand's answer and the overwrite check, OW1, are done, with reviewer fixes pending. Next: the
+wipe guard for full-replace loads, starting with F21 customers.)
+
+## Stops (where you stop and wait for Kylor)
+
+1. **Stop 1, after the first read.** Answer in plain words what the read shows, before building anything. 5 lines at
+   most.
+2. **Stop 2, the check is built.** You have:
+   - the private page for Kylor, open in Chrome;
+   - both suites passing, the name scan clean, pushed;
+   - a 5-line report: what it flags, the real cases and the counterexample, reads used, tests, the commit, the page path.
+
+   Then wait. Kylor may have a fresh reviewer session check your work with `plan/REVIEW_PROMPT.md`. Apply what comes
+   back from either of them.
+3. **End of session** (after the stamp, or when Kylor says stop):
+   - update the handoff's "Current state";
+   - rewrite this file's "The task" note for the next item;
+   - commit, push, and say so.
+
+   A session builds one check. Start the next check in a fresh session, so no session runs long enough to drift.
 
 ## Guardrails (from this session's drift)
 

@@ -8,10 +8,12 @@ SuperCat's agent-factory as one folder (`agents/data_ops/`). Read `agents/data_o
 
 1. `git pull --rebase` (the work moves between machines).
 2. Read, in order:
-   1. `agents/data_ops/plan/SESSION_HANDOFF.md`: current state, what is waiting, standing rules, traps.
-   2. `agents/data_ops/README.md`: what exists and where, with test results.
-   3. `agents/data_ops/rules/RULES.md`: what each check means and Kylor's decisions.
-   4. Anything the handoff names as the next step.
+   1. `agents/data_ops/plan/NEXT_SESSION_PROMPT.md`: how a session starts, stops and ends (follow it).
+   2. `agents/data_ops/CONTEXT.md`: every source, which documents are current, which source wins.
+   3. `agents/data_ops/plan/SESSION_HANDOFF.md`: current state, what is waiting, standing rules, traps.
+   4. `agents/data_ops/README.md`: what exists and where, with test results.
+   5. `agents/data_ops/rules/RULES.md`: what each check means and Kylor's decisions.
+   6. Anything the handoff names as the next step.
 3. Run both tests from the repo root; they must pass before and after any change:
    ```
    python3 -I agents/data_ops/rules/run_rules.py

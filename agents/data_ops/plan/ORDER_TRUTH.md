@@ -107,7 +107,7 @@ for every part; step 5 below writes who can hold each.
 | **BC-DO-01** order did not reach the ERP | Scope stated as L5 only; add L4 (held, push orgs only) as its own class | Held order in a push org (failure); `to_export = false` in a pull org (counterexample: silent) |
 | **BC-DO-06** (new) orders the rep sent that SuperCat never stored | L2 from drafts with no order (DO-04's fixtures); L3 named as the guard when a matching older id exists | F9 (DO-04 failure); a recovered draft (silent); a draft whose older id is 30+ days old (says "held back by the replay guard", not "lost") |
 | **BC-DO-07** (new) reps on an app build that can lose or duplicate orders | `login_events.ipad_release` per rep against a pinned build-to-defect map | F26 as of today (4 reps exposed); an org all on 20260909 (silent); a rep with no login in 30 days (NOT CHECKED, not "safe") |
-| **BC-DO-08** (parked) same order in the ERP twice | D4. Waits on the ERP-connector question | Existing DO-11 fixtures |
+| **BC-DO-10** (parked; was BC-DO-08 until 2026-11-03, when that id went to the inventory overwrite check) same order in the ERP twice | D4. Waits on the ERP-connector question | Existing DO-11 fixtures |
 | BC-DO-02 to 05 | Unchanged | — |
 
 ## 6. Sequence

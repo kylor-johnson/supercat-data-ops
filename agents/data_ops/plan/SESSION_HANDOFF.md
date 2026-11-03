@@ -15,6 +15,12 @@ collections with no inventory and several loads a day. Kylor on v0.1: "otherwise
 `reports/inventory_overwrite_2026-11-03.html` (v0.2). **Waiting on Kylor's read of v0.2 before the next check** (the
 wipe guard for full-replace loads, F21 customers, POV item 1).
 
+**Reviewer, 2026-11-03 (fix before the next check):** (1) F15's inventory loads from Oct 14 on were measured from text cut at
+6,000 characters: every one of those events hit the cut, so "one file a day since Oct 14" and the 62–63 warnings a
+day are unproven. Re-read with server-side counts (warning occurrences and length of `data`, no `left()`), then
+re-run OW1 on the real sizes. (2) BC-DO-08 was reserved for the parked "same order in the ERP twice": that one is
+now BC-DO-10 (ORDER_TRUTH.md, RESEARCH_BOARD_REVIEW.md); OW1 keeps BC-DO-08. The next free id is BC-DO-11.
+
 **Tests:** golden set v0.22 PASS 166/166 (52 pass, 114 trip); rule output PASS 41/41; name scan clean. Release record
 regenerated. Private raw for OW1: `raw/live_2026-11-03/erp/f15_*`.
 Reads this part of the session (11): HelpScout #15469/#15492, F15 inventory per trade name and per collection, F15
