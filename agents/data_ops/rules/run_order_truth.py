@@ -206,6 +206,19 @@ def main() -> int:
         runs.append((r5, "BC-DO-01-L5", org_id, fx5, {"window": fx5["window"], "as_of": "2026-11-03T20:00Z"},
                      ["orders by created_at, 30 days", "skip_nonconfirmed read for these orgs: false"]))
 
+    # BC-DO-09 (FS1 v0.1), the feed reads of 2026-11-03 (F28 first runs per day; F22 days only)
+    import bc_do_09_feed_stopped as r9
+    f28 = load_v2("feed_287_firsts")
+    if f28:
+        runs.append((r9, "BC-DO-09", 287, {"org": "F28", "as_of": "2026-11-03T08:20:00", "firsts": f28["firsts"]},
+                     {"as_of": "2026-11-03T08:20Z", "window_days": 90}, ["rows with a fatal line left out"]))
+    f22 = load_v2("feed_302_days")
+    if f22:
+        CODES.setdefault(302, "F22")
+        firsts = {k: [f"2026-{d[:2]}-{d[2:]}" for d in v.split(",")] for k, v in f22["days"].items()}
+        runs.append((r9, "BC-DO-09", 302, {"org": "F22", "as_of": "2026-11-03T08:20:00", "firsts": firsts},
+                     {"as_of": "2026-11-03T08:20Z", "window_days": 90}, ["days only"]))
+
     for rule, contract, org_id, fx, inputs, gaps in runs:
         result = rule.evaluate(fx)
         org = CODES[org_id]

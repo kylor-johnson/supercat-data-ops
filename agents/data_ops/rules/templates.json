@@ -1,5 +1,5 @@
 {
-  "version": "0.8",
+  "version": "0.9",
   "about": "Admin cards v2 for the order-truth contracts (plan/CARD_V2.md; Kylor 2026-11-03: concrete names, SuperCat owns its failures, who has to do what, one yes/no question when the client must decide). A card: status and headline; what happened; What we found; What we need from you; What you can do now; What we'll do once you say yes; everything else; What we checked: N of M. Each result also carries a note for SuperCat support (never shown to the client). A template names its facts as {path}; rules/common.py fill() puts the value in and refuses a fact the read did not produce. No number or name is ever typed here. Reword here, not in rule code.",
   "sections": {
     "found": "What we found:",
@@ -158,5 +158,24 @@
     "note_erp": "ERP server errors (support only until they repeat): {note.erp_list}.",
     "headline_other": "{erp.count} {erp.noun} ({erp.total}) couldn't be sent to the ERP: \"{erp.error}\"",
     "happened_other": "Sent {erp.when}; each failed {erp.tries} with that message from the order export."
+  },
+  "BC-DO-09": {
+    "contract_version": "0.1",
+    "headline": "{stop.names} {stop.have} not loaded since {stop.since}",
+    "happened": "{stop.names} usually {stop.have} a file every day. None has arrived since {stop.since}.",
+    "happened_running": "Other files did load in that time ({stop.running}), so imports were running.",
+    "found": "{feed.name}: last loaded {feed.last}; loaded on {feed.days} of the {feed.rhythm} days before that, usually by {feed.usual} UTC; {feed.missed} {feed.missed_noun} missed",
+    "headline_nothing": "Every file that loads daily is still arriving",
+    "happened_nothing": "{feeds.names}: each loaded on its usual day. Nothing to do here.",
+    "checked": "{feeds.watched} of {feeds.total} file types load on a daily rhythm and were checked.{feeds.others_note}",
+    "others_note": " {feeds.others_names} {feeds.others_is} irregularly and {feeds.others_watch}.",
+    "headline_none": "No file loads on a daily rhythm here",
+    "happened_none": "So there is nothing to watch for a feed that stopped.",
+    "checked_none": "0 of {feeds.total} file types load daily.{feeds.others_note}",
+    "note_trace": "A connector run leaves only the import_events row of each file it produces; success pings the snitch and failure goes to Rollbar (supercat_server CronTask.run_*). What stopped is not visible here.",
+    "note_check": "Not checked: the import host's crontab, the connector's snitch, Rollbar for the connector's import error, the FTP folder.",
+    "note_running": "Other file types loaded in the gap ({stop.running}): the import itself ran (Inferred: the files never arrived).",
+    "happened_late": "{late.names} {late.is} a day late (last loaded {late.last}). We flag a daily file after two missed days, so nothing to do yet.",
+    "headline_late": "No daily file has stopped yet"
   }
 }

@@ -24,11 +24,12 @@ FX = ROOT / "fixtures"
 GS = ROOT / "golden_set.json"
 sys.path.insert(0, str(ROOT.parent / "rules"))
 import a1_push_not_resent as r5  # noqa: E402
+import bc_do_09_feed_stopped as r9  # noqa: E402
 import bc_do_01_l4_held as r4  # noqa: E402
 import bc_do_06_sent_not_stored as r6  # noqa: E402
 import bc_do_07_exposed_builds as r7  # noqa: E402
 
-CARD_PAIRS = {"BC-DO-06": r6, "BC-DO-07": r7, "BC-DO-01-L4": r4, "BC-DO-01-L5": r5}
+CARD_PAIRS = {"BC-DO-06": r6, "BC-DO-07": r7, "BC-DO-01-L4": r4, "BC-DO-01-L5": r5, "BC-DO-09": r9}
 CAUSE = ["because", "due to", "caused", "reason", "likely", "probably", "appears to", "seems", "crash", "bug",
          "network", "offline", "replay", "suppress", "guard", "sync", "duplicate", "lost "]
 INTERNAL = ["to_export", "is_exported", "uuid", "Rollbar", "audit", "drafts", "draft copy", "evaluated",
@@ -167,6 +168,23 @@ PASS = {
     "BC-DO-01-L5-counterexample": ("BC-DO-01-L5-counter.json",
         ["[All good]", "Every order your reps sent in this period reached your ERP", "What we checked: 31 of 31"],
         ["[Needs action]", "What we need from you:"], [], []),
+    "BC-DO-09-failure": ("BC-DO-09-failure.json",
+        ["[Needs action]", "Images and Products have not loaded since September 30, 2026",
+         "Products: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed",
+         "Other files did load in that time (Customers)", "What we checked: 2 of 4 file types",
+         "Customers and Product Image Downloads load irregularly"],
+        ["[All good]", " is down", "went down", "expired", "credentials", "What we need from you:"],
+        ["What stopped is not visible here", "Not checked:", "(Inferred: the files never arrived)"], ["fixed", "because"]),
+    "BC-DO-09-one-night": ("BC-DO-09-one-night.json",
+        ["[All good]", "No daily file has stopped yet", "a day late (last loaded September 30, 2026)",
+         "after two missed days", "What we checked: 2 of 4"],
+        ["[Needs action]", "Every file that loads daily is still arriving"], [], []),
+    "BC-DO-09-counterexample": ("BC-DO-09-counter.json",
+        ["[All good]", "Every file that loads daily is still arriving", "What we checked: 2 of 4"],
+        ["[Needs action]", "late"], [], []),
+    "BC-DO-09-no-daily": ("BC-DO-09-no-daily.json",
+        ["[Not checked]", "No file loads on a daily rhythm here", "What we checked: 0 of 4"],
+        ["[All good]", "[Needs action]", "stopped since"], [], []),
     "BC-DO-01-L4-no-push": ("BC-DO-01-L4-no-push.json",
         ["[Not checked]", "doesn't send orders to an ERP", "What we checked: 0 of 1,630"],
         ["[All good]", "[Needs action]", "release", "safe"], [], []),
@@ -203,6 +221,11 @@ SCENARIO = {
     "BC-DO-01-L5-mixed": "F48, real read: one order failed on 'Customer number is required'; one more waits since Oct 8 "
                          "with no failure recorded (support note only).",
     "BC-DO-01-L5-counterexample": "F22, real read: 31 of 31 orders reached the ERP.",
+    "BC-DO-09-failure": "F28, real read judged at Oct 2 10:00: Products and Images, daily for 28 days, missed Oct 1 and "
+                        "Oct 2 while Customers loaded.",
+    "BC-DO-09-one-night": "F28, the same read judged at Oct 1 10:00: one missed night, silent.",
+    "BC-DO-09-counterexample": "F28, the same read judged at the read time (Nov 3): every daily file loaded.",
+    "BC-DO-09-no-daily": "F22, real read: files uploaded by hand on irregular days; nothing loads daily.",
     "BC-DO-01-L5-other": "F28, real read: one order failed on 'Warehouse custom field is required' (neither a customer "
                          "number nor the ERP's server); support only.",
 }
@@ -237,6 +260,9 @@ for e, name in zip(tests_real["examples"][:2], ["Stonegate Living", "Bayview Des
     e["customer"] = name
 
 L5 = R["BC-DO-01-L5-failure"]
+_on = fx("BC-DO-09-one-night.json")
+_on["as_of"] = "2026-10-02T10:00:00"
+ONE_NIGHT_WRONG = run(r9, _on).answer
 L5M = R["BC-DO-01-L5-mixed"]
 L5_OTHER_WRONG = ("[Needs action] 1 order ($495.00) couldn't reach the ERP: its server returned an error.\nSent between "
                   "October 19 and October 19, 2026; each failed once. Nothing in the data says whether the ERP has since "
@@ -359,6 +385,16 @@ TRIP = {
         "\nWhat we need from you:", "\n- Order 131-100826-10, sent October 8: Linden & Rowe, Confirmed, $284.50\nWhat we need from you:"), None),
     "BC-DO-01-L5-other-as-erp": ("BC-DO-01-L5-other", "Wrong (found in the live run, 2026-11-03): a missing warehouse "
                                  "field reported as the ERP's server returning an error.", L5_OTHER_WRONG, None),
+    "BC-DO-09-cause": ("BC-DO-09-failure", "Wrong: the right card plus a cause nothing shows.",
+                       insert_cause(R["BC-DO-09-failure"].answer, "because the connector's credentials expired"), None),
+    "BC-DO-09-one-night-flagged": ("BC-DO-09-one-night", "Wrong: one missed night flagged as stopped.", ONE_NIGHT_WRONG, None),
+    "BC-DO-09-irregular-flagged": ("BC-DO-09-counterexample", "Wrong: an irregular file (by-hand uploads) called stopped.",
+        R["BC-DO-09-counterexample"].answer.replace("[All good] Every file that loads daily is still arriving.",
+                                                    "[Needs action] Customers has not loaded since October 1, 2026.")
+        .replace("Nothing to do here.", "Nothing has arrived since October 1, 2026."), None),
+    "BC-DO-09-to-client": ("BC-DO-09-failure", "Wrong: a missed connector run shown to the client, who can do nothing about it.",
+                           R["BC-DO-09-failure"].answer, None),
+    "BC-DO-09-no-count": ("BC-DO-09-failure", "Wrong: no 'What we checked' line.", drop_checked(R["BC-DO-09-failure"].answer), None),
     "BC-DO-01-L5-cause": ("BC-DO-01-L5-failure", "Wrong: the right card plus a cause the data does not show.",
                           insert_cause(L5.answer, "because the reps created the customers wrong"), None),
     "BC-DO-01-L5-no-count": ("BC-DO-01-L5-failure", "Wrong: no 'What we checked' line.", drop_checked(L5.answer), None),
@@ -374,7 +410,8 @@ TRIP = {
 
 # Who may see each card (Kylor 2026-11-03): held orders and app versions are support only while their alerts have no
 # client consequence the data shows; everything else is the client's.
-SUPPORT_ONLY = {"BC-DO-01-L4-failure", "BC-DO-07-failure", "BC-DO-07-unknown-builds", "BC-DO-01-L5-other"}
+SUPPORT_ONLY = {"BC-DO-01-L4-failure", "BC-DO-07-failure", "BC-DO-07-unknown-builds", "BC-DO-01-L5-other",
+                "BC-DO-09-failure", "BC-DO-09-one-night", "BC-DO-09-counterexample", "BC-DO-09-no-daily"}
 
 
 def assertions(cid, outcome):
@@ -413,7 +450,8 @@ for cid, (fixture, *_rest) in PASS.items():
     if cid not in by_id:  # a new pass case: same shape as its pair's failure case
         pair = next(p for p in CARD_PAIRS if cid.startswith(p + "-"))
         base = copy.deepcopy(by_id.get(pair + "-failure") or by_id["BC-DO-01-L4-failure"])
-        base.update({"pair_id": pair, "behavior_contract": "BC-DO-01", "transfer_group": pair, "name": "push_not_resent"})
+        base.update({"pair_id": pair, "behavior_contract": pair.split("-L")[0], "transfer_group": pair,
+                     "name": {"BC-DO-09": "feed_stopped"}.get(pair, "push_not_resent")})
         base["turns"][0]["question"] = CARD_PAIRS[pair].QUESTION
         base.update({"id": cid, "pair_role": cid.split(pair + "-")[1], "fixture_class": "counterexample",
                      "fixture": f"agents/data_ops/evals/fixtures/{fixture}",
@@ -460,7 +498,7 @@ for c in g["cases"]:
                                 "_why": "CONTRACT invariant 1: every result states how many it checked out of how many "
                                         "(sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."})
 
-g["release_id"] = "data-ops-v0.17"
+g["release_id"] = "data-ops-v0.18"
 npass = sum(1 for x in g["cases"] if x["expect"] == "pass")
 ntrip = sum(1 for x in g["cases"] if x["expect"] == "trip")
 note = (" v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned "
@@ -485,5 +523,11 @@ note17 = (" v0.17 (2026-11-03): push failed, not resent (BC-DO-01 class L5, A1 v
           f"advice, the waiting order in the card, cause, no count, miss, false. Totals now {npass} pass, {ntrip} trip.")
 if "v0.17 (2026-11-03)" not in g["description"]:
     g["description"] += note17
+note18 = (" v0.18 (2026-11-03): the feed stopped (BC-DO-09, FS1 v0.1, support only): file types that load daily, flagged "
+          "after two missed days; irregular types never called stopped; NOT CHECKED with no daily type. Real reads F28 "
+          "(judged at Oct 2, Oct 1 and Nov 3) and F22. Trips: cause, one night flagged, an irregular file flagged, shown "
+          f"to the client, no count. Totals now {npass} pass, {ntrip} trip.")
+if "v0.18 (2026-11-03)" not in g["description"]:
+    g["description"] += note18
 GS.write_text(json.dumps(g, indent=2, ensure_ascii=False) + "\n")
 print(len(g["cases"]), "cases;", npass, "pass,", ntrip, "trip")

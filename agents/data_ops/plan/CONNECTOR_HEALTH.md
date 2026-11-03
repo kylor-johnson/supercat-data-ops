@@ -2,7 +2,7 @@
 
 Written 2026-11-03, after Kylor's read of card v2 ("we're focusing on the wrong things"; "all of this needs to be
 validated before we keep making assumptions"). Orgs are pseudonyms (key private). Every claim is Verified (source) or
-Inferred. Nothing is built yet; this sets the cases.
+Inferred. Built since: A1 v0.3 (`../evals/RESULT_v0.17.md`) and FS1 v0.1 (`../evals/RESULT_v0.18.md`).
 
 ## What a connector leaves in the database (Verified, supercat_server `e9ef59a`)
 

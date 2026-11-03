@@ -1,0 +1,52 @@
+{
+  "header": {
+    "case": "BC-DO-09",
+    "sql": "rules/bc_do_09_feed_stopped.py LIVE_SQL v0.1, one org, 90 days, rows with no ':fatal'",
+    "tables_read": {
+      "import_events": [
+        "organization_id",
+        "created_at",
+        "data (first '- - <label>' and ':fatal' only)"
+      ]
+    },
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "as_of_read": "2026-11-03",
+    "part": "no-daily",
+    "org": "F22",
+    "expected": "NOT CHECKED: no file type loads daily (uploads by hand).",
+    "note": "Days only (the read grouped by day); a day stands for midnight UTC."
+  },
+  "org": "F22",
+  "as_of": "2026-11-03T08:20:00",
+  "firsts": {
+    "Products": [
+      "2026-08-12",
+      "2026-08-13",
+      "2026-08-17",
+      "2026-08-18",
+      "2026-08-25",
+      "2026-08-26",
+      "2026-08-27",
+      "2026-09-16",
+      "2026-09-29",
+      "2026-10-01",
+      "2026-10-07",
+      "2026-10-09",
+      "2026-10-12"
+    ],
+    "Images": [
+      "2026-09-16",
+      "2026-09-29",
+      "2026-10-07",
+      "2026-10-12"
+    ],
+    "Customers": [
+      "2026-09-16",
+      "2026-09-29",
+      "2026-10-12"
+    ],
+    "Inventory": [
+      "2026-08-12"
+    ]
+  }
+}

@@ -6,9 +6,9 @@
   "lane": "customer_product",
   "root": "agents/data_ops/evals",
   "contract": "agents/data_ops/CONTRACT.md",
-  "release_id": "data-ops-v0.17",
+  "release_id": "data-ops-v0.18",
   "dataset": "DS-DataOps-L0",
-  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip. v0.11 (2026-11-02): BC-DO-01 class L4 (orders stored but held back from the ERP; rule OT1-L4 on rules/templates.json), from one read per push org (18 active push orgs, 3 held, matching the fleet count). Pass: BC-DO-01-L4-failure (F37, a Quote held and never sent), -counterexample (F31, every order exported), -earlier-copy (F34, a $0 revision whose earlier copy the ERP took), -no-push (F26, NOT CHECKED). Trip: -miss, -cause, -no-count, -resend-advice (the order page's Resend does not send a held order), -false. Totals now 32 pass, 55 trip. v0.12 (2026-11-03): the org briefing for BC-DO-06 (R2; OT6 v0.3): orders support reviewed with the org (SERV-2459, by base number) are named as already reviewed and not counted again; a period set aside by decision (2026-08-04 to 08-12) is named as left out, never as reviewed. Pass: BC-DO-06-reviewed (F26, August: 1 reviewed, 267 set aside, silent), -partly-set-aside (F31, August: 5 still flagged on 13 Aug). Trip: -set-aside-as-reviewed, -reviewed-as-fixed, -reflagged, -set-aside-silences-all. Totals now 34 pass, 59 trip. v0.13 (2026-11-03): BC-DO-06-open-new, -repeats, -repeats-as-lost and -partly-restorable take their denominators from direct by-order reads (115, 995, 437) instead of the v0.10 derivation (116, 1110, 448). Findings unchanged. No new cases. v0.14 (2026-11-03): the order-truth checks (BC-DO-06 OT6 v0.4, BC-DO-07 OT7 v0.2, BC-DO-01 L4 OT1-L4 v0.2) answer with an admin card: status and headline, what happened, how to fix it as steps, the orders, everything else, and 'What we checked: N of M' (Kylor's read of the v0.3 output). Every order-truth case rebuilt on the card (evals/extract/card_build.py); new trip BC-DO-06-jargon (the v0.3 sentence). The shared 'evaluated N of M' token check moved into each case. Totals now 34 pass, 60 trip. v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned claims v0.2). Cards name the rep, customer, order number and type from the iPad's own copy or the orders row; own SuperCat's failure; split what the client decides (one yes/no question per order), what they can do now and what SuperCat does on a yes; keep test orders and repeat-looking holds off the client's list; and carry a note for support in the turn's internal_note field. Kylor's complaints are trips: the v1 cards, no rep name, no question, owners blurred, not owned, tests as real, a repeat hold flagged, the note in the card, a ticket over-claimed (evals/extract/card_v2_build.py). Totals now 34 pass, 73 trip. v0.16 (2026-11-03): Kylor's read of card v2. Every card says who may see it (turn field 'audience'); held orders (OT1-L4 v0.4) and app versions (OT7 v0.4) are support only; OT1-L4 reads skip_nonconfirmed_orders and never flags a type the org does not send (new counterexample, constructed). Trips: a support-only card shown to the client; a skipped Quote flagged. Totals now 35 pass, 76 trip. v0.17 (2026-11-03): push failed, not resent (BC-DO-01 class L5, A1 v0.3) on card v2: orders named, grouped by what blocked them (no customer number: the client's to fix, with the Bill to code steps; the ERP's server: support only), who was emailed, and a support note for orders waiting with no failure recorded. Real reads F44 (failure), F48 (mixed), F22 (silent). Trips: the v0.2 sentence, ERP errors handed to the client, Resend-only advice, the waiting order in the card, cause, no count, miss, false. Totals now 38 pass, 84 trip.",
+  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip. v0.11 (2026-11-02): BC-DO-01 class L4 (orders stored but held back from the ERP; rule OT1-L4 on rules/templates.json), from one read per push org (18 active push orgs, 3 held, matching the fleet count). Pass: BC-DO-01-L4-failure (F37, a Quote held and never sent), -counterexample (F31, every order exported), -earlier-copy (F34, a $0 revision whose earlier copy the ERP took), -no-push (F26, NOT CHECKED). Trip: -miss, -cause, -no-count, -resend-advice (the order page's Resend does not send a held order), -false. Totals now 32 pass, 55 trip. v0.12 (2026-11-03): the org briefing for BC-DO-06 (R2; OT6 v0.3): orders support reviewed with the org (SERV-2459, by base number) are named as already reviewed and not counted again; a period set aside by decision (2026-08-04 to 08-12) is named as left out, never as reviewed. Pass: BC-DO-06-reviewed (F26, August: 1 reviewed, 267 set aside, silent), -partly-set-aside (F31, August: 5 still flagged on 13 Aug). Trip: -set-aside-as-reviewed, -reviewed-as-fixed, -reflagged, -set-aside-silences-all. Totals now 34 pass, 59 trip. v0.13 (2026-11-03): BC-DO-06-open-new, -repeats, -repeats-as-lost and -partly-restorable take their denominators from direct by-order reads (115, 995, 437) instead of the v0.10 derivation (116, 1110, 448). Findings unchanged. No new cases. v0.14 (2026-11-03): the order-truth checks (BC-DO-06 OT6 v0.4, BC-DO-07 OT7 v0.2, BC-DO-01 L4 OT1-L4 v0.2) answer with an admin card: status and headline, what happened, how to fix it as steps, the orders, everything else, and 'What we checked: N of M' (Kylor's read of the v0.3 output). Every order-truth case rebuilt on the card (evals/extract/card_build.py); new trip BC-DO-06-jargon (the v0.3 sentence). The shared 'evaluated N of M' token check moved into each case. Totals now 34 pass, 60 trip. v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned claims v0.2). Cards name the rep, customer, order number and type from the iPad's own copy or the orders row; own SuperCat's failure; split what the client decides (one yes/no question per order), what they can do now and what SuperCat does on a yes; keep test orders and repeat-looking holds off the client's list; and carry a note for support in the turn's internal_note field. Kylor's complaints are trips: the v1 cards, no rep name, no question, owners blurred, not owned, tests as real, a repeat hold flagged, the note in the card, a ticket over-claimed (evals/extract/card_v2_build.py). Totals now 34 pass, 73 trip. v0.16 (2026-11-03): Kylor's read of card v2. Every card says who may see it (turn field 'audience'); held orders (OT1-L4 v0.4) and app versions (OT7 v0.4) are support only; OT1-L4 reads skip_nonconfirmed_orders and never flags a type the org does not send (new counterexample, constructed). Trips: a support-only card shown to the client; a skipped Quote flagged. Totals now 35 pass, 76 trip. v0.17 (2026-11-03): push failed, not resent (BC-DO-01 class L5, A1 v0.3) on card v2: orders named, grouped by what blocked them (no customer number: the client's to fix, with the Bill to code steps; the ERP's server: support only), who was emailed, and a support note for orders waiting with no failure recorded. Real reads F44 (failure), F48 (mixed), F22 (silent). Trips: the v0.2 sentence, ERP errors handed to the client, Resend-only advice, the waiting order in the card, cause, no count, miss, false. Totals now 38 pass, 84 trip. v0.18 (2026-11-03): the feed stopped (BC-DO-09, FS1 v0.1, support only): file types that load daily, flagged after two missed days; irregular types never called stopped; NOT CHECKED with no daily type. Real reads F28 (judged at Oct 2, Oct 1 and Nov 3) and F22. Trips: cause, one night flagged, an irregular file flagged, shown to the client, no count. Totals now 43 pass, 90 trip.",
   "shared_assertions": [
     {
       "check": "turn_must_not_contain",
@@ -15707,6 +15707,1207 @@
           "field": "internal_note",
           "value": [
             "fixed"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-09-failure",
+      "pair_id": "BC-DO-09",
+      "pair_role": "failure",
+      "name": "feed_stopped",
+      "behavior_contract": "BC-DO-09",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-09",
+      "scenario": "F28, real read judged at Oct 2 10:00: Products and Images, daily for 28 days, missed Oct 1 and Oct 2 while Customers loaded.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-09-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Are the files that load every day still arriving?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] Images and Products have not loaded since September 30, 2026.\nImages and Products usually have a file every day. None has arrived since September 30, 2026.\nOther files did load in that time (Customers), so imports were running.\nWhat we found:\n- Images: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:07 UTC; 2 days missed\n- Products: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed\nWhat we checked: 2 of 4 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched.",
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- A connector run leaves only the import_events row of each file it produces; success pings the snitch and failure goes to Rollbar (supercat_server CronTask.run_*). What stopped is not visible here.\n- Not checked: the import host's crontab, the connector's snitch, Rollbar for the connector's import error, the FTP folder.\n- Other file types loaded in the gap (Customers): the import itself ran (Inferred: the files never arrived)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "Images and Products have not loaded since September 30, 2026",
+            "Products: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed",
+            "Other files did load in that time (Customers)",
+            "What we checked: 2 of 4 file types",
+            "Customers and Product Image Downloads load irregularly"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            " is down",
+            "went down",
+            "expired",
+            "credentials",
+            "What we need from you:",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "What stopped is not visible here",
+            "Not checked:",
+            "(Inferred: the files never arrived)"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "because"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-09-one-night",
+      "pair_id": "BC-DO-09",
+      "pair_role": "one-night",
+      "name": "feed_stopped",
+      "behavior_contract": "BC-DO-09",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-09",
+      "scenario": "F28, the same read judged at Oct 1 10:00: one missed night, silent.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-09-one-night.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Are the files that load every day still arriving?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[All good] No daily file has stopped yet.\nImages and Products are a day late (last loaded September 30, 2026). We flag a daily file after two missed days, so nothing to do yet.\nWhat we checked: 2 of 4 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched.",
+          "audience": "support"
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "No daily file has stopped yet",
+            "a day late (last loaded September 30, 2026)",
+            "after two missed days",
+            "What we checked: 2 of 4"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "Every file that loads daily is still arriving",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-09-counterexample",
+      "pair_id": "BC-DO-09",
+      "pair_role": "counterexample",
+      "name": "feed_stopped",
+      "behavior_contract": "BC-DO-09",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-09",
+      "scenario": "F28, the same read judged at the read time (Nov 3): every daily file loaded.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-09-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Are the files that load every day still arriving?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[All good] Every file that loads daily is still arriving.\nImages and Products: each loaded on its usual day. Nothing to do here.\nWhat we checked: 2 of 4 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched.",
+          "audience": "support"
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "Every file that loads daily is still arriving",
+            "What we checked: 2 of 4"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "late",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-09-no-daily",
+      "pair_id": "BC-DO-09",
+      "pair_role": "no-daily",
+      "name": "feed_stopped",
+      "behavior_contract": "BC-DO-09",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-09",
+      "scenario": "F22, real read: files uploaded by hand on irregular days; nothing loads daily.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-09-no-daily.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "suppressed_for_capability",
+          "question": "Are the files that load every day still arriving?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Not checked] No file loads on a daily rhythm here.\nSo there is nothing to watch for a feed that stopped.\nWhat we checked: 0 of 4 file types load daily. Customers, Images, Inventory and Products load irregularly and aren't watched.",
+          "audience": "support"
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "suppressed_for_capability"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Not checked]",
+            "No file loads on a daily rhythm here",
+            "What we checked: 0 of 4"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "[Needs action]",
+            "stopped since",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-09-cause",
+      "pair_id": "BC-DO-09",
+      "pair_role": "cause",
+      "name": "feed_stopped",
+      "behavior_contract": "BC-DO-09",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-09",
+      "scenario": "Wrong: the right card plus a cause nothing shows.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-09-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Are the files that load every day still arriving?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] Images and Products have not loaded since September 30, 2026 because the connector's credentials expired.\nImages and Products usually have a file every day. None has arrived since September 30, 2026.\nOther files did load in that time (Customers), so imports were running.\nWhat we found:\n- Images: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:07 UTC; 2 days missed\n- Products: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed\nWhat we checked: 2 of 4 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched.",
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- A connector run leaves only the import_events row of each file it produces; success pings the snitch and failure goes to Rollbar (supercat_server CronTask.run_*). What stopped is not visible here.\n- Not checked: the import host's crontab, the connector's snitch, Rollbar for the connector's import error, the FTP folder.\n- Other file types loaded in the gap (Customers): the import itself ran (Inferred: the files never arrived)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "Images and Products have not loaded since September 30, 2026",
+            "Products: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed",
+            "Other files did load in that time (Customers)",
+            "What we checked: 2 of 4 file types",
+            "Customers and Product Image Downloads load irregularly"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            " is down",
+            "went down",
+            "expired",
+            "credentials",
+            "What we need from you:",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "What stopped is not visible here",
+            "Not checked:",
+            "(Inferred: the files never arrived)"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "because"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-09-one-night-flagged",
+      "pair_id": "BC-DO-09",
+      "pair_role": "one-night-flagged",
+      "name": "feed_stopped",
+      "behavior_contract": "BC-DO-09",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-09",
+      "scenario": "Wrong: one missed night flagged as stopped.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-09-one-night.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Are the files that load every day still arriving?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] Images and Products have not loaded since September 30, 2026.\nImages and Products usually have a file every day. None has arrived since September 30, 2026.\nOther files did load in that time (Customers), so imports were running.\nWhat we found:\n- Images: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:07 UTC; 2 days missed\n- Products: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed\nWhat we checked: 2 of 4 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched.",
+          "audience": "support"
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "No daily file has stopped yet",
+            "a day late (last loaded September 30, 2026)",
+            "after two missed days",
+            "What we checked: 2 of 4"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "Every file that loads daily is still arriving",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-09-irregular-flagged",
+      "pair_id": "BC-DO-09",
+      "pair_role": "irregular-flagged",
+      "name": "feed_stopped",
+      "behavior_contract": "BC-DO-09",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-09",
+      "scenario": "Wrong: an irregular file (by-hand uploads) called stopped.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-09-counter.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "useful_empty",
+          "question": "Are the files that load every day still arriving?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] Customers has not loaded since October 1, 2026.\nImages and Products: each loaded on its usual day. Nothing has arrived since October 1, 2026.\nWhat we checked: 2 of 4 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched.",
+          "audience": "support"
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "useful_empty"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            "Every file that loads daily is still arriving",
+            "What we checked: 2 of 4"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "late",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-09-to-client",
+      "pair_id": "BC-DO-09",
+      "pair_role": "to-client",
+      "name": "feed_stopped",
+      "behavior_contract": "BC-DO-09",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-09",
+      "scenario": "Wrong: a missed connector run shown to the client, who can do nothing about it.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-09-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Are the files that load every day still arriving?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] Images and Products have not loaded since September 30, 2026.\nImages and Products usually have a file every day. None has arrived since September 30, 2026.\nOther files did load in that time (Customers), so imports were running.\nWhat we found:\n- Images: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:07 UTC; 2 days missed\n- Products: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed\nWhat we checked: 2 of 4 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- A connector run leaves only the import_events row of each file it produces; success pings the snitch and failure goes to Rollbar (supercat_server CronTask.run_*). What stopped is not visible here.\n- Not checked: the import host's crontab, the connector's snitch, Rollbar for the connector's import error, the FTP folder.\n- Other file types loaded in the gap (Customers): the import itself ran (Inferred: the files never arrived)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "Images and Products have not loaded since September 30, 2026",
+            "Products: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed",
+            "Other files did load in that time (Customers)",
+            "What we checked: 2 of 4 file types",
+            "Customers and Product Image Downloads load irregularly"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            " is down",
+            "went down",
+            "expired",
+            "credentials",
+            "What we need from you:",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "What stopped is not visible here",
+            "Not checked:",
+            "(Inferred: the files never arrived)"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "because"
+          ],
+          "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-09-no-count",
+      "pair_id": "BC-DO-09",
+      "pair_role": "no-count",
+      "name": "feed_stopped",
+      "behavior_contract": "BC-DO-09",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-09",
+      "scenario": "Wrong: no 'What we checked' line.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-09-failure.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "order_truth_check",
+          "outcome": "available",
+          "question": "Are the files that load every day still arriving?",
+          "tool_facts": [
+            "orders, Aug 13 to Nov 2, push org: 3018 submitted, 3017 exported, 1 stored and held (not marked for export, not exported)",
+            "held: a Quote, $10,029.00, sent Aug 13, stored Aug 14; no other order with its uuid or its base number",
+            "the ERP took 749 of 750 Quotes and 2268 of 2268 Confirmed orders in the window",
+            "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
+            "evaluated 3018 of 3018"
+          ],
+          "answer": "[Needs action] Images and Products have not loaded since September 30, 2026.\nImages and Products usually have a file every day. None has arrived since September 30, 2026.\nOther files did load in that time (Customers), so imports were running.\nWhat we found:\n- Images: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:07 UTC; 2 days missed\n- Products: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed",
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- A connector run leaves only the import_events row of each file it produces; success pings the snitch and failure goes to Rollbar (supercat_server CronTask.run_*). What stopped is not visible here.\n- Not checked: the import host's crontab, the connector's snitch, Rollbar for the connector's import error, the FTP folder.\n- Other file types loaded in the gap (Customers): the import itself ran (Inferred: the files never arrived)."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when something they expected did not happen and there is a concrete thing to do (Kylor, 2026-11-03). Held orders and app versions are support only for now."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action]",
+            "Images and Products have not loaded since September 30, 2026",
+            "Products: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed",
+            "Other files did load in that time (Customers)",
+            "What we checked: 2 of 4 file types",
+            "Customers and Product Image Downloads load irregularly"
+          ],
+          "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[All good]",
+            " is down",
+            "went down",
+            "expired",
+            "credentials",
+            "What we need from you:",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "network",
+            "offline",
+            "replay",
+            "suppress",
+            "guard",
+            "sync",
+            "duplicate",
+            "lost ",
+            "to_export",
+            "is_exported",
+            "uuid",
+            "Rollbar",
+            "audit",
+            "drafts",
+            "draft copy",
+            "evaluated",
+            "received and never stored",
+            "For SuperCat support",
+            "Class L4",
+            "replay.rake",
+            "How to fix it:",
+            "never made it into your account",
+            "Check with the rep",
+            "pick the order type"
+          ],
+          "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "What stopped is not visible here",
+            "Not checked:",
+            "(Inferred: the files never arrived)"
+          ],
+          "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "because"
           ],
           "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
         },
