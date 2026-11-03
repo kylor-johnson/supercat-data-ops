@@ -27,6 +27,7 @@ import bc_do_01_l4_held  # noqa: E402
 import bc_do_05_pictures  # noqa: E402
 import bc_do_06_sent_not_stored  # noqa: E402
 import bc_do_07_exposed_builds  # noqa: E402
+import bc_do_08_inventory_overwrite  # noqa: E402
 import bc_do_09_feed_stopped  # noqa: E402
 import rv1_accepted_with_issues  # noqa: E402
 from common import load_fixture  # noqa: E402
@@ -42,6 +43,7 @@ RULES = {
     "BC-DO-01-L5": a1_push_not_resent,
     "BC-DO-09": bc_do_09_feed_stopped,
     "BC-DO-05": bc_do_05_pictures,
+    "BC-DO-08": bc_do_08_inventory_overwrite,
 }
 
 DATA_OPS = HERE.parent

@@ -36,7 +36,7 @@ channel is not.
 | In | Did the feed run? | `import_events` per file type against its rhythm (real schedules in the CronJob runbook) | Built: BC-DO-09 FS1 (support only) |
 | In | Rejected file, or loaded with refused rows? | fatal and warning lines | A2, RV1: sentences in code, not on card3 |
 | In | Did a load wipe or shrink data? | counts before and after full-replace loads (customers, products) | DO-14 cases only, not wired; engineering has a manual preview for F21 |
-| In | Did one feed overwrite another? (F15 two brands) | inventory counts per brand, load to load | **Not built** |
+| In | Did one feed overwrite another? (F15 two brands) | inventory per brand against active products; loads per day | Built 2026-11-03: BC-DO-08 OW1 v0.1 (client card); load-over-load counts wait on the health record |
 | In | Does a feed name things that do not exist? | "Product not found, record ignored", "Related item not found"; pictures | Pictures built (BC-DO-05 PX1); ghost items **not built** |
 | Out | Every order the rep sent saved? | audit log vs orders | Built: BC-DO-06 (client card) |
 | Out | Every saved order reached the ERP? | export state and errors by class | Built: BC-DO-01 L5 (client card for no customer number) |

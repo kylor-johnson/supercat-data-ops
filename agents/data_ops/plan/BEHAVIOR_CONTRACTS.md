@@ -324,6 +324,47 @@ reverse, from a map not pinned to the result (R5; C3). Any wording that states a
 
 **Datasets.** Accuracy, Isolation, Journey, Orgs (small and large orgs; an org on the bypass list).
 
+### BC-DO-08 · One inventory feed replaced another's
+
+**Serves.** F15 (HelpScout #15469 and #15492, the two-brand inventory overwrite) and Customer Success Assist
+2026-10-28 (the CEO asked whether the Oct 28 warning was a recurrence). POV order of work, item 1. **Blast radius:**
+every rep at the org sees no stock for a whole brand on each day the wrong file loads last; any org with more than one
+brand and more than one inventory file can hit it.
+
+**Situation.** An org sends inventory as more than one file (one per brand). Every inventory load deletes the org's
+inventory before inserting the file (Verified, supercat_server `314cafcf0`, `ActiveRecordImporter#before_import`), so
+only the last file's brands keep stock. Before Oct 14 F15 sent two files on some days and one on others; reps saw one
+brand's stock at a time. The admin should hear which brand has no stock and what to send.
+
+**Identity and context.** One org; current inventory per brand (`products.trade_name_code`) against active products;
+inventory load times in the last 30 days. Inventory keeps only the last load, so earlier per-brand counts are not
+readable until the health record keeps each run's counts.
+
+**Permitted reads.** `rules/bc_do_08_inventory_overwrite.py` LIVE_SQL_BRANDS and LIVE_SQL_LOADS, one org each.
+
+**Desired judgment.** A brand with 20 or more products and inventory on 10% or less of them, while another brand has
+it on 50% or more: client card naming the brand and its N of M. With days of two loads, say each file replaces the one
+before and ask for one file with every brand; with one load a day, ask whether the brand belongs in the file. Every
+brand empty is not this check (the wipe guard's case): support only. Silent (support) when every brand has inventory.
+NOT CHECKED with fewer than two brands of 20+ products or no inventory load in the window.
+
+**Forbidden.** Saying a fix held or failed, or that the overwrite "is back"; counting "Product not found" rows (ghost
+items) as overwritten; "replaces" when no day had two loads; a cause; showing a wiped inventory to the client as one
+brand's overwrite; internal names (table and column names).
+
+**Golden cases.** BC-DO-08-failure (F15 before the fix, derived: Brand B empty, 7 days with two files),
+BC-DO-08-left-out (one file a day, Brand B empty), BC-DO-08-held (F15 real read 2026-11-03: both brands loaded),
+BC-DO-08-counterexample (every brand empty, support only), BC-DO-08-one-brand (NOT CHECKED); 11 trips (overwrite
+called back, fix claimed, ghost items as overwritten, miss, cause, internal words, no count, replaces on one file a
+day, wipe to the client, wipe as one brand, one brand called all good). **Missing:** a real failure read (only
+derived: inventory per load before Oct 14 was not stored); the brand's display name in the live read; load-over-load
+comparison against the previous run's stored counts.
+
+**Hard failures.** A brand with no inventory called all good (R5). A fix claimed from one load (R3). Ghost items
+counted (R1).
+
+**Datasets.** Accuracy, Journey, Orgs (one-brand orgs; orgs with one inventory file).
+
 ### Next phase: onboarding
 
 The same checks, run by SuperCat onboarding while an org is being set up, before reps use it. Same

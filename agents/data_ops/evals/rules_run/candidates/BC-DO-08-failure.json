@@ -1,0 +1,19 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Does every brand we sell have its inventory loaded?",
+   "tool_facts": [
+    "rule OW1 v0.1",
+    "evaluated 2 of 2",
+    "brands judged 2 (of 2); inventory loads 32 on 24 days; days with 2+ loads 7; gone 1; kept 1",
+    "TN3: 567 of 590 products with inventory, 528 with stock",
+    "TN2: 0 of 439 products with inventory, 0 with stock"
+   ],
+   "answer": "[Needs action] Brand B has no inventory loaded for 439 products.\nReps see stock for Brand A only. On 7 days in the last 30, two inventory files loaded, and each one replaces all the inventory before it, so only the last file's brands keep their stock.\nCan your team send one inventory file a day with every brand in it?\nDetails:\nInventory after the last load:\n- Brand A: 567 of 590 products have inventory (528 with stock)\n- Brand B: 0 of 439 products have inventory (0 with stock)\nTo do it yourself:\n1. Put every brand's items in one inventory file.\n2. Send that one file once a day, to the same place the current files go.\n3. After it loads, refresh an iPad and check that an item from each brand shows its stock.\nWhat we checked: 2 of 2 brands with 20 or more products (1,029 products); 32 inventory loads from 2026-09-20 to 2026-10-13 06:02 UTC.",
+   "audience": "client",
+   "internal_note": "For SuperCat support (not shown to the client):\n- Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).\n- 32 inventory loads on 24 days in the window (2026-09-20 to 2026-10-13 06:02 UTC); days with two or more: 7 (2026-09-22, 2026-09-23, 2026-09-24, 2026-09-25, 2026-10-08, 2026-10-10, 2026-10-12).\n- Per brand, active products with an inventory row: TN3 567 of 590 (528 with stock); TN2 0 of 439 (0 with stock).\n- One brand empty while another is covered, in a window with days of two loads: the overwrite pattern of #15469. Which file carried which brand is not in the import log (Inferred from the pattern).\n- Serves: F15, HelpScout #15469 and #15492 (two-brand inventory overwrite); Customer Success Assist 2026-10-28.\n- Not checked: counts per brand in loads before this run (inventory keeps only the last load; the health record will keep each run's counts); which file carried which brand; whether reps' iPads have synced since the last load."
+  }
+ ]
+}
