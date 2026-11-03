@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Are the pictures we sent showing on our products?",
+   "tool_facts": [
+    "rule PX1 v0.1",
+    "evaluated 6749 of 6749",
+    "active 6749; main picture showing 1792; near 0; refused 21; never uploaded 4934; no picture named 2; require photos False"
+   ],
+   "answer": "[Needs action] 21 products can't show a picture: the import refused or couldn't match the picture names, but none sold in the last year or is new.\nNames the import refused (/, ( or )): 21. Pictures uploaded a little off from the name the products file asks for: 0. Support only: nothing shows the client needs these.\nWhat we found:\n- CUOR / TQFV / YQTII BOSQ,: refused name CUOR / TQFV / YQTII BOSQ\n- HI27/VX/04: refused name HI27/VX/04.jpg\n- KPA4495-XDTQ/YUDDR: refused name KPA4495-XDTQ/YUDDR.jpg\n- KPA4498-BQFD/RTXFUTQ: refused name KPA4498-BQFD/RTXFUTQ.jpg\n- KQ4993-BQTPE/CJOUL: refused name KQ4993-BQTPE/CJOUL.jpg\n- KQQ4400-CJOUL/BQFD: refused name KQQ4400-CJOUL/BQFD.jpg\n- KQQ4997-BQFD/VFQXC: refused name KQQ4997-BQFD/VFQXC.jpg\n- VB-9034 (0) SAMPLE: refused name VB-9034 (0) SAMPLE.jpg\n- VB-9037 (2) SAMPLE: refused name VB-9037 (2) SAMPLE.jpg\n- VB-9039 (2) SAMPLE: refused name VB-9039 (2) SAMPLE.jpg\n- VB-9770 SAMPLE (1): refused name VB-9770 SAMPLE (1).jpg\n- VB-9770 SAMPLE (7): refused name VB-9770 SAMPLE (7).jpg\n- VB-9772 SAMPLE (0): refused name VB-9772 SAMPLE (0).jpg\n- VB-9772 SAMPLE (1): refused name VB-9772 SAMPLE (1).jpg\n- VB-9772 SAMPLE (2): refused name VB-9772 SAMPLE (2).jpg\n- VB-9772 SAMPLE (7): refused name VB-9772 SAMPLE (7).jpg\n- VB-9772 SAMPLE (9): refused name VB-9772 SAMPLE (9).jpg\n- VB-9794 SAMPLE (2): refused name VB-9794 SAMPLE (2).jpg\n- VB-9794 SAMPLE (9): refused name VB-9794 SAMPLE (9).jpg\n- WT-9447 (2) SAMPLE: refused name WT-9447 (2) SAMPLE.jpg\n- XT-9442 (9) SAMPLE: refused name XT-9442 (9) SAMPLE.jpg\nWhat we checked: 6,749 of 6,749 active products, each checked for whether its main picture shows (1,792 do).",
+   "audience": "support",
+   "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,934 (7 sold; main-name endings: (item number only) 4,931, _z140 1, _22z22 1, _pp261 1); no picture named 2.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+  }
+ ]
+}

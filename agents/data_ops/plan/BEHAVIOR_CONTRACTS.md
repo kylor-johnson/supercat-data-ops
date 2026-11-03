@@ -220,15 +220,25 @@ suggested pair as certain; suggesting another active product's picture as the ma
 "missing" when only their pictures are; renaming, uploading or changing any file or product; listing
 every row in the message.
 
-**Golden cases. None yet.** To build, from de-identified active orgs:
-- failure, close file: names with an extra letter or space (F19 pattern);
-- failure, never uploaded, grouped by suffix (F20 pattern);
-- counterexample, case only: `ABC.JPG` named, `abc.jpg` on the server; silent;
-- counterexample, another product's file: the near name is used by a different active item (F17
-  pattern); not paired;
-- timing: files on the server not yet processed; "not processed yet", not missing;
-- no picture named, marked intended; silent;
-- isolation: a near name that exists only in another org; never paired.
+**Built 2026-11-03: PX1 v0.1** (`../rules/bc_do_05_pictures.py`, `../evals/RESULT_v0.20.md`). Kylor's calls the same
+day narrow the judgment above: **flag a picture only when an import failed it**, never a catalog that simply has few
+pictures (the "never uploaded" group goes to the support note, not the client); a client card needs a "so what" (one
+of the products sold in 365 days or is new); and **Require Photos** (`product_synch_requires_photo`, the setting he
+hit at an onboarding org) changes the stakes: with it on, a product with no main picture is not on the iPad at all.
+Classes built: uploaded a little off (dash for underscore, .png or .tif for the .jpg the products file asks for, hidden
+character or space), names the import refuses (/ ( )), and Require Photos on. Not built yet (no real case): a picture
+lost in a load (needs the previous run's state) and picture links that failed to download.
+
+Golden cases (golden set v0.20): F20 real read (19 pictures a little off, 12 sold: client card); F17 real read (one
+.tif on a product that sold: client card; 21 refused names on unsold samples: note); F17 without its .tif (derived:
+support only); Require Photos with 43 new products (built from Kylor's report). Trips: never-uploaded flagged,
+"case-sensitive", a loose match (another item's photo), a prefix match (another item's refused name), refused names on
+unsold products shown to the client, Require Photos worded as an empty picture, "missing products", the hidden
+character offered as renamable, cause, no count, a miss.
+
+The earlier case list, kept for the record: failure, close file (F19 pattern); failure, never uploaded, grouped by
+suffix (F20 pattern: now note only); counterexample, case only (silent: matching ignores case); counterexample,
+another product's file (never paired); timing (files not processed yet); no picture named, marked intended; isolation.
 
 Scan values (F18) are a candidate for the same check later. **Hypothesis**: the agent cannot read the
 printed tag, so it could only spot a scan value whose format differs from the org's other items.

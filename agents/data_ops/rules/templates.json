@@ -1,5 +1,5 @@
 {
-  "version": "0.10",
+  "version": "0.11",
   "about": "Admin cards v2 for the order-truth contracts (plan/CARD_V2.md; Kylor 2026-11-03: concrete names, SuperCat owns its failures, who has to do what, one yes/no question when the client must decide). A card: status and headline; what happened; What we found; What we need from you; What you can do now; What we'll do once you say yes; everything else; What we checked: N of M. Each result also carries a note for SuperCat support (never shown to the client). A template names its facts as {path}; rules/common.py fill() puts the value in and refuses a fact the read did not produce. No number or name is ever typed here. Reword here, not in rule code.",
   "sections": {
     "found": "What we found:",
@@ -202,5 +202,63 @@
     "note_running": "Other file types loaded in the gap ({stop.running}): the import itself ran (Inferred: the files never arrived).",
     "happened_late": "{late.names} {late.is} a day late (last loaded {late.last}). We flag a daily file after two missed days, so nothing to do yet.",
     "headline_late": "No daily file has stopped yet"
+  },
+  "BC-DO-05": {
+    "contract_version": "0.1",
+    "checked": "{active} of {active} active products, each checked for whether its main picture shows ({shown} do).",
+    "headline_nothing": "Every picture you uploaded is attached to its product",
+    "happened_nothing": "No picture name was refused by an import, and no uploaded picture is a little off from the name a product asks for. Nothing to do here.",
+    "headline_no_products": "There are no active products here",
+    "happened_no_products": "So there are no pictures to check.",
+    "more_rows": "And {more.n} more.",
+    "v3_head_hidden": "{hid.count} {hid.new}{hid.noun} {hid.isnt} on your reps' iPads",
+    "v3_line_hidden": "\"Require Photos?\" is on, so a product without a picture isn't sent to the iPad, and {hid.these} no picture yet.",
+    "v3_q_hidden": "Want us to turn off \"Require Photos?\" so {hid.they_show} now, without a picture? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).",
+    "v3_found_title_hidden": "The products:",
+    "steps_hidden": [
+      "In the Admin Console, open your eCat App Behavior settings, untick \"Require Photos?\" and save.",
+      "The products show on the iPad after the reps' next sync. Once their pictures are in, you can tick it again."
+    ],
+    "v3_we_do_hidden": "We untick \"Require Photos?\" for you and tell you once the products show.",
+    "else_hidden": "Products that have a picture aren't affected.",
+    "v3_head_near": "{near.count} {near.pictures} you uploaded {near.arent} showing on {near.their} {near.products}",
+    "v3_line_near": "{near.each} a little different from the name your products file asks for, so {near.the_product} an empty picture.{near.sold_line}",
+    "sold_one": " This product sold in the last year.",
+    "sold_some": " {near.sold} of these products sold in the last year.",
+    "v3_q_near": "Want us to add {fix.these} under the name{fix.s} your products file asks for? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).",
+    "v3_found_title_near": "The pictures:",
+    "v3_row_near": "{row.item}{row.mark}: your products file asks for {row.asked}; we have {row.have}",
+    "steps_near": [
+      "Rename each picture above to the name your products file asks for, or change the name in your products file to the one we have. Either works, and capital letters don't matter.",
+      "Upload the renamed pictures to the /images folder, or in the Admin Console use Tools, Import Images, Product Photos."
+    ],
+    "step_png": "Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches.",
+    "v3_we_do_near": "We upload a copy of each picture under the name your products file asks for. Your products file doesn't change, and the pictures show once the upload is processed.",
+    "hidden_char_line": "{hid_char.count} more can't be fixed by renaming: the {hid_char.number} a hidden character ({hid_char.items}). It needs removing in the system that builds your products file.",
+    "v3_q_hidden_char": "Can you remove the hidden character from {hid_char.items} in the system that builds your products file? Reply \"I'll do it myself\" once it's done.",
+    "step_hidden_char": "In the system that builds your products file, retype the item number {hid_char.items} so it has no hidden character, and send the file again.",
+    "v3_head_refused": "{ref.count} {ref.noun} can't show a picture: picture names can't contain /, ( or )",
+    "v3_line_refused": "Your products file gives {ref.their} pictures names with one of those characters, so every load of the file drops them.",
+    "v3_q_refused": "Want us to pick a name for each and add the pictures under it? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).",
+    "v3_found_title_refused": "The products:",
+    "v3_row_refused": "{row.item}{row.mark}: refused name {row.name}",
+    "steps_refused": [
+      "In your products file, give each product above a picture name without /, ( or ) (a dash instead of /, for example).",
+      "Upload the pictures under those names to the /images folder.",
+      "They show after the next load of your products file."
+    ],
+    "v3_we_do_refused": "We send you a name to use for each product, and once you send the pictures we upload them under those names.",
+    "refused_tail": "{ref.count} more {ref.noun} can't show a picture: {ref.their} picture names contain /, ( or ), which the import refuses.",
+    "else_standing": "{else.standing} other {else.noun} we haven't received. That isn't an import problem: they show as soon as the pictures arrive.",
+    "else_standing_short": "Other products that show no picture name pictures we haven't received. That isn't an import problem: they show as soon as the pictures arrive.",
+    "headline_support": "{sup.count} {sup.noun} can't show a picture: the import refused or couldn't match the picture names, but none sold in the last year or is new",
+    "happened_support": "Names the import refused (/, ( or )): {sup.refused}. Pictures uploaded a little off from the name the products file asks for: {sup.near}. Support only: nothing shows the client needs these.",
+    "note_class": "By product: a little off (dash for underscore, extension, hidden character or space) {note.near} ({note.kinds}; {note.near_sold} sold in {sold_days} days); name refused by the import {note.refused} ({note.refused_sold} sold); named but never uploaded {note.standing} ({note.standing_sold} sold; main-name endings: {note.suffixes}); no picture named {note.no_name}.",
+    "note_require": "Require Photos is {note.require} (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.",
+    "note_refused": "Refused: a picture name with / ( or ) is dropped at every products load with a warning ({note.loads} products loads in {note.days} days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.",
+    "note_standing": "Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.",
+    "note_cats": "Named but never uploaded, by category code: {note.cats}.",
+    "note_case": "Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.",
+    "note_not_checked": "Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
   }
 }

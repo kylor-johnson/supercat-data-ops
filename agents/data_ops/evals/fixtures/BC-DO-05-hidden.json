@@ -1,0 +1,266 @@
+{
+  "header": {
+    "tables_read": {
+      "products": [
+        "item_number",
+        "images_json",
+        "new_item",
+        "category_codes",
+        "deleted"
+      ],
+      "product_images": [
+        "product_image_file_name",
+        "product_image_updated_at"
+      ],
+      "organizations": [
+        "product_synch_requires_photo"
+      ],
+      "orders": [
+        "order_items (item_number only)",
+        "created_at",
+        "is_submitted"
+      ],
+      "import_events": [
+        "created_at",
+        "data (image and products blocks, cut at 30,000 characters each)"
+      ]
+    },
+    "sql": "rules/bc_do_05_pictures.py LIVE_SQL_FILES and LIVE_SQL_CONTEXT, one org per read, 2026-11-03",
+    "window": "current products and files; orders in the last 365 days; import logs in the last 45 days",
+    "pseudonyms": "Every letter and digit of item numbers and picture names goes through one random substitution, key private (evals/extract/px1_fixtures.py); punctuation, hidden characters and extensions are kept; counts are real.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Private raw/live_2026-11-03/pictures/.",
+    "as_of": "2026-11-03 (DB clock)",
+    "case": "BC-DO-05",
+    "part": "failure",
+    "org": "constructed",
+    "constructed": "From Kylor's report of 2026-11-03 (an onboarding org): Require Photos on, 43 new products with no picture named, kept off the iPad. No read; item numbers made up; 500 other products with pictures.",
+    "expected": "ALERT (client): 43 new products aren't on the reps' iPads; the question offers to untick Require Photos."
+  },
+  "org": {
+    "requires_photo": true
+  },
+  "active": 543,
+  "shown": 500,
+  "missing": [],
+  "no_name": [
+    [
+      "NW-1000",
+      false,
+      true
+    ],
+    [
+      "NW-1001",
+      false,
+      true
+    ],
+    [
+      "NW-1002",
+      false,
+      true
+    ],
+    [
+      "NW-1003",
+      false,
+      true
+    ],
+    [
+      "NW-1004",
+      false,
+      true
+    ],
+    [
+      "NW-1005",
+      false,
+      true
+    ],
+    [
+      "NW-1006",
+      false,
+      true
+    ],
+    [
+      "NW-1007",
+      false,
+      true
+    ],
+    [
+      "NW-1008",
+      false,
+      true
+    ],
+    [
+      "NW-1009",
+      false,
+      true
+    ],
+    [
+      "NW-1010",
+      false,
+      true
+    ],
+    [
+      "NW-1011",
+      false,
+      true
+    ],
+    [
+      "NW-1012",
+      false,
+      true
+    ],
+    [
+      "NW-1013",
+      false,
+      true
+    ],
+    [
+      "NW-1014",
+      false,
+      true
+    ],
+    [
+      "NW-1015",
+      false,
+      true
+    ],
+    [
+      "NW-1016",
+      false,
+      true
+    ],
+    [
+      "NW-1017",
+      false,
+      true
+    ],
+    [
+      "NW-1018",
+      false,
+      true
+    ],
+    [
+      "NW-1019",
+      false,
+      true
+    ],
+    [
+      "NW-1020",
+      false,
+      true
+    ],
+    [
+      "NW-1021",
+      false,
+      true
+    ],
+    [
+      "NW-1022",
+      false,
+      true
+    ],
+    [
+      "NW-1023",
+      false,
+      true
+    ],
+    [
+      "NW-1024",
+      false,
+      true
+    ],
+    [
+      "NW-1025",
+      false,
+      true
+    ],
+    [
+      "NW-1026",
+      false,
+      true
+    ],
+    [
+      "NW-1027",
+      false,
+      true
+    ],
+    [
+      "NW-1028",
+      false,
+      true
+    ],
+    [
+      "NW-1029",
+      false,
+      true
+    ],
+    [
+      "NW-1030",
+      false,
+      true
+    ],
+    [
+      "NW-1031",
+      false,
+      true
+    ],
+    [
+      "NW-1032",
+      false,
+      true
+    ],
+    [
+      "NW-1033",
+      false,
+      true
+    ],
+    [
+      "NW-1034",
+      false,
+      true
+    ],
+    [
+      "NW-1035",
+      false,
+      true
+    ],
+    [
+      "NW-1036",
+      false,
+      true
+    ],
+    [
+      "NW-1037",
+      false,
+      true
+    ],
+    [
+      "NW-1038",
+      false,
+      true
+    ],
+    [
+      "NW-1039",
+      false,
+      true
+    ],
+    [
+      "NW-1040",
+      false,
+      true
+    ],
+    [
+      "NW-1041",
+      false,
+      true
+    ],
+    [
+      "NW-1042",
+      false,
+      true
+    ]
+  ],
+  "candidate_files": [],
+  "refused_names": [],
+  "loads": {}
+}

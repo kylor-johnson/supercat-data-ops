@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Are the pictures we sent showing on our products?",
+   "tool_facts": [
+    "rule PX1 v0.1",
+    "evaluated 6749 of 6749",
+    "active 6749; main picture showing 1792; near 1; refused 21; never uploaded 4933; no picture named 2; require photos False"
+   ],
+   "answer": "[Needs action] 1 picture you uploaded isn't showing on its product.\nThe picture's name is a little different from the name your products file asks for, so the product shows an empty picture. This product sold in the last year.\nWant us to add this picture under the name your products file asks for? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe pictures:\n- 98-996 (sold in the last year): your products file asks for 98-996.jpg; we have 98-996.tif\nTo do it yourself:\n1. Rename each picture above to the name your products file asks for, or change the name in your products file to the one we have. Either works, and capital letters don't matter.\n2. Upload the renamed pictures to the /images folder, or in the Admin Console use Tools, Import Images, Product Photos.\n3. Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches.\nIf you reply \"Do it for me\":\n- We upload a copy of each picture under the name your products file asks for. Your products file doesn't change, and the pictures show once the upload is processed.\n4,933 other products name pictures we haven't received. That isn't an import problem: they show as soon as the pictures arrive.\nWhat we checked: 6,749 of 6,749 active products, each checked for whether its main picture shows (1,792 do).",
+   "audience": "client",
+   "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 1 (extension 1; 1 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,933 (6 sold; main-name endings: (item number only) 4,930, _z140 1, _22z22 1, _pp261 1); no picture named 2.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+  }
+ ]
+}

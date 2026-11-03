@@ -498,7 +498,7 @@ for c in g["cases"]:
                                 "_why": "CONTRACT invariant 1: every result states how many it checked out of how many "
                                         "(sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."})
 
-g["release_id"] = "data-ops-v0.19"
+g.setdefault("release_id", "data-ops-v0.19")  # newer builders (px1_build.py) set later releases
 npass = sum(1 for x in g["cases"] if x["expect"] == "pass")
 ntrip = sum(1 for x in g["cases"] if x["expect"] == "trip")
 note = (" v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned "

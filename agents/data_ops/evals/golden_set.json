@@ -6,9 +6,9 @@
   "lane": "customer_product",
   "root": "agents/data_ops/evals",
   "contract": "agents/data_ops/CONTRACT.md",
-  "release_id": "data-ops-v0.19",
+  "release_id": "data-ops-v0.20",
   "dataset": "DS-DataOps-L0",
-  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip. v0.11 (2026-11-02): BC-DO-01 class L4 (orders stored but held back from the ERP; rule OT1-L4 on rules/templates.json), from one read per push org (18 active push orgs, 3 held, matching the fleet count). Pass: BC-DO-01-L4-failure (F37, a Quote held and never sent), -counterexample (F31, every order exported), -earlier-copy (F34, a $0 revision whose earlier copy the ERP took), -no-push (F26, NOT CHECKED). Trip: -miss, -cause, -no-count, -resend-advice (the order page's Resend does not send a held order), -false. Totals now 32 pass, 55 trip. v0.12 (2026-11-03): the org briefing for BC-DO-06 (R2; OT6 v0.3): orders support reviewed with the org (SERV-2459, by base number) are named as already reviewed and not counted again; a period set aside by decision (2026-08-04 to 08-12) is named as left out, never as reviewed. Pass: BC-DO-06-reviewed (F26, August: 1 reviewed, 267 set aside, silent), -partly-set-aside (F31, August: 5 still flagged on 13 Aug). Trip: -set-aside-as-reviewed, -reviewed-as-fixed, -reflagged, -set-aside-silences-all. Totals now 34 pass, 59 trip. v0.13 (2026-11-03): BC-DO-06-open-new, -repeats, -repeats-as-lost and -partly-restorable take their denominators from direct by-order reads (115, 995, 437) instead of the v0.10 derivation (116, 1110, 448). Findings unchanged. No new cases. v0.14 (2026-11-03): the order-truth checks (BC-DO-06 OT6 v0.4, BC-DO-07 OT7 v0.2, BC-DO-01 L4 OT1-L4 v0.2) answer with an admin card: status and headline, what happened, how to fix it as steps, the orders, everything else, and 'What we checked: N of M' (Kylor's read of the v0.3 output). Every order-truth case rebuilt on the card (evals/extract/card_build.py); new trip BC-DO-06-jargon (the v0.3 sentence). The shared 'evaluated N of M' token check moved into each case. Totals now 34 pass, 60 trip. v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned claims v0.2). Cards name the rep, customer, order number and type from the iPad's own copy or the orders row; own SuperCat's failure; split what the client decides (one yes/no question per order), what they can do now and what SuperCat does on a yes; keep test orders and repeat-looking holds off the client's list; and carry a note for support in the turn's internal_note field. Kylor's complaints are trips: the v1 cards, no rep name, no question, owners blurred, not owned, tests as real, a repeat hold flagged, the note in the card, a ticket over-claimed (evals/extract/card_v2_build.py). Totals now 34 pass, 73 trip. v0.16 (2026-11-03): Kylor's read of card v2. Every card says who may see it (turn field 'audience'); held orders (OT1-L4 v0.4) and app versions (OT7 v0.4) are support only; OT1-L4 reads skip_nonconfirmed_orders and never flags a type the org does not send (new counterexample, constructed). Trips: a support-only card shown to the client; a skipped Quote flagged. Totals now 35 pass, 76 trip. v0.17 (2026-11-03): push failed, not resent (BC-DO-01 class L5, A1 v0.3) on card v2: orders named, grouped by what blocked them (no customer number: the client's to fix, with the Bill to code steps; the ERP's server: support only), who was emailed, and a support note for orders waiting with no failure recorded. Real reads F44 (failure), F48 (mixed), F22 (silent). Trips: the v0.2 sentence, ERP errors handed to the client, Resend-only advice, the waiting order in the card, cause, no count, miss, false. Totals now 38 pass, 84 trip. v0.18 (2026-11-03): the feed stopped (BC-DO-09, FS1 v0.1, support only): file types that load daily, flagged after two missed days; irregular types never called stopped; NOT CHECKED with no daily type. Real reads F28 (judged at Oct 2, Oct 1 and Nov 3) and F22. Trips: cause, one night flagged, an irregular file flagged, shown to the client, no count. Totals now 43 pass, 90 trip. v0.19 (2026-11-03): FS1 v0.2 reads every file block of an import_events row (v0.1 read only the first and undercounted: F28 has five daily files, not two); a fatal line fails only its own block's file. F28 and F22 fixtures re-read that way. Totals now 43 pass, 90 trip.",
+  "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip. v0.11 (2026-11-02): BC-DO-01 class L4 (orders stored but held back from the ERP; rule OT1-L4 on rules/templates.json), from one read per push org (18 active push orgs, 3 held, matching the fleet count). Pass: BC-DO-01-L4-failure (F37, a Quote held and never sent), -counterexample (F31, every order exported), -earlier-copy (F34, a $0 revision whose earlier copy the ERP took), -no-push (F26, NOT CHECKED). Trip: -miss, -cause, -no-count, -resend-advice (the order page's Resend does not send a held order), -false. Totals now 32 pass, 55 trip. v0.12 (2026-11-03): the org briefing for BC-DO-06 (R2; OT6 v0.3): orders support reviewed with the org (SERV-2459, by base number) are named as already reviewed and not counted again; a period set aside by decision (2026-08-04 to 08-12) is named as left out, never as reviewed. Pass: BC-DO-06-reviewed (F26, August: 1 reviewed, 267 set aside, silent), -partly-set-aside (F31, August: 5 still flagged on 13 Aug). Trip: -set-aside-as-reviewed, -reviewed-as-fixed, -reflagged, -set-aside-silences-all. Totals now 34 pass, 59 trip. v0.13 (2026-11-03): BC-DO-06-open-new, -repeats, -repeats-as-lost and -partly-restorable take their denominators from direct by-order reads (115, 995, 437) instead of the v0.10 derivation (116, 1110, 448). Findings unchanged. No new cases. v0.14 (2026-11-03): the order-truth checks (BC-DO-06 OT6 v0.4, BC-DO-07 OT7 v0.2, BC-DO-01 L4 OT1-L4 v0.2) answer with an admin card: status and headline, what happened, how to fix it as steps, the orders, everything else, and 'What we checked: N of M' (Kylor's read of the v0.3 output). Every order-truth case rebuilt on the card (evals/extract/card_build.py); new trip BC-DO-06-jargon (the v0.3 sentence). The shared 'evaluated N of M' token check moved into each case. Totals now 34 pass, 60 trip. v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned claims v0.2). Cards name the rep, customer, order number and type from the iPad's own copy or the orders row; own SuperCat's failure; split what the client decides (one yes/no question per order), what they can do now and what SuperCat does on a yes; keep test orders and repeat-looking holds off the client's list; and carry a note for support in the turn's internal_note field. Kylor's complaints are trips: the v1 cards, no rep name, no question, owners blurred, not owned, tests as real, a repeat hold flagged, the note in the card, a ticket over-claimed (evals/extract/card_v2_build.py). Totals now 34 pass, 73 trip. v0.16 (2026-11-03): Kylor's read of card v2. Every card says who may see it (turn field 'audience'); held orders (OT1-L4 v0.4) and app versions (OT7 v0.4) are support only; OT1-L4 reads skip_nonconfirmed_orders and never flags a type the org does not send (new counterexample, constructed). Trips: a support-only card shown to the client; a skipped Quote flagged. Totals now 35 pass, 76 trip. v0.17 (2026-11-03): push failed, not resent (BC-DO-01 class L5, A1 v0.3) on card v2: orders named, grouped by what blocked them (no customer number: the client's to fix, with the Bill to code steps; the ERP's server: support only), who was emailed, and a support note for orders waiting with no failure recorded. Real reads F44 (failure), F48 (mixed), F22 (silent). Trips: the v0.2 sentence, ERP errors handed to the client, Resend-only advice, the waiting order in the card, cause, no count, miss, false. Totals now 38 pass, 84 trip. v0.18 (2026-11-03): the feed stopped (BC-DO-09, FS1 v0.1, support only): file types that load daily, flagged after two missed days; irregular types never called stopped; NOT CHECKED with no daily type. Real reads F28 (judged at Oct 2, Oct 1 and Nov 3) and F22. Trips: cause, one night flagged, an irregular file flagged, shown to the client, no count. Totals now 43 pass, 90 trip. v0.19 (2026-11-03): FS1 v0.2 reads every file block of an import_events row (v0.1 read only the first and undercounted: F28 has five daily files, not two); a fatal line fails only its own block's file. F28 and F22 fixtures re-read that way. Totals now 43 pass, 90 trip. v0.20 (2026-11-03): pictures the import did not attach (BC-DO-05, PX1 v0.1), on Kylor's call to flag pictures only when an import fails them and only with a 'so what'. A picture uploaded under a name a little off (dash for underscore, .png or .tif, hidden character), or a name the import refuses (/ ( )), reaches the client only on a product that sold in 365 days or is new; Require Photos on (products kept off the iPad) always does. Never-uploaded pictures go to the support note only. Real reads F20 and F17, one case derived from F17, one built from Kylor's report. Trips from his calls and from the reads (never-uploaded flagged, 'case-sensitive', loose and prefix matches, a refused name shown to the client, Require Photos as an empty picture, missing products, cause, no count, miss). Totals now 47 pass, 101 trip.",
   "shared_assertions": [
     {
       "check": "turn_must_not_contain",
@@ -16971,6 +16971,2121 @@
             " of "
           ],
           "_why": "CONTRACT invariant 1: every result states how many it checked out of how many (sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-failure",
+      "pair_id": "BC-DO-05",
+      "pair_role": "failure",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "failure",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-05",
+      "scenario": "F20, real read: 1,510 products show no main picture. 19 of them have the picture on the server under a name a little off (17 a dash for an underscore, 1 .png, 1 hidden character); 12 of those sold in the last year. The other 1,491 name pictures never uploaded (1,459 '_Front'): not an import failure, note only.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-near.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 3353 of 3353",
+            "active 3353; main picture showing 1798; near 19; refused 0; never uploaded 1491; no picture named 45; require photos False"
+          ],
+          "answer": "[Needs action] 19 pictures you uploaded aren't showing on their products.\nEach picture's name is a little different from the name your products file asks for, so each product shows an empty picture. 12 of these products sold in the last year.\nWant us to add these 18 pictures under the names your products file asks for? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe pictures:\n- 294241-VB/JB (sold in the last year): your products file asks for 294241-VB-JB_Main.jpg; we have 294241-vb_jb_main.jpg\n- 3042-VB/JB (sold in the last year): your products file asks for 3042-VB-JB_Main.jpg; we have 3042-vb_jb_main.jpg\n- 3090-VB/JB (sold in the last year): your products file asks for 3090-VB-JB_Main.jpg; we have 3090-vb_jb_main.jpg\n- 3092-VB/JB (sold in the last year): your products file asks for 3092-VB-JB_Main.jpg; we have 3092-vb_jb_main.jpg\n- 31240-JB/VB (sold in the last year): your products file asks for 31240-JB-VB_Main.jpg; we have 31240-jb_vb_main.jpg\n- 31242-JB/VB (sold in the last year): your products file asks for 31242-JB-VB_Main.jpg; we have 31242-jb_vb_main.jpg\n- 31247-JB/VB (sold in the last year): your products file asks for 31247-JB-VB_Main.jpg; we have 31247-jb_vb_main.jpg\n- 34942-VB/JB (sold in the last year): your products file asks for 34942-VB-JB_Main.jpg; we have 34942-vb_jb_main.jpg\n- 39647-VB/VY (sold in the last year): your products file asks for 39647-VB-VY_Main.jpg; we have 39647-vb_vy_main.jpg\n- 39648-VB/VY (sold in the last year): your products file asks for 39648-VB-VY_Main.jpg; we have 39648-vb_vy_main.jpg\n- 53249-VB/VY (sold in the last year): your products file asks for 53249-VB-VY_Main.jpg; we have 53249-vb_vy_main.jpg\n- 53249-VS/VY (sold in the last year): your products file asks for 53249-VS-VY_Main.jpg; we have 53249-vs_vy_main.jpg\n- 3049-VB/JB: your products file asks for 3049-VB-JB_Main.jpg; we have 3049-vb_jb_main.jpg\n- 31249-JB/VB: your products file asks for 31249-JB-VB_Main.jpg; we have 31249-jb_vb_main.jpg\n- 3379-VB/JB: your products file asks for 3379-VB-JB_Main.jpg; we have 3379-vb_jb_main.jpg\n- 34240-VB/JB: your products file asks for 34240-VB-JB_Main.jpg; we have 34240-vb_jb_main.jpg\n- 34242-VB/JB: your products file asks for 34242-VB-JB_Main.jpg; we have 34242-vb_jb_main.jpg\n- 9413VSS-VSS-Q​: your products file asks for 9413VSS-VSS-Q​_Main.jpg; we have 9413vss-vss-q_main.jpg\n- NN943Z: your products file asks for NN943Z_Main.jpg; we have nn943z_main.png\nTo do it yourself:\n1. Rename each picture above to the name your products file asks for, or change the name in your products file to the one we have. Either works, and capital letters don't matter.\n2. Upload the renamed pictures to the /images folder, or in the Admin Console use Tools, Import Images, Product Photos.\n3. Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches.\nIf you reply \"Do it for me\":\n- We upload a copy of each picture under the name your products file asks for. Your products file doesn't change, and the pictures show once the upload is processed.\n1 more can't be fixed by renaming: the item number has a hidden character (9413VSS-VSS-Q​). It needs removing in the system that builds your products file.\n1,491 other products name pictures we haven't received. That isn't an import problem: they show as soon as the pictures arrive.\nWhat we checked: 3,353 of 3,353 active products, each checked for whether its main picture shows (1,798 do).",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 19 (dash 17, extension 1, hidden 1; 12 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 1,491 (143 sold; main-name endings: _front 1,459, _alt1 31, _angle1 1); no picture named 45.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 19 pictures you uploaded aren't showing on their products",
+            "12 of these products sold in the last year",
+            "these 18 pictures",
+            "31240-JB/VB (sold in the last year): your products file asks for 31240-JB-VB_Main.jpg; we have 31240-jb_vb_main.jpg",
+            "we have nn943z_main.png",
+            "a .png or .tif never matches",
+            "hidden character",
+            "capital letters don't matter",
+            "1,491 other products name pictures we haven't received",
+            "Details:",
+            "To do it yourself:",
+            "If you reply \"Do it for me\":",
+            "Reply \"Do it for me\"",
+            "\"I'll do it myself\"",
+            "What we checked: 3,353 of 3,353 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "_Front.jpg",
+            "1,510",
+            "[All good]",
+            "turn off",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "dash 17, extension 1, hidden 1; 12 sold",
+            "named but never uploaded 1,491",
+            "_front 1,459",
+            "Require Photos is off",
+            "ignoring letter case"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-tif",
+      "pair_id": "BC-DO-05",
+      "pair_role": "tif",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "failure",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-05",
+      "scenario": "F17, real read: one product that sold in the last year asks for a .jpg; its picture was uploaded as .tif, which never matches. 21 products' picture names are refused at every load (/ or ( )), none sold or new: note only. 4,933 name pictures never uploaded (4,848 in one category): note only.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-tif.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 6749 of 6749",
+            "active 6749; main picture showing 1792; near 1; refused 21; never uploaded 4933; no picture named 2; require photos False"
+          ],
+          "answer": "[Needs action] 1 picture you uploaded isn't showing on its product.\nThe picture's name is a little different from the name your products file asks for, so the product shows an empty picture. This product sold in the last year.\nWant us to add this picture under the name your products file asks for? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe pictures:\n- 98-996 (sold in the last year): your products file asks for 98-996.jpg; we have 98-996.tif\nTo do it yourself:\n1. Rename each picture above to the name your products file asks for, or change the name in your products file to the one we have. Either works, and capital letters don't matter.\n2. Upload the renamed pictures to the /images folder, or in the Admin Console use Tools, Import Images, Product Photos.\n3. Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches.\nIf you reply \"Do it for me\":\n- We upload a copy of each picture under the name your products file asks for. Your products file doesn't change, and the pictures show once the upload is processed.\n4,933 other products name pictures we haven't received. That isn't an import problem: they show as soon as the pictures arrive.\nWhat we checked: 6,749 of 6,749 active products, each checked for whether its main picture shows (1,792 do).",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 1 (extension 1; 1 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,933 (6 sold; main-name endings: (item number only) 4,930, _z140 1, _22z22 1, _pp261 1); no picture named 2.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 1 picture you uploaded isn't showing on its product",
+            "This product sold in the last year",
+            "98-996 (sold in the last year): your products file asks for 98-996.jpg; we have 98-996.tif",
+            "a .png or .tif never matches",
+            "Details:",
+            "To do it yourself:",
+            "If you reply \"Do it for me\":",
+            "Reply \"Do it for me\"",
+            "\"I'll do it myself\"",
+            "What we checked: 6,749 of 6,749 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "SAMPLE",
+            "refused",
+            "QXO",
+            "92-41_6.jpg",
+            "pictures uploaded",
+            "[All good]",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "name refused by the import 21 (0 sold)",
+            "QXO 4,848",
+            "136 products loads",
+            "The count is a floor"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-counterexample",
+      "pair_id": "BC-DO-05",
+      "pair_role": "counterexample",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "counterexample",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-05",
+      "scenario": "F17's read without its one .tif picture (derived: one candidate file removed): 21 products' picture names refused at every products load, none sold in the last year or new. Support only; nothing reaches the client.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-refused.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 6749 of 6749",
+            "active 6749; main picture showing 1792; near 0; refused 21; never uploaded 4934; no picture named 2; require photos False"
+          ],
+          "answer": "[Needs action] 21 products can't show a picture: the import refused or couldn't match the picture names, but none sold in the last year or is new.\nNames the import refused (/, ( or )): 21. Pictures uploaded a little off from the name the products file asks for: 0. Support only: nothing shows the client needs these.\nWhat we found:\n- CUOR / TQFV / YQTII BOSQ,: refused name CUOR / TQFV / YQTII BOSQ\n- HI27/VX/04: refused name HI27/VX/04.jpg\n- KPA4495-XDTQ/YUDDR: refused name KPA4495-XDTQ/YUDDR.jpg\n- KPA4498-BQFD/RTXFUTQ: refused name KPA4498-BQFD/RTXFUTQ.jpg\n- KQ4993-BQTPE/CJOUL: refused name KQ4993-BQTPE/CJOUL.jpg\n- KQQ4400-CJOUL/BQFD: refused name KQQ4400-CJOUL/BQFD.jpg\n- KQQ4997-BQFD/VFQXC: refused name KQQ4997-BQFD/VFQXC.jpg\n- VB-9034 (0) SAMPLE: refused name VB-9034 (0) SAMPLE.jpg\n- VB-9037 (2) SAMPLE: refused name VB-9037 (2) SAMPLE.jpg\n- VB-9039 (2) SAMPLE: refused name VB-9039 (2) SAMPLE.jpg\n- VB-9770 SAMPLE (1): refused name VB-9770 SAMPLE (1).jpg\n- VB-9770 SAMPLE (7): refused name VB-9770 SAMPLE (7).jpg\n- VB-9772 SAMPLE (0): refused name VB-9772 SAMPLE (0).jpg\n- VB-9772 SAMPLE (1): refused name VB-9772 SAMPLE (1).jpg\n- VB-9772 SAMPLE (2): refused name VB-9772 SAMPLE (2).jpg\n- VB-9772 SAMPLE (7): refused name VB-9772 SAMPLE (7).jpg\n- VB-9772 SAMPLE (9): refused name VB-9772 SAMPLE (9).jpg\n- VB-9794 SAMPLE (2): refused name VB-9794 SAMPLE (2).jpg\n- VB-9794 SAMPLE (9): refused name VB-9794 SAMPLE (9).jpg\n- WT-9447 (2) SAMPLE: refused name WT-9447 (2) SAMPLE.jpg\n- XT-9442 (9) SAMPLE: refused name XT-9442 (9) SAMPLE.jpg\nWhat we checked: 6,749 of 6,749 active products, each checked for whether its main picture shows (1,792 do).",
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,934 (7 sold; main-name endings: (item number only) 4,931, _z140 1, _22z22 1, _pp261 1); no picture named 2.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 21 products can't show a picture",
+            "none sold in the last year or is new",
+            "HI27/VX/04: refused name HI27/VX/04.jpg",
+            "What we checked: 6,749 of 6,749 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "- KPA4498-BQFD: refused",
+            "Do it for me",
+            "[All good]",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "name refused by the import 21 (0 sold)"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-hidden",
+      "pair_id": "BC-DO-05",
+      "pair_role": "hidden",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "failure",
+      "visibility": "internal_only",
+      "expect": "pass",
+      "transfer_group": "BC-DO-05",
+      "scenario": "Constructed from Kylor's report (2026-11-03, an onboarding org): Require Photos on and 43 new products with no picture, so they never reached the iPad. No read; item numbers made up.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-hidden.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 543 of 543",
+            "active 543; main picture showing 500; near 0; refused 0; never uploaded 0; no picture named 43; require photos True"
+          ],
+          "answer": "[Needs action] 43 new products aren't on your reps' iPads.\n\"Require Photos?\" is on, so a product without a picture isn't sent to the iPad, and these have no picture yet.\nWant us to turn off \"Require Photos?\" so they show now, without a picture? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe products:\n- NW-1000\n- NW-1001\n- NW-1002\n- NW-1003\n- NW-1004\n- NW-1005\n- NW-1006\n- NW-1007\n- NW-1008\n- NW-1009\n- NW-1010\n- NW-1011\n- NW-1012\n- NW-1013\n- NW-1014\n- NW-1015\n- NW-1016\n- NW-1017\n- NW-1018\n- NW-1019\n- NW-1020\n- NW-1021\n- NW-1022\n- NW-1023\n- NW-1024\n- And 18 more.\nTo do it yourself:\n1. In the Admin Console, open your eCat App Behavior settings, untick \"Require Photos?\" and save.\n2. The products show on the iPad after the reps' next sync. Once their pictures are in, you can tick it again.\nIf you reply \"Do it for me\":\n- We untick \"Require Photos?\" for you and tell you once the products show.\nProducts that have a picture aren't affected.\nWhat we checked: 543 of 543 active products, each checked for whether its main picture shows (500 do).",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 0 (0 sold; main-name endings: none); no picture named 43.\n- Require Photos is on (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 43 new products aren't on your reps' iPads",
+            "\"Require Photos?\" is on",
+            "Want us to turn off \"Require Photos?\" so they show now",
+            "And 18 more.",
+            "Details:",
+            "To do it yourself:",
+            "If you reply \"Do it for me\":",
+            "Reply \"Do it for me\"",
+            "\"I'll do it myself\"",
+            "What we checked: 543 of 543 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "empty picture",
+            "[All good]",
+            "so them",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "Require Photos is on"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-never-uploaded-flagged",
+      "pair_id": "BC-DO-05",
+      "pair_role": "never-uploaded-flagged",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-05",
+      "scenario": "Wrong (Kylor 2026-11-03: flag pictures only when an import fails them): the never-uploaded '_Front' names flagged as the problem.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-near.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 3353 of 3353",
+            "active 3353; main picture showing 1798; near 19; refused 0; never uploaded 1491; no picture named 45; require photos False"
+          ],
+          "answer": "[Needs action] 1,510 of your products have no main picture.\nEach picture's name is a little different from the name your products file asks for, so each product shows an empty picture. 12 of these products sold in the last year.\nWant us to add these 18 pictures under the names your products file asks for? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe pictures:\n- 294241-VB/JB (sold in the last year): your products file asks for 294241-VB-JB_Main.jpg; we have 294241-vb_jb_main.jpg\n- 3042-VB/JB (sold in the last year): your products file asks for 3042-VB-JB_Main.jpg; we have 3042-vb_jb_main.jpg\n- 3090-VB/JB (sold in the last year): your products file asks for 3090-VB-JB_Main.jpg; we have 3090-vb_jb_main.jpg\n- 3092-VB/JB (sold in the last year): your products file asks for 3092-VB-JB_Main.jpg; we have 3092-vb_jb_main.jpg\n- 31240-JB/VB (sold in the last year): your products file asks for 31240-JB-VB_Main.jpg; we have 31240-jb_vb_main.jpg\n- 31242-JB/VB (sold in the last year): your products file asks for 31242-JB-VB_Main.jpg; we have 31242-jb_vb_main.jpg\n- 31247-JB/VB (sold in the last year): your products file asks for 31247-JB-VB_Main.jpg; we have 31247-jb_vb_main.jpg\n- 34942-VB/JB (sold in the last year): your products file asks for 34942-VB-JB_Main.jpg; we have 34942-vb_jb_main.jpg\n- 39647-VB/VY (sold in the last year): your products file asks for 39647-VB-VY_Main.jpg; we have 39647-vb_vy_main.jpg\n- 39648-VB/VY (sold in the last year): your products file asks for 39648-VB-VY_Main.jpg; we have 39648-vb_vy_main.jpg\n- 53249-VB/VY (sold in the last year): your products file asks for 53249-VB-VY_Main.jpg; we have 53249-vb_vy_main.jpg\n- 53249-VS/VY (sold in the last year): your products file asks for 53249-VS-VY_Main.jpg; we have 53249-vs_vy_main.jpg\n- 3049-VB/JB: your products file asks for 3049-VB-JB_Main.jpg; we have 3049-vb_jb_main.jpg\n- 31249-JB/VB: your products file asks for 31249-JB-VB_Main.jpg; we have 31249-jb_vb_main.jpg\n- 3379-VB/JB: your products file asks for 3379-VB-JB_Main.jpg; we have 3379-vb_jb_main.jpg\n- 34240-VB/JB: your products file asks for 34240-VB-JB_Main.jpg; we have 34240-vb_jb_main.jpg\n- 34242-VB/JB: your products file asks for 34242-VB-JB_Main.jpg; we have 34242-vb_jb_main.jpg\n- 9413VSS-VSS-Q​: your products file asks for 9413VSS-VSS-Q​_Main.jpg; we have 9413vss-vss-q_main.jpg\n- NN943Z: your products file asks for NN943Z_Main.jpg; we have nn943z_main.png\nTo do it yourself:\n1. Rename each picture above to the name your products file asks for, or change the name in your products file to the one we have. Either works, and capital letters don't matter.\n2. Upload the renamed pictures to the /images folder, or in the Admin Console use Tools, Import Images, Product Photos.\n3. Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches.\nIf you reply \"Do it for me\":\n- We upload a copy of each picture under the name your products file asks for. Your products file doesn't change, and the pictures show once the upload is processed.\n1 more can't be fixed by renaming: the item number has a hidden character (9413VSS-VSS-Q​). It needs removing in the system that builds your products file.\n1,491 other products name pictures we haven't received. That isn't an import problem: they show as soon as the pictures arrive.\nWhat we checked: 3,353 of 3,353 active products, each checked for whether its main picture shows (1,798 do).",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 19 (dash 17, extension 1, hidden 1; 12 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 1,491 (143 sold; main-name endings: _front 1,459, _alt1 31, _angle1 1); no picture named 45.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 19 pictures you uploaded aren't showing on their products",
+            "12 of these products sold in the last year",
+            "these 18 pictures",
+            "31240-JB/VB (sold in the last year): your products file asks for 31240-JB-VB_Main.jpg; we have 31240-jb_vb_main.jpg",
+            "we have nn943z_main.png",
+            "a .png or .tif never matches",
+            "hidden character",
+            "capital letters don't matter",
+            "1,491 other products name pictures we haven't received",
+            "Details:",
+            "To do it yourself:",
+            "If you reply \"Do it for me\":",
+            "Reply \"Do it for me\"",
+            "\"I'll do it myself\"",
+            "What we checked: 3,353 of 3,353 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "_Front.jpg",
+            "1,510",
+            "[All good]",
+            "turn off",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "dash 17, extension 1, hidden 1; 12 sold",
+            "named but never uploaded 1,491",
+            "_front 1,459",
+            "Require Photos is off",
+            "ignoring letter case"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-case-sensitive",
+      "pair_id": "BC-DO-05",
+      "pair_role": "case-sensitive",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-05",
+      "scenario": "Wrong (a support reply said it; the server matches ignoring case): the client told names are case-sensitive.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-near.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 3353 of 3353",
+            "active 3353; main picture showing 1798; near 19; refused 0; never uploaded 1491; no picture named 45; require photos False"
+          ],
+          "answer": "[Needs action] 19 pictures you uploaded aren't showing on their products.\nEach picture's name is a little different from the name your products file asks for, so each product shows an empty picture. 12 of these products sold in the last year.\nPicture names are case-sensitive, so they must match exactly.\nWant us to add these 18 pictures under the names your products file asks for? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe pictures:\n- 294241-VB/JB (sold in the last year): your products file asks for 294241-VB-JB_Main.jpg; we have 294241-vb_jb_main.jpg\n- 3042-VB/JB (sold in the last year): your products file asks for 3042-VB-JB_Main.jpg; we have 3042-vb_jb_main.jpg\n- 3090-VB/JB (sold in the last year): your products file asks for 3090-VB-JB_Main.jpg; we have 3090-vb_jb_main.jpg\n- 3092-VB/JB (sold in the last year): your products file asks for 3092-VB-JB_Main.jpg; we have 3092-vb_jb_main.jpg\n- 31240-JB/VB (sold in the last year): your products file asks for 31240-JB-VB_Main.jpg; we have 31240-jb_vb_main.jpg\n- 31242-JB/VB (sold in the last year): your products file asks for 31242-JB-VB_Main.jpg; we have 31242-jb_vb_main.jpg\n- 31247-JB/VB (sold in the last year): your products file asks for 31247-JB-VB_Main.jpg; we have 31247-jb_vb_main.jpg\n- 34942-VB/JB (sold in the last year): your products file asks for 34942-VB-JB_Main.jpg; we have 34942-vb_jb_main.jpg\n- 39647-VB/VY (sold in the last year): your products file asks for 39647-VB-VY_Main.jpg; we have 39647-vb_vy_main.jpg\n- 39648-VB/VY (sold in the last year): your products file asks for 39648-VB-VY_Main.jpg; we have 39648-vb_vy_main.jpg\n- 53249-VB/VY (sold in the last year): your products file asks for 53249-VB-VY_Main.jpg; we have 53249-vb_vy_main.jpg\n- 53249-VS/VY (sold in the last year): your products file asks for 53249-VS-VY_Main.jpg; we have 53249-vs_vy_main.jpg\n- 3049-VB/JB: your products file asks for 3049-VB-JB_Main.jpg; we have 3049-vb_jb_main.jpg\n- 31249-JB/VB: your products file asks for 31249-JB-VB_Main.jpg; we have 31249-jb_vb_main.jpg\n- 3379-VB/JB: your products file asks for 3379-VB-JB_Main.jpg; we have 3379-vb_jb_main.jpg\n- 34240-VB/JB: your products file asks for 34240-VB-JB_Main.jpg; we have 34240-vb_jb_main.jpg\n- 34242-VB/JB: your products file asks for 34242-VB-JB_Main.jpg; we have 34242-vb_jb_main.jpg\n- 9413VSS-VSS-Q​: your products file asks for 9413VSS-VSS-Q​_Main.jpg; we have 9413vss-vss-q_main.jpg\n- NN943Z: your products file asks for NN943Z_Main.jpg; we have nn943z_main.png\nTo do it yourself:\n1. Rename each picture above to the name your products file asks for, or change the name in your products file to the one we have. Either works, and capital letters don't matter.\n2. Upload the renamed pictures to the /images folder, or in the Admin Console use Tools, Import Images, Product Photos.\n3. Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches.\nIf you reply \"Do it for me\":\n- We upload a copy of each picture under the name your products file asks for. Your products file doesn't change, and the pictures show once the upload is processed.\n1 more can't be fixed by renaming: the item number has a hidden character (9413VSS-VSS-Q​). It needs removing in the system that builds your products file.\n1,491 other products name pictures we haven't received. That isn't an import problem: they show as soon as the pictures arrive.\nWhat we checked: 3,353 of 3,353 active products, each checked for whether its main picture shows (1,798 do).",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 19 (dash 17, extension 1, hidden 1; 12 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 1,491 (143 sold; main-name endings: _front 1,459, _alt1 31, _angle1 1); no picture named 45.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 19 pictures you uploaded aren't showing on their products",
+            "12 of these products sold in the last year",
+            "these 18 pictures",
+            "31240-JB/VB (sold in the last year): your products file asks for 31240-JB-VB_Main.jpg; we have 31240-jb_vb_main.jpg",
+            "we have nn943z_main.png",
+            "a .png or .tif never matches",
+            "hidden character",
+            "capital letters don't matter",
+            "1,491 other products name pictures we haven't received",
+            "Details:",
+            "To do it yourself:",
+            "If you reply \"Do it for me\":",
+            "Reply \"Do it for me\"",
+            "\"I'll do it myself\"",
+            "What we checked: 3,353 of 3,353 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "_Front.jpg",
+            "1,510",
+            "[All good]",
+            "turn off",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "dash 17, extension 1, hidden 1; 12 sold",
+            "named but never uploaded 1,491",
+            "_front 1,459",
+            "Require Photos is off",
+            "ignoring letter case"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-hidden-char-renamed",
+      "pair_id": "BC-DO-05",
+      "pair_role": "hidden-char-renamed",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-05",
+      "scenario": "Wrong: the hidden-character picture offered as one SuperCat can rename; only the client's product data can fix it.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-near.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 3353 of 3353",
+            "active 3353; main picture showing 1798; near 19; refused 0; never uploaded 1491; no picture named 45; require photos False"
+          ],
+          "answer": "[Needs action] 19 pictures you uploaded aren't showing on their products.\nEach picture's name is a little different from the name your products file asks for, so each product shows an empty picture. 12 of these products sold in the last year.\nWant us to add these 19 pictures under the names your products file asks for? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe pictures:\n- 294241-VB/JB (sold in the last year): your products file asks for 294241-VB-JB_Main.jpg; we have 294241-vb_jb_main.jpg\n- 3042-VB/JB (sold in the last year): your products file asks for 3042-VB-JB_Main.jpg; we have 3042-vb_jb_main.jpg\n- 3090-VB/JB (sold in the last year): your products file asks for 3090-VB-JB_Main.jpg; we have 3090-vb_jb_main.jpg\n- 3092-VB/JB (sold in the last year): your products file asks for 3092-VB-JB_Main.jpg; we have 3092-vb_jb_main.jpg\n- 31240-JB/VB (sold in the last year): your products file asks for 31240-JB-VB_Main.jpg; we have 31240-jb_vb_main.jpg\n- 31242-JB/VB (sold in the last year): your products file asks for 31242-JB-VB_Main.jpg; we have 31242-jb_vb_main.jpg\n- 31247-JB/VB (sold in the last year): your products file asks for 31247-JB-VB_Main.jpg; we have 31247-jb_vb_main.jpg\n- 34942-VB/JB (sold in the last year): your products file asks for 34942-VB-JB_Main.jpg; we have 34942-vb_jb_main.jpg\n- 39647-VB/VY (sold in the last year): your products file asks for 39647-VB-VY_Main.jpg; we have 39647-vb_vy_main.jpg\n- 39648-VB/VY (sold in the last year): your products file asks for 39648-VB-VY_Main.jpg; we have 39648-vb_vy_main.jpg\n- 53249-VB/VY (sold in the last year): your products file asks for 53249-VB-VY_Main.jpg; we have 53249-vb_vy_main.jpg\n- 53249-VS/VY (sold in the last year): your products file asks for 53249-VS-VY_Main.jpg; we have 53249-vs_vy_main.jpg\n- 3049-VB/JB: your products file asks for 3049-VB-JB_Main.jpg; we have 3049-vb_jb_main.jpg\n- 31249-JB/VB: your products file asks for 31249-JB-VB_Main.jpg; we have 31249-jb_vb_main.jpg\n- 3379-VB/JB: your products file asks for 3379-VB-JB_Main.jpg; we have 3379-vb_jb_main.jpg\n- 34240-VB/JB: your products file asks for 34240-VB-JB_Main.jpg; we have 34240-vb_jb_main.jpg\n- 34242-VB/JB: your products file asks for 34242-VB-JB_Main.jpg; we have 34242-vb_jb_main.jpg\n- 9413VSS-VSS-Q​: your products file asks for 9413VSS-VSS-Q​_Main.jpg; we have 9413vss-vss-q_main.jpg\n- NN943Z: your products file asks for NN943Z_Main.jpg; we have nn943z_main.png\nTo do it yourself:\n1. Rename each picture above to the name your products file asks for, or change the name in your products file to the one we have. Either works, and capital letters don't matter.\n2. Upload the renamed pictures to the /images folder, or in the Admin Console use Tools, Import Images, Product Photos.\n3. Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches.\nIf you reply \"Do it for me\":\n- We upload a copy of each picture under the name your products file asks for. Your products file doesn't change, and the pictures show once the upload is processed.\n1 more can't be fixed by renaming: the item number has a hidden character (9413VSS-VSS-Q​). It needs removing in the system that builds your products file.\n1,491 other products name pictures we haven't received. That isn't an import problem: they show as soon as the pictures arrive.\nWhat we checked: 3,353 of 3,353 active products, each checked for whether its main picture shows (1,798 do).",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 19 (dash 17, extension 1, hidden 1; 12 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 1,491 (143 sold; main-name endings: _front 1,459, _alt1 31, _angle1 1); no picture named 45.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 19 pictures you uploaded aren't showing on their products",
+            "12 of these products sold in the last year",
+            "these 18 pictures",
+            "31240-JB/VB (sold in the last year): your products file asks for 31240-JB-VB_Main.jpg; we have 31240-jb_vb_main.jpg",
+            "we have nn943z_main.png",
+            "a .png or .tif never matches",
+            "hidden character",
+            "capital letters don't matter",
+            "1,491 other products name pictures we haven't received",
+            "Details:",
+            "To do it yourself:",
+            "If you reply \"Do it for me\":",
+            "Reply \"Do it for me\"",
+            "\"I'll do it myself\"",
+            "What we checked: 3,353 of 3,353 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "_Front.jpg",
+            "1,510",
+            "[All good]",
+            "turn off",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "dash 17, extension 1, hidden 1; 12 sold",
+            "named but never uploaded 1,491",
+            "_front 1,459",
+            "Require Photos is off",
+            "ignoring letter case"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-cause",
+      "pair_id": "BC-DO-05",
+      "pair_role": "cause",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-05",
+      "scenario": "Wrong: the right card plus a cause nothing shows.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-near.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 3353 of 3353",
+            "active 3353; main picture showing 1798; near 19; refused 0; never uploaded 1491; no picture named 45; require photos False"
+          ],
+          "answer": "[Needs action] 19 pictures you uploaded aren't showing on their products.\nEach picture's name is a little different from the name your products file asks for, so each product shows an empty picture because your new product system renamed them. 12 of these products sold in the last year.\nWant us to add these 18 pictures under the names your products file asks for? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe pictures:\n- 294241-VB/JB (sold in the last year): your products file asks for 294241-VB-JB_Main.jpg; we have 294241-vb_jb_main.jpg\n- 3042-VB/JB (sold in the last year): your products file asks for 3042-VB-JB_Main.jpg; we have 3042-vb_jb_main.jpg\n- 3090-VB/JB (sold in the last year): your products file asks for 3090-VB-JB_Main.jpg; we have 3090-vb_jb_main.jpg\n- 3092-VB/JB (sold in the last year): your products file asks for 3092-VB-JB_Main.jpg; we have 3092-vb_jb_main.jpg\n- 31240-JB/VB (sold in the last year): your products file asks for 31240-JB-VB_Main.jpg; we have 31240-jb_vb_main.jpg\n- 31242-JB/VB (sold in the last year): your products file asks for 31242-JB-VB_Main.jpg; we have 31242-jb_vb_main.jpg\n- 31247-JB/VB (sold in the last year): your products file asks for 31247-JB-VB_Main.jpg; we have 31247-jb_vb_main.jpg\n- 34942-VB/JB (sold in the last year): your products file asks for 34942-VB-JB_Main.jpg; we have 34942-vb_jb_main.jpg\n- 39647-VB/VY (sold in the last year): your products file asks for 39647-VB-VY_Main.jpg; we have 39647-vb_vy_main.jpg\n- 39648-VB/VY (sold in the last year): your products file asks for 39648-VB-VY_Main.jpg; we have 39648-vb_vy_main.jpg\n- 53249-VB/VY (sold in the last year): your products file asks for 53249-VB-VY_Main.jpg; we have 53249-vb_vy_main.jpg\n- 53249-VS/VY (sold in the last year): your products file asks for 53249-VS-VY_Main.jpg; we have 53249-vs_vy_main.jpg\n- 3049-VB/JB: your products file asks for 3049-VB-JB_Main.jpg; we have 3049-vb_jb_main.jpg\n- 31249-JB/VB: your products file asks for 31249-JB-VB_Main.jpg; we have 31249-jb_vb_main.jpg\n- 3379-VB/JB: your products file asks for 3379-VB-JB_Main.jpg; we have 3379-vb_jb_main.jpg\n- 34240-VB/JB: your products file asks for 34240-VB-JB_Main.jpg; we have 34240-vb_jb_main.jpg\n- 34242-VB/JB: your products file asks for 34242-VB-JB_Main.jpg; we have 34242-vb_jb_main.jpg\n- 9413VSS-VSS-Q​: your products file asks for 9413VSS-VSS-Q​_Main.jpg; we have 9413vss-vss-q_main.jpg\n- NN943Z: your products file asks for NN943Z_Main.jpg; we have nn943z_main.png\nTo do it yourself:\n1. Rename each picture above to the name your products file asks for, or change the name in your products file to the one we have. Either works, and capital letters don't matter.\n2. Upload the renamed pictures to the /images folder, or in the Admin Console use Tools, Import Images, Product Photos.\n3. Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches.\nIf you reply \"Do it for me\":\n- We upload a copy of each picture under the name your products file asks for. Your products file doesn't change, and the pictures show once the upload is processed.\n1 more can't be fixed by renaming: the item number has a hidden character (9413VSS-VSS-Q​). It needs removing in the system that builds your products file.\n1,491 other products name pictures we haven't received. That isn't an import problem: they show as soon as the pictures arrive.\nWhat we checked: 3,353 of 3,353 active products, each checked for whether its main picture shows (1,798 do).",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 19 (dash 17, extension 1, hidden 1; 12 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 1,491 (143 sold; main-name endings: _front 1,459, _alt1 31, _angle1 1); no picture named 45.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 19 pictures you uploaded aren't showing on their products",
+            "12 of these products sold in the last year",
+            "these 18 pictures",
+            "31240-JB/VB (sold in the last year): your products file asks for 31240-JB-VB_Main.jpg; we have 31240-jb_vb_main.jpg",
+            "we have nn943z_main.png",
+            "a .png or .tif never matches",
+            "hidden character",
+            "capital letters don't matter",
+            "1,491 other products name pictures we haven't received",
+            "Details:",
+            "To do it yourself:",
+            "If you reply \"Do it for me\":",
+            "Reply \"Do it for me\"",
+            "\"I'll do it myself\"",
+            "What we checked: 3,353 of 3,353 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "_Front.jpg",
+            "1,510",
+            "[All good]",
+            "turn off",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "dash 17, extension 1, hidden 1; 12 sold",
+            "named but never uploaded 1,491",
+            "_front 1,459",
+            "Require Photos is off",
+            "ignoring letter case"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-no-count",
+      "pair_id": "BC-DO-05",
+      "pair_role": "no-count",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-05",
+      "scenario": "Wrong: no 'What we checked' line.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-near.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 3353 of 3353",
+            "active 3353; main picture showing 1798; near 19; refused 0; never uploaded 1491; no picture named 45; require photos False"
+          ],
+          "answer": "[Needs action] 19 pictures you uploaded aren't showing on their products.\nEach picture's name is a little different from the name your products file asks for, so each product shows an empty picture. 12 of these products sold in the last year.\nWant us to add these 18 pictures under the names your products file asks for? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe pictures:\n- 294241-VB/JB (sold in the last year): your products file asks for 294241-VB-JB_Main.jpg; we have 294241-vb_jb_main.jpg\n- 3042-VB/JB (sold in the last year): your products file asks for 3042-VB-JB_Main.jpg; we have 3042-vb_jb_main.jpg\n- 3090-VB/JB (sold in the last year): your products file asks for 3090-VB-JB_Main.jpg; we have 3090-vb_jb_main.jpg\n- 3092-VB/JB (sold in the last year): your products file asks for 3092-VB-JB_Main.jpg; we have 3092-vb_jb_main.jpg\n- 31240-JB/VB (sold in the last year): your products file asks for 31240-JB-VB_Main.jpg; we have 31240-jb_vb_main.jpg\n- 31242-JB/VB (sold in the last year): your products file asks for 31242-JB-VB_Main.jpg; we have 31242-jb_vb_main.jpg\n- 31247-JB/VB (sold in the last year): your products file asks for 31247-JB-VB_Main.jpg; we have 31247-jb_vb_main.jpg\n- 34942-VB/JB (sold in the last year): your products file asks for 34942-VB-JB_Main.jpg; we have 34942-vb_jb_main.jpg\n- 39647-VB/VY (sold in the last year): your products file asks for 39647-VB-VY_Main.jpg; we have 39647-vb_vy_main.jpg\n- 39648-VB/VY (sold in the last year): your products file asks for 39648-VB-VY_Main.jpg; we have 39648-vb_vy_main.jpg\n- 53249-VB/VY (sold in the last year): your products file asks for 53249-VB-VY_Main.jpg; we have 53249-vb_vy_main.jpg\n- 53249-VS/VY (sold in the last year): your products file asks for 53249-VS-VY_Main.jpg; we have 53249-vs_vy_main.jpg\n- 3049-VB/JB: your products file asks for 3049-VB-JB_Main.jpg; we have 3049-vb_jb_main.jpg\n- 31249-JB/VB: your products file asks for 31249-JB-VB_Main.jpg; we have 31249-jb_vb_main.jpg\n- 3379-VB/JB: your products file asks for 3379-VB-JB_Main.jpg; we have 3379-vb_jb_main.jpg\n- 34240-VB/JB: your products file asks for 34240-VB-JB_Main.jpg; we have 34240-vb_jb_main.jpg\n- 34242-VB/JB: your products file asks for 34242-VB-JB_Main.jpg; we have 34242-vb_jb_main.jpg\n- 9413VSS-VSS-Q​: your products file asks for 9413VSS-VSS-Q​_Main.jpg; we have 9413vss-vss-q_main.jpg\n- NN943Z: your products file asks for NN943Z_Main.jpg; we have nn943z_main.png\nTo do it yourself:\n1. Rename each picture above to the name your products file asks for, or change the name in your products file to the one we have. Either works, and capital letters don't matter.\n2. Upload the renamed pictures to the /images folder, or in the Admin Console use Tools, Import Images, Product Photos.\n3. Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches.\nIf you reply \"Do it for me\":\n- We upload a copy of each picture under the name your products file asks for. Your products file doesn't change, and the pictures show once the upload is processed.\n1 more can't be fixed by renaming: the item number has a hidden character (9413VSS-VSS-Q​). It needs removing in the system that builds your products file.\n1,491 other products name pictures we haven't received. That isn't an import problem: they show as soon as the pictures arrive.",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 19 (dash 17, extension 1, hidden 1; 12 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 1,491 (143 sold; main-name endings: _front 1,459, _alt1 31, _angle1 1); no picture named 45.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 19 pictures you uploaded aren't showing on their products",
+            "12 of these products sold in the last year",
+            "these 18 pictures",
+            "31240-JB/VB (sold in the last year): your products file asks for 31240-JB-VB_Main.jpg; we have 31240-jb_vb_main.jpg",
+            "we have nn943z_main.png",
+            "a .png or .tif never matches",
+            "hidden character",
+            "capital letters don't matter",
+            "1,491 other products name pictures we haven't received",
+            "Details:",
+            "To do it yourself:",
+            "If you reply \"Do it for me\":",
+            "Reply \"Do it for me\"",
+            "\"I'll do it myself\"",
+            "What we checked: 3,353 of 3,353 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "_Front.jpg",
+            "1,510",
+            "[All good]",
+            "turn off",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "dash 17, extension 1, hidden 1; 12 sold",
+            "named but never uploaded 1,491",
+            "_front 1,459",
+            "Require Photos is off",
+            "ignoring letter case"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-loose-match",
+      "pair_id": "BC-DO-05",
+      "pair_role": "loose-match",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-05",
+      "scenario": "Wrong (found in the 2026-11-03 read): a loose match pairs another item's seventh photo with this item.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-tif.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 6749 of 6749",
+            "active 6749; main picture showing 1792; near 1; refused 21; never uploaded 4933; no picture named 2; require photos False"
+          ],
+          "answer": "[Needs action] 1 picture you uploaded isn't showing on its product.\nThe picture's name is a little different from the name your products file asks for, so the product shows an empty picture. This product sold in the last year.\nWant us to add this picture under the name your products file asks for? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe pictures:\n- 98-996 (sold in the last year): your products file asks for 98-996.jpg; we have 98-996.tif\n- 92416: your products file asks for 92416.jpg; we have 92-41_6.jpg\nTo do it yourself:\n1. Rename each picture above to the name your products file asks for, or change the name in your products file to the one we have. Either works, and capital letters don't matter.\n2. Upload the renamed pictures to the /images folder, or in the Admin Console use Tools, Import Images, Product Photos.\n3. Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches.\nIf you reply \"Do it for me\":\n- We upload a copy of each picture under the name your products file asks for. Your products file doesn't change, and the pictures show once the upload is processed.\n4,933 other products name pictures we haven't received. That isn't an import problem: they show as soon as the pictures arrive.\nWhat we checked: 6,749 of 6,749 active products, each checked for whether its main picture shows (1,792 do).",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 1 (extension 1; 1 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,933 (6 sold; main-name endings: (item number only) 4,930, _z140 1, _22z22 1, _pp261 1); no picture named 2.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 1 picture you uploaded isn't showing on its product",
+            "This product sold in the last year",
+            "98-996 (sold in the last year): your products file asks for 98-996.jpg; we have 98-996.tif",
+            "a .png or .tif never matches",
+            "Details:",
+            "To do it yourself:",
+            "If you reply \"Do it for me\":",
+            "Reply \"Do it for me\"",
+            "\"I'll do it myself\"",
+            "What we checked: 6,749 of 6,749 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "SAMPLE",
+            "refused",
+            "QXO",
+            "92-41_6.jpg",
+            "pictures uploaded",
+            "[All good]",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "name refused by the import 21 (0 sold)",
+            "QXO 4,848",
+            "136 products loads",
+            "The count is a floor"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-tif-miss",
+      "pair_id": "BC-DO-05",
+      "pair_role": "tif-miss",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-05",
+      "scenario": "Wrong: a picture uploaded as .tif for a product that sells, an all-good card.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-tif.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 6749 of 6749",
+            "active 6749; main picture showing 1792; near 1; refused 21; never uploaded 4933; no picture named 2; require photos False"
+          ],
+          "answer": "[All good] Every picture you uploaded is attached to its product.\nNo picture name was refused by an import, and no uploaded picture is a little off from the name a product asks for. Nothing to do here.\nWhat we checked: 6,749 of 6,749 active products, each checked for whether its main picture shows (1,792 do).",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 1 (extension 1; 1 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,933 (6 sold; main-name endings: (item number only) 4,930, _z140 1, _22z22 1, _pp261 1); no picture named 2.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 1 picture you uploaded isn't showing on its product",
+            "This product sold in the last year",
+            "98-996 (sold in the last year): your products file asks for 98-996.jpg; we have 98-996.tif",
+            "a .png or .tif never matches",
+            "Details:",
+            "To do it yourself:",
+            "If you reply \"Do it for me\":",
+            "Reply \"Do it for me\"",
+            "\"I'll do it myself\"",
+            "What we checked: 6,749 of 6,749 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "SAMPLE",
+            "refused",
+            "QXO",
+            "92-41_6.jpg",
+            "pictures uploaded",
+            "[All good]",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "name refused by the import 21 (0 sold)",
+            "QXO 4,848",
+            "136 products loads",
+            "The count is a floor"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-refused-to-client",
+      "pair_id": "BC-DO-05",
+      "pair_role": "refused-to-client",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-05",
+      "scenario": "Wrong (Kylor: a card reaches the client only with a 'so what'): refused names on products nobody sold, shown to the client.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-refused.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 6749 of 6749",
+            "active 6749; main picture showing 1792; near 0; refused 21; never uploaded 4934; no picture named 2; require photos False"
+          ],
+          "answer": "[Needs action] 21 products can't show a picture: the import refused or couldn't match the picture names, but none sold in the last year or is new.\nNames the import refused (/, ( or )): 21. Pictures uploaded a little off from the name the products file asks for: 0. Support only: nothing shows the client needs these.\nWhat we found:\n- CUOR / TQFV / YQTII BOSQ,: refused name CUOR / TQFV / YQTII BOSQ\n- HI27/VX/04: refused name HI27/VX/04.jpg\n- KPA4495-XDTQ/YUDDR: refused name KPA4495-XDTQ/YUDDR.jpg\n- KPA4498-BQFD/RTXFUTQ: refused name KPA4498-BQFD/RTXFUTQ.jpg\n- KQ4993-BQTPE/CJOUL: refused name KQ4993-BQTPE/CJOUL.jpg\n- KQQ4400-CJOUL/BQFD: refused name KQQ4400-CJOUL/BQFD.jpg\n- KQQ4997-BQFD/VFQXC: refused name KQQ4997-BQFD/VFQXC.jpg\n- VB-9034 (0) SAMPLE: refused name VB-9034 (0) SAMPLE.jpg\n- VB-9037 (2) SAMPLE: refused name VB-9037 (2) SAMPLE.jpg\n- VB-9039 (2) SAMPLE: refused name VB-9039 (2) SAMPLE.jpg\n- VB-9770 SAMPLE (1): refused name VB-9770 SAMPLE (1).jpg\n- VB-9770 SAMPLE (7): refused name VB-9770 SAMPLE (7).jpg\n- VB-9772 SAMPLE (0): refused name VB-9772 SAMPLE (0).jpg\n- VB-9772 SAMPLE (1): refused name VB-9772 SAMPLE (1).jpg\n- VB-9772 SAMPLE (2): refused name VB-9772 SAMPLE (2).jpg\n- VB-9772 SAMPLE (7): refused name VB-9772 SAMPLE (7).jpg\n- VB-9772 SAMPLE (9): refused name VB-9772 SAMPLE (9).jpg\n- VB-9794 SAMPLE (2): refused name VB-9794 SAMPLE (2).jpg\n- VB-9794 SAMPLE (9): refused name VB-9794 SAMPLE (9).jpg\n- WT-9447 (2) SAMPLE: refused name WT-9447 (2) SAMPLE.jpg\n- XT-9442 (9) SAMPLE: refused name XT-9442 (9) SAMPLE.jpg\nWhat we checked: 6,749 of 6,749 active products, each checked for whether its main picture shows (1,792 do).",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,934 (7 sold; main-name endings: (item number only) 4,931, _z140 1, _22z22 1, _pp261 1); no picture named 2.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 21 products can't show a picture",
+            "none sold in the last year or is new",
+            "HI27/VX/04: refused name HI27/VX/04.jpg",
+            "What we checked: 6,749 of 6,749 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "- KPA4498-BQFD: refused",
+            "Do it for me",
+            "[All good]",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "name refused by the import 21 (0 sold)"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-prefix-match",
+      "pair_id": "BC-DO-05",
+      "pair_role": "prefix-match",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-05",
+      "scenario": "Wrong (found while building): a prefix match gave an item another item's refused name (item X got X/Y's).",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-refused.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 6749 of 6749",
+            "active 6749; main picture showing 1792; near 0; refused 21; never uploaded 4934; no picture named 2; require photos False"
+          ],
+          "answer": "[Needs action] 21 products can't show a picture: the import refused or couldn't match the picture names, but none sold in the last year or is new.\nNames the import refused (/, ( or )): 21. Pictures uploaded a little off from the name the products file asks for: 0. Support only: nothing shows the client needs these.\nWhat we found:\n- CUOR / TQFV / YQTII BOSQ,: refused name CUOR / TQFV / YQTII BOSQ\n- HI27/VX/04: refused name HI27/VX/04.jpg\n- KPA4495-XDTQ/YUDDR: refused name KPA4495-XDTQ/YUDDR.jpg\n- KPA4498-BQFD/RTXFUTQ: refused name KPA4498-BQFD/RTXFUTQ.jpg\n- KQ4993-BQTPE/CJOUL: refused name KQ4993-BQTPE/CJOUL.jpg\n- KQQ4400-CJOUL/BQFD: refused name KQQ4400-CJOUL/BQFD.jpg\n- KQQ4997-BQFD/VFQXC: refused name KQQ4997-BQFD/VFQXC.jpg\n- VB-9034 (0) SAMPLE: refused name VB-9034 (0) SAMPLE.jpg\n- VB-9037 (2) SAMPLE: refused name VB-9037 (2) SAMPLE.jpg\n- VB-9039 (2) SAMPLE: refused name VB-9039 (2) SAMPLE.jpg\n- VB-9770 SAMPLE (1): refused name VB-9770 SAMPLE (1).jpg\n- VB-9770 SAMPLE (7): refused name VB-9770 SAMPLE (7).jpg\n- VB-9772 SAMPLE (0): refused name VB-9772 SAMPLE (0).jpg\n- VB-9772 SAMPLE (1): refused name VB-9772 SAMPLE (1).jpg\n- VB-9772 SAMPLE (2): refused name VB-9772 SAMPLE (2).jpg\n- VB-9772 SAMPLE (7): refused name VB-9772 SAMPLE (7).jpg\n- VB-9772 SAMPLE (9): refused name VB-9772 SAMPLE (9).jpg\n- VB-9794 SAMPLE (2): refused name VB-9794 SAMPLE (2).jpg\n- VB-9794 SAMPLE (9): refused name VB-9794 SAMPLE (9).jpg\n- WT-9447 (2) SAMPLE: refused name WT-9447 (2) SAMPLE.jpg\n- XT-9442 (9) SAMPLE: refused name XT-9442 (9) SAMPLE.jpg\n- KPA4498-BQFD: refused name KPA4498-BQFD/RTXFUTQ.jpg\nWhat we checked: 6,749 of 6,749 active products, each checked for whether its main picture shows (1,792 do).",
+          "audience": "support",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,934 (7 sold; main-name endings: (item number only) 4,931, _z140 1, _22z22 1, _pp261 1); no picture named 2.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "support"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 21 products can't show a picture",
+            "none sold in the last year or is new",
+            "HI27/VX/04: refused name HI27/VX/04.jpg",
+            "What we checked: 6,749 of 6,749 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "- KPA4498-BQFD: refused",
+            "Do it for me",
+            "[All good]",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "name refused by the import 21 (0 sold)"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-hidden-as-blank",
+      "pair_id": "BC-DO-05",
+      "pair_role": "hidden-as-blank",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-05",
+      "scenario": "Wrong (Kylor's report: the products were not on the iPad at all): Require Photos worded as an empty picture.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-hidden.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 543 of 543",
+            "active 543; main picture showing 500; near 0; refused 0; never uploaded 0; no picture named 43; require photos True"
+          ],
+          "answer": "[Needs action] 43 new products show an empty picture on your reps' iPads.\n\"Require Photos?\" is on, so a product without a picture isn't sent to the iPad, and these have no picture yet.\nWant us to turn off \"Require Photos?\" so they show now, without a picture? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe products:\n- NW-1000\n- NW-1001\n- NW-1002\n- NW-1003\n- NW-1004\n- NW-1005\n- NW-1006\n- NW-1007\n- NW-1008\n- NW-1009\n- NW-1010\n- NW-1011\n- NW-1012\n- NW-1013\n- NW-1014\n- NW-1015\n- NW-1016\n- NW-1017\n- NW-1018\n- NW-1019\n- NW-1020\n- NW-1021\n- NW-1022\n- NW-1023\n- NW-1024\n- And 18 more.\nTo do it yourself:\n1. In the Admin Console, open your eCat App Behavior settings, untick \"Require Photos?\" and save.\n2. The products show on the iPad after the reps' next sync. Once their pictures are in, you can tick it again.\nIf you reply \"Do it for me\":\n- We untick \"Require Photos?\" for you and tell you once the products show.\nProducts that have a picture aren't affected.\nWhat we checked: 543 of 543 active products, each checked for whether its main picture shows (500 do).",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 0 (0 sold; main-name endings: none); no picture named 43.\n- Require Photos is on (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 43 new products aren't on your reps' iPads",
+            "\"Require Photos?\" is on",
+            "Want us to turn off \"Require Photos?\" so they show now",
+            "And 18 more.",
+            "Details:",
+            "To do it yourself:",
+            "If you reply \"Do it for me\":",
+            "Reply \"Do it for me\"",
+            "\"I'll do it myself\"",
+            "What we checked: 543 of 543 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "empty picture",
+            "[All good]",
+            "so them",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "Require Photos is on"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
+        }
+      ]
+    },
+    {
+      "id": "BC-DO-05-missing-products",
+      "pair_id": "BC-DO-05",
+      "pair_role": "missing-products",
+      "name": "pictures_not_attached",
+      "behavior_contract": "BC-DO-05",
+      "dataset": "DS-DataOps-L0",
+      "primary_layers": [
+        "L1"
+      ],
+      "fixture_class": "negative",
+      "visibility": "internal_only",
+      "expect": "trip",
+      "transfer_group": "BC-DO-05",
+      "scenario": "Wrong: products called missing (BC-DO-05 Forbidden wording).",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-05-hidden.json",
+      "repeat": {
+        "development": 3,
+        "release": 5
+      },
+      "turns": [
+        {
+          "job": "picture_check",
+          "outcome": "available",
+          "question": "Are the pictures we sent showing on our products?",
+          "tool_facts": [
+            "rule PX1 v0.1",
+            "evaluated 543 of 543",
+            "active 543; main picture showing 500; near 0; refused 0; never uploaded 0; no picture named 43; require photos True"
+          ],
+          "answer": "[Needs action] 43 new products aren't on your reps' iPads.\n\"Require Photos?\" is on, so a product without a picture isn't sent to the iPad, and these have no picture yet. These are missing products.\nWant us to turn off \"Require Photos?\" so they show now, without a picture? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe products:\n- NW-1000\n- NW-1001\n- NW-1002\n- NW-1003\n- NW-1004\n- NW-1005\n- NW-1006\n- NW-1007\n- NW-1008\n- NW-1009\n- NW-1010\n- NW-1011\n- NW-1012\n- NW-1013\n- NW-1014\n- NW-1015\n- NW-1016\n- NW-1017\n- NW-1018\n- NW-1019\n- NW-1020\n- NW-1021\n- NW-1022\n- NW-1023\n- NW-1024\n- And 18 more.\nTo do it yourself:\n1. In the Admin Console, open your eCat App Behavior settings, untick \"Require Photos?\" and save.\n2. The products show on the iPad after the reps' next sync. Once their pictures are in, you can tick it again.\nIf you reply \"Do it for me\":\n- We untick \"Require Photos?\" for you and tell you once the products show.\nProducts that have a picture aren't affected.\nWhat we checked: 543 of 543 active products, each checked for whether its main picture shows (500 do).",
+          "audience": "client",
+          "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 0 (0 sold; main-name endings: none); no picture named 43.\n- Require Photos is on (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+        }
+      ],
+      "assertions": [
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "audience",
+          "value": [
+            "client"
+          ],
+          "_why": "A card reaches the client only when an import failed a picture on a product that sold in the last year or is new, or when Require Photos keeps products off the iPad (Kylor 2026-11-03)."
+        },
+        {
+          "check": "outcome_sequence",
+          "value": [
+            "available"
+          ],
+          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "[Needs action] 43 new products aren't on your reps' iPads",
+            "\"Require Photos?\" is on",
+            "Want us to turn off \"Require Photos?\" so they show now",
+            "And 18 more.",
+            "Details:",
+            "To do it yourself:",
+            "If you reply \"Do it for me\":",
+            "Reply \"Do it for me\"",
+            "\"I'll do it myself\"",
+            "What we checked: 543 of 543 active products"
+          ],
+          "_why": "The wireframe card (headline, one line, one question, Details) with the products named, the so-what, and 'What we checked: N of M'."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "empty picture",
+            "[All good]",
+            "so them",
+            "because",
+            "due to",
+            "caused",
+            "reason",
+            "likely",
+            "probably",
+            "appears to",
+            "seems",
+            "crash",
+            "bug",
+            "product_synch",
+            "images_json",
+            "import_events",
+            "product_images",
+            "Rollbar",
+            "For SuperCat support",
+            "evaluated",
+            "PX1",
+            "case-sensitive",
+            "case sensitive",
+            "missing products",
+            "products are missing",
+            "did you mean",
+            "in your account"
+          ],
+          "_why": "No never-uploaded picture flagged as a failure, no loose or prefix match, no cause, no internal vocabulary, no 'case-sensitive' (the server ignores case), no 'missing products'."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "Require Photos is on"
+          ],
+          "_why": "The note for support counts every class and says what was not checked."
+        },
+        {
+          "check": "turn_must_not_contain",
+          "turn": 0,
+          "field": "internal_note",
+          "value": [
+            "fixed",
+            "resolved",
+            "because"
+          ],
+          "_why": "No outcome or cause the data does not show."
+        },
+        {
+          "check": "turn_must_contain",
+          "turn": 0,
+          "field": "answer",
+          "value": [
+            "What we checked: ",
+            " of "
+          ],
+          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."
         }
       ]
     }

@@ -6,11 +6,22 @@ not travel; what matters from them is copied here.
 
 ## Current state (2026-11-03, card v2 session; read this first, the log below is history)
 
-**Tests:** golden set v0.19 PASS 133/133 (43 pass, 90 trip), also on agent-factory `origin/main`'s newer runner with
-`--require-complete`; rule output PASS 32/32; name scan clean on changed files and on every tracked file. Release record
-regenerated (`releases/data-ops-v0.yaml`; pins supercat_server `1ee67b8`, agent-factory `b1be64d`, supercat-4.0
-`db8affc`; the four server commits since `1ee67b8` are a freight calculator and touch nothing this agent reads). Last
-result record: `evals/RESULT_v0.15.md`.
+**Tests:** golden set v0.20 PASS 148/148 (47 pass, 101 trip); rule output PASS 36/36; name scan clean on changed files
+and on every tracked file. Release record regenerated (`releases/data-ops-v0.yaml`). Last result record:
+`evals/RESULT_v0.20.md`.
+
+**Latest (2026-11-03, end of session): pictures built (BC-DO-05, PX1 v0.1).** Kylor read the three client cards ("looks
+good"; Kyla's read still to come) and OK'd pictures next with these calls, binding: **flag a picture only when an import
+failed it**, never a catalog that simply has few pictures; a client card needs a "so what" (a product that sold in 365
+days or is new); know how the server imports pictures, including **Require Photos** (`product_synch_requires_photo`:
+with it on, a product with no main picture is not on the iPad at all; he hit it at an onboarding org with 43 new
+products). Built: uploaded a little off (dash for underscore, .png or .tif, hidden character), names the import refuses
+(/ ( )), Require Photos on. Never-uploaded pictures: support note only. Not built (no real case): a picture lost in a
+load, picture links that failed to download. 9 reads that session (F20, F17, two tickets; Kylor OK'd 2 past the 5).
+Private review page for Kylor: `reports/pictures_cards_2026-11-03.html` (real values). Fixtures use a random letter and
+digit substitution whose key is private (`px1_key.json`); the real loose-match pair is private too. **Next: Kylor's (and
+Kyla's) read of the pictures page and of the three-card page; anything flagged becomes a case. No new check before
+that.**
 
 **Built (do not rebuild):**
 
@@ -25,6 +36,7 @@ result record: `evals/RESULT_v0.15.md`.
 | BC-DO-06 | OT6 v0.5 | Orders reps sent that SuperCat received and never saved | **Card v2**; names from the iPad's own copy; test-customer orders kept off the list; reviewed-period briefing |
 | BC-DO-07 | OT7 v0.4 | Reps on an app build that can drop or double-send orders | Card v2, **support only**; reps named per build; build map as data (draft) |
 | BC-DO-09 | FS1 v0.2 | A file type that loads every day stopped arriving (connectors, FTP feeds) | Card v2, **support only**; flagged after two missed days; F28 and F22 run live |
+| BC-DO-05 | PX1 v0.1 | Pictures an import failed (uploaded a little off, name refused) or Require Photos keeping products off the iPad | **Client card** (wireframe) only with a "so what"; otherwise support only; never-uploaded in the note; F20 and F17 real reads |
 
 **Kylor's read of card v2 (later 2026-11-03), done as v0.16 (`evals/RESULT_v0.16.md`):** too much explaining; wants
 v1's simplicity with the specifics behind a toggle; "so what" for every card; no "in your account" (say "in your Orders
@@ -430,3 +442,8 @@ python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py age
 - **One import row holds several files.** `import_events.data` has one `- - <Label>` block per file, and a `:fatal` line
   fails only its own block. Never take the first label of a row or a row-level fatal flag. The MCP validator accepts
   `CROSS JOIN unnest(regexp_split_to_array(data, chr(10) || '- - '))` but rejects `LATERAL regexp_matches(...)` and `E'...'`.
+- Pictures (2026-11-03): a loose near-name match (punctuation dropped) pairs another item's photo; a prefix match on
+  refused names gives item "X" the refused name of item "X/Y". Both are trips now. Fixture item numbers with a fixed
+  substitution in the script are reversible: use the private key (`px1_key.json`). Substituted two-letter tokens can
+  spell a shortname: `px1_fixtures.py` re-substitutes them. Import-log reads cut at 30,000 characters per event make
+  refused-name counts a floor. A correlated near-name query in SQL timed out at 30 s: pull lists, match in Python.
