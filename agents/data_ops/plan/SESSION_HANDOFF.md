@@ -167,6 +167,17 @@ not travel; what matters from them is copied here.
   outside the window (widen the set-aside if Kylor wants all of August left out). Real briefing:
   private `briefing/reviewed.json` (8 ticket orgs). 2 reads (per-day groups, F26 and F31). Also found: 266 of
   268 and 209 of 227 open August orders are revisions of orders more than 30 days older (Inferred: replays).
+- **2026-11-03, CEO System support reality read** (agent-factory `reports/support_reality_*.md`, 18 weekly
+  reports, 8 Jul to 28 Oct; read-only). What recurs that is this agent's job: orders vanishing or never stored
+  (12 of 17 weeks; the 28 Oct report's open tickets are exactly F29, F26 and F28, where the agent already has
+  results); file imports failing in waves (a portal-invoice fatal wave hit 8 accounts in 3 days in September; A2
+  is that check); a feed that stopped (an inventory feed 6 months stale, an SFTP permission block); pictures not
+  matching items (BC-DO-05, next); Bill-To/Ship-To/territory attribution (4 weeks, "an estimated 28 orgs"; the
+  research board's Data Health Monitor names it too; not started); ERP work done off-ticket (NetSuite, QuickBooks,
+  SAP; connector health). Not this agent's: user and access admin (the largest volume), training, response
+  times, the project board. Use: the reports pick and order cases; they are not evidence (weekly model-written,
+  with corrections inside); each case still needs the ticket read and a golden pair from a real read. Proposed to
+  Kylor: link each run result to its open ticket (F29's four orders answer #15498). Nothing built yet.
 - **Next, in order** (after 2026-11-03): F29 restored (record it); (c) direct by-order OT6 reads on the nine
   derived orgs; (d) a NOT CHECKED case for BC-DO-07; then connector health (BC-DO-09, cases first). Support
   reality themes: see the entry below once written.
