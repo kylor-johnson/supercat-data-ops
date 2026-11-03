@@ -64,7 +64,7 @@ held order at F29, F24, F28, F37, F38, F34) and `card_v2_reps.json` (names of ex
   count is 7 of 40 (1 not assessed) since map v0.2, not "6 of 40, 2 not checked" (`HARNESS_INVENTORY_ORDER_TRUTH.md`,
   left as a dated record).
 
-**Queries this session:** 10, all SELECT, one org each, under 30 s (1 column lookup, 4 draft reads with one rejected by
+**Queries this session:** 10 for card v2, then 1 skip-setting read (two orgs in one query), 1 connector config read (export type and key presence for the 18 push orgs plus F22; no values), 3 feed reads (F28, F48, F44, F22: 4, plus 1 sample and 2 rejected by the MCP validator), 4 orders-out reads, 2 stuck-order detail reads; all SELECT, one org each, under 30 s (1 column lookup, 4 draft reads with one rejected by
 the MCP validator and rerun, 3 held-order reads, 2 rep-name reads), plus 1 connectivity check and 1 HelpScout read.
 
 **Kylor's binding calls (unchanged):** no fixes on live orgs; do not tell clients about existing issues; the F29 result
@@ -75,8 +75,12 @@ and client-facing lists are not started. End state of flag-and-fix: `NORTH_STAR_
 1. Kylor's read of the v2 page; anything wrong becomes a case before the rule changes. Kyla's answers on the F29 page
    become cases when they arrive.
 2. (Moved down: BC-DO-07 is support only now, so its NOT CHECKED case is low value.)
-3. Connector health (BC-DO-09, `NORTH_STAR_v2.md`): cases first, one per connector family (NetSuite out, BC, QuickBooks,
-   X1, X3, StdJSON push, Pull), from real reads; never read a secret.
+3. **Connector health, started (`plan/CONNECTOR_HEALTH.md`).** Code: a connector's only trace in Postgres is the
+   `import_events` row of each file it produces, so "connector stopped" = "the feed stopped"; orders out have no export
+   timestamp. Reads (F28 X1, F48 QuickBooks, F44 X3, F22 NetSuite): **F44 has 20 orders ($301,014) that never reached
+   its ERP since Oct 16, 18 of them ($272,712) blocked by customers created on the iPad**; F48 has one order waiting
+   since Oct 8 with no failure recorded (A1's blind spot); F28's catalog feed missed Oct 1 and 2 (a real pair for
+   "the feed stopped"). **Next build: A1 v0.3 on card v2 with error classes** (pair F44 failure / F22 silent / F48).
 4. Then pictures (BC-DO-05), "the feed stopped" and inbound email, owners and gates, phase 2 onboarding, the fix loop
    once writes are decided, a customer surface when a design partner is chosen. Move A1 to RV1 to card v2 when each is
    next touched. Candidate theme: Bill-To/Ship-To/territory attribution (not placed by Kylor).

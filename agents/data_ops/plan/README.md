@@ -13,6 +13,7 @@ Read `SESSION_HANDOFF.md` first. It is the only file kept current every session.
 | `BEHAVIOR_CONTRACTS.md` | BC-DO-01 to 07 and HC-DO-01 in Felix's format, with existing and missing cases. Next per `SESSION_HANDOFF.md`. |
 | `HARNESS_INVENTORY_ORDER_TRUTH.md` | Per contract (BC-DO-06, BC-DO-07) and part: ready, missing, blocks or improves; the three-column test lines; what the checks found at the ticket orgs (2026-11-02). |
 | `NORTH_STAR_v2.md` | The three jobs at full width, the ERP map, where this agent fits, one job at a time, proposed BC-DO-09 (2026-11-03). **Read with ORDER_TRUTH.md.** |
+| `CONNECTOR_HEALTH.md` | Connector health (BC-DO-09) from code and first reads: the feed stopped, orders out by error class; next build A1 v0.3 (2026-11-03). |
 | `PARTS_AND_HOMES.md` | The R1-R6 and C1-C3 parts for data ops and where each lives: server, this repo, private records (2026-11-03). |
 | `NORTH_STAR_CHECK_2026-11-03.md` | The work checked against the research run, the strategy and the onboarding agents; what this stage is, what is left, what comes after (2026-11-03). |
 | `BIWEEKLY_RUN.md` | The loop Kylor runs himself every two weeks; `rules/build_report.py` builds the page (2026-11-03). |
