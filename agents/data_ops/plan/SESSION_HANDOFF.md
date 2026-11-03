@@ -19,9 +19,8 @@ products). Built: uploaded a little off (dash for underscore, .png or .tif, hidd
 (/ ( )), Require Photos on. Never-uploaded pictures: support note only. Not built (no real case): a picture lost in a
 load, picture links that failed to download. 9 reads that session (F20, F17, two tickets; Kylor OK'd 2 past the 5).
 Private review page for Kylor: `reports/pictures_cards_2026-11-03.html` (real values). Fixtures use a random letter and
-digit substitution whose key is private (`px1_key.json`); the real loose-match pair is private too. **Next: Kylor's (and
-Kyla's) read of the pictures page and of the three-card page; anything flagged becomes a case. No new check before
-that.**
+digit substitution whose key is private (`px1_key.json`); the real loose-match pair is private too. Kylor read the pictures page: "this is a solid pass" (2026-11-03). **Next: Kyla's read of both pages; anything
+flagged becomes a case.**
 
 **Built (do not rebuild):**
 
