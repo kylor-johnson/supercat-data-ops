@@ -9,7 +9,7 @@
     "evaluated 3194 of 3194",
     "open 0 (changed revisions 0, nothing stored 0); with a sent copy on the iPad 0; restorable from Order Recovery 0; repeats with the same total 0; stored 3194 of 3194 orders sent; test orders kept off the list 0"
    ],
-   "answer": "[All good] Every order your reps sent from the iPad is in your account.\nNothing to do here.\nWhat we checked: 3,194 of 3,194 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list.",
+   "answer": "[All good] Every order your reps sent from the iPad is in your Orders list.\nNothing to do here.\nWhat we checked: 3,194 of 3,194 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list.",
    "audience": "client"
   }
  ]

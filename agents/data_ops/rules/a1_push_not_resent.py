@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, day, day_range, fill, internal_note,
+from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, day, day_range, fill, internal_note,
                     parse_ts, plural, template, window_days)
 
 RULE_ID = "A1"
@@ -137,7 +137,7 @@ def evaluate_rows(fx: dict) -> Result:
                          "orders_word": plural(n, "order", "orders"), "emailed": emailed, "once": n - emailed}
         reps = {(r.get("rep_name") or "").strip() for r in cust}
         facts["cust"]["who_cap"] = next(iter(reps)) if len(reps) == 1 and "" not in reps else "Your reps"
-        facts["cust"]["told"] = F("told_some") if emailed else F("told_none")
+        facts["cust"]["told"] = F("told_some") if emailed else ""
         found = []
         for r in cust:
             facts["row"] = row_facts(r)
@@ -148,8 +148,20 @@ def evaluate_rows(fx: dict) -> Result:
                             "total": _money(sum(float(r["total"]) for r in erp)), "is": plural(len(erp), "is", "are")}
             tail.append(F("erp_line"))
         tail.append(F("else_fine"))
-        answer = card2("alert", F("headline_customer"), happened=[F("happened_customer")], found=found, ask=[F("ask")],
-                       self_serve=list(T("steps")), we_do=[F("we_do")], tail=tail, checked=checked)
+        # Client card, wireframe layout (Kylor 2026-11-03); how the alert email works stays in the support note.
+        facts["cust"].update({"they_orders": plural(n, "it", "the orders"), "the_orders": plural(n, "the order", "the orders"),
+                              "about": plural(n, "it", "these"), "some": " If only some, tell us which." if n > 1 else "",
+                              "each_number": plural(nc, "the customer's number", "each customer's number"),
+                              "number_word": plural(nc, "the customer's number", "each customer's number")})
+        if not emailed:
+            facts["cust"]["told"] = F("told_none")
+        found3 = []
+        for r in cust:
+            facts["row"] = row_facts(r)
+            found3.append(F("v3_row"))
+        answer = card3("alert", F("v3_head"), F("v3_line"), F("v3_q"),
+                       found_title=T("v3_found_title_one" if n == 1 else "v3_found_title"), found=found3,
+                       self_serve=list(T("steps")), we_do=[F("v3_we_do")], tail=tail, checked=checked)
         outcome = ALERT
     elif erp or other:
         audience = "support"

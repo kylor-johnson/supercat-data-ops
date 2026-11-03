@@ -148,6 +148,32 @@ def card2(kind: str, headline: str, *, happened: list[str], found: list[str] | N
     return "\n".join(lines)
 
 
+def card3(kind: str, headline: str, line: str, question: str, *, found_title: str = "", found: list[str] | None = None,
+          self_serve: list[str] | None = None, we_do: list[str] | None = None, tail: list[str] | None = None,
+          checked: str) -> str:
+    """Client card, wireframe layout (Kylor 2026-11-03): a headline, one plain line, one question answered "Do it for
+    me" or "I'll do it myself", and everything else under Details (the list, the steps, what we do on "Do it for me",
+    everything else, What we checked). Support-only cards keep card2()."""
+    parts = [headline, line, question, *(found or []), *(self_serve or []), *(we_do or []), *(tail or []), checked]
+    left = [m.group(0) for p in parts for m in _PLACEHOLDER.finditer(p)]
+    if left:
+        raise MissingFact(f"unfilled in card: {left}")
+    sec = _TEMPLATES["sections"]
+    lines = [f"[{_TEMPLATES['status'][kind]}] {headline}.", line, question, sec["details"]]
+    if found:
+        lines.append(found_title)
+        lines += [f"- {x}" for x in found]
+    if self_serve:
+        lines.append(sec["self_serve_v3"])
+        lines += [f"{i}. {x}" for i, x in enumerate(self_serve, 1)]
+    if we_do:
+        lines.append(sec["we_do_v3"])
+        lines += [f"- {x}" for x in we_do]
+    lines += [x for x in (tail or []) if x]
+    lines.append(f"What we checked: {checked}")
+    return "\n".join(lines)
+
+
 _INFERRED_CUE = re.compile(r"(?i)\b(possibly|may be|might|looks like|fits)\b")
 
 

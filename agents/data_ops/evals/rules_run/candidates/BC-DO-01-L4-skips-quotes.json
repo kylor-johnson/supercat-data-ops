@@ -6,12 +6,11 @@
    "question": "Is any order my reps sent stored but held back from my ERP?",
    "tool_facts": [
     "rule OT1-L4 v0.4",
-    "evaluated 3018 of 3018",
-    "submitted 3018; exported 3017; held and not sent 1; flagged to the client 0; kept to the support note 1"
+    "evaluated 1964 of 1964",
+    "submitted 1964; exported 1898; held and not sent 0; flagged to the client 0; kept to the support note 0"
    ],
-   "answer": "[All good] Nothing held back from your ERP needs your attention.\nNothing to do here.\nWhat we checked: 3,018 of 3,018 orders submitted between August 13 and November 2, 2026.",
-   "audience": "client",
-   "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 0. Expected or repeat holds: 1. Support only until the held orders are explained (the client sees nothing from this check).\n- 7300-081326-1: held, kept off the client card (the org sends only Confirmed orders).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+   "answer": "[All good] No orders are being held back from your ERP.\nNothing to do here.\nWhat we checked: 1,964 of 1,964 orders submitted between August 13 and November 2, 2026.",
+   "audience": "client"
   }
  ]
 }

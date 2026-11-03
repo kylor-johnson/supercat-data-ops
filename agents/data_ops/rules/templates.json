@@ -1,12 +1,15 @@
 {
-  "version": "0.9",
+  "version": "0.10",
   "about": "Admin cards v2 for the order-truth contracts (plan/CARD_V2.md; Kylor 2026-11-03: concrete names, SuperCat owns its failures, who has to do what, one yes/no question when the client must decide). A card: status and headline; what happened; What we found; What we need from you; What you can do now; What we'll do once you say yes; everything else; What we checked: N of M. Each result also carries a note for SuperCat support (never shown to the client). A template names its facts as {path}; rules/common.py fill() puts the value in and refuses a fact the read did not produce. No number or name is ever typed here. Reword here, not in rule code.",
   "sections": {
     "found": "What we found:",
     "ask": "What we need from you:",
     "self_serve": "What you can do now:",
     "we_do": "What we'll do once you say yes:",
-    "note": "For SuperCat support (not shown to the client):"
+    "note": "For SuperCat support (not shown to the client):",
+    "details": "Details:",
+    "self_serve_v3": "To do it yourself:",
+    "we_do_v3": "If you reply \"Do it for me\":"
   },
   "BC-DO-06": {
     "contract_version": "0.5",
@@ -22,7 +25,7 @@
     "row": "Order {row.number}, sent {row.date}: {row.customer}, {row.type}, {row.items}, {row.total}{row.rep}",
     "row_rep": " (from {row.rep_name})",
     "row_no_items": " (it came through with no items, so it can't be restored)",
-    "found_changed": "{open.changed} {open.changed_noun} to orders already in your account, sent between {window.from} and {window.to}. We have the order numbers and can send you the list.",
+    "found_changed": "{open.changed} {open.changed_noun} to orders already in your Orders list, sent between {window.from} and {window.to}. We have the order numbers and can send you the list.",
     "ask_restore": "Do you want order {row.number} for {row.customer} ({row.total}) in your Orders list? Yes or no.",
     "ask_real": "Was order {row.number} for {row.customer} ({row.total}) a real order? Yes or no.",
     "ask_changed": "Do you want the list of the {open.changed} changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.",
@@ -33,13 +36,13 @@
       "{fix.they_cap} now {fix.show} in your Orders list. Let {rep.who} know {fix.they} went through."
     ],
     "step_resend": "Ask {rep.who} to open order {row.number} on the iPad and send it again if it is real.",
-    "step_changed": "Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.",
+    "step_changed": "Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your Orders list.",
     "we_do_restore": "Answer yes and SuperCat support will restore {fix.it_them} for you, {fix.each_as} the order type {rep.who} picked, and tell you when {fix.they_are} in your Orders list.",
     "we_do_changed": "Answer yes and we'll send you the list of changed orders, by rep and order number.",
     "test_line": "We also received {test.count} {test.noun} for {test.customers} and didn't save {test.them}. {test.they_cap} {test.look} like {test.tests}, so we haven't listed {test.them} above. If {test.was} real, tell us.",
-    "else_fine": "Everything else is fine: the other {sent.fine} orders your reps sent in that period are in your account.",
-    "headline_nothing": "Every order your reps sent from the iPad is in your account",
-    "headline_nothing_excluded": "Nothing new is missing from your account",
+    "else_fine": "Everything else is fine: the other {sent.fine} orders your reps sent in that period are in your Orders list.",
+    "headline_nothing": "Every order your reps sent from the iPad is in your Orders list",
+    "headline_nothing_excluded": "Nothing new is missing from your Orders list",
     "headline_test_only": "Only test orders are missing from your account",
     "happened_nothing": "Nothing to do here.",
     "checked": "{sent.orders} of {sent.orders} orders your reps sent from the iPad between {window.from} and {window.to}, each matched against your Orders list.{repeats.note}{reviewed.note}{set_aside.note}",
@@ -60,7 +63,22 @@
     "note_why": "Why the server did not store them is not on any row (not checked: Rollbar, server logs).",
     "note_ticket": "Ticket #{ticket.number} ({ticket.state}): {ticket.about}. {ticket.link}",
     "note_changed": "Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record.",
-    "ask_restore_unlisted": "Do you want the {fix.restorable} {fix.order_noun} on your Order Recovery page restored to your Orders list? Yes or no."
+    "ask_restore_unlisted": "Do you want the {fix.restorable} {fix.order_noun} on your Order Recovery page restored to your Orders list? Yes or no.",
+    "v3_head_one_rep": "{open.count_word} of {rep.name}'s orders {open.arent} in your Orders list",
+    "v3_head_reps": "{open.count_word} orders your reps sent {open.arent} in your Orders list",
+    "v3_head_changed": "{open.count} changes your reps made to orders {open.arent} in your Orders list",
+    "v3_head_mixed": "{open.count} orders and changes your reps sent aren't in your Orders list",
+    "v3_line_new": "{rep.ipad_cap} {open.shows} {open.them} as sent ({open.span}, {open.total}). {open.they_cap} reached SuperCat, but we didn't save {open.them}. That's on us.",
+    "v3_line_new_nototal": "{rep.ipad_cap} {open.shows} {open.them} as sent. {open.they_cap} reached SuperCat, but we didn't save {open.them}. That's on us.",
+    "v3_line_changed": "Your reps sent these changes from the iPad. They reached SuperCat, but we didn't save them, so your Orders list still shows the earlier versions. That's on us.",
+    "v3_q_restore": "Want us to add {fix.all_it} to your Orders list? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).{fix.some}",
+    "v3_q_resend": "Was {fix.these} real? If so, {rep.who} needs to send {fix.it_them} again from the iPad. Reply \"I'll do it myself\" once {fix.done}, or tell us {fix.not_real}.",
+    "v3_q_changed": "Want the list of changed orders, by rep, so your reps can send again the changes still wanted? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).",
+    "v3_found_title": "The orders:",
+    "v3_row": "{row.number}, {row.date}: {row.customer}, {row.type}, {row.items}, {row.total}{row.rep}",
+    "v3_we_do_restore": "We restore {fix.it_them}, {fix.each_as} the order type {rep.who} picked, and tell you when {fix.they_are} in your Orders list.",
+    "v3_we_do_changed": "We send you the list of changed orders, by rep and order number.",
+    "v3_found_title_one": "The order:"
   },
   "BC-DO-07": {
     "contract_version": "0.4",
@@ -126,8 +144,8 @@
     "contract_version": "0.3",
     "headline_customer": "{cust.count} {cust.noun} ({cust.total}) can't go to your ERP until {cust.their} {cust.customers_have} a customer number",
     "happened_customer": "{cust.who_cap} sent {cust.them} from the iPad {cust.when}, but {cust.their} {cust.customers_have} no customer number from your ERP, and an order can't be sent without one. {cust.told}",
-    "told_none": "Nobody was told: the error email only goes out after the third failed try.",
-    "told_some": "Only {cust.emailed} of these sent you an error email; it only goes out after the third failed try.",
+    "told_none": "Nobody was notified about {cust.about}.",
+    "told_some": "Only {cust.emailed} of these sent you an alert.",
     "row": "Order {row.number}, sent {row.date}: {row.customer}, {row.type}, {row.total}, from {row.rep}",
     "ask": "Do you want {cust.these} in your ERP once {cust.their} {cust.customers_have} a customer number? Yes or no. If only some, tell us which.",
     "steps": [
@@ -157,7 +175,14 @@
     "note_other": "Other errors, not shown to the client: {note.other_list}.",
     "note_erp": "ERP server errors (support only until they repeat): {note.erp_list}.",
     "headline_other": "{erp.count} {erp.noun} ({erp.total}) couldn't be sent to the ERP: \"{erp.error}\"",
-    "happened_other": "Sent {erp.when}; each failed {erp.tries} with that message from the order export."
+    "happened_other": "Sent {erp.when}; each failed {erp.tries} with that message from the order export.",
+    "v3_head": "{cust.count} {cust.noun} ({cust.total}) can't go to your ERP until {cust.their} {cust.customers_have} a customer number",
+    "v3_line": "{cust.who_cap} sent {cust.them} from the iPad {cust.when}, but {cust.their} {cust.customers_have} no customer number from your ERP, so {cust.they_orders} can't be sent. {cust.told}",
+    "v3_q": "Want us to send {cust.these} to your ERP once {cust.their} {cust.customers_have} a customer number? Reply \"Do it for me\" with {cust.each_number}, or \"I'll do it myself\" (steps below).{cust.some}",
+    "v3_found_title": "The orders:",
+    "v3_row": "{row.number}, {row.date}: {row.customer}, {row.type}, {row.total}, from {row.rep}",
+    "v3_we_do": "We put {cust.number_word} on {cust.the_orders}, send {cust.it_them} to your ERP, and tell you when your ERP has {cust.it_them}.",
+    "v3_found_title_one": "The order:"
   },
   "BC-DO-09": {
     "contract_version": "0.1",

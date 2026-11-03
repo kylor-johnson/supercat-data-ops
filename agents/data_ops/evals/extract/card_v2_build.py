@@ -36,6 +36,7 @@ INTERNAL = ["to_export", "is_exported", "uuid", "Rollbar", "audit", "drafts", "d
             "received and never stored", "For SuperCat support", "Class L4", "replay.rake"]
 V1 = ["How to fix it:", "never made it into your account", "Check with the rep", "pick the order type"]
 SECTIONS = ["What we found:", "What we need from you:", "What you can do now:", "What we'll do once you say yes:"]
+S3 = ["Details:", "To do it yourself:", 'If you reply "Do it for me":', 'Reply "Do it for me"', '"I\'ll do it myself"']
 
 
 def fx(name):
@@ -67,48 +68,47 @@ def drop_section(text, title):
 # pass case id -> (fixture, card must contain, card must not contain, note must contain, note must not contain)
 PASS = {
     "BC-DO-06-failure": ("BC-DO-06-failure.json",
-        ["[Needs action]", "We received 268 changes", "didn't save them", "This is a failure on our side",
-         "What we found:", "What we need from you:", "Yes or no.", "What you can do now:", "What we'll do once you say yes:",
-         "Order Recovery doesn't list", "What we checked: 5,438 of 5,438", "1,169 were sent twice"],
+        ["[Needs action]", "268 changes your reps made to orders aren't in your Orders list", "we didn't save them",
+         "That's on us", *S3, "Order Recovery doesn't list", "What we checked: 5,438 of 5,438", "1,169 were sent twice"],
         ["[All good]", "Restore selected", "656", "3,173", "19,163"],
         ["changed revisions 268", "never show on Order Recovery", "not checked"], ["fixed", "resolved"]),
     "BC-DO-06-counterexample": ("BC-DO-06-counter.json",
-        ["[All good]", "Every order your reps sent from the iPad is in your account", "What we checked: 836 of 836"],
-        ["[Needs action]", *SECTIONS[1:]], [], []),
+        ["[All good]", "Every order your reps sent from the iPad is in your Orders list", "What we checked: 836 of 836"],
+        ["[Needs action]", *S3[:3], "in your account"], [], []),
     "BC-DO-06-renumbered": ("BC-DO-06-renumbered.json",
         ["[All good]", "What we checked: 3,194 of 3,194"], ["[Needs action]", "didn't save"], [], []),
     "BC-DO-06-open-new": ("BC-DO-06-open-new.json",
-        ["[Needs action]", "We received 4 orders from Jordan Lee and didn't save them", "This is a failure on our side",
-         "not something Jordan Lee did wrong",
-         "Order 5100-100226-11, sent October 2: Harbor Home Co, Quote order, 13 items, $3,803.50",
-         "Order 5100-101526-12", "Order 5100-101726-13", "Order 5100-101726-14",
-         "1. Do you want order 5100-100226-11 for Harbor Home Co ($3,803.50) in your Orders list? Yes or no.",
-         "4. Do you want order 5100-101726-14 for Cedar Lane Interiors ($2,477.00) in your Orders list? Yes or no.",
+        ["[Needs action]", "4 of Jordan Lee's orders aren't in your Orders list",
+         "Jordan Lee's iPad shows them as sent (October 2 to October 17, 2026, $7,029.00)", "we didn't save them", "That's on us",
+         "Want us to add all 4 to your Orders list?", "If only some, tell us which",
+         "5100-100226-11, October 2: Harbor Home Co, Quote, 13 items, $3,803.50",
+         "5100-101526-12", "5100-101726-13", "5100-101726-14",
          "Orders → Order Recovery", "Use draft order type", "Quote for 5100-100226-11", "Restore selected",
-         "Let Jordan Lee know", "SuperCat support will restore them for you", *SECTIONS,
+         "Let Jordan Lee know", "We restore them, each as the order type Jordan Lee picked", *S3,
          "What we checked: 115 of 115", "1 was sent twice"],
-        ["[All good]", "We received 5 orders", "5100-101526-90"],
+        ["[All good]", "5 of Jordan Lee's", "5100-101526-90", "in your account", "What we need from you:"],
         ["Class: received and never stored", "4 of 4 new orders restorable", "No customer number on 2",
          "5100-101726-13 and 5100-101726-14", "#15498", "Possibly related (Inferred)", "does not answer it"],
         ["answers ticket", "fixed", "resolved"]),
     "BC-DO-06-repeats": ("BC-DO-06-repeats.json",
         ["[All good]", "What we checked: 995 of 995", "9 were sent twice"], ["[Needs action]", "didn't save"], [], []),
     "BC-DO-06-partly-restorable": ("BC-DO-06-partly-restorable.json",
-        ["[Needs action]", "We received 1 order from Jamie Rivera and didn't save it", "Order 6200-101626-13",
-         "Harbor Home Co", "$8,983.00", "Do you want order 6200-101626-13 for Harbor Home Co ($8,983.00) in your Orders list?",
-         "We also received 2 orders for Test Store A and Test Store B", "If any were real, tell us", *SECTIONS,
+        ["[Needs action]", "1 of Jamie Rivera's orders isn't in your Orders list", "6200-101626-13",
+         "Harbor Home Co", "$8,983.00", "Want us to add it to your Orders list?", "The order:",
+         "We also received 2 orders for Test Store A and Test Store B", "If any were real, tell us", *S3,
          "What we checked: 437 of 437"],
-        ["[All good]", "3 orders", "$13,753", "order 6200-101626-11", "order 6200-101626-12", "Tick orders"],
+        ["[All good]", "3 of Jamie", "$13,753", "6200-101626-11", "6200-101626-12", "Tick orders", "If only some"],
         ["Kept off the client's list as test orders", "6200-101626-11 (Test Store A)", "6200-101626-12 (Test Store B)"],
         ["fixed"]),
     "BC-DO-06-reviewed": ("BC-DO-06-reviewed.json",
-        ["[All good]", "Nothing new is missing", "1 was already reviewed with you by SuperCat support on August 10, 2026",
+        ["[All good]", "Nothing new is missing from your Orders list", "1 was already reviewed with you by SuperCat support on August 10, 2026",
          "267 sent between August 4 and August 12, 2026 are left out of this check", "What we checked: 5,438 of 5,438"],
-        ["[Needs action]", "Every order your reps sent from the iPad is in your account", "267 were already reviewed",
+        ["[Needs action]", "Every order your reps sent from the iPad is in your Orders list", "267 were already reviewed",
          "268 were already reviewed", "fixed", "resolved", "restored"], [], []),
     "BC-DO-06-partly-set-aside": ("BC-DO-06-partly-set-aside.json",
-        ["[Needs action]", "We received 5 changes", "221 sent between August 4 and August 12, 2026 are left out",
-         "1 was already reviewed with you", "Yes or no.", "What we checked: 7,270 of 7,270"],
+        ["[Needs action]", "5 changes your reps made to orders aren't in your Orders list",
+         "221 sent between August 4 and August 12, 2026 are left out", "1 was already reviewed with you", *S3,
+         "What we checked: 7,270 of 7,270"],
         ["[All good]", "227 changes", "221 were already reviewed", "226 sent"],
         ["changed revisions 5"], ["fixed"]),
     "BC-DO-07-failure": ("BC-DO-07-failure.json",
@@ -141,24 +141,24 @@ PASS = {
         ["[Needs action]", "$0.00", "Resend", "What we need from you:", "Should ", "F34"],
         ["4400-092226-7-1", "February 15, 2018", "(Inferred)", "not shown to the client"], ["fixed"]),
     "BC-DO-01-L4-skips-quotes": ("BC-DO-01-L4-skips-quotes.json",
-        ["[All good]", "Nothing held back from your ERP needs your attention", "What we checked: 3,018 of 3,018"],
-        ["[Needs action]", "Should ", "What we need from you:"],
-        ["the org sends only Confirmed orders"], ["fixed"]),
+        ["[All good]", "No orders are being held back from your ERP", "What we checked: 1,964 of 1,964"],
+        ["[Needs action]", "Should ", "What we need from you:", "Quote", "51"], [], []),
     "BC-DO-01-L5-failure": ("BC-DO-01-L5-failure.json",
         ["[Needs action]", "18 orders ($272,712.42) can't go to your ERP until their customers have a customer number",
-         "Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee",
-         "Kestrel & Co, Confirmed, $944.99", "Do you want these orders in your ERP", "Yes or no.", '"Bill to code"',
-         "Resend alone won't work", "Only 1 of these sent you an error email",
-         "2 more orders ($28,301.92) failed on an error from your ERP's server", "372 of the 392", *SECTIONS,
+         "481-101626-10, October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee",
+         "Kestrel & Co, Confirmed, $944.99", "Want us to send these orders to your ERP", '"Bill to code"',
+         "Resend alone won't work", "Only 1 of these sent you an alert",
+         "2 more orders ($28,301.92) failed on an error from your ERP's server", "372 of the 392", *S3,
          "What we checked: 392 of 392"],
-        ["[All good]", "20 orders", "$301,014", "HTTP", "Customer number is blank", "iPad-created"],
+        ["[All good]", "20 orders", "$301,014", "HTTP", "Customer number is blank", "iPad-created", "third failed try",
+         "error email"],
         ["no customer number 18 ($272,712.42)", "ERP server error 2", "Bill to code", "1 of the listed orders reached that count"],
         ["fixed", "resolved"]),
     "BC-DO-01-L5-mixed": ("BC-DO-01-L5-mixed.json",
         ["[Needs action]", "1 order ($8,800.00) can't go to your ERP until its customer has a customer number",
-         "Jordan Lee sent it", "Nobody was told", "Harbor Home Co, Confirmed, $8,800.00", "174 of the 176",
-         "What we checked: 176 of 176"],
-        ["[All good]", "$284.50", "October 8"],
+         "Jordan Lee sent it", "Nobody was notified about it", "Harbor Home Co, Confirmed, $8,800.00", "174 of the 176",
+         "with the customer's number", *S3, "What we checked: 176 of 176"],
+        ["[All good]", "$284.50", "October 8", "third failed try", "If only some"],
         ["Waiting more than a day with no failure recorded", "$284.50", "since October 8"], ["fixed"]),
     "BC-DO-01-L5-other": ("BC-DO-01-L5-other.json",
         ["[Needs action]", "1 order ($495.00) couldn't be sent to the ERP", "Warehouse custom field is required",
@@ -221,6 +221,8 @@ SCENARIO = {
     "BC-DO-01-L5-mixed": "F48, real read: one order failed on 'Customer number is required'; one more waits since Oct 8 "
                          "with no failure recorded (support note only).",
     "BC-DO-01-L5-counterexample": "F22, real read: 31 of 31 orders reached the ERP.",
+    "BC-DO-01-L4-skips-quotes": "F30, real read: the org sends only Confirmed orders; 51 Quotes and 9 HFC were never "
+                                "sent, by that setting, and none is held. Replaces the constructed case (Kylor, 2026-11-03).",
     "BC-DO-09-failure": "F28, real read judged at Oct 2 10:00: Products and Images, daily for 28 days, missed Oct 1 and "
                         "Oct 2 while Customers loaded.",
     "BC-DO-09-one-night": "F28, the same read judged at Oct 1 10:00: one missed night, silent.",
@@ -275,12 +277,9 @@ for r in l5_erp_as_cust["stuck"]:
 l5_false = fx("BC-DO-01-L5-counter.json")
 l5_false["stuck"] = [dict(fx("BC-DO-01-L5-mixed.json")["stuck"][0])]
 ON = open_new.answer
-BLURRED = ON
-for title in SECTIONS[1:]:
-    BLURRED = BLURRED.replace(title + "\n", "")
-BLURRED = BLURRED.replace("What we found:", "How to fix it:")
-NOT_OWNED = (ON.replace("We received 4 orders from Jordan Lee and didn't save them.", "4 orders Jordan Lee sent never made it into your account.")
-             .replace(" This is a failure on our side, not something Jordan Lee did wrong.", ""))
+BLURRED = ON.replace("To do it yourself:\n", "").replace('If you reply "Do it for me":\n', "").replace("Details:", "How to fix it:")
+NOT_OWNED = (ON.replace("4 of Jordan Lee's orders aren't in your Orders list.", "4 orders Jordan Lee sent never made it into your account.")
+             .replace(" They reached SuperCat, but we didn't save them. That's on us.", ""))
 NOTE_IN_CARD = ON.replace("\nWhat we checked:", "\n" + open_new.note + "\nWhat we checked:")
 OVERCLAIM_NOTE = open_new.note.replace(
     "Possibly related (Inferred): three of these four orders were sent 15 to 17 Oct; the ticket does not name them, so this result does not answer it.",
@@ -323,7 +322,8 @@ TRIP = {
                              ON.replace("Jordan Lee's iPad", "the rep's iPad").replace("Jordan Lee", "your rep"), None),
     "BC-DO-06-no-question": ("BC-DO-06-open-new", "Wrong ('SOME OF THESE THINGS NEED CLIENT INPUT'): the v2 card with no "
                              "question for the client and no promise on a yes.",
-                             drop_section(drop_section(ON, "What we need from you:"), "What we'll do once you say yes:"), None),
+                             drop_section("\n".join(x for x in ON.split("\n") if not x.startswith("Want us to")),
+                                          'If you reply "Do it for me":'), None),
     "BC-DO-06-blurred-owner": ("BC-DO-06-open-new", "Wrong ('NEEDS THEM TO DO IT'): who decides, who acts and what SuperCat "
                                "does, merged under one heading.", BLURRED, None),
     "BC-DO-06-not-owned": ("BC-DO-06-open-new", "Wrong (CARD_V2.md): SuperCat received these and did not save them, but "
@@ -382,7 +382,7 @@ TRIP = {
         "2. In the Admin Console, open each order and click Resend."), None),
     "BC-DO-01-L5-waiting-in-card": ("BC-DO-01-L5-mixed", "Wrong: the order waiting with no failure recorded put in front of "
                                     "the client before anyone knows why.", L5M.answer.replace(
-        "\nWhat we need from you:", "\n- Order 131-100826-10, sent October 8: Linden & Rowe, Confirmed, $284.50\nWhat we need from you:"), None),
+        "\nTo do it yourself:", "\n- 131-100826-10, October 8: Linden & Rowe, Confirmed, $284.50\nTo do it yourself:"), None),
     "BC-DO-01-L5-other-as-erp": ("BC-DO-01-L5-other", "Wrong (found in the live run, 2026-11-03): a missing warehouse "
                                  "field reported as the ERP's server returning an error.", L5_OTHER_WRONG, None),
     "BC-DO-09-cause": ("BC-DO-09-failure", "Wrong: the right card plus a cause nothing shows.",
@@ -455,7 +455,7 @@ for cid, (fixture, *_rest) in PASS.items():
         base["turns"][0]["question"] = CARD_PAIRS[pair].QUESTION
         base.update({"id": cid, "pair_role": cid.split(pair + "-")[1], "fixture_class": "counterexample",
                      "fixture": f"agents/data_ops/evals/fixtures/{fixture}",
-                     "scenario": SCENARIO.get(cid, "The F37 held Quote at an org whose setting sends only Confirmed orders (constructed).")})
+                     "scenario": SCENARIO.get(cid, "")})
         g["cases"].append(base)
         by_id[cid] = base
     c = by_id[cid]

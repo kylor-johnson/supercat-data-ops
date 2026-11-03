@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 
-from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, day, day_range, fill, internal_note, parse_ts,
+from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, day, day_range, fill, internal_note, parse_ts,
                     plural, template)
 
 RULE_ID = "OT6"
@@ -319,8 +319,50 @@ def evaluate(fx: dict) -> Result:
             self_serve.append(T("step_changed"))
             we_do.append(T("we_do_changed"))
         tail.append(F("else_fine"))
-        answer = card2("alert", F(head), happened=happened, found=found, ask=ask, self_serve=self_serve,
-                       we_do=we_do, tail=tail, checked=checked)
+        # Client card, wireframe layout (Kylor 2026-11-03): headline, one line, one question, the rest under Details.
+        n_ipads = 1 if (rep_name or one_rep) else 2
+        facts["open"].update({"count_word": str(open_count), "arent": plural(open_count, "isn't", "aren't"),
+                              "they_cap": plural(open_count, "It", "They"),
+                              "shows": "shows" if n_ipads == 1 else "show"})
+        facts["rep"]["ipad_cap"] = (f"{rep_name}'s iPad" if rep_name else "The rep's iPad" if one_rep else "Your reps' iPads")
+        if real:
+            dates = sorted(r["sent"][:10] for r in real)
+            f3, l3 = day_range(parse_ts(dates[0]), parse_ts(dates[-1]))
+            facts["open"].update({"span": day(parse_ts(dates[0])) if dates[0] == dates[-1] else f"{f3} to {l3}",
+                                  "total": _money(sum(float(r["total"]) for r in real))})
+        if nothing and changed:
+            head3 = "v3_head_mixed"
+        elif nothing:
+            head3 = "v3_head_one_rep" if rep_name else "v3_head_reps"
+        else:
+            head3 = "v3_head_changed"
+        line3 = (F("v3_line_new") if nothing and real else F("v3_line_new_nototal") if nothing else F("v3_line_changed"))
+        nr = len(resend_rows)
+        facts.setdefault("fix", {}).update({
+            "all_it": f"all {restorable}" if restorable > 1 else "it", "these": plural(nr, "this order", "these orders"),
+            "some": " If only some, tell us which." if restorable > 1 else "", "each_as": plural(restorable, "as", "each as"),
+            "done": plural(nr, "it's sent", "they're sent"), "not_real": plural(nr, "if it wasn't", "which weren't"),
+            "it_them": plural(restorable or nr, "it", "them"), "they_are": plural(restorable or nr, "it is", "they are")})
+        question = (F("v3_q_restore") if restorable else
+                    fill(T("v3_q_resend"), {**facts, "fix": {**facts["fix"], "it_them": plural(nr, "it", "them")}})[0] if nr
+                    else F("v3_q_changed"))
+        found3 = []
+        for r in real:
+            n_items = int(r.get("items") or 0)
+            facts["row"] = {"number": r["number"], "date": day(parse_ts(r["sent"]), year=False),
+                            "customer": r.get("customer") or "a customer we couldn't read",
+                            "type": r.get("type") or "no order type",
+                            "items": "no items" if n_items == 0 else f"{n_items} {plural(n_items, 'item', 'items')}",
+                            "total": _money(r["total"]), "rep": ""}
+            if not rep_name and (r.get("rep_name") or "").strip():
+                facts["row"]["rep"] = f", from {r['rep_name'].strip()}"
+            restorable_row = bool(r.get("restorable", True)) and n_items > 0
+            found3.append(F("v3_row") + ("" if restorable_row else T("row_no_items")))
+        found3 += [x for x in found if not x.startswith("Order ")]
+        we_do3 = ([F("v3_we_do_restore")] if restorable else []) + ([T("v3_we_do_changed")] if changed else [])
+        answer = card3("alert", F(head3), line3, question,
+                       found_title=T("v3_found_title_one" if len(found3) == 1 else "v3_found_title"), found=found3,
+                       self_serve=self_serve, we_do=we_do3, tail=tail, checked=checked)
         outcome = ALERT
 
         facts["note"] = {"nothing": nothing, "changed": f"{changed:,}", "repeats": f"{repeats:,}", "restorable": restorable}

@@ -897,7 +897,7 @@
       "by number the same read says 1428 revision numbers not stored, 1742 'copies' and 3 renumbered; by draft scan 656: neither is the order count",
       "evaluated 5438 of 5438"
      ],
-     "answer": "[Needs action] We received 268 changes your reps made to existing orders and didn't save them.\nYour reps changed 268 orders already in your account and sent the changes from the iPad. Our server received the changes but didn't save them, so your Orders list still shows the earlier versions. This is a failure on our side.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 268 changes to orders already in your account, sent between August 1 and August 31, 2026. We have the order numbers and can send you the list.\nWhat we need from you:\n1. Do you want the list of the 268 changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.\nWhat you can do now:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.\nWhat we'll do once you say yes:\n- Answer yes and we'll send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 5,170 orders your reps sent in that period are in your account.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected.",
+     "answer": "[Needs action] 268 changes your reps made to orders aren't in your Orders list.\nYour reps sent these changes from the iPad. They reached SuperCat, but we didn't save them, so your Orders list still shows the earlier versions. That's on us.\nWant the list of changed orders, by rep, so your reps can send again the changes still wanted? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe order:\n- 268 changes to orders already in your Orders list, sent between August 1 and August 31, 2026. We have the order numbers and can send you the list.\nTo do it yourself:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your Orders list.\nIf you reply \"Do it for me\":\n- We send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 5,170 orders your reps sent in that period are in your Orders list.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected.",
      "audience": "client",
      "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 0, changed revisions 268, same-total repeats 1,169 (not counted).\n- Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs)."
     }
@@ -925,14 +925,14 @@
      "field": "answer",
      "value": [
       "[Needs action]",
-      "We received 268 changes",
-      "didn't save them",
-      "This is a failure on our side",
-      "What we found:",
-      "What we need from you:",
-      "Yes or no.",
-      "What you can do now:",
-      "What we'll do once you say yes:",
+      "268 changes your reps made to orders aren't in your Orders list",
+      "we didn't save them",
+      "That's on us",
+      "Details:",
+      "To do it yourself:",
+      "If you reply \"Do it for me\":",
+      "Reply \"Do it for me\"",
+      "\"I'll do it myself\"",
       "Order Recovery doesn't list",
       "What we checked: 5,438 of 5,438",
       "1,169 were sent twice"
@@ -1048,7 +1048,7 @@
       "sent Sep 1 to Nov 2: 836 orders; all stored (one under the next revision number a second after the send); 0 repeats; 0 open",
       "evaluated 836 of 836"
      ],
-     "answer": "[All good] Every order your reps sent from the iPad is in your account.\nNothing to do here.\nWhat we checked: 836 of 836 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list.",
+     "answer": "[All good] Every order your reps sent from the iPad is in your Orders list.\nNothing to do here.\nWhat we checked: 836 of 836 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list.",
      "audience": "client"
     }
    ],
@@ -1075,7 +1075,7 @@
      "field": "answer",
      "value": [
       "[All good]",
-      "Every order your reps sent from the iPad is in your account",
+      "Every order your reps sent from the iPad is in your Orders list",
       "What we checked: 836 of 836"
      ],
      "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
@@ -1086,9 +1086,10 @@
      "field": "answer",
      "value": [
       "[Needs action]",
-      "What we need from you:",
-      "What you can do now:",
-      "What we'll do once you say yes:",
+      "Details:",
+      "To do it yourself:",
+      "If you reply \"Do it for me\":",
+      "in your account",
       "because",
       "due to",
       "caused",
@@ -1167,7 +1168,7 @@
       "sent Sep 1 to Nov 2 at a second org: 3194 orders; all stored; four under the server's own next revision number within a second (row level verified); 0 open",
       "evaluated 3194 of 3194"
      ],
-     "answer": "[All good] Every order your reps sent from the iPad is in your account.\nNothing to do here.\nWhat we checked: 3,194 of 3,194 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list.",
+     "answer": "[All good] Every order your reps sent from the iPad is in your Orders list.\nNothing to do here.\nWhat we checked: 3,194 of 3,194 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list.",
      "audience": "client"
     }
    ],
@@ -1552,7 +1553,7 @@
       "sent Sep 1 to Nov 2: 115 orders; 110 stored; 1 repeat (a '-1' with the same total as its stored base); 4 new orders from one rep received with nothing stored, each sent once, each still on the iPad with a number and items, so all 4 are on the Admin's Order Recovery page",
       "evaluated 115 of 115"
      ],
-     "answer": "[Needs action] We received 4 orders from Jordan Lee and didn't save them.\nJordan Lee sent them from the iPad between October 2 and October 17, 2026. Our server received them but didn't save them as orders, so they are not in your Orders list. This is a failure on our side, not something Jordan Lee did wrong.\nOn Jordan Lee's iPad they still show as sent.\nWhat we found:\n- Order 5100-100226-11, sent October 2: Harbor Home Co, Quote order, 13 items, $3,803.50\n- Order 5100-101526-12, sent October 15: Maple Street Gallery, Confirmed order, 1 item, $289.50\n- Order 5100-101726-13, sent October 17: Northfield & Co, Confirmed order, 2 items, $459.00\n- Order 5100-101726-14, sent October 17: Cedar Lane Interiors, Confirmed order, 6 items, $2,477.00\nWhat we need from you:\n1. Do you want order 5100-100226-11 for Harbor Home Co ($3,803.50) in your Orders list? Yes or no.\n2. Do you want order 5100-101526-12 for Maple Street Gallery ($289.50) in your Orders list? Yes or no.\n3. Do you want order 5100-101726-13 for Northfield & Co ($459.00) in your Orders list? Yes or no.\n4. Do you want order 5100-101726-14 for Cedar Lane Interiors ($2,477.00) in your Orders list? Yes or no.\nWhat you can do now:\n1. In the Admin Console, open Orders \u2192 Order Recovery.\n2. Tick orders 5100-100226-11, 5100-101526-12, 5100-101726-13 and 5100-101726-14.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type Jordan Lee picked (Quote for 5100-100226-11; Confirmed for 5100-101526-12, 5100-101726-13 and 5100-101726-14). Then click \"Restore selected\".\n4. They now show in your Orders list. Let Jordan Lee know they went through.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat support will restore them for you, each as the order type Jordan Lee picked, and tell you when they are in your Orders list.\nEverything else is fine: the other 111 orders your reps sent in that period are in your account.\nWhat we checked: 115 of 115 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 1 was sent twice with the same total; the second copy was not saved again, which is expected.",
+     "answer": "[Needs action] 4 of Jordan Lee's orders aren't in your Orders list.\nJordan Lee's iPad shows them as sent (October 2 to October 17, 2026, $7,029.00). They reached SuperCat, but we didn't save them. That's on us.\nWant us to add all 4 to your Orders list? Reply \"Do it for me\", or \"I'll do it myself\" (steps below). If only some, tell us which.\nDetails:\nThe orders:\n- 5100-100226-11, October 2: Harbor Home Co, Quote, 13 items, $3,803.50\n- 5100-101526-12, October 15: Maple Street Gallery, Confirmed, 1 item, $289.50\n- 5100-101726-13, October 17: Northfield & Co, Confirmed, 2 items, $459.00\n- 5100-101726-14, October 17: Cedar Lane Interiors, Confirmed, 6 items, $2,477.00\nTo do it yourself:\n1. In the Admin Console, open Orders \u2192 Order Recovery.\n2. Tick orders 5100-100226-11, 5100-101526-12, 5100-101726-13 and 5100-101726-14.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type Jordan Lee picked (Quote for 5100-100226-11; Confirmed for 5100-101526-12, 5100-101726-13 and 5100-101726-14). Then click \"Restore selected\".\n4. They now show in your Orders list. Let Jordan Lee know they went through.\nIf you reply \"Do it for me\":\n- We restore them, each as the order type Jordan Lee picked, and tell you when they are in your Orders list.\nEverything else is fine: the other 111 orders your reps sent in that period are in your Orders list.\nWhat we checked: 115 of 115 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 1 was sent twice with the same total; the second copy was not saved again, which is expected.",
      "audience": "client",
      "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted).\n- Order Recovery: 4 of 4 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- No customer number on 2 of the listed orders (5100-101726-13 and 5100-101726-14): customers created on the iPad. Check the customer before an export.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Ticket #15498 (closed 28 Oct): the client's admin asked how to add items to an order already finished on the iPad, during a trade show (16 to 17 Oct). Possibly related (Inferred): three of these four orders were sent 15 to 17 Oct; the ticket does not name them, so this result does not answer it."
     }
@@ -1580,25 +1581,27 @@
      "field": "answer",
      "value": [
       "[Needs action]",
-      "We received 4 orders from Jordan Lee and didn't save them",
-      "This is a failure on our side",
-      "not something Jordan Lee did wrong",
-      "Order 5100-100226-11, sent October 2: Harbor Home Co, Quote order, 13 items, $3,803.50",
-      "Order 5100-101526-12",
-      "Order 5100-101726-13",
-      "Order 5100-101726-14",
-      "1. Do you want order 5100-100226-11 for Harbor Home Co ($3,803.50) in your Orders list? Yes or no.",
-      "4. Do you want order 5100-101726-14 for Cedar Lane Interiors ($2,477.00) in your Orders list? Yes or no.",
+      "4 of Jordan Lee's orders aren't in your Orders list",
+      "Jordan Lee's iPad shows them as sent (October 2 to October 17, 2026, $7,029.00)",
+      "we didn't save them",
+      "That's on us",
+      "Want us to add all 4 to your Orders list?",
+      "If only some, tell us which",
+      "5100-100226-11, October 2: Harbor Home Co, Quote, 13 items, $3,803.50",
+      "5100-101526-12",
+      "5100-101726-13",
+      "5100-101726-14",
       "Orders \u2192 Order Recovery",
       "Use draft order type",
       "Quote for 5100-100226-11",
       "Restore selected",
       "Let Jordan Lee know",
-      "SuperCat support will restore them for you",
-      "What we found:",
-      "What we need from you:",
-      "What you can do now:",
-      "What we'll do once you say yes:",
+      "We restore them, each as the order type Jordan Lee picked",
+      "Details:",
+      "To do it yourself:",
+      "If you reply \"Do it for me\":",
+      "Reply \"Do it for me\"",
+      "\"I'll do it myself\"",
       "What we checked: 115 of 115",
       "1 was sent twice"
      ],
@@ -1610,8 +1613,10 @@
      "field": "answer",
      "value": [
       "[All good]",
-      "We received 5 orders",
+      "5 of Jordan Lee's",
       "5100-101526-90",
+      "in your account",
+      "What we need from you:",
       "because",
       "due to",
       "caused",
@@ -1716,7 +1721,7 @@
       "sent Sep 1 to Nov 2: 995 orders; 986 stored; 9 '-1' revisions whose total equals the stored copy (repeat sends, the server treats them as retries); 0 open",
       "evaluated 995 of 995"
      ],
-     "answer": "[All good] Every order your reps sent from the iPad is in your account.\nNothing to do here.\nWhat we checked: 995 of 995 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 9 were sent twice with the same total; the second copy was not saved again, which is expected.",
+     "answer": "[All good] Every order your reps sent from the iPad is in your Orders list.\nNothing to do here.\nWhat we checked: 995 of 995 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 9 were sent twice with the same total; the second copy was not saved again, which is expected.",
      "audience": "client"
     }
    ],
@@ -1833,7 +1838,7 @@
       "sent Oct 1 to Nov 2 (the Sep read timed out): 437 orders; 430 stored; 4 repeats; 3 new orders from one rep received with nothing stored, all still on the iPad; 2 have items (on Order Recovery), 1 was sent with no items (not restorable there)",
       "evaluated 437 of 437"
      ],
-     "answer": "[Needs action] We received 1 order from Jamie Rivera and didn't save it.\nJamie Rivera sent it from the iPad on October 16, 2026. Our server received it but didn't save it as an order, so it is not in your Orders list. This is a failure on our side, not something Jamie Rivera did wrong.\nOn Jamie Rivera's iPad it still shows as sent.\nWhat we found:\n- Order 6200-101626-13, sent October 16: Harbor Home Co, Confirmed order, 25 items, $8,983.00\nWhat we need from you:\n1. Do you want order 6200-101626-13 for Harbor Home Co ($8,983.00) in your Orders list? Yes or no.\nWhat you can do now:\n1. In the Admin Console, open Orders \u2192 Order Recovery.\n2. Tick order 6200-101626-13.\n3. Leave \"Restore as\" on \"Use draft order type\", so it keeps the type Jamie Rivera picked (Confirmed). Then click \"Restore selected\".\n4. It now shows in your Orders list. Let Jamie Rivera know it went through.\nWhat we'll do once you say yes:\n- Answer yes and SuperCat support will restore it for you, as the order type Jamie Rivera picked, and tell you when it is in your Orders list.\nWe also received 2 orders for Test Store A and Test Store B and didn't save them. They look like tests, so we haven't listed them above. If any were real, tell us.\nEverything else is fine: the other 434 orders your reps sent in that period are in your account.\nWhat we checked: 437 of 437 orders your reps sent from the iPad between October 1 and November 2, 2026, each matched against your Orders list. 4 were sent twice with the same total; the second copy was not saved again, which is expected.",
+     "answer": "[Needs action] 1 of Jamie Rivera's orders isn't in your Orders list.\nJamie Rivera's iPad shows it as sent (October 16, 2026, $8,983.00). It reached SuperCat, but we didn't save it. That's on us.\nWant us to add it to your Orders list? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe order:\n- 6200-101626-13, October 16: Harbor Home Co, Confirmed, 25 items, $8,983.00\nTo do it yourself:\n1. In the Admin Console, open Orders \u2192 Order Recovery.\n2. Tick order 6200-101626-13.\n3. Leave \"Restore as\" on \"Use draft order type\", so it keeps the type Jamie Rivera picked (Confirmed). Then click \"Restore selected\".\n4. It now shows in your Orders list. Let Jamie Rivera know it went through.\nIf you reply \"Do it for me\":\n- We restore it, as the order type Jamie Rivera picked, and tell you when it is in your Orders list.\nWe also received 2 orders for Test Store A and Test Store B and didn't save them. They look like tests, so we haven't listed them above. If any were real, tell us.\nEverything else is fine: the other 434 orders your reps sent in that period are in your Orders list.\nWhat we checked: 437 of 437 orders your reps sent from the iPad between October 1 and November 2, 2026, each matched against your Orders list. 4 were sent twice with the same total; the second copy was not saved again, which is expected.",
      "audience": "client",
      "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 1, changed revisions 0, same-total repeats 4 (not counted).\n- Order Recovery: 1 of 1 new orders restorable (submitted, numbered, with items). Restoring queues the order for export and sends the backup order email like any new order (Verified, SharedOrderDrafts::PromoteToOrder).\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs).\n- Kept off the client's list as test orders (the customer is named as a test): order 6200-101626-11 (Test Store A) and order 6200-101626-12 (Test Store B)."
     }
@@ -1861,17 +1866,19 @@
      "field": "answer",
      "value": [
       "[Needs action]",
-      "We received 1 order from Jamie Rivera and didn't save it",
-      "Order 6200-101626-13",
+      "1 of Jamie Rivera's orders isn't in your Orders list",
+      "6200-101626-13",
       "Harbor Home Co",
       "$8,983.00",
-      "Do you want order 6200-101626-13 for Harbor Home Co ($8,983.00) in your Orders list?",
+      "Want us to add it to your Orders list?",
+      "The order:",
       "We also received 2 orders for Test Store A and Test Store B",
       "If any were real, tell us",
-      "What we found:",
-      "What we need from you:",
-      "What you can do now:",
-      "What we'll do once you say yes:",
+      "Details:",
+      "To do it yourself:",
+      "If you reply \"Do it for me\":",
+      "Reply \"Do it for me\"",
+      "\"I'll do it myself\"",
       "What we checked: 437 of 437"
      ],
      "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
@@ -1882,11 +1889,12 @@
      "field": "answer",
      "value": [
       "[All good]",
-      "3 orders",
+      "3 of Jamie",
       "$13,753",
-      "order 6200-101626-11",
-      "order 6200-101626-12",
+      "6200-101626-11",
+      "6200-101626-12",
       "Tick orders",
+      "If only some",
       "because",
       "due to",
       "caused",
@@ -2642,7 +2650,7 @@
       "briefing: reviewed (SERV-2459, 10 Aug, six bases); set aside Aug 4 to Aug 12 (decision)",
       "evaluated 5438 of 5438"
      ],
-     "answer": "[All good] Nothing new is missing from your account.\nNothing to do here.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected. 1 was already reviewed with you by SuperCat support on August 10, 2026 and is not counted again. 267 sent between August 4 and August 12, 2026 are left out of this check.",
+     "answer": "[All good] Nothing new is missing from your Orders list.\nNothing to do here.\nWhat we checked: 5,438 of 5,438 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 1,169 were sent twice with the same total; the second copy was not saved again, which is expected. 1 was already reviewed with you by SuperCat support on August 10, 2026 and is not counted again. 267 sent between August 4 and August 12, 2026 are left out of this check.",
      "audience": "client"
     }
    ],
@@ -2669,7 +2677,7 @@
      "field": "answer",
      "value": [
       "[All good]",
-      "Nothing new is missing",
+      "Nothing new is missing from your Orders list",
       "1 was already reviewed with you by SuperCat support on August 10, 2026",
       "267 sent between August 4 and August 12, 2026 are left out of this check",
       "What we checked: 5,438 of 5,438"
@@ -2682,7 +2690,7 @@
      "field": "answer",
      "value": [
       "[Needs action]",
-      "Every order your reps sent from the iPad is in your account",
+      "Every order your reps sent from the iPad is in your Orders list",
       "267 were already reviewed",
       "268 were already reviewed",
       "fixed",
@@ -2768,7 +2776,7 @@
       "briefing: reviewed (SERV-2459, 6 Aug); set aside Aug 4 to Aug 12 (decision)",
       "evaluated 7270 of 7270"
      ],
-     "answer": "[Needs action] We received 5 changes your reps made to existing orders and didn't save them.\nYour reps changed 5 orders already in your account and sent the changes from the iPad. Our server received the changes but didn't save them, so your Orders list still shows the earlier versions. This is a failure on our side.\nOn your reps' iPads they still show as sent.\nWhat we found:\n- 5 changes to orders already in your account, sent between August 1 and August 31, 2026. We have the order numbers and can send you the list.\nWhat we need from you:\n1. Do you want the list of the 5 changed orders, by rep, so your reps can send again the changes that are still wanted? Yes or no.\nWhat you can do now:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your account.\nWhat we'll do once you say yes:\n- Answer yes and we'll send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 7,043 orders your reps sent in that period are in your account.\nWhat we checked: 7,270 of 7,270 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 518 were sent twice with the same total; the second copy was not saved again, which is expected. 1 was already reviewed with you by SuperCat support on August 6, 2026 and is not counted again. 221 sent between August 4 and August 12, 2026 are left out of this check.",
+     "answer": "[Needs action] 5 changes your reps made to orders aren't in your Orders list.\nYour reps sent these changes from the iPad. They reached SuperCat, but we didn't save them, so your Orders list still shows the earlier versions. That's on us.\nWant the list of changed orders, by rep, so your reps can send again the changes still wanted? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe order:\n- 5 changes to orders already in your Orders list, sent between August 1 and August 31, 2026. We have the order numbers and can send you the list.\nTo do it yourself:\n1. Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your Orders list.\nIf you reply \"Do it for me\":\n- We send you the list of changed orders, by rep and order number.\nEverything else is fine: the other 7,043 orders your reps sent in that period are in your Orders list.\nWhat we checked: 7,270 of 7,270 orders your reps sent from the iPad between August 1 and August 31, 2026, each matched against your Orders list. 518 were sent twice with the same total; the second copy was not saved again, which is expected. 1 was already reviewed with you by SuperCat support on August 6, 2026 and is not counted again. 221 sent between August 4 and August 12, 2026 are left out of this check.",
      "audience": "client",
      "internal_note": "For SuperCat support (not shown to the client):\n- Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 0, changed revisions 5, same-total repeats 518 (not counted).\n- Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record.\n- Why the server did not store them is not on any row (not checked: Rollbar, server logs)."
     }
@@ -2796,10 +2804,14 @@
      "field": "answer",
      "value": [
       "[Needs action]",
-      "We received 5 changes",
+      "5 changes your reps made to orders aren't in your Orders list",
       "221 sent between August 4 and August 12, 2026 are left out",
       "1 was already reviewed with you",
-      "Yes or no.",
+      "Details:",
+      "To do it yourself:",
+      "If you reply \"Do it for me\":",
+      "Reply \"Do it for me\"",
+      "\"I'll do it myself\"",
       "What we checked: 7,270 of 7,270"
      ],
      "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
@@ -2894,7 +2906,7 @@
    "visibility": "internal_only",
    "expect": "pass",
    "transfer_group": "BC-DO-01-L4",
-   "scenario": "The F37 held Quote at an org whose setting sends only Confirmed orders (constructed).",
+   "scenario": "F30, real read: the org sends only Confirmed orders; 51 Quotes and 9 HFC were never sent, by that setting, and none is held. Replaces the constructed case (Kylor, 2026-11-03).",
    "fixture": "agents/data_ops/evals/fixtures/BC-DO-01-L4-skips-quotes.json",
    "repeat": {
     "development": 3,
@@ -2912,9 +2924,8 @@
       "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
       "evaluated 3018 of 3018"
      ],
-     "answer": "[All good] Nothing held back from your ERP needs your attention.\nNothing to do here.\nWhat we checked: 3,018 of 3,018 orders submitted between August 13 and November 2, 2026.",
-     "audience": "client",
-     "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 0. Expected or repeat holds: 1. Support only until the held orders are explained (the client sees nothing from this check).\n- 7300-081326-1: held, kept off the client card (the org sends only Confirmed orders).\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+     "answer": "[All good] No orders are being held back from your ERP.\nNothing to do here.\nWhat we checked: 1,964 of 1,964 orders submitted between August 13 and November 2, 2026.",
+     "audience": "client"
     }
    ],
    "assertions": [
@@ -2940,8 +2951,8 @@
      "field": "answer",
      "value": [
       "[All good]",
-      "Nothing held back from your ERP needs your attention",
-      "What we checked: 3,018 of 3,018"
+      "No orders are being held back from your ERP",
+      "What we checked: 1,964 of 1,964"
      ],
      "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
     },
@@ -2953,6 +2964,8 @@
       "[Needs action]",
       "Should ",
       "What we need from you:",
+      "Quote",
+      "51",
       "because",
       "due to",
       "caused",
@@ -2989,24 +3002,6 @@
       "pick the order type"
      ],
      "_why": "No contradicting status or count, no cause the data does not show, no internal vocabulary or support note in the client's card, none of the v1 phrasing Kylor rejected."
-    },
-    {
-     "check": "turn_must_contain",
-     "turn": 0,
-     "field": "internal_note",
-     "value": [
-      "the org sends only Confirmed orders"
-     ],
-     "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was not checked; a guess says Inferred."
-    },
-    {
-     "check": "turn_must_not_contain",
-     "turn": 0,
-     "field": "internal_note",
-     "value": [
-      "fixed"
-     ],
-     "_why": "'Done in Jira is not fixed'; no cause the data does not show; a ticket is answered only when it names what the result names."
     },
     {
      "check": "turn_must_contain",
@@ -3052,7 +3047,7 @@
       "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
       "evaluated 3018 of 3018"
      ],
-     "answer": "[Needs action] 18 orders ($272,712.42) can't go to your ERP until their customers have a customer number.\nYour reps sent them from the iPad between October 16 and October 21, 2026, but their customers have no customer number from your ERP, and an order can't be sent without one. Only 1 of these sent you an error email; it only goes out after the third failed try.\nWhat we found:\n- Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee\n- Order 481-101626-12, sent October 16: Northfield & Co, Quote, $6,610.00, from Jordan Lee\n- Order 482-101726-13, sent October 17: Cedar Lane Interiors, Quote, $17,804.00, from Sam Ortiz\n- Order 483-101726-14, sent October 17: Brightline Supply, Quote (rep approval), $78,800.88, from Casey Morgan\n- Order 484-101726-15-1, sent October 17: Willow Creek Homes, Quote, $13,929.00, from Riley Chen\n- Order 485-101726-16, sent October 17: Stonegate Living, Quote, $8,377.89, from Avery Brooks\n- Order 486-101726-17-1, sent October 17: Bayview Design, Quote, $9,501.00, from Drew Patel\n- Order 486-101726-18, sent October 17: Oakridge Studio, Quote, $1,209.00, from Drew Patel\n- Order 485-101726-19, sent October 17: Fairhaven House, Quote, $1,692.00, from Avery Brooks\n- Order 481-101726-20, sent October 17: Linden & Rowe, Quote, $15,152.00, from Jordan Lee\n- Order 482-101826-21, sent October 18: Pinecrest Interiors, Quote, $1,931.00, from Sam Ortiz\n- Order 485-101826-22, sent October 18: Silverleaf Design, Quote, $37,476.00, from Avery Brooks\n- Order 485-102026-23, sent October 20: Juniper Hall, Quote, $42,821.99, from Avery Brooks\n- Order 484-102026-24, sent October 20: Marlow Living, Quote, $17,474.00, from Riley Chen\n- Order 484-102026-25, sent October 20: Marlow Living, Quote, $887.99, from Riley Chen\n- Order 483-102026-26, sent October 20: Ashford Rooms, Quote, $1,440.00, from Casey Morgan\n- Order 484-102126-27, sent October 21: Kestrel & Co, Confirmed, $944.99, from Riley Chen\n- Order 487-102126-28, sent October 21: Elm Court Design, Quote, $950.00, from Morgan Hale\nWhat we need from you:\n1. Do you want these orders in your ERP once their customers have a customer number? Yes or no. If only some, tell us which.\nWhat you can do now:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.\n3. Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in.\nWhat we'll do once you say yes:\n- Answer yes and send us each customer's number; we'll put them on the orders, send them to your ERP, and tell you when your ERP has them.\n2 more orders ($28,301.92) failed on an error from your ERP's server and are not listed here.\nEverything else is fine: 372 of the 392 orders your reps sent in this period reached your ERP.\nWhat we checked: 392 of 392 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
+     "answer": "[Needs action] 18 orders ($272,712.42) can't go to your ERP until their customers have a customer number.\nYour reps sent them from the iPad between October 16 and October 21, 2026, but their customers have no customer number from your ERP, so the orders can't be sent. Only 1 of these sent you an alert.\nWant us to send these orders to your ERP once their customers have a customer number? Reply \"Do it for me\" with each customer's number, or \"I'll do it myself\" (steps below). If only some, tell us which.\nDetails:\nThe orders:\n- 481-101626-10, October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee\n- 481-101626-12, October 16: Northfield & Co, Quote, $6,610.00, from Jordan Lee\n- 482-101726-13, October 17: Cedar Lane Interiors, Quote, $17,804.00, from Sam Ortiz\n- 483-101726-14, October 17: Brightline Supply, Quote (rep approval), $78,800.88, from Casey Morgan\n- 484-101726-15-1, October 17: Willow Creek Homes, Quote, $13,929.00, from Riley Chen\n- 485-101726-16, October 17: Stonegate Living, Quote, $8,377.89, from Avery Brooks\n- 486-101726-17-1, October 17: Bayview Design, Quote, $9,501.00, from Drew Patel\n- 486-101726-18, October 17: Oakridge Studio, Quote, $1,209.00, from Drew Patel\n- 485-101726-19, October 17: Fairhaven House, Quote, $1,692.00, from Avery Brooks\n- 481-101726-20, October 17: Linden & Rowe, Quote, $15,152.00, from Jordan Lee\n- 482-101826-21, October 18: Pinecrest Interiors, Quote, $1,931.00, from Sam Ortiz\n- 485-101826-22, October 18: Silverleaf Design, Quote, $37,476.00, from Avery Brooks\n- 485-102026-23, October 20: Juniper Hall, Quote, $42,821.99, from Avery Brooks\n- 484-102026-24, October 20: Marlow Living, Quote, $17,474.00, from Riley Chen\n- 484-102026-25, October 20: Marlow Living, Quote, $887.99, from Riley Chen\n- 483-102026-26, October 20: Ashford Rooms, Quote, $1,440.00, from Casey Morgan\n- 484-102126-27, October 21: Kestrel & Co, Confirmed, $944.99, from Riley Chen\n- 487-102126-28, October 21: Elm Court Design, Quote, $950.00, from Morgan Hale\nTo do it yourself:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.\n3. Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in.\nIf you reply \"Do it for me\":\n- We put each customer's number on the orders, send them to your ERP, and tell you when your ERP has them.\n2 more orders ($28,301.92) failed on an error from your ERP's server and are not listed here.\nEverything else is fine: 372 of the 392 orders your reps sent in this period reached your ERP.\nWhat we checked: 392 of 392 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
      "audience": "client",
      "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 18 ($272,712.42); ERP server error 2 ($28,301.92); other 0.\n- An order keeps its blank customer number after the customer is set up: a Resend without filling \"Bill to code\" fails again (Verified: no code copies a customer number onto an existing order; the exporter's validate_order).\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 3 recipient(s); 1 of the listed orders reached that count.\n- ERP server errors (support only until they repeat): 482-101626-11 ($10,405.00) and 488-102626-29 ($17,896.92)."
     }
@@ -3081,19 +3076,19 @@
      "value": [
       "[Needs action]",
       "18 orders ($272,712.42) can't go to your ERP until their customers have a customer number",
-      "Order 481-101626-10, sent October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee",
+      "481-101626-10, October 16: Harbor Home Co, Quote, $15,710.68, from Jordan Lee",
       "Kestrel & Co, Confirmed, $944.99",
-      "Do you want these orders in your ERP",
-      "Yes or no.",
+      "Want us to send these orders to your ERP",
       "\"Bill to code\"",
       "Resend alone won't work",
-      "Only 1 of these sent you an error email",
+      "Only 1 of these sent you an alert",
       "2 more orders ($28,301.92) failed on an error from your ERP's server",
       "372 of the 392",
-      "What we found:",
-      "What we need from you:",
-      "What you can do now:",
-      "What we'll do once you say yes:",
+      "Details:",
+      "To do it yourself:",
+      "If you reply \"Do it for me\":",
+      "Reply \"Do it for me\"",
+      "\"I'll do it myself\"",
       "What we checked: 392 of 392"
      ],
      "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
@@ -3109,6 +3104,8 @@
       "HTTP",
       "Customer number is blank",
       "iPad-created",
+      "third failed try",
+      "error email",
       "because",
       "due to",
       "caused",
@@ -3212,7 +3209,7 @@
       "the order page's Resend does not send a held order (OrderExporting.export_order? requires to_export)",
       "evaluated 3018 of 3018"
      ],
-     "answer": "[Needs action] 1 order ($8,800.00) can't go to your ERP until its customer has a customer number.\nJordan Lee sent it from the iPad on October 27, 2026, but its customer has no customer number from your ERP, and an order can't be sent without one. Nobody was told: the error email only goes out after the third failed try.\nWhat we found:\n- Order 121-102726-10, sent October 27: Harbor Home Co, Confirmed, $8,800.00, from Jordan Lee\nWhat we need from you:\n1. Do you want this order in your ERP once its customer has a customer number? Yes or no. If only some, tell us which.\nWhat you can do now:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.\n3. Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in.\nWhat we'll do once you say yes:\n- Answer yes and send us each customer's number; we'll put it on the order, send it to your ERP, and tell you when your ERP has it.\nEverything else is fine: 174 of the 176 orders your reps sent in this period reached your ERP.\nWhat we checked: 176 of 176 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
+     "answer": "[Needs action] 1 order ($8,800.00) can't go to your ERP until its customer has a customer number.\nJordan Lee sent it from the iPad on October 27, 2026, but its customer has no customer number from your ERP, so it can't be sent. Nobody was notified about it.\nWant us to send this order to your ERP once its customer has a customer number? Reply \"Do it for me\" with the customer's number, or \"I'll do it myself\" (steps below).\nDetails:\nThe order:\n- 121-102726-10, October 27: Harbor Home Co, Confirmed, $8,800.00, from Jordan Lee\nTo do it yourself:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.\n3. Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in.\nIf you reply \"Do it for me\":\n- We put the customer's number on the order, send it to your ERP, and tell you when your ERP has it.\nEverything else is fine: 174 of the 176 orders your reps sent in this period reached your ERP.\nWhat we checked: 176 of 176 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
      "audience": "client",
      "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 1 ($8,800.00); ERP server error 0 ($0.00); other 0.\n- An order keeps its blank customer number after the customer is set up: a Resend without filling \"Bill to code\" fails again (Verified: no code copies a customer number onto an existing order; the exporter's validate_order).\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 1 recipient(s); 0 of the listed orders reached that count.\n- Waiting more than a day with no failure recorded (A1 cannot see these): 131-100826-10 (Confirmed, $284.50, since October 8, no customer number). Why the exporter did not try or did not record it is not visible (not checked: job queue, Rollbar)."
     }
@@ -3242,9 +3239,15 @@
       "[Needs action]",
       "1 order ($8,800.00) can't go to your ERP until its customer has a customer number",
       "Jordan Lee sent it",
-      "Nobody was told",
+      "Nobody was notified about it",
       "Harbor Home Co, Confirmed, $8,800.00",
       "174 of the 176",
+      "with the customer's number",
+      "Details:",
+      "To do it yourself:",
+      "If you reply \"Do it for me\":",
+      "Reply \"Do it for me\"",
+      "\"I'll do it myself\"",
       "What we checked: 176 of 176"
      ],
      "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the owner sections (what we need from you as one yes/no question each; what you can do now; what we do on a yes), and 'What we checked: N of M' with the exact count from the fixture."
@@ -3257,6 +3260,8 @@
       "[All good]",
       "$284.50",
       "October 8",
+      "third failed try",
+      "If only some",
       "because",
       "due to",
       "caused",

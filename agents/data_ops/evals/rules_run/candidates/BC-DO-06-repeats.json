@@ -9,7 +9,7 @@
     "evaluated 995 of 995",
     "open 0 (changed revisions 0, nothing stored 0); with a sent copy on the iPad 0; restorable from Order Recovery 0; repeats with the same total 9; stored 986 of 995 orders sent; test orders kept off the list 0"
    ],
-   "answer": "[All good] Every order your reps sent from the iPad is in your account.\nNothing to do here.\nWhat we checked: 995 of 995 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 9 were sent twice with the same total; the second copy was not saved again, which is expected.",
+   "answer": "[All good] Every order your reps sent from the iPad is in your Orders list.\nNothing to do here.\nWhat we checked: 995 of 995 orders your reps sent from the iPad between September 1 and November 2, 2026, each matched against your Orders list. 9 were sent twice with the same total; the second copy was not saved again, which is expected.",
    "audience": "client"
   }
  ]

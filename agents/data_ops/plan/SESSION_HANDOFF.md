@@ -34,6 +34,15 @@ the held check reads `skip_nonconfirmed_orders` (the only per-org export type ru
 private `reports/card_v3_wireframe_sca.html` (headline + one line; one question with "add them for me / I'll do it
 myself / not all"; details under a toggle). **Not built into the templates yet**; wait for Kylor's read of it.
 
+**Kylor's call, later 2026-11-03 (binding): no new check until he has read the three-card page; tell him before more
+than 5 reads; no tests or version bumps unless from his or Kyla's flags or a real read; updates of 5 lines or fewer.**
+Done for it: client cards (unsaved orders, push failed) use the wireframe layout (`common.card3()`: headline, one line,
+one question answered "Do it for me" / "I'll do it myself", the rest under Details); support-only cards unchanged;
+push-failed client wording "Nobody was notified about these" / "Only N of these sent you an alert" (email mechanics in
+the support note only); "in your account" gone from client cards; the constructed skips-quotes case replaced by a real
+read (F30: 51 Quotes and 9 HFC never sent by its setting, none held). Page: private
+`reports/three_client_cards_2026-11-03.html` (F29, F44, F48 with support notes). **Waiting on Kylor's (and Kyla's) read.**
+
 **Card v2** (`plan/CARD_V2.md`, `evals/RESULT_v0.15.md`): rep, customer, order number and type; "we received these and
 didn't save them" (SuperCat owns it); What we need from you (one yes/no question per order), What you can do now, What
 we'll do once you say yes; everything else; What we checked. Plus a note for support on every result (the turn's
