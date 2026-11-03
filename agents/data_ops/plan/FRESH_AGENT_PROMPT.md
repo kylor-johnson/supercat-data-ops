@@ -1,3 +1,5 @@
+> **Superseded 2026-11-03 by `NEXT_SESSION_PROMPT.md` and `DATA_HEALTH_POV.md`.** Kept for the record.
+
 # Prompt for a fresh session: data ops agent
 
 Paste everything below the line into a new Claude Code session on the Mac mini, started in

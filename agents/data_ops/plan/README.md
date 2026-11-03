@@ -7,7 +7,9 @@ Read `SESSION_HANDOFF.md` first. It is the only file kept current every session.
 | File | What it is |
 |---|---|
 | `SESSION_HANDOFF.md` | State, what is waiting, standing rules, traps. Updated after every push. |
-| `FRESH_AGENT_PROMPT.md` | The full prompt to start a fresh session (rewritten 2026-11-03). |
+| `NEXT_SESSION_PROMPT.md` | **Start here in a fresh session** (2026-11-03): what the agent is, the first task, the guardrails. |
+| `DATA_HEALTH_POV.md` | **The plan** (2026-11-03): the agent is the Data Health Monitor; sources, what it watches, named accounts, order of work, Kylor's open decisions. |
+| `FRESH_AGENT_PROMPT.md` | Superseded 2026-11-03 by the two above. |
 | `CARD_V2.md` | Kylor's two rounds of feedback on the agent's output and the card v2 design; **built** 2026-11-03 (golden set v0.15). |
 | `EXPERIENCE_NORTH_STAR.md` | The promise, who it serves (phase 1 current clients, phase 2 onboarding), three responsibilities, five moments, principles (step 1, revised 2026-10-30). |
 | `BEHAVIOR_CONTRACTS.md` | BC-DO-01 to 07 and HC-DO-01 in Felix's format, with existing and missing cases. Next per `SESSION_HANDOFF.md`. |

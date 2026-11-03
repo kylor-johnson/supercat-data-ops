@@ -4,23 +4,32 @@ Read this first in a new session on any machine. It holds the state, the links, 
 the traps the lead has already hit. The lead's notes on the first machine (Claude Code memory) do
 not travel; what matters from them is copied here.
 
-## Current state (2026-11-03, card v2 session; read this first, the log below is history)
+## Current state (2026-11-03, end of session; read this first, the log below is history)
 
-**Tests:** golden set v0.20 PASS 148/148 (47 pass, 101 trip); rule output PASS 36/36; name scan clean on changed files
-and on every tracked file. Release record regenerated (`releases/data-ops-v0.yaml`). Last result record:
-`evals/RESULT_v0.20.md`.
+**Start the next session with `plan/NEXT_SESSION_PROMPT.md`.** The plan is `plan/DATA_HEALTH_POV.md`: this agent is
+the Data Health Monitor (the health of each client's data pipe, ERP or FTP in and orders out). Kylor read it
+2026-11-03. **First task:** F15, did the two-brand inventory fix hold (one read), then build that read into the
+overwrite check. Then follow the POV's order of work.
 
-**Latest (2026-11-03, end of session): pictures built (BC-DO-05, PX1 v0.1).** Kylor read the three client cards ("looks
-good"; Kyla's read still to come) and OK'd pictures next with these calls, binding: **flag a picture only when an import
-failed it**, never a catalog that simply has few pictures; a client card needs a "so what" (a product that sold in 365
-days or is new); know how the server imports pictures, including **Require Photos** (`product_synch_requires_photo`:
-with it on, a product with no main picture is not on the iPad at all; he hit it at an onboarding org with 43 new
-products). Built: uploaded a little off (dash for underscore, .png or .tif, hidden character), names the import refuses
-(/ ( )), Require Photos on. Never-uploaded pictures: support note only. Not built (no real case): a picture lost in a
-load, picture links that failed to download. 9 reads that session (F20, F17, two tickets; Kylor OK'd 2 past the 5).
-Private review page for Kylor: `reports/pictures_cards_2026-11-03.html` (real values). Fixtures use a random letter and
-digit substitution whose key is private (`px1_key.json`); the real loose-match pair is private too. Kylor read the pictures page: "this is a solid pass" (2026-11-03). **Next: Kyla's read of both pages; anything
-flagged becomes a case.**
+**Tests:** golden set v0.20 PASS 148/148 (47 pass, 101 trip); rule output PASS 36/36; name scan clean. Release record
+regenerated. Last result record: `evals/RESULT_v0.20.md`.
+
+**Done this session (2026-11-03):**
+- Client cards in the wireframe layout (card3) for unsaved orders and push failed. Kylor: "looks good". Kyla's read
+  of `reports/three_client_cards_2026-11-03.html` is still pending.
+- Pictures (BC-DO-05, PX1 v0.1). Kylor: "a solid pass". Kyla's read of `reports/pictures_cards_2026-11-03.html` is
+  pending.
+- Two reads for the POV:
+  - F22: all 31 orders since Oct 12 marked sent; the 24 held on Oct 22 went out later.
+  - F15: the Oct 28 warning is a missing related item, not the overwrite.
+  Private: `raw/live_2026-11-03/erp/`.
+
+**Open with Kylor:** the POV's three decisions (ERP read access, client alert channel, who verifies F22's NetSuite
+export in production). Do not re-ask; wait.
+
+**Guardrails after this session's drift** (wording rounds, pictures before bigger checks, priorities guessed without
+the CEO System pages, an "all good" not cross-checked): in `NEXT_SESSION_PROMPT.md`. Read the five CEO System pages
+before planning.
 
 **Built (do not rebuild):**
 
