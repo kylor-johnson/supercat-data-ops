@@ -94,7 +94,7 @@ write("DO-02-failure.json", {
                      "evaluated 4 of 4 orders whose export_errors name a missing ERP customer (outside the excluded orgs)",
                      "ALERT, classified as customer missing in the ERP (a data fix, not a retry). Caveat: all 4 were exported later (is_exported now true), so the rule must classify from export_errors; a rule that only reads currently unexported orders sees nothing here.",
                      org="F3", retry_history="export_errors accumulates one entry per failed attempt, so the count is known; attempt times are not stored."),
-    "org": {"id": "F3", "export_type": "WebSan", "push": True},
+    "org": {"id": "F3", "export_type": "X5", "push": True},
     "orders": [{"organization_id": "F3", "order": f"F3-O{i+1}", "submit_date": s, "num_failures": nf, "is_exported": True,
                 "error_snippet": miss.format(code, corr), "erp_customer_code": code}
                for i, (s, nf, code, corr) in enumerate(f3)],

@@ -4,7 +4,80 @@ Read this first in a new session on any machine. It holds the state, the links, 
 the traps the lead has already hit. The lead's notes on the first machine (Claude Code memory) do
 not travel; what matters from them is copied here.
 
-## State
+## Current state (2026-11-03, end of session; read this first, the log below is history)
+
+**Tests:** golden set v0.14 PASS 94/94 (34 pass, 60 trip); rule output PASS 23/23; name scan clean. Release record
+regenerated (`releases/data-ops-v0.yaml`, 69 sources; pins supercat_server `1ee67b8`, agent-factory `b1be64d`,
+supercat-4.0 `db8affc`). Last result record: `evals/RESULT_v0.14.md`.
+
+**Built (do not rebuild):**
+
+| Check | Rule | What it answers | State |
+|---|---|---|---|
+| BC-DO-01 L5 | A1 v0.2 | Order push to the ERP failed and was not resent | Sentence in code; fixtures, cases |
+| BC-DO-01 L4 | OT1-L4 v0.2 | Order saved but held back from the ERP (push orgs only) | Admin card; 18 push orgs read; 3 held; 18 run records |
+| BC-DO-02 | A2 v0.2 | A data file rejected whole, no clean file within 24 h | Sentence in code |
+| BC-DO-03 | RV1 v0.1 | Accepted files with refused rows or warnings (review item) | Sentence in code |
+| A3 | A3 v0.1 | Order email on, nobody receives it (internal go-live lane) | Sentence in code |
+| BC-DO-04 | DO-14 | A file that would shrink the catalog (review item) | Fixtures and cases only, not wired |
+| BC-DO-06 | OT6 v0.4 | Orders reps sent that SuperCat received and never saved | Admin card; by order (uuid, rep's last send); reviewed-period briefing (R2); direct reads at all 12 ticket orgs |
+| BC-DO-07 | OT7 v0.2 | Reps on an app build that can drop or double-send orders | Admin card; build map as data (`rules/build_defect_map.json`, draft) |
+
+Harness: `rules/templates.json` v0.5 (cards; wording lives here), `rules/banned_claims.json` (checked on every output),
+`rules/common.py` (`fill()` and `card()` refuse an unfilled fact), `rules/run_rules.py` (fixtures),
+`rules/run_order_truth.py` (live, from saved reads; writes private run records), `rules/build_report.py` (private
+HTML report), `releases/build_record.py` (release record; never edit hashes), builders in `evals/extract/`
+(`l4_build.py`, `reviewed_build.py`, `direct_ot6_update.py`, `card_build.py`, older ones).
+
+**Private folder** (`~/scratch/dataops/private/`, Mac mini only, never committed): `fixture_orgs.md` (the
+pseudonym key: F14-F50, X-codes), `org_names.json`, `briefing/reviewed.json` (real R2 briefing for 8 ticket orgs),
+`raw/live_2026-11-02/` (every saved read, incl. `l4_push_orgs.json`, `groups_aug_2026-11-03.json`,
+`audit_open_rows.json`, `ticket_match_2026-11-02.json`), `runs/` (44 current run records; `runs/superseded/`
+holds 13 replaced ones), `reports/` (`data-ops-report-2026-11-03.html` = all results as cards;
+`sca_output_for_kyla.html` = the hand-made F29 page Kylor liked and is sharing with Kyla), `slack_kyla_*.md`
+(an older restore note, superseded by the review page; not sent).
+
+**Kylor's calls this session (2026-11-02/03), binding:**
+- Do not fix current issues on live orgs, and do not tell clients about existing ones. The F29 result was a test
+  of the output, not a request to restore orders. Test and harden first.
+- Leave as is: F31's five orders of 13 Aug stay flagged (the set-aside period is 4 to 12 Aug); the rep's name
+  stays in git history (removed from current files); the old restore note stays unsent.
+- The CEO System's support reality reports are for the agent's lead to mine for themes that touch data ops and to
+  harden checks from how tickets were solved; not a project of their own, not evidence.
+- End state of flag-and-fix (`NORTH_STAR_v2.md`, "Where flag-and-fix ends up"): spot first; note to the client
+  (email or HelpScout) proposing the fix, confirm; fix on reply and verify; outstanding and done lists (audit
+  trail); full autonomy only after testing and hardening to the limit. Not now.
+- The cards are "a decent start" but tone-deaf and not concrete enough: **`plan/CARD_V2.md` is the next build.**
+
+**Next, in order:**
+1. **Card v2** (`plan/CARD_V2.md`): names (rep, customer, order number, type), SuperCat owns its failures, the
+   three owners split (only you can decide / you can do it now / we'll do it on your yes), one yes/no question
+   per order, an internal note per result, holds flagged only when they look like real orders. Cases first
+   (Kylor's complaints as trips), then the rule. Kyla's answers become cases when they arrive.
+2. BC-DO-07 NOT CHECKED case (no logins in 30 days): one read at an org with no iPad use.
+3. Connector health (BC-DO-09, `NORTH_STAR_v2.md`): cases first, one per connector family (NetSuite out, BC,
+   QuickBooks, X1, X3, StdJSON push, Pull), from real reads; never read a secret.
+4. Then pictures (BC-DO-05), "the feed stopped" and inbound email, owners and gates (the bi-weekly report is the
+   first observable run), phase 2 onboarding on supercat-4.0's ingestion pipeline, the fix loop once writes are
+   decided, a customer surface when a design partner is chosen on data. Candidate theme from support reality:
+   Bill-To/Ship-To/territory attribution (not in the plan yet; Kylor has not placed it).
+
+**Found at the end of the session, for the next one to check:** (a) a custom exporter's real name was in a committed
+fixture and its builder since an earlier session (`DO-02-failure.json`, `do01_02_build.py`); replaced with its
+X-code; still in git history. (b) The private X-code key maps X1 and X3 to two push exporters, while
+`NORTH_STAR_v2.md` describes X1 as a vendor API pull (catalog in) and X3 as a weekly API pull. Check against the
+server code which is right and fix the doc or the key; do not guess.
+
+**Open with Kylor or others (nothing blocks the next step):** Kyla's review of the F29 page; engineering questions
+parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask; facts attached).
+
+**Tools:** Postgres read-only MCP `supercat-postgres-vpn` (needs the VPN). Jira: use the `mcp__atlassian__*`
+tools; the `claude_ai_Atlassian` connector is on a retired endpoint and errors. HelpScout: BigQuery
+(`helpscout.conversations`, threads in `_embedded.threads`, look up by `number`). Fathom for call transcripts.
+The CEO System's reports: agent-factory `reports/support_reality_*.md` (read with `git show origin/main:`).
+
+## Log (history; newest entries further down)
+
 
 - **Main session: the Mac mini** (from 2026-10-29; the MacBook session is closed). It holds
   `~/scratch/dataops/private/`. Any other machine runs `plan/NEXT_SESSION_PROMPT.md` in PULL mode and never
@@ -204,7 +277,7 @@ not travel; what matters from them is copied here.
   (3) **A fresh session for connector health (BC-DO-09)**, cases first, one per connector family. Leave as is
   (Kylor): sca's 13 Aug five stay flagged; git history keeps the rep name; nothing is fixed on live orgs; the old
   A1 to RV1 sentences move to cards later, when those checks are next touched.
-- **Earlier next** (`plan/ORDER_TRUTH.md` §6, after 2026-11-02 evening): F29 restored (record it); (b) the
+- **Earlier next (superseded)** (`plan/ORDER_TRUTH.md` §6, after 2026-11-02 evening): F29 restored (record it); (b) the
   reviewed-period input (R2); (c) direct by-order OT6 reads on the nine derived orgs; (d) a NOT CHECKED case for
   BC-DO-07; then connector health (BC-DO-09, cases first). L4 is done.
 - **Earlier "next", kept for the record** (`plan/ORDER_TRUTH.md` §6, after 2026-11-03). Steps 1 to 3 of the fresh-agent prompt

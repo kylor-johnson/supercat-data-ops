@@ -21,8 +21,11 @@ A3 v0.1, RV1 v0.1, OT6 v0.2, OT7 v0.1); later the same day PASS 17/17; with OT1-
 
 ## Sources
 
-- A1: push = an export type other than `''` and `Pull` (`supercat_server` `app/services/order_exporting.rb:2-12`,
-  `:116-118`). Inferred that every custom exporter pushes; confirm `exporter.push?` in code.
+- A1 and OT1-L4: push = an export type other than `''` and `Pull`. **Verified 2026-11-03** (supercat_server `e9ef59a`):
+  `OrderExporting.org_exporter` maps eleven export types; `push?` is false only for `Pull` and true for the other ten
+  (the generic StdJSON and StdJSONv2, QuickBooks, NetSuite, and six custom exporters whose names are client names:
+  X-codes, key in the private folder); any other
+  `export_type` value gets no exporter, so nothing is sent. 18 of 93 active orgs push (all on listed types).
 - A2, RV1: `import_events.data` is serialized; decoding as in `evals/extract/do06_extract.rb` and
   `evals/extract/rv1_decode.rb`. Severities from `app/models/importer.rb`. RV1 patterns are the message with
   codes and line numbers taken out (`rv1_accepted_with_issues.pattern()`).
