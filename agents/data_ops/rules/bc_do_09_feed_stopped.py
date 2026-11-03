@@ -24,22 +24,24 @@ from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, da
                     template)
 
 RULE_ID = "FS1"
-VERSION = "0.1"
+VERSION = "0.2"
 CONTRACT = "BC-DO-09"
 QUESTION = "Are the files that load every day still arriving?"
 RHYTHM_DAYS, RHYTHM_MIN = 28, 24
 SLACK_HOURS = 3
 MISSED_TO_FLAG = 2
 
-# One org per run; bind :org_id, :from (as_of minus 90 days), :to (as_of). First clean run of each day per file type.
+# One org per run; bind :org_id, :from (as_of minus 90 days), :to (as_of). v0.2: one import_events row holds several
+# files (one '- - <Label>' block each), and a ':fatal' line stops only its own block's file (importer). So every
+# block is read, and a block is a clean load unless it has a fatal line. v0.1 read only the first label of a row
+# and undercounted (F28: five daily files seen as two; F44: eight as one).
 LIVE_SQL = """
-SELECT label, string_agg(to_char(first_at, 'YYYY-MM-DD"T"HH24:MI'), ',' ORDER BY first_at) AS firsts
-FROM (SELECT substring(ie.data from '- - ([A-Za-z ]+)') AS label, min(ie.created_at) AS first_at
-      FROM import_events ie
-      WHERE ie.organization_id = :org_id AND ie.created_at >= :from AND ie.created_at < :to
-        AND position(':fatal' in ie.data) = 0
-      GROUP BY 1, ie.created_at::date) d
-GROUP BY label LIMIT 50
+WITH b AS (SELECT ie.created_at, split_part(x, chr(10), 1) AS label, position(':fatal' in x) > 0 AS fatal
+           FROM import_events ie CROSS JOIN unnest(regexp_split_to_array(ie.data, chr(10) || '- - ')) AS x
+           WHERE ie.organization_id = :org_id AND ie.created_at >= :from AND ie.created_at < :to AND x <> '---'),
+d AS (SELECT label, created_at::date AS day, min(created_at) AS first_at FROM b WHERE NOT fatal GROUP BY 1, 2)
+SELECT label, count(*) AS days, string_agg(to_char(first_at, 'YYYY-MM-DD"T"HH24:MI'), ',' ORDER BY first_at) AS firsts
+FROM d GROUP BY label LIMIT 50
 """
 
 

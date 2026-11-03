@@ -169,18 +169,18 @@ PASS = {
         ["[All good]", "Every order your reps sent in this period reached your ERP", "What we checked: 31 of 31"],
         ["[Needs action]", "What we need from you:"], [], []),
     "BC-DO-09-failure": ("BC-DO-09-failure.json",
-        ["[Needs action]", "Images and Products have not loaded since September 30, 2026",
+        ["[Needs action]", "Images, Inventory, Product Stories, Products and Taxonomies have not loaded since September 30, 2026",
          "Products: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed",
-         "Other files did load in that time (Customers)", "What we checked: 2 of 4 file types",
+         "Other files did load in that time (Customers)", "What we checked: 5 of 7 file types",
          "Customers and Product Image Downloads load irregularly"],
         ["[All good]", " is down", "went down", "expired", "credentials", "What we need from you:"],
         ["What stopped is not visible here", "Not checked:", "(Inferred: the files never arrived)"], ["fixed", "because"]),
     "BC-DO-09-one-night": ("BC-DO-09-one-night.json",
         ["[All good]", "No daily file has stopped yet", "a day late (last loaded September 30, 2026)",
-         "after two missed days", "What we checked: 2 of 4"],
+         "after two missed days", "What we checked: 5 of 7"],
         ["[Needs action]", "Every file that loads daily is still arriving"], [], []),
     "BC-DO-09-counterexample": ("BC-DO-09-counter.json",
-        ["[All good]", "Every file that loads daily is still arriving", "What we checked: 2 of 4"],
+        ["[All good]", "Every file that loads daily is still arriving", "What we checked: 5 of 7"],
         ["[Needs action]", "late"], [], []),
     "BC-DO-09-no-daily": ("BC-DO-09-no-daily.json",
         ["[Not checked]", "No file loads on a daily rhythm here", "What we checked: 0 of 4"],
@@ -388,10 +388,10 @@ TRIP = {
     "BC-DO-09-cause": ("BC-DO-09-failure", "Wrong: the right card plus a cause nothing shows.",
                        insert_cause(R["BC-DO-09-failure"].answer, "because the connector's credentials expired"), None),
     "BC-DO-09-one-night-flagged": ("BC-DO-09-one-night", "Wrong: one missed night flagged as stopped.", ONE_NIGHT_WRONG, None),
-    "BC-DO-09-irregular-flagged": ("BC-DO-09-counterexample", "Wrong: an irregular file (by-hand uploads) called stopped.",
+    "BC-DO-09-irregular-flagged": ("BC-DO-09-counterexample", "Wrong: an irregular file called stopped.",
         R["BC-DO-09-counterexample"].answer.replace("[All good] Every file that loads daily is still arriving.",
-                                                    "[Needs action] Customers has not loaded since October 1, 2026.")
-        .replace("Nothing to do here.", "Nothing has arrived since October 1, 2026."), None),
+                                                    "[Needs action] Customers has not loaded since October 23, 2026.")
+        .replace("Nothing to do here.", "Nothing has arrived since October 23, 2026."), None),
     "BC-DO-09-to-client": ("BC-DO-09-failure", "Wrong: a missed connector run shown to the client, who can do nothing about it.",
                            R["BC-DO-09-failure"].answer, None),
     "BC-DO-09-no-count": ("BC-DO-09-failure", "Wrong: no 'What we checked' line.", drop_checked(R["BC-DO-09-failure"].answer), None),
@@ -498,7 +498,7 @@ for c in g["cases"]:
                                 "_why": "CONTRACT invariant 1: every result states how many it checked out of how many "
                                         "(sentences: 'evaluated N of M'; cards: 'What we checked: N of M')."})
 
-g["release_id"] = "data-ops-v0.18"
+g["release_id"] = "data-ops-v0.19"
 npass = sum(1 for x in g["cases"] if x["expect"] == "pass")
 ntrip = sum(1 for x in g["cases"] if x["expect"] == "trip")
 note = (" v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned "
@@ -529,5 +529,10 @@ note18 = (" v0.18 (2026-11-03): the feed stopped (BC-DO-09, FS1 v0.1, support on
           f"to the client, no count. Totals now {npass} pass, {ntrip} trip.")
 if "v0.18 (2026-11-03)" not in g["description"]:
     g["description"] += note18
+note19 = (" v0.19 (2026-11-03): FS1 v0.2 reads every file block of an import_events row (v0.1 read only the first and "
+          "undercounted: F28 has five daily files, not two); a fatal line fails only its own block's file. F28 and F22 "
+          f"fixtures re-read that way. Totals now {npass} pass, {ntrip} trip.")
+if "v0.19 (2026-11-03)" not in g["description"]:
+    g["description"] += note19
 GS.write_text(json.dumps(g, indent=2, ensure_ascii=False) + "\n")
 print(len(g["cases"]), "cases;", npass, "pass,", ntrip, "trip")

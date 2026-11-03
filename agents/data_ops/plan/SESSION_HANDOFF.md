@@ -6,7 +6,7 @@ not travel; what matters from them is copied here.
 
 ## Current state (2026-11-03, card v2 session; read this first, the log below is history)
 
-**Tests:** golden set v0.18 PASS 133/133 (43 pass, 90 trip), also on agent-factory `origin/main`'s newer runner with
+**Tests:** golden set v0.19 PASS 133/133 (43 pass, 90 trip), also on agent-factory `origin/main`'s newer runner with
 `--require-complete`; rule output PASS 32/32; name scan clean on changed files and on every tracked file. Release record
 regenerated (`releases/data-ops-v0.yaml`; pins supercat_server `1ee67b8`, agent-factory `b1be64d`, supercat-4.0
 `db8affc`; the four server commits since `1ee67b8` are a freight calculator and touch nothing this agent reads). Last
@@ -24,7 +24,7 @@ result record: `evals/RESULT_v0.15.md`.
 | BC-DO-04 | DO-14 | A file that would shrink the catalog (review item) | Fixtures and cases only, not wired |
 | BC-DO-06 | OT6 v0.5 | Orders reps sent that SuperCat received and never saved | **Card v2**; names from the iPad's own copy; test-customer orders kept off the list; reviewed-period briefing |
 | BC-DO-07 | OT7 v0.4 | Reps on an app build that can drop or double-send orders | Card v2, **support only**; reps named per build; build map as data (draft) |
-| BC-DO-09 | FS1 v0.1 | A file type that loads every day stopped arriving (connectors, FTP feeds) | Card v2, **support only**; flagged after two missed days; F28 and F22 run live |
+| BC-DO-09 | FS1 v0.2 | A file type that loads every day stopped arriving (connectors, FTP feeds) | Card v2, **support only**; flagged after two missed days; F28 and F22 run live |
 
 **Kylor's read of card v2 (later 2026-11-03), done as v0.16 (`evals/RESULT_v0.16.md`):** too much explaining; wants
 v1's simplicity with the specifics behind a toggle; "so what" for every card; no "in your account" (say "in your Orders
@@ -83,7 +83,8 @@ and client-facing lists are not started. End state of flag-and-fix: `NORTH_STAR_
    since Oct 8 with no failure recorded (A1's blind spot); F28's catalog feed missed Oct 1 and 2 (a real pair for
    "the feed stopped"). **A1 v0.3 built** (`evals/RESULT_v0.17.md`). Kylor: support is not told about F44 (2026-11-03).
    **The feed stopped built** (BC-DO-09, FS1 v0.1, support only; `evals/RESULT_v0.18.md`).
-   Next: F44's Sep 12 to 14 fatal runs for A2 (rejected files) on card v2; then the rest of item 4.
+   F44's Sep 12 to 14 fatal runs read: Portal Invoices in the SERV-2482 wave, recovered; nothing new (`evals/RESULT_v0.19.md`,
+   which also corrects the first-label feed reads). Next: the rest of item 4.
 4. Then pictures (BC-DO-05), "the feed stopped" and inbound email, owners and gates, phase 2 onboarding, the fix loop
    once writes are decided, a customer surface when a design partner is chosen. Move A1 to RV1 to card v2 when each is
    next touched. Candidate theme: Bill-To/Ship-To/territory attribution (not placed by Kylor).
@@ -417,3 +418,6 @@ python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py age
 - **The shared tenant ban is a plain substring.** "F1" to "F16" trip on "F10" to "F19" and on "F29-O1" ("F2"). Fixture
   numbers and names in anything a card prints must be neutral (`evals/extract/card_v2_fixtures.py`).
 - **Pair fixture rows to real rows by date and total**, not by sort order: two orders on one day swapped their items once.
+- **One import row holds several files.** `import_events.data` has one `- - <Label>` block per file, and a `:fatal` line
+  fails only its own block. Never take the first label of a row or a row-level fatal flag. The MCP validator accepts
+  `CROSS JOIN unnest(regexp_split_to_array(data, chr(10) || '- - '))` but rejects `LATERAL regexp_matches(...)` and `E'...'`.

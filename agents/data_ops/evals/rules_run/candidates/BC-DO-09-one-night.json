@@ -5,11 +5,11 @@
    "outcome": "useful_empty",
    "question": "Are the files that load every day still arriving?",
    "tool_facts": [
-    "rule FS1 v0.1",
-    "evaluated 2 of 4",
-    "watched 2 of 4 file types; stopped 0"
+    "rule FS1 v0.2",
+    "evaluated 5 of 7",
+    "watched 5 of 7 file types; stopped 0"
    ],
-   "answer": "[All good] No daily file has stopped yet.\nImages and Products are a day late (last loaded September 30, 2026). We flag a daily file after two missed days, so nothing to do yet.\nWhat we checked: 2 of 4 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched.",
+   "answer": "[All good] No daily file has stopped yet.\nImages, Inventory, Product Stories, Products and Taxonomies are a day late (last loaded September 30, 2026). We flag a daily file after two missed days, so nothing to do yet.\nWhat we checked: 5 of 7 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched.",
    "audience": "support"
   }
  ]

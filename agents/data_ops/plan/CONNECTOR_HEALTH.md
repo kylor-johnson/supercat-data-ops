@@ -20,6 +20,10 @@ Inferred. Built since: A1 v0.3 (`../evals/RESULT_v0.17.md`) and FS1 v0.1 (`../ev
 
 ## First reads (one org each, 2026-11-03; private `raw/live_2026-11-03/feed_287.json`, `connectors_2026-11-03.json`)
 
+**Correction (same day, `../evals/RESULT_v0.19.md`):** the "files in" column below read only the first file of each
+import row and undercounts. Every block re-read: F28 has five daily files, all missing Oct 1 and 2; F44 has eight daily
+files, and its Sep 12 to 14 fatal lines were in Portal Invoices (the SERV-2482 wave, recovered Sep 15), not Products.
+
 | Org | Connector | Files in (90 days) | Orders out (30 days) |
 |---|---|---|---|
 | F28 | X1 | Products nightly at about 04:04; **no files at all on Oct 1 and Oct 2** (Sep 30 04:04 to Oct 3 04:05, 72 h), then back; no fatal runs | 28 sent, 27 reached the ERP, 1 failed |
@@ -39,7 +43,7 @@ Inferred. Built since: A1 v0.3 (`../evals/RESULT_v0.17.md`) and FS1 v0.1 (`../ev
 3. **"The feed stopped"** is measurable per file type from history: F28's two missing nights are a real golden pair
    (frozen at Oct 2 mid-morning: alert; today: silent). The rhythm must be learned per file type (nightly, many a day,
    occasional); occasional types (manual uploads) are never "stopped". F22's quiet feed is NOT CHECKED, not stopped.
-4. Fatal runs at F44 (Sep 12 to 14) are A2's question (rejected whole, with or without a clean file after); not read yet.
+4. Fatal runs at F44 (Sep 12 to 14): read; Portal Invoices in the SERV-2482 wave, recovered Sep 15. Nothing new.
 
 ## Proposed order (cases first)
 

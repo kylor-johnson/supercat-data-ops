@@ -5,11 +5,11 @@
    "outcome": "available",
    "question": "Are the files that load every day still arriving?",
    "tool_facts": [
-    "rule FS1 v0.1",
-    "evaluated 2 of 4",
-    "watched 2 of 4 file types; stopped 2"
+    "rule FS1 v0.2",
+    "evaluated 5 of 7",
+    "watched 5 of 7 file types; stopped 5"
    ],
-   "answer": "[Needs action] Images and Products have not loaded since September 30, 2026.\nImages and Products usually have a file every day. None has arrived since September 30, 2026.\nOther files did load in that time (Customers), so imports were running.\nWhat we found:\n- Images: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:07 UTC; 2 days missed\n- Products: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed\nWhat we checked: 2 of 4 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched.",
+   "answer": "[Needs action] Images, Inventory, Product Stories, Products and Taxonomies have not loaded since September 30, 2026.\nImages, Inventory, Product Stories, Products and Taxonomies usually have a file every day. None has arrived since September 30, 2026.\nOther files did load in that time (Customers), so imports were running.\nWhat we found:\n- Images: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:07 UTC; 2 days missed\n- Inventory: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed\n- Product Stories: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed\n- Products: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed\n- Taxonomies: last loaded September 30, 2026; loaded on 28 of the 28 days before that, usually by 04:03 UTC; 2 days missed\nWhat we checked: 5 of 7 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched.",
    "audience": "support",
    "internal_note": "For SuperCat support (not shown to the client):\n- A connector run leaves only the import_events row of each file it produces; success pings the snitch and failure goes to Rollbar (supercat_server CronTask.run_*). What stopped is not visible here.\n- Not checked: the import host's crontab, the connector's snitch, Rollbar for the connector's import error, the FTP folder.\n- Other file types loaded in the gap (Customers): the import itself ran (Inferred: the files never arrived)."
   }

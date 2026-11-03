@@ -1,7 +1,7 @@
 {
   "header": {
     "case": "BC-DO-09",
-    "sql": "rules/bc_do_09_feed_stopped.py LIVE_SQL v0.1, one org, 90 days, rows with no ':fatal'",
+    "sql": "rules/bc_do_09_feed_stopped.py LIVE_SQL v0.2 (every file block; a fatal block is a failed load of that file only), one org, Aug 5 to the read",
     "tables_read": {
       "import_events": [
         "organization_id",
@@ -14,39 +14,39 @@
     "part": "no-daily",
     "org": "F22",
     "expected": "NOT CHECKED: no file type loads daily (uploads by hand).",
-    "note": "Days only (the read grouped by day); a day stands for midnight UTC."
+    "note": "Every file block of each row read (v0.2 SQL)."
   },
   "org": "F22",
   "as_of": "2026-11-03T08:20:00",
   "firsts": {
     "Products": [
-      "2026-08-12",
-      "2026-08-13",
-      "2026-08-17",
-      "2026-08-18",
-      "2026-08-25",
-      "2026-08-26",
-      "2026-08-27",
-      "2026-09-16",
-      "2026-09-29",
-      "2026-10-01",
-      "2026-10-07",
-      "2026-10-09",
-      "2026-10-12"
+      "2026-08-12T19:03",
+      "2026-08-13T16:03",
+      "2026-08-17T14:09",
+      "2026-08-18T15:49",
+      "2026-08-25T21:52",
+      "2026-08-26T22:41",
+      "2026-08-27T16:16",
+      "2026-09-16T22:06",
+      "2026-09-29T02:45",
+      "2026-10-01T19:19",
+      "2026-10-07T16:58",
+      "2026-10-09T17:49",
+      "2026-10-12T14:52"
     ],
     "Images": [
-      "2026-09-16",
-      "2026-09-29",
-      "2026-10-07",
-      "2026-10-12"
+      "2026-09-16T21:46",
+      "2026-09-29T04:12",
+      "2026-10-07T17:12",
+      "2026-10-12T23:00"
     ],
     "Customers": [
-      "2026-09-16",
-      "2026-09-29",
-      "2026-10-12"
+      "2026-09-16T23:27",
+      "2026-09-29T02:54",
+      "2026-10-12T16:44"
     ],
     "Inventory": [
-      "2026-08-12"
+      "2026-08-12T19:08"
     ]
   }
 }
