@@ -20,7 +20,7 @@ them.
 | # | What happened | Where it broke | What SuperCat's data shows | Evidence | State now |
 |---|---|---|---|---|---|
 | L1 | **Never reached SuperCat.** The iPad lost the rep's identity, numbered the order `0-…`, emailed the confirmation and never sent it | iPad | Nothing. At most a gap in the rep's order sequence | SERV-2394, SERV-2429 (F30: one order, gap at 645 in 495 to 651) | App fix shipped (blocks `0-` orders, atomic writes); engineering: "already solved at the app layer". Only reps still on old builds are exposed |
-| L2 | **Reached SuperCat as a draft, never became an order.** Background submit was fire-and-forget; a 422 or dropped connection left the iPad saying "submitted" | iPad to server | `shared_order_drafts` with `isSubmitted = 1` and no `orders` row | SERV-2435: 942 drafts, 65 orgs, Jan to Jul 2026. Support restored 20 of 23 on first test; 3 failed on duplicate PO | iPad build 20260717 surfaces failures and flags orders unconfirmed after an hour. **Correction (`BUILD_DEFECT_MAP.md`): the flag and re-queue were pulled with the July rollback and are on no later build; 20260808 also lacks the failure notice.** Admin **Order Recovery** page lists and restores these (`shared_order_draft_recoveries`, visible to org admins in the new Admin UI) |
+| L2 | **Reached SuperCat as a draft, never became an order.** Background submit was fire-and-forget; a 422 or dropped connection left the iPad saying "submitted" | iPad to server | `shared_order_drafts` with `isSubmitted = 1` and no `orders` row | SERV-2435: 942 drafts, 65 orgs, Jan to Jul 2026. Support restored 20 of 23 on first test; 3 failed on duplicate PO | iPad build 20260717 surfaces failures and flags orders unconfirmed after an hour. **Correction (`plan/history/BUILD_DEFECT_MAP.md`): the flag and re-queue were pulled with the July rollback and are on no later build; 20260808 also lacks the failure notice.** Admin **Order Recovery** page lists and restores these (`shared_order_draft_recoveries`, visible to org admins in the new Admin UI) |
 | L3 | **Suppressed by the replay guard.** After the August replay storm, the server answers "success" for an order whose id it saw more than 30 days ago, without storing it, unless the rep is on build 20260808 or newer | Server | A draft, and no order | `create.rb` (`uuid_already_received?`, `PROBABLE_REPLAY_AGE = 30.days`, `QUEUE_MIGRATION_BUILD = "20260808"`); SERV-2464 (F24: two new orders silently dropped); SERV-2459 (revisions dropped at F31, F30, F34, F27) | **Still in production code.** Engineering chose not to change the guard; the workaround is to lift it per org (only one org is on the bypass list) |
 | L4 | **Stored, but held from the ERP.** The server keeps a submission it cannot verify and sets `to_export = false` | Server to ERP | An order with `to_export = false`, never exported. Only a Rollbar info line says why | `create.rb` `hold_from_export`; F26 #15082 ("held because you think they might be duplicates") | Still in production code. **Our A1 cannot see these**: it counts only `to_export` orders with a failed push |
 | L5 | **Stored, push to the ERP failed, not resent** | Server to ERP | `to_export`, `num_failures >= 1`, not exported | A1, BC-DO-01 (13 golden cases) | Built as a rule |
@@ -59,7 +59,7 @@ Not lost orders, though they get reported as such:
 | D4 | **Same order, same total and customer, sent to the ERP twice, 30+ days apart** | DO-11 analysis after the final guard change (12 Aug): 91 at 5 orgs, 66 in one (`evals/QUESTIONS_for_Brent.md`) | **Maybe.** Whether the ERP connector treats a second payload with the same id as an update or a new order is not visible from our side. Still open |
 | D5 | **Same PO twice** | SERV-2435 restore failures; F28 #14877 ("Customer PO# Already Exists") | It is the refusal reason, not a duplicate; already in A1's error classes |
 
-**Correction to `RESEARCH_BOARD_REVIEW.md`:** it cited SERV-2435's 942 orders as BC-DO-01's scale case.
+**Correction to `plan/history/RESEARCH_BOARD_REVIEW.md`:** it cited SERV-2435's 942 orders as BC-DO-01's scale case.
 That is wrong: those orders never became SuperCat orders (L2); BC-DO-01 covers L5. It also called DO-11
 evidence "independent agreement" with the storm; the storm (D1) and DO-11 (D4) are different things.
 
@@ -126,7 +126,7 @@ Each step ends on evidence. No dates.
 4. **Pictures** (BC-DO-05). As planned. *Ends when:* it reproduces support's answers and one ticket is
    answered from it.
 5. **Owners and gates** written honestly; **Gate 3**; **first observable run**
-   (`FELIX_FOUNDATION_CHECK.md` steps 3 to 5).
+   (`plan/history/FELIX_FOUNDATION_CHECK.md` steps 3 to 5).
 
 Order truth moves ahead of pictures: higher severity (orders and revenue), fixtures already exist
 (DO-04), and the platform fixes have never been measured as a whole.
@@ -137,7 +137,7 @@ Order truth moves ahead of pictures: higher severity (orders and revenue), fixtu
 2. **One fleet count of L2 to L4 across active orgs,** read-only, once. Yes. It is the one allowed
    exception to one org at a time; say how many queries before running them.
 3. **No model in phase 1.** The checks are fixed rules with sentence templates.
-4. **Read-only in phase 1.** The A1 resend fixer (`SPEC_A1_RESEND.md`) is parked until a decision on
+4. **Read-only in phase 1.** The A1 resend fixer (`plan/history/SPEC_A1_RESEND.md`) is parked until a decision on
    writes. The admin resends; the agent says what to resend.
 5. **Run records stay in the private folder** until there is a capture policy.
 6. **Engineering questions** go in `../evals/QUESTIONS_for_Brent.md` for Kylor to send. Assume Kylor
@@ -154,7 +154,7 @@ Order truth moves ahead of pictures: higher severity (orders and revenue), fixtu
 - **Support:** whether the August duplicates reached any ERP (D1 sources conflict).
 - **ERP connectors:** whether a second payload with the same order id updates or duplicates (D4).
 
-## 8. Measured 2 and 3 November 2026 (step 3 run on all twelve ticket-family orgs; details in `HARNESS_INVENTORY_ORDER_TRUTH.md`, `BUILD_DEFECT_MAP.md` and `../evals/FLEET_COUNT_2026-11-02.md`)
+## 8. Measured 2 and 3 November 2026 (step 3 run on all twelve ticket-family orgs; details in `plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md`, `plan/history/BUILD_DEFECT_MAP.md` and `../evals/FLEET_COUNT_2026-11-02.md`)
 
 Corrections to §1 to §3, read-only, one org per query, plus the one approved fleet count.
 

@@ -9,12 +9,14 @@ SuperCat's agent-factory as one folder (`agents/data_ops/`). Read `agents/data_o
 1. `git pull --rebase` (the work moves between machines).
 2. Read, in order:
    1. `agents/data_ops/plan/NEXT_SESSION_PROMPT.md`: how a session starts, stops and ends (follow it).
-   2. `agents/data_ops/CONTEXT.md`: every source, which documents are current, which source wins.
-      Then `agents/data_ops/FOUNDATION.md`: the strategy of record, the agent factory, and what this agent shares with Felix.
-   3. `agents/data_ops/plan/SESSION_HANDOFF.md`: current state, what is waiting, standing rules, traps.
-   4. `agents/data_ops/README.md`: what exists and where, with test results.
-   5. `agents/data_ops/rules/RULES.md`: what each check means and Kylor's decisions.
-   6. Anything the handoff names as the next step.
+   2. `agents/data_ops/CHARTER.md`: the principles; every check answers to it.
+   3. `agents/data_ops/POSITION.md`: where the agent sits in the strategy of record, the agent factory, and next to Felix.
+   4. `agents/data_ops/IMPORT_BEHAVIOR.md`: how each feed lands in eCat, proved in server code.
+   5. `agents/data_ops/plan/SESSION_HANDOFF.md` ("Current state" only): what is built, what is waiting.
+   6. `agents/data_ops/plan/DATA_HEALTH_POV.md`: the plan and its order of work.
+   Then, as reference: `agents/data_ops/CONTEXT.md` (every source and which one wins), `agents/data_ops/README.md`
+   (what exists, with test results), `agents/data_ops/rules/RULES.md` (what each rule means and Kylor's decisions),
+   and anything the handoff names as the next step.
 3. Run both tests from the repo root; they must pass before and after any change:
    ```
    python3 -I agents/data_ops/rules/run_rules.py
@@ -43,7 +45,7 @@ SuperCat's agent-factory as one folder (`agents/data_ops/`). Read `agents/data_o
 |---|---|
 | This agent (definition, checks, tests, release record) | this repo, `agents/data_ops/` |
 | File-landing checks it adopts (A1 org fingerprint, B6 carry-forward diff, B7 lossy check) | `kylor-johnson/supercat-4.0`, `onboarding-agents/1-ingestion/` (pinned in `agents/data_ops/releases/data-ops-v0.yaml`, `upstreams`) |
-| Felix, the foundation it builds on (only what `agents/data_ops/plan/FELIX_PARTS_MAP.md` lists under Take) | `SuperCatSolutionsLLC/agent-factory`, `agents/sales_assistant/`, ADR 005 and 006 |
+| Felix, whose harness it builds on (only what `agents/data_ops/plan/FELIX_PARTS_MAP.md` lists under Take) | `SuperCatSolutionsLLC/agent-factory`, `agents/sales_assistant/`, ADR 005 and 006 |
 | The running app | `SuperCatSolutionsLLC/supercat_server` |
 | Private files (Mac mini only) | `~/scratch/dataops/private/` (pseudonym keys in `fixture_orgs.md`) |
 

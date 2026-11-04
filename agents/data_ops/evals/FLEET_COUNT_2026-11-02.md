@@ -1,7 +1,7 @@
 # Fleet count of L2 to L4 across active orgs, 2026-11-02
 
-The one approved read across orgs (Kylor, 2026-10-30; `../plan/ORDER_TRUTH.md` §6, call 2). Counts only.
-Nothing here names an org; the per-org rows were not kept. Classes are from `../plan/ORDER_TRUTH.md` §1.
+The one approved read across orgs (Kylor, 2026-10-30; `plan/history/ORDER_TRUTH.md` §6, call 2). Counts only.
+Nothing here names an org; the per-org rows were not kept. Classes are from `plan/history/ORDER_TRUTH.md` §1.
 Every number is **Verified** from the query named unless marked Inferred.
 
 **Queries run: 2**, both read-only, each under 30 seconds, each with a LIMIT and a date window, over the
@@ -39,7 +39,7 @@ Caveats:
   "sent since". The revision-draft counts are dominated by August storm artefacts and are **not** a lost
   count; they are listed because the Admin page cannot show them (its uuid match hides every revision).
 - Whether an L2 draft is a lost order or a refused one (duplicate PO, order type) is **Inferred** either
-  way from this read; the audit log says which (see `../plan/HARNESS_INVENTORY_ORDER_TRUTH.md`).
+  way from this read; the audit log says which (see `plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md`).
 
 ## Q2: orders held from the ERP (L4) since 2026-08-13
 
@@ -63,7 +63,7 @@ The honest measure of L3 is the server's own submission record (`audit_log_entri
 `created_at` (Verified, supercat_server `db/structure.sql`: only `(parent_type, parent_id, event)`), so a
 read across the fleet, or across one large org for more than about two months, exceeds the 30-second
 limit (one org timed out on a June-to-now window). It was run per org at the three ticket orgs instead
-(`../plan/HARNESS_INVENTORY_ORDER_TRUTH.md`, "What the checks found"): from 2026-09-01 to 2026-11-02 not one
+(`plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md`, "What the checks found"): from 2026-09-01 to 2026-11-02 not one
 submission the server received at those three orgs is unstored; every candidate was a revision stored a
 second later under the server's own next number. An engineering question asks for the index or a
 server-side count (`QUESTIONS_for_Brent.md`, Order truth 4).

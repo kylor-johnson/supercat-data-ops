@@ -30,11 +30,11 @@ keeps widening (more orgs, more classes) instead of closing.
 |---|---|---|
 | **Get us data** | A client sends files; the agent says what landed, what did not, what shrank, before reps sell from it | Checks A2, RV1, DO-14 built and paired (files rejected, loaded with issues, shrinking). The pre-upload hold point does not exist (engineering). Phase 2 adds ingestion and normalization |
 | **Connect to their ERP** | Orders go out to the ERP and nothing is lost on the way | A1 (push failed, not resent) built; BC-DO-06 and BC-DO-07 built and run; L4 (held) next; the per-exporter duplicate table parked |
-| **Flag and fix** | The agent flags, the admin approves, the agent acts and verifies | Flag: built (every check is a sentence with N of M and a next step). Fix: specified (`SPEC_A1_RESEND.md`), parked by Kylor's call until a decision on writes; the strategy says the same |
+| **Flag and fix** | The agent flags, the admin approves, the agent acts and verifies | Flag: built (every check is a sentence with N of M and a next step). Fix: specified (`plan/history/SPEC_A1_RESEND.md`), parked by Kylor's call until a decision on writes; the strategy says the same |
 
 ## What "this stage" is, and what is left in it
 
-This stage is **order truth as the first real use** (`ORDER_TRUTH.md` §6 step 3). Done: the harness
+This stage is **order truth as the first real use** (`plan/history/ORDER_TRUTH.md` §6 step 3). Done: the harness
 inventory; the three-column test lines; two rules on named-fact templates with the banned-claims
 guard; six fixtures from real reads; golden set 78/78; 26 run records across twelve orgs; the fleet
 count; the build map answered from code and data. Left in it:
@@ -42,7 +42,7 @@ count; the build map answered from code and data. Left in it:
 1. **One result acted on by a person.** The Slack note for Kyla about F29's four orders is drafted
    (private folder). When she restores them, this stage's last "ends when" is met.
 2. **A report Kylor can run himself** before anyone else sees results: `rules/build_report.py` builds
-   one HTML page from the run records (private folder); `plan/BIWEEKLY_RUN.md` is the loop. The reads
+   one HTML page from the run records (private folder); `plan/history/BIWEEKLY_RUN.md` is the loop. The reads
    themselves still need a Claude session with the Postgres MCP (no service credential exists).
 3. **BC-DO-01's L4** (held orders in push orgs), small.
 4. **The reviewed-period input**, so August is never re-flagged.

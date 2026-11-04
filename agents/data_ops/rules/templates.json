@@ -1,6 +1,6 @@
 {
   "version": "0.16",
-  "about": "Admin cards v2 for the order-truth contracts (plan/CARD_V2.md; Kylor 2026-11-03: concrete names, SuperCat owns its failures, who has to do what, one yes/no question when the client must decide). A card: status and headline; what happened; What we found; What we need from you; What you can do now; What we'll do once you say yes; everything else; What we checked: N of M. Each result also carries a note for SuperCat support (never shown to the client). A template names its facts as {path}; rules/common.py fill() puts the value in and refuses a fact the read did not produce. No number or name is ever typed here. Reword here, not in rule code.",
+  "about": "Admin cards v2 for the order-truth contracts (plan/history/CARD_V2.md; Kylor 2026-11-03: concrete names, SuperCat owns its failures, who has to do what, one yes/no question when the client must decide). A card: status and headline; what happened; What we found; What we need from you; What you can do now; What we'll do once you say yes; everything else; What we checked: N of M. Each result also carries a note for SuperCat support (never shown to the client). A template names its facts as {path}; rules/common.py fill() puts the value in and refuses a fact the read did not produce. No number or name is ever typed here. Reword here, not in rule code.",
   "sections": {
     "found": "What we found:",
     "ask": "What we need from you:",

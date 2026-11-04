@@ -1,4 +1,4 @@
-"""A1 v0.3 fixtures (plan/CONNECTOR_HEALTH.md): orders that never reached the ERP, one row each with the error text,
+"""A1 v0.3 fixtures (plan/history/CONNECTOR_HEALTH.md): orders that never reached the ERP, one row each with the error text,
 from the reads of 2026-11-03 (private raw/live_2026-11-03/connectors_2026-11-03.json), under neutral names and numbers.
 
 Nothing real is written: reps and customers get stand-ins (the same real name always gets the same stand-in, so

@@ -5,7 +5,7 @@ Counts and de-identified rows only. Sources (real ids only in the private key):
   2026-11-02 (18 push orgs among the active list; 16 with orders; 3 held, matching the fleet count of the
   same day), plus one same-uuid read and one same-base-number read per held order. Raw rows in the
   private folder, raw/live_2026-11-02/l4_push_orgs.json.
-- No exporter (F26): ORDER_TRUTH.md §3.5 (orders read 2026-10-30: 1,593 of 1,630 since July with
+- No exporter (F26): plan/history/ORDER_TRUTH.md §3.5 (orders read 2026-10-30: 1,593 of 1,630 since July with
   to_export false and none exported; the org has no push exporter).
 
 Hand answers are written here, not generated; rules/run_rules.py checks the rule produces the same.
@@ -79,7 +79,7 @@ fixtures = {
     "BC-DO-01-L4-no-push.json": {
         "header": {**header("no-push", "F26", "NOT CHECKED: no push exporter, so a held order cannot be told from any other.",
                             "evaluated 0 of 1630 orders submitted"),
-                   "as_of": "2026-10-30 (ORDER_TRUTH.md §3.5)", "window": "orders since 2026-07-01, read 2026-10-30"},
+                   "as_of": "2026-10-30 (plan/history/ORDER_TRUTH.md §3.5)", "window": "orders since 2026-07-01, read 2026-10-30"},
         "org": "F26", "window": {"from": "2026-07-01", "to": "2026-10-30", "days": 121}, "read_status": "ok",
         "export": {"push": False}, "orders": {"submitted": 1630, "exported": 0, "not_marked_for_export": 1593},
         "held": [],

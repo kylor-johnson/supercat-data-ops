@@ -1,4 +1,4 @@
-"""BC-DO-09 · A feed that loads every day stopped (rule FS1). Plan: plan/CONNECTOR_HEALTH.md.
+"""BC-DO-09 · A feed that loads every day stopped (rule FS1). Plan: plan/history/CONNECTOR_HEALTH.md.
 
 A connector's only trace in Postgres is the import_events row of each file it produces (supercat_server e9ef59a:
 connectors download, build the standard files and publish them into the normal import; success pings an external

@@ -1,6 +1,6 @@
 # Data ops against Felix's foundation
 
-> **2026-10-30:** the sequence below is superseded by `ORDER_TRUTH.md` §6. What to take from Felix and
+> **2026-10-30:** the sequence below is superseded by `plan/history/ORDER_TRUTH.md` §6. What to take from Felix and
 > what to skip is in `FELIX_PARTS_MAP.md`, "Take and skip"; rows below about Felix's milestones, prompts
 > and traces are kept for the record only.
 
@@ -40,7 +40,7 @@ observable turn on real infrastructure. **Inferred** from the dated documents.
 |---|---|---|---|---|
 | 1 | Define the job and the experience before grading code; the canned set is the floor, not the product | Review Plan guardrails and phases 1-2; Foundation §1 | Stage 0 lock in `OVERVIEW.md`; the checks were chosen from data that exists | **No experience north star.** The admin's moments (go-live readiness, before a file loads, right after it loads, the morning check), what the agent knows, asks, recommends and may do in each |
 | 2 | Three responsibilities graded separately: context, evidence integrity, judgment and progression | Foundation §2 | Evidence integrity strong (N of M, NOT CHECKED, `.failed` read correctly). Context partial (intended vs missed arrives with DO-14). **Progression weak**: items end at "here is what happened" | Every review item ends with one feasible next step |
-| 3 | The trust model: meaning preserved; scope in server code; documents are data; writes only through the same services a person uses; severe failures never averaged away; no eval, no autonomy; prompts governed like code | Foundation §5 | Most hold. The first fix uses the existing resend action (`SPEC_A1_RESEND.md`). No model, so sentence templates live in rule code | **Scope is held by habit** (one org per read), not enforced in code; templates are not versioned apart from code |
+| 3 | The trust model: meaning preserved; scope in server code; documents are data; writes only through the same services a person uses; severe failures never averaged away; no eval, no autonomy; prompts governed like code | Foundation §5 | Most hold. The first fix uses the existing resend action (`plan/history/SPEC_A1_RESEND.md`). No model, so sentence templates live in rule code | **Scope is held by habit** (one org per read), not enforced in code; templates are not versioned apart from code |
 | 4 | Behavior contracts in one common format, scenario feeding datasets | Behavior Contracts v10 | Meaning lines, rules and golden pairs; not in that format | Write data-ops contracts in Felix's format |
 | 5 | One loop: specify, instrument, freeze and evaluate, improve one layer, release and learn; measure before fixing; every failure becomes a case within a week | Execution §2 | Specify and evaluate exist | **No instrument, no release-and-learn** |
 | 6 | Every runtime part has a named owner, a versioned artifact, a trace span and an evaluator; failures are tagged with one primary part | ADR 006; Execution §3 | Parts mapped and the release record re-keyed (`FELIX_PARTS_MAP.md`) | Every part is Kylor; no spans; golden cases are not tagged with a primary part |

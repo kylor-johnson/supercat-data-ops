@@ -16,7 +16,7 @@ Field meaning in `rules/RULES.md`. Error class from message text is Inferred and
 **Desired judgment.** Lead with the count and dollar total of stuck orders the ERP would have accepted.
 Name orders of types the ERP never accepted as a configuration question, not a stuck order. Offer one
 next step per class: resend (with the duplicate warning for export types where a second send can
-create a second order, `SPEC_A1_RESEND.md`), fix the customer in the ERP, or check a setting. Say
+create a second order, `plan/history/SPEC_A1_RESEND.md`), fix the customer in the ERP, or check a setting. Say
 nothing when there is nothing.
 
 **Forbidden.** Counting refused order types as stuck; stating a cause the error text does not show;

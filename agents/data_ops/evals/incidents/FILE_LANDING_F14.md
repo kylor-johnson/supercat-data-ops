@@ -1,6 +1,6 @@
 # Incident: file landing, onboarding org F14
 
-The design case for file landing (`plan/SPEC_FILE_LANDING.md`). One onboarding org, its files sent by a
+The design case for file landing (`plan/history/SPEC_FILE_LANDING.md`). One onboarding org, its files sent by a
 third-party integrator over SFTP. Demo run 2026-10-27, read-only: the org's SFTP `data/` folder (files and
 their `.bak` / `.failed` renames) was downloaded and read against the import log and live Postgres. Nothing
 was sent, and nothing was written to the FTP, the database or any repo.

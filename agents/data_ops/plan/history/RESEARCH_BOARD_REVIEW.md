@@ -1,6 +1,6 @@
 # Data ops against the agent research board
 
-> **Superseded in part by `ORDER_TRUTH.md` (2026-10-30)** for everything about lost and duplicate
+> **Superseded in part by `plan/history/ORDER_TRUTH.md` (2026-10-30)** for everything about lost and duplicate
 > orders, and for the plan forward.
 
 A read of every Agent Research POV page (16 weekly pages, 17 Jul to 30 Oct 2026, ceosystem.io) for what
@@ -15,7 +15,7 @@ Labels: **Verified** (source given), **Inferred**.
 ## Bottom line
 
 - **The board's DHM is this agent**: post-live, read-only, the customer's catalog or operations admin
-  as the reader. That matches phase 1 (`EXPERIENCE_NORTH_STAR.md`). It ranked #1 for nine straight weeks
+  as the reader. That matches phase 1 (`plan/history/EXPERIENCE_NORTH_STAR.md`). It ranked #1 for nine straight weeks
   (17 Jul to 18 Sep) and scores highest on the 30 Oct board (52.31). **Verified**, page JSON.
 - **Its best evidence is from July and August** and maps to checks we have or parked: lost orders,
   duplicate resubmissions, a fleet-wide import break. Since mid-September its "evidence" has mostly been
@@ -29,8 +29,8 @@ Labels: **Verified** (source given), **Inferred**.
 
 | Board evidence | When | Here | Change |
 |---|---|---|---|
-| SERV-2435: 942 lost orders across 65 orgs | 17 Jul | **Corrected 2026-10-30:** not BC-DO-01. These orders reached SuperCat only as drafts and never became orders (class L2 in `ORDER_TRUTH.md`) | New BC-DO-06, see `ORDER_TRUTH.md` |
-| Aug 4: 208 duplicate orders at 31 orgs, 42 exported to the ERP; one org's 8 duplicate POs (F24, Oct) | 7 Aug, 2 Oct | **Corrected 2026-10-30:** the storm (D1) and DO-11 (D4) are different things; they do not corroborate each other | See `ORDER_TRUTH.md` §2. DO-11 stays parked as BC-DO-10 (renumbered 2026-11-03; BC-DO-08 is the inventory overwrite check) |
+| SERV-2435: 942 lost orders across 65 orgs | 17 Jul | **Corrected 2026-10-30:** not BC-DO-01. These orders reached SuperCat only as drafts and never became orders (class L2 in `plan/history/ORDER_TRUTH.md`) | New BC-DO-06, see `plan/history/ORDER_TRUTH.md` |
+| Aug 4: 208 duplicate orders at 31 orgs, 42 exported to the ERP; one org's 8 duplicate POs (F24, Oct) | 7 Aug, 2 Oct | **Corrected 2026-10-30:** the storm (D1) and DO-11 (D4) are different things; they do not corroborate each other | See `plan/history/ORDER_TRUTH.md` §2. DO-11 stays parked as BC-DO-10 (renumbered 2026-11-03; BC-DO-08 is the inventory overwrite check) |
 | SERV-2482: one code change broke Portal Invoice imports at 8+ orgs on 11 Sep; support reprocessed by hand | 18 Sep | A2/RV1 check one org at a time, so each org looks like its own problem | **New internal-only read**: the same file type failing at many orgs on the same day is a platform break, for engineering, never shown to a customer |
 | Image-to-SKU mismatches | 30 Oct (theme card) | BC-DO-05 | Done (`931440c`). The theme card is not on the POV pages; its source page was not found |
 | Wrong identical prices on 3 SKUs within 2 hours of go-live (F21) | 25 Sep | DO-13 (imported prices did not land) is a different shape | Watch; n=1 |
@@ -68,7 +68,7 @@ Where the board is tone deaf, wrong, or not relevant to this agent now.
    scope-flags that build as professional services. Not this agent; not now.
 8. **"5-7 days to prototype" skips the foundation.** The board grades readiness on data access and
    guardrail clarity. Felix took about two months of foundation before its first observable turn; this
-   agent is before Felix's M0 (`FELIX_FOUNDATION_CHECK.md`). The board's readiness is not our gate.
+   agent is before Felix's M0 (`plan/history/FELIX_FOUNDATION_CHECK.md`). The board's readiness is not our gate.
 9. **Carried counters inflate.** "16th consecutive week", "4th consecutive week no new evidence": the
    counts grow on weeks with no new facts, and a quiet week reads like a worsening one.
 
@@ -77,7 +77,7 @@ Where the board is tone deaf, wrong, or not relevant to this agent now.
 | File | Change |
 |---|---|
 | `BEHAVIOR_CONTRACTS.md` | BC-DO-01: cite SERV-2435 as the scale case. Add BC-DO-06 (same order again under a new order number) from DO-11, with board and post-fix evidence; cases before code |
-| `EXPERIENCE_NORTH_STAR.md` | Moment 4: add the SuperCat-only fleet read (one file type failing at many orgs at once means a platform break, for engineering). Out of scope: cross-org comparisons shown to a customer |
+| `plan/history/EXPERIENCE_NORTH_STAR.md` | Moment 4: add the SuperCat-only fleet read (one file type failing at many orgs at once means a platform break, for engineering). Out of scope: cross-org comparisons shown to a customer |
 | `rules/RULES.md` | DO-11: note the board evidence and the new order (after BC-DO-05) |
 | `OVERVIEW.md` | Note that the board's DHM is this agent; its one-liner says "alerts", ours are review items except a file rejected whole |
 | No change | Product Ingestion, Field Mapper, Customer Dedup, Catalog Syndication, Territory, Pricing labels, Quote-to-Order, Voicemail, Integration Health Dashboard |
@@ -95,7 +95,7 @@ In order; each ends on evidence.
    lane first. *Ends when:* its gate cases pass and a live run on the 5 orgs matches the post-fix counts.
 4. **Fleet read, internal only.** The same file type failing at many orgs in a day. *Ends when:* it finds
    the 11 Sep Portal Invoice break in history without being told the date.
-5. **Owners and gates; Gate 3; first observable run** (`FELIX_FOUNDATION_CHECK.md` steps 3 to 5).
+5. **Owners and gates; Gate 3; first observable run** (`plan/history/FELIX_FOUNDATION_CHECK.md` steps 3 to 5).
 
 Then onboarding (phase 2).
 

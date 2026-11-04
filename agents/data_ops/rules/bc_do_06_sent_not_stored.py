@@ -36,7 +36,7 @@ WINDOW_DAYS = 30
 # The split needs per-item dates: fx["open_groups"] = [{"day", "class": changed|nothing, "reviewed": bool,
 # "n", "with_draft", "restorable"}], from GROUPS_SQL. Without a briefing the rule behaves as v0.2.
 #
-# v0.5, card v2 (plan/CARD_V2.md): each open new order names its rep, customer and order type, read from the
+# v0.5, card v2 (plan/history/CARD_V2.md): each open new order names its rep, customer and order type, read from the
 # iPad's own copy (NAMES_SQL); one yes/no question per order; the self-serve steps and what SuperCat does on a
 # yes are separate; an order for a customer named as a test is kept off the list and named in one line; a note for
 # support carries the class, Order Recovery, customers with no number, the ticket (fx["briefing"]["tickets"]).

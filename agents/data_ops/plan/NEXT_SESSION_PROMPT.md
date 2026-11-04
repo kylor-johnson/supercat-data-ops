@@ -51,22 +51,30 @@ Products (the wipe guard's next step) waits until the audit's fixes are chosen.
 
 Work on branch `do/audit`, in a worktree if another session is in the folder. The reviewer merges after the stamp.
 
-**Part A, the charter, top-down (Stop 1 is here):** today's `CHARTER.md` was written bottom-up from our own docs, so it
-inherits their blind spots. Draft a stronger one from the commercial side, in Felix's charter shape (supercat_server
-`felix/local` `config/rep_assistant/CHARTER.md`: "leadership pays for you because of two results"). Sources:
-- the blueprint's Operations section (agent-factory `context/platform_transformation_ref/`, v2.4);
-- the newest CEO System pages;
-- the truth-layer strategy page;
-- the `supercat-foundation` and `truth-discipline` skills;
-- Kylor's quoted calls in the handoff and the POV.
+**Part A, the charter (Stop 1 is here):** today's `CHARTER.md` was written bottom-up from our own docs, so it
+inherits their blind spots. Redraft it in CONTEXT.md's order of authority:
+- Kylor's calls first (quoted in the handoff and the POV);
+- then what live reads and server code proved (`IMPORT_BEHAVIOR.md`, the reads in the handoff);
+- then engineering's Confluence pages;
+- the CEO System pages only for which accounts matter, never for what is true;
+- the blueprint only for direction (the internal name; no agent name or Operations promise to clients).
 
-The draft must answer:
-- who pays for this and why: the client admin, SuperCat support, Operations as a product;
-- the results, each with how it would be measured, e.g. a problem caught before reps noticed, support time saved,
-  loads that lost data and were caught;
-- the scope line: what this agent is not;
-- what must be true before any output goes out without Kylor reading it;
-- the Never list.
+The draft must answer, in plain words, on one page:
+- the job: every import event in both directions (errors, warnings, refused rows and files, partial loads, feeds that
+  stopped, orders that didn't land, pictures that failed), each change judged for intent (a client removing
+  discontinued products is normal; an accidental wipe is not);
+- the results (every load accounted for: what landed, what didn't and why, and whether a change looks intended; the
+  client hears before reps notice; support doesn't dig), each with one simple sign it is working;
+- where this is going, in three stages: today, watch and explain every load (read-only); next, diagnose and propose
+  the fix; later (Kylor's north star), the agent runs the client's integration itself (read the ERP, map to eCat
+  format, load), replacing hand-built pipelines and third-party integrators. "Not yet": fixing orgs, building
+  integrations, onboarding projects. Rep advice stays Felix's;
+- what must be true before any output goes out without Kylor reading it (until then every client card goes
+  through Kylor);
+- the voice rules and the Never list.
+
+Parked (Kylor, Stop 1, 2026-11-04): who pays for this agent, pricing, and whether the client-admin monitor is something to sell.
+Nothing is built or sold yet; do not frame the charter commercially.
 
 Every principle cites its source. Mark anything you inferred as Inferred.
 
@@ -93,12 +101,22 @@ the differences marked. Write 5 lines for Kylor. **Nothing else starts until he 
    - F51's products load refused whole on Nov 4 (reviewer, ledger read);
    - vague fact names ("now", "case", "value", "n");
    - moving the nine untyped checks onto typed facts, sized per check.
-4. **Loose ends:**
+4. **Sources to verify the north star.** Read at Stop 1 (2026-11-04, Kylor's ask): the Fathom summaries for F22's
+   integration calls (Sep 22 to Oct 30), F14's integrator call (Oct 15), F32's go-live (Oct 13), F21's check-in
+   (Sep 21) and F56's data check-in (Sep 18), and the HelpScout tickets for those orgs since Aug 1. Still to read:
+   - supercat_server: the NetSuite exporter engineering built for F22 (what it reads, maps and pushes; how a failure
+     shows);
+   - Fathom transcripts, not only summaries, for F22's calls of Oct 22, 26, 29 and 30;
+   - supercat_server and the CronJob runbook: the ERP pulls SuperCat runs for F21, F32, F55 and F56 (F55 has no call or
+     ticket under its shortname yet);
+   - F21: whether the daily inventory email in the support inbox is part of the feed (marked spam since Oct 30);
+   - import history: which clients send files from pipelines they built and maintain themselves.
+5. **Loose ends:**
    - Kyla's pending reads (three-card and pictures pages);
    - the POV's three open decisions (list them; don't re-ask);
    - the order of work after the gap ranking (scheduling blocks 10 checks, the alert channel 7), tested against the
      new charter.
-5. **Mechanical commits (allowed, one each):**
+6. **Mechanical commits (allowed, one each):**
    - move the history docs `CONTEXT.md` lists into `plan/history/` and fix the links;
    - rename `FOUNDATION.md` to `POSITION.md`, and say "harness" for the plumbing in every current doc;
    - put the read order in `AGENTS.md`, `CONTEXT.md` and this file's Start step 2 as charter, position, import
@@ -106,7 +124,7 @@ the differences marked. Write 5 lines for Kylor. **Nothing else starts until he 
    - remove staff names from current docs (`FOUNDATION.md` §4 and the POV's decisions table use one; the golden set's
      must-not-contain list is a guard and stays);
    - regenerate `reports/foundation_2026-11-04.html` so it shows CR1's reader NOT CHECKED line.
-6. **Process:** propose, don't build, a `dataops-session` Claude Code skill that holds the start, stops, branch,
+7. **Process:** propose, don't build, a `dataops-session` Claude Code skill that holds the start, stops, branch,
    review and end steps, so sessions stop depending on long pastes. One page: what it holds and where it lives.
 
 **Stop 2:**

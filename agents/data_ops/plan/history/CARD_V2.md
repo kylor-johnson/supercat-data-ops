@@ -15,7 +15,7 @@ Left: Kyla's answers on the F29 page as cases; Kylor's read of the v2 page (priv
    ESPECIALLY WHEN DEALING WITH ORDERS."** "A decent start."
 3. On the held-from-ERP card: "what does this mean?"; "are all of these clients pushing orders to an ERP? how
    do we know that?"; "if it is marked as do not send to the ERP, why would we call that out?"
-4. Where it ends up (also in `NORTH_STAR_v2.md`, "Where flag-and-fix ends up"): spot it before the client
+4. Where it ends up (also in `plan/history/NORTH_STAR_v2.md`, "Where flag-and-fix ends up"): spot it before the client
    knows; send a note (email or HelpScout) proposing the fix and asking to confirm; fix on their reply and
    verify; an outstanding list and a done list (audit trail) they can see; full autonomy only after it is
    tested and hardened to the limit. **Not now**: do not fix current issues; test and harden first.

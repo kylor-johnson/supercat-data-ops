@@ -152,7 +152,7 @@ in items 4 and 5. Those reviews carry the lead's conclusions, and you should not
 5. The L1 review, the latest state plus Kylor's five decisions: https://claude.ai/artifact/6Wzw7maeFmyS6BkHcoxoQP
 6. This repo, `agents/data_ops/`: `README.md`, `OVERVIEW.md`, `CONTRACT.md`, `rules/RULES.md` and the rule
    modules, `evals/RESULT_v0.7.md`, `evals/LIVE_RUN_2026-10-27.md`, `evals/QUESTIONS_for_Brent.md`,
-   `plan/ORDER_LANDING_MEMO.md` (the CEO memo) and `plan/ORCHESTRATOR_HANDOFF.md`.
+   `plan/history/ORDER_LANDING_MEMO.md` (the CEO memo) and `plan/history/ORCHESTRATOR_HANDOFF.md`.
 
 Read the Claude Docs links with the Claude Docs `read` tool, never by web fetch.
 

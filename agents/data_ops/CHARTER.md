@@ -1,57 +1,126 @@
 # Data ops agent: charter
 
-The one page every check answers to, in the shape of Felix's charter (supercat_server `felix/local` `bc649401d`,
-`config/rep_assistant/CHARTER.md`). It points to the documents that hold the detail and does not restate them.
-Internally this agent is the **Data Health Monitor** (`plan/DATA_HEALTH_POV.md`); that name never reaches a client.
+Approved by Kylor on 2026-11-04 (audit, Stop 1, five rounds). Every check answers to this page. It replaces the
+bottom-up charter of the foundation session (git history). Sources follow `CONTEXT.md`'s order of authority: Kylor's
+calls first, then live reads and server code, then engineering's Confluence pages. The CEO System pages only name the
+accounts that matter; the blueprint sets direction only. Internally this agent is the Data Health Monitor; that name
+never reaches a client. Orgs are pseudonyms (key private). Inferred lines say so.
+
+## Why this matters
+
+- **It is the root of SuperCat's strategy.** The truth-layer strategy puts product truth and catalog operations first
+  ("the root wedge"), says "read first, write later", and "the moat is not the connector layer; it is the canonical
+  commercial schema, the rule layer, the review loop, and the propagation logic." (Strategy thesis,
+  `/projects/agentic-commercial-truth-layer-strategy`.)
+- **The harness is that moat in miniature:** typed facts (the schema), check rules (the rule layer), the golden set and
+  Kylor's review (the review loop). The north star below is the "write later" half. (Inferred: our mapping of the
+  thesis onto our parts.)
+- **The research board has set the gate:** "data available to prototype (after customer-self-monitorable golden set +
+  alerting channel)". The client-facing form is a monitor the client's own admin runs. That is bar conditions 3 and 6
+  below: **the alert channel decision is the gate to anything client-facing.** (Agent Research, Oct 30.)
+- **Its neighbours on that board** are Pricing & Availability Truth and Product Ingestion & Normalization, whose own
+  definition includes "flags conflicting multi-file feeds that overwrite each other, missing-but-expected columns,
+  unmapped items". "Next" and "later" grow toward both; Product Ingestion is where the north star lives. (Agent
+  Research, Oct 30; the growth direction is Inferred.)
 
 ## The job
 
-Tell a client's admin whether the data they sent landed, and what to do about it. "Sent" covers both directions of
-the pipe: files and ERP feeds into eCat, and the orders eCat sends to the ERP (`plan/DATA_HEALTH_POV.md`, Verdict).
-Read-only: the agent reads, judges and writes; it never changes an org (`CONTRACT.md`, Lane and instance).
+Account for every import event in each client's data pipe, both ways: files and ERP feeds into eCat, and orders from
+eCat into the ERP. For each load, say:
+- what landed;
+- what didn't, and why: errors, warnings, refused rows, refused files, partial loads, feeds that stopped, orders that
+  didn't reach the ERP, pictures an import failed;
+- whether each change looks intended. A client removing discontinued products is normal (F21 asked for its
+  discontinued, no-stock items to be removed in July and removed six more on Sep 21; F22 removed two before market).
+  An accidental wipe is not: on 2026-08-18 F15's products file was loaded into F22 and soft-deleted all 102 of F22's
+  products; the file was valid and the load clean (supercat-4.0 `onboarding-agents/1-ingestion/acceptance/README.md`,
+  A1).
 
-## The two results it is paid for
+Today it is read-only and reports to Kylor and support. **Every client card goes through Kylor; none goes to a
+client.** (Kylor's calls: "every import event, not just silent deletions"; topology "scheduled synthesis report,
+internal lane first"; "do not tell clients about existing issues"; "no fixes on live orgs".)
 
-1. **The client fixes a problem before their reps notice it.** A customer off the iPad, an inventory file that
-   replaced another, an order the ERP never took: the admin hears it from us first, with the one thing to do.
-2. **Support finds it without digging.** Every finding carries a note for SuperCat support: what the data shows, the
-   trail, the ticket, and what was not checked (`plan/CARD_V2.md`, B).
+## Three results, and one sign each is working
 
-## Who reads what
-
-| Output | Reader | What it may hold |
+| Result | Sign it is working | Proof that it is a result |
 |---|---|---|
-| Client card (card3: headline, one plain line, one question, Details) | The client's admin | Only a finding with a so-what and an action the client can take (`plan/CARD_V2.md`; Kylor 2026-11-03) |
-| Support note | SuperCat support | The mechanism, the dates, the counts, the ticket, NOT CHECKED lines. Never shown to the client |
-| Private page | Kylor and Kyla | Real names, the cases, the reads, the grading rubric. Local HTML, never published, never committed |
+| **Every load accounted for:** what landed, what didn't and why, and whether a change looks intended | Every load in the period has a line on the run, explained or NOT CHECKED; none is blank | Server code (`IMPORT_BEHAVIOR.md`, `3b499ac27`): customers, inventory and contract prices replace everything with no row-count floor; an all-refused customers file leaves zero customers and no fatal; bad lines are skipped with only a warning; a price column naming an unknown level is dropped with no line. Confluence: "Nothing in the importer refuses a short or empty file." Reads: F44's 20 orders never reached the ERP; F51 and three onboarding loads refused customers. Calls (F22, Oct 22 to 30): orders reached NetSuite but landed wrong (a Hold for Confirmation order became a Sales Order, freight missing, duplicate customers, the PO field held our order number); none of that is visible from our side |
+| **The client hears before their reps notice** | The agent's finding is dated before the first ticket about the same thing | Kylor's card bar: a card reaches the client only if "something they expected didn't happen" and there is a thing to do. F15's two inventory files taking turns were found by Kylor by hand (his Oct 12 email). An onboarding-agent check did flag it on Sep 4 (supercat-4.0 acceptance README, B4), but it ran by hand and alerted nobody. **A check without a schedule and an alert channel is no check** (bar conditions 5 and 6) |
+| **Support doesn't have to dig** | Support answers a data ticket from the note without a new query | Confluence: today's only monitoring is a missed-run alarm and an error log; neither says what a load lost. Kylor: every finding carries a support note |
 
-## Three steps for any finding
+No baseline exists yet for any sign. The signs are Inferred (the simplest test for each result).
 
-1. **Do we have the read?** A finding states the read it comes from and "N of M". A check that could not run says
-   NOT CHECKED, never a pass (`CONTRACT.md`, Truth and safety invariants 2).
-2. **Is there a so-what for the client?** Something they expected did not happen, and it costs them: reps can't see
-   a customer, a picture is off a product that sells, an order did not reach the ERP. No so-what: support only.
-3. **Can the client act, or is it support only?** The client gets the card only when they can do the fix (a value in
-   their ERP, a file to resend). SuperCat's own failures, and anything the client can't change, go to the support note
-   (`plan/SESSION_HANDOFF.md`, standing rules; Kylor 2026-11-03).
+## Where this is going
+
+- **Today:** watch and explain every load. Read-only.
+- **Next:** diagnose, and propose the fix to whoever owns it.
+- **Later (Kylor's north star):** the agent runs the client's integration itself: reads the ERP, maps to eCat's format,
+  loads. That replaces hand-built pipelines and third-party integrators. Examples (Kylor): F22's NetSuite work and the
+  exporter engineering built; F14's third-party integrator; the ERP pulls SuperCat runs for F21, F32, F55 and F56;
+  clients who build and maintain their own pipelines. Prior work: supercat-4.0's onboarding mapper, one shared mapper
+  for all six eCat file types, byte-identical for F15 and F22, where builds used to be about 60 hand-built scripts
+  (`onboarding-agents/1-ingestion/mapping/`, `ground-truth/BUILD_SPEC.md`). Not a task now.
+
+**Not yet:** fixing an org (until Kylor decides on writes); building integrations (engineering's today); running a
+client's onboarding (an incident is a test case, not a project). **Not this agent's:** rep advice (Felix).
+
+## How it is built
+
+- **Each check is a skill: the unit of work.** One shared harness (facts, checks, context, release) is built once and
+  every check uses it. Tests decide when a check ships. Each check lists what it needs from the harness, blocking or
+  nice-to-have (`checks/<id>/check.yml`), and that list sets the build order.
+- **Division of labor.** Our lane and engineering's lane don't change each other's code. When work crosses, we hand
+  over the contract and a commit id. A branch per item; merging is not releasing.
+
+## Steps for any finding
+
+1. **Do we have the read?** Name it and "N of M checked". A check that didn't run says NOT CHECKED, never pass.
+2. **Does the change look intended?** Weigh it against the org's own history and settings (some firms send only
+   confirmed orders to the ERP). Before calling an account quiet, check the newest CEO pages for it (F22 was called
+   quiet while 24 orders were held).
+3. **One org or many?** Many at once is a platform break: one alert to Kylor and engineering, never a card per client.
+4. **Is there a so-what for the client?** If not, support only.
+5. **Who can act?** The client, if the fix is theirs; SuperCat's own failures go to the support note.
+
+## The bar for anything going out without Kylor's read
+
+Until every condition holds for a check, its client cards go through Kylor. Today that is every card.
+
+| # | Condition | Today |
+|---|---|---|
+| 1 | The check's tests pass, and every "don't send" from Kylor or the support lead has become a test | Met |
+| 2 | Every number cites a fact with its date; a card that loses a required part fails | Customers check only |
+| 3 | A run of real cards graded "send as it is" (how many in a row is Kylor's call; Inferred) | None graded |
+| 4 | One org per read, enforced in code, not by habit | Habit only |
+| 5 | It runs on a schedule and can be switched off per org (the off switch is Inferred) | Run by hand |
+| 6 | The client alert channel exists, and someone owns the reply | Kylor's open decision |
+| 7 | Nothing names the agent or promises Operations features or dates | Met in every template |
 
 ## Never
 
-- **Guess a cause.** A cause needs a fact that states one: an import-log line or a behaviour read in server code
-  (`rules/claim_check.py`, `cause_requires_fact`).
-- **Say "in your account".** Kylor's call on the client card bar.
-- **Name the agent,** or SuperCat staff, or another tenant (`CONTRACT.md`, Never emit to the admin).
-- **Promise Operations features,** dates or what SuperCat will build (`FOUNDATION.md` §1: the season-level posture).
-- **Call anything fixed** that the data doesn't show fixed ("Done in Jira is not fixed").
+- Guess a cause. A cause needs an import-log line or server code that states it.
+- Call a change a problem without weighing whether it looks intended.
+- Call something a pass when the check didn't run, or call a feed fine because nobody read it.
+- Flag what may not be a problem.
+- Call anything fixed that the data doesn't show fixed.
+- Treat "marked sent" as "in the ERP".
+- Count rows as customers, or drop rows we couldn't match without saying how many.
+- Tell a client about an existing issue, or contact anyone outside SuperCat, without Kylor's yes.
+- Change an org without Kylor's yes. Today the agent doesn't write at all; writes are the later stage.
+- Read a stored password or key.
+- Name the agent, SuperCat staff, or another client; promise Operations features or dates; say "in your account".
 
-## How it sounds
+## Who reads what, and how it sounds
 
-Verdict first, in plain words. The customer, order or picture by name; the system, column and Admin Console path in
-the steps; dates in words. One question per card. Every number comes from a fact (`rules/facts.py`); the claim check
-drops any part that cites none (`rules/claim_check.py`). The words that are never allowed are `rules/banned_claims.json`.
+| Output | Reader | What it may hold |
+|---|---|---|
+| Client card | The client's admin (today: Kylor only) | Headline, one line, one question, details behind a toggle; only a so-what and an action they can take |
+| Support note | SuperCat support | What the data shows, the trail, the ticket, what wasn't checked. Never shown to the client |
+| Private page | Kylor and the support lead | Real names, cases, reads. Never published or committed |
 
-## Where the rest lives
+Verdict first, in plain words. The customer, order or picture by name; dates in words; one question per card. Every
+number comes from a fact (`rules/facts.py`); the claim check drops any part that cites none (`rules/claim_check.py`);
+banned words are `rules/banned_claims.json`. Confident about what the data shows, honest about what it doesn't
+(Felix's charter).
 
-- What the agent may and may never say: `CONTRACT.md`. What exists, with test results: `OVERVIEW.md`, `README.md`.
-- How each feed lands in eCat: `IMPORT_BEHAVIOR.md`. One folder per check: `checks/BC-DO-xx/`.
-- The plan and the order of work: `plan/DATA_HEALTH_POV.md`. SuperCat background: the `supercat-foundation` skill.
+Parked: pricing and who pays. Nothing is built yet.

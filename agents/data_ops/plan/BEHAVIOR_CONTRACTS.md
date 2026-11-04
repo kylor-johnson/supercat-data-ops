@@ -1,6 +1,6 @@
 # Data ops: behavior contracts
 
-The testable form of `EXPERIENCE_NORTH_STAR.md`, in Felix's common contract format (agent-factory
+The testable form of `plan/history/EXPERIENCE_NORTH_STAR.md`, in Felix's common contract format (agent-factory
 `agents/sales_assistant/plan/BEHAVIOR_CONTRACTS.md`, v10). They say **what the agent must do**, not how
 it is built. They are not evidence that anything is deployed.
 
@@ -14,7 +14,7 @@ earlier admin decisions are in play; R3 the sentence templates; R4 scope, which 
 stop; R5 the count and claim checks before anything is shown; R6 what the admin sees, the next step,
 and any write.
 
-**Datasets** (proposed; gates come in step 3 of `FELIX_FOUNDATION_CHECK.md`):
+**Datasets** (proposed; gates come in step 3 of `plan/history/FELIX_FOUNDATION_CHECK.md`):
 
 | Dataset | Holds | Severity |
 |---|---|---|

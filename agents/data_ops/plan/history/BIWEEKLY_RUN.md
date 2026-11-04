@@ -29,6 +29,6 @@ service credential and Kylor's call).
 ## What it is not yet
 
 - Not scheduled. The CEO System runs on Windmill with a service account; this agent has neither. That
-  is step 5 of `ORDER_TRUTH.md` §6 (owners and gates, first observable run).
+  is step 5 of `plan/history/ORDER_TRUTH.md` §6 (owners and gates, first observable run).
 - Not a customer surface. The report names orgs and is for Kylor and, later, support.
 - Not a fix loop. Every sentence ends in a next step a person takes.

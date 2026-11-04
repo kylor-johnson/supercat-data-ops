@@ -86,7 +86,7 @@ strategy page's rule holds: read first, write later.
 ## Job 3: flag and fix
 
 Agreed as is. Flag is built (every check is a sentence with N of M and one next step). Fix is specified
-(`SPEC_A1_RESEND.md`: propose, the data owner approves, the agent acts through an existing server action,
+(`plan/history/SPEC_A1_RESEND.md`: propose, the data owner approves, the agent acts through an existing server action,
 verifies) and parked until Kylor decides on writes. The first fixes are the ones a person does today by
 clicking in the Admin: restore from Order Recovery, resend an export, re-run an import action from the
 org settings registry (`run_quickbooks_*_import`, `run_<vendor>_import`). Those registry actions are the
@@ -109,7 +109,7 @@ The end state is an agent that runs itself, but only after it is tested and hard
 5. **Autonomy last**: fixes without asking, class by class, only for classes with a long clean record.
 
 What exists toward it: the admin card (step 2's content and step 4's "you can do it yourself"), the run records
-(the start of step 4's trail), `SPEC_A1_RESEND.md` (step 3 for one class). Not started, by Kylor's order: writes,
+(the start of step 4's trail), `plan/history/SPEC_A1_RESEND.md` (step 3 for one class). Not started, by Kylor's order: writes,
 client notes, the client-facing lists. F29 is the model case: four orders, restorable in two minutes,
 found before the client asked.
 
@@ -128,7 +128,7 @@ rule (a golden pair from a real read before any sentence is shown) prevents it. 
 3. **Job 3**: the fix loop, once writes are decided, starting with the registry actions and Order
    Recovery restores.
 
-The bi-weekly report (`BIWEEKLY_RUN.md`) is how Kylor sees each step land before anyone else does.
+The bi-weekly report (`plan/history/BIWEEKLY_RUN.md`) is how Kylor sees each step land before anyone else does.
 
 ## Proposed BC-DO-09: a connected pipeline stopped working (cases before code)
 
