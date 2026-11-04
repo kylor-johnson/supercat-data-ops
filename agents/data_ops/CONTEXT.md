@@ -3,6 +3,10 @@
 One page so no session has to guess what exists. It **points** to sources and does not copy them: copies go stale,
 and some sources are private. Read this at the start of every session, after the handoff's "Current state".
 
+**Read order:** `CHARTER.md` (the principles), `POSITION.md` (where the agent sits), `IMPORT_BEHAVIOR.md` (how feeds
+land), `plan/SESSION_HANDOFF.md` ("Current state"), `plan/DATA_HEALTH_POV.md` (the plan). This page is the reference
+beside them.
+
 ## Which documents are current (plan from these; everything else in `plan/` is history)
 
 | File | What it is |
