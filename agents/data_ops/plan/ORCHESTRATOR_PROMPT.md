@@ -89,44 +89,59 @@ people) are private in `~/scratch/dataops/review/felix/`.
 
 **Done 2026-11-04:** the foundation (harness) session. Stamped by a fresh reviewer and merged to `main` at `91eba8b`.
 
-**Running now: the audit**, branch `do/audit`, worktree `~/repos/supercat-data-ops-audit` (head `7716fed`). Task note:
+**Running now: the audit**, branch `do/audit`, worktree `~/repos/supercat-data-ops-audit` (head `f67c33d`). Task note:
 `plan/NEXT_SESSION_PROMPT.md` on that branch. It has two parts:
 - **Part A, the charter (Stop 1):** a redraft on the private page `~/scratch/dataops/private/reports/charter_draft_2026-11-04.html`.
-  - Round 1 drifted into who-pays. Kylor parked it, and the session redrafted in CONTEXT.md's order of authority.
-  - Round 2's output (pasted to you by Kylor) still had both problems in section 1, correction 2: results narrowed to
-    "nothing lost quietly", and a permanent scope line "doesn't build integrations".
-  - The outgoing orchestrator wrote a round-2 reply fixing both. It's verbatim in the private addendum. Kylor may or
-    may not have sent it yet.
+  - **Round 1** drifted into who-pays. Kylor parked it, and the session redrafted in CONTEXT.md's order of authority.
+  - **Round 2** narrowed the results to "nothing lost quietly" and had a permanent "doesn't build integrations" line.
+    The outgoing orchestrator's correction was sent, and the session applied it (`ea245de`): every import event
+    judged for intent, and "where this is going" in three stages in place of the scope line.
+  - **Round 3 (latest, `f67c33d`):** the session fact-checked the draft against Fathom call summaries and HelpScout
+    (summaries only, not full transcripts). It fixed one wrong line, added real examples, and is waiting for Kylor's
+    approval. Its output and findings are verbatim in the private addendum.
 - **Part B, after Kylor approves the charter:**
   - every check gets a verdict: keep, fix or retire;
   - every claim about SuperCat's behaviour, in our docs, Kylor's memory notes and his `ecat-*` skills, is checked
     against `IMPORT_BEHAVIOR.md`;
   - the handoff's "For the audit" list is worked through;
+  - the north-star sources still to read (now in the task note, in codes): the NetSuite order exporter code, the full
+    F22 call transcripts, the ERP pulls SuperCat runs, and F21's daily inventory email question;
   - mechanical commits only;
   - **output:** one ranked fix list on a private page. Kylor picks the fixes.
 
 **Your first task:**
-1. Ask Kylor whether he sent the round-2 reply. Then read the charter page and the audit's task note on `do/audit`
-   yourself.
+1. Read the round-3 charter page and the audit's task note on `do/audit` yourself.
 2. Check the draft against section 1:
    - every import event, judged for intent;
-   - "where this is going" in three stages, with the north star;
+   - "where this is going" in three stages, with the north star and "not yet", never "never";
    - no pricing;
    - built in CONTEXT.md's order of authority;
    - plain words.
-3. Give Kylor either "approve" or one paste of corrections for the audit session.
-4. When he approves, the audit goes on to Part B. Review its Stop 2 the same way, then give him the reviewer paste
+3. Check round 3's new claims against their sources, at least two by hand: the HelpScout email where Kylor found the
+   inventory overwrite (Oct 12), and one of the intended-removal examples.
+4. Look up the full name of F55 (its shortname is in the private key) yourself, with one SELECT on organizations by shortname. Don't ask
+   Kylor; the audit needs it. Add the name to the private `fixture_orgs.md`.
+5. Give Kylor either "approve" or one paste of corrections for the audit session.
+6. When he approves, the audit goes on to Part B. Review its Stop 2 the same way, then give him the reviewer paste
    (section 5).
 
-**Add these to the audit (they came after its task note was written). Include them in your first paste if they
-aren't there:**
+**What round 3 changes for the plan (carry these forward; don't let them drop):**
+- **Today, Kylor is the early warning, not a check.** He found the two-brand inventory overwrite by hand (his Oct 12
+  email). The charter says so, and it's the clearest case for why the agent exists.
+- **"Sent" isn't enough.** F22's problems were mostly orders that reached the ERP but landed wrong: wrong document type,
+  missing freight, duplicate customers, the PO field holding our order number, an order blocked by two customers sharing
+  an email. None of this is visible from our side without ERP read access. That raises the priority of Kylor's open
+  decision on ERP read access (section 7).
+- **Intended removals are real and common.** Real examples are in the addendum: zero-stock clean-outs, discontinued
+  parts, retired SKUs. Any check that flags removals must judge intent first.
+
+**Add these to the audit if its task note doesn't already have them (check `f67c33d`):**
 - Part B: rewrite the plan's order of work and the task notes against the approved charter. Covering every import
   event means the next checks may not be "products wipe" first.
 - Part B mechanical: list `plan/ORCHESTRATOR_PROMPT.md` as current in `CONTEXT.md` and `plan/README.md`, and move
   `ORCHESTRATOR_HANDOFF.md` to history.
-- Part B sources, one line each, to verify the north star later (don't read them now): Kylor's Fathom calls with the
-  NetSuite client (F22), the order exporter engineering built for it in supercat_server, the private files about
-  the third-party integrator (named in the addendum), and the ERP pulls SuperCat runs.
+- Part B: correct the older sources round 3 found stale. The research board listed two order tickets as open (F30,
+  F26/F27); both are closed, and F30's order never reached our servers.
 
 **After the audit:** Kylor picks fixes, and each fix is its own worker session. Then new checks resume, in the order
 the rewritten plan sets. "Products" was next under the old plan; re-rank it against the charter first. The likely
