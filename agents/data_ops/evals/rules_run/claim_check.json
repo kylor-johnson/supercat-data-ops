@@ -1317,288 +1317,192 @@
   "case": "BC-DO-11-failure",
   "check": "BC-DO-11",
   "output": "card",
-  "typed": false,
-  "parts": 13,
-  "kept": 13,
+  "typed": true,
+  "parts": 7,
+  "kept": 7,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-11-failure",
   "check": "BC-DO-11",
   "output": "note",
-  "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "typed": true,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-11-wipe",
   "check": "BC-DO-11",
   "output": "card",
-  "typed": false,
-  "parts": 21,
-  "kept": 21,
+  "typed": true,
+  "parts": 7,
+  "kept": 7,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-11-wipe",
   "check": "BC-DO-11",
   "output": "note",
-  "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "typed": true,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-11-wipe-price",
   "check": "BC-DO-11",
   "output": "card",
-  "typed": false,
-  "parts": 14,
-  "kept": 14,
+  "typed": true,
+  "parts": 7,
+  "kept": 7,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-11-wipe-price",
   "check": "BC-DO-11",
   "output": "note",
-  "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "typed": true,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-11-fresh",
   "check": "BC-DO-11",
   "output": "card",
-  "typed": false,
-  "parts": 5,
-  "kept": 5,
+  "typed": true,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-11-fresh",
   "check": "BC-DO-11",
   "output": "note",
-  "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "typed": true,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-11-recovered",
   "check": "BC-DO-11",
   "output": "card",
-  "typed": false,
-  "parts": 4,
-  "kept": 4,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
- },
- {
-  "case": "BC-DO-11-recovered",
-  "check": "BC-DO-11",
-  "output": "note",
-  "typed": false,
-  "parts": 6,
-  "kept": 6,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
- },
- {
-  "case": "BC-DO-11-counterexample",
-  "check": "BC-DO-11",
-  "output": "card",
-  "typed": false,
-  "parts": 5,
-  "kept": 5,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
- },
- {
-  "case": "BC-DO-11-counterexample",
-  "check": "BC-DO-11",
-  "output": "note",
-  "typed": false,
-  "parts": 6,
-  "kept": 6,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
- },
- {
-  "case": "BC-DO-11-loaded-soon",
-  "check": "BC-DO-11",
-  "output": "card",
-  "typed": false,
-  "parts": 4,
-  "kept": 4,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
- },
- {
-  "case": "BC-DO-11-loaded-soon",
-  "check": "BC-DO-11",
-  "output": "note",
-  "typed": false,
-  "parts": 5,
-  "kept": 5,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
- },
- {
-  "case": "BC-DO-11-clean",
-  "check": "BC-DO-11",
-  "output": "card",
-  "typed": false,
+  "typed": true,
   "parts": 3,
   "kept": 3,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
+ },
+ {
+  "case": "BC-DO-11-recovered",
+  "check": "BC-DO-11",
+  "output": "note",
+  "typed": true,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "BC-DO-11-counterexample",
+  "check": "BC-DO-11",
+  "output": "card",
+  "typed": true,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "BC-DO-11-counterexample",
+  "check": "BC-DO-11",
+  "output": "note",
+  "typed": true,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "BC-DO-11-loaded-soon",
+  "check": "BC-DO-11",
+  "output": "card",
+  "typed": true,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "BC-DO-11-loaded-soon",
+  "check": "BC-DO-11",
+  "output": "note",
+  "typed": true,
+  "parts": 7,
+  "kept": 7,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "BC-DO-11-clean",
+  "check": "BC-DO-11",
+  "output": "card",
+  "typed": true,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
  },
  {
   "case": "BC-DO-11-clean",
   "check": "BC-DO-11",
   "output": "note",
-  "typed": false,
-  "parts": 4,
-  "kept": 4,
+  "typed": true,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  }
 ]

@@ -2,10 +2,49 @@
 check: BC-DO-11
 title: Customers the client sent that did not load
 rules:
-- CR1 v0.2 (rules/bc_do_11_customers_refused.py)
-audience: client (refused 24 hours, or half or more refused); support otherwise
-typed: false
-fact_ids: []
+- CR1 v0.3 (rules/bc_do_11_customers_refused.py)
+audience: client (refused a day, or half or more refused); support otherwise
+typed: true
+fact_ids:
+- accepted
+- card_due_at
+- case
+- code.country_letters
+- code.name_limit
+- cols
+- commit
+- cust.label
+- cust.name
+- cust.number
+- first_at
+- last_at
+- last_ok_at
+- level.[*]
+- levelname.[*]
+- loads
+- lost
+- n.[*]
+- now
+- refused_rows
+- row.[*].name
+- row.[*].number
+- run.current.n
+- run.current.start
+- run[*].end
+- run[*].gap
+- run[*].loaded
+- run[*].max
+- run[*].n
+- run[*].start
+- schedule
+- sent
+- share
+- source
+- value
+- whole
+- whole_after_at
+- whole_dates
+- window
 card_parts:
 - name: headline
   required: true
@@ -23,9 +62,16 @@ card_parts:
   required: false
 - name: checked
   required: true
+- name: happened
+  required: true
 - name: note
   required: false
 claim_rules:
+- fact_ids_resolve
+- one_as_of
+- subject_matches
+- no_bare_numbers
+- cause_requires_fact
 - status_words
 - banned_claims
 owns_cases:
@@ -64,8 +110,8 @@ needs:
   why: rules/load_ledger.py (foundation item 6)
 - need: typed_facts_and_claim_check
   mark: blocking
-  state: not_built
-  why: the check still renders untyped text; the claim check runs only status_words and banned_claims on it
+  state: built
+  why: CR1 v0.3 states only typed facts; every card and note part is claim-checked (foundation item 8)
 - need: alert_channel
   mark: blocking
   state: not_built

@@ -18,7 +18,8 @@
     "part": "counterexample",
     "org": "F21",
     "expected": "NOTHING (support only): two clean loads in 90 days; the 11 live accounts the ERP export lacks are kept by hand, a diff, never this check's signal.",
-    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars."
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars.",
+    "customers_now": "Foundation item 8 (2026-11-04): customers_now_as_of says when the count was true; a count read after the card's as-of is never quoted (claim_check.one_as_of). Read live on 2026-11-03."
   },
   "source": "",
   "schedule": "",
@@ -46,5 +47,7 @@
       "warnings": 0,
       "block_chars": null
     }
-  ]
+  ],
+  "customers_now_as_of": "2026-11-03",
+  "customers_now_source": "live_table"
 }

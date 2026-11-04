@@ -19,7 +19,8 @@
     "org": "F53",
     "derived": "The real loads up to 2026-04-18 10:50. Customers at that moment: 0 (Inferred from the code: every accepted load since the first refused every row, and a load keeps only the rows that pass).",
     "expected": "ALERT (client, wipe): 508 of 508 customers in the last file did not load; country 'USA' needs the 2-letter code; 11 also have a short name over 25 characters.",
-    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars."
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars.",
+    "customers_now": "Foundation item 8 (2026-11-04): customers_now_as_of says when the count was true; a count read after the card's as-of is never quoted (claim_check.one_as_of). Inferred from the code at the load (customers_now_source server_code), as the derived note above says."
   },
   "source": "",
   "schedule": "",
@@ -581,5 +582,7 @@
       "warnings": 1,
       "block_chars": null
     }
-  ]
+  ],
+  "customers_now_as_of": "2026-04-18T10:50:00",
+  "customers_now_source": "server_code"
 }

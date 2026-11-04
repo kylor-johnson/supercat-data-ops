@@ -33,11 +33,14 @@ from __future__ import annotations
 import re
 from datetime import datetime, timedelta
 
+import checks
+import claim_check
 import load_ledger
 from common import ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, fill, internal_note, plural, template
+from facts import Registry
 
 RULE_ID = "CR1"
-VERSION = "0.2"
+VERSION = "0.3"
 CONTRACT = "BC-DO-11"
 QUESTION = "Did every customer we sent load?"
 WINDOW_DAYS = 90
@@ -151,21 +154,125 @@ def _list(xs: list[str]) -> str:
     return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
 
 
+# ------------------------------------------------------------------------- typed facts (foundation item 8, v0.3)
+# Every value a card or note states is a typed fact (rules/facts.py); every part is a list of claims citing them, and
+# the claim check (rules/claim_check.py) runs over both before anything is returned. A dropped optional part is left
+# out and counted; a dropped required part (checks/BC-DO-11/check.yml) fails the card (CardFailed), never a pass.
+COMMIT = "3b499ac27"  # supercat_server origin/master where the customers import was re-read (IMPORT_BEHAVIOR.md)
+NAME_LIMIT, COUNTRY_LETTERS = 25, 2  # customer.rb length limit (short and last name); ISO-3166 2-letter code
+# Template entries whose own words carry a number, and the server-code fact behind it.
+STATIC = {"last_name_long": ["code.name_limit"], "shortname_long": ["code.name_limit"],
+          "country": ["code.country_letters"], "steps.shortname": ["code.name_limit"],
+          "we_do.also_short": ["code.name_limit"]}
+
+
+class CardFailed(ValueError):
+    """The claim check dropped a part check.yml marks required: the card is not shown."""
+
+
+class Said(str):
+    cites: tuple = ()
+
+
+def said(text: str, cites) -> Said:
+    s = Said(text)
+    s.cites = tuple(dict.fromkeys(cites))
+    return s
+
+
+class Book:
+    """The facts dict the templates fill from, with the typed registry behind every value in it."""
+
+    def __init__(self, as_of: str, org: str):
+        self.reg, self.facts, self.alias, self.as_of, self.org = Registry(), {}, {}, as_of, org
+
+    def _set(self, path: str, shown) -> None:
+        node = self.facts
+        *head, last = path.split(".")
+        for k in head:
+            node = node.setdefault(k, {})
+        node[last] = shown
+
+    def put(self, path: str, shown, *, raw=None, fid: str | None = None, kind: str, metric: str, scope: str,
+            source: str, as_of: str | None = None, name: str | None = None, frm: str | None = None) -> None:
+        fid = fid or path
+        if fid not in self.reg:
+            period = {"as_of": as_of or self.as_of, **({"from": frm} if frm else {})}
+            self.reg.register(id=fid, value=shown if raw is None else raw, subject_kind=kind,
+                              subject_name=name or self.org, metric=metric, scope=scope, period=period, source=source)
+        self.alias[path] = fid
+        self._set(path, shown)
+
+    def word(self, path: str, shown) -> None:
+        """Grammar the templates need (plural words, pronouns): never a fact, so it can't carry a digit."""
+        if any(c.isdigit() for c in str(shown)) and not isinstance(shown, Said):
+            raise ValueError(f"a word with a digit must be a fact: {path}={shown!r}")
+        self.alias.pop(path, None)
+        self._set(path, shown)
+
+    def get(self, path: str):
+        node = self.facts
+        for k in path.split("."):
+            node = node[k]
+        return node
+
+    def say(self, text: str, extra=()) -> Said:
+        out, used = fill(text, self.facts)
+        cites = list(extra)
+        for p in used:
+            v = self.get(p)
+            if isinstance(v, Said):
+                cites += v.cites
+            if p in self.alias:
+                cites.append(self.alias[p])
+        return said(out, cites)
+
+
+def _claims(xs, kind: str, scope: str | None = None) -> list:
+    about = {"kind": kind, **({"scope": scope} if scope else {})}
+    return [claim_check.Claim(str(x), about, list(getattr(x, "cites", ()))) for x in xs if x]
+
+
+_REQUIRED = None
+
+
+def required_parts() -> set:
+    global _REQUIRED
+    if _REQUIRED is None:
+        c = checks.load(checks.CHECKS / CONTRACT / "check.yml")
+        _REQUIRED = {p["name"] for p in c["card_parts"] if p.get("required")}
+    return _REQUIRED
+
+
+def checked_card(audience: str, as_of: str, parts: list[tuple], reg: Registry):
+    """Run the claim check over named parts [(name, [claims])]; drop failing parts; fail on a required one."""
+    req = required_parts()
+    card = claim_check.Card(CONTRACT, audience, as_of, [claim_check.Part(n, c, n in req) for n, c in parts if c])
+    out = claim_check.check(card, reg)
+    if out.failed:
+        raise CardFailed(f"{CONTRACT} {audience}: required part dropped: {out.dropped}")
+    kept = {p.name: [c.text for c in p.claims] for p in out.kept}
+    return card, out, kept
+
+
 def evaluate(fx: dict) -> Result:
     c = classify(fx)
     loads, last, refused, now = c["loads"], c["last"], c["refused"], c["now"]
     T = lambda name: template(CONTRACT, name)  # noqa: E731
+    as_of = fx["as_of"]
+    org = (fx.get("header") or {}).get("org", "")
+    now_as_of = fx.get("customers_now_as_of") or as_of
+    now_readable = now_as_of[:10] <= as_of[:10]  # Kylor 2026-11-04: a fact newer than the card's as-of is never quoted
     msgs = list(fx.get("latest_refused") or [])
     names = fx.get("customers") or {}
     source, schedule = fx.get("source") or "", fx.get("schedule") or ""
     feed = bool(source)
     upd, upds = ("update", "updates") if feed else ("file", "files")
 
-    # Per refused line: its customer (if named) and its problems in plain words.
     per: list[tuple[str, list[tuple[str, str]]]] = []
     for m in msgs:
-        cust = _CUST.search(m)
-        per.append((cust.group(1) if cust else "", kinds_of(m)))
+        cm = _CUST.search(m)
+        per.append((cm.group(1) if cm else "", kinds_of(m)))
     numbered = bool(msgs) and len(msgs) == refused and all(n for n, _k in per)
     lost = len({n for n, _k in per}) if numbered else refused
     share = lost / (lost + now) if lost else 0.0
@@ -177,158 +284,303 @@ def evaluate(fx: dict) -> Result:
     extras = [k for k in count if k != main]
     one = lost == 1 and numbered
 
+    b = Book(as_of, org)
+    frm = loads[0][0] if loads else None
+    L = dict(kind="load", source="import_log", frm=frm)
+    b.put("code.name_limit", NAME_LIMIT, kind="customer", metric="max_length", scope="validation", source="server_code",
+          as_of=as_of, name="Customer")
+    b.put("code.country_letters", COUNTRY_LETTERS, kind="customer", metric="code_length", scope="validation",
+          source="server_code", as_of=as_of, name="Customer")
+    b.put("commit", COMMIT, kind="org", metric="code", scope="server", source="server_code", name="supercat_server")
+    b.put("window", WINDOW_DAYS, metric="window_days", scope="read", **{**L, "frm": None})
+    b.put("loads", len(loads), metric="total", scope="all", **L)
+    b.put("accepted", len(c["accepted"]), metric="count", scope="accepted", **L)
+    b.put("whole", len(c["whole"]), metric="count", scope="refused_whole", **L)
+    b.word("load_noun", plural(len(loads), "load", "loads"))
+    b.word("were", plural(len(c["whole"]), "was", "were"))
+    if loads:
+        b.put("first", _m(loads[0][0]), raw=loads[0][0], fid="first_at", metric="loaded_at", scope="first", **L)
+        b.put("first_day", _day(loads[0][0]), raw=loads[0][0], fid="first_at", metric="loaded_at", scope="first", **L)
+        b.put("last", _m(loads[-1][0]), raw=loads[-1][0], fid="last_at", metric="loaded_at", scope="last", **L)
+        b.put("last_day", _day_y(loads[-1][0]), raw=loads[-1][0], fid="last_at", metric="loaded_at", scope="last", **L)
+    if last:
+        for path, shown in (("last_ok", _m(last[0])), ("last_ok_day", _day(last[0])), ("file_day", _day(last[0]))):
+            b.put(path, shown, raw=last[0], fid="last_ok_at", metric="loaded_at", scope="accepted_latest", **L)
+    b.put("refused_rows", f"{refused:,}", raw=refused, metric="refused_lines", scope="refused", **L)
+    b.word("rows", plural(refused, "row", "rows"))
+    # Lines become customers only from lines that name them (Kylor 2026-11-04; F53: 508 lines = 363 customers).
+    b.put("lost", f"{lost:,}", raw=lost, metric="count" if numbered else "refused_lines", scope="refused",
+          kind="customer" if numbered else "load", source="import_log", frm=frm)
+    b.word("custs", plural(lost, "customer", "customers"))
+    now_src = fx.get("customers_now_source") or "live_table"
+    b.put("now", f"{now:,}", raw=now, kind="customer", metric="count", scope="loaded", source=now_src, as_of=now_as_of)
+    sent_as_of = max(now_as_of, as_of)
+    # 'sent' and 'share' are built from 'lost', so they count customers only when the lines name them.
+    unit = dict(kind="customer") if numbered or not refused else dict(kind="load")
+    b.put("sent", f"{lost + now:,}", raw=lost + now, metric="count" if numbered or not refused else "refused_lines",
+          scope="sent", source=now_src, as_of=sent_as_of, **unit)
+    b.put("share", f"{round(100 * share)}", raw=share, metric="share", scope="refused", source="import_log",
+          as_of=sent_as_of, **unit)
+    b.word("share_words", b.say(T("share_pct") if share >= 0.005 or share == 0 else T("share_small")))
+    if source:
+        b.put("source", source, kind="feed", metric="system", scope="feed", source="ticket", name="Customers")
+    if schedule:
+        b.put("schedule", schedule, kind="feed", metric="schedule", scope="feed", source="ticket", name="Customers")
+    b.put("case", fx.get("case", "none named"), kind="org", metric="code", scope="case", source="ticket")
+    b.word("upd", upd)
+    first_num = per[0][0] if per else ""
+    label = names.get(first_num) or (f"Customer #{first_num}" if first_num else "A customer")
+    if first_num:
+        b.put("cust.number", first_num, kind="customer", metric="code", scope="refused", source="import_log",
+              name=first_num)
+        b.put("cust.name", names.get(first_num, ""), kind="customer", metric="name", scope="refused",
+              source="live_table", name=first_num)
+        b.put("cust.label", label, raw=f"#{first_num}" if not names.get(first_num) else label, kind="customer",
+              metric="code" if not names.get(first_num) else "name", scope="refused", source="import_log", name=first_num)
+    else:
+        b.word("cust", {"label": label, "number": "", "name": ""})
+    for k, v in (("them", "it" if one else "them"), ("it_they", "it" if one else "they"), ("is_are", "is" if one else "are")):
+        b.word(k, v)
+    b.word("it_label", b.get("cust.label") if one else "each of them")
+    b.word("whole_part", said(" " + b.say(T("whole_part")), b.say(T("whole_part")).cites) if c["whole"] else "")
+    b.word("upd_label", f"update from {source}" if feed else "customers file")
+    same_day = bool(loads) and loads[0][0][:10] == loads[-1][0][:10]
+    b.word("between", b.say(T("between_one") if same_day else T("between")))
+    F = lambda name, extra=(): b.say(T(name), extra)  # noqa: E731
+
     def why(kind, value, key="why"):
         table = T(key)
-        return fill(table.get(kind, table["other"]), {"value": value})[0]
+        if value:
+            b.put("value", value, kind="customer", metric="code", scope="refused", source="import_log", name="value")
+        return b.say(table.get(kind, table["other"]), STATIC.get(kind, []))
 
-    first_num = per[0][0] if per else ""
-    cust = {"number": first_num, "name": names.get(first_num, ""),
-            "label": names.get(first_num) or (f"Customer #{first_num}" if first_num else "A customer")}
-    facts: dict = {
-        "window": WINDOW_DAYS, "loads": len(loads), "accepted": len(c["accepted"]), "whole": len(c["whole"]),
-        "were": plural(len(c["whole"]), "was", "were"),
-        "first": _m(loads[0][0]) if loads else "", "last": _m(loads[-1][0]) if loads else "",
-        "first_day": _day(loads[0][0]) if loads else "", "last_day": _day_y(loads[-1][0]) if loads else "",
-        "now": f"{now:,}", "lost": f"{lost:,}", "sent": f"{lost + now:,}", "refused_rows": f"{refused:,}",
-        "rows": plural(refused, "row", "rows"), "custs": plural(lost, "customer", "customers"),
-        "last_ok": _m(last[0]) if last else "", "last_ok_day": _day(last[0]) if last else "",
-        "file_day": _day(last[0]) if last else "", "case": fx.get("case", "none named"),
-        "share": f"{round(100 * share)}", "source": source, "schedule": schedule, "upd": upd, "cust": cust,
-        "them": "it" if one else "them", "it_label": cust["label"] if one else "each of them",
-        "it_they": "it" if one else "they", "is_are": "is" if one else "are"}
-    facts["whole_part"] = " " + fill(T("whole_part"), facts)[0] if c["whole"] else ""
-    facts["upd_label"] = f"update from {source}" if feed else "customers file"
-    same_day = bool(loads) and loads[0][0][:10] == loads[-1][0][:10]
-    facts["between"] = fill(T("between_one") if same_day else T("between"), facts)[0]
-    F = lambda name: fill(T(name), facts)[0]  # noqa: E731
     base = [f"customers loads {len(loads)}; accepted {len(c['accepted'])}; turned away whole {len(c['whole'])}; "
             f"rows skipped in the latest accepted load {refused} ({lost} {'customers' if numbered or not refused else 'rows'}); "
-            f"customers now {now}; share {share:.3f}; held {c['held']:.1f} h"]
+            f"customers now {now} (read {now_as_of[:10]}); share {share:.3f}; held {c['held']:.1f} h"]
 
-    def note(extra: list[str]) -> str:
-        lines = [T("note_mechanism"), F("note_loads")]
-        for r in c["runs"]:
-            facts["run"] = {"start": _m(r["start"]), "end": _m(r["end"]), "n": r["loads"], "max": r["max"],
-                            "loads": plural(r["loads"], "load", "loads"),
-                            "loaded": _m(r["loaded_at"]) if r.get("loaded_at") else "not yet"}
-            lines.append(F("note_run"))
+    def note(extra: list) -> tuple[str, object]:
+        parts = [("mechanism", _claims([F("note_mechanism")], "load")),
+                 ("loads", _claims([F("note_loads")], "load"))]
+        if last:
+            b.word("share_part", b.say(T("share_part")) if now_readable else "")
+            lp = b.say(T("lost_part")) if numbered and refused else ""
+            b.word("lost_part", said(" " + lp, lp.cites) if lp else "")
+            parts.append(("latest", _claims([F("note_latest")], "customer")))
+        now_line = (F("note_now_unread") if not now_readable else
+                    F("note_now_inferred") if fx.get("customers_now_source") == "server_code" else F("note_now"))
+        parts.append(("now", _claims([now_line], "customer", "loaded")))
+        for i, r in enumerate(c["runs"], 1):
+            for path, raw in (("run.start", r["start"]), ("run.end", r["end"])):
+                b.put(path, _m(raw), raw=raw, fid=f"run{i}.{path[4:]}", metric="loaded_at", scope=f"run{i}", **L)
+            b.put("run.n", r["loads"], fid=f"run{i}.n", metric="count", scope=f"run{i}", **L)
+            b.put("run.max", r["max"], fid=f"run{i}.max", metric="refused_lines", scope=f"run{i}", **L)
+            b.word("run.loads", plural(r["loads"], "load", "loads"))
+            if r.get("loaded_at"):
+                b.put("run.loaded", _m(r["loaded_at"]), raw=r["loaded_at"], fid=f"run{i}.loaded", metric="loaded_at",
+                      scope=f"run{i}", **L)
+            else:
+                b.word("run.loaded", "not yet")
+            parts.append((f"run{i}", _claims([F("note_run")], "load")))
         if c["whole"]:
-            facts["whole_dates"] = ", ".join(_m(x[0]) for x in c["whole"][-6:])
-            lines.append(F("note_whole"))
+            ws = c["whole"][-6:]
+            b.put("whole_dates", ", ".join(_m(x[0]) for x in ws), raw=", ".join(x[0] for x in ws), metric="loaded_at_list",
+                  scope="refused_whole", **L)
+            parts.append(("whole", _claims([F("note_whole")], "load")))
         if fx.get("price_levels"):
-            lines.append(fill(T("note_price_levels"), {"levels": ", ".join(k for k, _n in fx["price_levels"])})[0])
-        lines += extra + [F("note_case"), T("note_not_checked")]
-        return internal_note(CONTRACT, lines)
+            for code, nm in fx["price_levels"]:
+                b.put(f"level.{code}", code, kind="customer", metric="code", scope="price_level", source="live_table",
+                      name=code)
+            levels = said(", ".join(k for k, _n in fx["price_levels"]), [f"level.{k}" for k, _n in fx["price_levels"]])
+            b.word("levels", levels)
+            parts.append(("price_levels", _claims([F("note_price_levels")], "customer")))
+        parts += [(f"extra{i}", _claims([x], "customer")) for i, x in enumerate(extra, 1)]
+        parts += [("case", _claims([F("note_case")], "org")), ("not_checked", _claims([said(T("note_not_checked"), [])], "org"))]
+        card, out, kept = checked_card("internal", as_of, parts, b.reg)
+        lines = [t for n, _c in parts if n in kept for t in [" ".join(kept[n])]]
+        return internal_note(CONTRACT, lines), (card, out)
+
+    def result(outcome, n_eval, answer_parts, kind, layout, audience, extra):
+        card, out, kept = checked_card("client", as_of, answer_parts, b.reg)
+        g = lambda n: kept.get(n, [])  # noqa: E731
+        head = g("headline")[0].split("] ", 1)[1].rstrip(".")
+        if layout == "card3":
+            answer = card3(kind, head, g("line")[0], (g("question") or [""])[0], found_title=T("found_title"),
+                           found=g("found"), self_serve=g("self_serve"), we_do=g("we_do") or None,
+                           tail=g("tail") or None, checked=g("checked")[0].split(": ", 1)[1])
+        else:
+            answer = card2(kind, head, happened=g("happened"), found=g("found") or None,
+                           checked=g("checked")[0].split(": ", 1)[1])
+        hits = check_banned(answer, CONTRACT)
+        if hits:
+            raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
+        note_text, (ncard, nout) = note(extra)
+        res = Result(RULE_ID, VERSION, outcome, n_eval, len(loads), answer, base, [], note_text, audience)
+        res.cards = {"card": (card, b.reg), "note": (ncard, b.reg)}
+        res.claims = {"card": out.record(), "note": nout.record()}
+        return res
+
+    status = lambda kind: f"[{template('status', kind)}] "  # noqa: E731
+    checked_line = lambda: F("checked_feed") if feed else F("checked_file")  # noqa: E731
 
     if not loads:
-        answer = card2("not_checked", F("s_head_no_loads"), happened=[T("s_no_loads")], checked=F("checked_none"))
-        return Result(RULE_ID, VERSION, NOT_CHECKED, 0, 0, answer, base, [], note([]), "support")
-    checked = F("checked_feed") if feed else F("checked_file")
-    if last is None:
-        answer = card2("nothing", F("s_head_all_whole"), happened=[F("s_all_whole")], checked=checked)
-        return Result(RULE_ID, VERSION, NOTHING, len(loads), len(loads), answer, base, [], note([T("note_a2")]), "support")
+        parts = [("headline", _claims([said(status("not_checked") + F("s_head_no_loads") + ".", F("s_head_no_loads").cites)], "load")),
+                 ("happened", _claims([said(T("s_no_loads"), [])], "load")),
+                 ("checked", _claims([said("What we checked: " + F("checked_none"), F("checked_none").cites)], "load"))]
+        return result(NOT_CHECKED, 0, parts, "not_checked", "card2", "support", [])
 
-    # The list of customers on the card: named customers with their problem; the whole file in one line otherwise.
-    def rows_for(kinds: list, cap: int = SHOW_CUSTOMERS) -> list[str]:
+    def head_part(kind, text):
+        return ("headline", _claims([said(status(kind) + text + ".", text.cites)], "customer"))
+
+    def checked_part():
+        x = checked_line()
+        return ("checked", _claims([said("What we checked: " + x, x.cites)], "load"))
+
+    if last is None:
+        parts = [head_part("nothing", F("s_head_all_whole")), ("happened", _claims([F("s_all_whole") if now_readable else said(T("s_all_whole_unread"), [])], "customer")),
+                 checked_part()]
+        return result(NOTHING, len(loads), parts, "nothing", "card2", "support", [said(T("note_a2"), [])])
+
+    def rows_for(kinds: list, cap: int = SHOW_CUSTOMERS) -> list:
         out = []
         for k in kinds:
             ns = [n for n, ks in per if k in ks and n]
-            if not ns:
-                facts["n"], facts["why"] = len(count[k]), why(*k)
-                out.append(F("row_all"))
+            if not ns or (len(list(dict.fromkeys(ns))) > cap and k == main):
+                n_ = len(count[k]) if not ns else len(list(dict.fromkeys(ns)))
+                named = bool(ns)
+                b.put("n", n_, fid=f"n.{k[0]}", kind="customer" if named else "load",
+                      metric="count" if named else "refused_lines", scope="refused", source="import_log", frm=frm)
+                b.word("why", why(*k))
+                out.append(F("row_all") if named else F("row_all_rows"))
                 continue
             seen = list(dict.fromkeys(ns))
-            if len(seen) > cap and k == main:
-                facts["n"], facts["why"] = len(seen), why(*k)
-                out.append(F("row_all"))
-                continue
             for n in seen[:cap]:
-                facts["row"] = {"number": n, "name": names.get(n, ""), "why": why(*k)}
+                b.put("row.number", n, fid=f"row.{n}.number", kind="customer", metric="code", scope="refused",
+                      source="import_log", name=n)
+                if names.get(n):
+                    b.put("row.name", names[n], fid=f"row.{n}.name", kind="customer", metric="name", scope="refused",
+                          source="live_table", name=n)
+                else:
+                    b.word("row.name", "")
+                b.word("row.why", why(*k))
                 out.append(F("row") if names.get(n) else F("row_unnamed"))
             if len(seen) > cap:
-                facts["more"] = {"n": len(seen) - cap}
+                b.put("more.n", len(seen) - cap, fid=f"more.{k[0]}", kind="customer", metric="count", scope="refused",
+                      source="import_log", frm=frm)
                 out.append(F("more_rows"))
         return out
 
     kind, value = main
     if refused and (share >= WIPE_SHARE or c["held"] >= PERSIST_HOURS):
-        facts["why"], facts["why_all"] = why(kind, value), why(kind, value, "why_all")
+        b.word("why", why(kind, value))
+        b.word("why_all", why(kind, value, "why_all"))
         if share >= WIPE_SHARE:
-            head = F("head_none") if now == 0 else F("head_most")
-            line = fill(T("line_wipe") if now == 0 else T("line_most"), facts)[0]
+            if now == 0:
+                head = F("head_none") if numbered else F("head_none_rows")
+                line = F("line_wipe")
+            else:
+                head = F("head_most") if numbered else F("head_most_rows")
+                line = F("line_most") if numbered else F("line_most_rows")
         else:
-            facts["since_day"] = _day(c["current"]["start"])
-            head = F("head_one") if one else F("head_some")
-            line = fill(T("line_feed") if feed else T("line_file"), facts)[0]
+            start_at = c["current"]["start"]
+            b.put("since_day", _day(start_at), raw=start_at, fid="run.current.start", metric="first_refused_at", scope="refused", **L)
+            head = b.say(T("head_one")) if one else F("head_some")
+            line = F("line_feed") if feed else F("line_file")
         q, step_t, wd = T("q"), T("steps"), T("we_do")
-        facts["value"] = value
         if feed:
-            question = fill(q["feed"], facts)[0]
-            facts["fix"] = T("fix").get(kind, T("fix")["other"])
-            steps = [fill(x, facts)[0] for x in step_t["feed"]]
+            question = b.say(q["feed"])
+            b.word("fix", said(T("fix").get(kind, T("fix")["other"]), STATIC.get(kind, [])))
+            steps = [b.say(x) for x in step_t["feed"]]
             if not one:
-                steps.insert(2, step_t["feed_many"])
-            we_do, tail = None, [F("cant_do"), F("fine_feed")]
+                steps.insert(2, said(step_t["feed_many"], []))
+            we_do = None
+            tail = [F("cant_do"), F("fine_feed") if now_readable else said(T("fine_feed_unread"), [])]
         else:
             short = [k for k in extras if k[0] == "shortname_long"]
+            n_short = len({n for n, ks in per if short and short[0] in ks})
+            if short:
+                b.put("n", n_short, fid="n.short", kind="customer", metric="count", scope="refused", source="import_log", frm=frm)
             if kind == "country":
-                steps = [fill(x, facts)[0] for x in step_t["country"]]
+                steps = [b.say(x) for x in step_t["country"]]
                 if short:
-                    steps.append(fill(step_t["shortname"], {"n": len({n for n, ks in per if short[0] in ks})})[0])
-                facts["also"] = " " + fill(wd["also_short"], {"n": len({n for n, ks in per if short[0] in ks})})[0] if short else ""
-                question, we_do = fill(q["country"], facts)[0], [fill(wd["country"], facts)[0]]
+                    steps.append(b.say(step_t["shortname"], STATIC["steps.shortname"]))
+                b.word("also", said(" " + b.say(wd["also_short"], STATIC["we_do.also_short"]),
+                                    b.say(wd["also_short"], STATIC["we_do.also_short"]).cites) if short else "")
+                question, we_do = b.say(q["country"]), [b.say(wd["country"])]
             elif kind == "price_code":
-                levels = ", ".join(f'{k} ({n})' for k, n in fx.get("price_levels") or []) or "see Products → Price Levels"
-                facts["levels"] = levels
-                steps = [fill(x, facts)[0] for x in step_t["price_code"]]
-                question, we_do = fill(q["price_code"], facts)[0], [fill(wd["price_code"], facts)[0]]
+                lv = fx.get("price_levels") or []
+                for code, nm in lv:
+                    b.put(f"level.{code}", code, kind="customer", metric="code", scope="price_level", source="live_table", name=code)
+                    b.put(f"levelname.{code}", nm, kind="customer", metric="code", scope="price_level", source="live_table", name=code)
+                b.word("levels", said(", ".join(f"{k} ({n})" for k, n in lv) or "see Products → Price Levels",
+                                      [x for k, _n in lv for x in (f"level.{k}", f"levelname.{k}")]))
+                steps = [b.say(x) for x in step_t["price_code"]]
+                question, we_do = b.say(q["price_code"]), [b.say(wd["price_code"])]
             else:
-                steps = list(step_t["file"])
-                question, we_do = fill(q["file"], facts)[0], [fill(wd["file"], facts)[0]]
-            steps += [step_t["upload"], step_t["check"]]
+                steps = [said(x, []) for x in step_t["file"]]
+                question, we_do = b.say(q["file"]), [b.say(wd["file"])]
+            steps += [said(step_t["upload"], []), said(step_t["check"], [])]
             tail = None
         found = rows_for([main] + extras)
-        answer = card3("alert", head, line, question, found_title=T("found_title"), found=found, self_serve=steps,
-                       we_do=we_do, tail=tail, checked=checked)
-        outcome, audience = ALERT, "client"
-        extra = [F("note_wipe")] if share >= WIPE_SHARE else [fill(T("note_held"), {"since": _m(c["current"]["start"])})[0]]
-    elif refused:
-        r = c["current"]
-        facts.update(from_day=_day(r["start"]) if r else facts["file_day"], since_day=_day(r["start"]) if r else facts["file_day"],
-                     run_n=f'{r["loads"]} {plural(r["loads"], upd, upds)}' if r else f"1 {upd}",
-                     deadline=_day((_t(r["start"] if r else last[0]) + timedelta(hours=PERSIST_HOURS)).isoformat()))
-        answer = card2("not_checked", F("s_head_fresh") if one else F("s_head_fresh_many"), happened=[F("s_fresh")],
-                       found=rows_for([main] + extras),
-                       checked=checked)
-        outcome, audience = NOT_CHECKED, "support"
-        extra = [fill(T("note_fresh"), {"since": _m(r["start"] if r else last[0])})[0]]
-    else:
-        happened = [F("s_clean")]
-        for r in c["runs"]:
-            many = r["max"] > 1
-            facts["run"] = {"n": r["loads"], "upds": plural(r["loads"], upd, upds), "start_day": _day(r["start"]),
-                            "end_day": _day(r["end"]), "max": r["max"], "custs": plural(r["max"], "customer", "customers"),
-                            "loaded_day": _day(r["loaded_at"]) if r.get("loaded_at") else "",
-                            "they": "they" if many else "it", "they_have": "they have" if many else "it has",
-                            "are": "are" if many else "is"}
-            if r.get("loaded_at"):
-                mins = round((_t(r["loaded_at"]) - _t(r["end"])).total_seconds() / 60)
-                facts["run"]["gap"] = f"{mins} {plural(mins, 'minute', 'minutes')}" if mins < 120 else f"{round(mins / 60)} hours"
-                after = T("s_after_next") if r["loads"] == 1 else T("s_after_loaded")
-            else:
-                after = T("s_after_open")
-            facts["run"]["after"] = fill(after, facts)[0]
-            happened.append(F("s_past_run_one") if r["loads"] == 1 else F("s_past_run"))
-        if c["whole_after"]:
-            cols = fx.get("whole_missing") or []
-            facts["whole_day"] = _day(c["whole_after"][-1][0])
-            facts["cols"], facts["col_noun"] = (_list(cols), plural(len(cols), "column", "columns")) if cols else ("", "")
-            happened.append(F("s_whole_after") if cols else F("s_whole_after_nocols"))
-        answer = card2("nothing", F("s_head_clean"), happened=happened, checked=checked)
-        outcome, audience, extra = NOTHING, "support", []
+        parts = [head_part("alert", head), ("line", _claims([line], "customer")),
+                 ("question", _claims([question], "customer")), ("found", _claims(found, "customer")),
+                 ("self_serve", _claims(steps, "customer")), ("we_do", _claims(we_do or [], "customer")),
+                 ("tail", _claims(tail or [], "customer")), checked_part()]
+        if share >= WIPE_SHARE:
+            extra = [F("note_wipe")]
+        else:
+            b.put("since", _m(c["current"]["start"]), raw=c["current"]["start"], fid="run.current.start",
+                  metric="first_refused_at", scope="refused", **L)
+            extra = [F("note_held")]
+        return result(ALERT, len(c["accepted"]), parts, "alert", "card3", "client", extra)
 
-    hits = check_banned(answer, CONTRACT)
-    if hits:
-        raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
-    n_eval = len(c["accepted"]) if outcome != NOT_CHECKED else 0
-    return Result(RULE_ID, VERSION, outcome, n_eval, len(loads), answer, base, [], note(extra), audience)
+    if refused:
+        r = c["current"]
+        start_at = r["start"] if r else last[0]
+        b.put("from_day", _day(start_at), raw=start_at, fid="run.current.start", metric="first_refused_at", scope="refused", **L)
+        b.put("since_day", _day(start_at), raw=start_at, fid="run.current.start", metric="first_refused_at", scope="refused", **L)
+        b.put("run_n.n", r["loads"] if r else 1, fid="run.current.n", metric="count", scope="refused", **L)
+        b.word("run_n", said(f'{r["loads"] if r else 1} {plural(r["loads"] if r else 1, upd, upds)}', ["run.current.n"]))
+        due = (_t(start_at) + timedelta(hours=PERSIST_HOURS)).isoformat()
+        b.put("deadline", _day(due), raw=due, fid="card_due_at", metric="card_due_at", scope="refused", **L)
+        parts = [head_part("not_checked", F("s_head_fresh") if one else F("s_head_fresh_many")),
+                 ("happened", _claims([F("s_fresh")], "customer")), ("found", _claims(rows_for([main] + extras), "customer")),
+                 checked_part()]
+        b.put("since", _m(start_at), raw=start_at, fid="run.current.start", metric="first_refused_at", scope="refused", **L)
+        return result(NOT_CHECKED, 0, parts, "not_checked", "card2", "support", [F("note_fresh")])
+
+    happened = [F("s_clean") if now_readable else F("s_clean_unread")]
+    for i, r in enumerate(c["runs"], 1):
+        many = r["max"] > 1
+        for path, raw in (("run.start_day", r["start"]), ("run.end_day", r["end"])):
+            b.put(path, _day(raw), raw=raw, fid=f"run{i}.{'start' if 'start' in path else 'end'}", metric="loaded_at",
+                  scope=f"run{i}", **L)
+        b.put("run.n", r["loads"], fid=f"run{i}.n", metric="count", scope=f"run{i}", **L)
+        b.put("run.max", r["max"], fid=f"run{i}.max", metric="refused_lines", scope=f"run{i}", **L)
+        b.word("run.upds", plural(r["loads"], upd, upds))
+        b.word("run.rows", plural(r["max"], "customer row", "customer rows"))
+        for k, v in (("they", "they" if many else "it"), ("they_have", "they have" if many else "it has"),
+                     ("are", "are" if many else "is")):
+            b.word(f"run.{k}", v)
+        if r.get("loaded_at"):
+            b.put("run.loaded_day", _day(r["loaded_at"]), raw=r["loaded_at"], fid=f"run{i}.loaded", metric="loaded_at",
+                  scope=f"run{i}", **L)
+            mins = round((_t(r["loaded_at"]) - _t(r["end"])).total_seconds() / 60)
+            gap = f"{mins} {plural(mins, 'minute', 'minutes')}" if mins < 120 else f"{round(mins / 60)} hours"
+            b.put("run.gap", gap, raw=mins if mins < 120 else round(mins / 60), fid=f"run{i}.gap",
+                  metric="gap_minutes" if mins < 120 else "gap_hours", scope=f"run{i}", **L)
+            after = T("s_after_next") if r["loads"] == 1 else T("s_after_loaded")
+        else:
+            after = T("s_after_open")
+        b.word("run.after", b.say(after))
+        happened.append(F("s_past_run_one") if r["loads"] == 1 else F("s_past_run"))
+    if c["whole_after"]:
+        cols = fx.get("whole_missing") or []
+        whole_at = c["whole_after"][-1][0]
+        b.put("whole_day", _day(whole_at), raw=whole_at, fid="whole_after_at", metric="loaded_at", scope="refused_whole", **L)
+        if cols:
+            b.put("cols", _list(cols), kind="load", metric="code", scope="refused_whole", source="import_log")
+        b.word("col_noun", plural(len(cols), "column", "columns") if cols else "")
+        happened.append(F("s_whole_after") if cols else F("s_whole_after_nocols"))
+    parts = [head_part("nothing", F("s_head_clean")), ("happened", _claims(happened, "customer")), checked_part()]
+    return result(NOTHING, len(c["accepted"]), parts, "nothing", "card2", "support", [])
+

@@ -97,7 +97,9 @@ UNIT_WORDS = {
     "products": {"item"}, "picture": {"item"}, "pictures": {"item"},
     "percent": {"share"},
 }
-CONTEXT_KINDS = ("org", "feed")  # Felix's CONTEXT_KINDS role: context a claim may cite whatever it is about
+# Felix's CONTEXT_KINDS role: context a claim may cite whatever it is about. Loads are context too ("Customer A was
+# left out of the last 2 updates"); a load count with the wrong unit word is still caught by the unit check.
+CONTEXT_KINDS = ("org", "feed", "load")
 
 
 def value_forms(fact: Fact) -> set[str]:
@@ -129,12 +131,13 @@ def numbers_in(text: str) -> list[tuple[str, int, int]]:
 
 def unit_words(text: str, end: int) -> list[str]:
     """The run of unit words right after a number: '259 customer updates' -> ['customer', 'updates']."""
-    out = []
-    for w in re.findall(r"[A-Za-z]+", text[end:end + 60]):
-        if w.lower() not in UNIT_WORDS:
-            break
-        out.append(w.lower())
-    return out
+    out, pos = [], end
+    while True:  # consecutive words separated by spaces only: punctuation or a number ends the run
+        m = re.match(r"[ \t]+([A-Za-z]+)\b", text[pos:])
+        if not m or m.group(1).lower() not in UNIT_WORDS:
+            return out
+        out.append(m.group(1).lower())
+        pos += m.end()
 
 
 def unit_problem(run: list[str], f: Fact) -> str | None:
@@ -187,19 +190,23 @@ def subject_matches(claim: Claim, reg: Registry, card: Card) -> str | None:
         if f.subject_kind != about["kind"] or (about.get("name") and f.subject_name and
                                                str(f.subject_name) != str(about["name"])):
             return f"subject mismatch for {f.id}: {f.subject_kind} {f.subject_name}, claim is about {about}"
-    for f in nums:  # the unit word after each written number must name the fact's own subject
-        forms = value_forms(f)
-        for tok, _s, e in numbers_in(claim.text):
-            if tok in forms:
-                unit = unit_problem(unit_words(claim.text, e), f)
-                if unit:
-                    return f"unit '{unit}' on {f.id}, a count of {f.metric if f.metric == 'refused_lines' else f.subject_kind}"
-    scopes: dict[str, set] = {}
-    for f in nums:
-        if f.metric != "total" and f.subject_kind not in CONTEXT_KINDS:
-            scopes.setdefault(f.subject_kind, set()).add(f.scope)
-    mixed = {k: sorted(v) for k, v in scopes.items() if len(v) > 1}
-    return f"two scopes of one subject in one claim: {mixed}" if mixed else None
+    for tok, _s, e in numbers_in(claim.text):  # the unit word after a written number must name its fact's subject
+        owners = [f for f in nums if tok in value_forms(f)]
+        run = unit_words(claim.text, e)
+        if owners and run and all(unit_problem(run, f) for f in owners):  # two facts may share a value ("1 row (1 customer)")
+            f = owners[0]
+            return (f"unit '{unit_problem(run, f)}' on {f.id}, a count of "
+                    f"{f.metric if f.metric == 'refused_lines' else f.subject_kind}")
+    if about.get("scope"):  # a claim that names its scope cites only counts of that scope (totals excepted)
+        off = [f.id for f in nums if f.subject_kind == about["kind"] and f.metric != "total" and f.scope != about["scope"]]
+        if off:
+            return f"scope {about['scope']} claim cites {', '.join(off)}"
+    for s in (f for f in nums if f.metric == "share"):  # a share is a share of its own scope: never beside another
+        other = [f.id for f in nums if f.subject_kind == s.subject_kind and f.metric not in ("share", "total")
+                 and f.scope != s.scope]
+        if other:
+            return f"share {s.id} ({s.scope}) beside {', '.join(other)} of another scope"
+    return None
 
 
 def no_bare_numbers(claim: Claim, reg: Registry, card: Card) -> str | None:

@@ -31,6 +31,8 @@ class Result:
     note: str = ""  # card v2: the note for SuperCat support, never shown to the client (common.internal_note)
     audience: str = "client"  # who may see the card: "client", or "support" only (Kylor 2026-11-03: a card reaches the
     # client only when something they expected did not happen and there is a concrete thing to do)
+    cards: dict = field(default_factory=dict)  # foundation (2026-11-04): {"card"|"note": (claim_check.Card, Registry)}
+    claims: dict = field(default_factory=dict)  # the claim check's record per output (dropped parts, failed)
 
     def candidate(self, question: str) -> dict:
         """The runner's conversation candidate: one turn, as a hand answer would be."""

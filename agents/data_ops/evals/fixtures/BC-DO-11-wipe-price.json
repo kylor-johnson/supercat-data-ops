@@ -19,7 +19,8 @@
     "org": "F54",
     "derived": "The real load of 2026-04-27 18:45 alone. Customers at that moment: 0 (Inferred from the code; the first load of the org). The 389 refused lines are one message (read 19).",
     "expected": "ALERT (client, wipe): 389 of 389 customers did not load; price code 'net' is not a price level.",
-    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars."
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars.",
+    "customers_now": "Foundation item 8 (2026-11-04): customers_now_as_of says when the count was true; a count read after the card's as-of is never quoted (claim_check.one_as_of). Inferred from the code at the load (customers_now_source server_code), as the derived note above says."
   },
   "source": "",
   "schedule": "",
@@ -471,5 +472,7 @@
       "warnings": 5,
       "block_chars": null
     }
-  ]
+  ],
+  "customers_now_as_of": "2026-04-27T18:50:00",
+  "customers_now_source": "server_code"
 }

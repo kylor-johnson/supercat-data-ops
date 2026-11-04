@@ -19,7 +19,8 @@
     "org": "F51",
     "derived": "The real loads up to 2026-10-26 12:40; the customer count read on Nov 3 (3,839) stands in for the count at that moment (not read).",
     "expected": "ALERT (client): 1 customer refused on every load since 2026-10-23 22:33 (buyer last name over 25 characters), more than 24 hours.",
-    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars."
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars.",
+    "customers_now": "Foundation item 8 (2026-11-04): customers_now_as_of says when the count was true; a count read after the card's as-of is never quoted (claim_check.one_as_of). Read live on 2026-11-03."
   },
   "source": "Business Central",
   "schedule": "every 2 hours",
@@ -2370,5 +2371,7 @@
       "warnings": 0,
       "block_chars": null
     }
-  ]
+  ],
+  "customers_now_as_of": "2026-11-03",
+  "customers_now_source": "live_table"
 }
