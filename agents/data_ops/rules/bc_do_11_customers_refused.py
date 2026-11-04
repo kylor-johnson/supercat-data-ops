@@ -33,6 +33,7 @@ from __future__ import annotations
 import re
 from datetime import datetime, timedelta
 
+import load_ledger
 from common import ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, fill, internal_note, plural, template
 
 RULE_ID = "CR1"
@@ -48,23 +49,11 @@ SHOW_CUSTOMERS = 8
 # One org per read; bind :org_id. (1) every customers load in the window with its line counts, measured on the full
 # text server-side (never left(): OW1's lesson); (2) the full customers block of the latest load with no fatal line;
 # (3) customers now. The 2026-11-03 reads are kept as run in the private raw/live_2026-11-03/wipe_guard/.
-_BLOCK = ("substr(data, strpos(data, '- - Customers'), coalesce(nullif(strpos(substr(data, strpos(data, '- - Customers') + 1), "
-          "chr(10) || '- - '), 0), length(data) - strpos(data, '- - Customers') + 1))")
-LIVE_SQL_LOADS = f"""
-WITH b AS (SELECT created_at AS at, {_BLOCK} AS blk FROM import_events
-           WHERE organization_id = :org_id AND created_at > now() - interval '{WINDOW_DAYS} days'
-             AND strpos(data, '- - Customers') > 0)
-SELECT at, (length(blk) - length(replace(blk, ':fatal', ''))) / 6 AS fatal,
-       (length(blk) - length(replace(blk, ':error', ''))) / 6 AS error,
-       (length(blk) - length(replace(blk, ':warning', ''))) / 8 AS warning
-FROM b ORDER BY at DESC LIMIT {MAX_LOADS}
-"""
-LIVE_SQL_LATEST = f"""
-SELECT created_at, {_BLOCK} AS blk FROM import_events
-WHERE organization_id = :org_id AND created_at > now() - interval '{WINDOW_DAYS} days'
-  AND strpos(data, '- - Customers') > 0 AND strpos({_BLOCK}, ':fatal') = 0
-ORDER BY created_at DESC LIMIT 1
-"""
+# Foundation item 6 (2026-11-04): the import-log read is the shared load ledger (rules/load_ledger.py, one SQL shape).
+# CR1: load_ledger.sql(org_id, now-WINDOW_DAYS, now) for every load's counts (as_counts(..., "Customers")), and the
+# latest accepted Customers block's text (with_text=True) for the refused lines. MAX_LOADS is the ledger's LIMIT.
+LIVE_SQL_LOADS = load_ledger.LEDGER_SQL
+LIVE_SQL_LATEST = load_ledger.LEDGER_SQL  # with_text=True; parse_block() on the latest Customers row with fatal 0
 LIVE_SQL_COUNT = "SELECT count(*) AS customers_now FROM customers WHERE organization_id = :org_id"
 
 # Refusal messages, in the importer's words, to plain words for the admin. Unknown messages go to support only.
@@ -131,7 +120,7 @@ def runs(loads: list[list]) -> list[dict]:
 
 
 def classify(fx: dict) -> dict:
-    loads = sorted(fx.get("loads") or [])
+    loads = sorted(load_ledger.as_counts(load_ledger.from_fixture(fx), "Customers"))
     as_of = fx["as_of"]
     accepted = [x for x in loads if not x[1]]
     whole = [x for x in loads if x[1]]

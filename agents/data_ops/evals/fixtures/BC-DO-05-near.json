@@ -35,7 +35,8 @@
     "part": "failure",
     "org": "F20",
     "expected": "ALERT (client): 19 pictures uploaded but not showing, each one character off from the name the products file asks for (17 dash for underscore, 1 .png, 1 hidden character); 12 of those products sold in 365 days. Never-uploaded names (_Front) kept off the card, in the note.",
-    "note": "new_item was not read at this org: every product counts as not new."
+    "note": "new_item was not read at this org: every product counts as not new.",
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: every row (PX1 keeps only the count of products loads in its window: load_ledger.summary().loads)."
   },
   "org": {
     "requires_photo": false
@@ -9410,5 +9411,9 @@
     ]
   ],
   "refused_names": [],
-  "loads": {}
+  "ledger_summary": {
+    "feed": "Products",
+    "loads": 0,
+    "days": 0
+  }
 }

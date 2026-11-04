@@ -32,6 +32,7 @@ from __future__ import annotations
 
 import re
 
+import load_ledger
 from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, fill, internal_note, plural,
                     template)
 
@@ -45,7 +46,9 @@ SHOW_ROWS = 25
 # One org per read; bind :org_id. The 2026-11-03 reads, kept as run (private raw/live_2026-11-03/pictures): (1) every
 # product_images file name and every active product's images_json; (2) the Require Photos setting, the item numbers
 # ordered in the last SOLD_DAYS days, new_item and category codes, and the image-related import_events of the last 45
-# days (cut at 30,000 characters per event, so refused names are a floor). A correlated near-name query in SQL timed out
+# days (v0.1 cut each event at 30,000 characters, so refused names were a floor). Foundation item 6 (2026-11-04): the
+# import-log part is now the shared load ledger, uncut: load_ledger.sql(org_id, now-45d, now, with_text=True) on the
+# Products and Images feeds. A correlated near-name query in SQL timed out
 # at 30 s; the matching runs here instead.
 LIVE_SQL_FILES = """
 SELECT 'file' AS kind, NULL AS item, lower(product_image_file_name) AS v, product_image_updated_at::text AS t
@@ -58,11 +61,6 @@ LIMIT 40000
 LIVE_SQL_CONTEXT = f"""
 SELECT 'setting' AS kind, 'requires_photo' AS item, product_synch_requires_photo::text AS v, NULL AS t
 FROM organizations WHERE id = :org_id
-UNION ALL
-SELECT 'ie', created_at::text, left(data, 30000), NULL
-FROM (SELECT created_at, data FROM import_events WHERE organization_id = :org_id
-      AND created_at > now() - interval '45 days' AND (strpos(data, 'mage') > 0 OR strpos(data, 'roduct') > 0)
-      ORDER BY created_at DESC LIMIT 150) x
 UNION ALL
 SELECT 'ordered', NULL, string_agg(DISTINCT e->>'item_number', chr(10)), NULL
 FROM orders o CROSS JOIN json_array_elements(o.order_items::json) e
@@ -144,6 +142,14 @@ def _suffix(name: str) -> str:
     return "_" + stem.rsplit("_", 1)[1] if "_" in stem else "(item number only)"
 
 
+def _px1_loads(fx: dict) -> dict:
+    """The products-load count PX1 states, from the ledger (load_ledger.summary(feed='Products').loads)."""
+    s = fx.get("ledger_summary") or {}
+    if fx.get("ledger"):
+        s = {**load_ledger.summary(load_ledger.from_fixture(fx), "Products"), "days": s.get("days", 0)}
+    return {"products": s.get("loads", 0), "days": s.get("days", 0)} if s else {}
+
+
 def evaluate(fx: dict) -> Result:
     org = fx["org"]
     active = int(fx["active"])
@@ -152,7 +158,7 @@ def evaluate(fx: dict) -> Result:
     near, refused, standing, no_name = c["near"], c["refused"], c["standing"], c["no_name"]
     blank = active - shown
     facts: dict = {"active": f"{active:,}", "shown": f"{shown:,}", "blank": f"{blank:,}", "sold_days": SOLD_DAYS,
-                   "loads": fx.get("loads") or {}}
+                   "loads": _px1_loads(fx)}
     T = lambda name: template(CONTRACT, name)  # noqa: E731
     F = lambda name: fill(T(name), facts)[0]  # noqa: E731
     checked = F("checked")
@@ -250,7 +256,7 @@ def evaluate(fx: dict) -> Result:
         outcome = NOTHING
 
     # The note for support: the trail and what was not checked, every class counted.
-    loads = fx.get("loads") or {}
+    loads = _px1_loads(fx)
     facts["note"] = {"near": len(near), "near_sold": sum(1 for r in near if r["sold"]),
                      "kinds": ", ".join(f"{k} {sum(1 for r in near if r['kind'] == k)}" for k in ("dash", "extension", "space", "hidden")
                                         if any(r["kind"] == k for r in near)) or "none",

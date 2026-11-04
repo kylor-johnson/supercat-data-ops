@@ -18,7 +18,8 @@
     "part": "failure",
     "org": "F53",
     "derived": "The real loads up to 2026-04-18 10:50. Customers at that moment: 0 (Inferred from the code: every accepted load since the first refused every row, and a load keeps only the rows that pass).",
-    "expected": "ALERT (client, wipe): 508 of 508 customers in the last file did not load; country 'USA' needs the 2-letter code; 11 also have a short name over 25 characters."
+    "expected": "ALERT (client, wipe): 508 of 508 customers in the last file did not load; country 'USA' needs the 2-letter code; 11 also have a short name over 25 characters.",
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars."
   },
   "source": "",
   "schedule": "",
@@ -32,32 +33,6 @@
   },
   "case": "F53 onboarding (customers file, April 2026): every row refused, no fatal; the wipe guard (POV item 1)",
   "as_of": "2026-04-18T10:50:00",
-  "loads": [
-    [
-      "2026-04-05T19:45:08",
-      1,
-      0,
-      0
-    ],
-    [
-      "2026-04-05T19:48:09",
-      0,
-      512,
-      4
-    ],
-    [
-      "2026-04-05T20:00:10",
-      0,
-      512,
-      1
-    ],
-    [
-      "2026-04-18T10:48:28",
-      0,
-      508,
-      1
-    ]
-  ],
   "customers_now": 0,
   "latest_refused": [
     "Line 2: error=Validation failed: Billing country USA is not a valid ISO-3166 2-character country code.: Customer # = K0001",
@@ -568,5 +543,43 @@
     "Line 507: error=Validation failed: Billing country USA is not a valid ISO-3166 2-character country code.: Customer # = K0006",
     "Line 508: error=Validation failed: Billing country USA is not a valid ISO-3166 2-character country code.: Customer # = K0142",
     "Line 509: error=Validation failed: Billing country USA is not a valid ISO-3166 2-character country code.: Customer # = K0363"
+  ],
+  "ledger": [
+    {
+      "event_id": "L1",
+      "loaded_at": "2026-04-05T19:45:08",
+      "feed": "Customers",
+      "fatal": 1,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L2",
+      "loaded_at": "2026-04-05T19:48:09",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 512,
+      "warnings": 4,
+      "block_chars": null
+    },
+    {
+      "event_id": "L3",
+      "loaded_at": "2026-04-05T20:00:10",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 512,
+      "warnings": 1,
+      "block_chars": null
+    },
+    {
+      "event_id": "L4",
+      "loaded_at": "2026-04-18T10:48:28",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 508,
+      "warnings": 1,
+      "block_chars": null
+    }
   ]
 }

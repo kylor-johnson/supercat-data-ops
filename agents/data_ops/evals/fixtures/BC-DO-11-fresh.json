@@ -18,7 +18,8 @@
     "part": "counterexample",
     "org": "F51",
     "derived": "The real loads up to 2026-10-24 00:40 (the first two refused loads); Nov 3 count stands in.",
-    "expected": "NOT CHECKED (support only): the refusal began 2 hours before; client card only after 24 hours."
+    "expected": "NOT CHECKED (support only): the refusal began 2 hours before; client card only after 24 hours.",
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars."
   },
   "source": "Business Central",
   "schedule": "every 2 hours",
@@ -33,1384 +34,2071 @@
   ],
   "case": "F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1)",
   "as_of": "2026-10-24T00:40:00",
-  "loads": [
-    [
-      "2026-10-05T00:33:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-05T02:34:45",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-05T04:33:53",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-05T06:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-05T08:34:43",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-05T10:31:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-05T12:32:45",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-05T14:34:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-05T16:31:08",
-      9,
-      0,
-      1
-    ],
-    [
-      "2026-10-05T18:35:44",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-05T20:33:45",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-05T22:32:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-06T00:32:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-06T02:32:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-06T04:35:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-06T06:36:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-06T08:33:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-06T10:34:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-06T12:38:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-06T14:34:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-06T16:37:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-06T18:37:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-06T20:36:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-06T22:35:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-07T00:36:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-07T02:37:44",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-07T04:32:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-07T06:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-07T08:31:44",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-07T10:32:08",
-      9,
-      0,
-      1
-    ],
-    [
-      "2026-10-07T12:34:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-07T14:33:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-07T16:35:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-07T18:33:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-07T20:36:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-07T22:32:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-08T00:32:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-08T02:36:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-08T04:32:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-08T06:32:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-08T08:32:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-08T10:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-08T12:34:44",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-08T14:34:45",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-08T16:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-08T18:33:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-08T20:34:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-08T22:34:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-09T00:33:45",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-09T02:32:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-09T04:33:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-09T06:32:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-09T08:32:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-09T10:32:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-09T12:32:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-09T14:32:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-09T16:34:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-09T18:34:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-09T20:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-09T22:32:54",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-10T00:32:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-10T02:33:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-10T04:35:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-10T06:33:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-10T08:32:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-10T10:32:54",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-10T12:34:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-10T14:32:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-10T16:33:55",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-10T18:34:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-10T20:34:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-10T22:33:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-11T00:33:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-11T02:32:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-11T04:32:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-11T06:34:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-11T08:33:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-11T10:31:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-11T12:31:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-11T14:35:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-11T16:33:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-11T18:35:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-11T20:33:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-11T22:33:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-12T00:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-12T02:36:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-12T04:32:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-12T06:33:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-12T08:32:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-12T10:33:53",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-12T12:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-12T14:32:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-12T16:34:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-12T18:34:08",
-      9,
-      0,
-      1
-    ],
-    [
-      "2026-10-12T20:33:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-12T22:33:53",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-13T00:32:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-13T02:31:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-13T04:35:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-13T06:35:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-13T08:35:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-13T10:33:54",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-13T12:34:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-13T14:37:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-13T16:34:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-13T18:34:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-13T20:36:08",
-      9,
-      0,
-      1
-    ],
-    [
-      "2026-10-13T22:34:53",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-14T00:33:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-14T02:34:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-14T04:34:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-14T06:32:11",
-      9,
-      0,
-      1
-    ],
-    [
-      "2026-10-14T08:34:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-14T10:33:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-14T12:32:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-14T14:34:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-14T16:31:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-14T18:32:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-14T20:34:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-14T22:33:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-15T00:35:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-15T02:32:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-15T04:33:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-15T06:34:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-15T08:32:09",
-      9,
-      0,
-      1
-    ],
-    [
-      "2026-10-15T10:33:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-15T12:33:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-15T14:33:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-15T16:33:53",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-15T18:32:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-15T20:35:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-15T22:34:53",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-16T00:33:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-16T02:36:44",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-16T04:33:45",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-16T06:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-16T08:33:45",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-16T10:31:55",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-16T12:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-16T14:33:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-16T16:32:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-16T18:32:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-16T20:33:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-16T22:33:54",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-17T00:34:45",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-17T02:33:45",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-17T04:32:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-17T06:35:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-17T08:32:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-17T10:34:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-17T12:38:32",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-17T14:33:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-17T16:32:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-17T18:33:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-17T20:38:31",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-17T22:32:44",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-18T00:32:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-18T02:34:45",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-18T04:32:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-18T06:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-18T08:32:45",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-18T10:32:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-18T12:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-18T14:32:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-18T16:32:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-18T18:36:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-18T20:33:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-18T22:33:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-19T00:32:44",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-19T02:33:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-19T04:32:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-19T06:32:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-19T08:32:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-19T10:32:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-19T12:36:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-19T14:33:53",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-19T16:34:55",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-19T18:34:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-19T20:32:54",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-19T22:33:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-20T00:36:08",
-      9,
-      0,
-      1
-    ],
-    [
-      "2026-10-20T02:40:33",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-20T04:38:56",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-20T06:37:56",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-20T08:33:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-20T10:33:53",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-20T12:37:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-20T14:37:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-20T16:34:53",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-20T18:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-20T20:34:47",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-20T22:31:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-21T00:37:55",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-21T02:35:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-21T04:33:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-21T06:35:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-21T08:33:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-21T10:32:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-21T12:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-21T14:34:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-21T16:32:55",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-21T18:31:53",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-21T20:36:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-21T22:32:55",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-22T00:32:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-22T02:38:02",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-22T04:32:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-22T06:33:53",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-22T08:33:46",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-22T10:33:58",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-22T12:33:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-22T14:33:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-22T16:33:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-22T18:36:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-22T20:31:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-22T22:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-23T00:32:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-23T02:34:48",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-23T04:32:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-23T06:33:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-23T08:32:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-23T10:33:52",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-23T12:33:50",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-23T14:33:55",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-23T16:32:51",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-23T18:34:49",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-23T20:33:53",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-23T22:33:53",
-      0,
-      1,
-      0
-    ],
-    [
-      "2026-10-24T00:34:50",
-      0,
-      1,
-      0
-    ]
-  ],
   "customers_now": 3839,
   "latest_refused": [
     "Line 3034: error=Validation failed: Buyer last name is too long (maximum is 25 characters): Customer # = K0001"
+  ],
+  "ledger": [
+    {
+      "event_id": "L1",
+      "loaded_at": "2026-10-05T00:33:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L2",
+      "loaded_at": "2026-10-05T02:34:45",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L3",
+      "loaded_at": "2026-10-05T04:33:53",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L4",
+      "loaded_at": "2026-10-05T06:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L5",
+      "loaded_at": "2026-10-05T08:34:43",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L6",
+      "loaded_at": "2026-10-05T10:31:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L7",
+      "loaded_at": "2026-10-05T12:32:45",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L8",
+      "loaded_at": "2026-10-05T14:34:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L9",
+      "loaded_at": "2026-10-05T16:31:08",
+      "feed": "Customers",
+      "fatal": 9,
+      "refused_lines": 0,
+      "warnings": 1,
+      "block_chars": null
+    },
+    {
+      "event_id": "L10",
+      "loaded_at": "2026-10-05T18:35:44",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L11",
+      "loaded_at": "2026-10-05T20:33:45",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L12",
+      "loaded_at": "2026-10-05T22:32:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L13",
+      "loaded_at": "2026-10-06T00:32:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L14",
+      "loaded_at": "2026-10-06T02:32:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L15",
+      "loaded_at": "2026-10-06T04:35:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L16",
+      "loaded_at": "2026-10-06T06:36:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L17",
+      "loaded_at": "2026-10-06T08:33:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L18",
+      "loaded_at": "2026-10-06T10:34:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L19",
+      "loaded_at": "2026-10-06T12:38:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L20",
+      "loaded_at": "2026-10-06T14:34:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L21",
+      "loaded_at": "2026-10-06T16:37:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L22",
+      "loaded_at": "2026-10-06T18:37:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L23",
+      "loaded_at": "2026-10-06T20:36:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L24",
+      "loaded_at": "2026-10-06T22:35:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L25",
+      "loaded_at": "2026-10-07T00:36:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L26",
+      "loaded_at": "2026-10-07T02:37:44",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L27",
+      "loaded_at": "2026-10-07T04:32:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L28",
+      "loaded_at": "2026-10-07T06:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L29",
+      "loaded_at": "2026-10-07T08:31:44",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L30",
+      "loaded_at": "2026-10-07T10:32:08",
+      "feed": "Customers",
+      "fatal": 9,
+      "refused_lines": 0,
+      "warnings": 1,
+      "block_chars": null
+    },
+    {
+      "event_id": "L31",
+      "loaded_at": "2026-10-07T12:34:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L32",
+      "loaded_at": "2026-10-07T14:33:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L33",
+      "loaded_at": "2026-10-07T16:35:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L34",
+      "loaded_at": "2026-10-07T18:33:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L35",
+      "loaded_at": "2026-10-07T20:36:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L36",
+      "loaded_at": "2026-10-07T22:32:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L37",
+      "loaded_at": "2026-10-08T00:32:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L38",
+      "loaded_at": "2026-10-08T02:36:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L39",
+      "loaded_at": "2026-10-08T04:32:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L40",
+      "loaded_at": "2026-10-08T06:32:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L41",
+      "loaded_at": "2026-10-08T08:32:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L42",
+      "loaded_at": "2026-10-08T10:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L43",
+      "loaded_at": "2026-10-08T12:34:44",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L44",
+      "loaded_at": "2026-10-08T14:34:45",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L45",
+      "loaded_at": "2026-10-08T16:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L46",
+      "loaded_at": "2026-10-08T18:33:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L47",
+      "loaded_at": "2026-10-08T20:34:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L48",
+      "loaded_at": "2026-10-08T22:34:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L49",
+      "loaded_at": "2026-10-09T00:33:45",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L50",
+      "loaded_at": "2026-10-09T02:32:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L51",
+      "loaded_at": "2026-10-09T04:33:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L52",
+      "loaded_at": "2026-10-09T06:32:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L53",
+      "loaded_at": "2026-10-09T08:32:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L54",
+      "loaded_at": "2026-10-09T10:32:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L55",
+      "loaded_at": "2026-10-09T12:32:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L56",
+      "loaded_at": "2026-10-09T14:32:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L57",
+      "loaded_at": "2026-10-09T16:34:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L58",
+      "loaded_at": "2026-10-09T18:34:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L59",
+      "loaded_at": "2026-10-09T20:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L60",
+      "loaded_at": "2026-10-09T22:32:54",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L61",
+      "loaded_at": "2026-10-10T00:32:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L62",
+      "loaded_at": "2026-10-10T02:33:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L63",
+      "loaded_at": "2026-10-10T04:35:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L64",
+      "loaded_at": "2026-10-10T06:33:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L65",
+      "loaded_at": "2026-10-10T08:32:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L66",
+      "loaded_at": "2026-10-10T10:32:54",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L67",
+      "loaded_at": "2026-10-10T12:34:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L68",
+      "loaded_at": "2026-10-10T14:32:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L69",
+      "loaded_at": "2026-10-10T16:33:55",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L70",
+      "loaded_at": "2026-10-10T18:34:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L71",
+      "loaded_at": "2026-10-10T20:34:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L72",
+      "loaded_at": "2026-10-10T22:33:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L73",
+      "loaded_at": "2026-10-11T00:33:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L74",
+      "loaded_at": "2026-10-11T02:32:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L75",
+      "loaded_at": "2026-10-11T04:32:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L76",
+      "loaded_at": "2026-10-11T06:34:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L77",
+      "loaded_at": "2026-10-11T08:33:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L78",
+      "loaded_at": "2026-10-11T10:31:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L79",
+      "loaded_at": "2026-10-11T12:31:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L80",
+      "loaded_at": "2026-10-11T14:35:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L81",
+      "loaded_at": "2026-10-11T16:33:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L82",
+      "loaded_at": "2026-10-11T18:35:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L83",
+      "loaded_at": "2026-10-11T20:33:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L84",
+      "loaded_at": "2026-10-11T22:33:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L85",
+      "loaded_at": "2026-10-12T00:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L86",
+      "loaded_at": "2026-10-12T02:36:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L87",
+      "loaded_at": "2026-10-12T04:32:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L88",
+      "loaded_at": "2026-10-12T06:33:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L89",
+      "loaded_at": "2026-10-12T08:32:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L90",
+      "loaded_at": "2026-10-12T10:33:53",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L91",
+      "loaded_at": "2026-10-12T12:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L92",
+      "loaded_at": "2026-10-12T14:32:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L93",
+      "loaded_at": "2026-10-12T16:34:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L94",
+      "loaded_at": "2026-10-12T18:34:08",
+      "feed": "Customers",
+      "fatal": 9,
+      "refused_lines": 0,
+      "warnings": 1,
+      "block_chars": null
+    },
+    {
+      "event_id": "L95",
+      "loaded_at": "2026-10-12T20:33:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L96",
+      "loaded_at": "2026-10-12T22:33:53",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L97",
+      "loaded_at": "2026-10-13T00:32:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L98",
+      "loaded_at": "2026-10-13T02:31:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L99",
+      "loaded_at": "2026-10-13T04:35:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L100",
+      "loaded_at": "2026-10-13T06:35:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L101",
+      "loaded_at": "2026-10-13T08:35:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L102",
+      "loaded_at": "2026-10-13T10:33:54",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L103",
+      "loaded_at": "2026-10-13T12:34:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L104",
+      "loaded_at": "2026-10-13T14:37:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L105",
+      "loaded_at": "2026-10-13T16:34:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L106",
+      "loaded_at": "2026-10-13T18:34:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L107",
+      "loaded_at": "2026-10-13T20:36:08",
+      "feed": "Customers",
+      "fatal": 9,
+      "refused_lines": 0,
+      "warnings": 1,
+      "block_chars": null
+    },
+    {
+      "event_id": "L108",
+      "loaded_at": "2026-10-13T22:34:53",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L109",
+      "loaded_at": "2026-10-14T00:33:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L110",
+      "loaded_at": "2026-10-14T02:34:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L111",
+      "loaded_at": "2026-10-14T04:34:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L112",
+      "loaded_at": "2026-10-14T06:32:11",
+      "feed": "Customers",
+      "fatal": 9,
+      "refused_lines": 0,
+      "warnings": 1,
+      "block_chars": null
+    },
+    {
+      "event_id": "L113",
+      "loaded_at": "2026-10-14T08:34:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L114",
+      "loaded_at": "2026-10-14T10:33:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L115",
+      "loaded_at": "2026-10-14T12:32:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L116",
+      "loaded_at": "2026-10-14T14:34:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L117",
+      "loaded_at": "2026-10-14T16:31:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L118",
+      "loaded_at": "2026-10-14T18:32:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L119",
+      "loaded_at": "2026-10-14T20:34:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L120",
+      "loaded_at": "2026-10-14T22:33:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L121",
+      "loaded_at": "2026-10-15T00:35:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L122",
+      "loaded_at": "2026-10-15T02:32:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L123",
+      "loaded_at": "2026-10-15T04:33:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L124",
+      "loaded_at": "2026-10-15T06:34:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L125",
+      "loaded_at": "2026-10-15T08:32:09",
+      "feed": "Customers",
+      "fatal": 9,
+      "refused_lines": 0,
+      "warnings": 1,
+      "block_chars": null
+    },
+    {
+      "event_id": "L126",
+      "loaded_at": "2026-10-15T10:33:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L127",
+      "loaded_at": "2026-10-15T12:33:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L128",
+      "loaded_at": "2026-10-15T14:33:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L129",
+      "loaded_at": "2026-10-15T16:33:53",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L130",
+      "loaded_at": "2026-10-15T18:32:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L131",
+      "loaded_at": "2026-10-15T20:35:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L132",
+      "loaded_at": "2026-10-15T22:34:53",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L133",
+      "loaded_at": "2026-10-16T00:33:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L134",
+      "loaded_at": "2026-10-16T02:36:44",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L135",
+      "loaded_at": "2026-10-16T04:33:45",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L136",
+      "loaded_at": "2026-10-16T06:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L137",
+      "loaded_at": "2026-10-16T08:33:45",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L138",
+      "loaded_at": "2026-10-16T10:31:55",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L139",
+      "loaded_at": "2026-10-16T12:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L140",
+      "loaded_at": "2026-10-16T14:33:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L141",
+      "loaded_at": "2026-10-16T16:32:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L142",
+      "loaded_at": "2026-10-16T18:32:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L143",
+      "loaded_at": "2026-10-16T20:33:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L144",
+      "loaded_at": "2026-10-16T22:33:54",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L145",
+      "loaded_at": "2026-10-17T00:34:45",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L146",
+      "loaded_at": "2026-10-17T02:33:45",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L147",
+      "loaded_at": "2026-10-17T04:32:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L148",
+      "loaded_at": "2026-10-17T06:35:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L149",
+      "loaded_at": "2026-10-17T08:32:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L150",
+      "loaded_at": "2026-10-17T10:34:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L151",
+      "loaded_at": "2026-10-17T12:38:32",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L152",
+      "loaded_at": "2026-10-17T14:33:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L153",
+      "loaded_at": "2026-10-17T16:32:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L154",
+      "loaded_at": "2026-10-17T18:33:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L155",
+      "loaded_at": "2026-10-17T20:38:31",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L156",
+      "loaded_at": "2026-10-17T22:32:44",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L157",
+      "loaded_at": "2026-10-18T00:32:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L158",
+      "loaded_at": "2026-10-18T02:34:45",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L159",
+      "loaded_at": "2026-10-18T04:32:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L160",
+      "loaded_at": "2026-10-18T06:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L161",
+      "loaded_at": "2026-10-18T08:32:45",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L162",
+      "loaded_at": "2026-10-18T10:32:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L163",
+      "loaded_at": "2026-10-18T12:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L164",
+      "loaded_at": "2026-10-18T14:32:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L165",
+      "loaded_at": "2026-10-18T16:32:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L166",
+      "loaded_at": "2026-10-18T18:36:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L167",
+      "loaded_at": "2026-10-18T20:33:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L168",
+      "loaded_at": "2026-10-18T22:33:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L169",
+      "loaded_at": "2026-10-19T00:32:44",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L170",
+      "loaded_at": "2026-10-19T02:33:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L171",
+      "loaded_at": "2026-10-19T04:32:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L172",
+      "loaded_at": "2026-10-19T06:32:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L173",
+      "loaded_at": "2026-10-19T08:32:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L174",
+      "loaded_at": "2026-10-19T10:32:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L175",
+      "loaded_at": "2026-10-19T12:36:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L176",
+      "loaded_at": "2026-10-19T14:33:53",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L177",
+      "loaded_at": "2026-10-19T16:34:55",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L178",
+      "loaded_at": "2026-10-19T18:34:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L179",
+      "loaded_at": "2026-10-19T20:32:54",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L180",
+      "loaded_at": "2026-10-19T22:33:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L181",
+      "loaded_at": "2026-10-20T00:36:08",
+      "feed": "Customers",
+      "fatal": 9,
+      "refused_lines": 0,
+      "warnings": 1,
+      "block_chars": null
+    },
+    {
+      "event_id": "L182",
+      "loaded_at": "2026-10-20T02:40:33",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L183",
+      "loaded_at": "2026-10-20T04:38:56",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L184",
+      "loaded_at": "2026-10-20T06:37:56",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L185",
+      "loaded_at": "2026-10-20T08:33:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L186",
+      "loaded_at": "2026-10-20T10:33:53",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L187",
+      "loaded_at": "2026-10-20T12:37:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L188",
+      "loaded_at": "2026-10-20T14:37:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L189",
+      "loaded_at": "2026-10-20T16:34:53",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L190",
+      "loaded_at": "2026-10-20T18:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L191",
+      "loaded_at": "2026-10-20T20:34:47",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L192",
+      "loaded_at": "2026-10-20T22:31:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L193",
+      "loaded_at": "2026-10-21T00:37:55",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L194",
+      "loaded_at": "2026-10-21T02:35:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L195",
+      "loaded_at": "2026-10-21T04:33:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L196",
+      "loaded_at": "2026-10-21T06:35:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L197",
+      "loaded_at": "2026-10-21T08:33:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L198",
+      "loaded_at": "2026-10-21T10:32:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L199",
+      "loaded_at": "2026-10-21T12:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L200",
+      "loaded_at": "2026-10-21T14:34:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L201",
+      "loaded_at": "2026-10-21T16:32:55",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L202",
+      "loaded_at": "2026-10-21T18:31:53",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L203",
+      "loaded_at": "2026-10-21T20:36:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L204",
+      "loaded_at": "2026-10-21T22:32:55",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L205",
+      "loaded_at": "2026-10-22T00:32:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L206",
+      "loaded_at": "2026-10-22T02:38:02",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L207",
+      "loaded_at": "2026-10-22T04:32:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L208",
+      "loaded_at": "2026-10-22T06:33:53",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L209",
+      "loaded_at": "2026-10-22T08:33:46",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L210",
+      "loaded_at": "2026-10-22T10:33:58",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L211",
+      "loaded_at": "2026-10-22T12:33:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L212",
+      "loaded_at": "2026-10-22T14:33:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L213",
+      "loaded_at": "2026-10-22T16:33:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L214",
+      "loaded_at": "2026-10-22T18:36:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L215",
+      "loaded_at": "2026-10-22T20:31:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L216",
+      "loaded_at": "2026-10-22T22:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L217",
+      "loaded_at": "2026-10-23T00:32:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L218",
+      "loaded_at": "2026-10-23T02:34:48",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L219",
+      "loaded_at": "2026-10-23T04:32:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L220",
+      "loaded_at": "2026-10-23T06:33:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L221",
+      "loaded_at": "2026-10-23T08:32:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L222",
+      "loaded_at": "2026-10-23T10:33:52",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L223",
+      "loaded_at": "2026-10-23T12:33:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L224",
+      "loaded_at": "2026-10-23T14:33:55",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L225",
+      "loaded_at": "2026-10-23T16:32:51",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L226",
+      "loaded_at": "2026-10-23T18:34:49",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L227",
+      "loaded_at": "2026-10-23T20:33:53",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L228",
+      "loaded_at": "2026-10-23T22:33:53",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 1,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L229",
+      "loaded_at": "2026-10-24T00:34:50",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 1,
+      "warnings": 0,
+      "block_chars": null
+    }
   ]
 }

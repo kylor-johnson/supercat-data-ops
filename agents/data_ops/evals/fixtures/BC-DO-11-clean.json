@@ -17,27 +17,34 @@
     "case": "BC-DO-11",
     "part": "counterexample",
     "org": "F21",
-    "expected": "NOTHING (support only): two clean loads in 90 days; the 11 live accounts the ERP export lacks are kept by hand, a diff, never this check's signal."
+    "expected": "NOTHING (support only): two clean loads in 90 days; the 11 live accounts the ERP export lacks are kept by hand, a diff, never this check's signal.",
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars."
   },
   "source": "",
   "schedule": "",
   "customers": {},
   "case": "F21 (Business Central; HelpScout #15344, missing customers reported 2026-10-14; runbook 'flag missing customers')",
   "as_of": "2026-11-03T23:00:00",
-  "loads": [
-    [
-      "2026-09-17T19:14:13",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-23T17:41:14",
-      0,
-      0,
-      0
-    ]
-  ],
   "customers_now": 277,
-  "latest_refused": []
+  "latest_refused": [],
+  "ledger": [
+    {
+      "event_id": "L1",
+      "loaded_at": "2026-09-17T19:14:13",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L2",
+      "loaded_at": "2026-10-23T17:41:14",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    }
+  ]
 }

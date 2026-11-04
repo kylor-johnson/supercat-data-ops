@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import re
 
+import load_ledger
 from common import ALERT, NOT_CHECKED, NOTHING, Result, day_range, parse_ts
 
 RULE_ID = "RV1"
@@ -26,14 +27,9 @@ SEVERITIES = ("error", "warning")  # information (image lists, halted jobs) is n
 SHOWN_PER_TYPE = 2
 
 # Same read as A2 (import_events, one org), over 30 days; decoding as in extract/rv1_decode.rb.
-LIVE_SQL = f"""
-SELECT ie.id, ie.created_at, ie.data
-FROM import_events ie
-WHERE ie.organization_id = :org_id
-  AND ie.created_at >= now() - interval '{LOOKBACK_DAYS} days'
-ORDER BY ie.created_at
-LIMIT 500
-"""
+# Foundation item 6 (2026-11-04): the import-log read is the shared load ledger (rules/load_ledger.py, one SQL shape).
+# Window LOOKBACK_DAYS; the issue patterns are decoded from the block text (extract/rv1_decode.rb).
+LIVE_SQL = load_ledger.LEDGER_SQL  # load_ledger.sql(org_id, now-LOOKBACK_DAYS, now, with_text=True)
 
 _STRIP = [
     (re.compile(r"\s+"), " "),
@@ -75,7 +71,7 @@ def label(pat: str) -> str:
 
 
 def evaluate(fx: dict) -> Result:
-    events = sorted(fx.get("events", []), key=lambda e: e["created_at"])
+    events = sorted(load_ledger.as_events(load_ledger.from_fixture(fx)), key=lambda e: e["created_at"])
     total = len(events)
     days = fx["header"].get("window_days", LOOKBACK_DAYS)
     if total == 0:

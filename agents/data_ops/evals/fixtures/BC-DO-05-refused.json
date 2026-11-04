@@ -35,7 +35,8 @@
     "part": "counterexample",
     "org": "F17",
     "expected": "ALERT (support only): 22 products whose picture names the import refuses at every products load; none sold in 365 days or is new, so nothing reaches the client.",
-    "derived": "BC-DO-05-tif.json with its one candidate file (the .tif) removed; nothing else changed."
+    "derived": "BC-DO-05-tif.json with its one candidate file (the .tif) removed; nothing else changed.",
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: every row (PX1 keeps only the count of products loads in its window: load_ledger.summary().loads)."
   },
   "org": {
     "requires_photo": false
@@ -30001,10 +30002,6 @@
     "XT-9442 (9) SAMPLE_94.jpg",
     "XT-9442 (9) SAMPLE_99.jpg"
   ],
-  "loads": {
-    "products": 136,
-    "days": 16
-  },
   "standing_categories": {
     "QXO": 4848,
     "WUP": 18,
@@ -30014,5 +30011,10 @@
     "92416",
     "92416.jpg",
     "92-41_6.jpg"
-  ]
+  ],
+  "ledger_summary": {
+    "feed": "Products",
+    "loads": 136,
+    "days": 16
+  }
 }

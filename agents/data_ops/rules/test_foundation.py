@@ -88,11 +88,10 @@ def test_claim_cases() -> list[str]:
 
 def main() -> int:
     bad = test_facts() + test_claim_cases()
-    try:
-        import test_ledger  # noqa: F401  (item 6)
+    if (HERE / "test_ledger.py").is_file():  # item 6
+        import test_ledger
+
         bad += test_ledger.run()
-    except ModuleNotFoundError:
-        pass
     n = len(json.loads(CASES.read_text(encoding="utf-8"))["cases"]) if CASES.is_file() else 0
     print(f"FOUNDATION TESTS: {'PASS' if not bad else 'FAIL'} (facts; {n} claim cases"
           f"{'; ledger' if 'test_ledger' in sys.modules else ''})")

@@ -29,6 +29,7 @@ from __future__ import annotations
 
 from datetime import date
 
+import load_ledger
 from common import ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, fill, internal_note, plural, template
 
 RULE_ID = "OW1"
@@ -58,15 +59,10 @@ SELECT p.coll, count(DISTINCT p.item_number) AS products, count(i.base_item_code
        (SELECT count(*) FROM inventories WHERE organization_id = :org_id) AS inv_rows_total
 FROM p LEFT JOIN i ON i.base_item_code = p.item_number GROUP BY p.coll ORDER BY products DESC LIMIT 60
 """
-LIVE_SQL_LOADS = f"""
-SELECT created_at,
-       coalesce(nullif(strpos(substr(data, strpos(data, '- - Inventory') + 1), chr(10) || '- - '), 0),
-                length(data) - strpos(data, '- - Inventory') + 1) AS inventory_block_chars,
-       (length(data) - length(replace(data, ':warning', ''))) / 8 AS warnings_all_blocks
-FROM import_events
-WHERE organization_id = :org_id AND created_at > now() - interval '{WINDOW_DAYS} days' AND strpos(data, '- - Inventory') > 0
-ORDER BY created_at LIMIT 200
-"""
+# Foundation item 6 (2026-11-04): the import-log read is the shared load ledger (rules/load_ledger.py, one SQL shape).
+# OW1 reads block_chars of the Inventory feed: load_ledger.sql(org_id, now-WINDOW_DAYS, now), then as_sizes().
+# The v0.3 read also counted warnings across every block of a row; the ledger counts them per block.
+LIVE_SQL_LOADS = load_ledger.LEDGER_SQL
 # v0.3 (Kylor's review): sizes are measured on the server over the full text. A read that returns left(data, N) makes
 # every large load the same size (F15's ~90,000-character loads all looked like 6,000) and hides a change of file.
 
@@ -100,7 +96,7 @@ def _days(a: str, b: str) -> int:
 
 
 def classify(fx: dict) -> dict:
-    loads = sorted(fx.get("loads") or [])
+    loads = sorted(load_ledger.as_sizes(load_ledger.from_fixture(fx), "Inventory"))
     seq, days = shapes(loads)
     recurring = {sh for sh, d in days.items() if len(d) >= SHAPE_DAYS}
     returns, seen, prev = [], [], None

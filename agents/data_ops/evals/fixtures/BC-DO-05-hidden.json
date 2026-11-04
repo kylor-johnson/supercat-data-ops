@@ -35,7 +35,8 @@
     "part": "failure",
     "org": "constructed",
     "constructed": "From Kylor's report of 2026-11-03 (an onboarding org): Require Photos on, 43 new products with no picture named, kept off the iPad. No read; item numbers made up; 500 other products with pictures.",
-    "expected": "ALERT (client): 43 new products aren't on the reps' iPads; the question offers to untick Require Photos."
+    "expected": "ALERT (client): 43 new products aren't on the reps' iPads; the question offers to untick Require Photos.",
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: every row (PX1 keeps only the count of products loads in its window: load_ledger.summary().loads)."
   },
   "org": {
     "requires_photo": true
@@ -262,5 +263,9 @@
   ],
   "candidate_files": [],
   "refused_names": [],
-  "loads": {}
+  "ledger_summary": {
+    "feed": "Products",
+    "loads": 0,
+    "days": 0
+  }
 }
