@@ -20,6 +20,52 @@
     "derived": "The real load of 2026-04-27 18:45 alone. Customers at that moment: 0 (Inferred from the code; the first load of the org). The 389 refused lines are one message (read 19).",
     "expected": "ALERT (client, wipe): 389 of 389 customers did not load; price code 'net' is not a price level."
   },
+  "source": "",
+  "schedule": "",
+  "customers": {},
+  "price_levels": [
+    [
+      "c2clist",
+      "C2C List Price"
+    ],
+    [
+      "c2clow",
+      "C2C Lowest Price"
+    ],
+    [
+      "calist",
+      "Canadian List Price"
+    ],
+    [
+      "calow",
+      "Canadian Lowest Price"
+    ],
+    [
+      "foblist",
+      "FOB List Price"
+    ],
+    [
+      "foblow",
+      "FOB Lowest Price"
+    ],
+    [
+      "list",
+      "List Price"
+    ],
+    [
+      "mfr",
+      "MFR List Price"
+    ],
+    [
+      "retail",
+      "Suggested Retail"
+    ],
+    [
+      "whs",
+      "WHS Lowest Sell Price"
+    ]
+  ],
+  "price_levels_note": "Levels on Nov 3 minus 'net' (Net), which the 18:59 reload needed: added after the 18:45 load (Inferred: the same file then loaded).",
   "case": "F54 onboarding (customers file, April 2026): every row refused for one price code; the wipe guard",
   "as_of": "2026-04-27T18:50:00",
   "loads": [

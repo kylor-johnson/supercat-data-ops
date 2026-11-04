@@ -31,12 +31,12 @@ with earlier refusal runs and whole-file refusals in the note. Warnings (unknown
 from __future__ import annotations
 
 import re
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from common import ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, fill, internal_note, plural, template
 
 RULE_ID = "CR1"
-VERSION = "0.1"
+VERSION = "0.2"
 CONTRACT = "BC-DO-11"
 QUESTION = "Did every customer we sent load?"
 WINDOW_DAYS = 90
@@ -147,49 +147,74 @@ def classify(fx: dict) -> dict:
             "share": share, "runs": rs, "current": current, "held": held, "whole_after": after}
 
 
+def _day(at: str) -> str:
+    d = _t(at)
+    return f"{d:%B} {d.day}"
+
+
+def _day_y(at: str) -> str:
+    d = _t(at)
+    return f"{d:%B} {d.day}, {d.year}"
+
+
+def _list(xs: list[str]) -> str:
+    xs = list(xs)
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + " and " + xs[-1]
+
+
 def evaluate(fx: dict) -> Result:
     c = classify(fx)
     loads, last, refused, now = c["loads"], c["last"], c["refused"], c["now"]
     T = lambda name: template(CONTRACT, name)  # noqa: E731
     msgs = list(fx.get("latest_refused") or [])
-    tally: dict[tuple[str, str], list[str]] = {}
+    names = fx.get("customers") or {}
+    source, schedule = fx.get("source") or "", fx.get("schedule") or ""
+    feed = bool(source)
+    upd, upds = ("update", "updates") if feed else ("file", "files")
+
+    # Per refused line: its customer (if named) and its problems in plain words.
+    per: list[tuple[str, list[tuple[str, str]]]] = []
     for m in msgs:
         cust = _CUST.search(m)
-        for k in kinds_of(m):
-            tally.setdefault(k, []).append(cust.group(1) if cust else "")
-    # A customers file can hold several rows (ship-tos) per customer. Count customers when every refused line names
-    # one (F53: 508 rows, 363 customers); otherwise count rows and say rows (F54's price-code lines name no customer).
-    numbered = bool(msgs) and len(msgs) == refused and all(_CUST.search(m) for m in msgs)
-    lost = len({_CUST.search(m).group(1) for m in msgs}) if numbered else refused
-    unit = ("customer", "customers") if numbered or not refused else ("customer row", "customer rows")
+        per.append((cust.group(1) if cust else "", kinds_of(m)))
+    numbered = bool(msgs) and len(msgs) == refused and all(n for n, _k in per)
+    lost = len({n for n, _k in per}) if numbered else refused
     share = lost / (lost + now) if lost else 0.0
+    count: dict[tuple[str, str], set] = {}
+    for i, (n, ks) in enumerate(per):
+        for k in ks:
+            count.setdefault(k, set()).add(n or i)
+    main = max(count, key=lambda k: len(count[k])) if count else ("other", "")
+    extras = [k for k in count if k != main]
+    one = lost == 1 and numbered
+
+    def why(kind, value, key="why"):
+        table = T(key)
+        return fill(table.get(kind, table["other"]), {"value": value})[0]
+
+    first_num = per[0][0] if per else ""
+    cust = {"number": first_num, "name": names.get(first_num, ""),
+            "label": names.get(first_num) or (f"Customer #{first_num}" if first_num else "A customer")}
     facts: dict = {
         "window": WINDOW_DAYS, "loads": len(loads), "accepted": len(c["accepted"]), "whole": len(c["whole"]),
+        "were": plural(len(c["whole"]), "was", "were"),
         "first": _m(loads[0][0]) if loads else "", "last": _m(loads[-1][0]) if loads else "",
-        "now": f"{now:,}", "refused": f"{lost:,}", "sent": f"{lost + now:,}", "hours": PERSIST_HOURS,
-        "refused_rows": f"{refused:,}", "last_ok": _m(last[0]) if last else "", "case": fx.get("case", "none named"),
-        "share": f"{round(100 * share)}", "noun": plural(lost, *unit), "unit_many": unit[1],
-        "has": plural(lost, "has", "have"), "rows": plural(refused, "row", "rows")}
+        "first_day": _day(loads[0][0]) if loads else "", "last_day": _day_y(loads[-1][0]) if loads else "",
+        "now": f"{now:,}", "lost": f"{lost:,}", "sent": f"{lost + now:,}", "refused_rows": f"{refused:,}",
+        "rows": plural(refused, "row", "rows"), "custs": plural(lost, "customer", "customers"),
+        "last_ok": _m(last[0]) if last else "", "last_ok_day": _day(last[0]) if last else "",
+        "file_day": _day(last[0]) if last else "", "case": fx.get("case", "none named"),
+        "share": f"{round(100 * share)}", "source": source, "schedule": schedule, "upd": upd, "cust": cust,
+        "them": "it" if one else "them", "it_label": cust["label"] if one else "each of them",
+        "it_they": "it" if one else "they", "is_are": "is" if one else "are"}
+    facts["whole_part"] = " " + fill(T("whole_part"), facts)[0] if c["whole"] else ""
+    facts["upd_label"] = f"update from {source}" if feed else "customers file"
+    same_day = bool(loads) and loads[0][0][:10] == loads[-1][0][:10]
+    facts["between"] = fill(T("between_one") if same_day else T("between"), facts)[0]
     F = lambda name: fill(T(name), facts)[0]  # noqa: E731
-    base = [f"customers loads {len(loads)}; accepted {len(c['accepted'])}; refused whole {len(c['whole'])}; "
-            f"refused rows in the latest accepted load {refused} ({lost} {unit[1]}); customers now {now}; share {share:.3f}; "
-            f"held {c['held']:.1f} h"]
-
-    rows, other = [], 0
-    for (kind, value), custs in sorted(tally.items(), key=lambda kv: -len(kv[1])):
-        if kind == "other":
-            other = len(custs)
-            continue
-        named = list(dict.fromkeys(x for x in custs if x))
-        n = len(named) if numbered else len(custs)
-        facts["row"] = {"n": f"{n:,}", "noun": plural(n, *unit),
-                        "what": fill(T("kinds")[kind], {"value": value})[0],
-                        "which": (" (" + ", ".join(named[:SHOW_CUSTOMERS]) + (", ..." if len(named) > SHOW_CUSTOMERS else "") + ")")
-                        if named else ""}
-        rows.append(F("row"))
-    if other:
-        facts["other"] = {"n": other, "noun": plural(other, *unit)}
-        rows.append(F("row_other"))
+    base = [f"customers loads {len(loads)}; accepted {len(c['accepted'])}; turned away whole {len(c['whole'])}; "
+            f"rows skipped in the latest accepted load {refused} ({lost} {'customers' if numbered or not refused else 'rows'}); "
+            f"customers now {now}; share {share:.3f}; held {c['held']:.1f} h"]
 
     def note(extra: list[str]) -> str:
         lines = [T("note_mechanism"), F("note_loads")]
@@ -201,38 +226,116 @@ def evaluate(fx: dict) -> Result:
         if c["whole"]:
             facts["whole_dates"] = ", ".join(_m(x[0]) for x in c["whole"][-6:])
             lines.append(F("note_whole"))
-        if msgs and len(msgs) != refused:
-            lines.append(f"Refusal lines read for the latest accepted load: {len(msgs)} of {refused}.")
+        if fx.get("price_levels"):
+            lines.append(fill(T("note_price_levels"), {"levels": ", ".join(k for k, _n in fx["price_levels"])})[0])
         lines += extra + [F("note_case"), T("note_not_checked")]
         return internal_note(CONTRACT, lines)
 
     if not loads:
-        answer = card2("not_checked", F("headline_no_loads"), happened=[T("happened_no_loads")], checked=F("checked_none"))
+        answer = card2("not_checked", F("s_head_no_loads"), happened=[T("s_no_loads")], checked=F("checked_none"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, 0, answer, base, [], note([]), "support")
-    checked = F("checked")
+    checked = F("checked_feed") if feed else F("checked_file")
     if last is None:
-        answer = card2("nothing", F("headline_all_whole"), happened=[F("happened_all_whole")], checked=checked)
+        answer = card2("nothing", F("s_head_all_whole"), happened=[F("s_all_whole")], checked=checked)
         return Result(RULE_ID, VERSION, NOTHING, len(loads), len(loads), answer, base, [], note([T("note_a2")]), "support")
 
-    if refused and share >= WIPE_SHARE:
-        answer = card3("alert", F("v3_head_wipe"), F("v3_line_wipe"), T("v3_q"), found_title=T("found_title"), found=rows,
-                       self_serve=list(T("steps")), checked=checked)
-        outcome, audience, extra = ALERT, "client", [F("note_wipe")]
-    elif refused and c["held"] >= PERSIST_HOURS:
-        facts["since"] = _m(c["current"]["start"])
-        answer = card3("alert", F("v3_head_refused"), F("v3_line_refused"), T("v3_q"), found_title=T("found_title"),
-                       found=rows, self_serve=list(T("steps")), checked=checked)
-        outcome, audience, extra = ALERT, "client", [F("note_held")]
+    # The list of customers on the card: named customers with their problem; the whole file in one line otherwise.
+    def rows_for(kinds: list, cap: int = SHOW_CUSTOMERS) -> list[str]:
+        out = []
+        for k in kinds:
+            ns = [n for n, ks in per if k in ks and n]
+            if not ns:
+                facts["n"], facts["why"] = len(count[k]), why(*k)
+                out.append(F("row_all"))
+                continue
+            seen = list(dict.fromkeys(ns))
+            if len(seen) > cap and k == main:
+                facts["n"], facts["why"] = len(seen), why(*k)
+                out.append(F("row_all"))
+                continue
+            for n in seen[:cap]:
+                facts["row"] = {"number": n, "name": names.get(n, ""), "why": why(*k)}
+                out.append(F("row") if names.get(n) else F("row_unnamed"))
+            if len(seen) > cap:
+                facts["more"] = {"n": len(seen) - cap}
+                out.append(F("more_rows"))
+        return out
+
+    kind, value = main
+    if refused and (share >= WIPE_SHARE or c["held"] >= PERSIST_HOURS):
+        facts["why"], facts["why_all"] = why(kind, value), why(kind, value, "why_all")
+        if share >= WIPE_SHARE:
+            head = F("head_none") if now == 0 else F("head_most")
+            line = fill(T("line_wipe") if now == 0 else T("line_most"), facts)[0]
+        else:
+            facts["since_day"] = _day(c["current"]["start"])
+            head = F("head_one") if one else F("head_some")
+            line = fill(T("line_feed") if feed else T("line_file"), facts)[0]
+        q, step_t, wd = T("q"), T("steps"), T("we_do")
+        facts["value"] = value
+        if feed:
+            question = fill(q["feed"], facts)[0]
+            facts["fix"] = T("fix").get(kind, T("fix")["other"])
+            steps = [fill(x, facts)[0] for x in step_t["feed"]]
+            if not one:
+                steps.insert(2, step_t["feed_many"])
+            we_do, tail = None, [F("cant_do"), F("fine_feed")]
+        else:
+            short = [k for k in extras if k[0] == "shortname_long"]
+            if kind == "country":
+                steps = [fill(x, facts)[0] for x in step_t["country"]]
+                if short:
+                    steps.append(fill(step_t["shortname"], {"n": len({n for n, ks in per if short[0] in ks})})[0])
+                facts["also"] = " " + fill(wd["also_short"], {"n": len({n for n, ks in per if short[0] in ks})})[0] if short else ""
+                question, we_do = fill(q["country"], facts)[0], [fill(wd["country"], facts)[0]]
+            elif kind == "price_code":
+                levels = ", ".join(f'{k} ({n})' for k, n in fx.get("price_levels") or []) or "see Products → Price Levels"
+                facts["levels"] = levels
+                steps = [fill(x, facts)[0] for x in step_t["price_code"]]
+                question, we_do = fill(q["price_code"], facts)[0], [fill(wd["price_code"], facts)[0]]
+            else:
+                steps = list(step_t["file"])
+                question, we_do = fill(q["file"], facts)[0], [fill(wd["file"], facts)[0]]
+            steps += [step_t["upload"], step_t["check"]]
+            tail = None
+        found = rows_for([main] + extras)
+        answer = card3("alert", head, line, question, found_title=T("found_title"), found=found, self_serve=steps,
+                       we_do=we_do, tail=tail, checked=checked)
+        outcome, audience = ALERT, "client"
+        extra = [F("note_wipe")] if share >= WIPE_SHARE else [fill(T("note_held"), {"since": _m(c["current"]["start"])})[0]]
     elif refused:
-        facts["since"] = _m(c["current"]["start"] if c["current"] else last[0])
-        answer = card2("not_checked", F("headline_fresh"), happened=[F("happened_fresh")], found=rows, checked=checked)
-        outcome, audience, extra = NOT_CHECKED, "support", [F("note_fresh")]
+        r = c["current"]
+        facts.update(from_day=_day(r["start"]) if r else facts["file_day"], since_day=_day(r["start"]) if r else facts["file_day"],
+                     run_n=f'{r["loads"]} {plural(r["loads"], upd, upds)}' if r else f"1 {upd}",
+                     deadline=_day((_t(r["start"] if r else last[0]) + timedelta(hours=PERSIST_HOURS)).isoformat()))
+        answer = card2("not_checked", F("s_head_fresh") if one else F("s_head_fresh_many"), happened=[F("s_fresh")],
+                       found=rows_for([main] + extras),
+                       checked=checked)
+        outcome, audience = NOT_CHECKED, "support"
+        extra = [fill(T("note_fresh"), {"since": _m(r["start"] if r else last[0])})[0]]
     else:
-        happened = [F("happened_clean")]
+        happened = [F("s_clean")]
+        for r in c["runs"]:
+            many = r["max"] > 1
+            facts["run"] = {"n": r["loads"], "upds": plural(r["loads"], upd, upds), "start_day": _day(r["start"]),
+                            "end_day": _day(r["end"]), "max": r["max"], "custs": plural(r["max"], "customer", "customers"),
+                            "loaded_day": _day(r["loaded_at"]) if r.get("loaded_at") else "",
+                            "they": "they" if many else "it", "they_have": "they have" if many else "it has",
+                            "are": "are" if many else "is"}
+            if r.get("loaded_at"):
+                mins = round((_t(r["loaded_at"]) - _t(r["end"])).total_seconds() / 60)
+                facts["run"]["gap"] = f"{mins} {plural(mins, 'minute', 'minutes')}" if mins < 120 else f"{round(mins / 60)} hours"
+                after = T("s_after_next") if r["loads"] == 1 else T("s_after_loaded")
+            else:
+                after = T("s_after_open")
+            facts["run"]["after"] = fill(after, facts)[0]
+            happened.append(F("s_past_run_one") if r["loads"] == 1 else F("s_past_run"))
         if c["whole_after"]:
-            facts["whole_after"] = _m(c["whole_after"][-1][0])
-            happened.append(F("happened_whole_after"))
-        answer = card2("nothing", T("headline_clean"), happened=happened, checked=checked)
+            cols = fx.get("whole_missing") or []
+            facts["whole_day"] = _day(c["whole_after"][-1][0])
+            facts["cols"], facts["col_noun"] = (_list(cols), plural(len(cols), "column", "columns")) if cols else ("", "")
+            happened.append(F("s_whole_after") if cols else F("s_whole_after_nocols"))
+        answer = card2("nothing", F("s_head_clean"), happened=happened, checked=checked)
         outcome, audience, extra = NOTHING, "support", []
 
     hits = check_banned(answer, CONTRACT)

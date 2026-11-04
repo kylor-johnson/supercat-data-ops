@@ -5,13 +5,13 @@
    "outcome": "useful_empty",
    "question": "Did every customer we sent load?",
    "tool_facts": [
-    "rule CR1 v0.1",
+    "rule CR1 v0.2",
     "evaluated 2 of 2",
-    "customers loads 2; accepted 2; refused whole 0; refused rows in the latest accepted load 0 (0 customers); customers now 277; share 0.000; held 0.0 h"
+    "customers loads 2; accepted 2; turned away whole 0; rows skipped in the latest accepted load 0 (0 customers); customers now 277; share 0.000; held 0.0 h"
    ],
-   "answer": "[All good] Every customer in your last customers file loaded.\nThe last customers file to load (2026-10-23 17:41 UTC) had no customer it couldn't load; 277 customers are in your list now.\nWhat we checked: 2 of 2 customers loads from 2026-09-17 19:14 to 2026-10-23 17:41 UTC loaded (0 refused whole); 277 customers in your customer list now.",
+   "answer": "[All good] Every customer in the last customers file loaded.\nThe last file (October 23) left no customer out; 277 customers are on the iPad now.\nWhat we checked: 2 of 2 customers files loaded between September 17 and October 23, 2026, each checked for customers it left out.",
    "audience": "support",
-   "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips a row that fails a check (logged with its line); only a missing required column refuses the file whole; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 314cafcf0, Importer::CustomerImporter.import). Each refused row is a customer off the iPad until a file loads it.\n- 2 customers loads (2026-09-17 19:14 to 2026-10-23 17:41 UTC): 2 accepted, 0 refused whole; the latest accepted (2026-10-23 17:41 UTC) refused 0 rows (0 customers); 277 customers now (0 percent of those sent were refused).\n- Serves: F21 (Business Central; HelpScout #15344, missing customers reported 2026-10-14; runbook 'flag missing customers').\n- Not checked: how many rows each file held (the import log keeps refused lines, not row counts; customers now plus refused is the estimate for the latest load); which customers a file left out on purpose (a diff is never this check's signal, Kylor 2026-11-03); whether reps' iPads have synced since the last load."
+   "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 314cafcf0, Importer::CustomerImporter.import).\n- 2 customers loads (2026-09-17 19:14 to 2026-10-23 17:41 UTC): 2 accepted, 0 turned away whole; the latest accepted (2026-10-23 17:41 UTC) skipped 0 rows (0 customers); 277 customers now (0 percent of those sent).\n- Serves: F21 (Business Central; HelpScout #15344, missing customers reported 2026-10-14; runbook 'flag missing customers').\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal, Kylor 2026-11-03); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced."
   }
  ]
 }

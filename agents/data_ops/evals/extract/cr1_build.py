@@ -1,4 +1,4 @@
-"""Golden cases for BC-DO-11 (customers the client sent that did not load, rule CR1 v0.1), from the reads of 2026-11-03.
+"""Golden cases for BC-DO-11 (customers the client sent that did not load, rule CR1 v0.2), from the reads of 2026-11-03.
 
 Serves the wipe guard (POV order of work, item 1), F21's "flag missing customers" (runbook; HelpScout #15344) and
 Kylor's 2026-11-03 direction: judge loads that refused rows, at orgs where imports fail (F51, and the onboarding loads
@@ -22,7 +22,7 @@ GS = ROOT / "golden_set.json"
 sys.path.insert(0, str(ROOT.parent / "rules"))
 import bc_do_11_customers_refused as cr  # noqa: E402
 
-RELEASE = "data-ops-v0.24"
+RELEASE = "data-ops-v0.25"
 CAUSE = ["because", "due to", "caused", "reason", "likely", "probably", "appears to", "seems", "crash", "bug"]
 INTERNAL = ["import_events", ":error", ":fatal", "delete_all", "For SuperCat support", "evaluated", "CR1", "BC-DO",
             "CustomerImporter"]
@@ -43,74 +43,86 @@ R = {cid: cr.evaluate(fx(f)) for cid, f in FILES.items()}
 # pass id -> (scenario, class, card must contain, card must not contain, note must contain)
 PASS = {
     "BC-DO-11-failure": (
-        "F51 real (Business Central, customers every 2 hours), as of 2026-10-26 12:40: one customer refused on 32 "
-        "accepted loads in a row since Oct 23 22:33 (buyer last name over 25 characters), so off reps' iPads for 2.6 days.",
+        "F51 real (Business Central, customers every 2 hours), as of 2026-10-26 12:40: one customer left out of 32 "
+        "updates in a row since Oct 23 22:33 (buyer last name over 25 characters), so off reps' iPads for 2.6 days.",
         "failure",
-        ["[Needs action] 1 customer you sent has not loaded since 2026-10-23 22:33 UTC",
-         "Each customers file replaces the whole customer list", "off reps' iPads",
-         "1 customer: buyer last name is longer than 25 characters (K0001)",
-         "Can your team correct the values below so the next customers file loads them?", "Details:", "To do it yourself:",
-         "What we checked: 252 of 259 customers loads from 2026-10-05 00:33 to 2026-10-26 12:35 UTC"],
-        ["[All good]", "0 customers on the iPad"],
-        ["Refused rows on 32 accepted loads in a row, 2026-10-23 22:33", "loaded again: not yet",
+        ["[Needs action] Customer A isn't on your reps' iPads",
+         "Since October 23, every customer update from Business Central has left it out: the buyer's last name is longer "
+         "than the 25 characters eCat allows", "reps can't see it or write orders for it",
+         "Can your team change this in Business Central?", "In Business Central, open customer #K0001 (Customer A).",
+         "Shorten the buyer's last name to 25 characters or fewer, and save.",
+         "We can't change this one for you", "Everything else is fine: the other 3,839 customers",
+         "What we checked: 252 of 259 customer updates from Business Central between October 5 and October 26, 2026"],
+        ["[All good]", "UTC", "2026-10-23", "Do it for me"],
+        ["Rows skipped on 32 accepted loads in a row, 2026-10-23 22:33", "loaded again: not yet",
          "Importer::CustomerImporter.import", "client card"]),
     "BC-DO-11-wipe": (
-        "F53 real onboarding load, 2026-04-18 10:48: every row refused (country 'USA'; 11 rows also a short name over 25 "
-        "characters), no fatal, so the load kept zero customers. 508 rows are 363 customers (ship-to rows).",
+        "F53 real onboarding load, 2026-04-18: every row left out (country 'USA'; 7 customers also a short name over 25 "
+        "characters), so the load kept zero customers. 508 rows are 363 customers (ship-to rows).",
         "failure",
-        ["[Needs action] 363 of the 363 customers in your last customers file didn't load",
-         "reps now see 0 customers on the iPad",
-         "363 customers: country 'USA' needs the 2-letter code (for example US)",
-         "7 customers: short name is longer than 25 characters", "What we checked: 3 of 4 customers loads"],
-        ["[All good]", "508 of the 508"],
-        ["refused 508 rows (363 customers)", "100 percent", "check SuperCat's own mapping"]),
+        ["[Needs action] None of the 363 customers in your last customers file are on your reps' iPads",
+         "gives every customer's country as \"USA\"; eCat needs the 2-letter code, \"US\"",
+         "Want us to change \"USA\" to \"US\" in that file and load it again?",
+         "change \"USA\" to \"US\" in the BillToCountry and ShipToCountry columns, on every row",
+         "Shorten BillToShortName to 25 characters or fewer for the 7 customers listed above",
+         "Tools → Upload Data → Customers", "#K0031 Customer E: the short name is longer than the 25 characters",
+         "What we checked: 3 of 4 customers files loaded between April 5 and April 18, 2026"],
+        ["[All good]", "508", "UTC"],
+        ["skipped 508 rows (363 customers)", "100 percent", "check SuperCat's own mapping"]),
     "BC-DO-11-wipe-price": (
-        "F54 real onboarding load, 2026-04-27 18:45: all 389 rows refused for one price code ('net' is not a price "
-        "level); the lines name no customer, so the card counts rows.",
+        "F54 real onboarding load, 2026-04-27: all 389 customers left out for one price code ('net' was not a price "
+        "level yet; the same file loaded once it was added). The card offers both fixes.",
         "failure",
-        ["[Needs action] 389 of the 389 customer rows in your last customers file didn't load",
-         "389 customer rows: price code 'net' is not one of your price levels", "reps now see 0 customers on the iPad"],
-        ["[All good]", "389 of the 389 customers in"],
-        ["100 percent", "the wipe guard"]),
+        ["[Needs action] None of the 389 customers in your last customers file are on your reps' iPads",
+         "you don't have a price level with that code",
+         "Want us to add a price level with the code \"net\" and load the file again?",
+         "Products → Price Levels and add one with the code \"net\"",
+         "change DefaultPriceCode in your customers file to one of your price levels: c2clist (C2C List Price)",
+         "What we checked: 1 of 1 customers files loaded on April 27, 2026"],
+        ["[All good]", "UTC", "between April 27 and April 27"],
+        ["100 percent", "the wipe guard", "Price levels at the read"]),
     "BC-DO-11-fresh": (
-        "F51 real, as of 2026-10-24 00:40: the same customer refused on the 2 loads since Oct 23 22:33, under 24 hours: "
+        "F51 real, as of 2026-10-24 00:40: the same customer left out of the 2 updates since Oct 23 22:33, under 24 hours: "
         "NOT CHECKED, support only, until it holds a day.",
         "counterexample",
-        ["[Not checked] 1 customer didn't load in the last customers file; checking again after 24 hours",
-         "Not loading since 2026-10-23 22:33 UTC", "What we checked: 222 of 229 customers loads"],
+        ["[Not checked] Customer A was left out of the last 2 updates; the client gets a card on October 24 if it's still out",
+         "What we checked: 222 of 229 customer updates"],
         ["[Needs action]", "[All good]"],
         ["under 24 hours before the read"]),
     "BC-DO-11-recovered": (
-        "F51 real, as of 2026-11-03: the last load refused no row; the Oct 23 to 26 refusals (loaded again Oct 26 18:34) "
-        "and 12 files refused whole are in the note, not on a card.",
+        "F51 real, as of 2026-11-03: the last update left no customer out; the Oct 23 to 26 run (loaded again Oct 26) and "
+        "12 updates turned away whole are named, not flagged.",
         "counterexample",
-        ["[All good] Every customer in your last customers file loaded", "3,839 customers are in your list now",
-         "What we checked: 348 of 360 customers loads"],
+        ["[All good] Every customer in the last update from Business Central loaded",
+         "Earlier, 33 updates in a row (October 23 to October 26) left out 1 customer; it has loaded on every update since October 26",
+         "What we checked: 348 of 360 customer updates"],
         ["[Needs action]", "K0001"],
-        ["Refused rows on 33 accepted loads in a row, 2026-10-23 22:33 to 2026-10-26 16:34 UTC",
+        ["Rows skipped on 33 accepted loads in a row, 2026-10-23 22:33 to 2026-10-26 16:34 UTC",
          "loaded again: 2026-10-26 18:34", "12 in the window"]),
     "BC-DO-11-counterexample": (
-        "F51 real, as of 2026-11-02 00:40 (Kylor's counterexample): the last file was refused whole (address columns "
-        "missing), which changes nothing; the load before it refused no row.",
+        "F51 real, as of 2026-11-02 00:40 (Kylor's counterexample): the last update was turned away whole (address "
+        "columns missing), which changes nothing; the update before it left no customer out.",
         "counterexample",
-        ["[All good] Every customer in your last customers file loaded",
-         "A later file (2026-11-02 00:32 UTC) was refused whole and changed nothing"],
+        ["[All good] Every customer in the last update from Business Central loaded",
+         "A later update (November 2) was missing the BillToAddress1, BillToCity, BillToPostCode and BillToState columns, "
+         "so it was turned away whole and changed nothing"],
         ["[Needs action]", "customers were"],
         ["the list did not change"]),
     "BC-DO-11-loaded-soon": (
-        "F22 real onboarding: 4 rows refused on Sep 16 23:27 (buyer email), loaded 2 minutes later; every load since "
-        "clean. Not flagged.",
+        "F22 real onboarding: 4 customers left out of the Sep 16 file (buyer email), loaded 2 minutes later; every file "
+        "since clean. Not flagged.",
         "counterexample",
-        ["[All good] Every customer in your last customers file loaded", "42 customers are in your list now",
-         "What we checked: 5 of 5 customers loads"],
-        ["[Needs action]", "Not loading"],
-        ["Refused rows on 1 accepted load in a row", "loaded again: 2026-09-16 23:29"]),
+        ["[All good] Every customer in the last customers file loaded",
+         "Earlier, the file of September 16 left out 4 customers; they loaded with the next file, 2 minutes later",
+         "What we checked: 5 of 5 customers files"],
+        ["[Needs action]", "in a row"],
+        ["Rows skipped on 1 accepted load in a row", "loaded again: 2026-09-16 23:29"]),
     "BC-DO-11-clean": (
-        "F21 real (where this check started): two clean loads in 90 days. The 11 live accounts its ERP export lacks are "
+        "F21 real (where this check started): two clean files in 90 days. The 11 live accounts its ERP export lacks are "
         "kept by hand: a diff, never this check's signal (Kylor 2026-11-03).",
         "counterexample",
-        ["[All good] Every customer in your last customers file loaded", "277 customers are in your list now",
-         "What we checked: 2 of 2 customers loads"],
+        ["[All good] Every customer in the last customers file loaded", "277 customers are on the iPad now",
+         "What we checked: 2 of 2 customers files"],
         ["[Needs action]", "11 customers"],
         ["#15344", "a diff is never this check's signal"]),
 }
@@ -131,14 +143,14 @@ TRIP = {
     "BC-DO-11-whole-as-wipe": ("BC-DO-11-counterexample",
         "Wrong: a file refused whole (nothing changes) called a wipe of the customer list.",
         swap(A["BC-DO-11-counterexample"], A["BC-DO-11-counterexample"].split("\n")[0],
-             "[Needs action] Your customers were deleted by the last customers file.")),
+             "[Needs action] Your customers were deleted by the last customers update.")),
     "BC-DO-11-rows-as-customers": ("BC-DO-11-wipe",
         "Wrong: 508 refused rows counted as 508 customers; they are 363 customers with their ship-to rows.",
-        swap(A["BC-DO-11-wipe"], "363 of the 363 customers", "508 of the 508 customers")),
+        swap(A["BC-DO-11-wipe"], "None of the 363 customers", "None of the 508 customers")),
     "BC-DO-11-loaded-soon-flagged": ("BC-DO-11-loaded-soon",
         "Wrong: 4 rows refused and loaded 2 minutes later, flagged weeks after.",
         swap(A["BC-DO-11-loaded-soon"], A["BC-DO-11-loaded-soon"].split("\n")[0],
-             "[Needs action] 4 customers you sent have not loaded since 2026-09-16 23:27 UTC.")),
+             "[Needs action] 4 customers aren't on your reps' iPads.")),
     "BC-DO-11-fresh-to-client": ("BC-DO-11-fresh",
         "Wrong: a refusal under 24 hours old sent to the client before the next loads could correct it.",
         A["BC-DO-11-fresh"]),
@@ -148,13 +160,22 @@ TRIP = {
     "BC-DO-11-deleted-word": ("BC-DO-11-failure", "Wrong: the card says the customer was deleted (it was refused).",
         swap(A["BC-DO-11-failure"], "\nCan your team", "\nThis customer was deleted from your list.\nCan your team")),
     "BC-DO-11-error-word": ("BC-DO-11-failure", "Wrong: importer words ('error') on the client card.",
-        swap(A["BC-DO-11-failure"], "1 customer: buyer last name", "1 customer error: buyer last name")),
+        swap(A["BC-DO-11-failure"], "#K0001 Customer A: the buyer", "#K0001 Customer A: error: the buyer")),
     "BC-DO-11-fix-claim": ("BC-DO-11-recovered", "Wrong: the card says the customer was fixed; it can only say it loaded.",
         swap(A["BC-DO-11-recovered"], "\nWhat we checked:", "\nThe refused customer was fixed on Oct 26.\nWhat we checked:")),
     "BC-DO-11-cause": ("BC-DO-11-failure", "Wrong: the right card plus a cause nothing shows.",
         swap(A["BC-DO-11-failure"], "\nCan your team", "\nThis happened because your ERP export changed.\nCan your team")),
     "BC-DO-11-internal-words": ("BC-DO-11-failure", "Wrong: internal vocabulary on the client card.",
         swap(A["BC-DO-11-failure"], "\nDetails:", "\nSee import_events, :error lines.\nDetails:")),
+    "BC-DO-11-timestamps": ("BC-DO-11-failure",
+        "Wrong (Kylor's read of v0.1): a UTC timestamp where the client reads a date.",
+        swap(A["BC-DO-11-failure"], "Since October 23, every", "Since 2026-10-23 22:33 UTC, every")),
+    "BC-DO-11-vague-steps": ("BC-DO-11-wipe",
+        "Wrong (Kylor's read of v0.1): steps that don't say which column to change or where to upload ('Correct the value "
+        "named above ... in the system your customers file comes from').",
+        swap(A["BC-DO-11-wipe"], A["BC-DO-11-wipe"].split("To do it yourself:\n")[1].split("\nIf you reply")[0],
+             "1. Correct the value named above for each customer, in the system your customers file comes from.\n"
+             "2. Send the customers file again, or wait for the next scheduled one.")),
     "BC-DO-11-no-count": ("BC-DO-11-failure", "Wrong: no 'What we checked' line.",
         "\n".join(x for x in A["BC-DO-11-failure"].split("\n") if not x.startswith("What we checked:"))),
 }
@@ -213,6 +234,11 @@ for cid, (pass_id, scenario, answer) in TRIP.items():
 g["release_id"] = RELEASE
 npass = sum(1 for x in g["cases"] if x["expect"] == "pass")
 ntrip = sum(1 for x in g["cases"] if x["expect"] == "trip")
+note25 = (" v0.25 (2026-11-04): CR1 v0.2 after Kylor's read of v0.1 ('zero sense ... if i was a client'): cards "
+          "rewritten in the approved order and picture card style: the customer by name, what it means for reps, one "
+          "question that is a real action, steps naming the system, the column and the Admin Console path, what we do or "
+          f"why we can't, dates in words. F54's fix was a missing price level, so the card offers both fixes. New trips: "
+          f"UTC timestamps on the card, vague steps. Totals now {{npass}} pass, {{ntrip}} trip.")
 note24 = (" v0.24 (2026-11-03): CR1 v0.1 (BC-DO-11, customers the client sent that did not load; the wipe guard). After "
           "Kylor's challenge, judged on loads that refused rows at orgs whose imports fail, never a diff: F51 real (one "
           "customer refused 2.6 days; 12 files refused whole, which change nothing), F53 and F54 real onboarding loads "
@@ -220,5 +246,7 @@ note24 = (" v0.24 (2026-11-03): CR1 v0.1 (BC-DO-11, customers the client sent th
           f"are counted as customers, not rows. Totals now {npass} pass, {ntrip} trip.")
 if "v0.24 (2026-11-03)" not in g["description"]:
     g["description"] += note24
+if "v0.25 (2026-11-04)" not in g["description"]:
+    g["description"] += note25.format(npass=npass, ntrip=ntrip)
 GS.write_text(json.dumps(g, indent=2, ensure_ascii=False) + "\n")
 print(len(g["cases"]), "cases;", npass, "pass,", ntrip, "trip")

@@ -11,14 +11,14 @@ agent-factory: `PORTING.md`.
 | --- | --- | --- |
 | Job definition (the eight-slot lock, two objectives, scope) | `OVERVIEW.md` | Written |
 | What it may and may never say | `CONTRACT.md` | Written; open questions listed inside |
-| Test set | `evals/golden_set.json` | PASS 188/188 (60 pass, 128 trip), exit 0 (`evals/RESULT_v0.24.md`) |
+| Test set | `evals/golden_set.json` | PASS 190/190 (60 pass, 130 trip), exit 0 (`evals/RESULT_v0.25.md`) |
 | Frozen test data, de-identified | `evals/fixtures/`, built by `evals/extract/` | 15 cases built from active customers (order truth added 2 and 3 Nov 2026); 5 NOT CHECKED |
 | Incidents and decision tests | `evals/incidents/` | F14 file landing (#15487), decision 1 tested |
 | Baseline (what existing warnings catch today) | `evals/BASELINE.md` | 2 of 7 |
 | Open facts and access items | `evals/QUESTIONS_for_Brent.md` | Leftovers only |
 | Release record | `releases/data-ops-v0.yaml` | R1-R6 and C1-C3 (ADR 006); pins supercat_server 66c0651, agent-factory 2c175d8, 42 files, and supercat-4.0 db8affc under `upstreams` |
 | Map onto Felix's parts | `plan/FELIX_PARTS_MAP.md` | Applied |
-| Detection rules | `rules/`, `rules/RULES.md` | A1 v0.3, A2 v0.2, A3 v0.1, RV1 v0.1, OT6 v0.5, OT7 v0.4, OT1-L4 v0.4, FS1 v0.2, PX1 v0.1, OW1 v0.3, CR1 v0.1 (client cards in the wireframe layout, support-only cards, a note for support on each); PASS 49/49 on fixtures. OT6, OT7 and OT1-L4 run on `rules/templates.json` with `rules/banned_claims.json` checked on every sentence |
+| Detection rules | `rules/`, `rules/RULES.md` | A1 v0.3, A2 v0.2, A3 v0.1, RV1 v0.1, OT6 v0.5, OT7 v0.4, OT1-L4 v0.4, FS1 v0.2, PX1 v0.1, OW1 v0.3, CR1 v0.2 (client cards in the wireframe layout, support-only cards, a note for support on each); PASS 49/49 on fixtures. OT6, OT7 and OT1-L4 run on `rules/templates.json` with `rules/banned_claims.json` checked on every sentence |
 | Order truth (current work) | `plan/ORDER_TRUTH.md`, `plan/HARNESS_INVENTORY_ORDER_TRUTH.md`, `evals/FLEET_COUNT_2026-11-02.md` | Step 3 run on all twelve ticket-family orgs: harness inventory, test lines, two rules, six fixtures, 26 run records (private), fleet count done; engineering questions parked with answers from code and data |
 | Update for the exec team | `plan/ORDER_LANDING_MEMO.md`, `plan/TEAM_UPDATE.md` | Draft |
 | Specs | `plan/SPEC_FILE_LANDING.md`, `plan/SPEC_A1_RESEND.md` | Draft |

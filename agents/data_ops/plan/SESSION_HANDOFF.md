@@ -9,9 +9,10 @@ not travel; what matters from them is copied here.
 **Start the next session with `plan/NEXT_SESSION_PROMPT.md`.** The plan is `plan/DATA_HEALTH_POV.md`: this agent is
 the Data Health Monitor.
 
-**Built 2026-11-03 (later): BC-DO-11, CR1 v0.1, customers the client sent that did not load** (`evals/RESULT_v0.24.md`).
+**Built 2026-11-03 (later): BC-DO-11, CR1 v0.2, customers the client sent that did not load** (`evals/RESULT_v0.24.md`, v0.2 cards `evals/RESULT_v0.25.md`).
 **At Stop 2: waiting on Kylor's read** of private `reports/customers_refused_2026-11-03.html` (and a reviewer, if he
-asks for one). Tests: golden set v0.24 PASS 188/188 (60 pass, 128 trip); rule output PASS 49/49.
+asks for one). Tests: golden set v0.25 PASS 190/190 (60 pass, 130 trip); rule output PASS 49/49.
+- Kylor on v0.1 (2026-11-04): "zero sense ... if i was a client"; steps gave "no clue what to do". v0.2 rewrote every card in the approved order and picture card style (customer by name, real action, system, column and Admin Console path, dates in words). Read 23 showed F54's fix was adding price level 'net', so its card offers both fixes.
 - Stop 1 (F21): two clean loads, 277 customers, nothing dropped (file diff: Sep 17 to Oct 23 added 10, dropped none).
   F21's real issue is drift against the ERP (#15344 asks for it; 11 live accounts the ERP export lacks are kept by hand).
 - Kylor's challenge: judge loads that refused rows at orgs whose imports fail, never a diff. Fleet read (30 days) put

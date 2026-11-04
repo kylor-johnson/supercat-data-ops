@@ -400,7 +400,7 @@ claimed; a cause; internal names.
 (F53 real: every row refused, 363 customers), BC-DO-11-wipe-price (F54 real: 389 rows, one price code),
 BC-DO-11-fresh (F51 real, under 24 hours: NOT CHECKED), BC-DO-11-recovered (F51 real, Nov 3), BC-DO-11-counterexample
 (F51 real: last file refused whole), BC-DO-11-loaded-soon (F22 real: refused, loaded 2 minutes later),
-BC-DO-11-clean (F21 real); 13 trips (a diff flagged, a whole-file refusal as a wipe, rows as customers, a refusal
+BC-DO-11-clean (F21 real); 15 trips (UTC timestamps on the card and vague steps, from Kylor's read of v0.1; a diff flagged, a whole-file refusal as a wipe, rows as customers, a refusal
 corrected at once flagged, a fresh refusal to the client, two misses, "deleted", "error", a fix claimed, cause,
 internal words, no count). **Missing:** each load's row count (the health record); customer counts at past moments
 (the as-of fixtures use the Nov 3 count or 0 from the code, and say so); products (the same full replace, next).

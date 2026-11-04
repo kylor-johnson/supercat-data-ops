@@ -19,6 +19,9 @@
     "org": "F22",
     "expected": "NOTHING (support only): 4 rows refused on Sep 16 (buyer email), loaded 2 minutes later; every load since is clean."
   },
+  "source": "",
+  "schedule": "",
+  "customers": {},
   "case": "F22 onboarding (customers, NetSuite build): 4 refused rows corrected at once",
   "as_of": "2026-11-03T23:00:00",
   "loads": [

@@ -20,6 +20,17 @@
     "derived": "The real loads up to 2026-10-26 12:40; the customer count read on Nov 3 (3,839) stands in for the count at that moment (not read).",
     "expected": "ALERT (client): 1 customer refused on every load since 2026-10-23 22:33 (buyer last name over 25 characters), more than 24 hours."
   },
+  "source": "Business Central",
+  "schedule": "every 2 hours",
+  "customers": {
+    "K0001": "Customer A"
+  },
+  "whole_missing": [
+    "BillToAddress1",
+    "BillToCity",
+    "BillToPostCode",
+    "BillToState"
+  ],
   "case": "F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1)",
   "as_of": "2026-10-26T12:40:00",
   "loads": [

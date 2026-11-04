@@ -1,5 +1,5 @@
 {
-  "version": "0.14",
+  "version": "0.15",
   "about": "Admin cards v2 for the order-truth contracts (plan/CARD_V2.md; Kylor 2026-11-03: concrete names, SuperCat owns its failures, who has to do what, one yes/no question when the client must decide). A card: status and headline; what happened; What we found; What we need from you; What you can do now; What we'll do once you say yes; everything else; What we checked: N of M. Each result also carries a note for SuperCat support (never shown to the client). A template names its facts as {path}; rules/common.py fill() puts the value in and refuses a fact the read did not produce. No number or name is ever typed here. Reword here, not in rule code.",
   "sections": {
     "found": "What we found:",
@@ -301,51 +301,117 @@
     "note_not_checked": "Not checked: which collections each file carries (the import log keeps warnings, not rows); collection counts in earlier loads (the health record will keep each run's); whether reps' iPads have synced since the last load."
   },
   "BC-DO-11": {
-    "contract_version": "0.1",
-    "v3_head_wipe": "{refused} of the {sent} {unit_many} in your last customers file didn't load",
-    "v3_line_wipe": "Each customers file replaces the whole customer list, so reps now see {now} customers on the iPad, and orders can't be written for the others.",
-    "v3_head_refused": "{refused} {noun} you sent {has} not loaded since {since} UTC",
-    "v3_line_refused": "Each customers file replaces the whole customer list, so a customer that doesn't load is off reps' iPads, and orders can't be written for it, until a file loads it.",
-    "v3_q": "Can your team correct the values below so the next customers file loads them?",
-    "steps": [
-      "Correct the value named above for each customer, in the system your customers file comes from.",
-      "Send the customers file again, or wait for the next scheduled one.",
-      "After it loads, refresh an iPad and look up one of these customers."
-    ],
-    "found_title": "Customers that didn't load, and what to correct:",
-    "kinds": {
-      "price_code": "price code '{value}' is not one of your price levels",
-      "country": "country '{value}' needs the 2-letter code (for example US)",
-      "last_name_long": "buyer last name is longer than 25 characters",
-      "first_name_long": "buyer first name is too long",
-      "email": "buyer email is not a valid address",
-      "dup_code": "the same customer number is in the file twice",
-      "state_blank": "bill-to or ship-to state is blank",
-      "shortname_long": "short name is longer than 25 characters",
-      "fields": "the row has a different number of columns than the header"
+    "contract_version": "0.2",
+    "about": "Client cards in the wireframe layout (card3), written the way the approved order and picture cards are (Kylor 2026-11-03/04): the customer by name, what it means for reps, one question that is a real action, steps that name the system, the column and the Admin Console path, what we do on 'Do it for me' (or why we can't), everything else, What we checked. Dates in words, never UTC timestamps. No importer words.",
+    "head_one": "{cust.label} isn't on your reps' iPads",
+    "head_some": "{lost} customers aren't on your reps' iPads",
+    "head_none": "None of the {sent} customers in your last customers file are on your reps' iPads",
+    "head_most": "{lost} of the {sent} customers in your last customers file aren't on your reps' iPads",
+    "line_feed": "Since {since_day}, every customer update from {source} has left {them} out: {why}. Until that changes, reps can't see {them} or write orders for {them}.",
+    "line_file": "Your customers file of {file_day} left {them} out: {why}. Until it loads, reps can't see {them} or write orders for {them}.",
+    "line_wipe": "Your customers file of {file_day} {why_all}, so none of them loaded. Until a corrected file loads, reps see no customers and can't write orders.",
+    "line_most": "Your customers file of {file_day} {why_all}, so {lost} of them didn't load. Until a corrected file loads, reps can't see them or write orders for them.",
+    "why": {
+      "last_name_long": "the buyer's last name is longer than the 25 characters eCat allows",
+      "first_name_long": "the buyer's first name is longer than eCat allows",
+      "email": "the buyer email isn't a valid email address",
+      "dup_code": "the same customer number appears twice in the file",
+      "state_blank": "the bill-to or ship-to state is blank",
+      "shortname_long": "the short name is longer than the 25 characters eCat allows",
+      "country": "the country is \"{value}\" instead of the 2-letter code (for example US)",
+      "price_code": "the price code \"{value}\" isn't one of your price levels",
+      "fields": "the row has a different number of columns than the header row",
+      "other": "a value eCat couldn't accept (SuperCat support will check it with you)"
     },
-    "row": "{row.n} {row.noun}: {row.what}{row.which}",
-    "row_other": "{other.n} {other.noun} for a value SuperCat support will check with you",
-    "checked": "{accepted} of {loads} customers loads from {first} to {last} UTC loaded ({whole} refused whole); {now} customers in your customer list now.",
-    "checked_none": "0 customers loads in the last {window} days.",
-    "headline_no_loads": "No customers file loaded in the last {window} days",
-    "happened_no_loads": "So there is no load to check. Not checked.",
-    "headline_all_whole": "Every customers file in the last {window} days was refused whole",
-    "happened_all_whole": "None of them changed the customer list; {now} customers are in it now.",
-    "headline_clean": "Every customer in your last customers file loaded",
-    "happened_clean": "The last customers file to load ({last_ok} UTC) had no customer it couldn't load; {now} customers are in your list now.",
-    "happened_whole_after": "A later file ({whole_after} UTC) was refused whole and changed nothing.",
-    "headline_fresh": "{refused} {noun} didn't load in the last customers file; checking again after {hours} hours",
-    "happened_fresh": "Not loading since {since} UTC. If the same customers still don't load {hours} hours after that, this becomes a client card. Not checked yet.",
-    "note_mechanism": "A customers load skips a row that fails a check (logged with its line); only a missing required column refuses the file whole; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 314cafcf0, Importer::CustomerImporter.import). Each refused row is a customer off the iPad until a file loads it.",
-    "note_loads": "{loads} customers loads ({first} to {last} UTC): {accepted} accepted, {whole} refused whole; the latest accepted ({last_ok} UTC) refused {refused_rows} {rows} ({refused} {noun}); {now} customers now ({share} percent of those sent were refused).",
-    "note_run": "Refused rows on {run.n} accepted {run.loads} in a row, {run.start} to {run.end} UTC (up to {run.max} a load); loaded again: {run.loaded}.",
-    "note_whole": "Files refused whole (a required column missing; the list did not change): {whole} in the window; the latest: {whole_dates}.",
-    "note_wipe": "Refused rows are {share} percent of the customers sent: the list is close to empty after this load (the wipe guard). On an onboarding file SuperCat built, check SuperCat's own mapping before asking the client.",
-    "note_held": "Refusals have held since {since} UTC, {hours} hours or more, across loads: client card.",
-    "note_fresh": "Refusals began {since} UTC, under {hours} hours before the read: watching, not on a client card yet.",
+    "why_all": {
+      "country": "gives every customer's country as \"{value}\"; eCat needs the 2-letter code, \"US\"",
+      "price_code": "gives every customer the price code \"{value}\", and you don't have a price level with that code",
+      "other": "has values eCat couldn't accept on every row"
+    },
+    "q": {
+      "feed": "Can your team change this in {source}? Reply \"Done\" once it's changed, and we'll tell you when {it_label} is back on the iPad.",
+      "country": "Want us to change \"{value}\" to \"US\" in that file and load it again? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).",
+      "price_code": "Want us to add a price level with the code \"{value}\" and load the file again? Reply \"Do it for me\" and tell us which price it should show, or \"I'll do it myself\" (steps below).",
+      "file": "Want us to correct these customers in that file and load it again? Reply \"Do it for me\", or \"I'll do it myself\" (steps below)."
+    },
+    "found_title": "The customers",
+    "row": "#{row.number} {row.name}: {row.why}",
+    "row_all": "All {n} customers: {why}",
+    "more_rows": "And {more.n} more with the same problem.",
+    "steps": {
+      "feed": [
+        "In {source}, open customer #{cust.number} ({cust.name}).",
+        "{fix}",
+        "The next update from {source} ({schedule}) brings it in. Reply \"Done\" and we'll check it's on the iPad."
+      ],
+      "feed_many": "Do the same for each customer listed above.",
+      "country": [
+        "In your customers file, change \"{value}\" to \"US\" in the BillToCountry and ShipToCountry columns, on every row."
+      ],
+      "shortname": "Shorten BillToShortName to 25 characters or fewer for the {n} customers listed above.",
+      "price_code": [
+        "Either add the price level: in the Admin Console, go to Products → Price Levels and add one with the code \"{value}\".",
+        "Or change DefaultPriceCode in your customers file to one of your price levels: {levels}."
+      ],
+      "file": [
+        "Correct each customer in your customers file as named above."
+      ],
+      "upload": "In the Admin Console, go to Tools → Upload Data → Customers and upload the file (or put it in your FTP /data folder as before).",
+      "check": "When it has loaded, sync an iPad and look up one of these customers."
+    },
+    "we_do": {
+      "country": "We change \"{value}\" to \"US\" in the file you sent{also}, load it, and tell you when your customers are on the iPad.",
+      "also_short": " and shorten the {n} short names to 25 characters",
+      "price_code": "We add a price level with the code \"{value}\" showing the price you pick, load your file again, and tell you when your customers are on the iPad.",
+      "file": "We correct the customers named above in the file you sent, load it, and tell you when they are on the iPad."
+    },
+    "cant_do": "We can't change this one for you: each update from {source} replaces your whole customer list, so the change has to be made in {source}.",
+    "fine_feed": "Everything else is fine: the other {now} customers in each update are on the iPad.",
+    "checked_feed": "{accepted} of {loads} customer updates from {source} {between}, each checked for customers it left out{whole_part}.",
+    "checked_file": "{accepted} of {loads} customers files loaded {between}, each checked for customers it left out{whole_part}.",
+    "whole_part": " ({whole} more {were} turned away whole and changed nothing)",
+    "checked_none": "0 customers files in the last {window} days.",
+    "s_head_no_loads": "No customers file loaded in the last {window} days",
+    "s_no_loads": "So there is nothing to check. Not checked.",
+    "s_head_clean": "Every customer in the last {upd_label} loaded",
+    "s_clean": "The last {upd} ({last_ok_day}) left no customer out; {now} customers are on the iPad now.",
+    "s_past_run": "Earlier, {run.n} {run.upds} in a row ({run.start_day} to {run.end_day}) left out {run.max} {run.custs}; {run.after}.",
+    "s_after_loaded": "{run.they_have} loaded on every {upd} since {run.loaded_day}",
+    "s_after_open": "{run.they} {run.are} still out",
+    "s_whole_after": "A later {upd} ({whole_day}) was missing the {cols} {col_noun}, so it was turned away whole and changed nothing.",
+    "s_head_all_whole": "Every customers file in the last {window} days was turned away whole",
+    "s_all_whole": "None of them changed the customer list; {now} customers are on the iPad now.",
+    "s_head_fresh": "{cust.label} was left out of the last {run_n}; the client gets a card on {deadline} if it's still out",
+    "s_fresh": "Left out since {since_day}. If {it_they} {is_are} still out 24 hours after that, the client gets the card above. Not checked yet.",
+    "note_mechanism": "A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 314cafcf0, Importer::CustomerImporter.import).",
+    "note_loads": "{loads} customers loads ({first} to {last} UTC): {accepted} accepted, {whole} turned away whole; the latest accepted ({last_ok} UTC) skipped {refused_rows} {rows} ({lost} {custs}); {now} customers now ({share} percent of those sent).",
+    "note_run": "Rows skipped on {run.n} accepted {run.loads} in a row, {run.start} to {run.end} UTC (up to {run.max} a load); loaded again: {run.loaded}.",
+    "note_whole": "Turned away whole (a required column missing; the list did not change): {whole} in the window; the latest: {whole_dates}.",
+    "note_wipe": "{share} percent of the customers sent were skipped: the list is close to empty (the wipe guard). On an onboarding file SuperCat built, check SuperCat's own mapping first.",
+    "note_held": "Left out since {since} UTC, 24 hours or more: client card.",
+    "note_fresh": "Left out since {since} UTC, under 24 hours before the read: support only until then.",
+    "note_price_levels": "Price levels at the read: {levels}.",
     "note_a2": "Whole-file refusals are A2's (a file rejected whole); this check has no accepted load to judge.",
     "note_case": "Serves: {case}.",
-    "note_not_checked": "Not checked: how many rows each file held (the import log keeps refused lines, not row counts; customers now plus refused is the estimate for the latest load); which customers a file left out on purpose (a diff is never this check's signal, Kylor 2026-11-03); whether reps' iPads have synced since the last load."
+    "note_not_checked": "Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal, Kylor 2026-11-03); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced.",
+    "fix": {
+      "last_name_long": "Shorten the buyer's last name to 25 characters or fewer, and save.",
+      "first_name_long": "Shorten the buyer's first name, and save.",
+      "email": "Correct the buyer's email address (one address only), and save.",
+      "dup_code": "Make sure the customer number is used once, and save.",
+      "state_blank": "Fill in the bill-to and ship-to state, and save.",
+      "shortname_long": "Shorten the short name to 25 characters or fewer, and save.",
+      "country": "Set the country to its 2-letter code (for example US), and save.",
+      "price_code": "Set the price code to one of your price levels, and save.",
+      "fields": "Check the row for an extra comma or a missing column, and save.",
+      "other": "Ask SuperCat support which value to change."
+    },
+    "row_unnamed": "#{row.number}: {row.why}",
+    "between": "between {first_day} and {last_day}",
+    "between_one": "on {last_day}",
+    "s_past_run_one": "Earlier, the {upd} of {run.start_day} left out {run.max} {run.custs}; {run.after}.",
+    "s_after_next": "{run.they} loaded with the next {upd}, {run.gap} later",
+    "s_whole_after_nocols": "A later {upd} ({whole_day}) was turned away whole and changed nothing.",
+    "s_head_fresh_many": "{lost} customers were left out of the last {run_n}; the client gets a card on {deadline} if they're still out"
   }
 }

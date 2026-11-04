@@ -19,6 +19,17 @@
     "org": "F51",
     "expected": "NOTHING (support only): the last load refused no row; the Oct 23 to 26 refusals and the 12 files refused whole are in the note."
   },
+  "source": "Business Central",
+  "schedule": "every 2 hours",
+  "customers": {
+    "K0001": "Customer A"
+  },
+  "whole_missing": [
+    "BillToAddress1",
+    "BillToCity",
+    "BillToPostCode",
+    "BillToState"
+  ],
   "case": "F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1)",
   "as_of": "2026-11-03T23:00:00",
   "loads": [

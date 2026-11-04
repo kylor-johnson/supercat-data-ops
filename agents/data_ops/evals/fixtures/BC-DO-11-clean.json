@@ -19,6 +19,9 @@
     "org": "F21",
     "expected": "NOTHING (support only): two clean loads in 90 days; the 11 live accounts the ERP export lacks are kept by hand, a diff, never this check's signal."
   },
+  "source": "",
+  "schedule": "",
+  "customers": {},
   "case": "F21 (Business Central; HelpScout #15344, missing customers reported 2026-10-14; runbook 'flag missing customers')",
   "as_of": "2026-11-03T23:00:00",
   "loads": [

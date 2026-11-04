@@ -20,6 +20,16 @@
     "derived": "The real loads up to 2026-04-18 10:50. Customers at that moment: 0 (Inferred from the code: every accepted load since the first refused every row, and a load keeps only the rows that pass).",
     "expected": "ALERT (client, wipe): 508 of 508 customers in the last file did not load; country 'USA' needs the 2-letter code; 11 also have a short name over 25 characters."
   },
+  "source": "",
+  "schedule": "",
+  "customers": {
+    "K0253": "Customer B",
+    "K0063": "Customer C",
+    "K0239": "Customer D",
+    "K0031": "Customer E",
+    "K0066": "Customer F",
+    "K0139": "Customer G"
+  },
   "case": "F53 onboarding (customers file, April 2026): every row refused, no fatal; the wipe guard (POV item 1)",
   "as_of": "2026-04-18T10:50:00",
   "loads": [
