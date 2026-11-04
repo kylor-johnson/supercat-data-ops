@@ -1,0 +1,40 @@
+{
+  "header": {
+    "tables_read": {
+      "import_events": [
+        "created_at",
+        "data (customers block: fatal, refused-row and warning lines)"
+      ],
+      "customers": [
+        "count"
+      ]
+    },
+    "sql": "rules/bc_do_11_customers_refused.py LIVE_SQL_LOADS, LIVE_SQL_LATEST, LIVE_SQL_COUNT, one org per read, 2026-11-03",
+    "window": "customers loads in the 90 days before as_of",
+    "pseudonyms": "Customer numbers replaced by K0001.. per org; counts, times and messages otherwise real.",
+    "fixture_run": "This is a frozen fixture, never a customer alert.",
+    "raw_source": "Private raw/live_2026-11-03/wipe_guard/.",
+    "case": "BC-DO-11",
+    "part": "counterexample",
+    "org": "F21",
+    "expected": "NOTHING (support only): two clean loads in 90 days; the 11 live accounts the ERP export lacks are kept by hand, a diff, never this check's signal."
+  },
+  "case": "F21 (Business Central; HelpScout #15344, missing customers reported 2026-10-14; runbook 'flag missing customers')",
+  "as_of": "2026-11-03T23:00:00",
+  "loads": [
+    [
+      "2026-09-17T19:14:13",
+      0,
+      0,
+      0
+    ],
+    [
+      "2026-10-23T17:41:14",
+      0,
+      0,
+      0
+    ]
+  ],
+  "customers_now": 277,
+  "latest_refused": []
+}

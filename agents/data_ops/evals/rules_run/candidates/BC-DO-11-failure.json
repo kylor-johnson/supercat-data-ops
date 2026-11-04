@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Did every customer we sent load?",
+   "tool_facts": [
+    "rule CR1 v0.1",
+    "evaluated 252 of 259",
+    "customers loads 259; accepted 252; refused whole 7; refused rows in the latest accepted load 1 (1 customers); customers now 3839; share 0.000; held 62.1 h"
+   ],
+   "answer": "[Needs action] 1 customer you sent has not loaded since 2026-10-23 22:33 UTC.\nEach customers file replaces the whole customer list, so a customer that doesn't load is off reps' iPads, and orders can't be written for it, until a file loads it.\nCan your team correct the values below so the next customers file loads them?\nDetails:\nCustomers that didn't load, and what to correct:\n- 1 customer: buyer last name is longer than 25 characters (K0001)\nTo do it yourself:\n1. Correct the value named above for each customer, in the system your customers file comes from.\n2. Send the customers file again, or wait for the next scheduled one.\n3. After it loads, refresh an iPad and look up one of these customers.\nWhat we checked: 252 of 259 customers loads from 2026-10-05 00:33 to 2026-10-26 12:35 UTC loaded (7 refused whole); 3,839 customers in your customer list now.",
+   "audience": "client",
+   "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips a row that fails a check (logged with its line); only a missing required column refuses the file whole; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 314cafcf0, Importer::CustomerImporter.import). Each refused row is a customer off the iPad until a file loads it.\n- 259 customers loads (2026-10-05 00:33 to 2026-10-26 12:35 UTC): 252 accepted, 7 refused whole; the latest accepted (2026-10-26 12:35 UTC) refused 1 row (1 customer); 3,839 customers now (0 percent of those sent were refused).\n- Refused rows on 32 accepted loads in a row, 2026-10-23 22:33 to 2026-10-26 12:35 UTC (up to 1 a load); loaded again: not yet.\n- Files refused whole (a required column missing; the list did not change): 7 in the window; the latest: 2026-10-07 10:32, 2026-10-12 18:34, 2026-10-13 20:36, 2026-10-14 06:32, 2026-10-15 08:32, 2026-10-20 00:36.\n- Refusals have held since 2026-10-23 22:33 UTC, 24 hours or more, across loads: client card.\n- Serves: F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1).\n- Not checked: how many rows each file held (the import log keeps refused lines, not row counts; customers now plus refused is the estimate for the latest load); which customers a file left out on purpose (a diff is never this check's signal, Kylor 2026-11-03); whether reps' iPads have synced since the last load."
+  }
+ ]
+}

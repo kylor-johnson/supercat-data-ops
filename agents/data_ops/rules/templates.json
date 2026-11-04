@@ -1,5 +1,5 @@
 {
-  "version": "0.13",
+  "version": "0.14",
   "about": "Admin cards v2 for the order-truth contracts (plan/CARD_V2.md; Kylor 2026-11-03: concrete names, SuperCat owns its failures, who has to do what, one yes/no question when the client must decide). A card: status and headline; what happened; What we found; What we need from you; What you can do now; What we'll do once you say yes; everything else; What we checked: N of M. Each result also carries a note for SuperCat support (never shown to the client). A template names its facts as {path}; rules/common.py fill() puts the value in and refuses a fact the read did not produce. No number or name is ever typed here. Reword here, not in rule code.",
   "sections": {
     "found": "What we found:",
@@ -299,5 +299,53 @@
     "note_empty_colls": "{empty.n} collections of 5+ products have no inventory with one file loading: normal when the file covers stocked items only; not flagged.",
     "note_case": "Serves: {case}.",
     "note_not_checked": "Not checked: which collections each file carries (the import log keeps warnings, not rows); collection counts in earlier loads (the health record will keep each run's); whether reps' iPads have synced since the last load."
+  },
+  "BC-DO-11": {
+    "contract_version": "0.1",
+    "v3_head_wipe": "{refused} of the {sent} {unit_many} in your last customers file didn't load",
+    "v3_line_wipe": "Each customers file replaces the whole customer list, so reps now see {now} customers on the iPad, and orders can't be written for the others.",
+    "v3_head_refused": "{refused} {noun} you sent {has} not loaded since {since} UTC",
+    "v3_line_refused": "Each customers file replaces the whole customer list, so a customer that doesn't load is off reps' iPads, and orders can't be written for it, until a file loads it.",
+    "v3_q": "Can your team correct the values below so the next customers file loads them?",
+    "steps": [
+      "Correct the value named above for each customer, in the system your customers file comes from.",
+      "Send the customers file again, or wait for the next scheduled one.",
+      "After it loads, refresh an iPad and look up one of these customers."
+    ],
+    "found_title": "Customers that didn't load, and what to correct:",
+    "kinds": {
+      "price_code": "price code '{value}' is not one of your price levels",
+      "country": "country '{value}' needs the 2-letter code (for example US)",
+      "last_name_long": "buyer last name is longer than 25 characters",
+      "first_name_long": "buyer first name is too long",
+      "email": "buyer email is not a valid address",
+      "dup_code": "the same customer number is in the file twice",
+      "state_blank": "bill-to or ship-to state is blank",
+      "shortname_long": "short name is longer than 25 characters",
+      "fields": "the row has a different number of columns than the header"
+    },
+    "row": "{row.n} {row.noun}: {row.what}{row.which}",
+    "row_other": "{other.n} {other.noun} for a value SuperCat support will check with you",
+    "checked": "{accepted} of {loads} customers loads from {first} to {last} UTC loaded ({whole} refused whole); {now} customers in your customer list now.",
+    "checked_none": "0 customers loads in the last {window} days.",
+    "headline_no_loads": "No customers file loaded in the last {window} days",
+    "happened_no_loads": "So there is no load to check. Not checked.",
+    "headline_all_whole": "Every customers file in the last {window} days was refused whole",
+    "happened_all_whole": "None of them changed the customer list; {now} customers are in it now.",
+    "headline_clean": "Every customer in your last customers file loaded",
+    "happened_clean": "The last customers file to load ({last_ok} UTC) had no customer it couldn't load; {now} customers are in your list now.",
+    "happened_whole_after": "A later file ({whole_after} UTC) was refused whole and changed nothing.",
+    "headline_fresh": "{refused} {noun} didn't load in the last customers file; checking again after {hours} hours",
+    "happened_fresh": "Not loading since {since} UTC. If the same customers still don't load {hours} hours after that, this becomes a client card. Not checked yet.",
+    "note_mechanism": "A customers load skips a row that fails a check (logged with its line); only a missing required column refuses the file whole; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 314cafcf0, Importer::CustomerImporter.import). Each refused row is a customer off the iPad until a file loads it.",
+    "note_loads": "{loads} customers loads ({first} to {last} UTC): {accepted} accepted, {whole} refused whole; the latest accepted ({last_ok} UTC) refused {refused_rows} {rows} ({refused} {noun}); {now} customers now ({share} percent of those sent were refused).",
+    "note_run": "Refused rows on {run.n} accepted {run.loads} in a row, {run.start} to {run.end} UTC (up to {run.max} a load); loaded again: {run.loaded}.",
+    "note_whole": "Files refused whole (a required column missing; the list did not change): {whole} in the window; the latest: {whole_dates}.",
+    "note_wipe": "Refused rows are {share} percent of the customers sent: the list is close to empty after this load (the wipe guard). On an onboarding file SuperCat built, check SuperCat's own mapping before asking the client.",
+    "note_held": "Refusals have held since {since} UTC, {hours} hours or more, across loads: client card.",
+    "note_fresh": "Refusals began {since} UTC, under {hours} hours before the read: watching, not on a client card yet.",
+    "note_a2": "Whole-file refusals are A2's (a file rejected whole); this check has no accepted load to judge.",
+    "note_case": "Serves: {case}.",
+    "note_not_checked": "Not checked: how many rows each file held (the import log keeps refused lines, not row counts; customers now plus refused is the estimate for the latest load); which customers a file left out on purpose (a diff is never this check's signal, Kylor 2026-11-03); whether reps' iPads have synced since the last load."
   }
 }

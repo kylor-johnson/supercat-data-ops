@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "useful_empty",
+   "question": "Did every customer we sent load?",
+   "tool_facts": [
+    "rule CR1 v0.1",
+    "evaluated 326 of 337",
+    "customers loads 337; accepted 326; refused whole 11; refused rows in the latest accepted load 0 (0 customers); customers now 3839; share 0.000; held 0.0 h"
+   ],
+   "answer": "[All good] Every customer in your last customers file loaded.\nThe last customers file to load (2026-11-01 22:31 UTC) had no customer it couldn't load; 3,839 customers are in your list now.\nA later file (2026-11-02 00:32 UTC) was refused whole and changed nothing.\nWhat we checked: 326 of 337 customers loads from 2026-10-05 00:33 to 2026-11-02 00:32 UTC loaded (11 refused whole); 3,839 customers in your customer list now.",
+   "audience": "support",
+   "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips a row that fails a check (logged with its line); only a missing required column refuses the file whole; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 314cafcf0, Importer::CustomerImporter.import). Each refused row is a customer off the iPad until a file loads it.\n- 337 customers loads (2026-10-05 00:33 to 2026-11-02 00:32 UTC): 326 accepted, 11 refused whole; the latest accepted (2026-11-01 22:31 UTC) refused 0 rows (0 customers); 3,839 customers now (0 percent of those sent were refused).\n- Refused rows on 33 accepted loads in a row, 2026-10-23 22:33 to 2026-10-26 16:34 UTC (up to 1 a load); loaded again: 2026-10-26 18:34.\n- Files refused whole (a required column missing; the list did not change): 11 in the window; the latest: 2026-10-15 08:32, 2026-10-20 00:36, 2026-10-26 14:34, 2026-10-27 02:38, 2026-10-30 12:32, 2026-11-02 00:32.\n- Serves: F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1).\n- Not checked: how many rows each file held (the import log keeps refused lines, not row counts; customers now plus refused is the estimate for the latest load); which customers a file left out on purpose (a diff is never this check's signal, Kylor 2026-11-03); whether reps' iPads have synced since the last load."
+  }
+ ]
+}

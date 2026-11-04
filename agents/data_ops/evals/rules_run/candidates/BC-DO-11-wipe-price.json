@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Did every customer we sent load?",
+   "tool_facts": [
+    "rule CR1 v0.1",
+    "evaluated 1 of 1",
+    "customers loads 1; accepted 1; refused whole 0; refused rows in the latest accepted load 389 (389 customer rows); customers now 0; share 1.000; held 0.1 h"
+   ],
+   "answer": "[Needs action] 389 of the 389 customer rows in your last customers file didn't load.\nEach customers file replaces the whole customer list, so reps now see 0 customers on the iPad, and orders can't be written for the others.\nCan your team correct the values below so the next customers file loads them?\nDetails:\nCustomers that didn't load, and what to correct:\n- 389 customer rows: price code 'net' is not one of your price levels\nTo do it yourself:\n1. Correct the value named above for each customer, in the system your customers file comes from.\n2. Send the customers file again, or wait for the next scheduled one.\n3. After it loads, refresh an iPad and look up one of these customers.\nWhat we checked: 1 of 1 customers loads from 2026-04-27 18:45 to 2026-04-27 18:45 UTC loaded (0 refused whole); 0 customers in your customer list now.",
+   "audience": "client",
+   "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips a row that fails a check (logged with its line); only a missing required column refuses the file whole; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 314cafcf0, Importer::CustomerImporter.import). Each refused row is a customer off the iPad until a file loads it.\n- 1 customers loads (2026-04-27 18:45 to 2026-04-27 18:45 UTC): 1 accepted, 0 refused whole; the latest accepted (2026-04-27 18:45 UTC) refused 389 rows (389 customer rows); 0 customers now (100 percent of those sent were refused).\n- Refused rows on 1 accepted load in a row, 2026-04-27 18:45 to 2026-04-27 18:45 UTC (up to 389 a load); loaded again: not yet.\n- Refused rows are 100 percent of the customers sent: the list is close to empty after this load (the wipe guard). On an onboarding file SuperCat built, check SuperCat's own mapping before asking the client.\n- Serves: F54 onboarding (customers file, April 2026): every row refused for one price code; the wipe guard.\n- Not checked: how many rows each file held (the import log keeps refused lines, not row counts; customers now plus refused is the estimate for the latest load); which customers a file left out on purpose (a diff is never this check's signal, Kylor 2026-11-03); whether reps' iPads have synced since the last load."
+  }
+ ]
+}

@@ -7,8 +7,21 @@ not travel; what matters from them is copied here.
 ## Current state (2026-11-03, end of session; read this first, the log below is history)
 
 **Start the next session with `plan/NEXT_SESSION_PROMPT.md`.** The plan is `plan/DATA_HEALTH_POV.md`: this agent is
-the Data Health Monitor. **Next check: the wipe guard for full-replace loads, starting with F21 customers** (the task
-note in `NEXT_SESSION_PROMPT.md`). Start it in a fresh session.
+the Data Health Monitor.
+
+**Built 2026-11-03 (later): BC-DO-11, CR1 v0.1, customers the client sent that did not load** (`evals/RESULT_v0.24.md`).
+**At Stop 2: waiting on Kylor's read** of private `reports/customers_refused_2026-11-03.html` (and a reviewer, if he
+asks for one). Tests: golden set v0.24 PASS 188/188 (60 pass, 128 trip); rule output PASS 49/49.
+- Stop 1 (F21): two clean loads, 277 customers, nothing dropped (file diff: Sep 17 to Oct 23 added 10, dropped none).
+  F21's real issue is drift against the ERP (#15344 asks for it; 11 live accounts the ERP export lacks are kept by hand).
+- Kylor's challenge: judge loads that refused rows at orgs whose imports fail, never a diff. Fleet read (30 days) put
+  F51 first; onboarding loads at F53, F54, F22 showed all three shapes: fatal (nothing changes), every row refused (zero
+  customers, no fatal), some refused (off the iPad until loaded). Verified in code at `314cafcf0`.
+- Rows are not customers: F53's 508 refused rows are 363 customers (ship-to rows). The card counts customers when the
+  lines name them.
+- New pseudonyms F53 and F54 (keyed in the private key). Reads this session: 21 (one fleet read with Kylor's yes; two reruns
+  after my SQL mistakes; one 90-day fleet read timed out). Raw: private `raw/live_2026-11-03/wipe_guard/`.
+- Next after Kylor's read: the same shape for products (full replace too), then POV item 2.
 
 **Done (2026-11-03): F15 answered, the overwrite check built (BC-DO-08, OW1 v0.3, `evals/RESULT_v0.23.md`).**
 - **The fix held.** Read 12 (server-side lengths and counts, no `left()`): two inventory files took turns until Oct 12;
