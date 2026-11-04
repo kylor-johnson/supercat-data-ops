@@ -85,6 +85,20 @@ engineering, and the fleet view: the same failure at many orgs at once is a plat
 6. **ERP reconciliation,** after the access decision.
 7. Later: catalog QA (F23), the pre-go-live check for new connections, fixes once writes are decided.
 
+## Shared gaps, ranked by how many checks they block (2026-11-04)
+
+From `checks/*/check.yml` (`python3 -I rules/checks.py`; also in the release record, `shared_gap_ranking`). It ranks
+the order of work above by the checks each shared gap holds back. **The order itself is unchanged**: Kylor decides it.
+
+| Shared gap | Blocks | Improves | Where it sits in the order of work |
+|---|---|---|---|
+| Schedule and service identity (R4) | 10 of 10 checks | | Not a numbered item: the topology Kylor chose (scheduled synthesis report) needs it before any check runs on its own |
+| Alert channel | 7 (every check with a client card) | | Item 3 (spec only; the build is engineering's) |
+| Typed facts and the claim check | 6 | 3 | Built for CR1 (this session); each later check moves onto it when its own item is built |
+| Per-integration health record | 2 (OW1's clean feeds, FS1's expected runs) | 4 | Item 5; the load ledger is its first read |
+| Trace-contract field names | 0 | 10 | C1, when the run record is aligned |
+| ERP read access | 0 | 3 | Item 6, after Kylor's decision |
+
 ## Decisions that are Kylor's (open)
 
 | Decision | Recommendation | Why |

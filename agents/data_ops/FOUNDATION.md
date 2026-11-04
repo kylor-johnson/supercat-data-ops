@@ -52,7 +52,7 @@ background.
 | Felix principle (guide v14) | This agent | Gap |
 |---|---|---|
 | **Code holds authority**: code decides scope, facts and allowed actions; the model only chooses among options code supplies | No model: rules decide, templates fill named facts | None |
-| **Typed claims**: each fact carries subject, metric, scope, period and source; a checker rejects mismatches | Named facts (`{cust.total}`) filled by code; banned-claims guard; "What we checked: N of M" | Facts don't carry scope, period and source as typed fields. Add them to run records when the trace contract is adopted |
+| **Typed claims**: each fact carries subject, metric, scope, period and source; a checker rejects mismatches | `rules/facts.py` (Felix's fields exactly) and `rules/claim_check.py` (2026-11-04, §7); CR1 is on them | Nine checks still render untyped text (their `check.yml` need `typed_facts_and_claim_check`) |
 | **One live fact path**: Rails `Sales::*` services, "never a second fact compiler" | Facts come from our Python over raw SQL (`LIVE_SQL` in each rule) | **The biggest unwind risk.** Our SQL is the prototype and the specification. In production the facts should come from Rails typed reads (an Operations service), and the rules should consume them. Don't let the Python SQL become a production fact path |
 | **Typed, scoped reads; scope enforced server-side** | One org per read by habit and by query; MCP is read-only | Org scope isn't enforced in code; needs a service identity and typed reads (engineering, later) |
 | **Trace contract**: release id, versions, claim pass/fail per answer | `run_record()`: release id, rule and template versions, N of M, banned hits, audience | Field names not aligned to the factory's trace contract. Align when C1 is built |
@@ -103,3 +103,31 @@ keeps the original recommendations for the record.
    over.
 3. **The production fact path:** Rails typed reads for Operations (engineering, after Dec 1). Recommendation: ask once
    the per-integration health record shows which reads matter.
+
+## 7. The foundation session (2026-11-04): what was taken from Felix, and what was skipped
+
+Kylor, 2026-11-04: "yes go" on one session that puts the shared foundation under every check, taken from Felix's
+merged code. **Felix's code now lives on supercat_server `felix/local`** (read at `bc649401d`); `spike/ecat-web` has been
+stale since Oct 27. Factory side read at agent-factory `origin/main` `944c7a34`. Both pins are in the release record
+(`releases/data-ops-v0.yaml`, `foundation`).
+
+| Felix part (where) | Taken as | Skipped, and why |
+|---|---|---|
+| `Fact` and `Registry` (`facts/fact.rb`, `registry.rb`) | `rules/facts.py`: the same eight fields; our subjects (org, feed, load, customer, item, order) and sources (import_log, live_table, audit_log, server_code, ticket); `period` always has `as_of`; a duplicate id, unknown subject or unknown source raises | Felix's subject and source lists (sales rails) |
+| `Claims::Checker` and the universal rules (`claims/rules/*.rb`) | `rules/claim_check.py`: `fact_ids_resolve`, `subject_matches` (plus a unit-word and share-scope check), `no_bare_numbers` (years and cited codes pass), `cause_requires_fact` (a cause fact the sentence reuses), `status_words`, plus our `one_as_of` and `banned_claims` | `choice_in_options` (no choices: no model chooses), `codes_verbatim` (codes are filled from facts, never typed), `no_sell_through_when_trade_showroom_note` (sales-only) |
+| `SlotPolicy` (`claims/slot_policy.rb`) | A failing part is dropped and counted in the run record | The one retry: there is no model to regenerate a part. A dropped required part fails the card |
+| `skills/prep.yml` | `checks/<id>/check.yml`: rules, fact ids, card parts with `required`, claim rules, cases owned, server commit, shared needs (blocking or boost) | `llm_config`, `choices`, `loads_references`, `runs_after_tool` |
+| `CHARTER.md`, `BUYER_TYPES.md` | `CHARTER.md`; `IMPORT_BEHAVIOR.md` (the context file every check reads) | Persona text and selling craft |
+| Skills README: release contract, skill-to-harness map | Each `check.yml` marks what it needs from the shared foundation; the release record ranks the gaps | Langfuse prompt serving, five repeats, the model judge, slot streaming, the `felix_core_v1` flag |
+
+**The drop-is-a-failure lesson.** Felix's Nov 4 smoke test (private working doc) dropped the lead, who-they-are and read
+slots on every core-enabled answer, and its narrow check still passed. So here a card that drops a part `check.yml`
+marks required is a failure, never a pass, and the drop count is in the run record and on the private page. A related
+lesson from the same review: label what the evidence is (a current count isn't a 12-month figure), so every fact
+carries its own `as_of`, and a card never quotes a fact newer than its own as-of.
+
+**Built in this session:** branch per session; `CHARTER.md`; `IMPORT_BEHAVIOR.md`; typed facts; the claim check; the
+load ledger under the six import-log checks; one folder per check; CR1 on all of it (v0.3); the release record's
+`checks`, `not_built` and `shared_gap_ranking` sections; the grading rubric (`plan/GRADING_RUBRIC.md`). Results:
+`evals/RESULT_v0.26.md`.
+
