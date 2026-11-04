@@ -60,14 +60,20 @@ inherits their blind spots. Redraft it in CONTEXT.md's order of authority:
 - the blueprint only for direction (the internal name; no agent name or Operations promise to clients).
 
 The draft must answer, in plain words, on one page:
-- the results (nothing lost quietly; the client hears before reps notice; support doesn't dig), each with one simple
-  sign it is working;
-- the scope line: what this agent is not;
+- the job: every import event in both directions (errors, warnings, refused rows and files, partial loads, feeds that
+  stopped, orders that didn't land, pictures that failed), each change judged for intent (a client removing
+  discontinued products is normal; an accidental wipe is not);
+- the results (every load accounted for: what landed, what didn't and why, and whether a change looks intended; the
+  client hears before reps notice; support doesn't dig), each with one simple sign it is working;
+- where this is going, in three stages: today, watch and explain every load (read-only); next, diagnose and propose
+  the fix; later (Kylor's north star), the agent runs the client's integration itself (read the ERP, map to eCat
+  format, load), replacing hand-built pipelines and third-party integrators. "Not yet": fixing orgs, building
+  integrations, onboarding projects. Rep advice stays Felix's;
 - what must be true before any output goes out without Kylor reading it (until then every client card goes
   through Kylor);
 - the voice rules and the Never list.
 
-Parked (Kylor, Stop 1, 2026-11-04): who pays for this agent, and whether the client-admin monitor is something to sell.
+Parked (Kylor, Stop 1, 2026-11-04): who pays for this agent, pricing, and whether the client-admin monitor is something to sell.
 Nothing is built or sold yet; do not frame the charter commercially.
 
 Every principle cites its source. Mark anything you inferred as Inferred.
@@ -95,12 +101,18 @@ the differences marked. Write 5 lines for Kylor. **Nothing else starts until he 
    - F51's products load refused whole on Nov 4 (reviewer, ledger read);
    - vague fact names ("now", "case", "value", "n");
    - moving the nine untyped checks onto typed facts, sized per check.
-4. **Loose ends:**
+4. **Sources to verify the north star** (not read at Stop 1, by Kylor's call; one line each in the audit page):
+   - supercat_server: the new NetSuite exporter engineering built for F22;
+   - Fathom: F22's integration calls of Oct 29 and Oct 30;
+   - F14: how its third-party integrator delivers files today;
+   - supercat_server and the CronJob runbook: the ERP pulls SuperCat runs for F21, F32, F55 and F56;
+   - import history: which clients send files from pipelines they built and maintain themselves.
+5. **Loose ends:**
    - Kyla's pending reads (three-card and pictures pages);
    - the POV's three open decisions (list them; don't re-ask);
    - the order of work after the gap ranking (scheduling blocks 10 checks, the alert channel 7), tested against the
      new charter.
-5. **Mechanical commits (allowed, one each):**
+6. **Mechanical commits (allowed, one each):**
    - move the history docs `CONTEXT.md` lists into `plan/history/` and fix the links;
    - rename `FOUNDATION.md` to `POSITION.md`, and say "harness" for the plumbing in every current doc;
    - put the read order in `AGENTS.md`, `CONTEXT.md` and this file's Start step 2 as charter, position, import
@@ -108,7 +120,7 @@ the differences marked. Write 5 lines for Kylor. **Nothing else starts until he 
    - remove staff names from current docs (`FOUNDATION.md` §4 and the POV's decisions table use one; the golden set's
      must-not-contain list is a guard and stays);
    - regenerate `reports/foundation_2026-11-04.html` so it shows CR1's reader NOT CHECKED line.
-6. **Process:** propose, don't build, a `dataops-session` Claude Code skill that holds the start, stops, branch,
+7. **Process:** propose, don't build, a `dataops-session` Claude Code skill that holds the start, stops, branch,
    review and end steps, so sessions stop depending on long pastes. One page: what it holds and where it lives.
 
 **Stop 2:**
