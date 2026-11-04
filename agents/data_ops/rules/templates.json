@@ -291,7 +291,7 @@
     "note_loads": "{loads} inventory loads ({first} to {last} UTC); {warned} with warnings, grouped by the size of their warning block (a new group when the size more than doubles: Inferred proxy for a different file).",
     "note_colls": "{colls} collections of {min}+ products in the product file; {covered} of {products} products have inventory; {rows_total} inventory rows in all.",
     "note_returns": "{returns} times a load went back to a file shape seen before another; same-day different files on {same_day} days ({same_days}).",
-    "note_not_in_file": "The last inventory load skipped {not_in_file} rows as 'Product not found' (items in the inventory file but not in the product file). Some orgs send their whole inventory on purpose; not a problem in itself, not on the card.",
+    "note_not_in_file": "The last inventory load saved {not_in_file} rows with the warning 'Product not found, record ignored' (items in the inventory file but not in the product file; the row is kept despite the message). Some orgs send their whole inventory on purpose; not a problem in itself, not on the card.",
     "note_alternating": "Two file shapes are still taking turns: the overwrite of #15469. Which collections each file carries is not in the import log (Inferred from the pattern).",
     "note_stopped": "Two file shapes took turns until {until} (last switch back); one shape every load since {since}.",
     "note_clean": "No load had a warning, so the log cannot tell one file from another. The health record (each run's counts per collection) will.",
@@ -383,10 +383,10 @@
     "s_all_whole": "None of them changed the customer list; {now} customers are on the iPad now.",
     "s_head_fresh": "{cust.label} was left out of the last {run_n}; the client gets a card on {deadline} if it's still out",
     "s_fresh": "Left out since {since_day}. If {it_they} {is_are} still out a day after that, the client gets the card above. Not checked yet.",
-    "note_mechanism": "A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server {commit}, Importer::CustomerImporter.import).",
+    "note_mechanism": "A customers load skips each row that fails a check (one line per row in the import log); a missing required column, more than a thousand skipped rows, an over-long line or any other exception turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server {commit}, Importer::CustomerImporter.import).",
     "note_loads": "{loads} {load_noun} of the customers file ({first} to {last} UTC): {accepted} accepted, {whole} turned away whole.",
     "note_run": "Rows skipped on {run.n} accepted {run.loads} in a row, {run.start} to {run.end} UTC (up to {run.max} a load); loaded again: {run.loaded}.",
-    "note_whole": "Turned away whole (a required column missing; the list did not change): {whole} in the window; the latest: {whole_dates}.",
+    "note_whole": "Turned away whole (the list did not change): {whole} in the window; the latest: {whole_dates}.",
     "note_wipe": "{share} percent of what was sent was skipped: the list is close to empty (the wipe guard). On an onboarding file SuperCat built, check SuperCat's own mapping first.",
     "note_held": "Left out since {since} UTC, a day or more: client card.",
     "note_fresh": "Left out since {since} UTC, under a day before the read: support only until then.",
@@ -428,6 +428,6 @@
     "s_all_whole_unread": "None of them changed the customer list.",
     "share_part": ", {share_words} of those sent",
     "note_now_inferred": "{now} customers at this as-of (Inferred from the import code, not read).",
-    "note_not_checked_reader": "Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
+    "note_not_checked_reader": "Not checked: customers on lines skipped with a warning for bad quoting; a full replace deletes them too."
   }
 }

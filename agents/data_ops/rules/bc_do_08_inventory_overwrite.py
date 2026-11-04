@@ -7,8 +7,8 @@ rep at the org sees no stock for whole collections on each day the wrong file lo
 How an inventory load lands (Verified, supercat_server origin/master 314cafcf0):
 - Every inventory load deletes the org's whole inventory and inserts the file (Importer::ActiveRecordImporter
   #before_import: delete_all; Importer::InventoryImporter does not override it).
-- A row whose item is not in the product file is skipped with "Product not found, record ignored."
-  (InventoryImporter#validate_base_item_code). Some orgs send their whole inventory on purpose (F15 since Oct 15,
+- A row whose item is not in the product file is saved with the warning "Product not found, record ignored."
+  (InventoryImporter#validate_base_item_code; a warning doesn't stop the save, re-read at 3b499ac27). Some orgs send their whole inventory on purpose (F15 since Oct 15,
   Kylor 2026-11-03), so these rows are not a problem in themselves.
 - inventories keeps only the last load; import_events keeps each load's warnings, not its rows.
 

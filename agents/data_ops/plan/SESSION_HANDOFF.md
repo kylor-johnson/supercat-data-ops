@@ -6,6 +6,19 @@ not travel; what matters from them is copied here.
 
 ## Current state (2026-11-04, audit stamped; read this first, the log below is history)
 
+**Importer-docs fix (2026-11-04, fix queue row 1, path step 0a): at Stop 2, pushed on `do/importer-docs`, not merged.**
+Audit conflicts 1 to 10 corrected against supercat_server `3b499ac27` (every server line re-read by hand; no database
+reads): `IMPORT_BEHAVIOR.md` (an over-long line refuses the whole file; portal rows load with an unparseable non-key
+field empty; the new products importer is the default; product prices aren't merged; portal item lines of a refused
+order still insert; a header-only customers file wipes the org), `RULES.md`, `templates.json` (CR1 x3, OW1 x1),
+`cr1_build.py`, `ow1_build.py`, the BC-DO-03 and BC-DO-11 contracts, the POV, and two rule docstrings (comments only).
+No rule logic changed. Golden set v0.27: 32 cases changed (27 BC-DO-11, 5 BC-DO-08), history `golden_set.v0.26.json`;
+rule output 49/49, golden set 194/194, claim check 0 of 622 parts dropped. Left NOT CHECKED: the original products
+path on an over-long line, a products file with no Price_ column, prices on the original path, portal invoices with an
+unparseable value. Proposed to the orchestrator: a server-constant fact so notes can cite the 1,000-error limit (the
+claim check drops the bare number; the note says "more than a thousand"). Private page:
+`reports/importer_docs_2026-11-04.html`. The audit entry below is history.
+
 **Audit (2026-11-04): stamped and merged to main.** Branch `do/audit` at `84dd255`, merged with `--no-ff`; both suites
 pass on the merge (rule output 49/49, golden set 194/194, claim check 0 of 622 parts dropped).
 - On the branch: the approved `CHARTER.md` (Kylor, Stop 1), history docs moved to `plan/history/`, `FOUNDATION.md`

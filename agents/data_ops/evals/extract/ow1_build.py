@@ -60,7 +60,7 @@ PASS = {
         ["[All good] One inventory file is loading", "took turns until 2026-10-12", "The same file has loaded every time since 2026-10-15",
          "C01: 202 of 203 products have inventory", "What we checked: 34 inventory loads"],
         ["[Needs action]", "replacing each other", "63 rows", "63 items"],
-        ["skipped 897 rows", "not a problem in itself", "Customer Success Assist 2026-10-28"]),
+        ["saved 897 rows", "not a problem in itself", "Customer Success Assist 2026-10-28"]),
     "BC-DO-08-normal": (
         "F52, real read 2026-11-03 (Kylor named it as a normal feed): inventory twice a weekday, the same file each time; "
         "27 of 40 collections have no inventory (the file covers stocked items). v0.1 would have sent a false alert.",

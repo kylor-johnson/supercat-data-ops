@@ -27,7 +27,7 @@ channel is not.
 | Support Reality and Customer Success Assist, Oct 28 | The CEO's top accounts are data problems (F23 catalog data; F15 inventory overwrite and health tracking); NetSuite work "progressing outside the ticket system"; one person owns 23 of 29 open tickets |
 | Onboarding Reality, Oct 28 | F22 NetSuite build: customer creation, freight, Stripe tokens open; imports paused by Kylor; 24 orders held Oct 22. Hypothesis: a client-operated sync screen (order status to ERP document, customer matching, push schedule) **plus a sync-status view** |
 | Product Engineering Reality, Oct 29 | Three F22 NetSuite PRs merged Oct 28 with no production-verification owner; PR #2667 previews F21's full-replace customer import (a manual tool) |
-| Confluence: ERP Integrations, Diagnosing integration issues, the F21 runbook, CronJob & ETL runbook | 7 per-org integrations, the rest FTP or upload; ingress always ends in standard CSVs and the shared import, egress always through `OrderExporting`; monitoring today is Dead Man's Snitch and Rollbar; "Nothing in the importer refuses a short or empty file"; job schedules are listed per host |
+| Confluence: ERP Integrations, Diagnosing integration issues, the F21 runbook, CronJob & ETL runbook | 7 per-org integrations, the rest FTP or upload; ingress always ends in standard CSVs and the shared import, egress always through `OrderExporting`; monitoring today is Dead Man's Snitch and Rollbar; Confluence says "nothing in the importer refuses a short or empty file" (corrected by code at `3b499ac27`: an empty file is refused for inventory, contract prices, options and products, `active_record_importer.rb:73`, `product_importer_orig.rb:99`; a header-only customers file deletes every customer with no fatal, `customer_importer.rb:169-175, 277-286`; a short file is refused by none); job schedules are listed per host |
 
 ## What the monitor watches
 
@@ -35,7 +35,7 @@ channel is not.
 |---|---|---|---|
 | In | Did the feed run? | `import_events` per file type against its rhythm (real schedules in the CronJob runbook) | Built: BC-DO-09 FS1 (support only) |
 | In | Rejected file, or loaded with refused rows? | fatal and warning lines | A2, RV1: sentences in code, not on card3 |
-| In | Did a load wipe or shrink data? | counts before and after full-replace loads (customers, products) | DO-14 cases only, not wired; engineering has a manual preview for F21 |
+| In | Did a load wipe or shrink data? | counts before and after loads that delete (customers: full replace; products: retire what the file left out) | DO-14 cases only, not wired; engineering has a manual preview for F21 |
 | In | Did one feed overwrite another? (F15 two collection files) | inventory loads that take turns (warning-block size), collections from the product file as context | Built 2026-11-03: BC-DO-08 OW1 v0.3 (client card); clean feeds need the health record |
 | In | Does a feed name things that do not exist? | "Product not found, record ignored", "Related item not found"; pictures | Pictures built (BC-DO-05 PX1); ghost items **not built** |
 | Out | Every order the rep sent saved? | audit log vs orders | Built: BC-DO-06 (client card) |
@@ -73,7 +73,7 @@ engineering, and the fleet view: the same failure at many orgs at once is a plat
 
 ## Order of work (evidence first; no dates)
 
-1. **Wipe and overwrite guards:** full-replace loads (customers, products) and two-feed inventory. Start with the F15
+1. **Wipe and overwrite guards:** loads that delete (customers' full replace, products' retire-what's-missing) and two-feed inventory. Start with the F15
    read, then F21. Highest blast radius; named in CS Assist; engineering documents that no guard exists.
 2. **Ghost items:** "product not found" and "related item not found" per load and feed; client card only with a
    so-what (an item that sells).
