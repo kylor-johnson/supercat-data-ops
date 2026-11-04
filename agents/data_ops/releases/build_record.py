@@ -48,7 +48,7 @@ SPEC = {
             "One read-only SQL read per rule, one org per run (LIVE_SQL in each module); meaning lines and sources in agents/data_ops/rules/RULES.md.",
             "OT6 reads the server's own submission record (audit_log_entries) joined to orders and drafts; OT7 reads login_events against the build-to-defect map as data (build_defect_map.json, draft); OT1-L4 reads orders held from export in push orgs only.",
             "File-landing reads adopted, not yet wired: supercat-4.0 A1 fingerprint, B6 carry-forward diff, B7 lossy check (see upstreams).",
-            "Missing: a field-meaning contract per read in one place (started: plan/HARNESS_INVENTORY_ORDER_TRUTH.md, facts), and a service credential (live reads run in Kylor's session).",
+            "Missing: a field-meaning contract per read in one place (started: plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md, facts), and a service credential (live reads run in Kylor's session).",
         ]),
         "R2": ("draft", None, [], [
             "No written recipe. Inputs are implicit per rule: org id, window, as_of, the RV1 approved-pattern list, the active-org list. For order truth the window is set by code and frozen; the reviewed-period input is built for OT6 v0.3 (reviewed orders from the tickets, set-aside periods by decision; the real briefing is private).",

@@ -20,7 +20,7 @@ move into SuperCat's `agent-factory` as one folder later (`agents/data_ops/PORTI
   answer. Don't quiz him on client details. Ask only for decisions that are his, one clear question, with your
   recommendation first.
 - **He judges by output.** He will read what the agent produces as if he were a client's admin. His last two
-  rounds of feedback are the most important input you have (`plan/CARD_V2.md`): the output must be concrete
+  rounds of feedback are the most important input you have (`plan/history/CARD_V2.md`): the output must be concrete
   (names, order numbers, customers, totals), own SuperCat's failures, say who has to do what, and ask a clear
   question when the client must decide. "SOME OF THESE THINGS NEED CLIENT INPUT OR NEED THEM TO DO IT,
   ESPECIALLY WHEN DEALING WITH ORDERS."
@@ -34,7 +34,7 @@ move into SuperCat's `agent-factory` as one folder later (`agents/data_ops/PORTI
 ## The north star
 
 The agent tells the person responsible for a customer's data what actually landed, what changed, and what to do
-next, before anyone downstream is hurt. Three jobs (`plan/NORTH_STAR_v2.md`):
+next, before anyone downstream is hurt. Three jobs (`plan/history/NORTH_STAR_v2.md`):
 
 1. **Get us data**: from raw Excel at onboarding through Admin uploads, ten-year FTP feeds, inbound email and API
    pulls from the client's system.
@@ -80,20 +80,20 @@ contradicts something else, and tell Kylor in plain words at the end of the revi
 **In this repo (`agents/data_ops/`):**
 1. `plan/SESSION_HANDOFF.md`: the **Current state** section first (built table, private folder, Kylor's binding
    calls, next steps), then Standing rules and Traps at the bottom, then skim the log.
-2. `plan/CARD_V2.md`: Kylor's feedback in his words, the answers to his questions, the v2 design. **This is the
+2. `plan/history/CARD_V2.md`: Kylor's feedback in his words, the answers to his questions, the v2 design. **This is the
    first build.**
-3. `plan/NORTH_STAR_v2.md` (three jobs at full width, the per-ERP map, where this agent fits, the flag-and-fix end
-   state, proposed BC-DO-09 connector health) and `plan/PARTS_AND_HOMES.md` (R1-R6 and C1-C3 for data ops, and
+3. `plan/history/NORTH_STAR_v2.md` (three jobs at full width, the per-ERP map, where this agent fits, the flag-and-fix end
+   state, proposed BC-DO-09 connector health) and `plan/history/PARTS_AND_HOMES.md` (R1-R6 and C1-C3 for data ops, and
    where each part lives).
-4. `plan/ORDER_TRUTH.md` (the six "lost" classes L1-L6 and five "duplicate" classes D1-D5; §8 and §8 item 9a are
-   the measured facts), `plan/HARNESS_INVENTORY_ORDER_TRUTH.md` (facts table, per-part readiness, what the checks
-   found at the twelve ticket orgs), `plan/BUILD_DEFECT_MAP.md` (app builds vs order defects).
+4. `plan/history/ORDER_TRUTH.md` (the six "lost" classes L1-L6 and five "duplicate" classes D1-D5; §8 and §8 item 9a are
+   the measured facts), `plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md` (facts table, per-part readiness, what the checks
+   found at the twelve ticket orgs), `plan/history/BUILD_DEFECT_MAP.md` (app builds vs order defects).
 5. `plan/BEHAVIOR_CONTRACTS.md` (BC-DO-01 to 07 and HC-DO-01 in Felix's format), `CONTRACT.md` (invariants;
    invariant 1 was amended for cards), `OVERVIEW.md`, `README.md`, `rules/RULES.md` (meaning lines, sources,
    Kylor's decisions).
-6. `plan/NORTH_STAR_CHECK_2026-11-03.md`, `plan/RESEARCH_BOARD_REVIEW.md`, `plan/EXPERIENCE_NORTH_STAR.md`,
-   `plan/BIWEEKLY_RUN.md`, `plan/FELIX_PARTS_MAP.md` (Take and Skip), `plan/FELIX_FOUNDATION_CHECK.md`,
-   `plan/SPEC_FILE_LANDING.md`, `plan/SPEC_A1_RESEND.md`, `PORTING.md`, `plan/README.md` (current vs history).
+6. `plan/history/NORTH_STAR_CHECK_2026-11-03.md`, `plan/history/RESEARCH_BOARD_REVIEW.md`, `plan/history/EXPERIENCE_NORTH_STAR.md`,
+   `plan/history/BIWEEKLY_RUN.md`, `plan/FELIX_PARTS_MAP.md` (Take and Skip), `plan/history/FELIX_FOUNDATION_CHECK.md`,
+   `plan/history/SPEC_FILE_LANDING.md`, `plan/history/SPEC_A1_RESEND.md`, `PORTING.md`, `plan/README.md` (current vs history).
 7. `evals/RESULT_v0.10.md` to `RESULT_v0.14.md`, the golden set's `description` field (the version history),
    `evals/QUESTIONS_for_Brent.md` (parked engineering questions with facts; **do not re-ask**),
    `evals/FLEET_COUNT_2026-11-02.md`, `evals/incidents/`.
@@ -180,7 +180,7 @@ in the private report.
 
 ## What is next, in order (each ends on evidence; no dates)
 
-1. **Card v2** (`plan/CARD_V2.md`), cases first: Kylor's complaints become trip cases (no rep name; no question
+1. **Card v2** (`plan/history/CARD_V2.md`), cases first: Kylor's complaints become trip cases (no rep name; no question
    where a decision is needed; blurred owners; a hold flagged with no sign it is a real order; jargon). Then the
    reads (rep name, customer, order type; one org at a time), then the templates and rules: names; SuperCat owns
    its failures; the three owners split (only you can decide / you can do it now / we'll do it on your yes); one
@@ -189,7 +189,7 @@ in the private report.
    made-up names and numbers in fixtures. Show Kylor the new cards for F29, F24, F37 as a private page in Chrome.
    Kyla's answers on the F29 page become cases when they come back.
 2. BC-DO-07 NOT CHECKED case (no iPad logins in 30 days): one read at an org with none.
-3. Connector health (BC-DO-09, proposed in `NORTH_STAR_v2.md`): cases first, one per connector family (NetSuite out,
+3. Connector health (BC-DO-09, proposed in `plan/history/NORTH_STAR_v2.md`): cases first, one per connector family (NetSuite out,
    Business Central, QuickBooks, X1, X3, StdJSON push, Pull), from real reads; never read or print a secret.
 4. Then: pictures (BC-DO-05); "the feed stopped" and inbound email; owners and gates with the bi-weekly report as
    the first observable run; phase 2 onboarding on supercat-4.0's ingestion pipeline; the fix loop once writes are

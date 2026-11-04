@@ -19,9 +19,9 @@ agent-factory: `PORTING.md`.
 | Release record | `releases/data-ops-v0.yaml` | R1-R6 and C1-C3 (ADR 006); pins supercat_server 66c0651, agent-factory 2c175d8, 42 files, and supercat-4.0 db8affc under `upstreams` |
 | Map onto Felix's parts | `plan/FELIX_PARTS_MAP.md` | Applied |
 | Detection rules | `rules/`, `rules/RULES.md` | A1 v0.3, A2 v0.2, A3 v0.1, RV1 v0.1, OT6 v0.5, OT7 v0.4, OT1-L4 v0.4, FS1 v0.2, PX1 v0.1, OW1 v0.3, CR1 v0.2 (client cards in the wireframe layout, support-only cards, a note for support on each); PASS 49/49 on fixtures. OT6, OT7 and OT1-L4 run on `rules/templates.json` with `rules/banned_claims.json` checked on every sentence |
-| Order truth (current work) | `plan/ORDER_TRUTH.md`, `plan/HARNESS_INVENTORY_ORDER_TRUTH.md`, `evals/FLEET_COUNT_2026-11-02.md` | Step 3 run on all twelve ticket-family orgs: harness inventory, test lines, two rules, six fixtures, 26 run records (private), fleet count done; engineering questions parked with answers from code and data |
-| Update for the exec team | `plan/ORDER_LANDING_MEMO.md`, `plan/TEAM_UPDATE.md` | Draft |
-| Specs | `plan/SPEC_FILE_LANDING.md`, `plan/SPEC_A1_RESEND.md` | Draft |
+| Order truth (current work) | `plan/history/ORDER_TRUTH.md`, `plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md`, `evals/FLEET_COUNT_2026-11-02.md` | Step 3 run on all twelve ticket-family orgs: harness inventory, test lines, two rules, six fixtures, 26 run records (private), fleet count done; engineering questions parked with answers from code and data |
+| Update for the exec team | `plan/history/ORDER_LANDING_MEMO.md`, `plan/history/TEAM_UPDATE.md` | Draft |
+| Specs | `plan/history/SPEC_FILE_LANDING.md`, `plan/history/SPEC_A1_RESEND.md` | Draft |
 | File-landing check DO-14 (a file that shrinks the catalog) | `rules/RULES.md`, `evals/incidents/F14_DECISION1_TEST.md` | Review item with context; test pair built; not wired |
 
 Direction: a fixer under approval. The agent observes, proposes a fix, the person whose data it is

@@ -1,4 +1,4 @@
-"""Card v2 fixtures (plan/CARD_V2.md): add the rep, the customer and the order type to the order-truth fixtures,
+"""Card v2 fixtures (plan/history/CARD_V2.md): add the rep, the customer and the order type to the order-truth fixtures,
 from the real reads of 2026-11-03 (private raw/live_2026-11-03/card_v2_names.json and card_v2_reps.json), under
 neutral made-up names and numbers.
 

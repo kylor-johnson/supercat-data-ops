@@ -18,11 +18,11 @@ and some sources are private. Read this at the start of every session, after the
 | `FOUNDATION.md` | Where this agent sits in the strategy of record (Operations, Wave 2) and the agent factory (layer, lane, topology, ADR 006 harness); what it shares with Felix and where it diverges; unwind risks |
 | `rules/RULES.md`, `CONTRACT.md`, `OVERVIEW.md`, `README.md` | What each rule means; what the agent may and may never say; what exists with test results |
 
-History, read only when a task points at it: `ORDER_TRUTH.md`, `CARD_V2.md`, `CONNECTOR_HEALTH.md`,
-`NORTH_STAR_v2.md`, `NORTH_STAR_CHECK_2026-11-03.md`, `EXPERIENCE_NORTH_STAR.md`, `RESEARCH_BOARD_REVIEW.md`,
-`ALIGNMENT_REVIEW*.md`, `ORDER_LANDING_MEMO.md`, `ORCHESTRATOR_HANDOFF.md`, `FRESH_AGENT_PROMPT.md`,
-`HARNESS_INVENTORY_ORDER_TRUTH.md`, `BUILD_DEFECT_MAP.md`, `SPEC_*.md`, `BIWEEKLY_RUN.md`, `TEAM_UPDATE.md`,
-`PARTS_AND_HOMES.md`, `FELIX_FOUNDATION_CHECK.md`. `FELIX_PARTS_MAP.md` stays live (see Foundation below).
+History (in `plan/history/`), read only when a task points at it: `plan/history/ORDER_TRUTH.md`, `plan/history/CARD_V2.md`, `plan/history/CONNECTOR_HEALTH.md`,
+`plan/history/NORTH_STAR_v2.md`, `plan/history/NORTH_STAR_CHECK_2026-11-03.md`, `plan/history/EXPERIENCE_NORTH_STAR.md`, `plan/history/RESEARCH_BOARD_REVIEW.md`,
+`plan/history/ALIGNMENT_REVIEW*.md`, `plan/history/ORDER_LANDING_MEMO.md`, `ORCHESTRATOR_HANDOFF.md`, `plan/history/FRESH_AGENT_PROMPT.md`,
+`plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md`, `plan/history/BUILD_DEFECT_MAP.md`, `plan/history/SPEC_*.md`, `plan/history/BIWEEKLY_RUN.md`, `plan/history/TEAM_UPDATE.md`,
+`plan/history/PARTS_AND_HOMES.md`, `plan/history/FELIX_FOUNDATION_CHECK.md`. `FELIX_PARTS_MAP.md` stays live (see Foundation below).
 
 ## Who decides, and which source wins on a conflict
 
@@ -31,7 +31,7 @@ History, read only when a task points at it: `ORDER_TRUTH.md`, `CARD_V2.md`, `CO
 3. **Server code** at `supercat_server` `origin/master`, read with `git show`.
 4. **Engineering's Confluence pages** (integration docs and runbooks).
 5. **The CEO System pages**: signals and named accounts. They set *what matters*, not *what is true*. Check every
-   claim against 2 to 4. For their known blind spots (ranking by ticket heat, tone), see `plan/RESEARCH_BOARD_REVIEW.md`.
+   claim against 2 to 4. For their known blind spots (ranking by ticket heat, tone), see `plan/history/RESEARCH_BOARD_REVIEW.md`.
 6. **The platform transformation blueprint** (agent-factory `context/platform_transformation_ref/`, dated Oct 29):
    strategy of record, wins on direction. Then the April strategy thesis, as background. Neither is fact about a client.
    The **agent factory constitution** and ADRs set how agents are built (see `FOUNDATION.md`).
@@ -66,7 +66,7 @@ History, read only when a task points at it: `ORDER_TRUTH.md`, `CARD_V2.md`, `CO
 
 - Orgs are F-codes everywhere in the repo (key private). Contracts are BC-DO-01 to BC-DO-09 (built or written),
   BC-DO-10 is parked (same order in the ERP twice); BC-DO-11 is the customers check (CR1, 2026-11-03); the next free id is **BC-DO-12**. Check
-  `plan/BEHAVIOR_CONTRACTS.md` **and** `plan/ORDER_TRUTH.md` before you take one.
+  `plan/BEHAVIOR_CONTRACTS.md` **and** `plan/history/ORDER_TRUTH.md` before you take one.
 - Rules have short ids with versions (A1, OT6, FS1, PX1, OW1), listed in `rules/RULES.md`.
 - Golden set releases are `data-ops-v0.NN`, with a `RESULT_v0.NN.md` for each.
 

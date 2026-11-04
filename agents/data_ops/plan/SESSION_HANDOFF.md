@@ -131,7 +131,7 @@ the support note only); "in your account" gone from client cards; the constructe
 read (F30: 51 Quotes and 9 HFC never sent by its setting, none held). Page: private
 `reports/three_client_cards_2026-11-03.html` (F29, F44, F48 with support notes). **Waiting on Kylor's (and Kyla's) read.**
 
-**Card v2** (`plan/CARD_V2.md`, `evals/RESULT_v0.15.md`): rep, customer, order number and type; "we received these and
+**Card v2** (`plan/history/CARD_V2.md`, `evals/RESULT_v0.15.md`): rep, customer, order number and type; "we received these and
 didn't save them" (SuperCat owns it); What we need from you (one yes/no question per order), What you can do now, What
 we'll do once you say yes; everything else; What we checked. Plus a note for support on every result (the turn's
 `internal_note`; never in the client card). Kylor's complaints are trip cases. Shown to Kylor as a private page:
@@ -154,12 +154,12 @@ held order at F29, F24, F28, F37, F38, F34) and `card_v2_reps.json` (names of ex
   numbers (same customer: Inferred); saved 15 ms apart on 14 Aug (a batch, Inferred, as before).
 - **The X-code "mismatch" is not one:** X1 and X3 each have a catalog pull in and an order push out (supercat_server
   `e9ef59a`: `app/services/<X1>/catalog_importer*`, `<X1>::OrderExporter`, `app/models/importer/<X3>.rb`,
-  `order_exporting/<X3>.rb`). The key and `NORTH_STAR_v2.md` agree.
+  `order_exporting/<X3>.rb`). The key and `plan/history/NORTH_STAR_v2.md` agree.
 - **"Name scan: clean" on a clean tree checked 0 files** (it scans changed files). Run it with `$(git ls-files)` for a
   real baseline; its one hit was the GitHub CLI, now allowed.
 - Stale lines fixed: README "L0, nothing built", plan index "pictures next", NORTH_STAR_v2 "L4 next", PARTS_AND_HOMES
   counts, OVERVIEW "A1 excludes quotes", BC-DO-07's ban on rep names (lifted by Kylor's feedback). The F37 BC-DO-07
-  count is 7 of 40 (1 not assessed) since map v0.2, not "6 of 40, 2 not checked" (`HARNESS_INVENTORY_ORDER_TRUTH.md`,
+  count is 7 of 40 (1 not assessed) since map v0.2, not "6 of 40, 2 not checked" (`plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md`,
   left as a dated record).
 
 **Queries this session:** 10 for card v2, then 1 skip-setting read (two orgs in one query), 1 connector config read (export type and key presence for the 18 push orgs plus F22; no values), 3 feed reads (F28, F48, F44, F22: 4, plus 1 sample and 2 rejected by the MCP validator), 4 orders-out reads, 2 stuck-order detail reads; all SELECT, one org each, under 30 s (1 column lookup, 4 draft reads with one rejected by
@@ -167,13 +167,13 @@ the MCP validator and rerun, 3 held-order reads, 2 rep-name reads), plus 1 conne
 
 **Kylor's binding calls (unchanged):** no fixes on live orgs; do not tell clients about existing issues; the F29 result
 is a test of the output; F31's five of 13 Aug stay flagged; the rep name stays in git history; writes, client notes
-and client-facing lists are not started. End state of flag-and-fix: `NORTH_STAR_v2.md`.
+and client-facing lists are not started. End state of flag-and-fix: `plan/history/NORTH_STAR_v2.md`.
 
 **Next, in order:**
 1. Kylor's read of the v2 page; anything wrong becomes a case before the rule changes. Kyla's answers on the F29 page
    become cases when they arrive.
 2. (Moved down: BC-DO-07 is support only now, so its NOT CHECKED case is low value.)
-3. **Connector health, started (`plan/CONNECTOR_HEALTH.md`).** Code: a connector's only trace in Postgres is the
+3. **Connector health, started (`plan/history/CONNECTOR_HEALTH.md`).** Code: a connector's only trace in Postgres is the
    `import_events` row of each file it produces, so "connector stopped" = "the feed stopped"; orders out have no export
    timestamp. Reads (F28 X1, F48 QuickBooks, F44 X3, F22 NetSuite): **F44 has 20 orders ($301,014) that never reached
    its ERP since Oct 16, 18 of them ($272,712) blocked by customers created on the iPad**; F48 has one order waiting
@@ -228,7 +228,7 @@ questions parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask).
   measured on F14's file, brand agreed 0 of 20 before and 20 of 20 after.
 - **Front door:** root `README.md` and `AGENTS.md` (plus `CLAUDE.md`) say where to start; `plan/README.md`
   marks current vs historical files; `PORTING.md` lists what blocks a clean move to agent-factory.
-- **Where this stands against Felix** (`plan/FELIX_FOUNDATION_CHECK.md`, read 2026-10-29): Explore done,
+- **Where this stands against Felix** (`plan/history/FELIX_FOUNDATION_CHECK.md`, read 2026-10-29): Explore done,
   Repeat in part; before Felix's M0; Felix Review Plan phase 2 (experience north star) not done.
 - **Step 1 revised 2026-10-30** (Kylor's review): phase 1 is current clients, the customer admin reads;
   phase 2 is onboarding, same agent. "Did my files load" split into BC-DO-02 (rejected whole) and BC-DO-03
@@ -239,22 +239,22 @@ questions parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask).
   the Admin's missing-images and extra-images reports are never paired; its "did you mean" message is
   never produced (supercat_server staging `7fcaffb`, `app/models/images.rb`). Step 1 ends when Kylor has
   reviewed this version.
-- **Order truth 2026-10-30** (`plan/ORDER_TRUTH.md`, the current plan): "lost order" is six classes (L1-L6),
+- **Order truth 2026-10-30** (`plan/history/ORDER_TRUTH.md`, the current plan): "lost order" is six classes (L1-L6),
   "duplicate" five (D1-D5). SERV-2435's 942 are drafts that never became orders (L2), not BC-DO-01. The replay
   guard and export hold in production code still create silent cases (L3, L4); A1 misses L4. Proposed BC-DO-06
   (sent, never stored), BC-DO-07 (reps on a build that can lose orders), BC-DO-08 (parked DO-11). Order truth
   moves ahead of pictures, Kylor's call. Fleet counts need Kylor's OK. F26 queried read-only (3 queries).
-- **Build-to-defect map drafted 2026-10-30** (`plan/BUILD_DEFECT_MAP.md`; step 1 of the fresh-agent prompt).
+- **Build-to-defect map drafted 2026-10-30** (`plan/history/BUILD_DEFECT_MAP.md`; step 1 of the fresh-agent prompt).
   From the iOS app repo release branches (blobless clone, read-only, at `~/scratch/dataops/the iOS app repo`), Jira and
   HelpScout. Main findings: 20260909 is the only build with every fix; 20260808 lacks the July failure
   notice; the stuck-order re-queue is on no build after 20260728; 20260828 is Conflicting for the crash
   fix (branch has it, field reports say it crashes). Questions 1a-1g in `evals/QUESTIONS_for_Brent.md` for
   Kylor to send. **Not done:** builds seen in `login_events` at the ticket orgs (needs Kylor's OK on the
   query count), and engineering feedback. Fleet count (step 2) not run.
-- **Research board read 2026-10-30** (`plan/RESEARCH_BOARD_REVIEW.md`): the board's Data Health Monitor is
-  this agent. Superseded in part by `ORDER_TRUTH.md`. Pages saved in `~/scratch/dataops/review/research/`.
+- **Research board read 2026-10-30** (`plan/history/RESEARCH_BOARD_REVIEW.md`): the board's Data Health Monitor is
+  this agent. Superseded in part by `plan/history/ORDER_TRUTH.md`. Pages saved in `~/scratch/dataops/review/research/`.
 - **2026-11-02:** three pieces of the "Felix skills" doc (30 Oct) added to Take and to the fresh-agent prompt: harness inventory per contract, named-fact templates, three-column test lines.
-- **Kylor's calls, 2026-10-30, end of session** (all recorded in `ORDER_TRUTH.md` §6):
+- **Kylor's calls, 2026-10-30, end of session** (all recorded in `plan/history/ORDER_TRUTH.md` §6):
   - Order truth before pictures.
   - One read-only count of L2 to L4 across active orgs is approved, once; say the query count first.
   - No model in phase 1: fixed rules and sentence templates.
@@ -265,9 +265,9 @@ questions parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask).
   - **Felix is the foundation, not the template.** Take its plumbing where it fits a read-only data
     agent with no model; skip what is about a sales assistant and don't cite it. The list is in
     `plan/FELIX_PARTS_MAP.md`, "Take and skip".
-- **2026-11-02, order truth step 3 run** (`plan/HARNESS_INVENTORY_ORDER_TRUTH.md`, `evals/FLEET_COUNT_2026-11-02.md`,
+- **2026-11-02, order truth step 3 run** (`plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md`, `evals/FLEET_COUNT_2026-11-02.md`,
   `evals/RESULT_v0.9.md`). Fresh-agent prompt steps 1 to 3:
-  - **Step 1, map:** builds seen at three ticket orgs added to `BUILD_DEFECT_MAP.md`; the map is also data
+  - **Step 1, map:** builds seen at three ticket orgs added to `plan/history/BUILD_DEFECT_MAP.md`; the map is also data
     (`rules/build_defect_map.json`, v0.1-draft). New unknowns: 20260822 (6 reps at two orgs), `2024.4.1.1`.
     Questions 1h, 1i and 4 to 6 added to `evals/QUESTIONS_for_Brent.md` for Kylor to send. Six ticket orgs
     (F24, F27, F28, F29, F30, F33, F34) not read: one query each, needs Kylor's OK on the count. Engineering
@@ -284,7 +284,7 @@ questions parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask).
     **"Ends when":** support's summer findings reproduced in aggregate at F26 and F31, not row-matched to
     the tickets' numbers (one query per org to finish); no admin has acted on a BC-DO-07 result yet (F26's
     result, 4 reps, is in its run record for support to relay).
-  - **Findings that change `ORDER_TRUTH.md`** (its new §8): "sent" has one record, the audit log, and drafts
+  - **Findings that change `plan/history/ORDER_TRUTH.md`** (its new §8): "sent" has one record, the audit log, and drafts
     carry sync times, not submissions (DO-04's read is a presence signal); L3 after the fixes is zero at the
     three orgs (every candidate was a revision the server stored a second later under its own next number);
     L2 continues after the fixes; SERV-2459 and SERV-2466 are still To Do (not in the bulk close).
@@ -300,7 +300,7 @@ questions parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask).
     records). `fixture_orgs.md`: F31 = the family's first org specifically; F37 = its wholesale org.
 - **2026-11-03, Kylor's call ("wrap this up, read what you can, don't ask me robot questions"):** all twelve
   ticket-family orgs read (F24, F27, F28, F29, F30, F33, F34, F38, F39 added); engineering questions parked
-  and first worked from code and data (`BUILD_DEFECT_MAP.md`, "Answers from code and data": 1b, 1c, 1d, 1e/1h,
+  and first worked from code and data (`plan/history/BUILD_DEFECT_MAP.md`, "Answers from code and data": 1b, 1c, 1d, 1e/1h,
   1f, 6 answered; 1a, 1g, 1i, 2, 3, 4, 5 parked with facts). OT6 v0.2 counts **by order** on the rep's last
   send and names same-total repeats (the v0.1 by-number count overstated F26's August from 268 to 1,428).
   Findings: after the fixes, "received and never stored" at twelve orgs since 1 Sep is 8 new orders (F29 4,
@@ -317,16 +317,16 @@ questions parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask).
   leftover; wait for a proper page before giving support the fleet-wide stuck list; yes to a note to support
   about F29's four restorable orders (drafted in the private folder, Kylor sends); yes to a
   report he can run himself every two weeks. Done: `rules/build_report.py` (one HTML page from the run records,
-  private `reports/`), `plan/BIWEEKLY_RUN.md` (the loop), `plan/NORTH_STAR_CHECK_2026-11-03.md` (the work
+  private `reports/`), `plan/history/BIWEEKLY_RUN.md` (the loop), `plan/history/NORTH_STAR_CHECK_2026-11-03.md` (the work
   checked against the 30 Oct research run, the strategy page, the supercat-4.0 onboarding agents and Felix:
   on track; the board's Data Health Monitor is this agent), a status page for Kylor (Claude artifact, link
-  in the chat of 3 Nov), and `FRESH_AGENT_PROMPT.md` rewritten around the north star.
-- **2026-11-03, latest (Kylor: widen the north star):** `plan/NORTH_STAR_v2.md` widens the three jobs to their
+  in the chat of 3 Nov), and `plan/history/FRESH_AGENT_PROMPT.md` rewritten around the north star.
+- **2026-11-03, latest (Kylor: widen the north star):** `plan/history/NORTH_STAR_v2.md` widens the three jobs to their
   real range (files from raw Excel to ten-year FTP feeds to API pulls and to what we push that fails; ERP as
   the watch that makes a managed pipeline sellable, with the per-ERP map of what the platform does today,
   what the calls say is hard, and the stated direction of installable SuiteApp and BC extension; flag and
   fix unchanged), answers "one job at a time" (yes; that is what happened), and proposes BC-DO-09 connector
-  health. `plan/PARTS_AND_HOMES.md` is Kylor's two Felix tables for data ops (what each part decides; where
+  health. `plan/history/PARTS_AND_HOMES.md` is Kylor's two Felix tables for data ops (what each part decides; where
   it lives: server, this repo, and the private records instead of Langfuse). Sources: server integration
   code and guides, SERV-2518 and the ERP ticket history, eleven Fathom ERP calls (summarised by ERP, no
   account names in the repo), the research run and strategy page. Prompt and status page updated.
@@ -387,7 +387,7 @@ questions parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask).
   orders (date, items, total), everything else, "What we checked: N of M". Kylor: "this output is fantastic"; he
   is sharing the F29 review page with Kyla for feedback (private `reports/sca_output_for_kyla.html`). Her
   answers become cases. Live records and the private report regenerated as cards.
-- **Kylor's end state for flag-and-fix (2026-11-03)**, written into `NORTH_STAR_v2.md`: spot it first; send the client
+- **Kylor's end state for flag-and-fix (2026-11-03)**, written into `plan/history/NORTH_STAR_v2.md`: spot it first; send the client
   a note (email or HelpScout) proposing the fix and asking to confirm; fix on their reply and verify; an
   outstanding list and a done list (audit trail) the client can see; full autonomy only after it is tested and
   hardened to the limit. Not now; build toward it.
@@ -395,10 +395,10 @@ questions parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask).
   (3) **A fresh session for connector health (BC-DO-09)**, cases first, one per connector family. Leave as is
   (Kylor): sca's 13 Aug five stay flagged; git history keeps the rep name; nothing is fixed on live orgs; the old
   A1 to RV1 sentences move to cards later, when those checks are next touched.
-- **Earlier next (superseded)** (`plan/ORDER_TRUTH.md` §6, after 2026-11-02 evening): F29 restored (record it); (b) the
+- **Earlier next (superseded)** (`plan/history/ORDER_TRUTH.md` §6, after 2026-11-02 evening): F29 restored (record it); (b) the
   reviewed-period input (R2); (c) direct by-order OT6 reads on the nine derived orgs; (d) a NOT CHECKED case for
   BC-DO-07; then connector health (BC-DO-09, cases first). L4 is done.
-- **Earlier "next", kept for the record** (`plan/ORDER_TRUTH.md` §6, after 2026-11-03). Steps 1 to 3 of the fresh-agent prompt
+- **Earlier "next", kept for the record** (`plan/history/ORDER_TRUTH.md` §6, after 2026-11-03). Steps 1 to 3 of the fresh-agent prompt
   are done as far as the data allows. What is left of step 3's "ends when" is one thing no read can do: an
   admin acting on a result. The most actionable result is F29's: four of its orders are on its own Order
   Recovery page now (run record `BC-DO-06-F29-...`). Then: (a) BC-DO-01's L4 (3 held orders in push orgs:
@@ -419,7 +419,7 @@ questions parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask).
   whose data it is approves a fix, then the agent acts and verifies. Monitor core is A1, A2 and RV1;
   order email is an internal go-live check; file landing is next, with HelpScout #15487 as the design
   case. One agent, two jobs. No new rules: DO-11, DO-04 and DO-13 are parked.
-  Specs: `plan/SPEC_FILE_LANDING.md`, `plan/SPEC_A1_RESEND.md`.
+  Specs: `plan/history/SPEC_FILE_LANDING.md`, `plan/history/SPEC_A1_RESEND.md`.
 - **Rules:** A1 v0.2, A2 v0.2, A3 v0.1 and RV1 v0.1 (renamed from R1, which clashed with ADR 006). Meaning lines and Kylor's five decisions are in
   `rules/RULES.md`.
 - **Tests:** golden set v0.12 passes 93/93, and the rule output passes 23/23 (`evals/RESULT_v0.12.md`).

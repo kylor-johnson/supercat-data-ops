@@ -29,7 +29,7 @@ lock is brief §4a, the row of the same name.
 | **Buyer** | The manufacturer's operations, catalog or systems lead; T2 and T3 first. |
 | **Recipient** | That admin, on their own instance, in the Admin Console. |
 | **Moment** | The morning after something should have landed. |
-| **Input authority** | The tenant's own Postgres: orders, import events, export and push state, organization configuration. Source files for the file-landing job, read only (`plan/SPEC_FILE_LANDING.md`). |
+| **Input authority** | The tenant's own Postgres: orders, import events, export and push state, organization configuration. Source files for the file-landing job, read only (`plan/history/SPEC_FILE_LANDING.md`). |
 | **Never emit** | SuperCat staff names; other tenants; rule or query ids; a pass from a check that did not run; a cause the data does not show. |
 | **Decline** | Live state not queried; zero denominator; push not configured; two competing feeds with neither declared. Say what was not checked and stop. |
 | **Surface** | One Admin page and one daily email. Not the iPad, not a CEO report, not Slack to Kylor. |
@@ -61,7 +61,7 @@ input authority and operator. We keep one agent and move on (Kylor's call,
 The monitor is read-only on existing columns (brief §4b). Each check states
 "evaluated N of M" and says NOT CHECKED when it cannot check. The direction is
 observe, propose a fix, the person whose data it is approves, then the agent acts
-and verifies. The first fix is A1 resend (`plan/SPEC_A1_RESEND.md`).
+and verifies. The first fix is A1 resend (`plan/history/SPEC_A1_RESEND.md`).
 
 | ID | Alert | Rule (brief §4b) |
 |---|---|---|

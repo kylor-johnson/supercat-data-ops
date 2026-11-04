@@ -99,7 +99,7 @@ a design pair, the integrator-sent instance.
 - **File-side: FOUND** in two active orgs, from the onboarding agents' recorded runs (above). Not a
   fleet count: these are the orgs the implementation work touched.
 - **Lane: onboarding (file landing).** DO-14 runs before upload and needs the file, the previous file
-  and live counts. That is `plan/SPEC_FILE_LANDING.md`'s "profile the file, predict its effect".
+  and live counts. That is `plan/history/SPEC_FILE_LANDING.md`'s "profile the file, predict its effect".
 
 ## Kylor's call, 2026-10-29: a review flag with context, not an alert or a fix
 

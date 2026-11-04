@@ -55,7 +55,7 @@ reached your ERP." It never says why (brief §4b, alert 1).
 It is not a bug tracker, a feature backlog or a Jira triage tool (brief §4a,
 Scope boundary). It writes nothing until the person whose data it is approves a specific
 proposed fix; then it acts through an existing server action and verifies
-(`plan/SPEC_A1_RESEND.md`). It never resends, voids or imports on its own.
+(`plan/history/SPEC_A1_RESEND.md`). It never resends, voids or imports on its own.
 
 ## Recipient and trust boundary
 
@@ -228,7 +228,7 @@ hitl:
   - step: the person whose data it is approves each proposed fix
     who: the customer's admin; Kylor stands in until the Admin page exists
     purpose: the agent proposes, the data owner decides, then it acts and
-      verifies (`plan/SPEC_A1_RESEND.md`)
+      verifies (`plan/history/SPEC_A1_RESEND.md`)
     retirement: retain; recipient authority is the product requirement
       (standards/market_facing_agents.md:430-434)
     never: acting on a proposal that was not approved, or approving for a

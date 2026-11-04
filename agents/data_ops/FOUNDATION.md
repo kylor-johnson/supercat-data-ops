@@ -47,7 +47,7 @@ background.
 
 **Sources:** `standards/adr/006-runtime-harness.md`; the Felix execution guide v14 (2026-11-02, link in
 `CONTEXT.md`). This agent's mapping already exists: `plan/FELIX_PARTS_MAP.md` (Take/Skip, Kylor 2026-10-30) and
-`plan/PARTS_AND_HOMES.md` (where each part lives). Status, and what changed since those were written:
+`plan/history/PARTS_AND_HOMES.md` (where each part lives). Status, and what changed since those were written:
 
 | Felix principle (guide v14) | This agent | Gap |
 |---|---|---|

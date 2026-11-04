@@ -38,7 +38,7 @@ WHERE g.id = :org_id
 GROUP BY g.export_type, o.order_type
 """
 
-# v0.3, card v2 (plan/CONNECTOR_HEALTH.md; Kylor 2026-11-03: concrete, who has to do what). One row per order that
+# v0.3, card v2 (plan/history/CONNECTOR_HEALTH.md; Kylor 2026-11-03: concrete, who has to do what). One row per order that
 # has not reached the ERP, with the error text, so the card can group by what blocked it. Bind :org_id, :from, :to.
 # The customer class is the client's to fix (an order cannot be sent without the customer's number: e.g. the X3
 # exporter's validate_order; QuickBooks "Customer number is required"); after the customer is set up, the order's

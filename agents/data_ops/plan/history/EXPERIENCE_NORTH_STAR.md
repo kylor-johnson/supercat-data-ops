@@ -57,7 +57,7 @@ From Felix Foundation §2. None repairs another.
 | **2. Before a file loads** | Profiles an incoming file against the previous one and against live; says what loading it would do; asks intended or missed | **Only where a file can be held.** FTP files load within about a minute with no hold point (Verified, `FILE_LANDING_F14.md` Code check). Possible today for files SuperCat builds (onboarding's pre-upload check) or a file emailed before it goes on the FTP |
 | **3. Right after a file loads** | Says what the last file did, in words: what loaded, what did not, what shrank or was blanked, which products now point at pictures that are not there | **Partly built**: RV1 (accepted with issues); DO-14 test pair; the comparison to the previous `.bak` is file-side. Picture matching (BC-DO-05): **next to build** |
 | **4. The morning check** | Lists what should have landed and did not (orders not in the ERP; files rejected with no clean file since). Silent when there is nothing | **Built as rules** (A1, A2), run by hand; no schedule, no surface |
-| **5. Ongoing stewardship** | Remembers what the admin marked intended; does not flag it again; spots a repeating problem; proposes a fix the admin can approve | **Hypothesis.** Approve-a-pattern exists in RV1 as an input; the resend fix is a spec (`SPEC_A1_RESEND.md`) |
+| **5. Ongoing stewardship** | Remembers what the admin marked intended; does not flag it again; spots a repeating problem; proposes a fix the admin can approve | **Hypothesis.** Approve-a-pattern exists in RV1 as an input; the resend fix is a spec (`plan/history/SPEC_A1_RESEND.md`) |
 
 For each moment, what the agent may do:
 
@@ -66,7 +66,7 @@ For each moment, what the agent may do:
 | 1 | Same as 3 and 4, for an org not yet live | Same as 3 | Same as 3 | Same as 3 | Nothing | Phase 2 |
 | 2 | The file, the previous accepted file, live counts, replace or merge per file type | Discontinued line vs missed line, from the grouping | Intended or missed, when the data cannot tell | Send as is, or send a corrected file | Nothing in the beta (no hold exists) | Changes marked intended |
 | 3 | The import log, the file and its predecessor; products' image names and uploaded image files | Same as 2; image loss only as Inferred when no before-state exists; a near file name as a suggestion | Intended or missed | Correct the source and resend; rename or upload pictures; mark intended | Nothing | Patterns marked intended |
-| 4 | Orders, export state, import events | Error class from message text (labelled) | Nothing | Resend, fix the customer in the ERP, or check a setting | Resend one order (`SPEC_A1_RESEND.md`) | What was resent and whether it landed |
+| 4 | Orders, export state, import events | Error class from message text (labelled) | Nothing | Resend, fix the customer in the ERP, or check a setting | Resend one order (`plan/history/SPEC_A1_RESEND.md`) | What was resent and whether it landed |
 | 5 | All of the above over time | Repeating causes | Whether a repeat is expected | One fix | Per the fix's spec | Approvals and their outcomes |
 
 ## Seven experience principles

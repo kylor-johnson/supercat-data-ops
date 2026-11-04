@@ -1,6 +1,6 @@
 # Harness inventory: order truth (BC-DO-06, BC-DO-07)
 
-Step 3 of `ORDER_TRUTH.md` §6, first part, written 2026-11-02 before the checks were built (Felix skills
+Step 3 of `plan/history/ORDER_TRUTH.md` §6, first part, written 2026-11-02 before the checks were built (Felix skills
 doc, 30 Oct, via `FELIX_PARTS_MAP.md`, Take): for each contract and each part, what is ready, what is
 missing, and whether the gap **blocks** the contract or only **improves** it. Then the test lines in three
 columns, then what the checks found when run on the ticket orgs. Orgs are pseudonyms (key in the private
@@ -43,7 +43,7 @@ the reviewed-window input (so August is never re-flagged) and Kylor's read of th
 |---|---|---|---|
 | **Reads** (R1) | `login_events` per rep, latest login's build, last 30 days (`rules/bc_do_07_exposed_builds.py` `LIVE_SQL`) | Per-device builds; the org's rep count so reps not seen in 30 days can be named as not checked (today they are simply absent) | Improves |
 | **Org briefing** (R2) | The map version is carried in every result | Whether the org is on the replay-guard bypass list (changes which classes an old build is exposed to, not whether it is exposed) | Improves |
-| **Verification** (R5) | The map as data (`rules/build_defect_map.json`, v0.2-draft, from `BUILD_DEFECT_MAP.md`): exposed, conflicting (treated as exposed), fixed, bypassed; unknown builds are not checked and never safe; the same `fill()` and banned-claims check | Engineering feedback is parked; 1b to 1f and 1h were answered from code and data on 3 Nov (`BUILD_DEFECT_MAP.md`). A wrong "exposed" costs the rep an app update; a wrong "fixed" would hide exposure, and the map has no "fixed" that is not Verified from a branch or support | Improves for a support-read result. **Blocks a customer-facing result** until engineering confirms the map |
+| **Verification** (R5) | The map as data (`rules/build_defect_map.json`, v0.2-draft, from `plan/history/BUILD_DEFECT_MAP.md`): exposed, conflicting (treated as exposed), fixed, bypassed; unknown builds are not checked and never safe; the same `fill()` and banned-claims check | Engineering feedback is parked; 1b to 1f and 1h were answered from code and data on 3 Nov (`plan/history/BUILD_DEFECT_MAP.md`). A wrong "exposed" costs the rep an app update; a wrong "fixed" would hide exposure, and the map has no "fixed" that is not Verified from a branch or support | Improves for a support-read result. **Blocks a customer-facing result** until engineering confirms the map |
 | **What the admin sees** (R6) | Count, exposed builds with rep counts, the one next step (update to 20260909, App Store 2026.3.1, live 2026-09-17, Verified #15233) | Rep names (the record carries user ids privately; the admin's own user list maps them) | Improves |
 | **Evaluation** (C2) | v0.9: failure (F26, 4 of 34), unknown builds (F31, 5 of 100 not checked, never safe); four trip cases | A silent counterexample (an org with every rep on 20260909: none of the three orgs read is one); a NOT CHECKED case (no logins in 30 days) | Improves; the counterexample is the next read |
 | **Run record** (C1) | As BC-DO-06; 3 records | As BC-DO-06 | Improves |
@@ -90,7 +90,7 @@ numbers, 268 orders).
 | F38 | 7 of 42 exposed; 1 not checked | 1,886 sent, all stored: silent | not read |
 | F39 | 5 of 26 exposed | 1,520 sent, all stored: silent | not read |
 
-**Against the "ends when" of step 3** (`ORDER_TRUTH.md` §6.3), checked by the tickets' own order numbers on
+**Against the "ends when" of step 3** (`plan/history/ORDER_TRUTH.md` §6.3), checked by the tickets' own order numbers on
 3 Nov (`private raw/live_2026-11-02/ticket_match_2026-11-02.json`):
 
 - *F26, support's list of 10 Aug (SERV-2459):* the two held orders were restored on 10 Aug; the three

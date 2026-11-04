@@ -88,7 +88,7 @@ X1 to X6 are custom order exporters; their names can identify a client, so the k
 ## Order truth: parked (Kylor, 2026-11-02); what code and data answered on 2026-11-03
 
 Engineering is not asked anything now. Each item below was first worked from the code and the data; the
-answers are in `../plan/BUILD_DEFECT_MAP.md`, "Answers from code and data". What is left here is what the
+answers are in `plan/history/BUILD_DEFECT_MAP.md`, "Answers from code and data". What is left here is what the
 repos and the database cannot show, with the facts attached so the ask is small if it is ever made.
 
 **Answered (no longer questions):** 1b (20260805 is 2.5 plus the two 4-5 Aug re-queue commits), 1c (20260808
@@ -126,9 +126,9 @@ everywhere since the storm cleanup), 6 (the revision counter mismatch is by desi
 ## Order truth, 2026-10-30 (the original list, kept for the record)
 
 
-From `plan/ORDER_TRUTH.md`. Code read on supercat_server master `66c0651`.
+From `plan/history/ORDER_TRUTH.md`. Code read on supercat_server master `66c0651`.
 
-1. **Build-to-defect map.** A draft is in `../plan/BUILD_DEFECT_MAP.md`, built from the release branches,
+1. **Build-to-defect map.** A draft is in `plan/history/BUILD_DEFECT_MAP.md`, built from the release branches,
    Jira and HelpScout. Is it right? Specifically:
    - a. **20260828** (App Store 2026.2.10, per a client admin): `release/2026.2.10` carries the crash fix
      `4ca06962`, but reps on 20260828 still crashed after Submit (SERV-2467 9 Sep comment; #15233; #15397).
@@ -153,7 +153,7 @@ From `plan/ORDER_TRUTH.md`. Code read on supercat_server master `66c0651`.
    Can the reason be stored on the order? Without it the agent cannot tell a held order (L4) from an org
    that never pushes.
 
-### Added 2026-11-02 (from the reads in `../plan/HARNESS_INVENTORY_ORDER_TRUTH.md`)
+### Added 2026-11-02 (from the reads in `plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md`)
 
 - 1h. **Build 20260822** is on the iPads of 6 reps at two ticket orgs and is in no plist or ticket. Is it
   2026.2.9? Which fixes does it carry?

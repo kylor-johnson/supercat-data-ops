@@ -16,7 +16,7 @@ QUESTION = "Is any order my reps sent stored but held back from my ERP?"
 # guard change) and :to. Only meaningful in a push org (export_type not blank and not Pull): there,
 # to_export is set true at creation and set false only by Orders::Create#hold_from_export, so
 # NOT to_export AND NOT is_exported is an order the server stored and never sends. In an org with no
-# exporter, or with Pull, every order can read false and nothing can be said (ORDER_TRUTH.md §3.5).
+# exporter, or with Pull, every order can read false and nothing can be said (plan/history/ORDER_TRUTH.md §3.5).
 # The hold reason is written only to Rollbar, never to the order: no sentence names one.
 # The order page's Resend (orders_controller#resend_order) does not send a held order:
 # OrderExporting.export_order? requires to_export (supercat_server 1ee67b8).
@@ -47,7 +47,7 @@ LIMIT 1
 # number (the number without its -n suffix), with their type, created_at, to_export and is_exported.
 # An earlier copy with is_exported = true means the ERP already holds a version of that order.
 #
-# v0.3, card v2 (plan/CARD_V2.md, Kylor: "if it is marked as do not send to the ERP, why would we call that out?"):
+# v0.3, card v2 (plan/history/CARD_V2.md, Kylor: "if it is marked as do not send to the ERP, why would we call that out?"):
 # a hold is SuperCat's server guessing, so only a hold that looks like a real order reaches the client: a non-zero
 # total, an order type (one the ERP took in the window, when fx["types"] has the counts), no earlier copy the ERP
 # already has, and a customer not named as a test. It is asked as one yes/no question per order, with the rep and

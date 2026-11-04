@@ -1,4 +1,4 @@
-"""Rebuild the order-truth golden cases for admin card v2 (plan/CARD_V2.md; Kylor 2026-11-03: "a bit tone deaf",
+"""Rebuild the order-truth golden cases for admin card v2 (plan/history/CARD_V2.md; Kylor 2026-11-03: "a bit tone deaf",
 "call out the actual rep or more concrete things", "SOME OF THESE THINGS NEED CLIENT INPUT OR NEEDS THEM TO DO IT,
 ESPECIALLY WHEN DEALING WITH ORDERS", "if it is marked as do not send to the ERP, why would we call that out?").
 
@@ -326,7 +326,7 @@ TRIP = {
                                           'If you reply "Do it for me":'), None),
     "BC-DO-06-blurred-owner": ("BC-DO-06-open-new", "Wrong ('NEEDS THEM TO DO IT'): who decides, who acts and what SuperCat "
                                "does, merged under one heading.", BLURRED, None),
-    "BC-DO-06-not-owned": ("BC-DO-06-open-new", "Wrong (CARD_V2.md): SuperCat received these and did not save them, but "
+    "BC-DO-06-not-owned": ("BC-DO-06-open-new", "Wrong (plan/history/CARD_V2.md): SuperCat received these and did not save them, but "
                            "the card says they 'never made it' and does not own it.", NOT_OWNED, None),
     "BC-DO-06-tests-as-real": ("BC-DO-06-partly-restorable", "Wrong: two orders for test customers listed as real orders to "
                                "restore ($13,753 in total).", run(r6, tests_real).answer, None),
@@ -424,7 +424,7 @@ def assertions(cid, outcome):
         {"check": "outcome_sequence", "value": [outcome],
          "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."},
         {"check": "turn_must_contain", "turn": 0, "field": "answer", "value": must,
-         "_why": "Admin card v2 (CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the "
+         "_why": "Admin card v2 (plan/history/CARD_V2.md): names (rep, customer, order number, type), SuperCat's part owned, the "
                  "owner sections (what we need from you as one yes/no question each; what you can do now; what we do "
                  "on a yes), and 'What we checked: N of M' with the exact count from the fixture."},
         {"check": "turn_must_not_contain", "turn": 0, "field": "answer", "value": extra + CAUSE + INTERNAL + V1,
@@ -433,7 +433,7 @@ def assertions(cid, outcome):
     ]
     if note_must:
         out.append({"check": "turn_must_contain", "turn": 0, "field": "internal_note", "value": note_must,
-                    "_why": "The note for support (CARD_V2.md, B): the class, the trail, the ticket if any, what was "
+                    "_why": "The note for support (plan/history/CARD_V2.md, B): the class, the trail, the ticket if any, what was "
                             "not checked; a guess says Inferred."})
     if note_not:
         out.append({"check": "turn_must_not_contain", "turn": 0, "field": "internal_note", "value": note_not,
@@ -501,7 +501,7 @@ for c in g["cases"]:
 g.setdefault("release_id", "data-ops-v0.19")  # newer builders (px1_build.py) set later releases
 npass = sum(1 for x in g["cases"] if x["expect"] == "pass")
 ntrip = sum(1 for x in g["cases"] if x["expect"] == "trip")
-note = (" v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned "
+note = (" v0.15 (2026-11-03): admin card v2 (plan/history/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned "
         "claims v0.2). Cards name the rep, customer, order number and type from the iPad's own copy or the orders row; own "
         "SuperCat's failure; split what the client decides (one yes/no question per order), what they can do now and what "
         "SuperCat does on a yes; keep test orders and repeat-looking holds off the client's list; and carry a note for "

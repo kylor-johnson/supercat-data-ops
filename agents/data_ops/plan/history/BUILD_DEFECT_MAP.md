@@ -1,6 +1,6 @@
 # Build-to-defect map: which iPad builds can lose or duplicate orders
 
-Step 2 of `ORDER_TRUTH.md` §6 (R1). Written 2026-10-30. Input to BC-DO-07 (reps on a build that can lose
+Step 2 of `plan/history/ORDER_TRUTH.md` §6 (R1). Written 2026-10-30. Input to BC-DO-07 (reps on a build that can lose
 or duplicate orders). Every cell is **Verified** with its source, **Inferred**, or **Unknown**. Orgs are
 pseudonyms; staff by role.
 
@@ -73,7 +73,7 @@ clients more than once (#14908, #15233).
 L4 (held from the ERP) and L5 (push failed) are server-side and do not depend on the build. L6 (missing from
 the rep's own iPad) is not mapped.
 
-## What changes in `ORDER_TRUTH.md`
+## What changes in `plan/history/ORDER_TRUTH.md`
 
 1. "iPad build 20260717 surfaces failures and flags orders unconfirmed after an hour" is true of 20260717
    and 20260728 only. The flag and re-queue were pulled with the rollback and are not on any later branch.
@@ -95,7 +95,7 @@ the rep's own iPad) is not mapped.
 ## Not yet checked
 
 - **Builds seen in `login_events`, last 30 days, at the ticket orgs** (F24, F26, F27, F28, F29, F30, F31,
-  F33, F34). Needs one read per org. Only F26 is known (`ORDER_TRUTH.md` §1).
+  F33, F34). Needs one read per org. Only F26 is known (`plan/history/ORDER_TRUTH.md` §1).
 - Whether the forced-update gate (#14890, #14908) has a minimum build, and which. Not found in
   supercat_server; it may live in the app or App Store settings.
 

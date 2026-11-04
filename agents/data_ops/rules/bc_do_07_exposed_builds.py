@@ -20,7 +20,7 @@ MAP = json.loads(MAP_PATH.read_text(encoding="utf-8"))
 # the build is the one on the rep's latest login. A rep on several devices may run another build on
 # the others (devices > 1 is carried as a fact, not checked).
 #
-# v0.3, card v2 (plan/CARD_V2.md, Kylor: "call out the actual rep"): the reps on each old version are named (users
+# v0.3, card v2 (plan/history/CARD_V2.md, Kylor: "call out the actual rep"): the reps on each old version are named (users
 # joined to org_users for the org, NAMES_SQL); the admin's step names them. No client decision, so no question and
 # no promise. When names were not read, the card gives counts per build and says so; never a partial list.
 #
@@ -44,7 +44,7 @@ LIMIT 500
 
 
 def exposure(build) -> tuple[str, list[str]]:
-    """('exposed' | 'ok' | 'unknown', classes). Unknown is never safe (BUILD_DEFECT_MAP.md)."""
+    """('exposed' | 'ok' | 'unknown', classes). Unknown is never safe (plan/history/BUILD_DEFECT_MAP.md)."""
     if not isinstance(build, str) or not build.strip():
         return "unknown", []
     entry = MAP["builds"].get(build)

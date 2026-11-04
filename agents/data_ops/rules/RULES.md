@@ -40,7 +40,7 @@ A3 v0.1, RV1 v0.1, OT6 v0.2, OT7 v0.1); later the same day PASS 17/17; with OT1-
   `app/models/mobile_site.rb:171-179`.
 - OT6: `audit_log_entries` event `order submission` is written before the order is created
   (`app/services/orders/create.rb`, `create_audit_log_entry`); renumbering per `Order.valid_incoming_order_number?`;
-  drafts' timestamps are the last sync (`../plan/HARNESS_INVENTORY_ORDER_TRUTH.md`, facts).
+  drafts' timestamps are the last sync (`plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md`, facts).
 - OT1-L4: `to_export` is set true at creation for any org with an exporter and false only by
   `Orders::Create#hold_from_export`, which logs the reason to Rollbar and not to the order
   (`app/services/orders/create.rb`, supercat_server `1ee67b8`). The Admin's Resend
@@ -51,7 +51,7 @@ A3 v0.1, RV1 v0.1, OT6 v0.2, OT7 v0.1); later the same day PASS 17/17; with OT1-
   the set-aside period is a decision (Kylor, 2026-11-02), not a review. The real briefing is private
   (`briefing/reviewed.json`, real org ids); fixtures carry a pseudonymised copy. `GROUPS_SQL` gives the per-day
   split. Reviewed is never "fixed": the reviewed orders are still not stored.
-- OT7: `rules/build_defect_map.json` (from `../plan/BUILD_DEFECT_MAP.md`); the server reads the same
+- OT7: `rules/build_defect_map.json` (from `plan/history/BUILD_DEFECT_MAP.md`); the server reads the same
   table for its guard (`app/models/user.rb:48`, `ecat_login_events`).
 
 **Admin cards (2026-11-03, Kylor's read of the v0.3 output).** OT6, OT7 and OT1-L4 answer with a card
@@ -59,7 +59,7 @@ A3 v0.1, RV1 v0.1, OT6 v0.2, OT7 v0.1); later the same day PASS 17/17; with OT1-
 steps Verified in code: Orders → Order Recovery, admins only, "Restore as", "Restore selected"); the orders when the
 read listed every one; everything else; one "What we checked: N of M" line. `card()` refuses any unfilled fact.
 
-**Card v2 (2026-11-03, `../plan/CARD_V2.md`, `../evals/RESULT_v0.15.md`).** The cards name the rep, customer, order number
+**Card v2 (2026-11-03, `plan/history/CARD_V2.md`, `../evals/RESULT_v0.15.md`).** The cards name the rep, customer, order number
 and type; say SuperCat received and did not save (or held) the order; split What we need from you (one yes/no question
 per order), What you can do now and What we'll do once you say yes (`common.card2()` refuses a promise with no
 question); keep orders for customers named as a test, and holds that do not look like real orders (zero total, no
@@ -106,7 +106,7 @@ JSON, not in the rule. A1 to RV1 still hold their sentences in code; moving them
   `app/models/order.rb:797-816`) and the earlier copy was exported, so both may sit in the ERP. Silent when
   the order number is unchanged, or the earlier copy never reached the ERP. Post-fix data (after 12 Aug):
   244 of 404 same-type repeats had a suffixed number; 91 repeats were exported twice, at 5 orgs. Lane:
-  review item, internal first; customer-facing once the per-export-type duplicate table (`plan/SPEC_A1_RESEND.md`) is checked against the receiving system. DO-11 is parked.
+  review item, internal first; customer-facing once the per-export-type duplicate table (`plan/history/SPEC_A1_RESEND.md`) is checked against the receiving system. DO-11 is parked.
 - **DO-13, imported prices did not land** (drift edit 2): fire only on a visible imported level that at
   least one customer defaults to and that is priced on fewer than half of active products; a level priced
   through contract prices, and a mostly unpriced level no customer uses, stay silent.

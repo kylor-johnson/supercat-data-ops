@@ -127,7 +127,7 @@ def card(kind: str, headline: str, body: list[str], steps: list[str] | None = No
 def card2(kind: str, headline: str, *, happened: list[str], found: list[str] | None = None,
           ask: list[str] | None = None, self_serve: list[str] | None = None, we_do: list[str] | None = None,
           tail: list[str] | None = None, checked: str) -> str:
-    """Admin card v2 (plan/CARD_V2.md, Kylor 2026-11-03: concrete, SuperCat owns its failures, who has to do what, one
+    """Admin card v2 (plan/history/CARD_V2.md, Kylor 2026-11-03: concrete, SuperCat owns its failures, who has to do what, one
     clear question when the client must decide). Sections, each only when it has content: what happened; What we
     found (orders or reps, by name); What we need from you (one yes/no question each); What you can do now (steps);
     What we'll do once you say yes; everything else; What we checked: N of M. Refuses any unfilled fact."""
@@ -180,7 +180,7 @@ _INFERRED_CUE = re.compile(r"(?i)\b(possibly|may be|might|looks like|fits)\b")
 
 
 def internal_note(contract: str, lines: list[str]) -> str:
-    """The note for SuperCat support that travels with a result (CARD_V2.md, B): the class, the trail, the ticket,
+    """The note for SuperCat support that travels with a result (plan/history/CARD_V2.md, B): the class, the trail, the ticket,
     what was not checked. Never shown to the client. A line that guesses must say Inferred; the internal guard runs."""
     left = [m.group(0) for p in lines for m in _PLACEHOLDER.finditer(p)]
     if left:

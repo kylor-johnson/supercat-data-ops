@@ -4,7 +4,7 @@ Sources:
 - What support reviewed: SERV-2459 comments (6 Aug: the F31 family's 18 orders; 10 Aug: F26's six), read
   2026-11-03. Support reviewed named orders, not a period; base numbers are pseudonymised here.
 - The set-aside period, 2026-08-04 to 08-12: Kylor's call of 2026-11-02 ("do not fix existing issues; do
-  not tell clients about the August leftover"); the dates are the storm window in ORDER_TRUTH.md.
+  not tell clients about the August leftover"); the dates are the storm window in plan/history/ORDER_TRUTH.md.
 - Per-day groups: one read per org on 2026-11-03 (GROUPS_SQL in rules/bc_do_06_sent_not_stored.py, August,
   base numbers on support's list marked). Totals match the v0.10 August fixtures (268 and 227).
 

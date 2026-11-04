@@ -31,6 +31,6 @@ data. There is no earlier release to fall back to (`previous_release_id` would b
 - **Rules.** A1, A2, A3, RV1, OT6 and OT7 are in code (`../rules/`), scored on fixtures. A1 to A3 ran live by hand on two
   orgs; OT6 and OT7 on twelve (run records private, 2026-11-03).
 - **Trace.** No trace contract or trace is written. Every alert must trace to a row and a window before L2.
-- **Rails page.** There is no Admin page, no daily email and no scheduled job. Access items: a deploy path and a read-only credential. Specs: `../plan/SPEC_A1_RESEND.md`, `../plan/SPEC_FILE_LANDING.md`.
+- **Rails page.** There is no Admin page, no daily email and no scheduled job. Access items: a deploy path and a read-only credential. Specs: `plan/history/SPEC_A1_RESEND.md`, `plan/history/SPEC_FILE_LANDING.md`.
 - **Design partner.** None is named. L2 exit needs one partner admin who gets a true alert on their own org, with at
   most 1 false alert in 14 days.

@@ -1,7 +1,7 @@
 {
   "version": "0.2-draft",
-  "status": "draft; engineering feedback parked (Kylor, 2026-11-02); answers from code and data in plan/BUILD_DEFECT_MAP.md, 'Answers from code and data'",
-  "source": "plan/BUILD_DEFECT_MAP.md (2026-10-30; the iOS app repo release branches, Jira, HelpScout, supercat_server create.rb)",
+  "status": "draft; engineering feedback parked (Kylor, 2026-11-02); answers from code and data in plan/history/BUILD_DEFECT_MAP.md, 'Answers from code and data'",
+  "source": "plan/history/BUILD_DEFECT_MAP.md (2026-10-30; the iOS app repo release branches, Jira, HelpScout, supercat_server create.rb)",
   "current_build": "20260909",
   "about": "Per build (login_events.ipad_release): which order defects it is exposed to. exposure values: 'exposed' (Verified), 'conflicting' (branch says fixed, field reports say not; treated as exposed), 'fixed', 'bypassed', null (not applicable). A build not listed and not older than 'older_than_first_fix' is unknown: NOT CHECKED, never safe. Classes: L1 never reached SuperCat (no identity guard); L2 emailed, background submit failed silently (no failure notice); L3 server replay guard drops new orders for builds below 20260808; D1 replay storm; D2 preview crash after Submit, reps resubmit. No build after 20260805 re-sends a stuck order. Builds from 20260818 on mark an order the server's list does not confirm after one hour with a status text (UpdatesOrderSubmittedness.flagPotentiallyStuckOrders); the user alert was silenced on 14 Aug; where the text shows in the UI was not found (not checked).",
   "older_than_first_fix": {
