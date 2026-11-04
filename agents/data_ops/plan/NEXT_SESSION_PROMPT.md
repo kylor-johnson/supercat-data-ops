@@ -51,22 +51,24 @@ Products (the wipe guard's next step) waits until the audit's fixes are chosen.
 
 Work on branch `do/audit`, in a worktree if another session is in the folder. The reviewer merges after the stamp.
 
-**Part A, the charter, top-down (Stop 1 is here):** today's `CHARTER.md` was written bottom-up from our own docs, so it
-inherits their blind spots. Draft a stronger one from the commercial side, in Felix's charter shape (supercat_server
-`felix/local` `config/rep_assistant/CHARTER.md`: "leadership pays for you because of two results"). Sources:
-- the blueprint's Operations section (agent-factory `context/platform_transformation_ref/`, v2.4);
-- the newest CEO System pages;
-- the truth-layer strategy page;
-- the `supercat-foundation` and `truth-discipline` skills;
-- Kylor's quoted calls in the handoff and the POV.
+**Part A, the charter (Stop 1 is here):** today's `CHARTER.md` was written bottom-up from our own docs, so it
+inherits their blind spots. Redraft it in CONTEXT.md's order of authority:
+- Kylor's calls first (quoted in the handoff and the POV);
+- then what live reads and server code proved (`IMPORT_BEHAVIOR.md`, the reads in the handoff);
+- then engineering's Confluence pages;
+- the CEO System pages only for which accounts matter, never for what is true;
+- the blueprint only for direction (the internal name; no agent name or Operations promise to clients).
 
-The draft must answer:
-- who pays for this and why: the client admin, SuperCat support, Operations as a product;
-- the results, each with how it would be measured, e.g. a problem caught before reps noticed, support time saved,
-  loads that lost data and were caught;
+The draft must answer, in plain words, on one page:
+- the results (nothing lost quietly; the client hears before reps notice; support doesn't dig), each with one simple
+  sign it is working;
 - the scope line: what this agent is not;
-- what must be true before any output goes out without Kylor reading it;
-- the Never list.
+- what must be true before any output goes out without Kylor reading it (until then every client card goes
+  through Kylor);
+- the voice rules and the Never list.
+
+Parked (Kylor, Stop 1, 2026-11-04): who pays for this agent, and whether the client-admin monitor is something to sell.
+Nothing is built or sold yet; do not frame the charter commercially.
 
 Every principle cites its source. Mark anything you inferred as Inferred.
 
