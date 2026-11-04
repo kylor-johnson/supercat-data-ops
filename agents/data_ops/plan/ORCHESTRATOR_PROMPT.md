@@ -81,8 +81,8 @@ drift before he has to.
 
 | Layer | Plain meaning | Where |
 |---|---|---|
-| Charter | The principles: the job, the results, where it's going, what it must never do | `CHARTER.md`. **Being redrafted by the audit (Stop 1)** |
-| Position | Where the agent sits in SuperCat's strategy, the agent factory, and next to Felix | `FOUNDATION.md` (the audit renames it `POSITION.md`) |
+| Charter | The principles: the job, the results, where it's going, what it must never do | `CHARTER.md` (approved by Kylor 2026-11-04, merged `e712d49`) |
+| Position | Where the agent sits in SuperCat's strategy, the agent factory, and next to Felix | `POSITION.md` |
 | Truth about SuperCat | How each import really behaves, proven in server code | `IMPORT_BEHAVIOR.md` (pinned to supercat_server `3b499ac27`), plus the `supercat-foundation` skill |
 | Harness | Shared plumbing every check runs on | `rules/facts.py` (every number is a typed fact: id, value, subject, metric, scope, period, source, the same fields as Felix); `rules/claim_check.py` (Felix's claim rules: drops any sentence it can't back; a dropped required part fails the card); `rules/load_ledger.py` (one shared read of the import log, counted server-side); `checks/*/check.yml` (one file per check, in Felix's skill-file shape); the golden set on the factory runner; `releases/build_record.py` |
 | Checks | The agent's jobs (Felix's "skills"): ten built | `checks/`, `rules/RULES.md` |
@@ -102,6 +102,11 @@ dropped most of the Prep answer. Copy only merged, tested Felix code, and pin th
 people) are private in `~/scratch/dataops/review/felix/`.
 
 ## 4. Where things stand, and your first task
+
+**Now (2026-11-04, later):** the audit was stamped and merged (`e712d49`). Its fixes are queued in `plan/FIX_QUEUE.md`.
+Row 1, the importer-docs fix, has its task note in `plan/NEXT_SESSION_PROMPT.md` (branch `do/importer-docs`). Your
+job: review its stops, then write the next row's task note. The text below is how the audit went; keep its
+"carry forward" lessons.
 
 **Done 2026-11-04:** the foundation (harness) session. Stamped by a fresh reviewer and merged to `main` at `91eba8b`.
 
@@ -210,8 +215,7 @@ biggest fix is moving the nine older checks onto typed facts (only the customers
 - **Update 2026-11-04 (audit at Stop 2, with a fresh reviewer):** the audit's fixes are queued in
   `plan/FIX_QUEUE.md`, in order. Kylor's call: the importer-docs fix first, then "every load accounted for", and every
   other fix still runs after them. Nothing leaves the queue without his say. Write each worker's task note from the
-  top row; move rows to Done on merge. After the audit merges, the task note and this file still say `FOUNDATION.md`:
-  fix them to `POSITION.md` when writing the next task note.
+  top row; move rows to Done on merge.
 
 - **Kyla's reads** of the three-card page and the pictures page: pending.
 - **The plan's three open decisions for Kylor:** ERP read access, which channel client alerts go out on, and who

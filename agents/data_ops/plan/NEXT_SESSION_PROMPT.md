@@ -19,9 +19,10 @@ until Kylor or Kyla flag something.
    `python3 -I agents/data_ops/rules/run_rules.py` and
    `python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json`.
    Expect the totals the handoff's "Current state" names.
-2. Read `CHARTER.md` (the principles; every check answers to it), `CONTEXT.md` (every source, which documents are current, which source wins on a conflict) and `FOUNDATION.md`
-   (where this agent sits in the strategy of record and the agent factory; what it shares with Felix), then
-   `plan/SESSION_HANDOFF.md` (the "Current state" section only), then `plan/DATA_HEALTH_POV.md`.
+2. Read, in order: `CHARTER.md` (the principles; every check answers to it), `POSITION.md` (where this agent sits in
+   the strategy of record, the agent factory and next to Felix), `IMPORT_BEHAVIOR.md` (how each feed lands, proved in
+   server code), `plan/SESSION_HANDOFF.md` ("Current state" only), `plan/DATA_HEALTH_POV.md`, then
+   `plan/FIX_QUEUE.md` (the fixes in run order). `CONTEXT.md` lists every source and which one wins.
 3. **Read the latest CEO System pages before planning anything.** Get the list from
    `https://ceosystem.supercatsolutions.com/dashboard` (curl works, no login), then fetch the newest of each:
    `support-reality`, `support-ceo-assist`, `onboarding-reality`, `agent-research`, `productengineering-reality`.
@@ -37,107 +38,62 @@ work. Build it the way PX1 and OW1 were built:
 - real read, then fixtures, then golden cases, then the rule, then the templates and banned phrases;
 - support only unless there is a so-what for the client.
 
-**The task note (rewritten 2026-11-04 by the orchestrator, after the foundation merge `91eba8b`): the audit. No new
-check.**
+**The task note (rewritten 2026-11-04 by the orchestrator, after the audit merge `e712d49`): the importer-docs fix.
+No new check, no rule logic.**
 
-Kylor, 2026-11-04: before new checks resume, audit everything built so far against the new top layers, so there is no
-disconnect between the work done and the work ahead. "Foundation" has meant three things. From now on:
-- **charter** = the principles (`CHARTER.md`);
-- **position** = where the agent sits in SuperCat's strategy, the agent factory and Felix (today's `FOUNDATION.md`);
-- **harness** = the shared plumbing (`rules/facts.py`, `claim_check.py`, `load_ledger.py`, `checks/*/check.yml`, the
-  golden set, the release record).
+This is row 1 of `plan/FIX_QUEUE.md` (audit fix 10). Kylor's call: it runs first, then "every load accounted for",
+then the rest of the queue. The audit's evidence is on the private page `reports/audit_2026-11-04.html`, section 3
+(conflicts 1 to 10, with file:line on both sides).
 
-Products (the wipe guard's next step) waits until the audit's fixes are chosen.
+**Why first:** every later fix cites `IMPORT_BEHAVIOR.md`, and one support note states something false today: the
+inventory note says rows for unknown items were "skipped", but the server saves them with a warning.
 
-Work on branch `do/audit`, in a worktree if another session is in the folder. The reviewer merges after the stamp.
+Work on branch `do/importer-docs`, in a worktree (`git worktree add -b do/importer-docs
+../supercat-data-ops-importer-docs main`). Server code: `git show` at supercat_server `3b499ac27` only (the commit the
+audit and `IMPORT_BEHAVIOR.md` are pinned to). No database reads are needed; don't run any.
 
-**Part A, the charter (Stop 1 is here):** today's `CHARTER.md` was written bottom-up from our own docs, so it
-inherits their blind spots. Redraft it in CONTEXT.md's order of authority:
-- Kylor's calls first (quoted in the handoff and the POV);
-- then what live reads and server code proved (`IMPORT_BEHAVIOR.md`, the reads in the handoff);
-- then engineering's Confluence pages;
-- the CEO System pages only for which accounts matter, never for what is true;
-- the blueprint only for direction (the internal name; no agent name or Operations promise to clients).
+**Scope: conflicts 1 to 10 (our own files), plus the "settled by the code" lines.** For each, the corrected sentence
+cites the server file and line.
+1. An over-long line refuses the whole file (`app/models/file_reader.rb:30, 92-94`). Only bad quoting, and bad encoding
+   after line 1, are skipped with a warning. Fix `IMPORT_BEHAVIOR.md:18-22`, the customers note in `templates.json`
+   (about :431) and its source in `evals/extract/cr1_build.py`.
+2. Portal orders: a row loads with an unparseable field left empty; only a blank or unparseable order number or date
+   refuses it (`generic_importer.rb:67-77`). Fix `IMPORT_BEHAVIOR.md:41`.
+3. Products upsert, then soft-delete what the file left out; not a full replace (`product_importer.rb:81, 112`). Fix
+   `checks/BC-DO-11/contract.md:38` and `plan/DATA_HEALTH_POV.md:38, 76`.
+4. "Nothing in the importer refuses a short or empty file" is wrong: an empty file is refused for inventory, contract
+   prices, options and products, and a header-only customers file deletes every customer. Fix the quote at
+   `plan/DATA_HEALTH_POV.md:30` (mark it as Confluence's claim, corrected by code).
+5. An unknown item's inventory row is saved with a warning (`inventory_importer.rb:113-118`;
+   `active_record_importer.rb:116`; `importer.rb:144` counts only error and fatal). Fix `rules/RULES.md:29` and the
+   inventory note in `templates.json` (about :294).
+6. A customers file is refused whole on a missing required column, more than 1,000 errors, an over-long line or any
+   exception. Fix `rules/RULES.md:28`, `templates.json` (about :386, :389) and the customers contract.
+7. No row count is logged, so in "N of M lines" M is NOT CHECKED. Fix `checks/BC-DO-03/contract.md:15`.
+8. Add to `IMPORT_BEHAVIOR.md` the lines the audit settled in code: the new products importer is the default; any
+   Price_ column replaces every level the file leaves out; portal item lines whose order line was refused are still
+   inserted; a header-only customers file wipes the org with no fatal.
 
-The draft must answer, in plain words, on one page:
-- the job: every import event in both directions (errors, warnings, refused rows and files, partial loads, feeds that
-  stopped, orders that didn't land, pictures that failed), each change judged for intent (a client removing
-  discontinued products is normal; an accidental wipe is not);
-- the results (every load accounted for: what landed, what didn't and why, and whether a change looks intended; the
-  client hears before reps notice; support doesn't dig), each with one simple sign it is working;
-- where this is going, in three stages: today, watch and explain every load (read-only); next, diagnose and propose
-  the fix; later (Kylor's north star), the agent runs the client's integration itself (read the ERP, map to eCat
-  format, load), replacing hand-built pipelines and third-party integrators. "Not yet": fixing orgs, building
-  integrations, onboarding projects. Rep advice stays Felix's;
-- what must be true before any output goes out without Kylor reading it (until then every client card goes
-  through Kylor);
-- the voice rules and the Never list.
+Re-read each server line yourself before changing ours. If the code doesn't settle a line, leave ours, mark it NOT
+CHECKED on the page, and say so.
 
-Parked (Kylor, Stop 1, 2026-11-04): who pays for this agent, pricing, and whether the client-admin monitor is something to sell.
-Nothing is built or sold yet; do not frame the charter commercially.
+**Wording changes reach the cards.** Items 1, 5 and 6 change template text. Run both suites. If a golden case asserted
+the old (wrong) text, update the case, keep a history copy, and say which case and why. Regenerate the release record
+with `releases/build_record.py`. Change no rule logic.
 
-Every principle cites its source. Mark anything you inferred as Inferred.
+**Out of scope (later rows of `plan/FIX_QUEUE.md`; don't start them):** the ecat-* skills and memory notes (conflicts
+11 to 24; the orchestrator drafts those for Kylor), the inventory overwrite check's logic, the load ledger, typed
+facts, new checks. Dated records (`evals/RESULT_*.md`, `plan/history/`) stay as they were.
 
-**Stop 1:** put the draft in a private page (`reports/charter_draft_2026-11-04.html`) beside today's charter, with
-the differences marked. Write 5 lines for Kylor. **Nothing else starts until he approves the charter.**
+**Stop 1 (no edits):** a table on the private page `reports/importer_docs_2026-11-04.html`: every line you'll change,
+the sentence today, the sentence after, and the server file:line behind it, plus any line the code doesn't settle.
+5 lines for Kylor.
 
-**Part B, after the charter is approved (all read-only except the mechanical commits named):**
-1. **Every built check against the charter** (`checks/*/`): for each, give
-   - which result it serves;
-   - whether the read is real and current;
-   - the so-what;
-   - whether the client can act;
-   - whether it is still worth having.
-   Verdict per check: keep, fix (say what), or retire. Include the parked DO-10 and BC-DO-10.
-2. **Every claim about how SuperCat behaves, against `IMPORT_BEHAVIOR.md`:** check the contracts, `templates.json`,
-   `RULES.md`, the POV, `CONTRACT.md`/`OVERVIEW.md`, Kylor's memory notes
-   (`~/.claude/projects/-Users-kylorjohnson/memory/`, `dataops-*` and the import notes), and **the ecat-\* Claude Code
-   skills** (`~/.claude/skills/ecat-*`, especially `ecat-images-ftp`, `ecat-customers-build`, `ecat-core-files`,
-   `ecat-postgres-audit`, `ecat-pricing-levels`). List every conflict with the side the server code supports. Do not
-   edit the skills or the memory notes; list the fixes for Kylor.
-3. **The handoff's "For the audit" list**, each with a recommendation:
-   - the CEO-page signals for F28, F22 and F15;
-   - the lines the file reader skips with only a warning;
-   - F51's products load refused whole on Nov 4 (reviewer, ledger read);
-   - vague fact names ("now", "case", "value", "n");
-   - moving the nine untyped checks onto typed facts, sized per check.
-4. **Sources to verify the north star.** Read at Stop 1 (2026-11-04, Kylor's ask): the Fathom summaries for F22's
-   integration calls (Sep 22 to Oct 30), F14's integrator call (Oct 15), F32's go-live (Oct 13), F21's check-in
-   (Sep 21) and F56's data check-in (Sep 18), and the HelpScout tickets for those orgs since Aug 1. Still to read:
-   - supercat_server: the NetSuite exporter engineering built for F22 (what it reads, maps and pushes; how a failure
-     shows);
-   - Fathom transcripts, not only summaries, for F22's calls of Oct 22, 26, 29 and 30;
-   - supercat_server and the CronJob runbook: the ERP pulls SuperCat runs for F21, F32, F55 and F56 (F55 has no call or
-     ticket under its shortname yet);
-   - F21: whether the daily inventory email in the support inbox is part of the feed (marked spam since Oct 30);
-   - import history: which clients send files from pipelines they built and maintain themselves.
-5. **Loose ends:**
-   - Kyla's pending reads (three-card and pictures pages);
-   - the POV's three open decisions (list them; don't re-ask);
-   - the order of work after the gap ranking (scheduling blocks 10 checks, the alert channel 7), tested against the
-     new charter.
-6. **Mechanical commits (allowed, one each):**
-   - move the history docs `CONTEXT.md` lists into `plan/history/` and fix the links;
-   - rename `FOUNDATION.md` to `POSITION.md`, and say "harness" for the plumbing in every current doc;
-   - put the read order in `AGENTS.md`, `CONTEXT.md` and this file's Start step 2 as charter, position, import
-     behavior, handoff, POV;
-   - remove staff names from current docs (`FOUNDATION.md` §4 and the POV's decisions table use one; the golden set's
-     must-not-contain list is a guard and stays);
-   - regenerate `reports/foundation_2026-11-04.html` so it shows CR1's reader NOT CHECKED line.
-7. **Process:** propose, don't build, a `dataops-session` Claude Code skill that holds the start, stops, branch,
-   review and end steps, so sessions stop depending on long pastes. One page: what it holds and where it lives.
+**Stop 2:** edits on `do/importer-docs`, both suites green, name scan clean on every tracked file, pushed, not merged;
+the page shows before and after, and which golden cases changed. A 5-line report.
 
-**Stop 2:**
-- a private page `reports/audit_2026-11-04.html`: one ranked fix list (blast radius first), each fix with its
-  evidence, its owner (worker session, Kylor, or engineering) and its size; the per-check verdicts; the conflicts
-  table;
-- the mechanical commits pushed on `do/audit`, both suites green, the name scan clean;
-- a report of 5 lines or fewer.
-
-Kylor picks what gets fixed. The fixes run as their own sessions.
-
-**Reads:** none needed for Part A. For Part B, ask Kylor before any live read. Server code: `git show` at one current
-`origin/master` commit, pinned.
+**End:** update the handoff's "Current state". **Don't rewrite this task note or `plan/FIX_QUEUE.md`**: they're the
+orchestrator's.
 
 ## Stops (where you stop and wait for Kylor)
 
