@@ -14,6 +14,7 @@ beside them.
 | `plan/NEXT_SESSION_PROMPT.md` | How a session starts, the stop points, the guardrails, how it ends |
 | `plan/SESSION_HANDOFF.md` ("Current state" section only) | What is built, what is waiting, open decisions. The log below it is history |
 | `plan/DATA_HEALTH_POV.md` | **The plan**: what the agent is (the Data Health Monitor), the order of work, Kylor's open decisions |
+| `plan/ORCHESTRATOR_PROMPT.md` | How the orchestrator runs the sessions (task notes, stop reviews, Kylor's goal); replaces `plan/history/ORCHESTRATOR_HANDOFF.md` |
 | `plan/REVIEW_PROMPT.md` | How a fresh reviewer session stamps a worker session's output |
 | `CHARTER.md` | The one page every check answers to: the job, the two results, who reads what, three steps, never, how it sounds |
 | `IMPORT_BEHAVIOR.md` | How each feed lands in eCat (replace or delta, row vs whole-file refusals, logging, the trap), proved at supercat_server `3b499ac27` |
@@ -24,7 +25,7 @@ beside them.
 
 History (in `plan/history/`), read only when a task points at it: `plan/history/ORDER_TRUTH.md`, `plan/history/CARD_V2.md`, `plan/history/CONNECTOR_HEALTH.md`,
 `plan/history/NORTH_STAR_v2.md`, `plan/history/NORTH_STAR_CHECK_2026-11-03.md`, `plan/history/EXPERIENCE_NORTH_STAR.md`, `plan/history/RESEARCH_BOARD_REVIEW.md`,
-`plan/history/ALIGNMENT_REVIEW*.md`, `plan/history/ORDER_LANDING_MEMO.md`, `ORCHESTRATOR_HANDOFF.md`, `plan/history/FRESH_AGENT_PROMPT.md`,
+`plan/history/ALIGNMENT_REVIEW*.md`, `plan/history/ORDER_LANDING_MEMO.md`, `plan/history/ORCHESTRATOR_HANDOFF.md`, `plan/history/FRESH_AGENT_PROMPT.md`,
 `plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md`, `plan/history/BUILD_DEFECT_MAP.md`, `plan/history/SPEC_*.md`, `plan/history/BIWEEKLY_RUN.md`, `plan/history/TEAM_UPDATE.md`,
 `plan/history/PARTS_AND_HOMES.md`, `plan/history/FELIX_FOUNDATION_CHECK.md`. `FELIX_PARTS_MAP.md` stays live (see Harness: Felix below).
 
