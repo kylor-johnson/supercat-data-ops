@@ -42,7 +42,8 @@ Felix's runtime on supercat_server `felix/local`. What we take is in `plan/FELIX
   checks against one tested version; (5) learn: real users, every miss becomes a new test.
 - **Skills are the unit of work.** A job matrix lists the jobs, and skills cover them. Each skill has five parts: at a
   glance; the skill; what it needs from the harness (blocking or boost); test lines (must, must not, the opposite
-  that must still pass); open questions. For us a skill is a check (`checks/*/check.yml`).
+  that must still pass); open questions. A skill is a job; today's checks (`checks/*/check.yml`, in Felix's skill-file shape) are roughly
+  skill-sized, and the skills doc regroups them under the jobs.
 - **The harness backlog, ranked by how many skills each gap blocks, IS the build order.** Rules every answer follows
   are built once in the harness and every skill inherits them.
 - **Six parts plus three controls:** tools, context, instructions, orchestration, verification, presentation; then
