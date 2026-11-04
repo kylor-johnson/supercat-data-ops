@@ -1,0 +1,22 @@
+# Grading rubric: how Kylor and Kyla grade a card
+
+Five questions, printed under every card on each private page (`common.rubric_html()`) and recorded with every run
+(`common.run_record()`, field `rubric`, scores empty until a person fills them). The questions are data:
+`rules/rubric.json`.
+
+The rubric is **scored apart from the tests.** The golden set and the claim check are hard gates: a wrong number, a
+banned word or a missing "What we checked" fails them. The rubric asks what no test can: would a person act on this,
+and would we send it. A passing suite never fills a score, and a good score never excuses a failing test. Felix keeps
+its commercial rubric apart from its hard gates the same way (agent-factory `skills/prep/RUBRIC.md`, "Layer split").
+
+| # | Question | Answer with |
+|---|---|---|
+| 1 | Would the client act on this card? | yes / not sure / no |
+| 2 | Is the so-what right: does it say what it costs them, in their words? | right / partly / wrong |
+| 3 | Is anything wrong: a number, a name, a date, a cause, a step? | nothing / name what |
+| 4 | Would you send it as it is? | send / send with changes / don't send |
+| 5 | What would you change? | free text |
+
+**What a score changes.** A "no" or "don't send" from Kylor or Kyla becomes a trip case in the golden set (HC-DO-01
+obligation 4: a failure becomes a case). Anything named under 3 is checked against the read before the card changes.
+No wording round starts from a score alone (NEXT_SESSION_PROMPT guardrail 2): it needs the named change in 5.

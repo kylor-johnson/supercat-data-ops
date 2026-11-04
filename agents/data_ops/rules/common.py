@@ -271,4 +271,22 @@ def run_record(result: "Result", *, contract: str, org: str, inputs: dict, facts
         "note_banned_hits": check_banned(result.note, contract, audience="internal") if result.note else [],
         "gaps": gaps or [],
         "action": None,
+        "rubric": rubric_record(),
     }
+
+
+_RUBRIC = json.loads((HERE / "rubric.json").read_text(encoding="utf-8"))
+
+
+def rubric_record() -> dict:
+    """The five rubric questions with empty scores: a person fills them (plan/GRADING_RUBRIC.md), never a test."""
+    return {"version": _RUBRIC["version"], "scores": {q["id"]: None for q in _RUBRIC["questions"]}, "scored_by": None,
+            "scored_at": None}
+
+
+def rubric_html() -> str:
+    """The rubric block every private page prints under each card (local HTML only, never published)."""
+    rows = "".join(f"<tr><td>{i}. {q['ask']}</td><td class=scale>{q['scale']}</td><td class=score></td></tr>"
+                   for i, q in enumerate(_RUBRIC["questions"], 1))
+    return (f"<table class=rubric><caption>Grade this card (rubric v{_RUBRIC['version']}, scored apart from the "
+            f"tests)</caption><tr><th>Question</th><th>Answer with</th><th>Kylor / Kyla</th></tr>{rows}</table>")

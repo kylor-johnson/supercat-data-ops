@@ -26,6 +26,9 @@ sources:
 - path: agents/data_ops/IMPORT_BEHAVIOR.md
   git_blob_sha: 9ef197e0348fcc083f5efeea1b557c5a794385d6
   sha256: 1bfe016d3405ab17850f3e62766e0cb546c2fce800696b722715177b2d283b80
+- path: agents/data_ops/plan/GRADING_RUBRIC.md
+  git_blob_sha: 9ecc87703e1452b02310966f36a25482c1eec88c
+  sha256: fbc011222b3482f2d58003c160ff9900088d37624a652d13da9a7df573b2deaa
 - path: agents/data_ops/rules/a1_push_not_resent.py
   git_blob_sha: 71234da91ce624b35064f2e90803b9874e35bbb3
   sha256: b37f2365925b1210a5d1075ae77a01803458dbad9c90e6a6849272171ef9861f
@@ -45,8 +48,8 @@ sources:
   git_blob_sha: ba4333f03d7e6a4ed437d009268f2d76db231746
   sha256: af747efd587592ad099af4829780c258b9f64160d729e0be55bc524161345e2e
 - path: agents/data_ops/rules/common.py
-  git_blob_sha: 66282b9fcc2219b1a324328c0967a5c4d865cc0d
-  sha256: 54a862f5ce78224d1ce4eebd6f96f4827e1177a490531b0ebb191055711c60b9
+  git_blob_sha: ee23cdb6f50e732758990e0fc21722e071e31613
+  sha256: 5119ca68453b4b5842bf62c0fe8e05a9d1f97297cbe8b65b41fe877f3f767ea9
 - path: agents/data_ops/rules/RULES.md
   git_blob_sha: 7591265af0644af64a3093655e9c310904686fba
   sha256: a683519fbeac604452615b08566a6a5f46a4d3b91bb2d7853b9ae56485a58106
@@ -86,6 +89,9 @@ sources:
 - path: agents/data_ops/rules/build_defect_map.json
   git_blob_sha: 3b363dde4fdb3504931f530942e3c0b05057f9b0
   sha256: c57d40017102c966c36fe1dda778f70c6b367c669b8d152b4b91fac79f22a370
+- path: agents/data_ops/rules/rubric.json
+  git_blob_sha: b137e8d5e2f8db0c23a0628309c85c7fa57bdd77
+  sha256: f62e432b4bde58d8fe229b81749f915a0593c429154e577f151d1f8a7c6b6544
 - path: agents/data_ops/rules/run_rules.py
   git_blob_sha: f29a9a2978f1d3780f19506a7d55b034a421f617
   sha256: e2fdc2367eab4777f44e53ac43a319df9ed6c3b562266203d7800fcbc26fd8fa
@@ -461,8 +467,8 @@ runtime_layers:
       git_blob_sha: ba4333f03d7e6a4ed437d009268f2d76db231746
       sha256: af747efd587592ad099af4829780c258b9f64160d729e0be55bc524161345e2e
     - path: agents/data_ops/rules/common.py
-      git_blob_sha: 66282b9fcc2219b1a324328c0967a5c4d865cc0d
-      sha256: 54a862f5ce78224d1ce4eebd6f96f4827e1177a490531b0ebb191055711c60b9
+      git_blob_sha: ee23cdb6f50e732758990e0fc21722e071e31613
+      sha256: 5119ca68453b4b5842bf62c0fe8e05a9d1f97297cbe8b65b41fe877f3f767ea9
     - path: agents/data_ops/rules/RULES.md
       git_blob_sha: 7591265af0644af64a3093655e9c310904686fba
       sha256: a683519fbeac604452615b08566a6a5f46a4d3b91bb2d7853b9ae56485a58106
@@ -519,8 +525,8 @@ runtime_layers:
       git_blob_sha: d2a70db8508940636deb3d1918371ac820577b80
       sha256: b4cc7b5a2df98a1ee86eab6b9f914c92c07f49e278787de318904c7702375cc1
     - path: agents/data_ops/rules/common.py
-      git_blob_sha: 66282b9fcc2219b1a324328c0967a5c4d865cc0d
-      sha256: 54a862f5ce78224d1ce4eebd6f96f4827e1177a490531b0ebb191055711c60b9
+      git_blob_sha: ee23cdb6f50e732758990e0fc21722e071e31613
+      sha256: 5119ca68453b4b5842bf62c0fe8e05a9d1f97297cbe8b65b41fe877f3f767ea9
     evidence:
     - 'No model (model: null). OT6, OT7 and OT1-L4 answer with admin cards v2 built from templates.json (common.card2(), which refuses an unfilled fact and a promise with no question): the rep, customer, order number and type; SuperCat''s part owned; What we need from you (one yes/no question per order), What you can do now, What we''ll do once you say yes. Each result also carries a note for support (common.internal_note()). templates.json names its facts; common.fill() fills every value from the read and refuses a missing fact. A1 to RV1 still hold their sentences in code.'
   R4:
@@ -567,8 +573,8 @@ runtime_layers:
       git_blob_sha: ba4333f03d7e6a4ed437d009268f2d76db231746
       sha256: af747efd587592ad099af4829780c258b9f64160d729e0be55bc524161345e2e
     - path: agents/data_ops/rules/common.py
-      git_blob_sha: 66282b9fcc2219b1a324328c0967a5c4d865cc0d
-      sha256: 54a862f5ce78224d1ce4eebd6f96f4827e1177a490531b0ebb191055711c60b9
+      git_blob_sha: ee23cdb6f50e732758990e0fc21722e071e31613
+      sha256: 5119ca68453b4b5842bf62c0fe8e05a9d1f97297cbe8b65b41fe877f3f767ea9
     - path: agents/data_ops/rules/RULES.md
       git_blob_sha: 7591265af0644af64a3093655e9c310904686fba
       sha256: a683519fbeac604452615b08566a6a5f46a4d3b91bb2d7853b9ae56485a58106
@@ -617,6 +623,9 @@ runtime_layers:
     - path: agents/data_ops/IMPORT_BEHAVIOR.md
       git_blob_sha: 9ef197e0348fcc083f5efeea1b557c5a794385d6
       sha256: 1bfe016d3405ab17850f3e62766e0cb546c2fce800696b722715177b2d283b80
+    - path: agents/data_ops/plan/GRADING_RUBRIC.md
+      git_blob_sha: 9ecc87703e1452b02310966f36a25482c1eec88c
+      sha256: fbc011222b3482f2d58003c160ff9900088d37624a652d13da9a7df573b2deaa
     evidence:
     - '2026-11-04: rules/claim_check.py (Felix''s claim rules ported, felix/local bc649401d) runs over every golden pass case: typed on CR1 (seven rules), untyped on the other checks (status_words, banned_claims; the rest NOT CHECKED). A failing part is dropped and counted; a dropped required part (check.yml) fails the card. 0 dropped on today''s cases after the CR1 v0.3 fixes (evals/RESULT_v0.26.md).'
     - 'Every sentence carries ''evaluated N of M'' and the rule version; NOT CHECKED is never a pass; Never emit and truth invariants in CONTRACT.md. OT6, OT7 and OT1-L4 add a run-time guard: banned_claims.json is checked on every sentence before it is returned (v0.2: each group says whether it guards the client card or the support note; the note must say Inferred when it guesses), and a template with a missing fact raises.'
@@ -1086,7 +1095,7 @@ not_built:
 - typed facts and the claim check on nine checks (only CR1 is typed); untyped cards get status_words and banned_claims only
 - 'per-integration health record (POV item 5): the ledger is its first read; expected runs and counts per load are not stored'
 - run_record() field names aligned to the factory trace contract (C1)
-- the grading rubric's scores are recorded by hand on the private page, not yet in the run record
+- 'rubric scores: the run record carries the five questions with empty scores; nothing collects Kylor''s and Kyla''s answers yet'
 - 'skipped on purpose (no model step): Felix''s slot retry, choices and choice_in_options, codes_verbatim, Langfuse prompt serving, five repeats, the model judge, slot streaming, the felix_core_v1 flag'
 shared_gap_ranking:
 - need: schedule_and_service_identity

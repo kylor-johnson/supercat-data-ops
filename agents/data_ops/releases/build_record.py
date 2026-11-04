@@ -21,14 +21,15 @@ RULES = [f"{D}/rules/{f}" for f in ("a1_push_not_resent.py", "a2_rejected_no_rec
                                      "common.py", "RULES.md", "bc_do_01_l4_held.py", "bc_do_09_feed_stopped.py", "bc_do_05_pictures.py",
                                      "bc_do_08_inventory_overwrite.py", "bc_do_11_customers_refused.py",
                                      "facts.py", "claim_check.py", "load_ledger.py", "checks.py")]
-DATA = [f"{D}/rules/{f}" for f in ("templates.json", "banned_claims.json", "build_defect_map.json")]
+DATA = [f"{D}/rules/{f}" for f in ("templates.json", "banned_claims.json", "build_defect_map.json", "rubric.json")]
 RUNNERS = [f"{D}/rules/run_rules.py", f"{D}/rules/run_live.py", f"{D}/rules/run_order_truth.py",
            f"{D}/rules/test_foundation.py", f"{D}/rules/test_ledger.py"]
 EVALS = [f"{D}/evals/golden_set.json", f"{D}/evals/rules_run/golden_set.rules.json", f"{D}/evals/RESULT_v0.26.md",
          f"{D}/evals/claim_cases.json", f"{D}/evals/rules_run/claim_check.json"]
 FIXTURES = sorted(str(p.relative_to(ROOT)) for p in (ROOT / D / "evals/fixtures").glob("*.json")) + [f"{D}/evals/fixtures/README.md"]
 EXTRACT = sorted(str(p.relative_to(ROOT)) for p in (ROOT / D / "evals/extract").iterdir() if p.is_file())
-CONTRACT = [f"{D}/CONTRACT.md", f"{D}/OVERVIEW.md", f"{D}/CHARTER.md", f"{D}/IMPORT_BEHAVIOR.md"]
+CONTRACT = [f"{D}/CONTRACT.md", f"{D}/OVERVIEW.md", f"{D}/CHARTER.md", f"{D}/IMPORT_BEHAVIOR.md",
+            f"{D}/plan/GRADING_RUBRIC.md"]
 CHECK_FILES = sorted(str(p.relative_to(ROOT)) for p in (ROOT / D / "checks").glob("*/*") if p.is_file())
 
 SPEC = {
@@ -104,7 +105,7 @@ NOT_BUILT = [
     "typed facts and the claim check on nine checks (only CR1 is typed); untyped cards get status_words and banned_claims only",
     "per-integration health record (POV item 5): the ledger is its first read; expected runs and counts per load are not stored",
     "run_record() field names aligned to the factory trace contract (C1)",
-    "the grading rubric's scores are recorded by hand on the private page, not yet in the run record",
+    "rubric scores: the run record carries the five questions with empty scores; nothing collects Kylor's and Kyla's answers yet",
     "skipped on purpose (no model step): Felix's slot retry, choices and choice_in_options, codes_verbatim, Langfuse prompt serving, five repeats, the model judge, slot streaming, the felix_core_v1 flag",
 ]
 
