@@ -1,0 +1,44 @@
+# Fix queue: the audit's fixes, in the order they run
+
+Owner: the orchestrator. Source: the audit's Stop 2 fix list (branch `do/audit`, 2026-11-04; the private page
+`reports/audit_2026-11-04.html` holds the evidence with real names). Kylor's call, 2026-11-04: the importer-docs fix
+runs first, then "every load accounted for", and **every other fix still runs after them**. Nothing leaves this queue
+unless Kylor says drop it.
+
+How it works:
+- One fix per worker session, from the top of "Next". The orchestrator writes each task note from its row.
+- A fix that touches a check also moves that check onto typed facts. That's not a separate project.
+- The load ledger, `facts.py`, `claim_check.py` and the release record are the orchestrator's files. Workers propose
+  changes to them; they don't edit them.
+- Reads marked "needs Kylor's yes" wait for it. Each is one org, SELECT only, under 30 s, with a LIMIT.
+- When a fix is stamped and merged, the orchestrator moves its row to "Done" with the merge commit.
+
+## Next (in order)
+
+| # | Fix (audit number) | What | Owner | Size | Waits on |
+|---|---|---|---|---|---|
+| 1 | Importer docs (fix 10) | Correct conflicts 1 to 10 in `IMPORT_BEHAVIOR.md`, `RULES.md`, `templates.json`, the check contracts and the POV: an over-long line refuses the whole file; products upsert and soft-delete (not a full replace); an unknown item's inventory row is saved with a warning (the inventory card note says "skipped"); a customers file is refused whole on more than a missing column; portal rows load with an unparseable field left empty; no row count is logged, so "N of M lines" has M NOT CHECKED | Worker | S to M | Nothing |
+| 2 | Every load accounted for (fix 1) | Rebuild the warnings check as one line per load, for every feed at every org: what landed, what didn't and why, recurring vs new warnings (the onboarding agents' message masking), lines the reader skipped for bad quoting, the fatal tier. First case: F21's unknown-item warning on every inventory load since Oct 15. Takes in the rejected-file check | Worker; ledger changes proposed to the orchestrator | L | Fix 1 |
+| 3 | Inventory overwrite false alert (fix 6) | Adopt the onboarding agents' two-files test (coverage, alternation rate, volume) and its known-answer cases; drop loads refused outright; NOT CHECKED when the read limit is hit | Worker | M | Two reads, needs Kylor's yes (F15 inventory Aug 5 to Sep 5; one high-volume drift org, last 30 days) |
+| 4 | Intent, then the products wipe guard (fix 2) | One private intent file (who, when, source; refused if any is missing), read by every check that offers "mark intended". Then the products guard (DO-14), with the Aug 18 wrong-org wipe as its failure case | Worker | M + M | Fix 2 |
+| 5 | Orders that landed wrong (fix 13) | Every order card carries "landed correctly in the ERP: NOT CHECKED" | Worker | S | One read, needs Kylor's yes (F22 error-email recipients). Telling engineering about the order-type mapping is Kylor's call |
+| 6 | Claim-check gaps (fix 7) | A required not-checked part on every card; retire the "All good" status; a quantifier rule ("every", "only", "never"); fixtures from mixed dates marked derived | Orchestrator (`claim_check.py`); worker for templates | S | Nothing |
+| 7 | Pictures (fix 8) | Add the doubled-extension kind; drop the unused `image_exists` column | Worker | S | Nothing |
+| 8 | Retire two checks (fix 12) | Order email moves to the config check; app builds leave the scheduled run (the build map stays as a support reference) | Worker | S | Nothing |
+| 9 | Names and ids (fix 9) | BC-DO-10, DO-11 and folder DO-10 mean three things; rename the questions file named for a person | Worker | S | Nothing |
+| 10 | Vague fact names (fix 15) | Rename the customers check's one-word facts to subject-and-metric names | Worker | S | Nothing |
+| 11 | Each feed's own rhythm (fix 4) | The feed-stopped check knows only daily feeds; read each feed's rhythm from the health record | Worker | M | One read, needs Kylor's yes (F28 customers and warnings) |
+
+## Waiting on Kylor or engineering (tracked, not dropped)
+
+| Fix (audit number) | What | Who | Next step |
+|---|---|---|---|
+| Alert channel (fix 5) | Which channel client alerts go out on; then a one-page spec. Gates anything client-facing (charter bar 6) | Kylor, then a worker | Kylor's open decision |
+| Schedule and service identity (fix 3) | Blocks all 10 checks (charter bar 5) | Engineering, through Kylor | Kylor's call when to raise it |
+| Skills and memory notes (fix 11) | Conflicts 11 to 24: ten in the `ecat-*` skills, two in memory notes, one more in a template | Orchestrator drafts each edit for Kylor's yes (skills are his); the orchestrator corrects the memory notes after re-checking the code | After fix 1, so the reference it cites is already corrected |
+
+## Done
+
+| Fix | Merge commit | Date |
+|---|---|---|
+| The audit itself (charter, grading, mechanical commits) | pending the reviewer's stamp | 2026-11-04 |
