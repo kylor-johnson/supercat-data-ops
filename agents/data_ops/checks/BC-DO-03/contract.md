@@ -12,7 +12,8 @@ the admin already marked intended.
 **Permitted reads.** Import events, decoded (`rules/rv1_accepted_with_issues.py`). `:error` skips that
 line; a `.failed` label means at least one error, not "nothing loaded" (Verified, as above).
 
-**Desired judgment.** Say first that the file loaded, with N of M lines. Then patterns, largest first,
+**Desired judgment.** Say first that the file loaded, with the N lines refused. The import log keeps no row count, so M (the
+lines sent) is NOT CHECKED (`import_strategy.rb:70, 80` at `3b499ac27`: counts go to the Rails log only). Then patterns, largest first,
 with rows affected and one fix each (correct the source and resend, or mark intended).
 
 **Forbidden.** Calling a non-fatal `.failed` file "rejected" or "not loaded"; flagging a pattern the

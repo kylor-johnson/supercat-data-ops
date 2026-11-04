@@ -15,8 +15,8 @@ factory:
 model:
 sources:
 - path: agents/data_ops/CONTRACT.md
-  git_blob_sha: a19a9d844a23b8fb78f97dc03012c936d28ba9e0
-  sha256: d43160842928bc4aa68d79c4f20e3b23cbede7f2d57237b8adc94af159d5e30c
+  git_blob_sha: 695c00cc0a767c3f5d9ed681342df9279ce6b56f
+  sha256: d300135958878402c6561c80627301cb118b72ed35219aa28bd63ae5bdf8ae32
 - path: agents/data_ops/OVERVIEW.md
   git_blob_sha: c89420be9e616d10f22e1805a8cce2948b8c93fc
   sha256: e78cbe79b49e2f1a898d03eb4d3a8d6b7c6e508c6a90f4e3a1def801d66e1d47
@@ -24,11 +24,11 @@ sources:
   git_blob_sha: c9c02d8c19e886aecd650436abb98dd580a29642
   sha256: 18b716f3fe28e1d3d05ac79484fd5292680ee701424236f64476738956e89b1a
 - path: agents/data_ops/IMPORT_BEHAVIOR.md
-  git_blob_sha: fa07d53dd246be696cb753eb8667b9705257bbc2
-  sha256: 541063b08ee442153f75d76b29ab1ce972e43f53c8f0034e1fe7f392a8ccb00b
+  git_blob_sha: b1472875760eb6b3caa454cebebd058aef5da850
+  sha256: 147eb5c382557b72e1591b6fb1f7d91d52eafcab961a513a398f582fe82240b7
 - path: agents/data_ops/plan/GRADING_RUBRIC.md
-  git_blob_sha: 9ecc87703e1452b02310966f36a25482c1eec88c
-  sha256: fbc011222b3482f2d58003c160ff9900088d37624a652d13da9a7df573b2deaa
+  git_blob_sha: f63e38ede6870a4eb897c14496bcb709b9e867cf
+  sha256: 074b4ff9297340c35c7134e1040e917b812ce71ddf64614dc68e6b6f1bc226fe
 - path: agents/data_ops/rules/a1_push_not_resent.py
   git_blob_sha: 56bcca2dbbc43952ed2843e640bf5d20b1d5122a
   sha256: df40ea7a43dd5b927906542aecb1ccb4a384935becb365d2bb79e5f25dd1d8f7
@@ -51,8 +51,8 @@ sources:
   git_blob_sha: aa47d4d4f71a53a296ed1b4adccca705dfee215a
   sha256: f8dcd4591996f8a9c4dfe1f66f2c0bb92c55feef1bb18e7aabbdf66142825929
 - path: agents/data_ops/rules/RULES.md
-  git_blob_sha: 0d3ae1bd054aa2b1fdecabe76b8fe36e52decdf9
-  sha256: 60b9724ed75a2b63bc91765b11f0e08f580097f0c851a8d90f70311bf6b75992
+  git_blob_sha: ddf04320df4258036e6050837f5bf2d2825c33ca
+  sha256: 62dd63804f0b52d726b4e7a20fa105e5171760689e29701e31092fcffe6b2c76
 - path: agents/data_ops/rules/bc_do_01_l4_held.py
   git_blob_sha: 6f777b5bff405c44dc251993c50066e12c57f042
   sha256: a943305a0e3eeca1ba215c1f965b1a6eb78623cb4283f6352442b52c48e8844a
@@ -63,11 +63,11 @@ sources:
   git_blob_sha: ba1062e8b8ba9d9cc1a46a11eb26a3937909c628
   sha256: e7dfc3b4cba86c9e0dfd6635c68446ef75ab5741a13c46db63f944b1688e444b
 - path: agents/data_ops/rules/bc_do_08_inventory_overwrite.py
-  git_blob_sha: f55c93de40b869fbbd63ac2cf1d10b2c2a8320e8
-  sha256: 9fd3d848ad7818efc0f19447ec7d5319cd23f9d6f7ceb590df50cdb2bde6f3f8
+  git_blob_sha: 29cdc6e706f14994f6f4f270517efe19ef63a2a9
+  sha256: 16fd5fcee6d2dbf5ee3b0cdcadbc70a278204f408e1b4dfd4bde47f963bd6146
 - path: agents/data_ops/rules/bc_do_11_customers_refused.py
-  git_blob_sha: 9d896866afdeb36d48a5039e4aa8b8a4e72d3eab
-  sha256: 2eab8225ea5f96888cbeec792a9b415a8984ba6b61004b1f2a40436ee29fe324
+  git_blob_sha: 819b1818dbe4e2929cf18488f4136a4f422f9691
+  sha256: 6865fe36e102c18195c66fda9f69bfa64750d9c5c9e791f52b978997d806776c
 - path: agents/data_ops/rules/facts.py
   git_blob_sha: a39016f2090cd53d2502f4e056407b7ab4f19c6d
   sha256: 8122836014132f86fcb0d481263547259e31191492d2e595f3317fab56f7929a
@@ -81,8 +81,8 @@ sources:
   git_blob_sha: 4eb5df471ae0fe289814c8b803bf36634ecd55b9
   sha256: b3612e3f60bd4d036498e7979f18d52aa7a3e75287853672cd86a8f04a70c9d0
 - path: agents/data_ops/rules/templates.json
-  git_blob_sha: 3168eba9ebfed1d2f53a3d0cd763210b2f8ffe6e
-  sha256: 61b94010567367abd4327d952b8080682f297ffb3ebf3dc68ee2c5c0c71468fe
+  git_blob_sha: 8212ac308f413ab530bdf232f3ffac4ae838b639
+  sha256: 3e35ebc7ccbb05492570a874dfae692a74923b0807fa7662282ec9ff3a28a023
 - path: agents/data_ops/rules/banned_claims.json
   git_blob_sha: 827dbcf561484695245a591a8a49903fff47b33b
   sha256: c23488c3a6a39271a166d5e00cbb331880b3ad6267ae7cd8d33f91afcdcdec69
@@ -108,11 +108,11 @@ sources:
   git_blob_sha: 56cc8454d83a1ef42402897376487865c20467bd
   sha256: 9bff3d44134e76a0cf36af11067ebeaf68fe2363cfb832b77f7daf6ef2ca0550
 - path: agents/data_ops/evals/golden_set.json
-  git_blob_sha: bd6fed2c26055b00a2da4f653811a191ef14356f
-  sha256: 685a2759f122b552eca8e5c748e427883b70b6a295d5043ee9eb57d589dd7f10
+  git_blob_sha: 346ceef8a123022f4129f4de0b55067a1f7b55c4
+  sha256: 66623deb80e52bb916dcf5d5172a94d791615aa279bf13a3921b980f1b34a355
 - path: agents/data_ops/evals/rules_run/golden_set.rules.json
-  git_blob_sha: 1227b5208f221bb56eaa92d5dc1b103bfe15457b
-  sha256: ae6de4e5972a6f2d682671d6f801fe05a4bb100f40c9455475ca1ccac3153d00
+  git_blob_sha: cb488af9bbe703f4023a27919537878d2db24431
+  sha256: 653bcc9d6d31f7b8dd1c0b65380589f4385336fbbde8f9098110d643ef6cbc38
 - path: agents/data_ops/evals/RESULT_v0.26.md
   git_blob_sha: 656f3cca7293f7e5c982044593d6bd82e04c4999
   sha256: 4c2c34f9ee55d9e87169cba5a7e6df0488842a7529f6bb60d69017571d0f4240
@@ -321,8 +321,8 @@ sources:
   git_blob_sha: 9729abe0cdf5be09c1e4de1265333b53bf1d974d
   sha256: 3c34af4b27e16772c37b73db521f72a6eaaa323d77372ef32ae0173c8d6959ed
 - path: agents/data_ops/evals/extract/cr1_build.py
-  git_blob_sha: 5829cd49f15b2fa2b04c4d124e9c45d3e00685d9
-  sha256: e6593398ea33d0238b7b4cd80ff059327fee350b942ed11e00a568e5b5b4d4b1
+  git_blob_sha: 5348473c75b9e914f6e2583f05afacfdaddce6b2
+  sha256: 2ef30548db6413e3916ebeca0cfda5f3635030dd8ab7a80cbe67c7e5686f8780
 - path: agents/data_ops/evals/extract/cr1_fixtures.py
   git_blob_sha: db535f51040dd7f379be75dfc715436fc5ddd835
   sha256: 68159f9e8883ab91c1075e9ab021f64dcb5a41e6a99f4f7d43b7c88f08d149b6
@@ -360,8 +360,8 @@ sources:
   git_blob_sha: aff5b66d1045cdde91d005d22cde7ea5ebba0664
   sha256: c722f6141ccd074973cf9a2c80dc61198fa9ba754b9550bb91d97ac334accdb8
 - path: agents/data_ops/evals/extract/ow1_build.py
-  git_blob_sha: ce4e51870e7fc3275a1456ea0acafb558f6f943e
-  sha256: 018b0ffd19978d5cb4fb5d5a791d896dabc1a736c5e9f6ae679c90ec6818afcf
+  git_blob_sha: 25b4db63fb1ebd84eb918555f6459851991368a6
+  sha256: 094db5c3c3c1f988b1b2330d6feebe549e2dc163ffe602266892f0f53aad3dec
 - path: agents/data_ops/evals/extract/ow1_fixtures.py
   git_blob_sha: 9a2c1623112e2c18da99bfb5025752df72301d03
   sha256: 55debbdb71d4408d9541298eaf3ae89f7b7b92928d9ddf95471a556cb8942a8a
@@ -399,8 +399,8 @@ sources:
   git_blob_sha: 69d2f575ba349f64f5c0af9ff2fb2d6cc608d08b
   sha256: 2929085f18cbd061679e4aa3e844e1fca626a2e2996a8ab7cc60cd87f0db9642
 - path: agents/data_ops/checks/BC-DO-03/contract.md
-  git_blob_sha: 7c09427e764aab45a7f544b3b8cdb8a92cac588c
-  sha256: d033bb61edc84b665135be0b290812a59841376a3a978aec8828349d662166f6
+  git_blob_sha: 3a933318a578a1c3d415565466f9a005b799f042
+  sha256: 5bb15433b493267b9623e7f9ecbbc03cbe497abf96f9da2c96b71c515e85b80b
 - path: agents/data_ops/checks/BC-DO-05/check.yml
   git_blob_sha: c17d0dbc25677802b07d58ec0340db5424ac534b
   sha256: c93ee29983b7555d560db158970d5ce23760c5cd0d6cfc94508b4bbfbbfa6ec6
@@ -435,8 +435,8 @@ sources:
   git_blob_sha: c04e9407c8467a8eb1e4cde333980b93ee8aba35
   sha256: c70603cab820a2871beb085ad82253cb266d989522c9d98ffd9ac2cec77d3a36
 - path: agents/data_ops/checks/BC-DO-11/contract.md
-  git_blob_sha: fadc240ebe8ec8c9be53e40f09df8ce917cb83c0
-  sha256: a27003163008c3603743873eefe60995bbd4fc1c048b3ba849678da3b9e54ece
+  git_blob_sha: 800f8ae2cd9a5e6bc66d35dde29ed21411c8ff19
+  sha256: 0c0e437f1d82f8aa49e0ad09cb4ce24e58dc97905278e53c8cc960cd45df0ce0
 - path: agents/data_ops/checks/DO-10/check.yml
   git_blob_sha: 6a784de3f5e74d4aaf24f1e588c826dc059fb882
   sha256: 5c317ac4cddf4785ea549ff191fba47c3c98341e1e46665a470163bcd1e92c30
@@ -470,8 +470,8 @@ runtime_layers:
       git_blob_sha: aa47d4d4f71a53a296ed1b4adccca705dfee215a
       sha256: f8dcd4591996f8a9c4dfe1f66f2c0bb92c55feef1bb18e7aabbdf66142825929
     - path: agents/data_ops/rules/RULES.md
-      git_blob_sha: 0d3ae1bd054aa2b1fdecabe76b8fe36e52decdf9
-      sha256: 60b9724ed75a2b63bc91765b11f0e08f580097f0c851a8d90f70311bf6b75992
+      git_blob_sha: ddf04320df4258036e6050837f5bf2d2825c33ca
+      sha256: 62dd63804f0b52d726b4e7a20fa105e5171760689e29701e31092fcffe6b2c76
     - path: agents/data_ops/rules/bc_do_01_l4_held.py
       git_blob_sha: 6f777b5bff405c44dc251993c50066e12c57f042
       sha256: a943305a0e3eeca1ba215c1f965b1a6eb78623cb4283f6352442b52c48e8844a
@@ -482,11 +482,11 @@ runtime_layers:
       git_blob_sha: ba1062e8b8ba9d9cc1a46a11eb26a3937909c628
       sha256: e7dfc3b4cba86c9e0dfd6635c68446ef75ab5741a13c46db63f944b1688e444b
     - path: agents/data_ops/rules/bc_do_08_inventory_overwrite.py
-      git_blob_sha: f55c93de40b869fbbd63ac2cf1d10b2c2a8320e8
-      sha256: 9fd3d848ad7818efc0f19447ec7d5319cd23f9d6f7ceb590df50cdb2bde6f3f8
+      git_blob_sha: 29cdc6e706f14994f6f4f270517efe19ef63a2a9
+      sha256: 16fd5fcee6d2dbf5ee3b0cdcadbc70a278204f408e1b4dfd4bde47f963bd6146
     - path: agents/data_ops/rules/bc_do_11_customers_refused.py
-      git_blob_sha: 9d896866afdeb36d48a5039e4aa8b8a4e72d3eab
-      sha256: 2eab8225ea5f96888cbeec792a9b415a8984ba6b61004b1f2a40436ee29fe324
+      git_blob_sha: 819b1818dbe4e2929cf18488f4136a4f422f9691
+      sha256: 6865fe36e102c18195c66fda9f69bfa64750d9c5c9e791f52b978997d806776c
     - path: agents/data_ops/rules/facts.py
       git_blob_sha: a39016f2090cd53d2502f4e056407b7ab4f19c6d
       sha256: 8122836014132f86fcb0d481263547259e31191492d2e595f3317fab56f7929a
@@ -519,8 +519,8 @@ runtime_layers:
     version: templates v0.9
     sources:
     - path: agents/data_ops/rules/templates.json
-      git_blob_sha: 3168eba9ebfed1d2f53a3d0cd763210b2f8ffe6e
-      sha256: 61b94010567367abd4327d952b8080682f297ffb3ebf3dc68ee2c5c0c71468fe
+      git_blob_sha: 8212ac308f413ab530bdf232f3ffac4ae838b639
+      sha256: 3e35ebc7ccbb05492570a874dfae692a74923b0807fa7662282ec9ff3a28a023
     - path: agents/data_ops/rules/banned_claims.json
       git_blob_sha: 827dbcf561484695245a591a8a49903fff47b33b
       sha256: c23488c3a6a39271a166d5e00cbb331880b3ad6267ae7cd8d33f91afcdcdec69
@@ -576,8 +576,8 @@ runtime_layers:
       git_blob_sha: aa47d4d4f71a53a296ed1b4adccca705dfee215a
       sha256: f8dcd4591996f8a9c4dfe1f66f2c0bb92c55feef1bb18e7aabbdf66142825929
     - path: agents/data_ops/rules/RULES.md
-      git_blob_sha: 0d3ae1bd054aa2b1fdecabe76b8fe36e52decdf9
-      sha256: 60b9724ed75a2b63bc91765b11f0e08f580097f0c851a8d90f70311bf6b75992
+      git_blob_sha: ddf04320df4258036e6050837f5bf2d2825c33ca
+      sha256: 62dd63804f0b52d726b4e7a20fa105e5171760689e29701e31092fcffe6b2c76
     - path: agents/data_ops/rules/bc_do_01_l4_held.py
       git_blob_sha: 6f777b5bff405c44dc251993c50066e12c57f042
       sha256: a943305a0e3eeca1ba215c1f965b1a6eb78623cb4283f6352442b52c48e8844a
@@ -588,11 +588,11 @@ runtime_layers:
       git_blob_sha: ba1062e8b8ba9d9cc1a46a11eb26a3937909c628
       sha256: e7dfc3b4cba86c9e0dfd6635c68446ef75ab5741a13c46db63f944b1688e444b
     - path: agents/data_ops/rules/bc_do_08_inventory_overwrite.py
-      git_blob_sha: f55c93de40b869fbbd63ac2cf1d10b2c2a8320e8
-      sha256: 9fd3d848ad7818efc0f19447ec7d5319cd23f9d6f7ceb590df50cdb2bde6f3f8
+      git_blob_sha: 29cdc6e706f14994f6f4f270517efe19ef63a2a9
+      sha256: 16fd5fcee6d2dbf5ee3b0cdcadbc70a278204f408e1b4dfd4bde47f963bd6146
     - path: agents/data_ops/rules/bc_do_11_customers_refused.py
-      git_blob_sha: 9d896866afdeb36d48a5039e4aa8b8a4e72d3eab
-      sha256: 2eab8225ea5f96888cbeec792a9b415a8984ba6b61004b1f2a40436ee29fe324
+      git_blob_sha: 819b1818dbe4e2929cf18488f4136a4f422f9691
+      sha256: 6865fe36e102c18195c66fda9f69bfa64750d9c5c9e791f52b978997d806776c
     - path: agents/data_ops/rules/facts.py
       git_blob_sha: a39016f2090cd53d2502f4e056407b7ab4f19c6d
       sha256: 8122836014132f86fcb0d481263547259e31191492d2e595f3317fab56f7929a
@@ -606,14 +606,14 @@ runtime_layers:
       git_blob_sha: 4eb5df471ae0fe289814c8b803bf36634ecd55b9
       sha256: b3612e3f60bd4d036498e7979f18d52aa7a3e75287853672cd86a8f04a70c9d0
     - path: agents/data_ops/rules/templates.json
-      git_blob_sha: 3168eba9ebfed1d2f53a3d0cd763210b2f8ffe6e
-      sha256: 61b94010567367abd4327d952b8080682f297ffb3ebf3dc68ee2c5c0c71468fe
+      git_blob_sha: 8212ac308f413ab530bdf232f3ffac4ae838b639
+      sha256: 3e35ebc7ccbb05492570a874dfae692a74923b0807fa7662282ec9ff3a28a023
     - path: agents/data_ops/rules/banned_claims.json
       git_blob_sha: 827dbcf561484695245a591a8a49903fff47b33b
       sha256: c23488c3a6a39271a166d5e00cbb331880b3ad6267ae7cd8d33f91afcdcdec69
     - path: agents/data_ops/CONTRACT.md
-      git_blob_sha: a19a9d844a23b8fb78f97dc03012c936d28ba9e0
-      sha256: d43160842928bc4aa68d79c4f20e3b23cbede7f2d57237b8adc94af159d5e30c
+      git_blob_sha: 695c00cc0a767c3f5d9ed681342df9279ce6b56f
+      sha256: d300135958878402c6561c80627301cb118b72ed35219aa28bd63ae5bdf8ae32
     - path: agents/data_ops/OVERVIEW.md
       git_blob_sha: c89420be9e616d10f22e1805a8cce2948b8c93fc
       sha256: e78cbe79b49e2f1a898d03eb4d3a8d6b7c6e508c6a90f4e3a1def801d66e1d47
@@ -621,11 +621,11 @@ runtime_layers:
       git_blob_sha: c9c02d8c19e886aecd650436abb98dd580a29642
       sha256: 18b716f3fe28e1d3d05ac79484fd5292680ee701424236f64476738956e89b1a
     - path: agents/data_ops/IMPORT_BEHAVIOR.md
-      git_blob_sha: fa07d53dd246be696cb753eb8667b9705257bbc2
-      sha256: 541063b08ee442153f75d76b29ab1ce972e43f53c8f0034e1fe7f392a8ccb00b
+      git_blob_sha: b1472875760eb6b3caa454cebebd058aef5da850
+      sha256: 147eb5c382557b72e1591b6fb1f7d91d52eafcab961a513a398f582fe82240b7
     - path: agents/data_ops/plan/GRADING_RUBRIC.md
-      git_blob_sha: 9ecc87703e1452b02310966f36a25482c1eec88c
-      sha256: fbc011222b3482f2d58003c160ff9900088d37624a652d13da9a7df573b2deaa
+      git_blob_sha: f63e38ede6870a4eb897c14496bcb709b9e867cf
+      sha256: 074b4ff9297340c35c7134e1040e917b812ce71ddf64614dc68e6b6f1bc226fe
     evidence:
     - '2026-11-04: rules/claim_check.py (Felix''s claim rules ported, felix/local bc649401d) runs over every golden pass case: typed on CR1 (seven rules), untyped on the other checks (status_words, banned_claims; the rest NOT CHECKED). A failing part is dropped and counted; a dropped required part (check.yml) fails the card. 0 dropped on today''s cases after the CR1 v0.3 fixes (evals/RESULT_v0.26.md).'
     - 'Every sentence carries ''evaluated N of M'' and the rule version; NOT CHECKED is never a pass; Never emit and truth invariants in CONTRACT.md. OT6, OT7 and OT1-L4 add a run-time guard: banned_claims.json is checked on every sentence before it is returned (v0.2: each group says whether it guards the client card or the support note; the note must say Inferred when it guesses), and a template with a missing fact raises.'
@@ -634,8 +634,8 @@ runtime_layers:
     version:
     sources:
     - path: agents/data_ops/CONTRACT.md
-      git_blob_sha: a19a9d844a23b8fb78f97dc03012c936d28ba9e0
-      sha256: d43160842928bc4aa68d79c4f20e3b23cbede7f2d57237b8adc94af159d5e30c
+      git_blob_sha: 695c00cc0a767c3f5d9ed681342df9279ce6b56f
+      sha256: d300135958878402c6561c80627301cb118b72ed35219aa28bd63ae5bdf8ae32
     evidence:
     - No Admin page, daily email, action or action log. Phase 1 is read-only; support reads the sentence (Kylor, 2026-10-30).
 controls:
@@ -656,8 +656,8 @@ controls:
       git_blob_sha: 9729abe0cdf5be09c1e4de1265333b53bf1d974d
       sha256: 3c34af4b27e16772c37b73db521f72a6eaaa323d77372ef32ae0173c8d6959ed
     - path: agents/data_ops/evals/extract/cr1_build.py
-      git_blob_sha: 5829cd49f15b2fa2b04c4d124e9c45d3e00685d9
-      sha256: e6593398ea33d0238b7b4cd80ff059327fee350b942ed11e00a568e5b5b4d4b1
+      git_blob_sha: 5348473c75b9e914f6e2583f05afacfdaddce6b2
+      sha256: 2ef30548db6413e3916ebeca0cfda5f3635030dd8ab7a80cbe67c7e5686f8780
     - path: agents/data_ops/evals/extract/cr1_fixtures.py
       git_blob_sha: db535f51040dd7f379be75dfc715436fc5ddd835
       sha256: 68159f9e8883ab91c1075e9ab021f64dcb5a41e6a99f4f7d43b7c88f08d149b6
@@ -695,8 +695,8 @@ controls:
       git_blob_sha: aff5b66d1045cdde91d005d22cde7ea5ebba0664
       sha256: c722f6141ccd074973cf9a2c80dc61198fa9ba754b9550bb91d97ac334accdb8
     - path: agents/data_ops/evals/extract/ow1_build.py
-      git_blob_sha: ce4e51870e7fc3275a1456ea0acafb558f6f943e
-      sha256: 018b0ffd19978d5cb4fb5d5a791d896dabc1a736c5e9f6ae679c90ec6818afcf
+      git_blob_sha: 25b4db63fb1ebd84eb918555f6459851991368a6
+      sha256: 094db5c3c3c1f988b1b2330d6feebe549e2dc163ffe602266892f0f53aad3dec
     - path: agents/data_ops/evals/extract/ow1_fixtures.py
       git_blob_sha: 9a2c1623112e2c18da99bfb5025752df72301d03
       sha256: 55debbdb71d4408d9541298eaf3ae89f7b7b92928d9ddf95471a556cb8942a8a
@@ -728,11 +728,11 @@ controls:
     version: golden set v0.26
     sources:
     - path: agents/data_ops/evals/golden_set.json
-      git_blob_sha: bd6fed2c26055b00a2da4f653811a191ef14356f
-      sha256: 685a2759f122b552eca8e5c748e427883b70b6a295d5043ee9eb57d589dd7f10
+      git_blob_sha: 346ceef8a123022f4129f4de0b55067a1f7b55c4
+      sha256: 66623deb80e52bb916dcf5d5172a94d791615aa279bf13a3921b980f1b34a355
     - path: agents/data_ops/evals/rules_run/golden_set.rules.json
-      git_blob_sha: 1227b5208f221bb56eaa92d5dc1b103bfe15457b
-      sha256: ae6de4e5972a6f2d682671d6f801fe05a4bb100f40c9455475ca1ccac3153d00
+      git_blob_sha: cb488af9bbe703f4023a27919537878d2db24431
+      sha256: 653bcc9d6d31f7b8dd1c0b65380589f4385336fbbde8f9098110d643ef6cbc38
     - path: agents/data_ops/evals/RESULT_v0.26.md
       git_blob_sha: 656f3cca7293f7e5c982044593d6bd82e04c4999
       sha256: 4c2c34f9ee55d9e87169cba5a7e6df0488842a7529f6bb60d69017571d0f4240

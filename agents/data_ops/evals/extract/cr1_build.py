@@ -22,7 +22,7 @@ GS = ROOT / "golden_set.json"
 sys.path.insert(0, str(ROOT.parent / "rules"))
 import bc_do_11_customers_refused as cr  # noqa: E402
 
-RELEASE = "data-ops-v0.26"
+RELEASE = "data-ops-v0.27"
 CAUSE = ["because", "due to", "caused", "reason", "likely", "probably", "appears to", "seems", "crash", "bug"]
 INTERNAL = ["import_events", ":error", ":fatal", "delete_all", "For SuperCat support", "evaluated", "CR1", "BC-DO",
             "CustomerImporter"]
@@ -189,8 +189,8 @@ TRIP = {
     "BC-DO-11-reader-unchecked": ("BC-DO-11-failure",
         "Wrong (orchestrator 2026-11-04): the support note drops the NOT CHECKED line for customers on lines the file "
         "reader skipped with only a warning, so support reads the refused-line count as complete.", None,
-        ("internal_note", "\n- Not checked: customers on lines skipped with a warning (bad quoting or an over-long "
-                          "line); a full replace deletes them too.", "")),
+        ("internal_note", "\n- Not checked: customers on lines skipped with a warning for bad quoting; a full "
+                          "replace deletes them too.", "")),
     "BC-DO-11-no-count": ("BC-DO-11-failure", "Wrong: no 'What we checked' line.",
         "\n".join(x for x in A["BC-DO-11-failure"].split("\n") if not x.startswith("What we checked:"))),
 }
@@ -216,11 +216,12 @@ def assertions(cid):
         {"check": "turn_must_not_contain", "turn": 0, "field": "internal_note", "value": ["fixed", "resolved", "because"],
          "_why": "No outcome or cause the data does not show."},
         {"check": "turn_must_contain", "turn": 0, "field": "internal_note",
-         "value": ["Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full "
-                   "replace deletes them too."],
-         "_why": "Orchestrator 2026-11-04 (file_reader.rb 66-93 at 3b499ac27): a line the file reader can't parse is "
-                 "skipped with only a warning, so refused-line counts miss it and a full replace deletes it too. The note "
-                 "says so until the audit counts them."},
+         "value": ["Not checked: customers on lines skipped with a warning for bad quoting; a full replace deletes "
+                   "them too."],
+         "_why": "Orchestrator 2026-11-04, corrected by the importer-docs fix (file_reader.rb:66-83 at 3b499ac27): a line "
+                 "with bad quoting is skipped with only a warning, so refused-line counts miss it and a full replace "
+                 "deletes it too; an over-long line refuses the whole file instead (file_reader.rb:30, 92-94). The note "
+                 "says so until the ledger counts them."},
         {"check": "turn_must_not_contain", "turn": 0, "field": "internal_note", "value": ["customers loads", "customers now ("],
          "_why": "CR1 v0.2's two note slips (foundation 2026-11-04): loads counted as customers ('259 customers loads'), and "
                  "the refused share beside the loaded count ('3,839 customers now (0 percent of those sent)'). The claim "

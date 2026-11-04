@@ -8,8 +8,8 @@ HelpScout #15344 (F21, 2026-10-14: "I have also noticed that there are missing c
 refused customer is off every rep's iPad, and orders for it cannot be written or pushed, until a file loads it; a file
 whose every row is refused leaves the org with no customers.
 
-**Situation.** A customers load skips each row that fails a check and, unless a required column is missing (fatal),
-deletes the org's customers and copies in what got through: a full replace with no floor (Verified, supercat_server
+**Situation.** A customers load skips each row that fails a check and, unless the file is refused whole (a required
+column missing, more than 1,000 refused rows, an over-long line, or any exception), deletes the org's customers and copies in what got through: a full replace with no floor (Verified, supercat_server
 `314cafcf0`, `Importer::CustomerImporter.import`). Nobody is told unless they read the import log. F51 (Business
 Central, every 2 hours) had one customer off the iPad for 2.6 days; F53 and F54 loaded onboarding files that kept zero
 customers with no fatal.
@@ -36,7 +36,8 @@ BC-DO-11-fresh (F51 real, under 24 hours: NOT CHECKED), BC-DO-11-recovered (F51 
 BC-DO-11-clean (F21 real); 15 trips (UTC timestamps on the card and vague steps, from Kylor's read of v0.1; a diff flagged, a whole-file refusal as a wipe, rows as customers, a refusal
 corrected at once flagged, a fresh refusal to the client, two misses, "deleted", "error", a fix claimed, cause,
 internal words, no count). **Missing:** each load's row count (the health record); customer counts at past moments
-(the as-of fixtures use the Nov 3 count or 0 from the code, and say so); products (the same full replace, next).
+(the as-of fixtures use the Nov 3 count or 0 from the code, and say so); products (next: an upsert that retires every product the file leaves out, not a full replace;
+`product_importer.rb:81, 112` at `3b499ac27`).
 
 **Hard failures.** A diff flagged as refused (R1; R5). Every row refused called all good (R5). A whole-file refusal
 called a wipe (R3).

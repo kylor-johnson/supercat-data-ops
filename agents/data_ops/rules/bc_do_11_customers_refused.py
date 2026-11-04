@@ -10,7 +10,8 @@ How a customers load lands (Verified, supercat_server origin/master 314cafcf0, I
 - The file is read into temporary tables. A row that fails a check (a price code that is not a price level, a
   validation such as a 2-letter country or a 25-character last name) is logged as ':error' with its line and skipped
   (import_customer returns nil).
-- Only a ':fatal' (a required column missing from the header) stops the load before anything changes.
+- A ':fatal' stops the load before anything changes: a required column missing from the header, more than 1,000
+  errors, an over-long line, or any exception (re-read at 3b499ac27).
 - Otherwise the org's customers are deleted (Customer.where(organization:).delete_all, cascading to ship-tos) and the
   rows that survived are copied in: a full replace with no floor. So a file whose every row is refused loads zero
   customers and deletes the existing list, with no fatal.
