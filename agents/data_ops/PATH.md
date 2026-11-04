@@ -53,7 +53,7 @@ Felix's runtime on supercat_server `felix/local`. What we take is in `plan/FELIX
 |---|---|---|
 | 0 | Foundation: the harness (typed facts, claim check, ledger, check files, release record); then the audit and charter | Done (`91eba8b`, `e712d49`) |
 | 0a | Importer reference corrected (fix queue row 1), because every skill cites it | In flight (`do/importer-docs`) |
-| 1 | **Skills doc:** the job matrix for the people around imports (client admin, client data-ops person or integrator, SuperCat support, onboarding); each job as a skill in the five parts, tied to its wedge and board case; the harness backlog ranked by how many skills each gap blocks, which becomes the build order | **NOW** (next session) |
+| 1 | **Skills doc:** the job matrix for the people around imports (client admin, client data-ops person or integrator, SuperCat support, onboarding); each job as a skill in the five parts, tied to its wedge and board case; the harness backlog ranked by how many skills each gap blocks, which becomes the build order | **NOW**: task note `plan/tasks/SKILLS_DOC.md`, running alongside 0a |
 | 2 | **Measure:** build the board's five-case golden set, plus our cases; score today's agent: caught, missed, or not visible from our side | Next |
 | 3 | **Make it good:** `plan/FIX_QUEUE.md`, re-ordered under the step 1 backlog; one change at a time against the baseline | After 2 |
 | 4 | **Decide:** the charter's seven-condition bar as launch checks; the board's monitor-screen and alert-channel spec; the Rails read contracts and schedule handed to engineering | After 3 |
