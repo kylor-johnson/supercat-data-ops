@@ -9,21 +9,19 @@ not travel; what matters from them is copied here.
 **Start the next session with `plan/NEXT_SESSION_PROMPT.md`.** The plan is `plan/DATA_HEALTH_POV.md`: this agent is
 the Data Health Monitor.
 
-**Next (Kylor, 2026-11-04: "yes go"): the foundation session, no new check.** The task note in
-`NEXT_SESSION_PROMPT.md` lists ten items:
-- branch per session;
-- `CHARTER.md` and `IMPORT_BEHAVIOR.md`;
-- typed facts (Felix's `Fact` fields) and a claim check;
-- one shared import-log read for the six checks that each read it today;
-- one folder and `check.yml` per check;
-- CR1 moved onto all of it, with its three slips fixed;
-- records and a grading rubric.
+**Next (2026-11-04): the audit, no new check.** The foundation was stamped and merged at `91eba8b` (golden set
+194/194, rule output 49/49). The task note in `NEXT_SESSION_PROMPT.md` has two parts:
+- Part A: the charter, rewritten top-down from the commercial side. Stop 1, and Kylor approves it before anything
+  else.
+- Part B: every check, every claim about SuperCat's behaviour (including the ecat-\* skills and memory notes) and the
+  "For the audit" list, tested against the charter and `IMPORT_BEHAVIOR.md`. The output is one ranked fix list, plus
+  mechanical commits only (history docs moved, `FOUNDATION.md` renamed to `POSITION.md`, "harness" for the plumbing,
+  staff names out).
 
-Felix moved to supercat_server `felix/local`; `spike/ecat-web` is stale. Products (the wipe guard's next step) waits
-until the foundation is stamped. CR1 v0.2 is still at Stop 2, waiting on Kylor's read.
+Products (the wipe guard's next step) waits until Kylor picks the audit's fixes. The paragraph below is the foundation
+session's record (history).
 
-**Foundation session (2026-11-04), at Stop 2 on branch `do/foundation` (pushed, not merged; a reviewer merges after a
-stamp).** All ten items built, one commit each, both suites green after each: golden set v0.26 PASS 194/194 (60 pass, 134 trip; after the
+**Foundation session (2026-11-04): stamped and merged at `91eba8b`.** All ten items built, one commit each, both suites green after each: golden set v0.26 PASS 194/194 (60 pass, 134 trip; after the
 orchestrator's two review fixes); rule output PASS 49/49; foundation tests PASS (facts, 41 claim cases, ledger, check.yml); name scan clean on
 all 286 tracked files.
 - `CHARTER.md`, `IMPORT_BEHAVIOR.md` (supercat_server `3b499ac27`), `rules/facts.py`, `rules/claim_check.py`,
