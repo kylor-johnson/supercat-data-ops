@@ -92,7 +92,7 @@ streaming: this agent has no model step. Copy only merged, tested code, and pin 
    - the server file and commit that prove it.
    Sources: the contracts, the handoff, Kylor's memory notes (`portal-imports-full-replace`,
    `inventory-load-is-full-replace`, `dataops-pictures-import-failures-only`), each re-checked with `git show` at
-   one current `origin/master` commit. A row you couldn't verify says NOT CHECKED. For company context, point to the
+   one current `origin/master` commit. A row you couldn't verify says NOT CHECKED. For SuperCat background, point to the
    `supercat-foundation` skill; don't copy it.
 4. **`rules/facts.py`**: Felix's `Fact` fields exactly (id, value, subject_kind, subject_name, metric, scope, period,
    source).
