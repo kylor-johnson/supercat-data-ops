@@ -4,9 +4,16 @@ Read this first in a new session on any machine. It holds the state, the links, 
 the traps the lead has already hit. The lead's notes on the first machine (Claude Code memory) do
 not travel; what matters from them is copied here.
 
-## Current state (2026-11-04, audit stamped; read this first, the log below is history)
+## Current state (2026-11-04, importer-docs fix stamped; read this first, the log below is history)
 
-**Importer-docs fix (2026-11-04, fix queue row 1, path step 0a): at Stop 2, pushed on `do/importer-docs`, not merged.**
+**Importer-docs fix (2026-11-04, fix queue row 1, path step 0a): stamped and merged to main.** Branch
+`do/importer-docs` at `8c5a235`, merged with `--no-ff` at `2f79aa4`; on the merge: rule output 49/49, golden set
+194/194, claim check 0 of 622 parts dropped, name scan 0 hits on 296 files, path gate PASS. Reviewer spot checks:
+`file_reader.rb:8, 30, 82, 92-94` (over-long line and a bad line-1 encoding refuse the whole file) and
+`inventory_importer.rb:113-118` with `active_record_importer.rb:116-118` (an unknown item's row is saved with a warning)
+hold at `3b499ac27`; golden cases BC-DO-08-held and BC-DO-11-wipe-price change only the corrected sentence and its
+assertion. Still with the orchestrator: `PATH.md` step 0a still reads "In flight"; fix queue row 1 to Done. The
+worker's Stop 2 record follows.
 Audit conflicts 1 to 10 corrected against supercat_server `3b499ac27` (every server line re-read by hand; no database
 reads): `IMPORT_BEHAVIOR.md` (an over-long line refuses the whole file; portal rows load with an unparseable non-key
 field empty; the new products importer is the default; product prices aren't merged; portal item lines of a refused
