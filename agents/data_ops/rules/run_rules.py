@@ -54,6 +54,10 @@ OUT = DATA_OPS / "evals" / "rules_run"
 
 
 def main() -> int:
+    import test_foundation  # facts, claim check and load ledger tests run first; a failure fails the suite
+
+    if test_foundation.main():
+        return 1
     manifest = json.loads((DATA_OPS / "evals" / "golden_set.json").read_text(encoding="utf-8"))
     cases = [c for c in manifest["cases"] if c["expect"] == "pass" and c["pair_id"] in RULES]
 
