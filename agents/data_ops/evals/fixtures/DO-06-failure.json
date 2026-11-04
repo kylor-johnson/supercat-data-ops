@@ -24,182 +24,155 @@
     "fixture_run": "This is a frozen fixture, never a customer alert.",
     "raw_source": "Raw import_events.data is kept privately, outside data_ops/ ($DATAOPS_RAW/do06); this fixture holds the decoded copy.",
     "org": "F5",
-    "note": "Raw import_events.data (Ruby YAML, serialize :data) for DO-06. Event ids pseudonymised E1..E19. E7 and E8 are cut at the input: the source rows hold 50 :error entries each (Lines 3-52) plus one :warning; 4 errors and the warning are kept. All other files are the full source text."
+    "note": "Raw import_events.data (Ruby YAML, serialize :data) for DO-06. Event ids pseudonymised E1..E19. E7 and E8 are cut at the input: the source rows hold 50 :error entries each (Lines 3-52) plus one :warning; 4 errors and the warning are kept. All other files are the full source text.",
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars; 'issues' and 'fatal_messages' are the decoded lines of the block text (rv1_decode.rb)."
   },
-  "events": [
+  "ledger": [
     {
-      "event": "E1",
-      "created_at": "2026-10-04T11:31:10.238640",
-      "source_bytes": 579,
-      "input_bytes": 579,
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Sales Data",
-          "fatal": 2,
-          "error": 1,
-          "warning": 6,
-          "information": 0,
-          "rejected_whole": true,
-          "clean": false,
-          "fatal_messages": [
-            "Line 2: baseitemcode is required",
-            "Line 2: billtocode is required"
-          ]
-        }
-      ]
+      "event_id": "E1",
+      "loaded_at": "2026-10-04T11:31:10.238640",
+      "feed": "Sales Data",
+      "fatal": 2,
+      "refused_lines": 1,
+      "warnings": 6,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [
+        "Line 2: baseitemcode is required",
+        "Line 2: billtocode is required"
+      ],
+      "event": {
+        "source_bytes": 579,
+        "input_bytes": 579,
+        "input_complete": true
+      }
     },
     {
-      "event": "E2",
-      "created_at": "2026-10-05T11:34:09.830717",
-      "source_bytes": 579,
-      "input_bytes": 579,
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Sales Data",
-          "fatal": 2,
-          "error": 1,
-          "warning": 6,
-          "information": 0,
-          "rejected_whole": true,
-          "clean": false,
-          "fatal_messages": [
-            "Line 2: baseitemcode is required",
-            "Line 2: billtocode is required"
-          ]
-        }
-      ]
+      "event_id": "E2",
+      "loaded_at": "2026-10-05T11:34:09.830717",
+      "feed": "Sales Data",
+      "fatal": 2,
+      "refused_lines": 1,
+      "warnings": 6,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [
+        "Line 2: baseitemcode is required",
+        "Line 2: billtocode is required"
+      ],
+      "event": {
+        "source_bytes": 579,
+        "input_bytes": 579,
+        "input_complete": true
+      }
     },
     {
-      "event": "E3",
-      "created_at": "2026-10-06T11:36:08.889875",
-      "source_bytes": 579,
-      "input_bytes": 579,
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Sales Data",
-          "fatal": 2,
-          "error": 1,
-          "warning": 6,
-          "information": 0,
-          "rejected_whole": true,
-          "clean": false,
-          "fatal_messages": [
-            "Line 2: baseitemcode is required",
-            "Line 2: billtocode is required"
-          ]
-        }
-      ]
+      "event_id": "E3",
+      "loaded_at": "2026-10-06T11:36:08.889875",
+      "feed": "Sales Data",
+      "fatal": 2,
+      "refused_lines": 1,
+      "warnings": 6,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [
+        "Line 2: baseitemcode is required",
+        "Line 2: billtocode is required"
+      ],
+      "event": {
+        "source_bytes": 579,
+        "input_bytes": 579,
+        "input_complete": true
+      }
     },
     {
-      "event": "E4",
-      "created_at": "2026-10-07T11:32:09.305512",
-      "source_bytes": 579,
-      "input_bytes": 579,
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Sales Data",
-          "fatal": 2,
-          "error": 1,
-          "warning": 6,
-          "information": 0,
-          "rejected_whole": true,
-          "clean": false,
-          "fatal_messages": [
-            "Line 2: baseitemcode is required",
-            "Line 2: billtocode is required"
-          ]
-        }
-      ]
+      "event_id": "E4",
+      "loaded_at": "2026-10-07T11:32:09.305512",
+      "feed": "Sales Data",
+      "fatal": 2,
+      "refused_lines": 1,
+      "warnings": 6,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [
+        "Line 2: baseitemcode is required",
+        "Line 2: billtocode is required"
+      ],
+      "event": {
+        "source_bytes": 579,
+        "input_bytes": 579,
+        "input_complete": true
+      }
     },
     {
-      "event": "E5",
-      "created_at": "2026-10-08T11:32:09.520864",
-      "source_bytes": 579,
-      "input_bytes": 579,
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Sales Data",
-          "fatal": 2,
-          "error": 1,
-          "warning": 6,
-          "information": 0,
-          "rejected_whole": true,
-          "clean": false,
-          "fatal_messages": [
-            "Line 2: baseitemcode is required",
-            "Line 2: billtocode is required"
-          ]
-        }
-      ]
+      "event_id": "E5",
+      "loaded_at": "2026-10-08T11:32:09.520864",
+      "feed": "Sales Data",
+      "fatal": 2,
+      "refused_lines": 1,
+      "warnings": 6,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [
+        "Line 2: baseitemcode is required",
+        "Line 2: billtocode is required"
+      ],
+      "event": {
+        "source_bytes": 579,
+        "input_bytes": 579,
+        "input_complete": true
+      }
     },
     {
-      "event": "E6",
-      "created_at": "2026-10-09T11:32:12.129213",
-      "source_bytes": 579,
-      "input_bytes": 579,
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Sales Data",
-          "fatal": 2,
-          "error": 1,
-          "warning": 6,
-          "information": 0,
-          "rejected_whole": true,
-          "clean": false,
-          "fatal_messages": [
-            "Line 2: baseitemcode is required",
-            "Line 2: billtocode is required"
-          ]
-        }
-      ]
+      "event_id": "E6",
+      "loaded_at": "2026-10-09T11:32:12.129213",
+      "feed": "Sales Data",
+      "fatal": 2,
+      "refused_lines": 1,
+      "warnings": 6,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [
+        "Line 2: baseitemcode is required",
+        "Line 2: billtocode is required"
+      ],
+      "event": {
+        "source_bytes": 579,
+        "input_bytes": 579,
+        "input_complete": true
+      }
     },
     {
-      "event": "E7",
-      "created_at": "2026-10-10T11:31:24.663216",
-      "source_bytes": 3479,
-      "input_bytes": 377,
-      "input_complete": false,
-      "sections": [
-        {
-          "file_type": "Sales Data",
-          "fatal": 0,
-          "error": 4,
-          "warning": 1,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": false,
-          "fatal_messages": [
-
-          ]
-        }
-      ]
+      "event_id": "E7",
+      "loaded_at": "2026-10-10T11:31:24.663216",
+      "feed": "Sales Data",
+      "fatal": 0,
+      "refused_lines": 4,
+      "warnings": 1,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [],
+      "event": {
+        "source_bytes": 3479,
+        "input_bytes": 377,
+        "input_complete": false
+      }
     },
     {
-      "event": "E8",
-      "created_at": "2026-10-11T11:31:26.243421",
-      "source_bytes": 3407,
-      "input_bytes": 375,
-      "input_complete": false,
-      "sections": [
-        {
-          "file_type": "Sales Data",
-          "fatal": 0,
-          "error": 4,
-          "warning": 1,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": false,
-          "fatal_messages": [
-
-          ]
-        }
-      ]
+      "event_id": "E8",
+      "loaded_at": "2026-10-11T11:31:26.243421",
+      "feed": "Sales Data",
+      "fatal": 0,
+      "refused_lines": 4,
+      "warnings": 1,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [],
+      "event": {
+        "source_bytes": 3407,
+        "input_bytes": 375,
+        "input_complete": false
+      }
     }
   ]
 }

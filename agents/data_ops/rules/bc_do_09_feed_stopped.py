@@ -20,6 +20,7 @@ from __future__ import annotations
 from datetime import datetime, timedelta
 from statistics import median
 
+import load_ledger
 from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, day, fill, internal_note, parse_ts, plural,
                     template)
 
@@ -35,14 +36,10 @@ MISSED_TO_FLAG = 2
 # files (one '- - <Label>' block each), and a ':fatal' line stops only its own block's file (importer). So every
 # block is read, and a block is a clean load unless it has a fatal line. v0.1 read only the first label of a row
 # and undercounted (F28: five daily files seen as two; F44: eight as one).
-LIVE_SQL = """
-WITH b AS (SELECT ie.created_at, split_part(x, chr(10), 1) AS label, position(':fatal' in x) > 0 AS fatal
-           FROM import_events ie CROSS JOIN unnest(regexp_split_to_array(ie.data, chr(10) || '- - ')) AS x
-           WHERE ie.organization_id = :org_id AND ie.created_at >= :from AND ie.created_at < :to AND x <> '---'),
-d AS (SELECT label, created_at::date AS day, min(created_at) AS first_at FROM b WHERE NOT fatal GROUP BY 1, 2)
-SELECT label, count(*) AS days, string_agg(to_char(first_at, 'YYYY-MM-DD"T"HH24:MI'), ',' ORDER BY first_at) AS firsts
-FROM d GROUP BY label LIMIT 50
-"""
+# Foundation item 6 (2026-11-04): the import-log read is the shared load ledger (rules/load_ledger.py, one SQL shape).
+# FS1 reads counts only (no text): load_ledger.sql(org_id, as_of-90d, as_of), then load_ledger.first_ok_per_day().
+# The v0.2 read (regexp_split_to_array) is in git history.
+LIVE_SQL = load_ledger.LEDGER_SQL
 
 
 def _and(items: list[str]) -> str:
@@ -73,7 +70,7 @@ def judge(firsts: list[str], as_of: datetime) -> dict:
 
 def evaluate(fx: dict) -> Result:
     as_of = parse_ts(fx["as_of"])
-    feeds = fx.get("firsts") or {}
+    feeds = load_ledger.first_ok_per_day(load_ledger.from_fixture(fx))
     judged = {k: judge(v, as_of) for k, v in feeds.items()}
     watched = {k: j for k, j in judged.items() if j["watched"]}
     stopped = {k: j for k, j in watched.items() if j["missed"] >= MISSED_TO_FLAG}

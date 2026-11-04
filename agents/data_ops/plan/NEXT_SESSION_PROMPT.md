@@ -92,7 +92,7 @@ streaming: this agent has no model step. Copy only merged, tested code, and pin 
    - the server file and commit that prove it.
    Sources: the contracts, the handoff, Kylor's memory notes (`portal-imports-full-replace`,
    `inventory-load-is-full-replace`, `dataops-pictures-import-failures-only`), each re-checked with `git show` at
-   one current `origin/master` commit. A row you couldn't verify says NOT CHECKED. For company context, point to the
+   one current `origin/master` commit. A row you couldn't verify says NOT CHECKED. For SuperCat background, point to the
    `supercat-foundation` skill; don't copy it.
 4. **`rules/facts.py`**: Felix's `Fact` fields exactly (id, value, subject_kind, subject_name, metric, scope, period,
    source).
@@ -195,8 +195,13 @@ from items 1–10. If a Felix shape doesn't fit a no-model agent, say so in one 
 5. **Reads:** SELECT only, under 30 s, a LIMIT, a date window, one org per query. Tell Kylor before running more than
    5. A correlated query over thousands of rows times out: pull the lists and match in Python.
 6. **No new check until the last one is shown to Kylor** on a private page and he has read it.
-7. **One working tree, more than one session.** A reviewer or another session may be working in the same repo folder.
-   Before committing, run `git status`. Stage files by explicit path, never `git add -A`. Commit only your own changes.
+7. **One branch per session; one working tree, more than one session.** Every session works on its own branch
+   (`do/<item>`, e.g. `do/foundation`), never on `main`. If another session or a reviewer is in the repo folder, use a
+   git worktree beside it (`git worktree add -b do/<item> ../supercat-data-ops-<item> main`). Push the branch; the
+   reviewer merges it to `main` only after a STAMP. Before committing, run `git status`. Stage files by explicit path,
+   never `git add -A`. Commit only your own changes. The shared foundation files (`rules/facts.py`,
+   `rules/claim_check.py`, `rules/load_ledger.py`) and the release record belong to the orchestrator: a worker
+   building a check proposes changes to them in its report and doesn't edit them.
 8. **Updates to Kylor:** verdict first, plain words, 5 lines or fewer plus the page when he asks for brevity. Real
    client names in chat and private pages only.
 

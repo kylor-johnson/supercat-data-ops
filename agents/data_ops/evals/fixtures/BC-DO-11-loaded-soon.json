@@ -17,45 +17,64 @@
     "case": "BC-DO-11",
     "part": "counterexample",
     "org": "F22",
-    "expected": "NOTHING (support only): 4 rows refused on Sep 16 (buyer email), loaded 2 minutes later; every load since is clean."
+    "expected": "NOTHING (support only): 4 rows refused on Sep 16 (buyer email), loaded 2 minutes later; every load since is clean.",
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars.",
+    "customers_now": "Foundation item 8 (2026-11-04): customers_now_as_of says when the count was true; a count read after the card's as-of is never quoted (claim_check.one_as_of). Read live on 2026-11-03."
   },
   "source": "",
   "schedule": "",
   "customers": {},
   "case": "F22 onboarding (customers, NetSuite build): 4 refused rows corrected at once",
   "as_of": "2026-11-03T23:00:00",
-  "loads": [
-    [
-      "2026-09-16T23:27:11",
-      0,
-      4,
-      0
-    ],
-    [
-      "2026-09-16T23:29:10",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-09-29T02:54:09",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-09-29T03:43:09",
-      0,
-      0,
-      0
-    ],
-    [
-      "2026-10-12T16:44:11",
-      0,
-      0,
-      0
-    ]
-  ],
   "customers_now": 42,
-  "latest_refused": []
+  "latest_refused": [],
+  "ledger": [
+    {
+      "event_id": "L1",
+      "loaded_at": "2026-09-16T23:27:11",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 4,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L2",
+      "loaded_at": "2026-09-16T23:29:10",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L3",
+      "loaded_at": "2026-09-29T02:54:09",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L4",
+      "loaded_at": "2026-09-29T03:43:09",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    },
+    {
+      "event_id": "L5",
+      "loaded_at": "2026-10-12T16:44:11",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null
+    }
+  ],
+  "customers_now_as_of": "2026-11-03",
+  "customers_now_source": "live_table"
 }

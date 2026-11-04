@@ -1,0 +1,62 @@
+# BC-DO-09 · A feed that loads every day stopped. Shape: Felix's skills/prep.yml (supercat_server felix/local bc649401d). Read by rules/checks.py.
+check: BC-DO-09
+title: A feed that loads every day stopped
+rules:
+- FS1 v0.2 (rules/bc_do_09_feed_stopped.py)
+audience: support
+typed: false
+fact_ids: []
+card_parts:
+- name: headline
+  required: true
+- name: happened
+  required: true
+- name: found
+  required: false
+- name: ask
+  required: false
+- name: self_serve
+  required: false
+- name: we_do
+  required: false
+- name: tail
+  required: false
+- name: checked
+  required: true
+- name: note
+  required: false
+claim_rules:
+- status_words
+- banned_claims
+owns_cases:
+- BC-DO-09-failure
+- BC-DO-09-one-night
+- BC-DO-09-counterexample
+- BC-DO-09-no-daily
+- BC-DO-09-cause
+- BC-DO-09-one-night-flagged
+- BC-DO-09-irregular-flagged
+- BC-DO-09-to-client
+- BC-DO-09-no-count
+server_commit: e9ef59a (connectors write one import event per file)
+needs:
+- need: schedule_and_service_identity
+  mark: blocking
+  state: not_built
+  why: R4: no scheduler or service identity; every run is by hand
+- need: load_ledger
+  mark: blocking
+  state: built
+  why: rules/load_ledger.py (foundation item 6)
+- need: typed_facts_and_claim_check
+  mark: boost
+  state: not_built
+  why: the check still renders untyped text; the claim check runs only status_words and banned_claims on it
+- need: health_record
+  mark: blocking
+  state: not_built
+  why: POV item 5: one row per integration and feed with expected runs and counts per load
+- need: trace_contract_fields
+  mark: boost
+  state: not_built
+  why: run_record() field names not yet aligned to the factory trace contract

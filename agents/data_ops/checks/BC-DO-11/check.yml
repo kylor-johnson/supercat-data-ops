@@ -1,0 +1,130 @@
+# BC-DO-11 · Customers the client sent that did not load. Shape: Felix's skills/prep.yml (supercat_server felix/local bc649401d). Read by rules/checks.py.
+check: BC-DO-11
+title: Customers the client sent that did not load
+rules:
+- CR1 v0.3 (rules/bc_do_11_customers_refused.py)
+audience: client (refused a day, or half or more refused); support otherwise
+typed: true
+fact_ids:
+- accepted
+- card_due_at
+- case
+- code.country_letters
+- code.name_limit
+- cols
+- commit
+- cust.label
+- cust.name
+- cust.number
+- first_at
+- last_at
+- last_ok_at
+- level.[*]
+- levelname.[*]
+- loads
+- lost
+- n.[*]
+- now
+- refused_rows
+- row.[*].name
+- row.[*].number
+- run.current.n
+- run.current.start
+- run[*].end
+- run[*].gap
+- run[*].loaded
+- run[*].max
+- run[*].n
+- run[*].start
+- schedule
+- sent
+- share
+- source
+- value
+- whole
+- whole_after_at
+- whole_dates
+- window
+card_parts:
+- name: headline
+  required: true
+- name: line
+  required: true
+- name: question
+  required: client  # required when the card goes to the client; optional on a support-only card
+- name: found
+  required: false
+- name: self_serve
+  required: false
+- name: we_do
+  required: false
+- name: tail
+  required: false
+- name: checked
+  required: true
+- name: happened
+  required: true
+- name: note
+  required: false
+claim_rules:
+- fact_ids_resolve
+- one_as_of
+- subject_matches
+- no_bare_numbers
+- cause_requires_fact
+- status_words
+- banned_claims
+owns_cases:
+- BC-DO-11-failure
+- BC-DO-11-wipe
+- BC-DO-11-wipe-price
+- BC-DO-11-fresh
+- BC-DO-11-recovered
+- BC-DO-11-counterexample
+- BC-DO-11-loaded-soon
+- BC-DO-11-clean
+- BC-DO-11-diff-as-refused
+- BC-DO-11-whole-as-wipe
+- BC-DO-11-rows-as-customers
+- BC-DO-11-loaded-soon-flagged
+- BC-DO-11-fresh-to-client
+- BC-DO-11-wipe-miss
+- BC-DO-11-miss
+- BC-DO-11-deleted-word
+- BC-DO-11-error-word
+- BC-DO-11-fix-claim
+- BC-DO-11-cause
+- BC-DO-11-internal-words
+- BC-DO-11-timestamps
+- BC-DO-11-vague-steps
+- BC-DO-11-no-count
+server_commit: 314cafcf0 (Importer::CustomerImporter; re-read at 3b499ac27)
+needs:
+- need: schedule_and_service_identity
+  mark: blocking
+  state: not_built
+  why: R4: no scheduler or service identity; every run is by hand
+- need: load_ledger
+  mark: blocking
+  state: built
+  why: rules/load_ledger.py (foundation item 6)
+- need: typed_facts_and_claim_check
+  mark: blocking
+  state: built
+  why: CR1 v0.3 states only typed facts; every card and note part is claim-checked (foundation item 8)
+- need: alert_channel
+  mark: blocking
+  state: not_built
+  why: POV item 3: where the admin sees the card (spec only)
+- need: health_record
+  mark: boost
+  state: not_built
+  why: POV item 5: one row per integration and feed with expected runs and counts per load
+- need: erp_read_access
+  mark: boost
+  state: not_built
+  why: POV decision: engineering-run ERP diagnostics, counts only
+- need: trace_contract_fields
+  mark: boost
+  state: not_built
+  why: run_record() field names not yet aligned to the factory trace contract

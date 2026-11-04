@@ -1,0 +1,3231 @@
+{
+  "about": "Typed cases for rules/claim_check.py, run by rules/test_foundation.py (and so by run_rules.py). Each trip names the part the check must drop and the rule that drops it, and names its opposite: a correct card on the same facts that must keep every part. Facts are synthetic, on pseudonym org F0. The CR1 slips (BC-DO-11) are added in item 8 from the real fixtures.",
+  "facts": {
+    "default": [
+      {
+        "id": "loads",
+        "value": 259,
+        "subject_kind": "load",
+        "subject_name": "F0",
+        "metric": "count",
+        "scope": "all",
+        "period": {
+          "as_of": "2026-10-26T12:40",
+          "from": "2026-10-05"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "accepted",
+        "value": 252,
+        "subject_kind": "load",
+        "subject_name": "F0",
+        "metric": "count",
+        "scope": "accepted",
+        "period": {
+          "as_of": "2026-10-26T12:40",
+          "from": "2026-10-05"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "now_late",
+        "value": 3839,
+        "subject_kind": "customer",
+        "subject_name": "F0",
+        "metric": "count",
+        "scope": "loaded",
+        "period": {
+          "as_of": "2026-11-03"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "now",
+        "value": 3839,
+        "subject_kind": "customer",
+        "subject_name": "F0",
+        "metric": "count",
+        "scope": "loaded",
+        "period": {
+          "as_of": "2026-10-26T12:40"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "lost",
+        "value": 1,
+        "subject_kind": "customer",
+        "subject_name": "F0",
+        "metric": "count",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "share",
+        "value": 0.0003,
+        "subject_kind": "customer",
+        "subject_name": "F0",
+        "metric": "share",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "since",
+        "value": "2026-10-23T22:33",
+        "subject_kind": "load",
+        "subject_name": "F0",
+        "metric": "first_refused_at",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "schedule",
+        "value": "every 2 hours",
+        "subject_kind": "feed",
+        "subject_name": "Customers",
+        "metric": "schedule",
+        "scope": "feed",
+        "period": {
+          "as_of": "2026-10-26"
+        },
+        "source": "ticket"
+      },
+      {
+        "id": "cust.number",
+        "value": "K0001",
+        "subject_kind": "customer",
+        "subject_name": "K0001",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "whole_line",
+        "value": "Required column BillToAddress1 missing from the header",
+        "subject_kind": "load",
+        "subject_name": "F0",
+        "metric": "refusal_line",
+        "scope": "refused_whole",
+        "period": {
+          "as_of": "2026-10-20"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "whole_rule",
+        "value": "A missing required header column stops the load before any customer changes",
+        "subject_kind": "load",
+        "subject_name": "F0",
+        "metric": "code_behavior",
+        "scope": "refused_whole",
+        "period": {
+          "as_of": "2026-11-04"
+        },
+        "source": "server_code"
+      }
+    ],
+    "cr1_f51_oct26": [
+      {
+        "id": "code.name_limit",
+        "value": 25,
+        "subject_kind": "customer",
+        "subject_name": "Customer",
+        "metric": "max_length",
+        "scope": "validation",
+        "period": {
+          "as_of": "2026-10-26T12:40:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "code.country_letters",
+        "value": 2,
+        "subject_kind": "customer",
+        "subject_name": "Customer",
+        "metric": "code_length",
+        "scope": "validation",
+        "period": {
+          "as_of": "2026-10-26T12:40:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "commit",
+        "value": "3b499ac27",
+        "subject_kind": "org",
+        "subject_name": "supercat_server",
+        "metric": "code",
+        "scope": "server",
+        "period": {
+          "as_of": "2026-10-26T12:40:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "window",
+        "value": 90,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "window_days",
+        "scope": "read",
+        "period": {
+          "as_of": "2026-10-26T12:40:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "loads",
+        "value": 259,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "total",
+        "scope": "all",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "accepted",
+        "value": 252,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "count",
+        "scope": "accepted",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "whole",
+        "value": 7,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "count",
+        "scope": "refused_whole",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "first_at",
+        "value": "2026-10-05T00:33:49",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "loaded_at",
+        "scope": "first",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "last_at",
+        "value": "2026-10-26T12:35:49",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "loaded_at",
+        "scope": "last",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "last_ok_at",
+        "value": "2026-10-26T12:35:49",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "loaded_at",
+        "scope": "accepted_latest",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "refused_rows",
+        "value": 1,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "refused_lines",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "lost",
+        "value": 1,
+        "subject_kind": "customer",
+        "subject_name": "F51",
+        "metric": "count",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "now",
+        "value": 3839,
+        "subject_kind": "customer",
+        "subject_name": "F51",
+        "metric": "count",
+        "scope": "loaded",
+        "period": {
+          "as_of": "2026-11-03"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "sent",
+        "value": 3840,
+        "subject_kind": "customer",
+        "subject_name": "F51",
+        "metric": "count",
+        "scope": "sent",
+        "period": {
+          "as_of": "2026-11-03"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "share",
+        "value": 0.00026041666666666666,
+        "subject_kind": "customer",
+        "subject_name": "F51",
+        "metric": "share",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-11-03"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "source",
+        "value": "Business Central",
+        "subject_kind": "feed",
+        "subject_name": "Customers",
+        "metric": "system",
+        "scope": "feed",
+        "period": {
+          "as_of": "2026-10-26T12:40:00"
+        },
+        "source": "ticket"
+      },
+      {
+        "id": "schedule",
+        "value": "every 2 hours",
+        "subject_kind": "feed",
+        "subject_name": "Customers",
+        "metric": "schedule",
+        "scope": "feed",
+        "period": {
+          "as_of": "2026-10-26T12:40:00"
+        },
+        "source": "ticket"
+      },
+      {
+        "id": "case",
+        "value": "F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1)",
+        "subject_kind": "org",
+        "subject_name": "F51",
+        "metric": "code",
+        "scope": "case",
+        "period": {
+          "as_of": "2026-10-26T12:40:00"
+        },
+        "source": "ticket"
+      },
+      {
+        "id": "cust.number",
+        "value": "K0001",
+        "subject_kind": "customer",
+        "subject_name": "K0001",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "cust.name",
+        "value": "Customer A",
+        "subject_kind": "customer",
+        "subject_name": "K0001",
+        "metric": "name",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "cust.label",
+        "value": "Customer A",
+        "subject_kind": "customer",
+        "subject_name": "K0001",
+        "metric": "name",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run.current.start",
+        "value": "2026-10-23T22:33:53",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "first_refused_at",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "row.K0001.number",
+        "value": "K0001",
+        "subject_kind": "customer",
+        "subject_name": "K0001",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "row.K0001.name",
+        "value": "Customer A",
+        "subject_kind": "customer",
+        "subject_name": "K0001",
+        "metric": "name",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "run1.start",
+        "value": "2026-10-23T22:33:53",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "loaded_at",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.end",
+        "value": "2026-10-26T12:35:49",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "loaded_at",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.n",
+        "value": 32,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "count",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.max",
+        "value": 1,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "refused_lines",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "whole_dates",
+        "value": "2026-10-07T10:32:08, 2026-10-12T18:34:08, 2026-10-13T20:36:08, 2026-10-14T06:32:11, 2026-10-15T08:32:09, 2026-10-20T00:36:08",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "loaded_at_list",
+        "scope": "refused_whole",
+        "period": {
+          "as_of": "2026-10-26T12:40:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      }
+    ],
+    "cr1_f51_nov3": [
+      {
+        "id": "code.name_limit",
+        "value": 25,
+        "subject_kind": "customer",
+        "subject_name": "Customer",
+        "metric": "max_length",
+        "scope": "validation",
+        "period": {
+          "as_of": "2026-11-03T23:00:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "code.country_letters",
+        "value": 2,
+        "subject_kind": "customer",
+        "subject_name": "Customer",
+        "metric": "code_length",
+        "scope": "validation",
+        "period": {
+          "as_of": "2026-11-03T23:00:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "commit",
+        "value": "3b499ac27",
+        "subject_kind": "org",
+        "subject_name": "supercat_server",
+        "metric": "code",
+        "scope": "server",
+        "period": {
+          "as_of": "2026-11-03T23:00:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "window",
+        "value": 90,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "window_days",
+        "scope": "read",
+        "period": {
+          "as_of": "2026-11-03T23:00:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "loads",
+        "value": 360,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "total",
+        "scope": "all",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "accepted",
+        "value": 348,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "count",
+        "scope": "accepted",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "whole",
+        "value": 12,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "count",
+        "scope": "refused_whole",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "first_at",
+        "value": "2026-10-05T00:33:49",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "loaded_at",
+        "scope": "first",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "last_at",
+        "value": "2026-11-03T22:33:55",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "loaded_at",
+        "scope": "last",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "last_ok_at",
+        "value": "2026-11-03T22:33:55",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "loaded_at",
+        "scope": "accepted_latest",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "refused_rows",
+        "value": 0,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "refused_lines",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "lost",
+        "value": 0,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "refused_lines",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "now",
+        "value": 3839,
+        "subject_kind": "customer",
+        "subject_name": "F51",
+        "metric": "count",
+        "scope": "loaded",
+        "period": {
+          "as_of": "2026-11-03"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "sent",
+        "value": 3839,
+        "subject_kind": "customer",
+        "subject_name": "F51",
+        "metric": "count",
+        "scope": "sent",
+        "period": {
+          "as_of": "2026-11-03T23:00:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "share",
+        "value": 0.0,
+        "subject_kind": "customer",
+        "subject_name": "F51",
+        "metric": "share",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-11-03T23:00:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "source",
+        "value": "Business Central",
+        "subject_kind": "feed",
+        "subject_name": "Customers",
+        "metric": "system",
+        "scope": "feed",
+        "period": {
+          "as_of": "2026-11-03T23:00:00"
+        },
+        "source": "ticket"
+      },
+      {
+        "id": "schedule",
+        "value": "every 2 hours",
+        "subject_kind": "feed",
+        "subject_name": "Customers",
+        "metric": "schedule",
+        "scope": "feed",
+        "period": {
+          "as_of": "2026-11-03T23:00:00"
+        },
+        "source": "ticket"
+      },
+      {
+        "id": "case",
+        "value": "F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1)",
+        "subject_kind": "org",
+        "subject_name": "F51",
+        "metric": "code",
+        "scope": "case",
+        "period": {
+          "as_of": "2026-11-03T23:00:00"
+        },
+        "source": "ticket"
+      },
+      {
+        "id": "run1.start",
+        "value": "2026-10-23T22:33:53",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "loaded_at",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.end",
+        "value": "2026-10-26T16:34:55",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "loaded_at",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.n",
+        "value": 33,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "count",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.max",
+        "value": 1,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "refused_lines",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.loaded",
+        "value": "2026-10-26T18:34:52",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "loaded_at",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.gap",
+        "value": 2,
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "gap_hours",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "whole_dates",
+        "value": "2026-10-20T00:36:08, 2026-10-26T14:34:07, 2026-10-27T02:38:52, 2026-10-30T12:32:08, 2026-11-02T00:32:08, 2026-11-02T18:34:09",
+        "subject_kind": "load",
+        "subject_name": "F51",
+        "metric": "loaded_at_list",
+        "scope": "refused_whole",
+        "period": {
+          "as_of": "2026-11-03T23:00:00",
+          "from": "2026-10-05T00:33:49"
+        },
+        "source": "import_log"
+      }
+    ],
+    "cr1_f53": [
+      {
+        "id": "code.name_limit",
+        "value": 25,
+        "subject_kind": "customer",
+        "subject_name": "Customer",
+        "metric": "max_length",
+        "scope": "validation",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "code.country_letters",
+        "value": 2,
+        "subject_kind": "customer",
+        "subject_name": "Customer",
+        "metric": "code_length",
+        "scope": "validation",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "commit",
+        "value": "3b499ac27",
+        "subject_kind": "org",
+        "subject_name": "supercat_server",
+        "metric": "code",
+        "scope": "server",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "window",
+        "value": 90,
+        "subject_kind": "load",
+        "subject_name": "F53",
+        "metric": "window_days",
+        "scope": "read",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "loads",
+        "value": 4,
+        "subject_kind": "load",
+        "subject_name": "F53",
+        "metric": "total",
+        "scope": "all",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "accepted",
+        "value": 3,
+        "subject_kind": "load",
+        "subject_name": "F53",
+        "metric": "count",
+        "scope": "accepted",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "whole",
+        "value": 1,
+        "subject_kind": "load",
+        "subject_name": "F53",
+        "metric": "count",
+        "scope": "refused_whole",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "first_at",
+        "value": "2026-04-05T19:45:08",
+        "subject_kind": "load",
+        "subject_name": "F53",
+        "metric": "loaded_at",
+        "scope": "first",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "last_at",
+        "value": "2026-04-18T10:48:28",
+        "subject_kind": "load",
+        "subject_name": "F53",
+        "metric": "loaded_at",
+        "scope": "last",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "last_ok_at",
+        "value": "2026-04-18T10:48:28",
+        "subject_kind": "load",
+        "subject_name": "F53",
+        "metric": "loaded_at",
+        "scope": "accepted_latest",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "refused_rows",
+        "value": 508,
+        "subject_kind": "load",
+        "subject_name": "F53",
+        "metric": "refused_lines",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "lost",
+        "value": 363,
+        "subject_kind": "customer",
+        "subject_name": "F53",
+        "metric": "count",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "now",
+        "value": 0,
+        "subject_kind": "customer",
+        "subject_name": "F53",
+        "metric": "count",
+        "scope": "loaded",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "sent",
+        "value": 363,
+        "subject_kind": "customer",
+        "subject_name": "F53",
+        "metric": "count",
+        "scope": "sent",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "share",
+        "value": 1.0,
+        "subject_kind": "customer",
+        "subject_name": "F53",
+        "metric": "share",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "case",
+        "value": "F53 onboarding (customers file, April 2026): every row refused, no fatal; the wipe guard (POV item 1)",
+        "subject_kind": "org",
+        "subject_name": "F53",
+        "metric": "code",
+        "scope": "case",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "ticket"
+      },
+      {
+        "id": "cust.number",
+        "value": "K0001",
+        "subject_kind": "customer",
+        "subject_name": "K0001",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "cust.name",
+        "value": "",
+        "subject_kind": "customer",
+        "subject_name": "K0001",
+        "metric": "name",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "cust.label",
+        "value": "#K0001",
+        "subject_kind": "customer",
+        "subject_name": "K0001",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "value",
+        "value": "USA",
+        "subject_kind": "customer",
+        "subject_name": "value",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "n.short",
+        "value": 7,
+        "subject_kind": "customer",
+        "subject_name": "F53",
+        "metric": "count",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "n.country",
+        "value": 363,
+        "subject_kind": "customer",
+        "subject_name": "F53",
+        "metric": "count",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "row.K0031.number",
+        "value": "K0031",
+        "subject_kind": "customer",
+        "subject_name": "K0031",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "row.K0031.name",
+        "value": "Customer E",
+        "subject_kind": "customer",
+        "subject_name": "K0031",
+        "metric": "name",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "row.K0063.number",
+        "value": "K0063",
+        "subject_kind": "customer",
+        "subject_name": "K0063",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "row.K0063.name",
+        "value": "Customer C",
+        "subject_kind": "customer",
+        "subject_name": "K0063",
+        "metric": "name",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "row.K0066.number",
+        "value": "K0066",
+        "subject_kind": "customer",
+        "subject_name": "K0066",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "row.K0066.name",
+        "value": "Customer F",
+        "subject_kind": "customer",
+        "subject_name": "K0066",
+        "metric": "name",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "row.K0139.number",
+        "value": "K0139",
+        "subject_kind": "customer",
+        "subject_name": "K0139",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "row.K0139.name",
+        "value": "Customer G",
+        "subject_kind": "customer",
+        "subject_name": "K0139",
+        "metric": "name",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "row.K0230.number",
+        "value": "K0230",
+        "subject_kind": "customer",
+        "subject_name": "K0230",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "row.K0239.number",
+        "value": "K0239",
+        "subject_kind": "customer",
+        "subject_name": "K0239",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "row.K0239.name",
+        "value": "Customer D",
+        "subject_kind": "customer",
+        "subject_name": "K0239",
+        "metric": "name",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "row.K0253.number",
+        "value": "K0253",
+        "subject_kind": "customer",
+        "subject_name": "K0253",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "row.K0253.name",
+        "value": "Customer B",
+        "subject_kind": "customer",
+        "subject_name": "K0253",
+        "metric": "name",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-18T10:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "run1.start",
+        "value": "2026-04-05T19:48:09",
+        "subject_kind": "load",
+        "subject_name": "F53",
+        "metric": "loaded_at",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.end",
+        "value": "2026-04-18T10:48:28",
+        "subject_kind": "load",
+        "subject_name": "F53",
+        "metric": "loaded_at",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.n",
+        "value": 3,
+        "subject_kind": "load",
+        "subject_name": "F53",
+        "metric": "count",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.max",
+        "value": 512,
+        "subject_kind": "load",
+        "subject_name": "F53",
+        "metric": "refused_lines",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "whole_dates",
+        "value": "2026-04-05T19:45:08",
+        "subject_kind": "load",
+        "subject_name": "F53",
+        "metric": "loaded_at_list",
+        "scope": "refused_whole",
+        "period": {
+          "as_of": "2026-04-18T10:50:00",
+          "from": "2026-04-05T19:45:08"
+        },
+        "source": "import_log"
+      }
+    ],
+    "cr1_f54": [
+      {
+        "id": "code.name_limit",
+        "value": 25,
+        "subject_kind": "customer",
+        "subject_name": "Customer",
+        "metric": "max_length",
+        "scope": "validation",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "code.country_letters",
+        "value": 2,
+        "subject_kind": "customer",
+        "subject_name": "Customer",
+        "metric": "code_length",
+        "scope": "validation",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "commit",
+        "value": "3b499ac27",
+        "subject_kind": "org",
+        "subject_name": "supercat_server",
+        "metric": "code",
+        "scope": "server",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "window",
+        "value": 90,
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "window_days",
+        "scope": "read",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "loads",
+        "value": 1,
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "total",
+        "scope": "all",
+        "period": {
+          "as_of": "2026-04-27T18:50:00",
+          "from": "2026-04-27T18:45:10"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "accepted",
+        "value": 1,
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "count",
+        "scope": "accepted",
+        "period": {
+          "as_of": "2026-04-27T18:50:00",
+          "from": "2026-04-27T18:45:10"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "whole",
+        "value": 0,
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "count",
+        "scope": "refused_whole",
+        "period": {
+          "as_of": "2026-04-27T18:50:00",
+          "from": "2026-04-27T18:45:10"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "first_at",
+        "value": "2026-04-27T18:45:10",
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "loaded_at",
+        "scope": "first",
+        "period": {
+          "as_of": "2026-04-27T18:50:00",
+          "from": "2026-04-27T18:45:10"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "last_at",
+        "value": "2026-04-27T18:45:10",
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "loaded_at",
+        "scope": "last",
+        "period": {
+          "as_of": "2026-04-27T18:50:00",
+          "from": "2026-04-27T18:45:10"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "last_ok_at",
+        "value": "2026-04-27T18:45:10",
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "loaded_at",
+        "scope": "accepted_latest",
+        "period": {
+          "as_of": "2026-04-27T18:50:00",
+          "from": "2026-04-27T18:45:10"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "refused_rows",
+        "value": 389,
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "refused_lines",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-27T18:50:00",
+          "from": "2026-04-27T18:45:10"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "lost",
+        "value": 389,
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "refused_lines",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-27T18:50:00",
+          "from": "2026-04-27T18:45:10"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "now",
+        "value": 0,
+        "subject_kind": "customer",
+        "subject_name": "F54",
+        "metric": "count",
+        "scope": "loaded",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "sent",
+        "value": 389,
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "refused_lines",
+        "scope": "sent",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "server_code"
+      },
+      {
+        "id": "share",
+        "value": 1.0,
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "share",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "case",
+        "value": "F54 onboarding (customers file, April 2026): every row refused for one price code; the wipe guard",
+        "subject_kind": "org",
+        "subject_name": "F54",
+        "metric": "code",
+        "scope": "case",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "ticket"
+      },
+      {
+        "id": "value",
+        "value": "net",
+        "subject_kind": "customer",
+        "subject_name": "value",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "level.c2clist",
+        "value": "c2clist",
+        "subject_kind": "customer",
+        "subject_name": "c2clist",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "levelname.c2clist",
+        "value": "C2C List Price",
+        "subject_kind": "customer",
+        "subject_name": "c2clist",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "level.c2clow",
+        "value": "c2clow",
+        "subject_kind": "customer",
+        "subject_name": "c2clow",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "levelname.c2clow",
+        "value": "C2C Lowest Price",
+        "subject_kind": "customer",
+        "subject_name": "c2clow",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "level.calist",
+        "value": "calist",
+        "subject_kind": "customer",
+        "subject_name": "calist",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "levelname.calist",
+        "value": "Canadian List Price",
+        "subject_kind": "customer",
+        "subject_name": "calist",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "level.calow",
+        "value": "calow",
+        "subject_kind": "customer",
+        "subject_name": "calow",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "levelname.calow",
+        "value": "Canadian Lowest Price",
+        "subject_kind": "customer",
+        "subject_name": "calow",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "level.foblist",
+        "value": "foblist",
+        "subject_kind": "customer",
+        "subject_name": "foblist",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "levelname.foblist",
+        "value": "FOB List Price",
+        "subject_kind": "customer",
+        "subject_name": "foblist",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "level.foblow",
+        "value": "foblow",
+        "subject_kind": "customer",
+        "subject_name": "foblow",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "levelname.foblow",
+        "value": "FOB Lowest Price",
+        "subject_kind": "customer",
+        "subject_name": "foblow",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "level.list",
+        "value": "list",
+        "subject_kind": "customer",
+        "subject_name": "list",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "levelname.list",
+        "value": "List Price",
+        "subject_kind": "customer",
+        "subject_name": "list",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "level.mfr",
+        "value": "mfr",
+        "subject_kind": "customer",
+        "subject_name": "mfr",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "levelname.mfr",
+        "value": "MFR List Price",
+        "subject_kind": "customer",
+        "subject_name": "mfr",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "level.retail",
+        "value": "retail",
+        "subject_kind": "customer",
+        "subject_name": "retail",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "levelname.retail",
+        "value": "Suggested Retail",
+        "subject_kind": "customer",
+        "subject_name": "retail",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "level.whs",
+        "value": "whs",
+        "subject_kind": "customer",
+        "subject_name": "whs",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "levelname.whs",
+        "value": "WHS Lowest Sell Price",
+        "subject_kind": "customer",
+        "subject_name": "whs",
+        "metric": "code",
+        "scope": "price_level",
+        "period": {
+          "as_of": "2026-04-27T18:50:00"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "n.price_code",
+        "value": 389,
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "refused_lines",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-04-27T18:50:00",
+          "from": "2026-04-27T18:45:10"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.start",
+        "value": "2026-04-27T18:45:10",
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "loaded_at",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-04-27T18:50:00",
+          "from": "2026-04-27T18:45:10"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.end",
+        "value": "2026-04-27T18:45:10",
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "loaded_at",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-04-27T18:50:00",
+          "from": "2026-04-27T18:45:10"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.n",
+        "value": 1,
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "count",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-04-27T18:50:00",
+          "from": "2026-04-27T18:45:10"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "run1.max",
+        "value": 389,
+        "subject_kind": "load",
+        "subject_name": "F54",
+        "metric": "refused_lines",
+        "scope": "run1",
+        "period": {
+          "as_of": "2026-04-27T18:50:00",
+          "from": "2026-04-27T18:45:10"
+        },
+        "source": "import_log"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "resolve-trip",
+      "opposite": "resolve-ok",
+      "expect": {
+        "dropped": [
+          [
+            "counts",
+            "fact_ids_resolve"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "counts",
+            "claims": [
+              {
+                "text": "259 loads in the window.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "loads",
+                  "nope"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "resolve-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "counts",
+            "claims": [
+              {
+                "text": "259 loads in the window.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "loads"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "asof-trip",
+      "opposite": "asof-ok",
+      "expect": {
+        "dropped": [
+          [
+            "fine",
+            "one_as_of"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "fine",
+            "claims": [
+              {
+                "text": "The other 3,839 customers are on the iPad.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "now_late"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "asof-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "fine",
+            "claims": [
+              {
+                "text": "The other 3,839 customers are on the iPad.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "now"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "since",
+            "claims": [
+              {
+                "text": "Left out since October 23.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "since"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-trip",
+      "opposite": "unit-ok-clean",
+      "expect": {
+        "dropped": [
+          [
+            "loads",
+            "subject_matches"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "loads",
+            "claims": [
+              {
+                "text": "259 customers loads in the window.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "loads"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-ok-clean",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "loads",
+            "claims": [
+              {
+                "text": "259 loads of the customers file in the window.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "loads"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "about-trip",
+      "opposite": "scope-ok",
+      "expect": {
+        "dropped": [
+          [
+            "line",
+            "subject_matches"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "1 customer refused.",
+                "about": {
+                  "kind": "item"
+                },
+                "cites": [
+                  "lost"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "_why": "A customer count in a claim about an item. (Loads are context, so a load count in a customer claim passes; its unit word is still checked.)"
+    },
+    {
+      "id": "scope-trip",
+      "opposite": "scope-ok",
+      "expect": {
+        "dropped": [
+          [
+            "note",
+            "subject_matches"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "note",
+            "claims": [
+              {
+                "text": "3,839 customers now (0 percent of those sent).",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "now",
+                  "share"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scope-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "note",
+            "claims": [
+              {
+                "text": "3,839 customers now.",
+                "about": {
+                  "kind": "customer",
+                  "scope": "loaded"
+                },
+                "cites": [
+                  "now"
+                ]
+              },
+              {
+                "text": "1 customer refused.",
+                "about": {
+                  "kind": "customer",
+                  "scope": "refused"
+                },
+                "cites": [
+                  "lost"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "total-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "checked",
+            "claims": [
+              {
+                "text": "What we checked: 252 of 259 customer updates.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "accepted",
+                  "loads_total"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "extra_facts": [
+        {
+          "id": "loads_total",
+          "value": 259,
+          "subject_kind": "load",
+          "subject_name": "F0",
+          "metric": "total",
+          "scope": "all",
+          "period": {
+            "as_of": "2026-10-26T12:40"
+          },
+          "source": "import_log"
+        }
+      ],
+      "_why": "N of M: the denominator is a total (metric 'total'), so two scopes of loads in one claim are allowed."
+    },
+    {
+      "id": "bare-trip",
+      "opposite": "bare-ok",
+      "expect": {
+        "dropped": [
+          [
+            "line",
+            "no_bare_numbers"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "1 customer has been off the iPad for 3 days.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "lost"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bare-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "1 customer has been left out since October 23, 2026; the next update comes every 2 hours.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "lost",
+                  "since",
+                  "schedule"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-trip",
+      "opposite": "code-ok",
+      "expect": {
+        "dropped": [
+          [
+            "row",
+            "no_bare_numbers"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "row",
+            "claims": [
+              {
+                "text": "#K0001 Customer A",
+                "about": {
+                  "kind": "customer",
+                  "name": "K0001"
+                },
+                "cites": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "row",
+            "claims": [
+              {
+                "text": "#K0001 Customer A",
+                "about": {
+                  "kind": "customer",
+                  "name": "K0001"
+                },
+                "cites": [
+                  "cust.number"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cause-trip",
+      "opposite": "cause-ok",
+      "expect": {
+        "dropped": [
+          [
+            "note",
+            "cause_requires_fact"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "note",
+            "claims": [
+              {
+                "text": "The latest file turned away whole had no address column, which is why it was turned away whole.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "loads"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cause-any-fact-trip",
+      "opposite": "cause-ok",
+      "expect": {
+        "dropped": [
+          [
+            "note",
+            "cause_requires_fact"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "note",
+            "claims": [
+              {
+                "text": "The latest file turned away whole had no address column, which is why 3,839 customers stayed.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "now",
+                  "whole_line"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "extra_facts": [],
+      "_why": "Kylor 2026-11-04: any fact from any source is not enough. The cause fact is cited but the sentence does not reuse its substance (one shared word, 'column'), so it still fails."
+    },
+    {
+      "id": "cause-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "note",
+            "claims": [
+              {
+                "text": "The latest file turned away whole had no BillToAddress1 column in its header, which is why it was turned away whole.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "whole_line"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-trip",
+      "opposite": "status-ok",
+      "expect": {
+        "dropped": [
+          [
+            "line",
+            "status_words"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "The customers update is healthy again.",
+                "about": {
+                  "kind": "load"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-fixed-trip",
+      "opposite": "status-verb-ok",
+      "expect": {
+        "dropped": [
+          [
+            "line",
+            "status_words"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "The picture name is fixed now.",
+                "about": {
+                  "kind": "item"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "The latest customers update loaded every customer.",
+                "about": {
+                  "kind": "load"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-verb-ok",
+      "expect": {},
+      "_why": "PX1's real line (2026-11-04): 'fixed' as an action, not a status claim.",
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "One more can't be fixed by renaming: the item number has a hidden character.",
+                "about": {
+                  "kind": "item"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-trip",
+      "opposite": "tag-ok",
+      "expect": {
+        "dropped": [
+          [
+            "headline",
+            "status_words"
+          ]
+        ],
+        "failed": true
+      },
+      "card": {
+        "audience": "client",
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "headline",
+            "required": true,
+            "claims": [
+              {
+                "text": "[Done] Customer A is back on your reps' iPads.",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-ok",
+      "expect": {},
+      "card": {
+        "audience": "client",
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "headline",
+            "required": true,
+            "claims": [
+              {
+                "text": "[All good] Every customer you sent is on your reps' iPads.",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "banned-trip",
+      "opposite": "banned-ok",
+      "expect": {
+        "dropped": [
+          [
+            "line",
+            "banned_claims"
+          ]
+        ]
+      },
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "Customer A is missing in your account.",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "banned-ok",
+      "expect": {},
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "Customer A isn't on your reps' iPads.",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "required-drop-fails",
+      "opposite": "optional-drop-keeps",
+      "expect": {
+        "dropped": [
+          [
+            "checked",
+            "no_bare_numbers"
+          ]
+        ],
+        "failed": true
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "checked",
+            "required": true,
+            "claims": [
+              {
+                "text": "What we checked: 252 of 260 loads.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "accepted"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "_why": "Kylor 2026-11-04: dropping any part check.yml marks required fails the card, not only the headline."
+    },
+    {
+      "id": "optional-drop-keeps",
+      "expect": {
+        "dropped": [
+          [
+            "tail",
+            "no_bare_numbers"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "checked",
+            "required": true,
+            "claims": [
+              {
+                "text": "What we checked: 252 accepted loads.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "accepted"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tail",
+            "claims": [
+              {
+                "text": "About 4 more are due.",
+                "about": {
+                  "kind": "load"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "_why": "An optional part is dropped and counted; the card still stands. This case is the opposite of required-drop-fails, so its own drop needs no further opposite.",
+      "opposite": "required-drop-fails"
+    },
+    {
+      "id": "breakdown-ok",
+      "expect": {},
+      "_why": "A breakdown of loads by scope with no share in it passes (CR1's note).",
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "note",
+            "claims": [
+              {
+                "text": "259 loads of the customers file: 252 accepted.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "loads",
+                  "accepted"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "declared-scope-trip",
+      "opposite": "scope-ok",
+      "expect": {
+        "dropped": [
+          [
+            "note",
+            "subject_matches"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "note",
+            "claims": [
+              {
+                "text": "3,839 customers refused.",
+                "about": {
+                  "kind": "customer",
+                  "scope": "refused"
+                },
+                "cites": [
+                  "now"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cr1-slip1-trip",
+      "facts": "cr1_f51_oct26",
+      "expect": {
+        "dropped": [
+          [
+            "loads",
+            "subject_matches"
+          ]
+        ]
+      },
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "internal",
+        "as_of": "2026-10-26T12:40:00",
+        "parts": [
+          {
+            "name": "loads",
+            "claims": [
+              {
+                "text": "259 customers loads (2026-10-05 00:33 to 2026-10-26 12:35 UTC): 252 accepted, 7 turned away whole.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "loads",
+                  "first_at",
+                  "last_at",
+                  "accepted",
+                  "whole"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "opposite": "cr1-slip1-ok",
+      "_why": "CR1 v0.2 slip 1 (support note, F51): loads and customers in one count."
+    },
+    {
+      "id": "cr1-slip1-ok",
+      "facts": "cr1_f51_oct26",
+      "expect": {},
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "internal",
+        "as_of": "2026-10-26T12:40:00",
+        "parts": [
+          {
+            "name": "loads",
+            "claims": [
+              {
+                "text": "259 loads of the customers file (2026-10-05 00:33 to 2026-10-26 12:35 UTC): 252 accepted, 7 turned away whole.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "loads",
+                  "first_at",
+                  "last_at",
+                  "accepted",
+                  "whole"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cr1-slip2-trip",
+      "facts": "cr1_f51_nov3",
+      "expect": {
+        "dropped": [
+          [
+            "now",
+            "subject_matches"
+          ]
+        ]
+      },
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "internal",
+        "as_of": "2026-11-03T23:00:00",
+        "parts": [
+          {
+            "name": "now",
+            "claims": [
+              {
+                "text": "3,839 customers now (0 percent of those sent).",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "now",
+                  "share"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "opposite": "cr1-slip2-ok",
+      "_why": "CR1 v0.2 slip 2 (support note): the refused share beside the loaded count ('0 percent' beside '1 customer')."
+    },
+    {
+      "id": "cr1-slip2-ok",
+      "facts": "cr1_f51_nov3",
+      "expect": {},
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "internal",
+        "as_of": "2026-11-03T23:00:00",
+        "parts": [
+          {
+            "name": "now",
+            "claims": [
+              {
+                "text": "3,839 customers now.",
+                "about": {
+                  "kind": "customer",
+                  "scope": "loaded"
+                },
+                "cites": [
+                  "now"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cr1-slip3-trip",
+      "facts": "cr1_f51_oct26",
+      "expect": {
+        "dropped": [
+          [
+            "tail",
+            "one_as_of"
+          ]
+        ]
+      },
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-10-26T12:40:00",
+        "parts": [
+          {
+            "name": "tail",
+            "claims": [
+              {
+                "text": "Everything else is fine: the other 3,839 customers in each update are on the iPad.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "now"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "opposite": "cr1-slip3-ok",
+      "_why": "CR1 v0.2 slip 3 (client card, the Oct 26 replay): the count read Nov 3 quoted on an Oct 26 card."
+    },
+    {
+      "id": "cr1-slip3-ok",
+      "facts": "cr1_f51_oct26",
+      "expect": {},
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-10-26T12:40:00",
+        "parts": [
+          {
+            "name": "tail",
+            "claims": [
+              {
+                "text": "Everything else is fine: every other customer in each update loaded. Left out since October 23.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "run.current.start"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "_why": "The fix, and an earlier date ('since October 23') that must still pass."
+    },
+    {
+      "id": "cr1-files-trip",
+      "facts": "cr1_f53",
+      "expect": {
+        "dropped": [
+          [
+            "checked",
+            "subject_matches"
+          ]
+        ],
+        "failed": false
+      },
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-04-18T10:50:00",
+        "parts": [
+          {
+            "name": "checked",
+            "claims": [
+              {
+                "text": "What we checked: 3 of 4 customers files loaded between April 5 and April 18, 2026.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "accepted",
+                  "loads",
+                  "first_at",
+                  "last_at"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "opposite": "cr1-files-ok",
+      "_why": "Found by the claim check on 2026-11-04 (not one of the three named slips): the same shape as slip 1 on the client card's 'What we checked' line."
+    },
+    {
+      "id": "cr1-files-ok",
+      "facts": "cr1_f53",
+      "expect": {},
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-04-18T10:50:00",
+        "parts": [
+          {
+            "name": "checked",
+            "claims": [
+              {
+                "text": "What we checked: 3 of 4 customer files loaded between April 5 and April 18, 2026.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "accepted",
+                  "loads",
+                  "first_at",
+                  "last_at"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cr1-rows-trip",
+      "facts": "cr1_f54",
+      "expect": {
+        "dropped": [
+          [
+            "headline",
+            "subject_matches"
+          ]
+        ]
+      },
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-04-27T18:50:00",
+        "parts": [
+          {
+            "name": "headline",
+            "claims": [
+              {
+                "text": "[Needs action] None of the 389 customers in your last customers file are on your reps' iPads.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "sent"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "opposite": "cr1-rows-ok",
+      "_why": "Found 2026-11-04: F54's 389 refused lines name no customer, so they are rows; v0.2 called them customers (CR1's own rule: customers only when the lines name them)."
+    },
+    {
+      "id": "cr1-rows-ok",
+      "facts": "cr1_f54",
+      "expect": {},
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "internal",
+        "as_of": "2026-04-27T18:50:00",
+        "parts": [
+          {
+            "name": "headline",
+            "claims": [
+              {
+                "text": "[Needs action] None of the customers in your last customers file are on your reps' iPads.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cr1-run-trip",
+      "facts": "cr1_f51_nov3",
+      "expect": {
+        "dropped": [
+          [
+            "happened",
+            "subject_matches"
+          ]
+        ]
+      },
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-11-03T23:00:00",
+        "parts": [
+          {
+            "name": "happened",
+            "claims": [
+              {
+                "text": "Earlier, 33 updates in a row (October 23 to October 26) left out 1 customer; it has loaded on every update since October 26.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "run1.n",
+                  "run1.start",
+                  "run1.end",
+                  "run1.max",
+                  "run1.loaded"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "opposite": "cr1-run-ok",
+      "_why": "Found 2026-11-04: an earlier run's count is refused lines per load, not customers."
+    },
+    {
+      "id": "cr1-run-ok",
+      "facts": "cr1_f51_nov3",
+      "expect": {},
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-11-03T23:00:00",
+        "parts": [
+          {
+            "name": "happened",
+            "claims": [
+              {
+                "text": "Earlier, 33 updates in a row (October 23 to October 26) left out 1 customer row; it has loaded on every update since October 26.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "run1.n",
+                  "run1.start",
+                  "run1.end",
+                  "run1.max",
+                  "run1.loaded"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "question-client-trip",
+      "opposite": "question-support-ok",
+      "expect": {
+        "dropped": [
+          [
+            "question",
+            "no_bare_numbers"
+          ]
+        ],
+        "failed": true
+      },
+      "extra_facts": [
+        {
+          "id": "loads_total",
+          "value": 259,
+          "subject_kind": "load",
+          "subject_name": "F0",
+          "metric": "total",
+          "scope": "all",
+          "period": {
+            "as_of": "2026-10-26T12:40"
+          },
+          "source": "import_log"
+        }
+      ],
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-10-26T12:40",
+        "required_from": {
+          "check": "BC-DO-11",
+          "reader": "client"
+        },
+        "parts": [
+          {
+            "name": "headline",
+            "claims": [
+              {
+                "text": "[Needs action] Customer A isn't on your reps' iPads.",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          },
+          {
+            "name": "question",
+            "claims": [
+              {
+                "text": "Can your team change this in 3 days?",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          },
+          {
+            "name": "checked",
+            "claims": [
+              {
+                "text": "What we checked: 252 of 259 customer updates.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "accepted",
+                  "loads_total"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "_why": "Orchestrator 2026-11-04: on a card that goes to the client the question is required (check.yml required: client), so dropping it fails the card."
+    },
+    {
+      "id": "question-support-ok",
+      "opposite": "question-client-trip",
+      "expect": {
+        "dropped": [
+          [
+            "question",
+            "no_bare_numbers"
+          ]
+        ],
+        "failed": false
+      },
+      "extra_facts": [
+        {
+          "id": "loads_total",
+          "value": 259,
+          "subject_kind": "load",
+          "subject_name": "F0",
+          "metric": "total",
+          "scope": "all",
+          "period": {
+            "as_of": "2026-10-26T12:40"
+          },
+          "source": "import_log"
+        }
+      ],
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-10-26T12:40",
+        "required_from": {
+          "check": "BC-DO-11",
+          "reader": "support"
+        },
+        "parts": [
+          {
+            "name": "headline",
+            "claims": [
+              {
+                "text": "[Needs action] Customer A isn't on your reps' iPads.",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          },
+          {
+            "name": "question",
+            "claims": [
+              {
+                "text": "Can your team change this in 3 days?",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          },
+          {
+            "name": "checked",
+            "claims": [
+              {
+                "text": "What we checked: 252 of 259 customer updates.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "accepted",
+                  "loads_total"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "_why": "The same drop on a support-only card: the question is optional there, so the part is dropped and counted and the card stands."
+    }
+  ]
+}

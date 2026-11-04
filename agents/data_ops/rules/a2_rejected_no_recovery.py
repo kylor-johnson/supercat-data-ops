@@ -9,6 +9,7 @@ from __future__ import annotations
 
 from datetime import timedelta
 
+import load_ledger
 from common import ALERT, NOT_CHECKED, NOTHING, Result, day, day_range, parse_ts, times
 
 RULE_ID = "A2"
@@ -19,18 +20,14 @@ RECOVERY = timedelta(hours=24)
 # The live read, one org per run. Bind :org_id. Decoding happens in evaluate().
 # v0.2: window 30 days (was 8), the same read RV1 uses. Accepted files with refused rows or
 # warnings are RV1 review items, never A2 alerts (Kylor's decision 1, 2026-10-27).
-LIVE_SQL = """
-SELECT ie.id, ie.created_at, ie.data
-FROM import_events ie
-WHERE ie.organization_id = :org_id
-  AND ie.created_at >= now() - interval '30 days'
-ORDER BY ie.created_at
-LIMIT 500
-"""
+# Foundation item 6 (2026-11-04): the import-log read is the shared load ledger (rules/load_ledger.py, one SQL shape).
+# Window 30 days; the decoded fatal lines need the block text. Was: SELECT id, created_at, data (the whole text).
+LIVE_SQL_WINDOW_DAYS = 30
+LIVE_SQL = load_ledger.LEDGER_SQL  # load_ledger.sql(org_id, now-30d, now, with_text=True)
 
 
 def evaluate(fx: dict) -> Result:
-    events = sorted(fx.get("events", []), key=lambda e: e["created_at"])
+    events = sorted(load_ledger.as_events(load_ledger.from_fixture(fx)), key=lambda e: e["created_at"])
     as_of = parse_ts(fx["header"]["as_of"].split(" ")[0].rstrip("Z"))
     total = len(events)
     if total == 0:

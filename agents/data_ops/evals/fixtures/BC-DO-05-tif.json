@@ -34,7 +34,8 @@
     "case": "BC-DO-05",
     "part": "failure",
     "org": "F17",
-    "expected": "ALERT (client): 1 picture uploaded as .tif for a product whose name the products file reads as .jpg; the product sold in 365 days. 22 products whose picture names the import refuses at every products load (/ or ( ) in the name) sold nothing and are not new: support note only. 4,932 never-uploaded names (4,848 in category LTO) are not an import failure: note only."
+    "expected": "ALERT (client): 1 picture uploaded as .tif for a product whose name the products file reads as .jpg; the product sold in 365 days. 22 products whose picture names the import refuses at every products load (/ or ( ) in the name) sold nothing and are not new: support note only. 4,932 never-uploaded names (4,848 in category LTO) are not an import failure: note only.",
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: every row (PX1 keeps only the count of products loads in its window: load_ledger.summary().loads)."
   },
   "org": {
     "requires_photo": false
@@ -30005,10 +30006,6 @@
     "XT-9442 (9) SAMPLE_94.jpg",
     "XT-9442 (9) SAMPLE_99.jpg"
   ],
-  "loads": {
-    "products": 136,
-    "days": 16
-  },
   "standing_categories": {
     "QXO": 4848,
     "WUP": 18,
@@ -30018,5 +30015,10 @@
     "92416",
     "92416.jpg",
     "92-41_6.jpg"
-  ]
+  ],
+  "ledger_summary": {
+    "feed": "Products",
+    "loads": 136,
+    "days": 16
+  }
 }

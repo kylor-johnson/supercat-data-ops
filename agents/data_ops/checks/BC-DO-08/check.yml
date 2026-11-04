@@ -1,0 +1,80 @@
+# BC-DO-08 · One inventory file replaced another's. Shape: Felix's skills/prep.yml (supercat_server felix/local bc649401d). Read by rules/checks.py.
+check: BC-DO-08
+title: One inventory file replaced another's
+rules:
+- OW1 v0.3 (rules/bc_do_08_inventory_overwrite.py)
+audience: client (while two files take turns); support otherwise
+typed: false
+fact_ids: []
+card_parts:
+- name: headline
+  required: true
+- name: line
+  required: true
+- name: question
+  required: false
+- name: found
+  required: false
+- name: self_serve
+  required: false
+- name: we_do
+  required: false
+- name: tail
+  required: false
+- name: checked
+  required: true
+- name: note
+  required: false
+claim_rules:
+- status_words
+- banned_claims
+owns_cases:
+- BC-DO-08-failure
+- BC-DO-08-held
+- BC-DO-08-normal
+- BC-DO-08-clean
+- BC-DO-08-counterexample
+- BC-DO-08-normal-flagged
+- BC-DO-08-schedule-as-two-files
+- BC-DO-08-clean-all-good
+- BC-DO-08-brand-word
+- BC-DO-08-held-called-recurrence
+- BC-DO-08-fix-claim
+- BC-DO-08-not-in-file-as-overwrite
+- BC-DO-08-miss
+- BC-DO-08-cut-sizes
+- BC-DO-08-cause
+- BC-DO-08-internal-words
+- BC-DO-08-no-count
+- BC-DO-08-empty-to-client
+- BC-DO-08-empty-as-overwrite
+server_commit: 314cafcf0 (inventory full replace; re-read at 3b499ac27)
+needs:
+- need: schedule_and_service_identity
+  mark: blocking
+  state: not_built
+  why: R4: no scheduler or service identity; every run is by hand
+- need: load_ledger
+  mark: blocking
+  state: built
+  why: rules/load_ledger.py (foundation item 6)
+- need: typed_facts_and_claim_check
+  mark: blocking
+  state: not_built
+  why: the check still renders untyped text; the claim check runs only status_words and banned_claims on it
+- need: alert_channel
+  mark: blocking
+  state: not_built
+  why: POV item 3: where the admin sees the card (spec only)
+- need: health_record
+  mark: blocking
+  state: not_built
+  why: POV item 5: one row per integration and feed with expected runs and counts per load
+- need: erp_read_access
+  mark: boost
+  state: not_built
+  why: POV decision: engineering-run ERP diagnostics, counts only
+- need: trace_contract_fields
+  mark: boost
+  state: not_built
+  why: run_record() field names not yet aligned to the factory trace contract

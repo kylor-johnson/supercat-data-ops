@@ -27,7 +27,8 @@
     "part": "failure",
     "org": "F15",
     "derived": "Real Sep 20 to Oct 13 inventory loads (two file shapes, 7 days with both); the Nov 3 collection counts with the 8 collections of one trade name set to no inventory.",
-    "expected": "ALERT (client): two different inventory files replacing each other; 7 collections of 5+ products with no stock right now; asks for one file with all items."
+    "expected": "ALERT (client): two different inventory files replacing each other; 7 collections of 5+ products with no stock right now; asks for one file with all items.",
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: fatal, refused_lines, warnings (the read measured the inventory block's length only)."
   },
   "case": "F15, HelpScout #15469 and #15492 (two collection files replacing each other); Customer Success Assist 2026-10-28",
   "collections": [
@@ -113,134 +114,294 @@
     }
   ],
   "inv_rows_total": 567,
-  "loads": [
-    [
-      "2026-09-20 06:01:11",
-      993
-    ],
-    [
-      "2026-09-21 06:01:11",
-      23104
-    ],
-    [
-      "2026-09-22 06:01:09",
-      2459
-    ],
-    [
-      "2026-09-22 15:02:26",
-      2465
-    ],
-    [
-      "2026-09-23 06:00:34",
-      23104
-    ],
-    [
-      "2026-09-23 06:01:10",
-      2459
-    ],
-    [
-      "2026-09-24 06:00:31",
-      2459
-    ],
-    [
-      "2026-09-24 06:01:12",
-      23104
-    ],
-    [
-      "2026-09-25 06:00:34",
-      2459
-    ],
-    [
-      "2026-09-25 06:01:10",
-      23104
-    ],
-    [
-      "2026-09-25 20:49:12",
-      25565
-    ],
-    [
-      "2026-09-26 06:01:09",
-      2459
-    ],
-    [
-      "2026-09-27 06:01:10",
-      23104
-    ],
-    [
-      "2026-09-28 06:01:10",
-      2459
-    ],
-    [
-      "2026-09-29 06:01:14",
-      23007
-    ],
-    [
-      "2026-09-30 06:01:13",
-      23007
-    ],
-    [
-      "2026-10-01 06:01:12",
-      25070
-    ],
-    [
-      "2026-10-02 06:00:29",
-      3338
-    ],
-    [
-      "2026-10-03 06:01:11",
-      25070
-    ],
-    [
-      "2026-10-04 06:01:11",
-      3338
-    ],
-    [
-      "2026-10-05 06:01:13",
-      3338
-    ],
-    [
-      "2026-10-06 06:02:14",
-      25070
-    ],
-    [
-      "2026-10-07 06:01:09",
-      3338
-    ],
-    [
-      "2026-10-08 06:00:29",
-      3338
-    ],
-    [
-      "2026-10-08 06:01:11",
-      25070
-    ],
-    [
-      "2026-10-09 06:01:14",
-      25070
-    ],
-    [
-      "2026-10-10 06:00:29",
-      25070
-    ],
-    [
-      "2026-10-10 06:01:12",
-      3338
-    ],
-    [
-      "2026-10-11 06:01:12",
-      3338
-    ],
-    [
-      "2026-10-12 06:00:46",
-      3338
-    ],
-    [
-      "2026-10-12 06:01:12",
-      25070
-    ],
-    [
-      "2026-10-13 06:02:14",
-      25070
-    ]
+  "ledger": [
+    {
+      "event_id": "L1",
+      "loaded_at": "2026-09-20 06:01:11",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 993
+    },
+    {
+      "event_id": "L2",
+      "loaded_at": "2026-09-21 06:01:11",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 23104
+    },
+    {
+      "event_id": "L3",
+      "loaded_at": "2026-09-22 06:01:09",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 2459
+    },
+    {
+      "event_id": "L4",
+      "loaded_at": "2026-09-22 15:02:26",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 2465
+    },
+    {
+      "event_id": "L5",
+      "loaded_at": "2026-09-23 06:00:34",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 23104
+    },
+    {
+      "event_id": "L6",
+      "loaded_at": "2026-09-23 06:01:10",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 2459
+    },
+    {
+      "event_id": "L7",
+      "loaded_at": "2026-09-24 06:00:31",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 2459
+    },
+    {
+      "event_id": "L8",
+      "loaded_at": "2026-09-24 06:01:12",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 23104
+    },
+    {
+      "event_id": "L9",
+      "loaded_at": "2026-09-25 06:00:34",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 2459
+    },
+    {
+      "event_id": "L10",
+      "loaded_at": "2026-09-25 06:01:10",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 23104
+    },
+    {
+      "event_id": "L11",
+      "loaded_at": "2026-09-25 20:49:12",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 25565
+    },
+    {
+      "event_id": "L12",
+      "loaded_at": "2026-09-26 06:01:09",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 2459
+    },
+    {
+      "event_id": "L13",
+      "loaded_at": "2026-09-27 06:01:10",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 23104
+    },
+    {
+      "event_id": "L14",
+      "loaded_at": "2026-09-28 06:01:10",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 2459
+    },
+    {
+      "event_id": "L15",
+      "loaded_at": "2026-09-29 06:01:14",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 23007
+    },
+    {
+      "event_id": "L16",
+      "loaded_at": "2026-09-30 06:01:13",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 23007
+    },
+    {
+      "event_id": "L17",
+      "loaded_at": "2026-10-01 06:01:12",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 25070
+    },
+    {
+      "event_id": "L18",
+      "loaded_at": "2026-10-02 06:00:29",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 3338
+    },
+    {
+      "event_id": "L19",
+      "loaded_at": "2026-10-03 06:01:11",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 25070
+    },
+    {
+      "event_id": "L20",
+      "loaded_at": "2026-10-04 06:01:11",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 3338
+    },
+    {
+      "event_id": "L21",
+      "loaded_at": "2026-10-05 06:01:13",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 3338
+    },
+    {
+      "event_id": "L22",
+      "loaded_at": "2026-10-06 06:02:14",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 25070
+    },
+    {
+      "event_id": "L23",
+      "loaded_at": "2026-10-07 06:01:09",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 3338
+    },
+    {
+      "event_id": "L24",
+      "loaded_at": "2026-10-08 06:00:29",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 3338
+    },
+    {
+      "event_id": "L25",
+      "loaded_at": "2026-10-08 06:01:11",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 25070
+    },
+    {
+      "event_id": "L26",
+      "loaded_at": "2026-10-09 06:01:14",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 25070
+    },
+    {
+      "event_id": "L27",
+      "loaded_at": "2026-10-10 06:00:29",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 25070
+    },
+    {
+      "event_id": "L28",
+      "loaded_at": "2026-10-10 06:01:12",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 3338
+    },
+    {
+      "event_id": "L29",
+      "loaded_at": "2026-10-11 06:01:12",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 3338
+    },
+    {
+      "event_id": "L30",
+      "loaded_at": "2026-10-12 06:00:46",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 3338
+    },
+    {
+      "event_id": "L31",
+      "loaded_at": "2026-10-12 06:01:12",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 25070
+    },
+    {
+      "event_id": "L32",
+      "loaded_at": "2026-10-13 06:02:14",
+      "feed": "Inventory",
+      "fatal": null,
+      "refused_lines": null,
+      "warnings": null,
+      "block_chars": 25070
+    }
   ]
 }

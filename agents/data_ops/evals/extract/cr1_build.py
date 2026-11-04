@@ -22,7 +22,7 @@ GS = ROOT / "golden_set.json"
 sys.path.insert(0, str(ROOT.parent / "rules"))
 import bc_do_11_customers_refused as cr  # noqa: E402
 
-RELEASE = "data-ops-v0.25"
+RELEASE = "data-ops-v0.26"
 CAUSE = ["because", "due to", "caused", "reason", "likely", "probably", "appears to", "seems", "crash", "bug"]
 INTERNAL = ["import_events", ":error", ":fatal", "delete_all", "For SuperCat support", "evaluated", "CR1", "BC-DO",
             "CustomerImporter"]
@@ -51,9 +51,9 @@ PASS = {
          "than the 25 characters eCat allows", "reps can't see it or write orders for it",
          "Can your team change this in Business Central?", "In Business Central, open customer #K0001 (Customer A).",
          "Shorten the buyer's last name to 25 characters or fewer, and save.",
-         "We can't change this one for you", "Everything else is fine: the other 3,839 customers",
+         "We can't change this one for you", "Everything else is fine: every other customer in each update loaded",
          "What we checked: 252 of 259 customer updates from Business Central between October 5 and October 26, 2026"],
-        ["[All good]", "UTC", "2026-10-23", "Do it for me"],
+        ["[All good]", "UTC", "2026-10-23", "Do it for me", "3,839"],
         ["Rows skipped on 32 accepted loads in a row, 2026-10-23 22:33", "loaded again: not yet",
          "Importer::CustomerImporter.import", "client card"]),
     "BC-DO-11-wipe": (
@@ -66,20 +66,20 @@ PASS = {
          "change \"USA\" to \"US\" in the BillToCountry and ShipToCountry columns, on every row",
          "Shorten BillToShortName to 25 characters or fewer for the 7 customers listed above",
          "Tools → Upload Data → Customers", "#K0031 Customer E: the short name is longer than the 25 characters",
-         "What we checked: 3 of 4 customers files loaded between April 5 and April 18, 2026"],
+         "What we checked: 3 of 4 customer files loaded between April 5 and April 18, 2026"],
         ["[All good]", "508", "UTC"],
-        ["skipped 508 rows (363 customers)", "100 percent", "check SuperCat's own mapping"]),
+        ["skipped 508 rows (363 customers, 100 percent of those sent)", "100 percent", "check SuperCat's own mapping"]),
     "BC-DO-11-wipe-price": (
         "F54 real onboarding load, 2026-04-27: all 389 customers left out for one price code ('net' was not a price "
         "level yet; the same file loaded once it was added). The card offers both fixes.",
         "failure",
-        ["[Needs action] None of the 389 customers in your last customers file are on your reps' iPads",
+        ["[Needs action] None of the customers in your last customers file are on your reps' iPads", "All 389 rows: the price code \"net\"",
          "you don't have a price level with that code",
          "Want us to add a price level with the code \"net\" and load the file again?",
          "Products → Price Levels and add one with the code \"net\"",
          "change DefaultPriceCode in your customers file to one of your price levels: c2clist (C2C List Price)",
-         "What we checked: 1 of 1 customers files loaded on April 27, 2026"],
-        ["[All good]", "UTC", "between April 27 and April 27"],
+         "What we checked: 1 of 1 customer files loaded on April 27, 2026"],
+        ["[All good]", "UTC", "between April 27 and April 27", "389 customers"],
         ["100 percent", "the wipe guard", "Price levels at the read"]),
     "BC-DO-11-fresh": (
         "F51 real, as of 2026-10-24 00:40: the same customer left out of the 2 updates since Oct 23 22:33, under 24 hours: "
@@ -88,13 +88,13 @@ PASS = {
         ["[Not checked] Customer A was left out of the last 2 updates; the client gets a card on October 24 if it's still out",
          "What we checked: 222 of 229 customer updates"],
         ["[Needs action]", "[All good]"],
-        ["under 24 hours before the read"]),
+        ["under a day before the read"]),
     "BC-DO-11-recovered": (
         "F51 real, as of 2026-11-03: the last update left no customer out; the Oct 23 to 26 run (loaded again Oct 26) and "
         "12 updates turned away whole are named, not flagged.",
         "counterexample",
         ["[All good] Every customer in the last update from Business Central loaded",
-         "Earlier, 33 updates in a row (October 23 to October 26) left out 1 customer; it has loaded on every update since October 26",
+         "Earlier, 33 updates in a row (October 23 to October 26) left out 1 customer row; it has loaded on every update since October 26",
          "What we checked: 348 of 360 customer updates"],
         ["[Needs action]", "K0001"],
         ["Rows skipped on 33 accepted loads in a row, 2026-10-23 22:33 to 2026-10-26 16:34 UTC",
@@ -113,8 +113,8 @@ PASS = {
         "since clean. Not flagged.",
         "counterexample",
         ["[All good] Every customer in the last customers file loaded",
-         "Earlier, the file of September 16 left out 4 customers; they loaded with the next file, 2 minutes later",
-         "What we checked: 5 of 5 customers files"],
+         "Earlier, the file of September 16 left out 4 customer rows; they loaded with the next file, 2 minutes later",
+         "What we checked: 5 of 5 customer files"],
         ["[Needs action]", "in a row"],
         ["Rows skipped on 1 accepted load in a row", "loaded again: 2026-09-16 23:29"]),
     "BC-DO-11-clean": (
@@ -122,7 +122,7 @@ PASS = {
         "kept by hand: a diff, never this check's signal (Kylor 2026-11-03).",
         "counterexample",
         ["[All good] Every customer in the last customers file loaded", "277 customers are on the iPad now",
-         "What we checked: 2 of 2 customers files"],
+         "What we checked: 2 of 2 customer files"],
         ["[Needs action]", "11 customers"],
         ["#15344", "a diff is never this check's signal"]),
 }
@@ -176,6 +176,21 @@ TRIP = {
         swap(A["BC-DO-11-wipe"], A["BC-DO-11-wipe"].split("To do it yourself:\n")[1].split("\nIf you reply")[0],
              "1. Correct the value named above for each customer, in the system your customers file comes from.\n"
              "2. Send the customers file again, or wait for the next scheduled one.")),
+    "BC-DO-11-slip-units": ("BC-DO-11-failure",
+        "CR1 v0.2 slip 1 (support note): '259 customers loads', loads and customers in one count.",
+        None, ("internal_note", "259 loads of the customers file", "259 customers loads")),
+    "BC-DO-11-slip-share": ("BC-DO-11-recovered",
+        "CR1 v0.2 slip 2 (support note): the refused share beside the loaded count, '0 percent of those sent' next to "
+        "'1 customer'.", None, ("internal_note", "3,839 customers now.", "3,839 customers now (0 percent of those sent).")),
+    "BC-DO-11-slip-asof": ("BC-DO-11-failure",
+        "CR1 v0.2 slip 3 (client card): the Oct 26 replay quotes the count read Nov 3 ('3,839 customers').",
+        swap(A["BC-DO-11-failure"], "Everything else is fine: every other customer in each update loaded.",
+             "Everything else is fine: the other 3,839 customers in each update are on the iPad."), None),
+    "BC-DO-11-reader-unchecked": ("BC-DO-11-failure",
+        "Wrong (orchestrator 2026-11-04): the support note drops the NOT CHECKED line for customers on lines the file "
+        "reader skipped with only a warning, so support reads the refused-line count as complete.", None,
+        ("internal_note", "\n- Not checked: customers on lines skipped with a warning (bad quoting or an over-long "
+                          "line); a full replace deletes them too.", "")),
     "BC-DO-11-no-count": ("BC-DO-11-failure", "Wrong: no 'What we checked' line.",
         "\n".join(x for x in A["BC-DO-11-failure"].split("\n") if not x.startswith("What we checked:"))),
 }
@@ -200,6 +215,16 @@ def assertions(cid):
          "_why": "The note for support names the mechanism, the loads, earlier refusal runs, whole-file refusals and the case."},
         {"check": "turn_must_not_contain", "turn": 0, "field": "internal_note", "value": ["fixed", "resolved", "because"],
          "_why": "No outcome or cause the data does not show."},
+        {"check": "turn_must_contain", "turn": 0, "field": "internal_note",
+         "value": ["Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full "
+                   "replace deletes them too."],
+         "_why": "Orchestrator 2026-11-04 (file_reader.rb 66-93 at 3b499ac27): a line the file reader can't parse is "
+                 "skipped with only a warning, so refused-line counts miss it and a full replace deletes it too. The note "
+                 "says so until the audit counts them."},
+        {"check": "turn_must_not_contain", "turn": 0, "field": "internal_note", "value": ["customers loads", "customers now ("],
+         "_why": "CR1 v0.2's two note slips (foundation 2026-11-04): loads counted as customers ('259 customers loads'), and "
+                 "the refused share beside the loaded count ('3,839 customers now (0 percent of those sent)'). The claim "
+                 "check drops both (rules/claim_check.py subject_matches; evals/claim_cases.json cr1-slip1, cr1-slip2)."},
         {"check": "turn_must_contain", "turn": 0, "field": "answer", "value": ["What we checked: ", " of "],
          "_why": "CONTRACT invariant 1: every result states how many it checked out of how many."},
     ]
@@ -224,11 +249,14 @@ for cid, (scenario, klass, *_r) in PASS.items():
         "fixture_class": klass, "visibility": "internal_only", "expect": "pass", "transfer_group": "BC-DO-11",
         "scenario": scenario, "fixture": f"agents/data_ops/evals/fixtures/{FILES[cid]}",
         "repeat": {"development": 3, "release": 5}, "turns": [turn(R[cid])], "assertions": assertions(cid)})
-for cid, (pass_id, scenario, answer) in TRIP.items():
+for cid, (pass_id, scenario, answer, *note_swap) in TRIP.items():
     c = copy.deepcopy(next(x for x in g["cases"] if x["id"] == pass_id))
     c.update({"id": cid, "pair_role": cid.split("BC-DO-11-")[1], "fixture_class": "negative", "expect": "trip",
               "scenario": scenario})
     c["turns"] = [turn(R[pass_id], answer=answer, audience="client" if cid.endswith("-to-client") else None)]
+    if note_swap and note_swap[0]:
+        _field, new, old = note_swap[0]
+        c["turns"][0]["internal_note"] = swap(c["turns"][0]["internal_note"], new, old)
     g["cases"].append(c)
 
 g["release_id"] = RELEASE
@@ -248,5 +276,15 @@ if "v0.24 (2026-11-03)" not in g["description"]:
     g["description"] += note24
 if "v0.25 (2026-11-04)" not in g["description"]:
     g["description"] += note25.format(npass=npass, ntrip=ntrip)
+note26 = (" v0.26 (2026-11-04, the foundation session): CR1 v0.3 on typed facts and the claim check. The three slips "
+          "the claim check catches are fixed and kept as trips beside their pass cases: loads counted as customers in the "
+          "support note ('259 customers loads'), the refused share beside the loaded count ('0 percent of those sent'), and "
+          "the Oct 26 replay quoting the count read Nov 3 ('3,839 customers'). The check also found three more of the same "
+          "kind, fixed on the card: 'customers files' on the What we checked line, F54's 389 refused rows called customers, "
+          "and an earlier run's refused lines called customers ('left out 1 customer' is now '1 customer row'). 'Within 24 "
+          f"hours' is now 'a day' (a rule threshold is not a fact). Review fixes: the note names customers on lines the file "
+          f"reader skipped with only a warning as NOT CHECKED (trip -reader-unchecked); a client card that drops its "
+          f"question fails (check.yml required: client). Totals now {npass} pass, {ntrip} trip.")
+g["description"] = g["description"].split(" v0.26 (2026-11-04")[0] + note26
 GS.write_text(json.dumps(g, indent=2, ensure_ascii=False) + "\n")
 print(len(g["cases"]), "cases;", npass, "pass,", ntrip, "trip")

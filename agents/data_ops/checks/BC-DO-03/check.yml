@@ -1,0 +1,43 @@
+# BC-DO-03 · A file loaded, but with refused lines or warnings. Shape: Felix's skills/prep.yml (supercat_server felix/local bc649401d). Read by rules/checks.py.
+check: BC-DO-03
+title: A file loaded, but with refused lines or warnings
+rules:
+- RV1 v0.1 (rules/rv1_accepted_with_issues.py)
+audience: support (review items, Kylor's decision 1)
+typed: false
+fact_ids: []
+card_parts:
+- name: sentence
+  required: true
+claim_rules:
+- status_words
+- banned_claims
+owns_cases:
+- RV1-failure
+- RV1-counterexample
+- RV1-miss
+- RV1-as-rejection
+- RV1-false
+- RV1-no-count
+server_commit: 3b499ac27 (IMPORT_BEHAVIOR.md: one row vs whole file)
+needs:
+- need: schedule_and_service_identity
+  mark: blocking
+  state: not_built
+  why: R4: no scheduler or service identity; every run is by hand
+- need: load_ledger
+  mark: blocking
+  state: built
+  why: rules/load_ledger.py (foundation item 6)
+- need: typed_facts_and_claim_check
+  mark: boost
+  state: not_built
+  why: the check still renders untyped text; the claim check runs only status_words and banned_claims on it
+- need: health_record
+  mark: boost
+  state: not_built
+  why: POV item 5: one row per integration and feed with expected runs and counts per load
+- need: trace_contract_fields
+  mark: boost
+  state: not_built
+  why: run_record() field names not yet aligned to the factory trace contract

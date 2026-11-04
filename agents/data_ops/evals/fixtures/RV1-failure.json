@@ -19,1470 +19,1300 @@
     "fixture_run": "This is a frozen fixture, never a customer alert.",
     "raw_source": "Raw import_events.data and decoded messages are kept privately ($DATAOPS_RAW/live_2026-10-27).",
     "part": "failure",
-    "expected": "REVIEW: 5 accepted files with refused rows (Customers 3, Products 2) and 6 Inventory and 2 Products files with warnings; nothing rejected whole."
+    "expected": "REVIEW: 5 accepted files with refused rows (Customers 3, Products 2) and 6 Inventory and 2 Products files with warnings; nothing rejected whole.",
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars; 'issues' and 'fatal_messages' are the decoded lines of the block text (rv1_decode.rb)."
   },
-  "events": [
+  "ledger": [
     {
-      "event": "E29",
-      "created_at": "2026-09-28T18:31:22.842565",
-      "input_complete": true,
-      "sections": [
+      "event_id": "E29",
+      "loaded_at": "2026-09-28T18:31:22.842565",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 1,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [
         {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 1,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": false,
-          "issues": [
-            {
-              "severity": "error",
-              "pattern": "Validation failed: Billing address1 can't be blank: Customer # = <code>",
-              "rows": 1
-            }
-          ]
+          "severity": "error",
+          "pattern": "Validation failed: Billing address1 can't be blank: Customer # = <code>",
+          "rows": 1
         }
-      ]
+      ],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E30",
-      "created_at": "2026-09-28T18:36:24.152524",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E30",
+      "loaded_at": "2026-09-28T18:36:24.152524",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E31",
-      "created_at": "2026-10-07T13:47:06.731175",
-      "input_complete": true,
-      "sections": [
+      "event_id": "E31",
+      "loaded_at": "2026-10-07T13:47:06.731175",
+      "feed": "Products",
+      "fatal": 0,
+      "refused_lines": 71,
+      "warnings": 14,
+      "block_chars": null,
+      "information": 0,
+      "issues": [
         {
-          "file_type": "Products",
-          "fatal": 0,
-          "error": 71,
-          "warning": 14,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": false,
-          "issues": [
-            {
-              "severity": "error",
-              "pattern": "Item not found: <code>",
-              "rows": 71
-            },
-            {
-              "severity": "warning",
-              "pattern": "Related item: <code> not found, BaseItemCode=<code>",
-              "rows": 14
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E32",
-      "created_at": "2026-10-07T17:46:44.743853",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Products",
-          "fatal": 0,
-          "error": 0,
-          "warning": 2,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": [
-            {
-              "severity": "warning",
-              "pattern": "Related item: <code> not found, BaseItemCode=<code>",
-              "rows": 2
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E33",
-      "created_at": "2026-10-07T19:15:19.326165",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 47,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": false,
-          "issues": [
-            {
-              "severity": "error",
-              "pattern": "Validation failed: Billing city can't be blank, Billing state can't be blank: Customer # = <code>",
-              "rows": 36
-            },
-            {
-              "severity": "error",
-              "pattern": "Validation failed: Billing post code can't be blank: Customer # = <code>",
-              "rows": 1
-            },
-            {
-              "severity": "error",
-              "pattern": "Validation failed: Billing state can't be blank: Customer # = <code>",
-              "rows": 3
-            },
-            {
-              "severity": "error",
-              "pattern": "Validation failed: Buyer email is invalid: Customer # = <code>",
-              "rows": 1
-            },
-            {
-              "severity": "error",
-              "pattern": "Validation failed: Code has already been taken: Customer # = <code>",
-              "rows": 5
-            },
-            {
-              "severity": "error",
-              "pattern": "Validation failed: Code is too long (maximum is 20 characters): Customer # = <code>",
-              "rows": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E34",
-      "created_at": "2026-10-08T13:10:10.269869",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E35",
-      "created_at": "2026-10-08T13:25:18.026086",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 2,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E36",
-      "created_at": "2026-10-08T13:39:15.582391",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 2,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E37",
-      "created_at": "2026-10-08T13:53:34.540835",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 2,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E38",
-      "created_at": "2026-10-08T13:58:58.747991",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E39",
-      "created_at": "2026-10-08T14:41:16.078491",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 2,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": false,
-          "issues": [
-            {
-              "severity": "error",
-              "pattern": "Validation failed: Billing city can't be blank, Billing state can't be blank: Customer # = <code>",
-              "rows": 1
-            },
-            {
-              "severity": "error",
-              "pattern": "Validation failed: Code has already been taken: Customer # = <code>",
-              "rows": 1
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E40",
-      "created_at": "2026-10-08T14:55:21.203193",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E41",
-      "created_at": "2026-10-08T15:07:45.407714",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Products",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E42",
-      "created_at": "2026-10-08T15:21:34.910213",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E43",
-      "created_at": "2026-10-08T15:26:01.561562",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E44",
-      "created_at": "2026-10-08T16:13:53.939221",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E45",
-      "created_at": "2026-10-08T18:44:20.770456",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Portal Orders",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
+          "severity": "error",
+          "pattern": "Item not found: <code>",
+          "rows": 71
         },
         {
-          "file_type": "Portal Invoices",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
+          "severity": "warning",
+          "pattern": "Related item: <code> not found, BaseItemCode=<code>",
+          "rows": 14
         }
-      ]
+      ],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E46",
-      "created_at": "2026-10-09T11:54:27.976971",
-      "input_complete": true,
-      "sections": [
+      "event_id": "E32",
+      "loaded_at": "2026-10-07T17:46:44.743853",
+      "feed": "Products",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 2,
+      "block_chars": null,
+      "information": 0,
+      "issues": [
         {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
+          "severity": "warning",
+          "pattern": "Related item: <code> not found, BaseItemCode=<code>",
+          "rows": 2
         }
-      ]
+      ],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E47",
-      "created_at": "2026-10-09T12:09:38.237598",
-      "input_complete": true,
-      "sections": [
+      "event_id": "E33",
+      "loaded_at": "2026-10-07T19:15:19.326165",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 47,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [
         {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E48",
-      "created_at": "2026-10-09T12:16:49.177229",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E49",
-      "created_at": "2026-10-09T12:19:43.499403",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E50",
-      "created_at": "2026-10-09T17:53:37.331009",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E51",
-      "created_at": "2026-10-13T13:06:37.798905",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Products",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E52",
-      "created_at": "2026-10-13T13:55:29.605673",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 2,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E53",
-      "created_at": "2026-10-13T14:00:23.256247",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Products",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E54",
-      "created_at": "2026-10-13T14:18:51.802719",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E55",
-      "created_at": "2026-10-13T15:48:12.116160",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E56",
-      "created_at": "2026-10-13T16:05:58.075645",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E57",
-      "created_at": "2026-10-14T12:10:28.771411",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E58",
-      "created_at": "2026-10-14T14:30:16.603519",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E59",
-      "created_at": "2026-10-14T18:53:21.876537",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Portal Orders",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
+          "severity": "error",
+          "pattern": "Validation failed: Billing city can't be blank, Billing state can't be blank: Customer # = <code>",
+          "rows": 36
         },
         {
-          "file_type": "Portal Invoices",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E60",
-      "created_at": "2026-10-14T23:50:19.599088",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E61",
-      "created_at": "2026-10-15T00:07:20.223089",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E62",
-      "created_at": "2026-10-15T16:59:22.180032",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E63",
-      "created_at": "2026-10-16T16:15:28.712345",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 3,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": [
-            {
-              "severity": "warning",
-              "pattern": "Product not found, record ignored., BaseItemCode=<code>",
-              "rows": 3
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E64",
-      "created_at": "2026-10-19T14:33:28.267290",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E65",
-      "created_at": "2026-10-19T14:37:37.345192",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 3,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": [
-            {
-              "severity": "warning",
-              "pattern": "Product not found, record ignored., BaseItemCode=<code>",
-              "rows": 3
-            }
-          ]
+          "severity": "error",
+          "pattern": "Validation failed: Billing post code can't be blank: Customer # = <code>",
+          "rows": 1
         },
         {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E66",
-      "created_at": "2026-10-19T14:46:41.915903",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 2,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E67",
-      "created_at": "2026-10-19T14:58:49.165903",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 2,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E68",
-      "created_at": "2026-10-19T15:00:26.163698",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E69",
-      "created_at": "2026-10-19T15:01:33.959751",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E70",
-      "created_at": "2026-10-19T15:14:21.183224",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E71",
-      "created_at": "2026-10-19T17:03:26.049446",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E72",
-      "created_at": "2026-10-20T06:10:19.081555",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E73",
-      "created_at": "2026-10-20T07:04:30.434609",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 4,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": [
-            {
-              "severity": "warning",
-              "pattern": "Product not found, record ignored., BaseItemCode=<code>",
-              "rows": 4
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E74",
-      "created_at": "2026-10-20T07:43:24.561369",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Portal Orders",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
+          "severity": "error",
+          "pattern": "Validation failed: Billing state can't be blank: Customer # = <code>",
+          "rows": 3
         },
         {
-          "file_type": "Portal Invoices",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E75",
-      "created_at": "2026-10-20T15:00:36.475190",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 4,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": [
-            {
-              "severity": "warning",
-              "pattern": "Product not found, record ignored., BaseItemCode=<code>",
-              "rows": 4
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E76",
-      "created_at": "2026-10-20T16:49:38.002981",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Products",
-          "fatal": 0,
-          "error": 2,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": false,
-          "issues": [
-            {
-              "severity": "error",
-              "pattern": "Item not found: <code>",
-              "rows": 2
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E77",
-      "created_at": "2026-10-21T06:10:18.933552",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E78",
-      "created_at": "2026-10-21T07:43:23.758832",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Portal Orders",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
+          "severity": "error",
+          "pattern": "Validation failed: Buyer email is invalid: Customer # = <code>",
+          "rows": 1
         },
         {
-          "file_type": "Portal Invoices",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E79",
-      "created_at": "2026-10-21T17:23:18.359717",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E80",
-      "created_at": "2026-10-21T19:54:52.100441",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E81",
-      "created_at": "2026-10-21T20:06:21.649208",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Images",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 1,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E82",
-      "created_at": "2026-10-22T06:10:19.856730",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E83",
-      "created_at": "2026-10-22T07:03:31.192753",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
-    },
-    {
-      "event": "E84",
-      "created_at": "2026-10-22T07:43:24.050821",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Portal Orders",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
+          "severity": "error",
+          "pattern": "Validation failed: Code has already been taken: Customer # = <code>",
+          "rows": 5
         },
         {
-          "file_type": "Portal Invoices",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
+          "severity": "error",
+          "pattern": "Validation failed: Code is too long (maximum is 20 characters): Customer # = <code>",
+          "rows": 1
         }
-      ]
+      ],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E85",
-      "created_at": "2026-10-23T06:10:19.164239",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E34",
+      "loaded_at": "2026-10-08T13:10:10.269869",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E86",
-      "created_at": "2026-10-23T07:03:46.748798",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E35",
+      "loaded_at": "2026-10-08T13:25:18.026086",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 2,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E87",
-      "created_at": "2026-10-23T07:42:24.530600",
-      "input_complete": true,
-      "sections": [
+      "event_id": "E36",
+      "loaded_at": "2026-10-08T13:39:15.582391",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 2,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E37",
+      "loaded_at": "2026-10-08T13:53:34.540835",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 2,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E38",
+      "loaded_at": "2026-10-08T13:58:58.747991",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E39",
+      "loaded_at": "2026-10-08T14:41:16.078491",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 2,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [
         {
-          "file_type": "Portal Orders",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
+          "severity": "error",
+          "pattern": "Validation failed: Billing city can't be blank, Billing state can't be blank: Customer # = <code>",
+          "rows": 1
         },
         {
-          "file_type": "Portal Invoices",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
+          "severity": "error",
+          "pattern": "Validation failed: Code has already been taken: Customer # = <code>",
+          "rows": 1
         }
-      ]
+      ],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E88",
-      "created_at": "2026-10-23T15:38:28.803822",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E40",
+      "loaded_at": "2026-10-08T14:55:21.203193",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E89",
-      "created_at": "2026-10-24T06:09:20.845861",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E41",
+      "loaded_at": "2026-10-08T15:07:45.407714",
+      "feed": "Products",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E90",
-      "created_at": "2026-10-24T07:03:31.016438",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E42",
+      "loaded_at": "2026-10-08T15:21:34.910213",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E91",
-      "created_at": "2026-10-24T07:42:22.992965",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Portal Orders",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        },
-        {
-          "file_type": "Portal Invoices",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E43",
+      "loaded_at": "2026-10-08T15:26:01.561562",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E92",
-      "created_at": "2026-10-25T06:09:18.899772",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E44",
+      "loaded_at": "2026-10-08T16:13:53.939221",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E93",
-      "created_at": "2026-10-25T07:03:31.420339",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E45",
+      "loaded_at": "2026-10-08T18:44:20.770456",
+      "feed": "Portal Orders",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E94",
-      "created_at": "2026-10-25T07:42:25.469779",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Portal Orders",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        },
-        {
-          "file_type": "Portal Invoices",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E45",
+      "loaded_at": "2026-10-08T18:44:20.770456",
+      "feed": "Portal Invoices",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E95",
-      "created_at": "2026-10-26T06:10:20.867154",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E46",
+      "loaded_at": "2026-10-09T11:54:27.976971",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E96",
-      "created_at": "2026-10-26T07:03:44.562296",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E47",
+      "loaded_at": "2026-10-09T12:09:38.237598",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E97",
-      "created_at": "2026-10-26T07:43:22.579691",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Portal Orders",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        },
-        {
-          "file_type": "Portal Invoices",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E48",
+      "loaded_at": "2026-10-09T12:16:49.177229",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E98",
-      "created_at": "2026-10-26T13:14:35.927029",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        },
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E49",
+      "loaded_at": "2026-10-09T12:19:43.499403",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E99",
-      "created_at": "2026-10-27T06:09:20.830253",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        }
-      ]
+      "event_id": "E50",
+      "loaded_at": "2026-10-09T17:53:37.331009",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E100",
-      "created_at": "2026-10-27T07:03:29.604209",
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 10,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": [
-            {
-              "severity": "warning",
-              "pattern": "Product not found, record ignored., BaseItemCode=<code>",
-              "rows": 10
-            }
-          ]
-        }
-      ]
+      "event_id": "E51",
+      "loaded_at": "2026-10-13T13:06:37.798905",
+      "feed": "Products",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     },
     {
-      "event": "E101",
-      "created_at": "2026-10-27T07:43:42.566595",
-      "input_complete": true,
-      "sections": [
+      "event_id": "E52",
+      "loaded_at": "2026-10-13T13:55:29.605673",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 2,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E53",
+      "loaded_at": "2026-10-13T14:00:23.256247",
+      "feed": "Products",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E54",
+      "loaded_at": "2026-10-13T14:18:51.802719",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E55",
+      "loaded_at": "2026-10-13T15:48:12.116160",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E56",
+      "loaded_at": "2026-10-13T16:05:58.075645",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E57",
+      "loaded_at": "2026-10-14T12:10:28.771411",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E58",
+      "loaded_at": "2026-10-14T14:30:16.603519",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E59",
+      "loaded_at": "2026-10-14T18:53:21.876537",
+      "feed": "Portal Orders",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E59",
+      "loaded_at": "2026-10-14T18:53:21.876537",
+      "feed": "Portal Invoices",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E60",
+      "loaded_at": "2026-10-14T23:50:19.599088",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E61",
+      "loaded_at": "2026-10-15T00:07:20.223089",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E62",
+      "loaded_at": "2026-10-15T16:59:22.180032",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E63",
+      "loaded_at": "2026-10-16T16:15:28.712345",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 3,
+      "block_chars": null,
+      "information": 0,
+      "issues": [
         {
-          "file_type": "Portal Orders",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
-        },
-        {
-          "file_type": "Portal Invoices",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "issues": []
+          "severity": "warning",
+          "pattern": "Product not found, record ignored., BaseItemCode=<code>",
+          "rows": 3
         }
-      ]
+      ],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E64",
+      "loaded_at": "2026-10-19T14:33:28.267290",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E65",
+      "loaded_at": "2026-10-19T14:37:37.345192",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 3,
+      "block_chars": null,
+      "information": 0,
+      "issues": [
+        {
+          "severity": "warning",
+          "pattern": "Product not found, record ignored., BaseItemCode=<code>",
+          "rows": 3
+        }
+      ],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E65",
+      "loaded_at": "2026-10-19T14:37:37.345192",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E66",
+      "loaded_at": "2026-10-19T14:46:41.915903",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 2,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E67",
+      "loaded_at": "2026-10-19T14:58:49.165903",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 2,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E68",
+      "loaded_at": "2026-10-19T15:00:26.163698",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E69",
+      "loaded_at": "2026-10-19T15:01:33.959751",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E70",
+      "loaded_at": "2026-10-19T15:14:21.183224",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E71",
+      "loaded_at": "2026-10-19T17:03:26.049446",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E72",
+      "loaded_at": "2026-10-20T06:10:19.081555",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E73",
+      "loaded_at": "2026-10-20T07:04:30.434609",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 4,
+      "block_chars": null,
+      "information": 0,
+      "issues": [
+        {
+          "severity": "warning",
+          "pattern": "Product not found, record ignored., BaseItemCode=<code>",
+          "rows": 4
+        }
+      ],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E74",
+      "loaded_at": "2026-10-20T07:43:24.561369",
+      "feed": "Portal Orders",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E74",
+      "loaded_at": "2026-10-20T07:43:24.561369",
+      "feed": "Portal Invoices",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E75",
+      "loaded_at": "2026-10-20T15:00:36.475190",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 4,
+      "block_chars": null,
+      "information": 0,
+      "issues": [
+        {
+          "severity": "warning",
+          "pattern": "Product not found, record ignored., BaseItemCode=<code>",
+          "rows": 4
+        }
+      ],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E76",
+      "loaded_at": "2026-10-20T16:49:38.002981",
+      "feed": "Products",
+      "fatal": 0,
+      "refused_lines": 2,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [
+        {
+          "severity": "error",
+          "pattern": "Item not found: <code>",
+          "rows": 2
+        }
+      ],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E77",
+      "loaded_at": "2026-10-21T06:10:18.933552",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E78",
+      "loaded_at": "2026-10-21T07:43:23.758832",
+      "feed": "Portal Orders",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E78",
+      "loaded_at": "2026-10-21T07:43:23.758832",
+      "feed": "Portal Invoices",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E79",
+      "loaded_at": "2026-10-21T17:23:18.359717",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E80",
+      "loaded_at": "2026-10-21T19:54:52.100441",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E81",
+      "loaded_at": "2026-10-21T20:06:21.649208",
+      "feed": "Images",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 1,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E82",
+      "loaded_at": "2026-10-22T06:10:19.856730",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E83",
+      "loaded_at": "2026-10-22T07:03:31.192753",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E84",
+      "loaded_at": "2026-10-22T07:43:24.050821",
+      "feed": "Portal Orders",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E84",
+      "loaded_at": "2026-10-22T07:43:24.050821",
+      "feed": "Portal Invoices",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E85",
+      "loaded_at": "2026-10-23T06:10:19.164239",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E86",
+      "loaded_at": "2026-10-23T07:03:46.748798",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E87",
+      "loaded_at": "2026-10-23T07:42:24.530600",
+      "feed": "Portal Orders",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E87",
+      "loaded_at": "2026-10-23T07:42:24.530600",
+      "feed": "Portal Invoices",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E88",
+      "loaded_at": "2026-10-23T15:38:28.803822",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E89",
+      "loaded_at": "2026-10-24T06:09:20.845861",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E90",
+      "loaded_at": "2026-10-24T07:03:31.016438",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E91",
+      "loaded_at": "2026-10-24T07:42:22.992965",
+      "feed": "Portal Orders",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E91",
+      "loaded_at": "2026-10-24T07:42:22.992965",
+      "feed": "Portal Invoices",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E92",
+      "loaded_at": "2026-10-25T06:09:18.899772",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E93",
+      "loaded_at": "2026-10-25T07:03:31.420339",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E94",
+      "loaded_at": "2026-10-25T07:42:25.469779",
+      "feed": "Portal Orders",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E94",
+      "loaded_at": "2026-10-25T07:42:25.469779",
+      "feed": "Portal Invoices",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E95",
+      "loaded_at": "2026-10-26T06:10:20.867154",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E96",
+      "loaded_at": "2026-10-26T07:03:44.562296",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E97",
+      "loaded_at": "2026-10-26T07:43:22.579691",
+      "feed": "Portal Orders",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E97",
+      "loaded_at": "2026-10-26T07:43:22.579691",
+      "feed": "Portal Invoices",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E98",
+      "loaded_at": "2026-10-26T13:14:35.927029",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E98",
+      "loaded_at": "2026-10-26T13:14:35.927029",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E99",
+      "loaded_at": "2026-10-27T06:09:20.830253",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E100",
+      "loaded_at": "2026-10-27T07:03:29.604209",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 10,
+      "block_chars": null,
+      "information": 0,
+      "issues": [
+        {
+          "severity": "warning",
+          "pattern": "Product not found, record ignored., BaseItemCode=<code>",
+          "rows": 10
+        }
+      ],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E101",
+      "loaded_at": "2026-10-27T07:43:42.566595",
+      "feed": "Portal Orders",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E101",
+      "loaded_at": "2026-10-27T07:43:42.566595",
+      "feed": "Portal Invoices",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "issues": [],
+      "event": {
+        "input_complete": true
+      }
     }
   ]
 }

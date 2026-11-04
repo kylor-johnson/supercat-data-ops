@@ -25,193 +25,9 @@
     "raw_source": "Raw import_events.data is kept privately, outside data_ops/ ($DATAOPS_RAW/do06); this fixture holds the decoded copy.",
     "org": "F9",
     "note": "Raw import_events.data for this counter is kept privately ($DATAOPS_RAW/do06_counter_v2). Event ids pseudonymised E20 onward; all kept files are the full source text.",
-    "scope_caveat": "The two earlier Portal Invoices rejections (listed under earlier_rejections, 2026-09-12 and 2026-09-13) were each followed within 24 hours only by another rejection, so on their own they would alert. This fixture tests the 2026-09-14 rejection only."
+    "scope_caveat": "The two earlier Portal Invoices rejections (listed under earlier_rejections, 2026-09-12 and 2026-09-13) were each followed within 24 hours only by another rejection, so on their own they would alert. This fixture tests the 2026-09-14 rejection only.",
+    "ledger": "Foundation item 6 (2026-11-04): this check's import-log read is now load-ledger rows (rules/load_ledger.py), converted by evals/extract/to_ledger.py from the read above. Columns the old read did not produce are null: block_chars; 'issues' and 'fatal_messages' are the decoded lines of the block text (rv1_decode.rb)."
   },
-  "events": [
-    {
-      "event": "E20",
-      "created_at": "2026-09-14T05:09:52.618566",
-      "source_bytes": 345,
-      "input_bytes": 345,
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Portal Orders",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "fatal_messages": [
-
-          ]
-        },
-        {
-          "file_type": "Portal Invoices",
-          "fatal": 1,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": true,
-          "clean": false,
-          "fatal_messages": [
-            "Line 239101: Unhandled error importing data, please contact SuperCat Support. Error: Failure running LOAD a4938b30-0b51-4801-857a-3b6c82bc78ae, exception=Unhandled error importing data, please contact SuperCat Support. Error: Failure running LOAD"
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E21",
-      "created_at": "2026-09-14T08:01:34.488177",
-      "source_bytes": 26,
-      "input_bytes": 26,
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Sales Data",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "fatal_messages": [
-
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E22",
-      "created_at": "2026-09-14T11:18:33.615880",
-      "source_bytes": 25,
-      "input_bytes": 25,
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Customers",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "fatal_messages": [
-
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E23",
-      "created_at": "2026-09-14T11:20:03.969952",
-      "source_bytes": 337,
-      "input_bytes": 337,
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Products",
-          "fatal": 0,
-          "error": 0,
-          "warning": 4,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "fatal_messages": [
-
-          ]
-        },
-        {
-          "file_type": "Inventory",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "fatal_messages": [
-
-          ]
-        },
-        {
-          "file_type": "Product Stories",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "fatal_messages": [
-
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E24",
-      "created_at": "2026-09-14T15:39:20.603378",
-      "source_bytes": 31,
-      "input_bytes": 31,
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Portal Invoices",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "fatal_messages": [
-
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E25",
-      "created_at": "2026-09-15T05:08:07.990970",
-      "source_bytes": 29,
-      "input_bytes": 29,
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Portal Orders",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "fatal_messages": [
-
-          ]
-        }
-      ]
-    },
-    {
-      "event": "E26",
-      "created_at": "2026-09-15T05:10:58.564550",
-      "source_bytes": 31,
-      "input_bytes": 31,
-      "input_complete": true,
-      "sections": [
-        {
-          "file_type": "Portal Invoices",
-          "fatal": 0,
-          "error": 0,
-          "warning": 0,
-          "information": 0,
-          "rejected_whole": false,
-          "clean": true,
-          "fatal_messages": [
-
-          ]
-        }
-      ]
-    }
-  ],
   "earlier_rejections": [
     {
       "event": "E27",
@@ -224,6 +40,170 @@
       "created_at": "2026-09-13T05:09:48.384190",
       "file_type": "Portal Invoices",
       "rejected_whole": true
+    }
+  ],
+  "ledger": [
+    {
+      "event_id": "E20",
+      "loaded_at": "2026-09-14T05:09:52.618566",
+      "feed": "Portal Orders",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [],
+      "event": {
+        "source_bytes": 345,
+        "input_bytes": 345,
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E20",
+      "loaded_at": "2026-09-14T05:09:52.618566",
+      "feed": "Portal Invoices",
+      "fatal": 1,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [
+        "Line 239101: Unhandled error importing data, please contact SuperCat Support. Error: Failure running LOAD a4938b30-0b51-4801-857a-3b6c82bc78ae, exception=Unhandled error importing data, please contact SuperCat Support. Error: Failure running LOAD"
+      ],
+      "event": {
+        "source_bytes": 345,
+        "input_bytes": 345,
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E21",
+      "loaded_at": "2026-09-14T08:01:34.488177",
+      "feed": "Sales Data",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [],
+      "event": {
+        "source_bytes": 26,
+        "input_bytes": 26,
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E22",
+      "loaded_at": "2026-09-14T11:18:33.615880",
+      "feed": "Customers",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [],
+      "event": {
+        "source_bytes": 25,
+        "input_bytes": 25,
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E23",
+      "loaded_at": "2026-09-14T11:20:03.969952",
+      "feed": "Products",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 4,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [],
+      "event": {
+        "source_bytes": 337,
+        "input_bytes": 337,
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E23",
+      "loaded_at": "2026-09-14T11:20:03.969952",
+      "feed": "Inventory",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [],
+      "event": {
+        "source_bytes": 337,
+        "input_bytes": 337,
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E23",
+      "loaded_at": "2026-09-14T11:20:03.969952",
+      "feed": "Product Stories",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [],
+      "event": {
+        "source_bytes": 337,
+        "input_bytes": 337,
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E24",
+      "loaded_at": "2026-09-14T15:39:20.603378",
+      "feed": "Portal Invoices",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [],
+      "event": {
+        "source_bytes": 31,
+        "input_bytes": 31,
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E25",
+      "loaded_at": "2026-09-15T05:08:07.990970",
+      "feed": "Portal Orders",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [],
+      "event": {
+        "source_bytes": 29,
+        "input_bytes": 29,
+        "input_complete": true
+      }
+    },
+    {
+      "event_id": "E26",
+      "loaded_at": "2026-09-15T05:10:58.564550",
+      "feed": "Portal Invoices",
+      "fatal": 0,
+      "refused_lines": 0,
+      "warnings": 0,
+      "block_chars": null,
+      "information": 0,
+      "fatal_messages": [],
+      "event": {
+        "source_bytes": 31,
+        "input_bytes": 31,
+        "input_complete": true
+      }
     }
   ]
 }
