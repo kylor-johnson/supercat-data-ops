@@ -66,9 +66,11 @@ def main() -> int:
     for old in cand_dir.glob("*.json"):
         old.unlink()
 
+    outputs: dict[str, object] = {}
     for case in cases:
         rule = RULES[case["pair_id"]]
         result = rule.evaluate(load_fixture(REPO_ROOT / case["fixture"]))
+        outputs[case["id"]] = result
         cand = result.candidate(rule.QUESTION)
         (cand_dir / f"{case['id']}.json").write_text(json.dumps(cand, indent=1) + "\n", encoding="utf-8")
         hand = case["turns"][0]["answer"]
@@ -92,8 +94,44 @@ def main() -> int:
     print(proc.stdout.strip())
     if proc.stderr.strip():
         print(proc.stderr.strip(), file=sys.stderr)
-    print(f"exit {proc.returncode}")
-    return proc.returncode
+    claims_failed = claim_check_all(manifest, outputs)
+    code = proc.returncode or (1 if claims_failed else 0)
+    print(f"exit {code}")
+    return code
+
+
+def claim_check_all(manifest: dict, outputs: dict) -> int:
+    """The claim check over every golden pass case: the rule's own typed card and note when the rule is on typed
+    facts (Result.cards), else the hand answer and note checked untyped. Dropped parts are findings to show, never
+    silenced; a dropped required part fails the suite. Written to evals/rules_run/claim_check.json."""
+    import claim_check
+
+    rows, failed = [], 0
+    for case in (c for c in manifest["cases"] if c["expect"] == "pass"):
+        turn = case["turns"][0]
+        result = outputs.get(case["id"])
+        cards = getattr(result, "cards", None)
+        if cards:
+            checked = [(name, claim_check.check(card, reg)) for name, (card, reg) in cards.items()]
+        else:
+            as_of = "2100-01-01"  # untyped: the as-of rule does not run
+            checked = [("card", claim_check.check(claim_check.untyped(case["pair_id"], "client", as_of, turn["answer"])))]
+            if turn.get("internal_note"):
+                checked.append(("note", claim_check.check(
+                    claim_check.untyped(case["pair_id"], "internal", as_of, turn["internal_note"]))))
+        for name, out in checked:
+            rec = {"case": case["id"], "check": case["pair_id"], "output": name, "typed": bool(cards), **out.record()}
+            rows.append(rec)
+            failed += out.failed
+    dropped = sum(len(r["dropped"]) for r in rows)
+    typed = sum(1 for r in rows if r["typed"])
+    (OUT / "claim_check.json").write_text(json.dumps(rows, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"CLAIM CHECK: {len(rows)} outputs over {len({r['case'] for r in rows})} pass cases ({typed} typed); "
+          f"{sum(r['parts'] for r in rows)} parts, {dropped} dropped, {failed} cards failed")
+    for r in rows:
+        for d in r["dropped"]:
+            print(f"  dropped {r['case']} {r['output']}.{d['part']} by {d['rule']}: {d['detail']}")
+    return failed
 
 
 if __name__ == "__main__":

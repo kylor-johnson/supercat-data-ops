@@ -1,0 +1,934 @@
+{
+  "about": "Typed cases for rules/claim_check.py, run by rules/test_foundation.py (and so by run_rules.py). Each trip names the part the check must drop and the rule that drops it, and names its opposite: a correct card on the same facts that must keep every part. Facts are synthetic, on pseudonym org F0. The CR1 slips (BC-DO-11) are added in item 8 from the real fixtures.",
+  "facts": {
+    "default": [
+      {
+        "id": "loads",
+        "value": 259,
+        "subject_kind": "load",
+        "subject_name": "F0",
+        "metric": "count",
+        "scope": "all",
+        "period": {
+          "as_of": "2026-10-26T12:40",
+          "from": "2026-10-05"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "accepted",
+        "value": 252,
+        "subject_kind": "load",
+        "subject_name": "F0",
+        "metric": "count",
+        "scope": "accepted",
+        "period": {
+          "as_of": "2026-10-26T12:40",
+          "from": "2026-10-05"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "now_late",
+        "value": 3839,
+        "subject_kind": "customer",
+        "subject_name": "F0",
+        "metric": "count",
+        "scope": "loaded",
+        "period": {
+          "as_of": "2026-11-03"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "now",
+        "value": 3839,
+        "subject_kind": "customer",
+        "subject_name": "F0",
+        "metric": "count",
+        "scope": "loaded",
+        "period": {
+          "as_of": "2026-10-26T12:40"
+        },
+        "source": "live_table"
+      },
+      {
+        "id": "lost",
+        "value": 1,
+        "subject_kind": "customer",
+        "subject_name": "F0",
+        "metric": "count",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "share",
+        "value": 0.0003,
+        "subject_kind": "customer",
+        "subject_name": "F0",
+        "metric": "share",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "since",
+        "value": "2026-10-23T22:33",
+        "subject_kind": "load",
+        "subject_name": "F0",
+        "metric": "first_refused_at",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "schedule",
+        "value": "every 2 hours",
+        "subject_kind": "feed",
+        "subject_name": "Customers",
+        "metric": "schedule",
+        "scope": "feed",
+        "period": {
+          "as_of": "2026-10-26"
+        },
+        "source": "ticket"
+      },
+      {
+        "id": "cust.number",
+        "value": "K0001",
+        "subject_kind": "customer",
+        "subject_name": "K0001",
+        "metric": "code",
+        "scope": "refused",
+        "period": {
+          "as_of": "2026-10-26T12:40"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "whole_line",
+        "value": "Required column BillToAddress1 missing from the header",
+        "subject_kind": "load",
+        "subject_name": "F0",
+        "metric": "refusal_line",
+        "scope": "refused_whole",
+        "period": {
+          "as_of": "2026-10-20"
+        },
+        "source": "import_log"
+      },
+      {
+        "id": "whole_rule",
+        "value": "A missing required header column stops the load before any customer changes",
+        "subject_kind": "load",
+        "subject_name": "F0",
+        "metric": "code_behavior",
+        "scope": "refused_whole",
+        "period": {
+          "as_of": "2026-11-04"
+        },
+        "source": "server_code"
+      }
+    ]
+  },
+  "cases": [
+    {
+      "id": "resolve-trip",
+      "opposite": "resolve-ok",
+      "expect": {
+        "dropped": [
+          [
+            "counts",
+            "fact_ids_resolve"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "counts",
+            "claims": [
+              {
+                "text": "259 loads in the window.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "loads",
+                  "nope"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "resolve-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "counts",
+            "claims": [
+              {
+                "text": "259 loads in the window.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "loads"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "asof-trip",
+      "opposite": "asof-ok",
+      "expect": {
+        "dropped": [
+          [
+            "fine",
+            "one_as_of"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "fine",
+            "claims": [
+              {
+                "text": "The other 3,839 customers are on the iPad.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "now_late"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "asof-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "fine",
+            "claims": [
+              {
+                "text": "The other 3,839 customers are on the iPad.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "now"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "since",
+            "claims": [
+              {
+                "text": "Left out since October 23.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "since"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-trip",
+      "opposite": "unit-ok-clean",
+      "expect": {
+        "dropped": [
+          [
+            "loads",
+            "subject_matches"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "loads",
+            "claims": [
+              {
+                "text": "259 customers loads in the window.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "loads"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "unit-ok-clean",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "loads",
+            "claims": [
+              {
+                "text": "259 loads of the customers file in the window.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "loads"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "about-trip",
+      "opposite": "unit-ok-clean",
+      "expect": {
+        "dropped": [
+          [
+            "loads",
+            "subject_matches"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "loads",
+            "claims": [
+              {
+                "text": "259 loads of the customers file in the window.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "loads"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scope-trip",
+      "opposite": "scope-ok",
+      "expect": {
+        "dropped": [
+          [
+            "note",
+            "subject_matches"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "note",
+            "claims": [
+              {
+                "text": "3,839 customers now (0 percent of those sent).",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "now",
+                  "share"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "scope-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "note",
+            "claims": [
+              {
+                "text": "3,839 customers now.",
+                "about": {
+                  "kind": "customer",
+                  "scope": "loaded"
+                },
+                "cites": [
+                  "now"
+                ]
+              },
+              {
+                "text": "1 customer refused.",
+                "about": {
+                  "kind": "customer",
+                  "scope": "refused"
+                },
+                "cites": [
+                  "lost"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "total-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "checked",
+            "claims": [
+              {
+                "text": "What we checked: 252 of 259 customer updates.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "accepted",
+                  "loads_total"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "extra_facts": [
+        {
+          "id": "loads_total",
+          "value": 259,
+          "subject_kind": "load",
+          "subject_name": "F0",
+          "metric": "total",
+          "scope": "all",
+          "period": {
+            "as_of": "2026-10-26T12:40"
+          },
+          "source": "import_log"
+        }
+      ],
+      "_why": "N of M: the denominator is a total (metric 'total'), so two scopes of loads in one claim are allowed."
+    },
+    {
+      "id": "bare-trip",
+      "opposite": "bare-ok",
+      "expect": {
+        "dropped": [
+          [
+            "line",
+            "no_bare_numbers"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "1 customer has been off the iPad for 3 days.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "lost"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "bare-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "1 customer has been left out since October 23, 2026; the next update comes every 2 hours.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "lost",
+                  "since",
+                  "schedule"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-trip",
+      "opposite": "code-ok",
+      "expect": {
+        "dropped": [
+          [
+            "row",
+            "no_bare_numbers"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "row",
+            "claims": [
+              {
+                "text": "#K0001 Customer A",
+                "about": {
+                  "kind": "customer",
+                  "name": "K0001"
+                },
+                "cites": []
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "code-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "row",
+            "claims": [
+              {
+                "text": "#K0001 Customer A",
+                "about": {
+                  "kind": "customer",
+                  "name": "K0001"
+                },
+                "cites": [
+                  "cust.number"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cause-trip",
+      "opposite": "cause-ok",
+      "expect": {
+        "dropped": [
+          [
+            "note",
+            "cause_requires_fact"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "note",
+            "claims": [
+              {
+                "text": "The latest file turned away whole had no address column, which is why it was turned away whole.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "loads"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "cause-any-fact-trip",
+      "opposite": "cause-ok",
+      "expect": {
+        "dropped": [
+          [
+            "note",
+            "cause_requires_fact"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "note",
+            "claims": [
+              {
+                "text": "The latest file turned away whole had no address column, which is why 3,839 customers stayed.",
+                "about": {
+                  "kind": "customer"
+                },
+                "cites": [
+                  "now",
+                  "whole_line"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "extra_facts": [],
+      "_why": "Kylor 2026-11-04: any fact from any source is not enough. The cause fact is cited but the sentence does not reuse its substance (one shared word, 'column'), so it still fails."
+    },
+    {
+      "id": "cause-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "note",
+            "claims": [
+              {
+                "text": "The latest file turned away whole had no BillToAddress1 column in its header, which is why it was turned away whole.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "whole_line"
+                ]
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-trip",
+      "opposite": "status-ok",
+      "expect": {
+        "dropped": [
+          [
+            "line",
+            "status_words"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "The customers update is healthy again.",
+                "about": {
+                  "kind": "load"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-fixed-trip",
+      "opposite": "status-verb-ok",
+      "expect": {
+        "dropped": [
+          [
+            "line",
+            "status_words"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "The picture name is fixed now.",
+                "about": {
+                  "kind": "item"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-ok",
+      "expect": {},
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "The latest customers update loaded every customer.",
+                "about": {
+                  "kind": "load"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "status-verb-ok",
+      "expect": {},
+      "_why": "PX1's real line (2026-11-04): 'fixed' as an action, not a status claim.",
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "One more can't be fixed by renaming: the item number has a hidden character.",
+                "about": {
+                  "kind": "item"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-trip",
+      "opposite": "tag-ok",
+      "expect": {
+        "dropped": [
+          [
+            "headline",
+            "status_words"
+          ]
+        ],
+        "failed": true
+      },
+      "card": {
+        "audience": "client",
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "headline",
+            "required": true,
+            "claims": [
+              {
+                "text": "[Done] Customer A is back on your reps' iPads.",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "tag-ok",
+      "expect": {},
+      "card": {
+        "audience": "client",
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "headline",
+            "required": true,
+            "claims": [
+              {
+                "text": "[All good] Every customer you sent is on your reps' iPads.",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "banned-trip",
+      "opposite": "banned-ok",
+      "expect": {
+        "dropped": [
+          [
+            "line",
+            "banned_claims"
+          ]
+        ]
+      },
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "Customer A is missing in your account.",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "banned-ok",
+      "expect": {},
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "line",
+            "claims": [
+              {
+                "text": "Customer A isn't on your reps' iPads.",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "required-drop-fails",
+      "opposite": "optional-drop-keeps",
+      "expect": {
+        "dropped": [
+          [
+            "checked",
+            "no_bare_numbers"
+          ]
+        ],
+        "failed": true
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "checked",
+            "required": true,
+            "claims": [
+              {
+                "text": "What we checked: 252 of 260 loads.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "accepted"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "_why": "Kylor 2026-11-04: dropping any part check.yml marks required fails the card, not only the headline."
+    },
+    {
+      "id": "optional-drop-keeps",
+      "expect": {
+        "dropped": [
+          [
+            "tail",
+            "no_bare_numbers"
+          ]
+        ]
+      },
+      "card": {
+        "as_of": "2026-10-26T12:40",
+        "parts": [
+          {
+            "name": "checked",
+            "required": true,
+            "claims": [
+              {
+                "text": "What we checked: 252 accepted loads.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "accepted"
+                ]
+              }
+            ]
+          },
+          {
+            "name": "tail",
+            "claims": [
+              {
+                "text": "About 4 more are due.",
+                "about": {
+                  "kind": "load"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "_why": "An optional part is dropped and counted; the card still stands. This case is the opposite of required-drop-fails, so its own drop needs no further opposite.",
+      "opposite": "required-drop-fails"
+    }
+  ]
+}
