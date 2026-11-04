@@ -1,4 +1,4 @@
-# Grading rubric: how Kylor and Kyla grade a card
+# Grading rubric: how Kylor and the support lead grade a card
 
 Five questions, printed under every card on each private page (`common.rubric_html()`) and recorded with every run
 (`common.run_record()`, field `rubric`, scores empty until a person fills them). The questions are data:
@@ -17,6 +17,6 @@ its commercial rubric apart from its hard gates the same way (agent-factory `ski
 | 4 | Would you send it as it is? | send / send with changes / don't send |
 | 5 | What would you change? | free text |
 
-**What a score changes.** A "no" or "don't send" from Kylor or Kyla becomes a trip case in the golden set (HC-DO-01
+**What a score changes.** A "no" or "don't send" from Kylor or the support lead becomes a trip case in the golden set (HC-DO-01
 obligation 4: a failure becomes a case). Anything named under 3 is checked against the read before the card changes.
 No wording round starts from a score alone (NEXT_SESSION_PROMPT guardrail 2): it needs the named change in 5.

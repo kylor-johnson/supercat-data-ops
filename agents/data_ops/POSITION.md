@@ -71,9 +71,9 @@ Felix's milestones, scorecard and model choice.
 - **Freeze dates** (L10 notes, Nov 2): platform soft freeze Fri Nov 6; Felix hard freeze and platform hard close Fri
   Nov 13. Guide v14 says feature cutoff Fri Nov 20; the two sources disagree, so check before relying on either.
   Public opt-in opens Dec 1.
-- Brent is the critical path for Felix (the guide flags it as a risk).
+- The integration engineer is the critical path for Felix (the guide flags it as a risk).
 
-**So:** until Dec 1, an ask to Brent or engineering from this agent (scheduled ERP diagnostics, a NetSuite
+**So:** until Dec 1, an ask to engineering from this agent (scheduled ERP diagnostics, a NetSuite
 verification owner, typed reads, a service identity) goes through Kylor and should be clearly non-blocking for Felix.
 Our work stays read-only and self-contained.
 

@@ -309,7 +309,7 @@ From brief §4d. Layers, not Felix's rungs.
   (`OVERVIEW.md:54-56`). The brief gives fixed sentences only (§4b).
 - **Q15.** Where does the scheduled job run, and with what credential? Access
   items: a read-only database credential and a deploy path. Brief §8, D10.
-  Felix's M0 record gives Kevin Felix's technical path
+  Felix's M0 record gives the acting CTO Felix's technical path
   (`plan/M0_DECISION_SESSION_DRAFT.md:17-18`); nothing there covers this agent.
 - **Q16.** Should alert A3 cover web orders through the mobile site flag as
   well as the device setting? Brief §8, D13.

@@ -39,6 +39,6 @@ Target: `SuperCatSolutionsLLC/agent-factory`, `agents/data_ops/` (beside `agents
 2. Regenerate the release record and check every pin (`releases/data-ops-v0.notes.md`).
 3. Name scan over the whole folder.
 4. Open a PR on agent-factory adding `agents/data_ops/` as one commit, with the test output in the PR
-   body. Kevin gives feedback on placement and ADR 006 fit (it covers conversational agents; this one
+   body. The acting CTO gives feedback on placement and ADR 006 fit (it covers conversational agents; this one
    is scheduled).
 5. After it merges, this repo becomes an archive: leave a README pointing to the factory path.

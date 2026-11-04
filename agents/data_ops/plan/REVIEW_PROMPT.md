@@ -26,7 +26,7 @@ verdict and paste your reply back to the worker.
 3. **Every claim holds up.** For the 3 to 5 claims the card or page leans on, find the read, code or doc behind each.
    Re-derive at least one number from the raw read in `~/scratch/dataops/private/raw/`. Watch for counts taken from
    capped text (`left(data, N)`), partial reads (a LIMIT hit), and "all good" never cross-checked against the CEO pages.
-4. **Signal and false alarms.** The trigger is real (from a read, or Kylor's or Kyla's words), and a normal org stays
+4. **Signal and false alarms.** The trigger is real (from a read, or Kylor's or the support lead's words), and a normal org stays
    silent. There is at least one real counterexample.
 5. **Tests mean something.** Both suites pass (`python3 -I agents/data_ops/rules/run_rules.py`, and the factory runner
    on `evals/golden_set.json`). Each trip fails only on the assertion it is named for: check two by hand.

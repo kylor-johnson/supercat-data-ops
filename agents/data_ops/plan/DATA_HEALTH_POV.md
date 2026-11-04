@@ -58,7 +58,7 @@ engineering, and the fleet view: the same failure at many orgs at once is a plat
 | F33 #15530 | active/inactive sync with the marketplace partner breaks order import in their ERP (Research) | not read; may be invisible from our side | one read to see whether it is visible |
 | F21 | customers import replaces all customers, run by hand; "flag missing customers" open (Confluence runbook) | customer counts per load | wire the wipe guard; ERP comparison waits on the access decision |
 | F23 #15275 | ~13,000 mis-tagged items, 4,600 stale new-flags (Support, CS Assist) | catalog QA (W06), not built | later |
-| F20, F17 | pictures | built 2026-11-03 | Kyla's read pending |
+| F20, F17 | pictures | built 2026-11-03 | The support lead's read pending |
 
 ## "Direct ERP connection"
 
@@ -105,7 +105,7 @@ the order of work above by the checks each shared gap holds back. **The order it
 |---|---|---|
 | May the agent read the ERP side? | Not directly. Engineering runs its read-only diagnostics on a schedule and stores the counts; the agent reads counts, never credentials | without it, "landed correctly" and "still true" stay invisible |
 | Client alert channel | daily email digest first, Admin page later | the research board's stated gate |
-| Who verifies F22's NetSuite export in production | Brent, with the agent's "marked sent" watch daily | nobody owns it (PE Reality) |
+| Who verifies F22's NetSuite export in production | The integration engineer, with the agent's "marked sent" watch daily | nobody owns it (PE Reality) |
 
 ## Drift in the 2026-11-03 session, and the guardrails
 

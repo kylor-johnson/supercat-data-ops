@@ -79,9 +79,9 @@ Reads for this check (12): HelpScout #15469/#15492; F15 inventory per trade name
 13, and loads Sep 20 to Nov 3 server-side; F52 and F33 collections and loads; three schema lookups.
 
 **Done this session (2026-11-03):**
-- Client cards in the wireframe layout (card3) for unsaved orders and push failed. Kylor: "looks good". Kyla's read
+- Client cards in the wireframe layout (card3) for unsaved orders and push failed. Kylor: "looks good". The support lead's read
   of `reports/three_client_cards_2026-11-03.html` is still pending.
-- Pictures (BC-DO-05, PX1 v0.1). Kylor: "a solid pass". Kyla's read of `reports/pictures_cards_2026-11-03.html` is
+- Pictures (BC-DO-05, PX1 v0.1). Kylor: "a solid pass". The support lead's read of `reports/pictures_cards_2026-11-03.html` is
   pending.
 - Two reads for the POV:
   - F22: all 31 orders since Oct 12 marked sent; the 24 held on Oct 22 went out later.
@@ -123,13 +123,13 @@ private `reports/card_v3_wireframe_sca.html` (headline + one line; one question 
 myself / not all"; details under a toggle). **Not built into the templates yet**; wait for Kylor's read of it.
 
 **Kylor's call, later 2026-11-03 (binding): no new check until he has read the three-card page; tell him before more
-than 5 reads; no tests or version bumps unless from his or Kyla's flags or a real read; updates of 5 lines or fewer.**
+than 5 reads; no tests or version bumps unless from his or the support lead's flags or a real read; updates of 5 lines or fewer.**
 Done for it: client cards (unsaved orders, push failed) use the wireframe layout (`common.card3()`: headline, one line,
 one question answered "Do it for me" / "I'll do it myself", the rest under Details); support-only cards unchanged;
 push-failed client wording "Nobody was notified about these" / "Only N of these sent you an alert" (email mechanics in
 the support note only); "in your account" gone from client cards; the constructed skips-quotes case replaced by a real
 read (F30: 51 Quotes and 9 HFC never sent by its setting, none held). Page: private
-`reports/three_client_cards_2026-11-03.html` (F29, F44, F48 with support notes). **Waiting on Kylor's (and Kyla's) read.**
+`reports/three_client_cards_2026-11-03.html` (F29, F44, F48 with support notes). **Waiting on Kylor's (and the support lead's) read.**
 
 **Card v2** (`plan/history/CARD_V2.md`, `evals/RESULT_v0.15.md`): rep, customer, order number and type; "we received these and
 didn't save them" (SuperCat owns it); What we need from you (one yes/no question per order), What you can do now, What
@@ -170,7 +170,7 @@ is a test of the output; F31's five of 13 Aug stay flagged; the rep name stays i
 and client-facing lists are not started. End state of flag-and-fix: `plan/history/NORTH_STAR_v2.md`.
 
 **Next, in order:**
-1. Kylor's read of the v2 page; anything wrong becomes a case before the rule changes. Kyla's answers on the F29 page
+1. Kylor's read of the v2 page; anything wrong becomes a case before the rule changes. The support lead's answers on the F29 page
    become cases when they arrive.
 2. (Moved down: BC-DO-07 is support only now, so its NOT CHECKED case is low value.)
 3. **Connector health, started (`plan/history/CONNECTOR_HEALTH.md`).** Code: a connector's only trace in Postgres is the
@@ -186,7 +186,7 @@ and client-facing lists are not started. End state of flag-and-fix: `plan/histor
    once writes are decided, a customer surface when a design partner is chosen. Move A1 to RV1 to card v2 when each is
    next touched. Candidate theme: Bill-To/Ship-To/territory attribution (not placed by Kylor).
 
-**Open with Kylor or others (nothing blocks):** Kylor's read of the v2 page; Kyla's review of the F29 page; engineering
+**Open with Kylor or others (nothing blocks):** Kylor's read of the v2 page; the support lead's review of the F29 page; engineering
 questions parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask).
 
 **Tools:** Postgres read-only MCP `supercat-postgres-vpn` (needs the VPN; rejects `%` and some `||`/LIKE shapes: use
@@ -376,7 +376,7 @@ questions parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask).
   "this makes no sense to me; if I was an admin I would be so confused; I thought this was meant to provide a
   solve, not just show the issue." He is right: the OT6 sentence reads like an audit log ("received and never
   stored", "repeat send with the same total", "sent copy", "evaluated 116 of 116") and the fix is a bare pointer.
-  A hand-written rewrite is in the private folder (`reports/sca_output_for_kyla.html`, opened for Kyla to review):
+  A hand-written rewrite is in the private folder (`reports/sca_output_for_kyla.html`, opened for the support lead to review):
   a status tag; a plain headline; what happened in two sentences; **how to fix, as numbered steps** (Verified in
   code: Admin Console → Orders → Order Recovery, admins only; tick, "Restore as" order type, "Restore selected";
   `SharedOrderDrafts::PromoteToOrder`); the order list with dollar totals; "everything else is fine"; and the count
@@ -385,13 +385,13 @@ questions parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask).
 - **2026-11-03, admin cards built** (golden set v0.14 PASS 94/94, rules 23/23; `RESULT_v0.14.md`). OT6 v0.4, OT7
   v0.2, OT1-L4 v0.2 answer with a card: status + plain headline, what happened, **how to fix it as steps**, the
   orders (date, items, total), everything else, "What we checked: N of M". Kylor: "this output is fantastic"; he
-  is sharing the F29 review page with Kyla for feedback (private `reports/sca_output_for_kyla.html`). Her
+  is sharing the F29 review page with the support lead for feedback (private `reports/sca_output_for_kyla.html`). Her
   answers become cases. Live records and the private report regenerated as cards.
 - **Kylor's end state for flag-and-fix (2026-11-03)**, written into `plan/history/NORTH_STAR_v2.md`: spot it first; send the client
   a note (email or HelpScout) proposing the fix and asking to confirm; fix on their reply and verify; an
   outstanding list and a done list (audit trail) the client can see; full autonomy only after it is tested and
   hardened to the limit. Not now; build toward it.
-- **Next, in order:** (1) BC-DO-07 NOT CHECKED case (no logins). (2) Kyla's feedback as cases when it comes.
+- **Next, in order:** (1) BC-DO-07 NOT CHECKED case (no logins). (2) the support lead's feedback as cases when it comes.
   (3) **A fresh session for connector health (BC-DO-09)**, cases first, one per connector family. Leave as is
   (Kylor): sca's 13 Aug five stay flagged; git history keeps the rep name; nothing is fixed on live orgs; the old
   A1 to RV1 sentences move to cards later, when those checks are next touched.
