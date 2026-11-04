@@ -32,6 +32,7 @@ How it works:
 | 9 | Names and ids (fix 9) | BC-DO-10, DO-11 and folder DO-10 mean three things; rename the questions file named for a person | Worker | S | Nothing |
 | 10 | Vague fact names (fix 15) | Rename the customers check's one-word facts to subject-and-metric names | Worker | S | Nothing |
 | 11 | Each feed's own rhythm (fix 4) | The feed-stopped check knows only daily feeds; read each feed's rhythm from the health record | Worker | M | One read, needs Kylor's yes (F28 customers and warnings) |
+| 13 | Fixed server limits as facts (proposed by the importer-docs worker) | A fact type for constants proved in server code (e.g. the 1,000-error limit), so a note can cite the number instead of saying "more than a thousand" | Orchestrator (`facts.py`) | S | Fix 1 merged |
 | 12 | One org per read, in code (charter bar 4; added by the orchestrator, not on the audit's list) | Every live read is bound to one org by the harness, not by habit; a read without an org binding refuses to run | Orchestrator (harness), worker for the checks | S to M | Fix 2 (it touches the ledger read) |
 
 ## Waiting on Kylor or engineering (tracked, not dropped)

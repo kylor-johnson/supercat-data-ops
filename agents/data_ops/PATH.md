@@ -30,6 +30,10 @@ say. Kylor, 2026-11-04: "this can't keep happening", meaning sessions working on
 
 ## 2. How: Felix's method, which took months to learn
 
+**Felix is the foundation, not a template:** the same way of building, for a wildly different purpose. Take the method
+whole, write our own content, and say where the method flexes. Model parts are "not yet", not "skip": diagnosing and
+mapping (next and later) need a model. Reuse Felix's harness pieces where they exist rather than rebuild them.
+
 Source: the Felix skills doc and the Felix v1 execution doc (private copies in `~/scratch/dataops/review/felix/`);
 Felix's runtime on supercat_server `felix/local`. What we take is in `plan/FELIX_PARTS_MAP.md`.
 
@@ -53,7 +57,7 @@ Felix's runtime on supercat_server `felix/local`. What we take is in `plan/FELIX
 |---|---|---|
 | 0 | Foundation: the harness (typed facts, claim check, ledger, check files, release record); then the audit and charter | Done (`91eba8b`, `e712d49`) |
 | 0a | Importer reference corrected (fix queue row 1), because every skill cites it | In flight (`do/importer-docs`) |
-| 1 | **Skills doc:** the job matrix for the people around imports (client admin, client data-ops person or integrator, SuperCat support, onboarding); each job as a skill in the five parts, tied to its wedge and board case; the harness backlog ranked by how many skills each gap blocks, which becomes the build order | **NOW**: task note `plan/tasks/SKILLS_DOC.md`, running alongside 0a |
+| 1 | **Skills doc:** the job matrix for the whole data pipe and its commercial future (ERP connections, ingestion and mapping, every import event, change propagation, catalog QA, orders landing; client admin, client data-ops person or integrator, SuperCat support, onboarding, engineering), stage-tagged; each job as a skill in the five parts, tied to its wedge and board case; the harness backlog ranked by how many skills each gap blocks, which becomes the build order | **NOW**: task note `plan/tasks/SKILLS_DOC.md`, running alongside 0a |
 | 2 | **Measure:** build the board's five-case golden set, plus our cases; score today's agent: caught, missed, or not visible from our side | Next |
 | 3 | **Make it good:** `plan/FIX_QUEUE.md`, re-ordered under the step 1 backlog; one change at a time against the baseline | After 2 |
 | 4 | **Decide:** the charter's seven-condition bar as launch checks; the board's monitor-screen and alert-channel spec; the Rails read contracts and schedule handed to engineering | After 3 |
