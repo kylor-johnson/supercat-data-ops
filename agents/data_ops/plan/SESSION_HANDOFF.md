@@ -9,6 +9,19 @@ not travel; what matters from them is copied here.
 **Start the next session with `plan/NEXT_SESSION_PROMPT.md`.** The plan is `plan/DATA_HEALTH_POV.md`: this agent is
 the Data Health Monitor.
 
+**Next (Kylor, 2026-11-04: "yes go"): the foundation session, no new check.** The task note in
+`NEXT_SESSION_PROMPT.md` lists ten items:
+- branch per session;
+- `CHARTER.md` and `IMPORT_BEHAVIOR.md`;
+- typed facts (Felix's `Fact` fields) and a claim check;
+- one shared import-log read for the six checks that each read it today;
+- one folder and `check.yml` per check;
+- CR1 moved onto all of it, with its three slips fixed;
+- records and a grading rubric.
+
+Felix moved to supercat_server `felix/local`; `spike/ecat-web` is stale. Products (the wipe guard's next step) waits
+until the foundation is stamped. CR1 v0.2 is still at Stop 2, waiting on Kylor's read.
+
 **Built 2026-11-03 (later): BC-DO-11, CR1 v0.2, customers the client sent that did not load** (`evals/RESULT_v0.24.md`, v0.2 cards `evals/RESULT_v0.25.md`).
 **At Stop 2: waiting on Kylor's read** of private `reports/customers_refused_2026-11-03.html` (and a reviewer, if he
 asks for one). Tests: golden set v0.25 PASS 190/190 (60 pass, 130 trip); rule output PASS 49/49.
