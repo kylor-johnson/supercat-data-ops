@@ -101,11 +101,15 @@ the differences marked. Write 5 lines for Kylor. **Nothing else starts until he 
    - F51's products load refused whole on Nov 4 (reviewer, ledger read);
    - vague fact names ("now", "case", "value", "n");
    - moving the nine untyped checks onto typed facts, sized per check.
-4. **Sources to verify the north star** (not read at Stop 1, by Kylor's call; one line each in the audit page):
-   - supercat_server: the new NetSuite exporter engineering built for F22;
-   - Fathom: F22's integration calls of Oct 29 and Oct 30;
-   - F14: how its third-party integrator delivers files today;
-   - supercat_server and the CronJob runbook: the ERP pulls SuperCat runs for F21, F32, F55 and F56;
+4. **Sources to verify the north star.** Read at Stop 1 (2026-11-04, Kylor's ask): the Fathom summaries for F22's
+   integration calls (Sep 22 to Oct 30), F14's integrator call (Oct 15), F32's go-live (Oct 13), F21's check-in
+   (Sep 21) and F56's data check-in (Sep 18), and the HelpScout tickets for those orgs since Aug 1. Still to read:
+   - supercat_server: the NetSuite exporter engineering built for F22 (what it reads, maps and pushes; how a failure
+     shows);
+   - Fathom transcripts, not only summaries, for F22's calls of Oct 22, 26, 29 and 30;
+   - supercat_server and the CronJob runbook: the ERP pulls SuperCat runs for F21, F32, F55 and F56 (F55 has no call or
+     ticket under its shortname yet);
+   - F21: whether the daily inventory email in the support inbox is part of the feed (marked spam since Oct 30);
    - import history: which clients send files from pipelines they built and maintain themselves.
 5. **Loose ends:**
    - Kyla's pending reads (three-card and pictures pages);
