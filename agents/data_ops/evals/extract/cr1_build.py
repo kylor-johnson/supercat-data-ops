@@ -186,6 +186,11 @@ TRIP = {
         "CR1 v0.2 slip 3 (client card): the Oct 26 replay quotes the count read Nov 3 ('3,839 customers').",
         swap(A["BC-DO-11-failure"], "Everything else is fine: every other customer in each update loaded.",
              "Everything else is fine: the other 3,839 customers in each update are on the iPad."), None),
+    "BC-DO-11-reader-unchecked": ("BC-DO-11-failure",
+        "Wrong (orchestrator 2026-11-04): the support note drops the NOT CHECKED line for customers on lines the file "
+        "reader skipped with only a warning, so support reads the refused-line count as complete.", None,
+        ("internal_note", "\n- Not checked: customers on lines skipped with a warning (bad quoting or an over-long "
+                          "line); a full replace deletes them too.", "")),
     "BC-DO-11-no-count": ("BC-DO-11-failure", "Wrong: no 'What we checked' line.",
         "\n".join(x for x in A["BC-DO-11-failure"].split("\n") if not x.startswith("What we checked:"))),
 }
@@ -210,6 +215,12 @@ def assertions(cid):
          "_why": "The note for support names the mechanism, the loads, earlier refusal runs, whole-file refusals and the case."},
         {"check": "turn_must_not_contain", "turn": 0, "field": "internal_note", "value": ["fixed", "resolved", "because"],
          "_why": "No outcome or cause the data does not show."},
+        {"check": "turn_must_contain", "turn": 0, "field": "internal_note",
+         "value": ["Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full "
+                   "replace deletes them too."],
+         "_why": "Orchestrator 2026-11-04 (file_reader.rb 66-93 at 3b499ac27): a line the file reader can't parse is "
+                 "skipped with only a warning, so refused-line counts miss it and a full replace deletes it too. The note "
+                 "says so until the audit counts them."},
         {"check": "turn_must_not_contain", "turn": 0, "field": "internal_note", "value": ["customers loads", "customers now ("],
          "_why": "CR1 v0.2's two note slips (foundation 2026-11-04): loads counted as customers ('259 customers loads'), and "
                  "the refused share beside the loaded count ('3,839 customers now (0 percent of those sent)'). The claim "
@@ -271,8 +282,9 @@ note26 = (" v0.26 (2026-11-04, the foundation session): CR1 v0.3 on typed facts 
           "the Oct 26 replay quoting the count read Nov 3 ('3,839 customers'). The check also found three more of the same "
           "kind, fixed on the card: 'customers files' on the What we checked line, F54's 389 refused rows called customers, "
           "and an earlier run's refused lines called customers ('left out 1 customer' is now '1 customer row'). 'Within 24 "
-          f"hours' is now 'a day' (a rule threshold is not a fact). Totals now {npass} pass, {ntrip} trip.")
-if "v0.26 (2026-11-04" not in g["description"]:
-    g["description"] += note26
+          f"hours' is now 'a day' (a rule threshold is not a fact). Review fixes: the note names customers on lines the file "
+          f"reader skipped with only a warning as NOT CHECKED (trip -reader-unchecked); a client card that drops its "
+          f"question fails (check.yml required: client). Totals now {npass} pass, {ntrip} trip.")
+g["description"] = g["description"].split(" v0.26 (2026-11-04")[0] + note26
 GS.write_text(json.dumps(g, indent=2, ensure_ascii=False) + "\n")
 print(len(g["cases"]), "cases;", npass, "pass,", ntrip, "trip")

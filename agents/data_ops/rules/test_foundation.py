@@ -58,8 +58,14 @@ def registry_from(rows: list[dict]) -> Registry:
 def card_from(c: dict):
     import claim_check as checker
 
+    req = None
+    if c.get("required_from"):  # {"check": id, "reader": client|support}: required parts come from that check.yml
+        import checks
+
+        rf = c["required_from"]
+        req = checks.required_parts(checks.load(checks.CHECKS / rf["check"] / "check.yml"), rf["reader"])
     parts = [checker.Part(p["name"], [checker.Claim(x["text"], x.get("about", {}), x.get("cites", [])) for x in p["claims"]],
-                     p.get("required", False)) for p in c["parts"]]
+                     (p["name"] in req) if req is not None else p.get("required", False)) for p in c["parts"]]
     return checker.Card(c.get("check", "TEST"), c.get("audience", "internal"), c["as_of"], parts, c.get("typed", True))
 
 

@@ -427,6 +427,7 @@
     "s_clean_unread": "The last {upd} ({last_ok_day}) left no customer out.",
     "s_all_whole_unread": "None of them changed the customer list.",
     "share_part": ", {share_words} of those sent",
-    "note_now_inferred": "{now} customers at this as-of (Inferred from the import code, not read)."
+    "note_now_inferred": "{now} customers at this as-of (Inferred from the import code, not read).",
+    "note_not_checked_reader": "Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
   }
 }

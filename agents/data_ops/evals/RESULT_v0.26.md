@@ -1,7 +1,7 @@
 # Data ops golden set: result v0.26
 
-**Date:** 2026-11-04 (the foundation session, branch `do/foundation`). **Results:** `PASS (193/193)` (60 pass, 133
-trip); rule output `PASS (49/49)`; foundation tests PASS (facts, 41 claim cases, ledger, check.yml). v0.25 kept in
+**Date:** 2026-11-04 (the foundation session, branch `do/foundation`). **Results:** `PASS (194/194)` (60 pass, 134
+trip); rule output `PASS (49/49)`; foundation tests PASS (facts, 43 claim cases, ledger, check.yml). v0.25 kept in
 `history/`.
 
 ## What changed
@@ -50,3 +50,16 @@ and now matches status forms only ("is fixed", "fixed now"), with that line kept
   need `typed_facts_and_claim_check`).
 - A customer name with a digit in it would drop its row on a live run (names are facts with metric `name`, which
   `no_bare_numbers` doesn't excuse; only `code` is). None in today's fixtures.
+
+## Review fixes (orchestrator, Stop 2)
+
+1. `IMPORT_BEHAVIOR.md` said "Only `:error` skips a row" beside a bullet saying bad quoting skips a row with a warning.
+   At `3b499ac27` (`app/models/file_reader.rb` 66-93) both hold for different paths: a row the model rejects is skipped
+   with `:error`; a line the file reader can't parse is skipped with only a `:warning`. Reworded. CR1's support note now
+   says NOT CHECKED: "customers on lines skipped with a warning (bad quoting or an over-long line); a full replace
+   deletes them too", asserted on every CR1 pass case, with the trip `BC-DO-11-reader-unchecked`. Counting them is an
+   audit item in the handoff.
+2. `checks/BC-DO-11/check.yml`: the question is `required: client`. `rules/checks.py` reads `required` as true, false or
+   a reader, and CR1 passes the card's reader. Claim cases `question-client-trip` (a client card that drops its question
+   fails) and `question-support-ok` (the same drop on a support-only card is counted and the card stands).
+

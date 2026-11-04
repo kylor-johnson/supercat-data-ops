@@ -3074,6 +3074,158 @@
           }
         ]
       }
+    },
+    {
+      "id": "question-client-trip",
+      "opposite": "question-support-ok",
+      "expect": {
+        "dropped": [
+          [
+            "question",
+            "no_bare_numbers"
+          ]
+        ],
+        "failed": true
+      },
+      "extra_facts": [
+        {
+          "id": "loads_total",
+          "value": 259,
+          "subject_kind": "load",
+          "subject_name": "F0",
+          "metric": "total",
+          "scope": "all",
+          "period": {
+            "as_of": "2026-10-26T12:40"
+          },
+          "source": "import_log"
+        }
+      ],
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-10-26T12:40",
+        "required_from": {
+          "check": "BC-DO-11",
+          "reader": "client"
+        },
+        "parts": [
+          {
+            "name": "headline",
+            "claims": [
+              {
+                "text": "[Needs action] Customer A isn't on your reps' iPads.",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          },
+          {
+            "name": "question",
+            "claims": [
+              {
+                "text": "Can your team change this in 3 days?",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          },
+          {
+            "name": "checked",
+            "claims": [
+              {
+                "text": "What we checked: 252 of 259 customer updates.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "accepted",
+                  "loads_total"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "_why": "Orchestrator 2026-11-04: on a card that goes to the client the question is required (check.yml required: client), so dropping it fails the card."
+    },
+    {
+      "id": "question-support-ok",
+      "opposite": "question-client-trip",
+      "expect": {
+        "dropped": [
+          [
+            "question",
+            "no_bare_numbers"
+          ]
+        ],
+        "failed": false
+      },
+      "extra_facts": [
+        {
+          "id": "loads_total",
+          "value": 259,
+          "subject_kind": "load",
+          "subject_name": "F0",
+          "metric": "total",
+          "scope": "all",
+          "period": {
+            "as_of": "2026-10-26T12:40"
+          },
+          "source": "import_log"
+        }
+      ],
+      "card": {
+        "check": "BC-DO-11",
+        "audience": "client",
+        "as_of": "2026-10-26T12:40",
+        "required_from": {
+          "check": "BC-DO-11",
+          "reader": "support"
+        },
+        "parts": [
+          {
+            "name": "headline",
+            "claims": [
+              {
+                "text": "[Needs action] Customer A isn't on your reps' iPads.",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          },
+          {
+            "name": "question",
+            "claims": [
+              {
+                "text": "Can your team change this in 3 days?",
+                "about": {
+                  "kind": "customer"
+                }
+              }
+            ]
+          },
+          {
+            "name": "checked",
+            "claims": [
+              {
+                "text": "What we checked: 252 of 259 customer updates.",
+                "about": {
+                  "kind": "load"
+                },
+                "cites": [
+                  "accepted",
+                  "loads_total"
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "_why": "The same drop on a support-only card: the question is optional there, so the part is dropped and counted and the card stands."
     }
   ]
 }

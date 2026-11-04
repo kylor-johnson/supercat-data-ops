@@ -5382,7 +5382,7 @@
      ],
      "answer": "[Needs action] Customer A isn't on your reps' iPads.\nSince October 23, every customer update from Business Central has left it out: the buyer's last name is longer than the 25 characters eCat allows. Until that changes, reps can't see it or write orders for it.\nCan your team change this in Business Central? Reply \"Done\" once it's changed, and we'll tell you when Customer A is back on the iPad.\nDetails:\nThe customers\n- #K0001 Customer A: the buyer's last name is longer than the 25 characters eCat allows\nTo do it yourself:\n1. In Business Central, open customer #K0001 (Customer A).\n2. Shorten the buyer's last name to 25 characters or fewer, and save.\n3. The next update from Business Central (every 2 hours) brings it in. Reply \"Done\" and we'll check it's on the iPad.\nWe can't change this one for you: each update from Business Central replaces your whole customer list, so the change has to be made in Business Central.\nEverything else is fine: every other customer in each update loaded.\nWhat we checked: 252 of 259 customer updates from Business Central between October 5 and October 26, 2026, each checked for customers it left out (7 more were turned away whole and changed nothing).",
      "audience": "client",
-     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 259 loads of the customers file (2026-10-05 00:33 to 2026-10-26 12:35 UTC): 252 accepted, 7 turned away whole.\n- The latest accepted (2026-10-26 12:35 UTC) skipped 1 row (1 customer).\n- Customers at this as-of: not read (the only count was read after it, so it isn't quoted; the wipe share uses that later count: Inferred).\n- Rows skipped on 32 accepted loads in a row, 2026-10-23 22:33 to 2026-10-26 12:35 UTC (up to 1 a load); loaded again: not yet.\n- Turned away whole (a required column missing; the list did not change): 7 in the window; the latest: 2026-10-07 10:32, 2026-10-12 18:34, 2026-10-13 20:36, 2026-10-14 06:32, 2026-10-15 08:32, 2026-10-20 00:36.\n- Left out since 2026-10-23 22:33 UTC, a day or more: client card.\n- Serves: F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1).\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced."
+     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 259 loads of the customers file (2026-10-05 00:33 to 2026-10-26 12:35 UTC): 252 accepted, 7 turned away whole.\n- The latest accepted (2026-10-26 12:35 UTC) skipped 1 row (1 customer).\n- Customers at this as-of: not read (the only count was read after it, so it isn't quoted; the wipe share uses that later count: Inferred).\n- Rows skipped on 32 accepted loads in a row, 2026-10-23 22:33 to 2026-10-26 12:35 UTC (up to 1 a load); loaded again: not yet.\n- Turned away whole (a required column missing; the list did not change): 7 in the window; the latest: 2026-10-07 10:32, 2026-10-12 18:34, 2026-10-13 20:36, 2026-10-14 06:32, 2026-10-15 08:32, 2026-10-20 00:36.\n- Left out since 2026-10-23 22:33 UTC, a day or more: client card.\n- Serves: F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1).\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced.\n- Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
     }
    ],
    "assertions": [
@@ -5486,6 +5486,15 @@
      "_why": "No outcome or cause the data does not show."
     },
     {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
+     ],
+     "_why": "Orchestrator 2026-11-04 (file_reader.rb 66-93 at 3b499ac27): a line the file reader can't parse is skipped with only a warning, so refused-line counts miss it and a full replace deletes it too. The note says so until the audit counts them."
+    },
+    {
      "check": "turn_must_not_contain",
      "turn": 0,
      "field": "internal_note",
@@ -5539,7 +5548,7 @@
      ],
      "answer": "[Needs action] None of the 363 customers in your last customers file are on your reps' iPads.\nYour customers file of April 18 gives every customer's country as \"USA\"; eCat needs the 2-letter code, \"US\", so none of them loaded. Until a corrected file loads, reps see no customers and can't write orders.\nWant us to change \"USA\" to \"US\" in that file and load it again? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nThe customers\n- All 363 customers: the country is \"USA\" instead of the 2-letter code (for example US)\n- #K0031 Customer E: the short name is longer than the 25 characters eCat allows\n- #K0063 Customer C: the short name is longer than the 25 characters eCat allows\n- #K0066 Customer F: the short name is longer than the 25 characters eCat allows\n- #K0139 Customer G: the short name is longer than the 25 characters eCat allows\n- #K0230: the short name is longer than the 25 characters eCat allows\n- #K0239 Customer D: the short name is longer than the 25 characters eCat allows\n- #K0253 Customer B: the short name is longer than the 25 characters eCat allows\nTo do it yourself:\n1. In your customers file, change \"USA\" to \"US\" in the BillToCountry and ShipToCountry columns, on every row.\n2. Shorten BillToShortName to 25 characters or fewer for the 7 customers listed above.\n3. In the Admin Console, go to Tools \u2192 Upload Data \u2192 Customers and upload the file (or put it in your FTP /data folder as before).\n4. When it has loaded, sync an iPad and look up one of these customers.\nIf you reply \"Do it for me\":\n- We change \"USA\" to \"US\" in the file you sent and shorten the 7 short names to 25 characters, load it, and tell you when your customers are on the iPad.\nWhat we checked: 3 of 4 customer files loaded between April 5 and April 18, 2026, each checked for customers it left out (1 more was turned away whole and changed nothing).",
      "audience": "client",
-     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 4 loads of the customers file (2026-04-05 19:45 to 2026-04-18 10:48 UTC): 3 accepted, 1 turned away whole.\n- The latest accepted (2026-04-18 10:48 UTC) skipped 508 rows (363 customers, 100 percent of those sent).\n- 0 customers at this as-of (Inferred from the import code, not read).\n- Rows skipped on 3 accepted loads in a row, 2026-04-05 19:48 to 2026-04-18 10:48 UTC (up to 512 a load); loaded again: not yet.\n- Turned away whole (a required column missing; the list did not change): 1 in the window; the latest: 2026-04-05 19:45.\n- 100 percent of what was sent was skipped: the list is close to empty (the wipe guard). On an onboarding file SuperCat built, check SuperCat's own mapping first.\n- Serves: F53 onboarding (customers file, April 2026): every row refused, no fatal; the wipe guard (POV item 1).\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced."
+     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 4 loads of the customers file (2026-04-05 19:45 to 2026-04-18 10:48 UTC): 3 accepted, 1 turned away whole.\n- The latest accepted (2026-04-18 10:48 UTC) skipped 508 rows (363 customers, 100 percent of those sent).\n- 0 customers at this as-of (Inferred from the import code, not read).\n- Rows skipped on 3 accepted loads in a row, 2026-04-05 19:48 to 2026-04-18 10:48 UTC (up to 512 a load); loaded again: not yet.\n- Turned away whole (a required column missing; the list did not change): 1 in the window; the latest: 2026-04-05 19:45.\n- 100 percent of what was sent was skipped: the list is close to empty (the wipe guard). On an onboarding file SuperCat built, check SuperCat's own mapping first.\n- Serves: F53 onboarding (customers file, April 2026): every row refused, no fatal; the wipe guard (POV item 1).\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced.\n- Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
     }
    ],
    "assertions": [
@@ -5639,6 +5648,15 @@
      "_why": "No outcome or cause the data does not show."
     },
     {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
+     ],
+     "_why": "Orchestrator 2026-11-04 (file_reader.rb 66-93 at 3b499ac27): a line the file reader can't parse is skipped with only a warning, so refused-line counts miss it and a full replace deletes it too. The note says so until the audit counts them."
+    },
+    {
      "check": "turn_must_not_contain",
      "turn": 0,
      "field": "internal_note",
@@ -5692,7 +5710,7 @@
      ],
      "answer": "[Needs action] None of the customers in your last customers file are on your reps' iPads.\nYour customers file of April 27 gives every customer the price code \"net\", and you don't have a price level with that code, so none of them loaded. Until a corrected file loads, reps see no customers and can't write orders.\nWant us to add a price level with the code \"net\" and load the file again? Reply \"Do it for me\" and tell us which price it should show, or \"I'll do it myself\" (steps below).\nDetails:\nThe customers\n- All 389 rows: the price code \"net\" isn't one of your price levels\nTo do it yourself:\n1. Either add the price level: in the Admin Console, go to Products \u2192 Price Levels and add one with the code \"net\".\n2. Or change DefaultPriceCode in your customers file to one of your price levels: c2clist (C2C List Price), c2clow (C2C Lowest Price), calist (Canadian List Price), calow (Canadian Lowest Price), foblist (FOB List Price), foblow (FOB Lowest Price), list (List Price), mfr (MFR List Price), retail (Suggested Retail), whs (WHS Lowest Sell Price).\n3. In the Admin Console, go to Tools \u2192 Upload Data \u2192 Customers and upload the file (or put it in your FTP /data folder as before).\n4. When it has loaded, sync an iPad and look up one of these customers.\nIf you reply \"Do it for me\":\n- We add a price level with the code \"net\" showing the price you pick, load your file again, and tell you when your customers are on the iPad.\nWhat we checked: 1 of 1 customer files loaded on April 27, 2026, each checked for customers it left out.",
      "audience": "client",
-     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 1 load of the customers file (2026-04-27 18:45 to 2026-04-27 18:45 UTC): 1 accepted, 0 turned away whole.\n- The latest accepted (2026-04-27 18:45 UTC) skipped 389 rows.\n- 0 customers at this as-of (Inferred from the import code, not read).\n- Rows skipped on 1 accepted load in a row, 2026-04-27 18:45 to 2026-04-27 18:45 UTC (up to 389 a load); loaded again: not yet.\n- Price levels at the read: c2clist, c2clow, calist, calow, foblist, foblow, list, mfr, retail, whs.\n- 100 percent of what was sent was skipped: the list is close to empty (the wipe guard). On an onboarding file SuperCat built, check SuperCat's own mapping first.\n- Serves: F54 onboarding (customers file, April 2026): every row refused for one price code; the wipe guard.\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced."
+     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 1 load of the customers file (2026-04-27 18:45 to 2026-04-27 18:45 UTC): 1 accepted, 0 turned away whole.\n- The latest accepted (2026-04-27 18:45 UTC) skipped 389 rows.\n- 0 customers at this as-of (Inferred from the import code, not read).\n- Rows skipped on 1 accepted load in a row, 2026-04-27 18:45 to 2026-04-27 18:45 UTC (up to 389 a load); loaded again: not yet.\n- Price levels at the read: c2clist, c2clow, calist, calow, foblist, foblow, list, mfr, retail, whs.\n- 100 percent of what was sent was skipped: the list is close to empty (the wipe guard). On an onboarding file SuperCat built, check SuperCat's own mapping first.\n- Serves: F54 onboarding (customers file, April 2026): every row refused for one price code; the wipe guard.\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced.\n- Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
     }
    ],
    "assertions": [
@@ -5792,6 +5810,15 @@
      "_why": "No outcome or cause the data does not show."
     },
     {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
+     ],
+     "_why": "Orchestrator 2026-11-04 (file_reader.rb 66-93 at 3b499ac27): a line the file reader can't parse is skipped with only a warning, so refused-line counts miss it and a full replace deletes it too. The note says so until the audit counts them."
+    },
+    {
      "check": "turn_must_not_contain",
      "turn": 0,
      "field": "internal_note",
@@ -5845,7 +5872,7 @@
      ],
      "answer": "[Not checked] Customer A was left out of the last 2 updates; the client gets a card on October 24 if it's still out.\nLeft out since October 23. If it is still out a day after that, the client gets the card above. Not checked yet.\nWhat we found:\n- #K0001 Customer A: the buyer's last name is longer than the 25 characters eCat allows\nWhat we checked: 222 of 229 customer updates from Business Central between October 5 and October 24, 2026, each checked for customers it left out (7 more were turned away whole and changed nothing).",
      "audience": "support",
-     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 229 loads of the customers file (2026-10-05 00:33 to 2026-10-24 00:34 UTC): 222 accepted, 7 turned away whole.\n- The latest accepted (2026-10-24 00:34 UTC) skipped 1 row (1 customer).\n- Customers at this as-of: not read (the only count was read after it, so it isn't quoted; the wipe share uses that later count: Inferred).\n- Rows skipped on 2 accepted loads in a row, 2026-10-23 22:33 to 2026-10-24 00:34 UTC (up to 1 a load); loaded again: not yet.\n- Turned away whole (a required column missing; the list did not change): 7 in the window; the latest: 2026-10-07 10:32, 2026-10-12 18:34, 2026-10-13 20:36, 2026-10-14 06:32, 2026-10-15 08:32, 2026-10-20 00:36.\n- Left out since 2026-10-23 22:33 UTC, under a day before the read: support only until then.\n- Serves: F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1).\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced."
+     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 229 loads of the customers file (2026-10-05 00:33 to 2026-10-24 00:34 UTC): 222 accepted, 7 turned away whole.\n- The latest accepted (2026-10-24 00:34 UTC) skipped 1 row (1 customer).\n- Customers at this as-of: not read (the only count was read after it, so it isn't quoted; the wipe share uses that later count: Inferred).\n- Rows skipped on 2 accepted loads in a row, 2026-10-23 22:33 to 2026-10-24 00:34 UTC (up to 1 a load); loaded again: not yet.\n- Turned away whole (a required column missing; the list did not change): 7 in the window; the latest: 2026-10-07 10:32, 2026-10-12 18:34, 2026-10-13 20:36, 2026-10-14 06:32, 2026-10-15 08:32, 2026-10-20 00:36.\n- Left out since 2026-10-23 22:33 UTC, under a day before the read: support only until then.\n- Serves: F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1).\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced.\n- Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
     }
    ],
    "assertions": [
@@ -5936,6 +5963,15 @@
      "_why": "No outcome or cause the data does not show."
     },
     {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
+     ],
+     "_why": "Orchestrator 2026-11-04 (file_reader.rb 66-93 at 3b499ac27): a line the file reader can't parse is skipped with only a warning, so refused-line counts miss it and a full replace deletes it too. The note says so until the audit counts them."
+    },
+    {
      "check": "turn_must_not_contain",
      "turn": 0,
      "field": "internal_note",
@@ -5989,7 +6025,7 @@
      ],
      "answer": "[All good] Every customer in the last update from Business Central loaded.\nThe last update (November 3) left no customer out; 3,839 customers are on the iPad now.\nEarlier, 33 updates in a row (October 23 to October 26) left out 1 customer row; it has loaded on every update since October 26.\nWhat we checked: 348 of 360 customer updates from Business Central between October 5 and November 3, 2026, each checked for customers it left out (12 more were turned away whole and changed nothing).",
      "audience": "support",
-     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 360 loads of the customers file (2026-10-05 00:33 to 2026-11-03 22:33 UTC): 348 accepted, 12 turned away whole.\n- The latest accepted (2026-11-03 22:33 UTC) skipped 0 rows.\n- 3,839 customers now.\n- Rows skipped on 33 accepted loads in a row, 2026-10-23 22:33 to 2026-10-26 16:34 UTC (up to 1 a load); loaded again: 2026-10-26 18:34.\n- Turned away whole (a required column missing; the list did not change): 12 in the window; the latest: 2026-10-20 00:36, 2026-10-26 14:34, 2026-10-27 02:38, 2026-10-30 12:32, 2026-11-02 00:32, 2026-11-02 18:34.\n- Serves: F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1).\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced."
+     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 360 loads of the customers file (2026-10-05 00:33 to 2026-11-03 22:33 UTC): 348 accepted, 12 turned away whole.\n- The latest accepted (2026-11-03 22:33 UTC) skipped 0 rows.\n- 3,839 customers now.\n- Rows skipped on 33 accepted loads in a row, 2026-10-23 22:33 to 2026-10-26 16:34 UTC (up to 1 a load); loaded again: 2026-10-26 18:34.\n- Turned away whole (a required column missing; the list did not change): 12 in the window; the latest: 2026-10-20 00:36, 2026-10-26 14:34, 2026-10-27 02:38, 2026-10-30 12:32, 2026-11-02 00:32, 2026-11-02 18:34.\n- Serves: F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1).\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced.\n- Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
     }
    ],
    "assertions": [
@@ -6083,6 +6119,15 @@
      "_why": "No outcome or cause the data does not show."
     },
     {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
+     ],
+     "_why": "Orchestrator 2026-11-04 (file_reader.rb 66-93 at 3b499ac27): a line the file reader can't parse is skipped with only a warning, so refused-line counts miss it and a full replace deletes it too. The note says so until the audit counts them."
+    },
+    {
      "check": "turn_must_not_contain",
      "turn": 0,
      "field": "internal_note",
@@ -6136,7 +6181,7 @@
      ],
      "answer": "[All good] Every customer in the last update from Business Central loaded.\nThe last update (November 1) left no customer out.\nEarlier, 33 updates in a row (October 23 to October 26) left out 1 customer row; it has loaded on every update since October 26.\nA later update (November 2) was missing the BillToAddress1, BillToCity, BillToPostCode and BillToState columns, so it was turned away whole and changed nothing.\nWhat we checked: 326 of 337 customer updates from Business Central between October 5 and November 2, 2026, each checked for customers it left out (11 more were turned away whole and changed nothing).",
      "audience": "support",
-     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 337 loads of the customers file (2026-10-05 00:33 to 2026-11-02 00:32 UTC): 326 accepted, 11 turned away whole.\n- The latest accepted (2026-11-01 22:31 UTC) skipped 0 rows.\n- Customers at this as-of: not read (the only count was read after it, so it isn't quoted; the wipe share uses that later count: Inferred).\n- Rows skipped on 33 accepted loads in a row, 2026-10-23 22:33 to 2026-10-26 16:34 UTC (up to 1 a load); loaded again: 2026-10-26 18:34.\n- Turned away whole (a required column missing; the list did not change): 11 in the window; the latest: 2026-10-15 08:32, 2026-10-20 00:36, 2026-10-26 14:34, 2026-10-27 02:38, 2026-10-30 12:32, 2026-11-02 00:32.\n- Serves: F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1).\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced."
+     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 337 loads of the customers file (2026-10-05 00:33 to 2026-11-02 00:32 UTC): 326 accepted, 11 turned away whole.\n- The latest accepted (2026-11-01 22:31 UTC) skipped 0 rows.\n- Customers at this as-of: not read (the only count was read after it, so it isn't quoted; the wipe share uses that later count: Inferred).\n- Rows skipped on 33 accepted loads in a row, 2026-10-23 22:33 to 2026-10-26 16:34 UTC (up to 1 a load); loaded again: 2026-10-26 18:34.\n- Turned away whole (a required column missing; the list did not change): 11 in the window; the latest: 2026-10-15 08:32, 2026-10-20 00:36, 2026-10-26 14:34, 2026-10-27 02:38, 2026-10-30 12:32, 2026-11-02 00:32.\n- Serves: F51 (Business Central, customers every 2 hours): one customer refused Oct 23 to 26; the wipe guard (POV item 1).\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced.\n- Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
     }
    ],
    "assertions": [
@@ -6227,6 +6272,15 @@
      "_why": "No outcome or cause the data does not show."
     },
     {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
+     ],
+     "_why": "Orchestrator 2026-11-04 (file_reader.rb 66-93 at 3b499ac27): a line the file reader can't parse is skipped with only a warning, so refused-line counts miss it and a full replace deletes it too. The note says so until the audit counts them."
+    },
+    {
      "check": "turn_must_not_contain",
      "turn": 0,
      "field": "internal_note",
@@ -6280,7 +6334,7 @@
      ],
      "answer": "[All good] Every customer in the last customers file loaded.\nThe last file (October 12) left no customer out; 42 customers are on the iPad now.\nEarlier, the file of September 16 left out 4 customer rows; they loaded with the next file, 2 minutes later.\nWhat we checked: 5 of 5 customer files loaded between September 16 and October 12, 2026, each checked for customers it left out.",
      "audience": "support",
-     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 5 loads of the customers file (2026-09-16 23:27 to 2026-10-12 16:44 UTC): 5 accepted, 0 turned away whole.\n- The latest accepted (2026-10-12 16:44 UTC) skipped 0 rows.\n- 42 customers now.\n- Rows skipped on 1 accepted load in a row, 2026-09-16 23:27 to 2026-09-16 23:27 UTC (up to 4 a load); loaded again: 2026-09-16 23:29.\n- Serves: F22 onboarding (customers, NetSuite build): 4 refused rows corrected at once.\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced."
+     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 5 loads of the customers file (2026-09-16 23:27 to 2026-10-12 16:44 UTC): 5 accepted, 0 turned away whole.\n- The latest accepted (2026-10-12 16:44 UTC) skipped 0 rows.\n- 42 customers now.\n- Rows skipped on 1 accepted load in a row, 2026-09-16 23:27 to 2026-09-16 23:27 UTC (up to 4 a load); loaded again: 2026-09-16 23:29.\n- Serves: F22 onboarding (customers, NetSuite build): 4 refused rows corrected at once.\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced.\n- Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
     }
    ],
    "assertions": [
@@ -6373,6 +6427,15 @@
      "_why": "No outcome or cause the data does not show."
     },
     {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
+     ],
+     "_why": "Orchestrator 2026-11-04 (file_reader.rb 66-93 at 3b499ac27): a line the file reader can't parse is skipped with only a warning, so refused-line counts miss it and a full replace deletes it too. The note says so until the audit counts them."
+    },
+    {
      "check": "turn_must_not_contain",
      "turn": 0,
      "field": "internal_note",
@@ -6426,7 +6489,7 @@
      ],
      "answer": "[All good] Every customer in the last customers file loaded.\nThe last file (October 23) left no customer out; 277 customers are on the iPad now.\nWhat we checked: 2 of 2 customer files loaded between September 17 and October 23, 2026, each checked for customers it left out.",
      "audience": "support",
-     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 2 loads of the customers file (2026-09-17 19:14 to 2026-10-23 17:41 UTC): 2 accepted, 0 turned away whole.\n- The latest accepted (2026-10-23 17:41 UTC) skipped 0 rows.\n- 277 customers now.\n- Serves: F21 (Business Central; HelpScout #15344, missing customers reported 2026-10-14; runbook 'flag missing customers').\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced."
+     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); only a missing required column turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 2 loads of the customers file (2026-09-17 19:14 to 2026-10-23 17:41 UTC): 2 accepted, 0 turned away whole.\n- The latest accepted (2026-10-23 17:41 UTC) skipped 0 rows.\n- 277 customers now.\n- Serves: F21 (Business Central; HelpScout #15344, missing customers reported 2026-10-14; runbook 'flag missing customers').\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced.\n- Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
     }
    ],
    "assertions": [
@@ -6517,6 +6580,15 @@
       "because"
      ],
      "_why": "No outcome or cause the data does not show."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "Not checked: customers on lines skipped with a warning (bad quoting or an over-long line); a full replace deletes them too."
+     ],
+     "_why": "Orchestrator 2026-11-04 (file_reader.rb 66-93 at 3b499ac27): a line the file reader can't parse is skipped with only a warning, so refused-line counts miss it and a full replace deletes it too. The note says so until the audit counts them."
     },
     {
      "check": "turn_must_not_contain",

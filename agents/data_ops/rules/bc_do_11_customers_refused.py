@@ -233,20 +233,20 @@ def _claims(xs, kind: str, scope: str | None = None) -> list:
     return [claim_check.Claim(str(x), about, list(getattr(x, "cites", ()))) for x in xs if x]
 
 
-_REQUIRED = None
+_CHECK = None
 
 
-def required_parts() -> set:
-    global _REQUIRED
-    if _REQUIRED is None:
-        c = checks.load(checks.CHECKS / CONTRACT / "check.yml")
-        _REQUIRED = {p["name"] for p in c["card_parts"] if p.get("required")}
-    return _REQUIRED
+def required_parts(reader: str) -> set:
+    """Required parts for this reader ('client' or 'support'), from checks/BC-DO-11/check.yml."""
+    global _CHECK
+    if _CHECK is None:
+        _CHECK = checks.load(checks.CHECKS / CONTRACT / "check.yml")
+    return checks.required_parts(_CHECK, reader)
 
 
-def checked_card(audience: str, as_of: str, parts: list[tuple], reg: Registry):
+def checked_card(audience: str, as_of: str, parts: list[tuple], reg: Registry, reader: str = "support"):
     """Run the claim check over named parts [(name, [claims])]; drop failing parts; fail on a required one."""
-    req = required_parts()
+    req = required_parts(reader)
     card = claim_check.Card(CONTRACT, audience, as_of, [claim_check.Part(n, c, n in req) for n, c in parts if c])
     out = claim_check.check(card, reg)
     if out.failed:
@@ -394,13 +394,14 @@ def evaluate(fx: dict) -> Result:
             b.word("levels", levels)
             parts.append(("price_levels", _claims([F("note_price_levels")], "customer")))
         parts += [(f"extra{i}", _claims([x], "customer")) for i, x in enumerate(extra, 1)]
-        parts += [("case", _claims([F("note_case")], "org")), ("not_checked", _claims([said(T("note_not_checked"), [])], "org"))]
+        parts += [("case", _claims([F("note_case")], "org")), ("not_checked", _claims([said(T("note_not_checked"), [])], "org")),
+                  ("not_checked_reader", _claims([said(T("note_not_checked_reader"), [])], "org"))]
         card, out, kept = checked_card("internal", as_of, parts, b.reg)
         lines = [t for n, _c in parts if n in kept for t in [" ".join(kept[n])]]
         return internal_note(CONTRACT, lines), (card, out)
 
     def result(outcome, n_eval, answer_parts, kind, layout, audience, extra):
-        card, out, kept = checked_card("client", as_of, answer_parts, b.reg)
+        card, out, kept = checked_card("client", as_of, answer_parts, b.reg, reader=audience)
         g = lambda n: kept.get(n, [])  # noqa: E731
         head = g("headline")[0].split("] ", 1)[1].rstrip(".")
         if layout == "card3":

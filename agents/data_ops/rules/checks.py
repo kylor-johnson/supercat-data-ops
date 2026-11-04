@@ -59,6 +59,18 @@ def load(path: Path) -> dict:
     return out
 
 
+def required_parts(check: dict, reader: str) -> set:
+    """The card parts that must survive the claim check for this reader. `required` is true, false, or a reader
+    ('client' or 'support'): a part required only when the card goes to that reader (BC-DO-11's question: required on
+    a client card, optional on a support-only card)."""
+    out = set()
+    for p in check["card_parts"]:
+        r = p.get("required")
+        if r is True or r == reader:
+            out.add(p["name"])
+    return out
+
+
 def all_checks() -> dict[str, dict]:
     return {p.parent.name: load(p) for p in sorted(CHECKS.glob("*/check.yml"))}
 
@@ -84,8 +96,11 @@ def validate(golden: dict) -> list[str]:
         for n in c["needs"]:
             if n.get("mark") not in MARKS or n.get("state") not in STATES:
                 bad.append(f"{name}: need {n.get('need')} must be marked blocking or boost, built or not_built")
-        if not any(p.get("required") for p in c["card_parts"]):
-            bad.append(f"{name}: no required card part")
+        for p in c["card_parts"]:
+            if p.get("required") not in (True, False, "client", "support"):
+                bad.append(f"{name}: part {p.get('name')} required must be true, false, client or support")
+        if not any(p.get("required") is True for p in c["card_parts"]):
+            bad.append(f"{name}: no part required for every reader")
         if not (CHECKS / name / "contract.md").is_file():
             bad.append(f"{name}: no contract.md")
     owned = [x for c in all_checks().values() for x in c.get("owns_cases", [])]

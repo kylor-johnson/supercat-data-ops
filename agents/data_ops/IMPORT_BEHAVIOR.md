@@ -15,13 +15,17 @@ Abbreviations: `OI` = `app/models/importer/org_importer.rb`, `ARI` = `app/servic
   1729-1751, 1794-1796). Severities: `:information`, `:warning`, `:error`, `:fatal` (`app/models/importer.rb:31-37`).
 - **No row count is logged.** Deleted and inserted counts go only to the Rails log (`import_strategy.rb:70, 80`).
   Count lines server-side; never count lines from text cut with `left()` (`rules/load_ledger.py`).
-- **Only `:error` skips a row.** `Importer.error_count` counts `:error` and `:fatal` only (`importer.rb:143-145`); a
-  row with only a `:warning` is saved (ARI:103-120).
+- **Two ways a row is skipped.** A row the model or a validation rejects is skipped with an `:error` (ARI:103-120: a
+  row with only a `:warning` from validation is saved). A line the file reader can't parse (bad quoting, an over-long
+  line, bad encoding) is skipped with **only a `:warning`**: it is never handed to the importer (`FR:66-83`).
+  `Importer.error_count` counts `:error` and `:fatal` only (`importer.rb:143-145`), so those lines count toward
+  neither the 1000-error limit nor any refused-line count.
 - **More than 1000 errors refuses the whole file** ("Too many errors" becomes `:fatal`; `FR:5, 86-93`). So 1000 or
   fewer refused rows still load, and a full-replace feed still replaces. `MAX_ERROR_RATE = 0.5` (`importer.rb:25`)
   is defined; NOT CHECKED whether anything uses it (the read found no use).
-- **Malformed quoting or encoding is a `:warning`, and that row is skipped** (`FR:77, 83`): an error-only scan
-  misses those lost rows.
+- **So an error-only scan misses rows lost to the file reader.** The ledger's `refused_lines` counts `:error` lines
+  only; a line skipped with a reader warning is in `warnings`, mixed with warnings that skip nothing. NOT CHECKED:
+  counting them apart (an audit item in the handoff).
 - **A file renamed `.failed` doesn't mean nothing changed:** any `:error` renames it, after the good rows loaded
   (OI:1179, 1417-1418).
 

@@ -51,7 +51,7 @@ card_parts:
 - name: line
   required: true
 - name: question
-  required: false
+  required: client  # required when the card goes to the client; optional on a support-only card
 - name: found
   required: false
 - name: self_serve

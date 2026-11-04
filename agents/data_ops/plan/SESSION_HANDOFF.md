@@ -23,8 +23,8 @@ Felix moved to supercat_server `felix/local`; `spike/ecat-web` is stale. Product
 until the foundation is stamped. CR1 v0.2 is still at Stop 2, waiting on Kylor's read.
 
 **Foundation session (2026-11-04), at Stop 2 on branch `do/foundation` (pushed, not merged; a reviewer merges after a
-stamp).** All ten items built, one commit each, both suites green after each: golden set v0.26 PASS 193/193 (60 pass,
-133 trip); rule output PASS 49/49; foundation tests PASS (facts, 41 claim cases, ledger, check.yml); name scan clean on
+stamp).** All ten items built, one commit each, both suites green after each: golden set v0.26 PASS 194/194 (60 pass, 134 trip; after the
+orchestrator's two review fixes); rule output PASS 49/49; foundation tests PASS (facts, 41 claim cases, ledger, check.yml); name scan clean on
 all 286 tracked files.
 - `CHARTER.md`, `IMPORT_BEHAVIOR.md` (supercat_server `3b499ac27`), `rules/facts.py`, `rules/claim_check.py`,
   `rules/load_ledger.py`, `checks/<id>/` (10 folders), CR1 v0.3, release-record `checks`/`not_built`/
@@ -40,6 +40,10 @@ errors, image-download feed 36 days overdue (Onboarding Reality). F22: NetSuite 
 order missing its freight charge, a quote-mapping bug fixed on a call (Support Reality, Onboarding Reality). F15: the
 inventory file reran Nov 4 with a warning; the two-brand fix is still unconfirmed by the client after 16 business days
 (CS Assist, Onboarding Reality). Agent Research (Oct 30) and PE Reality (Oct 29) had no newer editions.
+- **Rows the file reader skips with only a warning** (supercat_server `3b499ac27`, `app/models/file_reader.rb` 66-93: bad
+  quoting or an over-long line is skipped with a `:warning`, never an `:error`): the ledger's `refused_lines` misses them
+  and a full replace deletes them too. Count them apart from warnings that skip nothing (by message) before any check
+  says a load lost nothing; CR1's note marks them NOT CHECKED until then.
 
 **Built 2026-11-03 (later): BC-DO-11, CR1 v0.2, customers the client sent that did not load** (`evals/RESULT_v0.24.md`, v0.2 cards `evals/RESULT_v0.25.md`).
 **At Stop 2: waiting on Kylor's read** of private `reports/customers_refused_2026-11-03.html` (and a reviewer, if he
