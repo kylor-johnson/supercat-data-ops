@@ -40,6 +40,22 @@ In his words (2026-11-04, name-free; the verbatim notes are in the private adden
    - "Read-only" and "no integrations" are true *for now*. Write stages, today / next / later; never a permanent
      "this agent is not X".
 
+**The commercial anchors Kylor expects the charter to carry (2026-11-04; not pricing):**
+- **The truth-layer strategy** (`/projects/agentic-commercial-truth-layer-strategy`, saved in
+  `~/scratch/dataops/review/`):
+  - product truth and catalog operations are the root wedge;
+  - "read first, write later";
+  - "the moat is not the connector layer; it is the canonical commercial schema, the rule layer, the review loop, and
+    the propagation logic".
+
+  Our harness (typed facts, check rules, golden set, Kylor's review loop) is that moat in miniature, and the charter
+  should say so. The north star (running the pipe) is the "write later" half.
+- **The research board's own build gate for this agent** (agent-research, newest edition): "data available to
+  prototype, after a customer-self-monitorable golden set and an alerting channel". The board defines it as a monitor
+  the client's own admin operates. So the alert-channel decision is the gate to anything client-facing.
+- **The neighbours on the same board,** and where "next" and "later" grow: Pricing & Availability Truth (tied at the
+  top) and Product Ingestion & Normalization (the north star's home).
+
 His standing complaint: **"I just can't keep having to overcorrect this drift or oversight."** Your job is to catch
 drift before he has to.
 
