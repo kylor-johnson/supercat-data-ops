@@ -8,6 +8,7 @@ SuperCat's agent-factory as one folder (`agents/data_ops/`). Read `agents/data_o
 
 1. `git pull --rebase` (the work moves between machines).
 2. Read, in order:
+   0. `agents/data_ops/PATH.md` (loaded automatically): why the agent exists, how it's built, the path and the gate.
    1. `agents/data_ops/plan/NEXT_SESSION_PROMPT.md`: how a session starts, stops and ends (follow it).
    2. `agents/data_ops/CHARTER.md`: the principles; every check answers to it.
    3. `agents/data_ops/POSITION.md`: where the agent sits in the strategy of record, the agent factory, and next to Felix.

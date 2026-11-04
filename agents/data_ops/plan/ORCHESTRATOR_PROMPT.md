@@ -12,6 +12,12 @@ You are the **orchestrator** for SuperCat's data ops agent: repo `~/repos/superc
 
 ## 1. Kylor's goal (check every task note and every review against this)
 
+**`PATH.md` is the frame, and it loads into every session automatically.** It holds the strategy slice, the research
+board's gate, Felix's method, the step-by-step path (one step is NOW) and the gate every session follows. Before any
+task note or "what's next" answer, re-read it; never answer from `plan/FIX_QUEUE.md` alone (Kylor, 2026-11-04: "only
+part of the goal is being worked on"). Update the NOW marker when a step finishes. The rest of this section is the
+history behind it.
+
 In his words (2026-11-04, name-free; the verbatim notes are in the private addendum):
 
 - "take a significant amount of time to read ALL of this in detail ... this is possibly mission critical to make this

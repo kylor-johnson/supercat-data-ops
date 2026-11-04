@@ -5,6 +5,10 @@ Owner: the orchestrator. Source: the audit's Stop 2 fix list (branch `do/audit`,
 runs first, then "every load accounted for", and **every other fix still runs after them**. Nothing leaves this queue
 unless Kylor says drop it.
 
+**Where this sits:** step 3 of `PATH.md` ("make it good"). Row 1 runs now (path step 0a). After the skills doc
+(path step 1), these rows are re-ordered under its harness backlog: a gap that blocks many skills goes ahead of a fix
+that touches one.
+
 How it works:
 - One fix per worker session, from the top of "Next". The orchestrator writes each task note from its row.
 - A fix that touches a check also moves that check onto typed facts. That's not a separate project.

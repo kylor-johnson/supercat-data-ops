@@ -1,0 +1,89 @@
+# The path: why this agent exists, how it's built, and where we are
+
+**Every session in this repo loads this file automatically** (`CLAUDE.md` imports it). It is the frame every task
+note, stop report, review and "what's next" answer is checked against. Owner: the orchestrator; changes need Kylor's
+say. Kylor, 2026-11-04: "this can't keep happening", meaning sessions working on one slice and losing the goal.
+
+## 1. Why: one slice of SuperCat's truth layer
+
+- **The strategy** (truth-layer thesis, `/projects/agentic-commercial-truth-layer-strategy`): SuperCat becomes the
+  commercial truth layer for home furnishings. Product truth is the root wedge. "Read first, write later." "The moat
+  is not the connector layer; it is the canonical commercial schema, the rule layer, the review loop, and the
+  propagation logic." This agent is the read-first half of three root wedges (01 product ingestion and normalization,
+  05 change propagation, 06 catalog QA and governance) plus order integrity (08). Its job is to answer the thesis's
+  own question: "Can SuperCat deliver a Phase 1 read-and-normalize agent against existing customer data within a
+  single design-partner engagement?"
+- **The blueprint** (Oct 29, wins on direction): this agent is Operations intelligence (Wave 2). Before Operations is
+  committed, the blueprint asks for evidence: admin jobs, data and order failures, product readiness. Producing that
+  evidence is our job now.
+- **The research board** (newest `agent-research` edition; history in `ceo-system-site/public/ceo-system/`): the Data
+  Health Monitor has been a top candidate since June and tied for #1 on Oct 30. In the board's definition it runs on
+  the client's own instance and alerts the client's own admin. **Its gate, unbuilt for 14 weeks:** a five-case golden
+  set (F22 push failures, F30's order that never reached us, F26's missing order, F28's cart clear, F33's
+  active/inactive import break) plus a spec for the client admin's monitor screen and alert channel. Its neighbours:
+  Pricing & Availability Truth (tied #1) and Product Ingestion & Normalization (the north star's home).
+- **The north star** (Kylor): today, watch and explain every import event, judged for intent. Next, diagnose and
+  propose the fix. Later, the agent runs the client's integration itself (read the ERP, map, load), replacing
+  hand-built pipelines and third-party integrators. "Not yet", never "never". The onboarding agents' mapper
+  (supercat-4.0) is the head start.
+- **Parked:** pricing and who pays. Nothing is built yet.
+
+## 2. How: Felix's method, which took months to learn
+
+Source: the Felix skills doc and the Felix v1 execution doc (private copies in `~/scratch/dataops/review/felix/`);
+Felix's runtime on supercat_server `felix/local`. What we take is in `plan/FELIX_PARTS_MAP.md`.
+
+- **The loop:** (1) see every output; (2) measure: turn known mistakes into tests and score today's agent, the
+  baseline; (3) make it good: one change at a time, rerun everything, keep only what improves; (4) decide: launch
+  checks against one tested version; (5) learn: real users, every miss becomes a new test.
+- **Skills are the unit of work.** A job matrix lists the jobs, and skills cover them. Each skill has five parts: at a
+  glance; the skill; what it needs from the harness (blocking or boost); test lines (must, must not, the opposite
+  that must still pass); open questions. For us a skill is a check (`checks/*/check.yml`).
+- **The harness backlog, ranked by how many skills each gap blocks, IS the build order.** Rules every answer follows
+  are built once in the harness and every skill inherits them.
+- **Six parts plus three controls:** tools, context, instructions, orchestration, verification, presentation; then
+  observe, evaluate, release.
+- **Division of labor:** our lane writes contracts, rules and tests; engineering owns the runtime. Production facts
+  come from one fact path in Rails; our Python reads are the spec we hand over. When work crosses, we swap the
+  contract and a commit id. Ticket branches go into an integration branch, and a merge is not a release.
+
+## 3. The path (one step is NOW)
+
+| Step | What | State |
+|---|---|---|
+| 0 | Foundation: the harness (typed facts, claim check, ledger, check files, release record); then the audit and charter | Done (`91eba8b`, `e712d49`) |
+| 0a | Importer reference corrected (fix queue row 1), because every skill cites it | In flight (`do/importer-docs`) |
+| 1 | **Skills doc:** the job matrix for the people around imports (client admin, client data-ops person or integrator, SuperCat support, onboarding); each job as a skill in the five parts, tied to its wedge and board case; the harness backlog ranked by how many skills each gap blocks, which becomes the build order | **NOW** (next session) |
+| 2 | **Measure:** build the board's five-case golden set, plus our cases; score today's agent: caught, missed, or not visible from our side | Next |
+| 3 | **Make it good:** `plan/FIX_QUEUE.md`, re-ordered under the step 1 backlog; one change at a time against the baseline | After 2 |
+| 4 | **Decide:** the charter's seven-condition bar as launch checks; the board's monitor-screen and alert-channel spec; the Rails read contracts and schedule handed to engineering | After 3 |
+| 5 | **Learn:** one design-partner client admin (the strategy's research program); pilot metrics; every miss becomes a test | After 4 |
+| 6 | **Next and later:** diagnose and propose; then map and load (the north star), growing into Product Ingestion | After 5 |
+
+Open decisions that are Kylor's (track, don't re-ask): ERP read access; the client alert channel; who verifies F22's
+NetSuite export in production; where the path lives in Jira.
+
+## 4. The gate: every session follows this
+
+1. **Every task note opens with a "Serves" block:** path step; the skill or job; the harness gap; the strategy wedge;
+   the board case or account. A task note without it isn't started. `plan/check_path.py` checks it.
+2. **Every stop report ends with one line:** "Path: step N. Moved: … Not touched: …".
+3. **A reviewer fails any stop** that can't name its path step, or that moves a fix ahead of a blocking harness gap
+   without saying why.
+4. **The orchestrator re-reads this file** before writing any task note or answering "what's next". It never answers
+   from the fix queue alone.
+5. **Refresh the sources** at each orchestrator start: the strategy page and the newest research board edition. Note
+   any change here, dated.
+
+## 5. Sources (what wins: Kylor > live read > server code > Confluence > CEO pages > blueprint > thesis)
+
+| Source | Where |
+|---|---|
+| Charter (the principles) | `CHARTER.md` |
+| Position (strategy, factory, Felix) | `POSITION.md` |
+| How imports behave (server code) | `IMPORT_BEHAVIOR.md` |
+| Felix parts: take and skip | `plan/FELIX_PARTS_MAP.md` |
+| Fix queue | `plan/FIX_QUEUE.md` |
+| Strategy thesis, research board, CEO pages | `https://ceosystem.supercatsolutions.com/dashboard`; saved copies in `~/scratch/dataops/review/` (archive in `review/research/archive/`) |
+| Felix docs (they name people: private) | `~/scratch/dataops/review/felix/` |
+| Real names | `~/scratch/dataops/private/` only |

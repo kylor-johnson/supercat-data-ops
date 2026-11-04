@@ -19,16 +19,18 @@ until Kylor or Kyla flag something.
    `python3 -I agents/data_ops/rules/run_rules.py` and
    `python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json`.
    Expect the totals the handoff's "Current state" names.
-2. Read, in order: `CHARTER.md` (the principles; every check answers to it), `POSITION.md` (where this agent sits in
+2. `PATH.md` is already loaded (`CLAUDE.md` imports it): the frame for everything below. Run
+   `python3 -I agents/data_ops/plan/check_path.py`; if it fails, stop and tell Kylor.
+3. Read, in order: `CHARTER.md` (the principles; every check answers to it), `POSITION.md` (where this agent sits in
    the strategy of record, the agent factory and next to Felix), `IMPORT_BEHAVIOR.md` (how each feed lands, proved in
    server code), `plan/SESSION_HANDOFF.md` ("Current state" only), `plan/DATA_HEALTH_POV.md`, then
    `plan/FIX_QUEUE.md` (the fixes in run order). `CONTEXT.md` lists every source and which one wins.
-3. **Read the latest CEO System pages before planning anything.** Get the list from
+4. **Read the latest CEO System pages before planning anything.** Get the list from
    `https://ceosystem.supercatsolutions.com/dashboard` (curl works, no login), then fetch the newest of each:
    `support-reality`, `support-ceo-assist`, `onboarding-reality`, `agent-research`, `productengineering-reality`.
    Turn the HTML into text and read the parts that touch data, imports, integrations, ERP, orders and catalog. Save
    copies to `~/scratch/dataops/review/`. Say in one line what changed since the Oct 28–30 editions the POV used.
-4. On the Mac mini, read the private addendum `~/scratch/dataops/private/HANDOFF_ADDENDUM_2026-11-03.md` (real names,
+5. On the Mac mini, read the private addendum `~/scratch/dataops/private/HANDOFF_ADDENDUM_2026-11-03.md` (real names,
    reads, page paths). If it is missing, you are on another machine: work only from the repo and say so.
 
 ## The task
@@ -40,6 +42,14 @@ work. Build it the way PX1 and OW1 were built:
 
 **The task note (rewritten 2026-11-04 by the orchestrator, after the audit merge `e712d49`): the importer-docs fix.
 No new check, no rule logic.**
+
+**Serves** (`PATH.md` section 4)
+- Path step: 0a, the importer reference corrected before the skills doc (step 1), because every skill cites it.
+- Skill or job: every check; most directly the inventory overwrite and customers checks, whose card notes change.
+- Harness gap: tools and field meanings (Felix R1): the reference that says what each import event means.
+- Wedge: 01 product ingestion and normalization; 06 catalog QA and governance.
+- Board case or account: F15's two-file inventory overwrite (Product Ingestion's golden set); F21's daily unknown-item warning.
+
 
 This is row 1 of `plan/FIX_QUEUE.md` (audit fix 10). Kylor's call: it runs first, then "every load accounted for",
 then the rest of the queue. The audit's evidence is on the private page `reports/audit_2026-11-04.html`, section 3
@@ -91,6 +101,8 @@ the sentence today, the sentence after, and the server file:line behind it, plus
 
 **Stop 2:** edits on `do/importer-docs`, both suites green, name scan clean on every tracked file, pushed, not merged;
 the page shows before and after, and which golden cases changed. A 5-line report.
+
+**Every stop report ends with:** "Path: step 0a. Moved: … Not touched: …" (`PATH.md` section 4).
 
 **End:** update the handoff's "Current state". **Don't rewrite this task note or `plan/FIX_QUEUE.md`**: they're the
 orchestrator's.

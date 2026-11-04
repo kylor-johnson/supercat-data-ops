@@ -21,6 +21,11 @@ verdict and paste your reply back to the worker.
 
 ## Check, and say which ones failed
 
+0. **On the path (`PATH.md`, loaded automatically; this check comes first).** Run
+   `python3 -I agents/data_ops/plan/check_path.py`. Name the path step the work serves, and its wedge and board case.
+   FIX FIRST if the stop can't name its step, if its report lacks the "Path:" line, or if it moves a fix ahead of a
+   blocking harness gap without saying why. Your own reply to Kylor ends with the same "Path:" line.
+
 1. **On the plan.** The work is the next item in the POV's order of work, or Kylor asked for it. Name the item.
 2. **Serves a named account** (ticket, CEO page or Kylor) and states its blast radius.
 3. **Every claim holds up.** For the 3 to 5 claims the card or page leans on, find the read, code or doc behind each.
