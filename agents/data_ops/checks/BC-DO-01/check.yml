@@ -1,0 +1,93 @@
+# BC-DO-01 · An order did not reach the ERP. Shape: Felix's skills/prep.yml (supercat_server felix/local bc649401d). Read by rules/checks.py.
+check: BC-DO-01
+title: An order did not reach the ERP
+rules:
+- A1 v0.3 (class L5, rules/a1_push_not_resent.py)
+- OT1-L4 v0.4 (class L4, rules/bc_do_01_l4_held.py)
+audience: client (L5 no customer number); support (L4, ERP-server errors)
+typed: false
+fact_ids: []
+card_parts:
+- name: headline
+  required: true
+- name: happened
+  required: true
+- name: found
+  required: false
+- name: ask
+  required: false
+- name: self_serve
+  required: false
+- name: we_do
+  required: false
+- name: tail
+  required: false
+- name: checked
+  required: true
+- name: note
+  required: false
+claim_rules:
+- status_words
+- banned_claims
+owns_cases:
+- DO-01-failure
+- DO-01-counterexample
+- DO-01-miss
+- DO-01-false
+- DO-01-cause
+- DO-01-no-count
+- DO-01-refused-counted
+- BC-DO-01-L4-failure
+- BC-DO-01-L4-counterexample
+- BC-DO-01-L4-earlier-copy
+- BC-DO-01-L4-no-push
+- BC-DO-01-L4-miss
+- BC-DO-01-L4-cause
+- BC-DO-01-L4-no-count
+- BC-DO-01-L4-resend-advice
+- BC-DO-01-L4-false
+- BC-DO-01-L4-v1-card
+- BC-DO-01-L4-replay-flagged
+- BC-DO-01-L4-no-question
+- BC-DO-01-L4-skips-quotes
+- BC-DO-01-L4-to-client
+- BC-DO-01-L4-quote-skipped-flagged
+- BC-DO-01-L5-failure
+- BC-DO-01-L5-mixed
+- BC-DO-01-L5-counterexample
+- BC-DO-01-L5-v02-sentence
+- BC-DO-01-L5-erp-as-client
+- BC-DO-01-L5-resend-only
+- BC-DO-01-L5-waiting-in-card
+- BC-DO-01-L5-cause
+- BC-DO-01-L5-no-count
+- BC-DO-01-L5-miss
+- BC-DO-01-L5-false
+- BC-DO-01-L5-other
+- BC-DO-01-L5-other-as-erp
+server_commit: 1ee67b8 (L4 export rules; e9ef59a for the connector schedule)
+needs:
+- need: schedule_and_service_identity
+  mark: blocking
+  state: not_built
+  why: R4: no scheduler or service identity; every run is by hand
+- need: typed_facts_and_claim_check
+  mark: blocking
+  state: not_built
+  why: the check still renders untyped text; the claim check runs only status_words and banned_claims on it
+- need: alert_channel
+  mark: blocking
+  state: not_built
+  why: POV item 3: where the admin sees the card (spec only)
+- need: health_record
+  mark: boost
+  state: not_built
+  why: POV item 5: one row per integration and feed with expected runs and counts per load
+- need: erp_read_access
+  mark: boost
+  state: not_built
+  why: POV decision: engineering-run ERP diagnostics, counts only
+- need: trace_contract_fields
+  mark: boost
+  state: not_built
+  why: run_record() field names not yet aligned to the factory trace contract

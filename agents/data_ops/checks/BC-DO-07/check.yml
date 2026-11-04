@@ -1,0 +1,55 @@
+# BC-DO-07 · Reps on an app build that can lose an order or send one twice. Shape: Felix's skills/prep.yml (supercat_server felix/local bc649401d). Read by rules/checks.py.
+check: BC-DO-07
+title: Reps on an app build that can lose an order or send one twice
+rules:
+- OT7 v0.4 (rules/bc_do_07_exposed_builds.py)
+audience: support
+typed: false
+fact_ids: []
+card_parts:
+- name: headline
+  required: true
+- name: happened
+  required: true
+- name: found
+  required: false
+- name: ask
+  required: false
+- name: self_serve
+  required: false
+- name: we_do
+  required: false
+- name: tail
+  required: false
+- name: checked
+  required: true
+- name: note
+  required: false
+claim_rules:
+- status_words
+- banned_claims
+owns_cases:
+- BC-DO-07-failure
+- BC-DO-07-unknown-builds
+- BC-DO-07-miss
+- BC-DO-07-unknown-as-safe
+- BC-DO-07-cause
+- BC-DO-07-no-count
+- BC-DO-07-counterexample
+- BC-DO-07-false
+- BC-DO-07-v1-no-names
+- BC-DO-07-to-client
+server_commit: NOT CHECKED (the build-to-defect map is a draft, rules/build_defect_map.json)
+needs:
+- need: schedule_and_service_identity
+  mark: blocking
+  state: not_built
+  why: R4: no scheduler or service identity; every run is by hand
+- need: typed_facts_and_claim_check
+  mark: boost
+  state: not_built
+  why: the check still renders untyped text; the claim check runs only status_words and banned_claims on it
+- need: trace_contract_fields
+  mark: boost
+  state: not_built
+  why: run_record() field names not yet aligned to the factory trace contract

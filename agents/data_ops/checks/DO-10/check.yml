@@ -1,0 +1,39 @@
+# DO-10 · Order email is on and nobody receives it. Shape: Felix's skills/prep.yml (supercat_server felix/local bc649401d). Read by rules/checks.py.
+check: DO-10
+title: Order email is on and nobody receives it
+rules:
+- A3 v0.1 (rules/a3_order_email_no_recipient.py)
+audience: client (sentence; not yet on card3)
+typed: false
+fact_ids: []
+card_parts:
+- name: sentence
+  required: true
+claim_rules:
+- status_words
+- banned_claims
+owns_cases:
+- DO-10-failure
+- DO-10-counterexample
+- DO-10-miss
+- DO-10-false
+- DO-10-cause
+- DO-10-no-count
+server_commit: NOT CHECKED (stored settings only)
+needs:
+- need: schedule_and_service_identity
+  mark: blocking
+  state: not_built
+  why: R4: no scheduler or service identity; every run is by hand
+- need: typed_facts_and_claim_check
+  mark: blocking
+  state: not_built
+  why: the check still renders untyped text; the claim check runs only status_words and banned_claims on it
+- need: alert_channel
+  mark: blocking
+  state: not_built
+  why: POV item 3: where the admin sees the card (spec only)
+- need: trace_contract_fields
+  mark: boost
+  state: not_built
+  why: run_record() field names not yet aligned to the factory trace contract

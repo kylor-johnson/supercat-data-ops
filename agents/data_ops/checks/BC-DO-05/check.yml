@@ -1,0 +1,68 @@
+# BC-DO-05 · Products point at pictures that are not there. Shape: Felix's skills/prep.yml (supercat_server felix/local bc649401d). Read by rules/checks.py.
+check: BC-DO-05
+title: Products point at pictures that are not there
+rules:
+- PX1 v0.1 (rules/bc_do_05_pictures.py)
+audience: client (only with a so-what); support otherwise
+typed: false
+fact_ids: []
+card_parts:
+- name: headline
+  required: true
+- name: line
+  required: true
+- name: question
+  required: false
+- name: found
+  required: false
+- name: self_serve
+  required: false
+- name: we_do
+  required: false
+- name: tail
+  required: false
+- name: checked
+  required: true
+- name: note
+  required: false
+claim_rules:
+- status_words
+- banned_claims
+owns_cases:
+- BC-DO-05-failure
+- BC-DO-05-tif
+- BC-DO-05-counterexample
+- BC-DO-05-hidden
+- BC-DO-05-never-uploaded-flagged
+- BC-DO-05-case-sensitive
+- BC-DO-05-hidden-char-renamed
+- BC-DO-05-cause
+- BC-DO-05-no-count
+- BC-DO-05-loose-match
+- BC-DO-05-tif-miss
+- BC-DO-05-refused-to-client
+- BC-DO-05-prefix-match
+- BC-DO-05-hidden-as-blank
+- BC-DO-05-missing-products
+server_commit: 314cafcf0 (UpdatesProductImageAttributes; re-read at 3b499ac27 in IMPORT_BEHAVIOR.md)
+needs:
+- need: schedule_and_service_identity
+  mark: blocking
+  state: not_built
+  why: R4: no scheduler or service identity; every run is by hand
+- need: load_ledger
+  mark: blocking
+  state: built
+  why: rules/load_ledger.py (foundation item 6)
+- need: typed_facts_and_claim_check
+  mark: blocking
+  state: not_built
+  why: the check still renders untyped text; the claim check runs only status_words and banned_claims on it
+- need: alert_channel
+  mark: blocking
+  state: not_built
+  why: POV item 3: where the admin sees the card (spec only)
+- need: trace_contract_fields
+  mark: boost
+  state: not_built
+  why: run_record() field names not yet aligned to the factory trace contract

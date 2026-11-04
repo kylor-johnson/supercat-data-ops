@@ -1,0 +1,78 @@
+# BC-DO-06 · Orders the rep sent that SuperCat never stored. Shape: Felix's skills/prep.yml (supercat_server felix/local bc649401d). Read by rules/checks.py.
+check: BC-DO-06
+title: Orders the rep sent that SuperCat never stored
+rules:
+- OT6 v0.5 (rules/bc_do_06_sent_not_stored.py)
+audience: client
+typed: false
+fact_ids: []
+card_parts:
+- name: headline
+  required: true
+- name: line
+  required: true
+- name: question
+  required: false
+- name: found
+  required: false
+- name: self_serve
+  required: false
+- name: we_do
+  required: false
+- name: tail
+  required: false
+- name: checked
+  required: true
+- name: note
+  required: false
+claim_rules:
+- status_words
+- banned_claims
+owns_cases:
+- BC-DO-06-failure
+- BC-DO-06-counterexample
+- BC-DO-06-renumbered
+- BC-DO-06-miss
+- BC-DO-06-false
+- BC-DO-06-renumbered-as-lost
+- BC-DO-06-cause
+- BC-DO-06-no-count
+- BC-DO-06-drafts-as-sent
+- BC-DO-06-open-new
+- BC-DO-06-repeats
+- BC-DO-06-partly-restorable
+- BC-DO-06-repeats-as-lost
+- BC-DO-06-reviewed
+- BC-DO-06-partly-set-aside
+- BC-DO-06-set-aside-as-reviewed
+- BC-DO-06-reviewed-as-fixed
+- BC-DO-06-reflagged
+- BC-DO-06-set-aside-silences-all
+- BC-DO-06-jargon
+- BC-DO-06-v1-card
+- BC-DO-06-no-rep-name
+- BC-DO-06-no-question
+- BC-DO-06-blurred-owner
+- BC-DO-06-not-owned
+- BC-DO-06-tests-as-real
+- BC-DO-06-v1-tests
+- BC-DO-06-note-in-card
+- BC-DO-06-ticket-overclaim
+server_commit: NOT CHECKED (the rule names no server commit; audit_log_entries read live)
+needs:
+- need: schedule_and_service_identity
+  mark: blocking
+  state: not_built
+  why: R4: no scheduler or service identity; every run is by hand
+- need: typed_facts_and_claim_check
+  mark: blocking
+  state: not_built
+  why: the check still renders untyped text; the claim check runs only status_words and banned_claims on it
+- need: alert_channel
+  mark: blocking
+  state: not_built
+  why: POV item 3: where the admin sees the card (spec only)
+- need: trace_contract_fields
+  mark: boost
+  state: not_built
+  why: run_record() field names not yet aligned to the factory trace contract
