@@ -4,7 +4,30 @@ Read this first in a new session on any machine. It holds the state, the links, 
 the traps the lead has already hit. The lead's notes on the first machine (Claude Code memory) do
 not travel; what matters from them is copied here.
 
-## Current state (2026-11-03, end of session; read this first, the log below is history)
+## Current state (2026-11-04, audit stamped; read this first, the log below is history)
+
+**Audit (2026-11-04): stamped and merged to main.** Branch `do/audit` at `84dd255`, merged with `--no-ff`; both suites
+pass on the merge (rule output 49/49, golden set 194/194, claim check 0 of 622 parts dropped).
+- On the branch: the approved `CHARTER.md` (Kylor, Stop 1), history docs moved to `plan/history/`, `FOUNDATION.md`
+  renamed `POSITION.md`, the read order (charter, position, import behavior, handoff, plan), staff names out of current
+  docs, `ORCHESTRATOR_PROMPT.md` listed as current; release record regenerated. Mechanical only: no rule logic,
+  template wording or golden case changed (reviewer read every changed line in `rules/` and `evals/`).
+- The audit itself is the private page `reports/audit_2026-11-04.html`: 13 checks graded (keep 4, fix 7, retire 2),
+  24 behaviour conflicts with server code at `3b499ac27` (10 in our files, 10 in the ecat-* skills, 2 in memory notes,
+  2 in the reference), the onboarding-agent items (adapt 5, adopt 1, skip 4), and one ranked fix list with evidence,
+  owner and size. **Kylor picks the fixes**; each runs as its own session.
+- Reads: none run. Four proposed on the page (F15 inventory Aug 5 to Sep 5; one drift org's inventory, 30 days; F22's
+  error-email recipients; F28 customers and warnings), none approved.
+- **Correction to the bullet below on lines the file reader skips:** an over-long line is not skipped with a warning;
+  the reader raises and the whole file is refused (`file_reader.rb:30, 92-94`; audit conflict 1). Only bad quoting, and
+  bad encoding after line 1, are skipped with a warning. Fixing `IMPORT_BEHAVIOR.md` and the CR1 note is audit fix 10.
+- Reviewer spot checks: OW1 (`rules/bc_do_08_inventory_overwrite.py`) gives a client alert on a made-up sequence where
+  a second shape appears on 13 to 15% of days with every collection stocked, provided a return falls in the last 3
+  days; audit conflicts 11 (image names compared lowercased, `app/models/images.rb`, `product_image.rb:11`) and 13
+  (customers `delete_all` then copy, `customer_importer.rb:172-173`) hold in code.
+- Still with their owners: the task note's Start step and `ORCHESTRATOR_PROMPT.md` still say `FOUNDATION.md`.
+
+The 2026-11-03 record below is history.
 
 **Start the next session with `plan/NEXT_SESSION_PROMPT.md`.** The plan is `plan/DATA_HEALTH_POV.md`: this agent is
 the Data Health Monitor.
