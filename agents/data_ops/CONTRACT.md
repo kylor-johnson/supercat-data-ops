@@ -41,7 +41,7 @@ whose_instance: the customer's
 - Shared by both lanes: the contract and lock, the golden-set runner and cases,
   the rule definitions, traces and the release record (brief §4c, "Built once
   and shared").
-- Internal work earns its place by feeding that shared foundation. It is never
+- Internal work earns its place by feeding that shared harness. It is never
   sold as the product (brief §4c, last line).
 - Outbound firewall: internal-only data and cross-tenant data never reach a
   customer output (`context/09_agent_factory.md:108`).

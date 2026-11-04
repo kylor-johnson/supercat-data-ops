@@ -13,7 +13,7 @@ The parts written out for this agent, with where each lives: `plan/history/PARTS
 
 ## Take and skip (Kylor, 2026-10-30)
 
-Felix is a sales assistant; this is a data ops assistant. Felix is the foundation because much of the
+Felix is a sales assistant; this is a data ops assistant. Felix is the harness we build on because much of the
 plumbing is built. Take what fits a read-only data agent with no model; skip what is about a sales
 assistant, and do not cite it in this agent's plans.
 

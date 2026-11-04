@@ -51,8 +51,8 @@ verdict and paste your reply back to the worker.
 **Branch per session.** The worker's output is on its own branch (`do/<item>`), pushed, not merged. On STAMP, the
 reviewer merges it: `git fetch`, `git checkout main && git pull --rebase`, `git merge --no-ff origin/do/<item>`, run both
 suites on the merge, then push `main`. On FIX FIRST, nothing is merged. Fail check 7 if the worker committed to `main`
-or edited a shared foundation file (`rules/facts.py`, `rules/claim_check.py`, `rules/load_ledger.py`, the release
-record) outside a foundation session.
+or edited a shared harness file (`rules/facts.py`, `rules/claim_check.py`, `rules/load_ledger.py`, the release
+record) outside a harness session.
 
 **You may share the worker's working tree.** Don't edit files the worker is changing, and don't run `git add -A`. If you
 must commit (only a fix Kylor asks you for), stage by explicit path, after `git status` shows what is the worker's.

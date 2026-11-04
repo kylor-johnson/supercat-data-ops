@@ -31,7 +31,7 @@ all 286 tracked files.
   more of the same kind (fixed), and one PX1 false positive (the status rule, narrowed). `evals/RESULT_v0.26.md`.
 - Reads: one (Kylor's yes): the ledger SQL at F51, 2 days, LIMIT 30, under 30 s; it hit its LIMIT (recorded as a gap).
   Private raw `raw/live_2026-11-04/ledger/`. Private page: `reports/foundation_2026-11-04.html`.
-- Next after the stamp: the wipe guard's next step (products), on the foundation.
+- Next after the stamp: the wipe guard's next step (products), on the harness.
 
 **For the audit (CEO System, Nov 4 editions; no new check):** F28: Customers and Products imports both running with
 errors, image-download feed 36 days overdue (Onboarding Reality). F22: NetSuite live in production, orders flowing, one
@@ -89,7 +89,7 @@ Reads for this check (12): HelpScout #15469/#15492; F15 inventory per trade name
   Private: `raw/live_2026-11-03/erp/`.
 
 **Decided 2026-11-03 (Kylor):** topology = scheduled synthesis report (internal lane first); the agent stays in this
-personal repo until at least after Dec 1, with no port or PRs to agent-factory (`FOUNDATION.md` §6). Reviewer verified the
+personal repo until at least after Dec 1, with no port or PRs to agent-factory (`POSITION.md` §6). Reviewer verified the
 customers import is a full replace with no row-count floor (task note in `NEXT_SESSION_PROMPT.md`).
 
 **Open with Kylor:** the POV's three decisions (ERP read access, client alert channel, who verifies F22's NetSuite

@@ -15,8 +15,8 @@ factory:
 model:
 sources:
 - path: agents/data_ops/CONTRACT.md
-  git_blob_sha: ac1add138d0bb1f792912823c36c048726170dc5
-  sha256: 83371feab5b11375ad16fffd62ebbf4693b407b20a3ce72f84fd1affb7932aa6
+  git_blob_sha: a19a9d844a23b8fb78f97dc03012c936d28ba9e0
+  sha256: d43160842928bc4aa68d79c4f20e3b23cbede7f2d57237b8adc94af159d5e30c
 - path: agents/data_ops/OVERVIEW.md
   git_blob_sha: c89420be9e616d10f22e1805a8cce2948b8c93fc
   sha256: e78cbe79b49e2f1a898d03eb4d3a8d6b7c6e508c6a90f4e3a1def801d66e1d47
@@ -612,8 +612,8 @@ runtime_layers:
       git_blob_sha: 827dbcf561484695245a591a8a49903fff47b33b
       sha256: c23488c3a6a39271a166d5e00cbb331880b3ad6267ae7cd8d33f91afcdcdec69
     - path: agents/data_ops/CONTRACT.md
-      git_blob_sha: ac1add138d0bb1f792912823c36c048726170dc5
-      sha256: 83371feab5b11375ad16fffd62ebbf4693b407b20a3ce72f84fd1affb7932aa6
+      git_blob_sha: a19a9d844a23b8fb78f97dc03012c936d28ba9e0
+      sha256: d43160842928bc4aa68d79c4f20e3b23cbede7f2d57237b8adc94af159d5e30c
     - path: agents/data_ops/OVERVIEW.md
       git_blob_sha: c89420be9e616d10f22e1805a8cce2948b8c93fc
       sha256: e78cbe79b49e2f1a898d03eb4d3a8d6b7c6e508c6a90f4e3a1def801d66e1d47
@@ -634,8 +634,8 @@ runtime_layers:
     version:
     sources:
     - path: agents/data_ops/CONTRACT.md
-      git_blob_sha: ac1add138d0bb1f792912823c36c048726170dc5
-      sha256: 83371feab5b11375ad16fffd62ebbf4693b407b20a3ce72f84fd1affb7932aa6
+      git_blob_sha: a19a9d844a23b8fb78f97dc03012c936d28ba9e0
+      sha256: d43160842928bc4aa68d79c4f20e3b23cbede7f2d57237b8adc94af159d5e30c
     evidence:
     - No Admin page, daily email, action or action log. Phase 1 is read-only; support reads the sentence (Kylor, 2026-10-30).
 controls:

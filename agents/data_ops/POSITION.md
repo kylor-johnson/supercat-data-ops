@@ -1,4 +1,4 @@
-# Foundation: where this agent sits in SuperCat's strategy and agent factory, and what it shares with Felix
+# Position: where this agent sits in SuperCat's strategy and agent factory, and what it shares with Felix
 
 Kylor, 2026-11-03: Felix is "way way way ahead"; build this agent on the same foundation, as far as it makes sense,
 "before we get too far down the line and it's hard to unwind." This page says what that foundation is, how far this
@@ -106,7 +106,7 @@ keeps the original recommendations for the record.
 
 ## 7. The foundation session (2026-11-04): what was taken from Felix, and what was skipped
 
-Kylor, 2026-11-04: "yes go" on one session that puts the shared foundation under every check, taken from Felix's
+Kylor, 2026-11-04: "yes go" on one session that puts the shared harness under every check, taken from Felix's
 merged code. **Felix's code now lives on supercat_server `felix/local`** (read at `bc649401d`); `spike/ecat-web` has been
 stale since Oct 27. Factory side read at agent-factory `origin/main` `944c7a34`. Both pins are in the release record
 (`releases/data-ops-v0.yaml`, `foundation`).
@@ -118,7 +118,7 @@ stale since Oct 27. Factory side read at agent-factory `origin/main` `944c7a34`.
 | `SlotPolicy` (`claims/slot_policy.rb`) | A failing part is dropped and counted in the run record | The one retry: there is no model to regenerate a part. A dropped required part fails the card |
 | `skills/prep.yml` | `checks/<id>/check.yml`: rules, fact ids, card parts with `required`, claim rules, cases owned, server commit, shared needs (blocking or boost) | `llm_config`, `choices`, `loads_references`, `runs_after_tool` |
 | `CHARTER.md`, `BUYER_TYPES.md` | `CHARTER.md`; `IMPORT_BEHAVIOR.md` (the context file every check reads) | Persona text and selling craft |
-| Skills README: release contract, skill-to-harness map | Each `check.yml` marks what it needs from the shared foundation; the release record ranks the gaps | Langfuse prompt serving, five repeats, the model judge, slot streaming, the `felix_core_v1` flag |
+| Skills README: release contract, skill-to-harness map | Each `check.yml` marks what it needs from the shared harness; the release record ranks the gaps | Langfuse prompt serving, five repeats, the model judge, slot streaming, the `felix_core_v1` flag |
 
 **The drop-is-a-failure lesson.** Felix's Nov 4 smoke test (private working doc) dropped the lead, who-they-are and read
 slots on every core-enabled answer, and its narrow check still passed. So here a card that drops a part `check.yml`

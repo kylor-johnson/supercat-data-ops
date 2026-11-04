@@ -88,7 +88,7 @@ SPEC = {
 }
 
 
-FOUNDATION = {  # the shapes this agent takes from Felix, pinned (FOUNDATION.md §7, take vs skip)
+FOUNDATION = {  # the shapes this agent takes from Felix, pinned (POSITION.md §7, take vs skip)
     "felix_application": ("SuperCatSolutionsLLC/supercat_server", "felix/local", "bc649401d",
                           ["app/services/rep_assistant/facts/fact.rb", "app/services/rep_assistant/facts/registry.rb",
                            "app/services/rep_assistant/claims/checker.rb", "app/services/rep_assistant/claims/slot_policy.rb",

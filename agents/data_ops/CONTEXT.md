@@ -15,14 +15,14 @@ and some sources are private. Read this at the start of every session, after the
 | `IMPORT_BEHAVIOR.md` | How each feed lands in eCat (replace or delta, row vs whole-file refusals, logging, the trap), proved at supercat_server `3b499ac27` |
 | `checks/<id>/` | One folder per built check: `contract.md` and `check.yml` (facts it may cite, card parts, claim rules, cases, server commit, shared needs) |
 | `plan/BEHAVIOR_CONTRACTS.md` | The index of contracts, the common format, and the contracts not yet built (built ones moved to `checks/`) |
-| `FOUNDATION.md` | Where this agent sits in the strategy of record (Operations, Wave 2) and the agent factory (layer, lane, topology, ADR 006 harness); what it shares with Felix and where it diverges; unwind risks |
+| `POSITION.md` | Where this agent sits in the strategy of record (Operations, Wave 2) and the agent factory (layer, lane, topology, ADR 006 harness); what it shares with Felix and where it diverges; unwind risks |
 | `rules/RULES.md`, `CONTRACT.md`, `OVERVIEW.md`, `README.md` | What each rule means; what the agent may and may never say; what exists with test results |
 
 History (in `plan/history/`), read only when a task points at it: `plan/history/ORDER_TRUTH.md`, `plan/history/CARD_V2.md`, `plan/history/CONNECTOR_HEALTH.md`,
 `plan/history/NORTH_STAR_v2.md`, `plan/history/NORTH_STAR_CHECK_2026-11-03.md`, `plan/history/EXPERIENCE_NORTH_STAR.md`, `plan/history/RESEARCH_BOARD_REVIEW.md`,
 `plan/history/ALIGNMENT_REVIEW*.md`, `plan/history/ORDER_LANDING_MEMO.md`, `ORCHESTRATOR_HANDOFF.md`, `plan/history/FRESH_AGENT_PROMPT.md`,
 `plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md`, `plan/history/BUILD_DEFECT_MAP.md`, `plan/history/SPEC_*.md`, `plan/history/BIWEEKLY_RUN.md`, `plan/history/TEAM_UPDATE.md`,
-`plan/history/PARTS_AND_HOMES.md`, `plan/history/FELIX_FOUNDATION_CHECK.md`. `FELIX_PARTS_MAP.md` stays live (see Foundation below).
+`plan/history/PARTS_AND_HOMES.md`, `plan/history/FELIX_FOUNDATION_CHECK.md`. `FELIX_PARTS_MAP.md` stays live (see Harness: Felix below).
 
 ## Who decides, and which source wins on a conflict
 
@@ -34,7 +34,7 @@ History (in `plan/history/`), read only when a task points at it: `plan/history/
    claim against 2 to 4. For their known blind spots (ranking by ticket heat, tone), see `plan/history/RESEARCH_BOARD_REVIEW.md`.
 6. **The platform transformation blueprint** (agent-factory `context/platform_transformation_ref/`, dated Oct 29):
    strategy of record, wins on direction. Then the April strategy thesis, as background. Neither is fact about a client.
-   The **agent factory constitution** and ADRs set how agents are built (see `FOUNDATION.md`).
+   The **agent factory constitution** and ADRs set how agents are built (see `POSITION.md`).
 7. Older plan docs.
 
 ## Sources
@@ -57,7 +57,7 @@ History (in `plan/history/`), read only when a task points at it: `plan/history/
 | **Strategy of record** | agent-factory `context/platform_transformation_ref/` (blueprint v2.4, Oct 29) and its synthesis `context/05_strategic_direction.md` | Where this agent belongs: Operations, Wave 2, "import and ERP integrity"; no external agent name | Re-check each session |
 | **Agent factory constitution and ADRs** | agent-factory `standards/agent_factory_constitution.md`, `standards/adr/` (005, 006), `standards/topologies/`, `standards/skill-standard/` | Layers, lanes, topologies, the runtime harness every agent inherits | Re-check each session |
 | **Felix, plan and status** | Execution guide v14: https://claude.ai/code/artifact/9a9d2023-bd16-47e5-94a3-808aa3a69e73 (read it with the Artifact tool); "Felix in plain English" (Oct 22), "Felix skills" (Oct 30 and Nov 4), the Nov 4 working doc and branch convention: saved in `~/scratch/dataops/review/felix/` (they name people: read, never copy into the repo); L10 SuperCat for Sales notes (Nov 2, Notion): https://app.notion.com/p/svcapital/L10-Supercat-for-Sales-Discussion-40c231dbcd7080879b34c1f1ac336bd7 | Felix's harness principles, status and freeze dates (so asks to engineering don't collide with Dec 1) | Guide versions move weekly |
-| **Foundation: Felix** | Code: supercat_server branch **`felix/local`** (pinned `bc649401d`; `spike/ecat-web` is stale since Oct 27): `app/services/rep_assistant/facts/`, `claims/`, `config/rep_assistant/`. Factory: `~/scratch/dataops/agent-factory` (`SuperCatSolutionsLLC/agent-factory`, pinned `944c7a34`), `agents/sales_assistant/`; ADRs 005, 006; `standards/evals/run_golden_set.py`. Take vs skip: `FOUNDATION.md` §7 | The harness this agent inherits: contracts, golden sets on the factory runner, release records. **Foundation, not template**: take only what `plan/FELIX_PARTS_MAP.md` lists under Take | Pull `origin/main` before relying on the runner |
+| **Harness: Felix** | Code: supercat_server branch **`felix/local`** (pinned `bc649401d`; `spike/ecat-web` is stale since Oct 27): `app/services/rep_assistant/facts/`, `claims/`, `config/rep_assistant/`. Factory: `~/scratch/dataops/agent-factory` (`SuperCatSolutionsLLC/agent-factory`, pinned `944c7a34`), `agents/sales_assistant/`; ADRs 005, 006; `standards/evals/run_golden_set.py`. Take vs skip: `POSITION.md` §7 | The harness this agent inherits: contracts, golden sets on the factory runner, release records. **A harness, not a template**: take only what `plan/FELIX_PARTS_MAP.md` lists under Take | Pull `origin/main` before relying on the runner |
 | Onboarding agents (file-landing checks) | `~/repos/supercat-4.0` `onboarding-agents/1-ingestion/` (never `~/supercat-4.0` or iCloud) | Upstream checks A1, B6, B7 (pinned in `releases/data-ops-v0.yaml`) | Pinned |
 | **Private folder** | `~/scratch/dataops/private/` (Mac mini only) | `fixture_orgs.md` (pseudonym key), `px1_key.json`, `raw/` reads, `runs/`, `reports/` (pages for Kylor), the newest `HANDOFF_ADDENDUM_*.md` | Never commit |
 | Kylor's memory notes | `~/.claude/projects/-Users-kylorjohnson/memory/` (`dataops-*` files) | How Kylor wants to work; corrections | Loaded automatically |
