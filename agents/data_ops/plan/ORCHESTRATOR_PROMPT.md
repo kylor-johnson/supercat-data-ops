@@ -74,8 +74,12 @@ propose task notes or handoff edits. A reviewer that makes a fix itself can't st
 - **Kyla's reads** of the three-card and pictures pages: still pending.
 - **Stale worktrees:** audit, foundation and importer-docs removed (Kylor's yes). `../supercat-data-ops-skills-doc` can go too, now merged.
 - **Two commits on main from another session** (`d7c1a45` iCloud private folder, `2362854` step 4 in the SFS ticket shape) changed PATH.md; assumed Kylor's, told him 2026-11-04.
-- **F21's spam-marked inventory emails are a non-issue:** the loads run about 5 hours before the email arrives
-  (read 2026-11-04).
+- **F21's spam-marked inventory emails are a non-issue:** the inventory loads kept landing every weekday through
+  Nov 4. Corrected 2026-11-05 from read R1: the loads run at about 10:11 UTC, right after the email arrives; the
+  ~05:05 events are empty (no file block). The earlier "5 hours before the email" was wrong; the conclusion holds.
+- **F32's imports stopped Nov 2 with five files left** (Product Engineering Reality, Nov 5; raised by the every-load
+  worker): a CEO-page claim, so check the org's own state for that date before any case relies on it. It belongs to
+  "Is every feed still arriving?" (fix queue row 11), not row 2.
 
 **Private addenda:** `~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-04b.md` (second orchestrator) and
 `..._2026-11-04c.md` (third: the skills doc and measure Stop 1 decisions, Kylor's verbatim notes, the session map).
