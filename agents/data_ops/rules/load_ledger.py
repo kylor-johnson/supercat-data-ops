@@ -289,7 +289,8 @@ def outcome(row: dict) -> str:
 def per_load(led: Ledger) -> list[dict]:
     """One line per load, every feed: the outcome, its counts, and per pattern whether it is new or recurring. A
     pattern's first_seen is its first load in this read; 'new' only when the feed has an earlier load in the read
-    without it (a pattern in the read's first load may be older: before_window)."""
+    without it (a pattern in the read's first load may be older: before_window). in_every_load: the pattern's final
+    count of loads equals the feed's loads in the read, and that is more than one (review of Stop 2, 2026-11-05)."""
     rows = sorted(led.rows, key=lambda r: (str(r["loaded_at"]), r.get("block_no", 0)))
     by_feed: dict[str, list[dict]] = {}
     for r in rows:
@@ -315,4 +316,9 @@ def per_load(led: Ledger) -> list[dict]:
                         "warnings": (int(r.get("warnings") or 0) - skipped) if skipped is not None else None,
                         "fatal_messages": r.get("fatal_messages", []), "patterns": patterns,
                         "loads_of_feed": len(loads), "load_index": k})
+        for x in out:  # in_every_load: the pattern is in every load of this feed in the read, and the read has more than one
+            if x["feed"] != feed:
+                continue
+            for p in x["patterns"]:
+                p["in_every_load"] = len(loads) > 1 and seen[p["key"]]["loads_with"] == len(loads)
     return sorted(out, key=lambda x: (str(x["loaded_at"]), x["feed"]))
