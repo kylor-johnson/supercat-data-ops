@@ -17,7 +17,7 @@ How it works:
 
 ## Next (in order)
 
-**Re-ordered 2026-11-04 under the skills doc's harness backlog** (`plan/SKILLS.md` section 5, merged `d7fe9c3`): a gap that blocks many skills goes ahead of a fix that touches one. Kylor's call holds: "every load accounted for" runs first. **Path step 2 (measure) is done (`d7e7f6d`, 2026-11-05): every row below is scored against `evals/BASELINE_v3.md`; a row counts only when its scored lines turn ok and go back to gate, and no other line gets worse. Row 2 (every load accounted for) is done (`f870048`, 2026-11-05). Next: Order 2, row 12 (one org per read, in code); its task note comes from the orchestrator.** Row numbers are ids and don't change; the Order column is the run order.
+**Re-ordered 2026-11-04 under the skills doc's harness backlog** (`plan/SKILLS.md` section 5, merged `d7fe9c3`): a gap that blocks many skills goes ahead of a fix that touches one. Kylor's call holds: "every load accounted for" runs first. **Path step 2 (measure) is done (`d7e7f6d`, 2026-11-05): every row below is scored against `evals/BASELINE_v3.md`; a row counts only when its scored lines turn ok and go back to gate, and no other line gets worse. Row 2 (every load accounted for) is done (`f870048`, 2026-11-05). Next: Order 2, row 12 (one org per read, in code): task note `plan/tasks/ONE_ORG_PER_READ.md`.** Row numbers are ids and don't change; the Order column is the run order.
 
 | Order | # | Fix (audit number) | What | Owner | Size | Waits on | Why here (`plan/SKILLS.md` section 5) |
 |---|---|---|---|---|---|---|---|

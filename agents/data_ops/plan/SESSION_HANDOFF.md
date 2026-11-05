@@ -11,7 +11,7 @@ merged at `f870048`.** `main` had an earlier merge of the pre-review head (`6986
 Mac's checkouts and the reviewer didn't make it; `f870048` puts the two review fixes on top, so `main` is the stamped
 version. Rule: nothing merges before the stamp. After the merge the orchestrator moved row 2 to Done, added F51's
 refused-customer case to Skill 1, marked the ledger-line backlog row built, and corrected F21's load times in Skill 3.
-Next: fix queue row 12 (one org per read, in code); task note to come. Known limits: the per-load item count runs only
+Next: fix queue row 12 (one org per read, in code), task note `plan/tasks/ONE_ORG_PER_READ.md`. Known limits: the per-load item count runs only
 for a pattern in every load of a feed; `rules/test_ledger.py` runs through `test_foundation.py` (alone it needs the
 rules folder on the path, so `python3 -I` can't import it). Worker's record of the build: Review (FIX FIRST): `942e51f` (ledger: `in_every_load` only when a
 pattern is in every load of a read of more than one load; tests for 1 of 3 and a one-load read) and `47b4ada` (a

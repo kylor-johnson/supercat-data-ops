@@ -53,9 +53,8 @@ factory runner's skip-on-absent-field gap stays worked around in `run_rules.py`.
 **Update 2026-11-05, later (fourth orchestrator):** every load (row 2) stamped after one FIX FIRST round ("in every
 load" claimed for a pattern in 1 of 3 loads; MS-S1a still led with 833 warnings) and merged `f870048`. Lesson: read the
 answers the cases now produce, not only the numbers. An early merge of the pre-review head (`6986b36`) reached `main`
-before the stamp, from no checkout on this Mac; superseded. **Your next task: write the task note for fix queue row 12
-(one org per read, in code)**, re-reading PATH.md first. `../supercat-data-ops-every-load` and `-measure` can go once
-their sessions end (ask Kylor).
+before the stamp, from no checkout on this Mac; superseded. Row 12's task note is written (`plan/tasks/ONE_ORG_PER_READ.md`); **your next task: review its Stop 1.** The measure and
+every-load worktrees are removed (Kylor, 2026-11-05: nothing running).
 
 **History, the measure Stop 2 review (done):** against `plan/tasks/MEASURE.md`, `PATH.md` and the Stop 1
 conditions:
