@@ -21,8 +21,8 @@ sources:
   git_blob_sha: c89420be9e616d10f22e1805a8cce2948b8c93fc
   sha256: e78cbe79b49e2f1a898d03eb4d3a8d6b7c6e508c6a90f4e3a1def801d66e1d47
 - path: agents/data_ops/CHARTER.md
-  git_blob_sha: c9c02d8c19e886aecd650436abb98dd580a29642
-  sha256: 18b716f3fe28e1d3d05ac79484fd5292680ee701424236f64476738956e89b1a
+  git_blob_sha: 9004fcbef231a8c938722b8bc3590a0444a2cf01
+  sha256: 24e2217719b90c53b77c52bf7abe1affdc386e54e924b1eaf32bf3ccfcd85a98
 - path: agents/data_ops/IMPORT_BEHAVIOR.md
   git_blob_sha: 021cf38faf66862f2889bd96891ee65fe2bc76c7
   sha256: 7000d9f1e3b902b18b7cb76f86b99736e9a402bfbbb654959bf62a47a9bed02e
@@ -687,8 +687,8 @@ runtime_layers:
       git_blob_sha: c89420be9e616d10f22e1805a8cce2948b8c93fc
       sha256: e78cbe79b49e2f1a898d03eb4d3a8d6b7c6e508c6a90f4e3a1def801d66e1d47
     - path: agents/data_ops/CHARTER.md
-      git_blob_sha: c9c02d8c19e886aecd650436abb98dd580a29642
-      sha256: 18b716f3fe28e1d3d05ac79484fd5292680ee701424236f64476738956e89b1a
+      git_blob_sha: 9004fcbef231a8c938722b8bc3590a0444a2cf01
+      sha256: 24e2217719b90c53b77c52bf7abe1affdc386e54e924b1eaf32bf3ccfcd85a98
     - path: agents/data_ops/IMPORT_BEHAVIOR.md
       git_blob_sha: 021cf38faf66862f2889bd96891ee65fe2bc76c7
       sha256: 7000d9f1e3b902b18b7cb76f86b99736e9a402bfbbb654959bf62a47a9bed02e

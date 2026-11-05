@@ -37,7 +37,7 @@ How it works:
 
 | Fix (audit number) | What | Who | Next step |
 |---|---|---|---|
-| Alert channel (fix 5) | Which channel client alerts go out on; then a one-page spec. Gates anything client-facing (charter bar 6) | Kylor, then a worker | Kylor's open decision |
+| Alert channel (fix 5) | Which channel client alerts go out on; then a one-page spec. Gates anything client-facing (charter bar 6) | Kylor, then a worker | Decided 2026-11-05: built at the very end, once the agent is hardened and tested; support-only until then |
 | Schedule and service identity (fix 3) | Blocks all 10 checks (charter bar 5) | Engineering, through Kylor | Kylor's call when to raise it |
 | Skills and memory notes (fix 11) | Conflicts 11 to 24: ten in the `ecat-*` skills, two in memory notes, one more in a template | Orchestrator drafts each edit for Kylor's yes (skills are his); the orchestrator corrects the memory notes after re-checking the code | After fix 1, so the reference it cites is already corrected |
 
