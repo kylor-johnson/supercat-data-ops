@@ -57,8 +57,8 @@ Felix's runtime on supercat_server `felix/local`. What we take is in `plan/FELIX
 | Step | What | State |
 |---|---|---|
 | 0 | Foundation: the harness (typed facts, claim check, ledger, check files, release record); then the audit and charter | Done (`91eba8b`, `e712d49`) |
-| 0a | Importer reference corrected (fix queue row 1), because every skill cites it | In flight (`do/importer-docs`) |
-| 1 | **Skills doc:** the job matrix for the whole data pipe and its commercial future (ERP connections, ingestion and mapping, every import event, change propagation, catalog QA, orders landing; client admin, client data-ops person or integrator, SuperCat support, onboarding, engineering), stage-tagged; each job as a skill in the five parts, tied to its wedge and board case; the harness backlog ranked by how many skills each gap blocks, which becomes the build order | **NOW**: task note `plan/tasks/SKILLS_DOC.md`, running alongside 0a |
+| 0a | Importer reference corrected (fix queue row 1), because every skill cites it | Done (`2f79aa4`) |
+| 1 | **Skills doc:** the job matrix for the whole data pipe and its commercial future (ERP connections, ingestion and mapping, every import event, change propagation, catalog QA, orders landing; client admin, client data-ops person or integrator, SuperCat support, onboarding, engineering), stage-tagged; each job as a skill in the five parts, tied to its wedge and board case; the harness backlog ranked by how many skills each gap blocks, which becomes the build order | **NOW**: task note `plan/tasks/SKILLS_DOC.md`, worker running (`do/skills-doc`) |
 | 2 | **Measure:** build the board's five-case golden set, plus our cases; score today's agent: caught, missed, or not visible from our side | Next |
 | 3 | **Make it good:** `plan/FIX_QUEUE.md`, re-ordered under the step 1 backlog; one change at a time against the baseline | After 2 |
 | 4 | **Decide:** the charter's seven-condition bar as launch checks; the board's monitor-screen and alert-channel spec; the Rails read contracts and schedule handed to engineering | After 3 |
@@ -66,7 +66,8 @@ Felix's runtime on supercat_server `felix/local`. What we take is in `plan/FELIX
 | 6 | **Next and later:** diagnose and propose; then map and load (the north star), growing into Product Ingestion | After 5 |
 
 Open decisions that are Kylor's (track, don't re-ask): ERP read access; the client alert channel; who verifies F22's
-NetSuite export in production; where the path lives in Jira.
+NetSuite export in production; whether to tell engineering that F22's Hold for Confirmation orders and Quotes go
+into NetSuite as Sales Orders. The path lives in GitHub (this file), not Jira (Kylor, 2026-11-04).
 
 ## 4. The gate: every session follows this
 

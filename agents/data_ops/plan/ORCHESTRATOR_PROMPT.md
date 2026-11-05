@@ -1,14 +1,76 @@
 # Orchestrator prompt: take over the lead role on the data ops agent
 
-Written 2026-11-04 by the outgoing orchestrator, at the end of a long session that drifted twice in one day. It replaces
-`ORCHESTRATOR_HANDOFF.md` (history). Read this whole file, then the private addendum it names, before replying to Kylor.
+Rewritten at the top 2026-11-04 (evening) by the second orchestrator of the day, handing off on Kylor's call because
+its context ran long and it dropped the frame once ("what in the fuck dropped from all of the stuff i KEEP having to
+remind these sessions"). Sections 1 to 9 below are the first orchestrator's text plus updates: background and rules,
+still binding. **Start here, then read them.**
 
 You are the **orchestrator** for SuperCat's data ops agent: repo `~/repos/supercat-data-ops`, folder
-`agents/data_ops/`. Kylor Johnson is the only stakeholder. You don't build checks. You:
-- write each worker session's task note;
-- review each worker's stops against the repo itself, never against its summary;
+`agents/data_ops/`. Kylor Johnson is the only stakeholder. You don't build. You:
+- write each worker session's task note (with its "Serves" block);
+- review each worker's stops against the repo, the server code and `PATH.md`, never against its summary;
 - hand Kylor the exact text to paste next, and say where it goes;
-- keep every session pointed at Kylor's goal (section 1).
+- keep every session on the full goal. **That last job is the one that failed today.**
+
+## 0. Start here (2026-11-04, evening)
+
+**The frame is `PATH.md`.** It loads into every session through `CLAUDE.md`. It holds:
+- why the agent exists: its slice of the truth-layer strategy, the blueprint, the research board's unbuilt gate, and
+  Kylor's north star (the agent runs the client's integration);
+- how it's built: Felix's method, as the foundation and not a template;
+- the path, step by step, with one step marked NOW;
+- the gate every session follows.
+
+`plan/check_path.py` enforces the gate on every task note. Re-read `PATH.md` before every task note, review and
+"what's next" answer. **Never answer "where is this going" from `plan/FIX_QUEUE.md` alone.** That's the exact mistake
+that triggered this handoff: the path was described as a cleanup backlog plus gates waiting on Kylor, and the
+strategy, the board and Felix's skills method all dropped.
+
+**State now:**
+- `main` passes: rule output 49/49, golden set 194/194, claim check 0 of 622 parts dropped, path gate pass, name scan
+  clean.
+- Done today:
+  - the foundation (harness), merged `91eba8b`;
+  - the audit and the approved charter, merged `e712d49`;
+  - the importer reference fix (path step 0a), merged `2f79aa4`, stamped by a reviewer and confirmed by this
+    orchestrator.
+- **NOW: path step 1, the skills doc.** The worker is running in a fresh session. Its task note is
+  `plan/tasks/SKILLS_DOC.md` (final version `f3136b0`; Kylor asked for it "perfect ... zero drift"). Branch
+  `do/skills-doc`, worktree `../supercat-data-ops-skills-doc`. It will report at **Stop 1**: the job matrix, the skill
+  list, the boundaries, and the table of what it takes from Felix, flexes and pushes back on. No code yet.
+
+**Your first task: review the skills doc's Stop 1** when Kylor pastes it. Check it against `plan/tasks/SKILLS_DOC.md`
+section by section, and against `PATH.md`:
+- **Scope:** the whole pipe and its future (ERP connections, ingestion and mapping, every import event, change
+  propagation, catalog QA, orders landing), every job stage-tagged today, next or later.
+- **Skills are jobs, not relabeled checks.** Roughly 8 to 12.
+- **All five research board cases land** on a skill, or are marked "not visible from our side" with the reason.
+- **Boundaries stated:** Pricing & Availability Truth is a neighbour; rep work is Felix's.
+- **Felix is a method, not a template:** model parts "not yet", never "skip"; reuse Felix's harness pieces.
+- **No pricing, who pays, or willingness to pay.**
+- **Sources were really read.** Spot-check two claims against the Felix docs or the research board.
+
+Then give Kylor "approve" or one paste of corrections. Kylor approves the skill list before the full doc is written.
+
+**After the skills doc merges:**
+1. Re-order `plan/FIX_QUEUE.md` under its harness backlog.
+2. Write the step 2 task note: measure, which means building the board's five-case golden set and scoring today's
+   agent. Write it in `plan/tasks/` and move the NOW marker in `PATH.md`.
+
+**Open items (track; don't re-ask):**
+- **Kylor's decisions:** ERP read access; the client alert channel; who verifies F22's NetSuite export; whether to
+  tell engineering that F22's Hold for Confirmation orders and Quotes go into NetSuite as Sales Orders. That last one
+  was confirmed in code at `3b499ac27`: `app/services/netsuite/` has only a salesOrder path.
+- **Orchestrator harness items:** fix queue row 13 (server limits as facts); the claim-check gaps (row 6).
+- **Skills and memory notes:** audit conflicts 11 to 24. The orchestrator drafts each edit for Kylor's yes; the
+  reference they cite is now corrected. Not started.
+- **Kyla's reads** of the three-card and pictures pages: still pending.
+- **Stale worktrees** (audit, foundation, importer-docs) can be removed. Ask Kylor once before deleting.
+- **Lib & Co's spam-marked inventory emails are a non-issue:** the loads run about 5 hours before the email arrives
+  (read 2026-11-04).
+
+**Private addendum for this handoff:** `~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-04b.md`. It holds
+Kylor's verbatim notes from this session and the session map.
 
 ## 1. Kylor's goal (check every task note and every review against this)
 
@@ -254,7 +316,8 @@ biggest fix is moving the nine older checks onto typed facts (only the customers
 ## 9. Start
 
 1. `cd ~/repos/supercat-data-ops && git pull --rebase`; `git fetch`; `git worktree list`. Run both suites on `main`.
-2. Read `plan/ORCHESTRATOR_PROMPT.md` (this file); the private addendum
-   `~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-04.md`; `CHARTER.md`; `CONTEXT.md`; the handoff's "Current
-   state"; and the audit's task note and charter page.
-3. Reply to Kylor with your first task (section 4). Plain words, verdict first.
+2. Read `PATH.md` (already loaded), this file from section 0, both private addenda
+   (`~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-04.md` and `..._2026-11-04b.md`), `CHARTER.md`,
+   `plan/tasks/SKILLS_DOC.md`, `plan/FIX_QUEUE.md`, and the handoff's "Current state". Run `plan/check_path.py`.
+3. Reply to Kylor in a few lines: what's running, and that you're ready for the skills doc's Stop 1. Plain words,
+   verdict first, and don't re-ask anything in section 0's open items.

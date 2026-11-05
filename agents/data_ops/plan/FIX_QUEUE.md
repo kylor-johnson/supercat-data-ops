@@ -21,7 +21,7 @@ How it works:
 
 | # | Fix (audit number) | What | Owner | Size | Waits on |
 |---|---|---|---|---|---|
-| 1 | Importer docs (fix 10). **Task note written 2026-11-04** | Correct conflicts 1 to 10 in `IMPORT_BEHAVIOR.md`, `RULES.md`, `templates.json`, the check contracts and the POV: an over-long line refuses the whole file; products upsert and soft-delete (not a full replace); an unknown item's inventory row is saved with a warning (the inventory card note says "skipped"); a customers file is refused whole on more than a missing column; portal rows load with an unparseable field left empty; no row count is logged, so "N of M lines" has M NOT CHECKED | Worker | S to M | Nothing |
+| 1 | Importer docs (fix 10). **Done: merged `2f79aa4`** | Correct conflicts 1 to 10 in `IMPORT_BEHAVIOR.md`, `RULES.md`, `templates.json`, the check contracts and the POV: an over-long line refuses the whole file; products upsert and soft-delete (not a full replace); an unknown item's inventory row is saved with a warning (the inventory card note says "skipped"); a customers file is refused whole on more than a missing column; portal rows load with an unparseable field left empty; no row count is logged, so "N of M lines" has M NOT CHECKED | Worker | S to M | Nothing |
 | 2 | Every load accounted for (fix 1) | Rebuild the warnings check as one line per load, for every feed at every org: what landed, what didn't and why, recurring vs new warnings (the onboarding agents' message masking), lines the reader skipped for bad quoting, the fatal tier. First case: F21's unknown-item warning on every inventory load since Oct 15. Takes in the rejected-file check | Worker; ledger changes proposed to the orchestrator | L | Fix 1 |
 | 3 | Inventory overwrite false alert (fix 6) | Adopt the onboarding agents' two-files test (coverage, alternation rate, volume) and its known-answer cases; drop loads refused outright; NOT CHECKED when the read limit is hit | Worker | M | Two reads, needs Kylor's yes (F15 inventory Aug 5 to Sep 5; one high-volume drift org, last 30 days) |
 | 4 | Intent, then the products wipe guard (fix 2) | One private intent file (who, when, source; refused if any is missing), read by every check that offers "mark intended". Then the products guard (DO-14), with the Aug 18 wrong-org wipe as its failure case | Worker | M + M | Fix 2 |
@@ -48,3 +48,4 @@ How it works:
 | Fix | Merge commit | Date |
 |---|---|---|
 | The audit itself (charter, grading, mechanical commits) | `e712d49` | 2026-11-04 |
+| Importer docs (fix 10): reference and support notes corrected to server code | `2f79aa4` | 2026-11-04 |
