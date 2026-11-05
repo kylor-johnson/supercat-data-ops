@@ -109,4 +109,12 @@ def every_load(fx: dict) -> list[str]:
     c = L.per_load(L.from_fixture(json.loads((FIXTURES / "MS-S1c.json").read_text(encoding="utf-8"))))
     if (c[0]["outcome"], c[0]["reader_skipped"], c[0]["warnings"]) != ("rows_refused", 1, 2):
         bad.append(f"per_load: MS-S1c is 1 line skipped apart from 2 warnings: {c[0]}")
+    f = L.per_load(L.from_fixture(json.loads((FIXTURES / "MS-S1f.json").read_text(encoding="utf-8"))))
+    barcode = [q for x in f for q in x["patterns"] if "Barcode" in q["pattern"]]
+    if len(f) != 3 or not barcode or any(q["in_every_load"] for q in barcode):
+        bad.append(f"per_load: F54's Barcode header is in 1 of 3 loads, never 'in every load': {barcode}")
+    if any(q["in_every_load"] for q in c[0]["patterns"]):
+        bad.append("per_load: a one-load read never says 'in every load'")
+    if not all(q["in_every_load"] for x in a for q in x["patterns"]):
+        bad.append("per_load: F21's item is in every one of the 17 loads")
     return bad

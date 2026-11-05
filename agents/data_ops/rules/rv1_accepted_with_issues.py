@@ -12,7 +12,8 @@ Lane: internal_ops until D6 (who sends the files) is answered; then also custome
 v0.2 (fix queue row 2, every load accounted for; plan/tasks/EVERY_LOAD.md, 2026-11-05):
 - one line per load, every feed, in the support note (load_ledger.per_load): clean, warnings that skip nothing, rows
   refused, refused whole (A2's tier; A2 keeps its own alert), each pattern recurring or new;
-- a pattern in every load of a feed is counted per load (items each load names), not as the total of its lines;
+- a pattern in every load of a feed is counted per load (items each load names), not as the total of its lines: the
+  answer leaves its line total out (the note keeps each load's lines);
 - lines the file reader skipped for bad quoting or encoding are counted apart, as rows that didn't load
   (file_reader.rb:62-83 at 3b499ac27);
 - an unknown header is named as a column skipped in every row (importer.rb:128-131 keeps the name,
@@ -272,11 +273,14 @@ def evaluate(fx: dict) -> Result:
     by_type = sorted({i["file_type"] for i in items}, key=lambda ft: -sum(i["rows"] for i in items if i["file_type"] == ft))
     for ft in by_type:
         mine = sorted((i for i in items if i["file_type"] == ft), key=lambda i: (-i["files"], -i["rows"]))
-        refused = sum(i["rows"] for i in mine if i["severity"] == "error")
-        skipped = sum(i["rows"] for i in mine if i["skips_line"])
-        warned = sum(i["rows"] for i in mine if i["severity"] == "warning" and not i["skips_line"])
+        for i in mine:  # counted per load (items each load names), so its line total stays out of the answer
+            i["per_load"] = bool(ITEM_LABELS.get(label(i["pattern"]))) and i["every_load"]
+        totalled = [i for i in mine if not i["per_load"]]
+        refused = sum(i["rows"] for i in totalled if i["severity"] == "error")
+        skipped = sum(i["rows"] for i in totalled if i["skips_line"])
+        warned = sum(i["rows"] for i in totalled if i["severity"] == "warning" and not i["skips_line"])
         flagged = _files_flagged(events, ft, approved)
-        s = _S(typed).w(f"{ft}: ").n(f"{ft}.files_flagged", flagged).w(" of ").n(f"{ft}.files", files_of_type[ft]).w(" files, ")
+        s = _S(typed).w(f"{ft}: ").n(f"{ft}.files_flagged", flagged).w(" of ").n(f"{ft}.files", files_of_type[ft]).w(" files")
         counts = []
         if refused:
             counts.append(("rows_refused", refused, " rows refused", "refused_lines", "refused"))
@@ -288,7 +292,7 @@ def evaluate(fx: dict) -> Result:
         if warned:
             counts.append(("warnings", warned, " warnings", "warning_lines", "warned"))
         for k, (name, value, words, metric, scope) in enumerate(counts):
-            s.w(", " if k else "").n(f"{ft}.{name}", value, metric=metric, scope=scope).w(words)
+            s.w(", ").n(f"{ft}.{name}", value, metric=metric, scope=scope).w(words)
         s.w(". Most frequent: ")
         for k, i in enumerate(mine[:SHOWN_PER_TYPE]):
             lab = label(i["pattern"])
@@ -297,11 +301,11 @@ def evaluate(fx: dict) -> Result:
             s.w("; " if k else "").w(f"\"{lab}\" ").cite(typed.fact(f"{ft}.{i['key']}.label", lab, kind="feed",
                 metric="refusal_line" if i["severity"] == "error" else "warning_line"))
             s.w("in ").n(f"{ft}.{i['key']}.files", i["files"]).w(" files" if i["repeating"] else " file")
+            if i["per_load"]:
+                _per_load_clause(s, ft, i["key"], ITEM_LABELS[lab], sorted(i["series"]))
+                continue
             s.w(" (").n(f"{ft}.{i['key']}.lines", i["rows"], metric="refused_lines" if i["severity"] == "error" or i["skips_line"]
                        else "warning_lines", scope="reader_skipped" if i["skips_line"] else i["severity"]).w(f" {unit})")
-            verb = ITEM_LABELS.get(lab)
-            if verb and i["every_load"]:
-                _per_load_clause(s, ft, i["key"], verb, sorted(i["series"]))
         if len(mine) > SHOWN_PER_TYPE:
             s.w(", and ").n(f"{ft}.patterns_more", len(mine) - SHOWN_PER_TYPE, kind="feed").w(" more")
         s.w(".")
@@ -395,8 +399,8 @@ def _note(lines: list[dict], typed: _Typed) -> list[tuple[str, claim_check.Claim
                                                                 metric="refusal_line" if p["severity"] in ("error", "fatal") else "warning_line"))
             if p["new"]:
                 s.w("new in this load")
-            elif p["before_window"] and p["loads_with"] == x["load_index"] + 1:
-                s.w("in every load of this feed since the read began")
+            elif p["before_window"] and p.get("in_every_load"):
+                s.w("in every load of this feed in the read")
             elif p["before_window"]:
                 s.w("first seen when the read began")
             else:
