@@ -9,6 +9,13 @@ from pathlib import Path
 import load_ledger as L
 
 FIX = Path(__file__).resolve().parent.parent / "evals" / "fixtures" / "LEDGER-F51-read.json"
+FIXTURES = FIX.parent
+
+# A block as the import log writes it (IMPORT_BEHAVIOR.md, 'Where it is logged'), with a reader skip in the server's
+# own wording (file_reader.rb:69-77 at 3b499ac27), a quote doubled by YAML, and a saved row's warning.
+SKIP_BLOCK = ("Products\n  - - - :warning\n      - 'Line 7: Illegal quoting, probably in the following text: Ivory\"'\n"
+              "    - - :warning\n      - 'Line 9: Related item ''R1'' not found'\n"
+              "    - - :error\n      - 'Line 12: error=Validation failed: Name can''t be blank, BaseItemCode=A-1'\n")
 
 
 def run() -> list[str]:
@@ -54,4 +61,52 @@ def run() -> list[str]:
     firsts = L.first_ok_per_day(led)
     if firsts.get("Products", [None])[0] != "2026-11-04T06:24" or "Customers" not in firsts:
         bad.append(f"ledger first_ok_per_day wrong: {firsts}")
+    bad += every_load(fx)
+    return bad
+
+
+def every_load(fx: dict) -> list[str]:
+    """Fix queue row 2: decode, mask, reader skips, one line per load (plan/tasks/EVERY_LOAD.md)."""
+    bad = []
+    fatal = next(r for r in fx["rows"] if r["fatal"])
+    lines = L.decode_block(fatal["block_text"])
+    sev = [s for s, _n, _m in lines]
+    if sev.count("fatal") != fatal["fatal"] or sev.count("warning") != fatal["warnings"]:
+        bad.append(f"decode_block: severities {sev} don't match the SQL counts of the F51 08:07 block")
+    if ("fatal", 1, "BaseItemCode field is missing") not in lines:
+        bad.append(f"decode_block: the F51 fatal line lost its text or line number: {lines}")
+    if any(L.is_reader_skip(m) for _s, _n, m in lines):
+        bad.append("is_reader_skip: the cleancsv and unknown-field warnings are not reader skips")
+    issues = {i["pattern"]: i for i in L.issues_from_text(SKIP_BLOCK)}
+    q = issues.get("Illegal quoting, probably in the following text: ...")
+    if not q or not q["skips_line"] or q["rows"] != 1:
+        bad.append(f"issues_from_text: the bad-quoting line must be one reader skip: {issues}")
+    if "Related item Q not found" not in issues or issues["Related item Q not found"]["skips_line"]:
+        bad.append(f"mask: a quoted code becomes Q and a saved row's warning skips nothing: {list(issues)}")
+    err = [i for i in issues.values() if i["severity"] == "error"]
+    if len(err) != 1 or err[0]["named"] != 1 or "BaseItemCode=X" not in err[0]["pattern"]:
+        bad.append(f"issues_from_text: the refused row names one item, masked to X: {err}")
+    row = L.rows_from_event("E1", "2026-11-05T06:00", "---" + L.SEP + SKIP_BLOCK, with_text=True)[0]
+    if (row["reader_skipped"], L.outcome(row)) != (1, "rows_refused"):
+        bad.append(f"rows_from_event: a reader skip makes the load 'rows_refused': {row['reader_skipped']}, {L.outcome(row)}")
+    if L.mask("Line 27: Code=AB-1 and 'x' at 12.5") != "Line N: Code=X and Q at N":
+        bad.append(f"mask: not the onboarding agents' order: {L.mask('Line 27: Code=AB-1 and x at 12.5')}")
+    if L.reader_skipped({"warnings": 3}) is not None:
+        bad.append("reader_skipped: warnings with no decoded lines are NOT CHECKED (None), never 0")
+    led = L.build("F51", fx["rows"], max_events=500)
+    one = L.per_load(led)
+    if len(one) != len(fx["rows"]):
+        bad.append(f"per_load: {len(one)} lines for {len(fx['rows'])} loads; every load gets one")
+    at = {(x["loaded_at"][11:16], x["feed"]): x["outcome"] for x in one}
+    if at.get(("06:24", "Products")) != "clean" or at.get(("08:07", "Products")) != "refused_whole":
+        bad.append(f"per_load: F51 06:24 must be clean and 08:07 refused whole: {at}")
+    a = L.per_load(L.from_fixture(json.loads((FIXTURES / "MS-S1a.json").read_text(encoding="utf-8"))))
+    last, first = a[-1]["patterns"][0], a[0]["patterns"][0]
+    if (len(a), last["loads_with"], last["new"], first["before_window"]) != (17, 17, False, True):
+        bad.append(f"per_load: F21's item is recurring in 17 of 17 loads, never new: {len(a)}, {last}")
+    if any(x["outcome"] != "warnings" for x in a):
+        bad.append("per_load: 'Product not found, record ignored.' is a warning that skips nothing (row saved)")
+    c = L.per_load(L.from_fixture(json.loads((FIXTURES / "MS-S1c.json").read_text(encoding="utf-8"))))
+    if (c[0]["outcome"], c[0]["reader_skipped"], c[0]["warnings"]) != ("rows_refused", 1, 2):
+        bad.append(f"per_load: MS-S1c is 1 line skipped apart from 2 warnings: {c[0]}")
     return bad
