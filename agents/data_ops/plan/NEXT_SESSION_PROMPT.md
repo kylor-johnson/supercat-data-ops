@@ -30,8 +30,9 @@ until Kylor or Kyla flag something.
    `support-reality`, `support-ceo-assist`, `onboarding-reality`, `agent-research`, `productengineering-reality`.
    Turn the HTML into text and read the parts that touch data, imports, integrations, ERP, orders and catalog. Save
    copies to `~/scratch/dataops/review/`. Say in one line what changed since the Oct 28–30 editions the POV used.
-5. On the Mac mini, read the private addendum `~/scratch/dataops/private/HANDOFF_ADDENDUM_2026-11-03.md` (real names,
-   reads, page paths). If it is missing, you are on another machine: work only from the repo and say so.
+5. Read the private addendum `~/scratch/dataops/private/HANDOFF_ADDENDUM_2026-11-03.md` (real names, reads, page
+   paths). The private folder is shared by every Mac through iCloud Drive `dataops/`. If it's missing, this Mac isn't
+   set up yet: tell Kylor to run `zsh ~/Library/Mobile\ Documents/com~apple~CloudDocs/dataops/setup_this_mac.sh` once.
 
 ## The task
 

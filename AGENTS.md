@@ -48,7 +48,7 @@ SuperCat's agent-factory as one folder (`agents/data_ops/`). Read `agents/data_o
 | File-landing checks it adopts (A1 org fingerprint, B6 carry-forward diff, B7 lossy check) | `kylor-johnson/supercat-4.0`, `onboarding-agents/1-ingestion/` (pinned in `agents/data_ops/releases/data-ops-v0.yaml`, `upstreams`) |
 | Felix, whose harness it builds on (only what `agents/data_ops/plan/FELIX_PARTS_MAP.md` lists under Take) | `SuperCatSolutionsLLC/agent-factory`, `agents/sales_assistant/`, ADR 005 and 006 |
 | The running app | `SuperCatSolutionsLLC/supercat_server` |
-| Private files (Mac mini only) | `~/scratch/dataops/private/` (pseudonym keys in `fixture_orgs.md`) |
+| Private files (every Mac, through iCloud) | `~/scratch/dataops/private/` (pseudonym keys in `fixture_orgs.md`): a symlink into iCloud Drive `dataops/`; on a new Mac run `dataops/setup_this_mac.sh` once |
 
 Read supercat-4.0 from `~/repos/supercat-4.0` or GitHub `origin/main`, never from `~/supercat-4.0` or an
 iCloud copy (stale).

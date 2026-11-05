@@ -92,4 +92,4 @@ into NetSuite as Sales Orders. The path lives in GitHub (this file), not Jira (K
 | Fix queue | `plan/FIX_QUEUE.md` |
 | Strategy thesis, research board, CEO pages | `https://ceosystem.supercatsolutions.com/dashboard`; saved copies in `~/scratch/dataops/review/` (archive in `review/research/archive/`) |
 | Felix docs (they name people: private) | `~/scratch/dataops/review/felix/` |
-| Real names | `~/scratch/dataops/private/` only |
+| Real names, private pages, saved sources, Claude memory | `~/scratch/dataops/private/`, `review/`, `bin/` and the memory folder are symlinks into iCloud Drive `dataops/`, shared by every Mac. New Mac: run `zsh ~/Library/Mobile\ Documents/com~apple~CloudDocs/dataops/setup_this_mac.sh` once. Run sessions on one machine at a time |
