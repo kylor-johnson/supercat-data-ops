@@ -46,8 +46,9 @@ strategy, the board and Felix's skills method all dropped.
 **Update 2026-11-05 (fourth orchestrator):** measure Stop 2 reviewed, stamped by a fresh reviewer, merged `d7e7f6d`.
 PATH step 2 done; **NOW: step 3, fix queue row 2**, task note `plan/tasks/EVERY_LOAD.md` (`do/every-load`). Your next
 task: review that worker's Stop 1 (the line-per-load shape, its ledger change, how each target baseline line turns
-ok). Kylor's yes on the measure reads is recorded in addendum 04c. Open: proposing the factory runner's skip-on-absent-
-field fix to agent-factory (needs Kylor's yes); `../supercat-data-ops-measure` can go once its session ends.
+ok). Kylor's yes on the measure reads is recorded in addendum 04c. Kylor, 2026-11-05: **never touch the company repos**
+(agent-factory, supercat_server): `git fetch`/`git show` only; never propose a change there, not even for his yes. The
+factory runner's skip-on-absent-field gap stays worked around in `run_rules.py`. Open: `../supercat-data-ops-measure` can go once its session ends.
 
 **History, the measure Stop 2 review (done):** against `plan/tasks/MEASURE.md`, `PATH.md` and the Stop 1
 conditions:

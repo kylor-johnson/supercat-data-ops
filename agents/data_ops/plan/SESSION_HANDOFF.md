@@ -15,8 +15,8 @@ merge: rule output 68/68 with 26 soft assertions recorded as misses (0 now caugh
 4 queries (F21 inventory, F54 twice, F22 failed pushes), within Kylor's yes. After the merge the orchestrator pinned
 the baseline in the release record (C2), moved PATH's NOW marker to step 3 and wrote `plan/tasks/EVERY_LOAD.md` (fix
 queue row 2, branch `do/every-load`). Still open from the worker: the factory runner skips an assertion on a field the
-candidate lacks, so a miss reads as ok (worked around in `run_rules.py` for the new cases); proposing that to
-agent-factory waits on Kylor's yes.
+candidate lacks, so a miss reads as ok (worked around in `run_rules.py` for the new cases); Kylor, 2026-11-05: never touch
+the company repos; the workaround stays here and nothing goes to agent-factory.
 
 **Skills doc (history, 2026-11-04):**
 
