@@ -66,7 +66,7 @@ Then give Kylor "approve" or one paste of corrections. Kylor approves the skill 
   reference they cite is now corrected. Not started.
 - **Kyla's reads** of the three-card and pictures pages: still pending.
 - **Stale worktrees** (audit, foundation, importer-docs) can be removed. Ask Kylor once before deleting.
-- **Lib & Co's spam-marked inventory emails are a non-issue:** the loads run about 5 hours before the email arrives
+- **F21's spam-marked inventory emails are a non-issue:** the loads run about 5 hours before the email arrives
   (read 2026-11-04).
 
 **Private addendum for this handoff:** `~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-04b.md`. It holds
