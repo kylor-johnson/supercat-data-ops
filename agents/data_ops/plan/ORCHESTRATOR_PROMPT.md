@@ -26,7 +26,7 @@ You are the **orchestrator** for SuperCat's data ops agent: repo `~/repos/superc
 that triggered this handoff: the path was described as a cleanup backlog plus gates waiting on Kylor, and the
 strategy, the board and Felix's skills method all dropped.
 
-**State now (updated 2026-11-04, late, by the third orchestrator):**
+**State now (updated 2026-11-05 by the third orchestrator, handing off after its context was summarized):**
 - `main` passes: rule output 49/49, golden set 194/194, claim check 0 of 622 parts dropped, path gate pass, name scan
   clean.
 - Done today: the foundation (`91eba8b`); the audit and charter (`e712d49`); the importer reference fix, path step 0a
@@ -36,15 +36,22 @@ strategy, the board and Felix's skills method all dropped.
   the accepted Felix parts-map edits (model parts and writes move from Skip to Not yet); re-ordered
   `plan/FIX_QUEUE.md` under the backlog; wrote the step 2 task note.
 - **NOW: path step 2, measure.** Task note `plan/tasks/MEASURE.md`, branch `do/measure`, worktree
-  `../supercat-data-ops-measure`. Its Stop 1 is the case list, which cases exist, how a baseline miss is recorded
-  while the suite stays green, and any reads for Kylor's yes.
+  `../supercat-data-ops-measure`. **Stop 1 approved 2026-11-05 by the third orchestrator** (page
+  `~/scratch/dataops/private/reports/measure_2026-11-04.html`): 25 new cases (the board's five split into 7, plus 18
+  today-skill cases) and 4 existing; a baseline miss is a `"severity": "soft"` assertion tagged
+  `"baseline": "miss · <rule> v<version> · <date>"` that the factory runner already reports without failing, plus a
+  `--strict` run of the hand answers; one change to `rules/run_rules.py` (a case names its rule, `"rule_pair"`, and
+  soft misses print). Approval conditions are in the private addendum `ORCHESTRATOR_ADDENDUM_2026-11-04c.md`.
 
-**Your next task: review the measure step's Stop 1** against `plan/tasks/MEASURE.md` and `PATH.md`:
-- all five board cases are there, split where `plan/SKILLS.md` splits them; the ones we can't see are tests that the
-  agent says so, never dropped;
-- each today skill's "Missing:" cases from `plan/SKILLS.md` are listed, each with its opposite;
-- a miss stays a miss: no expectation bent to keep the suite green;
-- no rule changes or fixes (that's step 3); reads listed, none run without Kylor's yes.
+**Your next task: review the measure step's Stop 2** against `plan/tasks/MEASURE.md`, `PATH.md` and the Stop 1
+conditions:
+- every case from the Stop 1 page is built, or written as a spec only for next- and later-stage skills;
+- only the assertion today's rule misses is soft, each with its baseline tag; hand answers pass `--strict`; no
+  expectation was edited to pass;
+- the `rules/run_rules.py` change touches no rule's output (the 49 existing rule results are unchanged);
+- `evals/BASELINE_v3.md` has one line per case with its rule and version: caught, missed, or not visible (and
+  whether the agent says so); the release record was regenerated; both suites, the path gate and the name scan pass;
+- then send a fresh reviewer with `plan/REVIEW_PROMPT.md`.
 
 **Reviewer pastes:** tell the reviewer to read `plan/REVIEW_PROMPT.md` itself (Kylor asked not to paste whole files),
 say which checks don't apply, and that its reply to the worker is only "stamped, merged at <commit>". It must never
@@ -63,8 +70,8 @@ propose task notes or handoff edits. A reviewer that makes a fix itself can't st
 - **F21's spam-marked inventory emails are a non-issue:** the loads run about 5 hours before the email arrives
   (read 2026-11-04).
 
-**Private addendum for this handoff:** `~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-04b.md`. It holds
-Kylor's verbatim notes from this session and the session map.
+**Private addenda:** `~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-04b.md` (second orchestrator) and
+`..._2026-11-04c.md` (third: the skills doc and measure Stop 1 decisions, Kylor's verbatim notes, the session map).
 
 ## 1. Kylor's goal (check every task note and every review against this)
 
@@ -310,8 +317,10 @@ biggest fix is moving the nine older checks onto typed facts (only the customers
 ## 9. Start
 
 1. `cd ~/repos/supercat-data-ops && git pull --rebase`; `git fetch`; `git worktree list`. Run both suites on `main`.
-2. Read `PATH.md` (already loaded), this file from section 0, both private addenda
-   (`~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-04.md` and `..._2026-11-04b.md`), `CHARTER.md`,
-   `plan/tasks/SKILLS_DOC.md`, `plan/FIX_QUEUE.md`, and the handoff's "Current state". Run `plan/check_path.py`.
-3. Reply to Kylor in a few lines: what's running, and that you're ready for the skills doc's Stop 1. Plain words,
+2. Read `PATH.md` (already loaded), this file from section 0, the three private addenda
+   (`~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-04.md`, `..._2026-11-04b.md`, `..._2026-11-04c.md`),
+   `CHARTER.md`, `plan/SKILLS.md`, `plan/tasks/MEASURE.md`, `plan/FIX_QUEUE.md`, the measure Stop 1 page
+   (`~/scratch/dataops/private/reports/measure_2026-11-04.html`) and the handoff's "Current state". Run
+   `plan/check_path.py`.
+3. Reply to Kylor in a few lines: what's running, and that you're ready for the measure step's Stop 2. Plain words,
    verdict first, and don't re-ask anything in section 0's open items.
