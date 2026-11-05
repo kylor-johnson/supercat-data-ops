@@ -29,8 +29,16 @@ Abbreviations: `OI` = `app/models/importer/org_importer.rb`, `ARI` = `app/servic
   fewer refused rows still load, and a full-replace feed still replaces. `MAX_ERROR_RATE = 0.5` (`importer.rb:25`)
   is defined; NOT CHECKED whether anything uses it (the read found no use).
 - **So an error-only scan misses rows lost to the file reader.** The ledger's `refused_lines` counts `:error` lines
-  only; a line skipped with a reader warning is in `warnings`, mixed with warnings that skip nothing. NOT CHECKED:
-  counting them apart (an audit item in the handoff).
+  only; a line skipped with a reader warning is in `warnings`. Since 2026-11-05 (fix queue row 2) the ledger counts
+  them apart from the decoded text (`load_ledger.is_reader_skip()`, `reader_skipped`): "Illegal quoting, probably in
+  the following text: ..." (`FR:69-72`), any other CSV parse error with Ruby's message, which ends "in line 1." because
+  each line is parsed alone (`FR:67, 74`; the wording of those is Ruby's, Inferred), and "Invalid character encoding"
+  after line 1 (`FR:48, 80-83`). Without the text (a counts-only read) it is NOT CHECKED.
+- **An unknown header skips that column in every row, with one warning.** `Importer.create_header` logs "Line 1: Field
+  name X is unknown." as a `:warning` and keeps the name (`importer.rb:128-131`); the row builder sets nothing for a
+  name that is not a field, custom field or many-field (`app/services/importer/transformer.rb:262-270`). The products
+  importer's UPC field is `upc_value` (`app/services/importer/product_importer.rb:50`; labelled "UPC Value",
+  `app/models/custom_field.rb:78`).
 - **A file renamed `.failed` doesn't mean nothing changed:** any `:error` renames it, after the good rows loaded
   (OI:1179, 1417-1418).
 

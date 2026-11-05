@@ -2,14 +2,57 @@
 check: BC-DO-03
 title: A file loaded, but with refused lines or warnings
 rules:
-- RV1 v0.1 (rules/rv1_accepted_with_issues.py)
+- RV1 v0.2 (rules/rv1_accepted_with_issues.py): one line per load in the note (load_ledger.per_load); A2 v0.2 keeps its own alert (BC-DO-02)
 audience: support (review items, Kylor's decision 1)
-typed: false
-fact_ids: []
+typed: true
+fact_ids:
+- imports.evaluated
+- window.days
+- files.flagged
+- rows.approved
+- at.[*]
+- '[feed].files'
+- '[feed].files_flagged'
+- '[feed].rows_refused'
+- '[feed].lines_skipped'
+- '[feed].warnings'
+- '[feed].patterns_more'
+- '[feed].[pattern].label'
+- '[feed].[pattern].files'
+- '[feed].[pattern].lines'
+- '[feed].[pattern].items_per_load'
+- '[feed].[pattern].items_min'
+- '[feed].[pattern].items_max'
+- '[feed].[pattern].items_before_min'
+- '[feed].[pattern].items_before_max'
+- '[feed].loads'
+- code.unknown_header
+- code.importer_column.[*]
+- note.loads
+- load[*].fatal
+- load[*].fatal_message
+- load[*].refused
+- load[*].skipped
+- load[*].warnings
 card_parts:
-- name: sentence
+- name: headline
   required: true
+- name: sentence
+  required: true  # the nothing-to-review or NOT CHECKED answer: one sentence
+- name: type.[feed]
+  required: false
+- name: close
+  required: false
+- name: loads
+  required: true  # the note's first line: N of M loads, rows sent NOT CHECKED
+- name: load[*]
+  required: false  # one line per load in the note
 claim_rules:
+- fact_ids_resolve
+- one_as_of
+- subject_matches
+- no_bare_numbers
+- cause_requires_fact
 - status_words
 - banned_claims
 owns_cases:
@@ -19,6 +62,10 @@ owns_cases:
 - RV1-as-rejection
 - RV1-false
 - RV1-no-count
+- MS-S1a-recurring-item
+- MS-S1c-skipped-line
+- MS-S1f-unknown-header
+- MS-S1g-unmapped-items
 server_commit: 3b499ac27 (IMPORT_BEHAVIOR.md: one row vs whole file)
 needs:
 - need: schedule_and_service_identity
@@ -31,8 +78,8 @@ needs:
   why: rules/load_ledger.py (foundation item 6)
 - need: typed_facts_and_claim_check
   mark: boost
-  state: not_built
-  why: the check still renders untyped text; the claim check runs only status_words and banned_claims on it
+  state: built
+  why: RV1 v0.2 (2026-11-05): every number in the answer and the note cites a typed fact; all seven claim rules run
 - need: health_record
   mark: boost
   state: not_built

@@ -19,7 +19,15 @@ with rows affected and one fix each (correct the source and resend, or mark inte
 **Forbidden.** Calling a non-fatal `.failed` file "rejected" or "not loaded"; flagging a pattern the
 admin marked intended; line-level customer data in the message; no count.
 
-**Golden cases.** Existing: RV1 (failure, counterexample, miss, as-rejection, false, no-count).
+**Every load (RV1 v0.2, 2026-11-05, fix queue row 2).** The support note carries one line per load, every feed:
+loaded clean, loaded with warnings that skip nothing, loaded with N rows refused (and lines the file reader skipped,
+counted apart), or refused whole (A2's tier; A2 keeps its own alert, BC-DO-02). Each pattern says new or recurring,
+grouped by the onboarding agents' mask. A pattern in every load of a feed is counted per load, never as the total
+of its lines. An unknown header is a column skipped in every row; the importer's column is named only where the
+server names it (UPC: `upc_value`). Support only: a recurring unknown item reaches no client card.
+
+**Golden cases.** Existing: RV1 (failure, counterexample, miss, as-rejection, false, no-count); MS-S1a, S1c, S1f,
+S1g (measure, back to gate 2026-11-05).
 **Missing:** a `.failed` file with only non-fatal errors that loaded (Accuracy; F14's 11:06 taxonomy
 file, de-identified); the next-step line per pattern (Journey).
 

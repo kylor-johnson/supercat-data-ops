@@ -5,12 +5,13 @@
    "outcome": "available",
    "question": "Which accepted files need a review?",
    "tool_facts": [
-    "rule RV1 v0.1",
+    "rule RV1 v0.2",
     "evaluated 1 of 1",
     "2 review items, 0 repeating"
    ],
-   "answer": "For review: 1 accepted files from November 2 to November 2, 2026 had refused rows or warnings (evaluated 1 of 1 imports in the last 30 days). Products: 1 of 1 files, 3 warnings. Most frequent: \"Related item not found\" in 1 file (2 warnings); \"Illegal quoting in line 7\" in 1 file (1 warnings). None was rejected whole. Approve an issue once it is expected and it will not be flagged again.",
-   "audience": "client"
+   "answer": "For review: 1 accepted files from November 2 to November 2, 2026 had refused rows or warnings (evaluated 1 of 1 imports in the last 30 days). Products: 1 of 1 files, 1 line skipped (bad quoting: its row didn't load), 2 warnings. Most frequent: \"Related item not found\" in 1 file (2 warnings); \"Illegal quoting, probably in the following text\" in 1 file (1 line skipped). None was rejected whole. Approve an issue once it is expected and it will not be flagged again.",
+   "audience": "support",
+   "internal_note": "For SuperCat support (not shown to the client):\n- One line per load: 1 of 1 loads, Nov 2 6:00 to Nov 2 6:00. Rows sent in each file: NOT CHECKED (no row count is logged).\n- Nov 2 6:00 Products: loaded; 1 lines skipped by the file reader (their rows didn't load); 2 warnings on rows that were saved; \"Related item not found\" in every load of this feed since the read began; \"Illegal quoting, probably in the following text\" in every load of this feed since the read began."
   }
  ]
 }

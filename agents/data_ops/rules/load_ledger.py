@@ -19,10 +19,16 @@ Limits (NEXT_SESSION_PROMPT guardrail 5): SELECT only, one org, a date window, a
 the LIMIT is hit, the read is partial: `Ledger.limit_hit` is set and a gap is recorded, so a check can say NOT CHECKED
 for what fell outside. The SQL avoids the shapes the MCP validator rejects (CONTEXT.md, Traps): concat() and chr(10),
 no '||', no '%', no regexp, no LATERAL.
+
+Every load accounted for (fix queue row 2, 2026-11-05; plan/tasks/EVERY_LOAD.md): the block text, when a check asks
+for it, is decoded in Python (decode_block), each message masked to its shape (mask, from the onboarding agents) and
+classed as a reader skip or not (is_reader_skip), and per_load() gives one line per load. The SQL is unchanged: the
+MCP validator rejects regexp, so all of this runs over the text with_text=True already fetches.
 """
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 from facts import Registry
@@ -105,6 +111,8 @@ def rows_from_event(event_id, loaded_at: str, data: str, *, with_text: bool = Fa
                "block_chars": len(blk)}
         if with_text:
             row["block_text"] = blk
+            row["issues"] = issues_from_text(blk)
+            row["reader_skipped"] = sum(i["rows"] for i in row["issues"] if i["skips_line"])
         out.append(row)
     return out
 
@@ -154,6 +162,7 @@ def as_events(led: Ledger) -> list[dict]:
         e = events.setdefault(r["event_id"], {"event": r["event_id"], "created_at": r["loaded_at"], "sections": []})
         fatal, refused, warn = int(r["fatal"] or 0), int(r["refused_lines"] or 0), int(r["warnings"] or 0)
         e["sections"].append({"file_type": r["feed"], "fatal": fatal, "error": refused, "warning": warn,
+                              "reader_skipped": reader_skipped(r),
                               "information": r.get("information", 0), "rejected_whole": fatal > 0,
                               "clean": fatal == 0 and refused == 0, "issues": r.get("issues", []),
                               "fatal_messages": r.get("fatal_messages", [])})
@@ -168,3 +177,142 @@ def as_counts(led: Ledger, label: str) -> list[list]:
 def as_sizes(led: Ledger, label: str) -> list[list]:
     """OW1's view: [loaded_at, block_chars] per load of one feed."""
     return [[r["loaded_at"], r["block_chars"]] for r in led.feed(label)]
+
+
+# ------------------------------------------------------------------------- every load accounted for (fix queue row 2)
+
+SEVERITY_NAMES = ("information", "warning", "error", "fatal")
+_ENTRY = re.compile(r"- :(information|warning|error|fatal)\n[ \t]+- (.*?)(?=\n[ \t]*- - (?:- )?:[a-z]+\n|\s*\Z)", re.S)
+_LINE = re.compile(r"^Line (\d+):\s*")
+_CODE = re.compile(r"(?:BaseItemCode|Code|SKU|ItemNumber)=([^,'\s]+)")
+
+
+def _unquote(raw: str) -> str:
+    """One YAML scalar as the import log writes it: 'single' ('' is a quote), "double" or plain; folded to one line."""
+    s = raw.strip()
+    if len(s) >= 2 and s[0] == "'" and s[-1] == "'":
+        s = s[1:-1].replace("''", "'")
+    elif len(s) >= 2 and s[0] == '"' and s[-1] == '"':
+        s = s[1:-1].replace('\\"', '"').replace("\\\\", "\\")
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def decode_block(text: str) -> list[tuple[str, int | None, str]]:
+    """A feed block's lines as (severity, line number or None, message without its 'Line N: ' prefix). The format:
+    IMPORT_BEHAVIOR.md, 'Where it is logged' (OI:476, 489, 1729-1751). A block that is only '[]' is clean."""
+    out = []
+    for m in _ENTRY.finditer(text or ""):
+        msg = _unquote(m.group(2))
+        ln = _LINE.match(msg)
+        out.append((m.group(1), int(ln.group(1)) if ln else None, msg[ln.end():] if ln else msg))
+    return out
+
+
+# Ported from supercat-4.0 onboarding-agents/1-ingestion/acceptance/import_log.py TEMPLATE_EXPR (origin/main 65571d8;
+# the file last changed at 317eb67), Postgres regex to Python, same order: line numbers, identifiers, text after a
+# data-value colon, quoted values, bare numbers, whitespace. Our messages arrive without 'Line N: ' (decode_block), so
+# the first rule only matters for a message quoting another line.
+_MASK = [
+    (re.compile(r"Line [0-9]+"), "Line N"),
+    (re.compile(r"(BaseItemCode|Code|SKU|ItemNumber)=[^,'\s]+"), r"\1=X"),
+    (re.compile(r"(following text|unknown|not found|for product):.*$"), r"\1: ..."),
+    (re.compile(r"'[^']*'"), "Q"),
+    (re.compile(r"\b[0-9]+([.][0-9]+)?\b"), "N"),
+    (re.compile(r"\s+"), " "),
+]
+
+
+def mask(message: str) -> str:
+    """The message's shape, so the same issue on different lines, items or values counts as one pattern."""
+    text = message
+    for rx, repl in _MASK:
+        text = rx.sub(repl, text)
+    return text.strip()
+
+
+# The file reader skips a line with only a :warning, and the row never reaches the importer (file_reader.rb:62-83 at
+# 3b499ac27): a CSV parse error ("Illegal quoting, probably in the following text: ...", file_reader.rb:69-72; any
+# other CSV error keeps Ruby's message, which ends "in line 1." because each line is parsed alone, file_reader.rb:67,
+# 74; the message wording of other CSV errors is Ruby's and Inferred) or "Invalid character encoding" after line 1
+# (file_reader.rb:48, 80-82).
+_SKIP = [re.compile(r"^Illegal quoting\b"), re.compile(r"^Invalid character encoding$"),
+         re.compile(r"(?:in line 1|\(line 1\))\.$")]
+
+
+def is_reader_skip(message: str) -> bool:
+    msg = _LINE.sub("", message.strip())
+    return any(rx.search(msg) for rx in _SKIP)
+
+
+def issues_from_text(text: str) -> list[dict]:
+    """The block's warning, error and fatal lines grouped by masked pattern: rows (lines), named (distinct codes the
+    lines name, when they name one), skips_line (a reader skip: the row didn't load)."""
+    groups: dict[tuple, dict] = {}
+    for sev, _ln, msg in decode_block(text):
+        if sev == "information":
+            continue
+        g = groups.setdefault((sev, mask(msg)), {"severity": sev, "pattern": mask(msg), "rows": 0, "codes": set(),
+                                                 "skips_line": sev == "warning" and is_reader_skip(msg)})
+        g["rows"] += 1
+        g["codes"] |= set(_CODE.findall(msg))
+    return [{"severity": g["severity"], "pattern": g["pattern"], "rows": g["rows"],
+             "named": len(g["codes"]) or None, "skips_line": g["skips_line"]} for g in groups.values()]
+
+
+def reader_skipped(row: dict) -> int | None:
+    """Lines the file reader skipped in this block: from the row, else from its decoded issues; None when the block
+    has warnings and nothing says which they were (NOT CHECKED)."""
+    if row.get("reader_skipped") is not None:
+        return int(row["reader_skipped"])
+    issues = row.get("issues")
+    if issues is not None and (issues or not int(row.get("warnings") or 0)):
+        return sum(int(i["rows"]) for i in issues if i.get("skips_line") or is_reader_skip(i["pattern"]))
+    return None if int(row.get("warnings") or 0) else 0
+
+
+OUTCOMES = ("clean", "warnings", "rows_refused", "refused_whole")
+
+
+def outcome(row: dict) -> str:
+    """One load's outcome from its own log lines. Refused whole: any fatal (file_reader.rb:30, 86-94; ARI:52-53,
+    81-94). Rows refused: error lines (ARI:103-120) or lines the reader skipped. Warnings: rows saved with a warning
+    (ARI:116). Clean: no warning, error or fatal line."""
+    if int(row.get("fatal") or 0):
+        return "refused_whole"
+    if int(row.get("refused_lines") or 0) or (reader_skipped(row) or 0):
+        return "rows_refused"
+    if int(row.get("warnings") or 0):
+        return "warnings"
+    return "clean"
+
+
+def per_load(led: Ledger) -> list[dict]:
+    """One line per load, every feed: the outcome, its counts, and per pattern whether it is new or recurring. A
+    pattern's first_seen is its first load in this read; 'new' only when the feed has an earlier load in the read
+    without it (a pattern in the read's first load may be older: before_window)."""
+    rows = sorted(led.rows, key=lambda r: (str(r["loaded_at"]), r.get("block_no", 0)))
+    by_feed: dict[str, list[dict]] = {}
+    for r in rows:
+        by_feed.setdefault(r["feed"], []).append(r)
+    out = []
+    for feed, loads in by_feed.items():
+        seen: dict[str, dict] = {}
+        for k, r in enumerate(loads):
+            patterns = []
+            for i in r.get("issues") or []:
+                key = mask(i["pattern"])
+                s = seen.setdefault(key, {"first_seen": r["loaded_at"], "first_index": k, "loads_with": 0})
+                s["loads_with"] += 1
+                patterns.append({"severity": i["severity"], "pattern": i["pattern"], "key": key, "lines": i["rows"],
+                                 "named": i.get("named"), "skips_line": bool(i.get("skips_line") or
+                                                                             is_reader_skip(i["pattern"])),
+                                 "first_seen": s["first_seen"], "loads_with": s["loads_with"],
+                                 "new": s["first_index"] == k and k > 0, "before_window": s["first_index"] == 0})
+            skipped = reader_skipped(r)
+            out.append({"event_id": r["event_id"], "loaded_at": r["loaded_at"], "feed": feed, "outcome": outcome(r),
+                        "fatal": int(r.get("fatal") or 0), "refused_lines": int(r.get("refused_lines") or 0),
+                        "reader_skipped": skipped,
+                        "warnings": (int(r.get("warnings") or 0) - skipped) if skipped is not None else None,
+                        "fatal_messages": r.get("fatal_messages", []), "patterns": patterns,
+                        "loads_of_feed": len(loads), "load_index": k})
+    return sorted(out, key=lambda x: (str(x["loaded_at"]), x["feed"]))

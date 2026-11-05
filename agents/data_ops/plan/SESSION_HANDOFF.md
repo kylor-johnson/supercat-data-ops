@@ -4,7 +4,19 @@ Read this first in a new session on any machine. It holds the state, the links, 
 the traps the lead has already hit. The lead's notes on the first machine (Claude Code memory) do
 not travel; what matters from them is copied here.
 
-## Current state (2026-11-05, measure merged; read this first, the log below is history)
+## Current state (2026-11-05, every load at Stop 2; read this first, the log below is history)
+
+**Every load accounted for (fix queue row 2, PATH step 3): built on `do/every-load`, pushed, not merged; waiting for
+the orchestrator's review.** Three commits: `63da8f3` the load ledger (its own commit: decode, mask from supercat-4.0
+`65571d8`, reader skips, `per_load`; SQL unchanged; the six checks' output byte-identical before and after), `4e072ec`
+MS-S1c's message as the server writes it (Kylor's yes), `bc7d8b3` RV1 v0.2 on typed facts. MS-S1a, S1c, S1f, S1g
+caught and back to gate; no expectation changed. Rule output 68/68 (13 soft below threshold, was 17); baseline 22
+missed, 0 now caught; golden set v0.29 219/219 and `--strict` 219/219; claim check 0 of 996 parts dropped (30 typed);
+path gate PASS; name scan 0 hits on 339 files. Live reads: 2 (F21 and F15, latest two inventory loads; distinct item
+codes = warning lines). Proposals for the orchestrator are on the private page `reports/every_load_2026-11-05.html`.
+
+**Measure (history, 2026-11-05):**
+
 
 **Measure (path step 2): stamped and merged at `d7e7f6d`.** 25 new cases (the board's five split into 7, plus 18
 today-skill cases); 4 existing ones scored too. Baseline in `evals/BASELINE_v3.md`: the board's five, 0 caught
