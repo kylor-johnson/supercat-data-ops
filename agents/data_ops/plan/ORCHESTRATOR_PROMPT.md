@@ -16,9 +16,8 @@ You are the **orchestrator** for SuperCat's data ops agent: repo `~/repos/superc
 
 **Newest state (2026-11-05, fourth orchestrator handing off; read this first, then the private addendum
 `~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-05.md` after the three 2026-11-04 ones):** PATH step 3. Row 2
-(every load) merged `f870048`. Row 12 (one org per read, `plan/tasks/ONE_ORG_PER_READ.md`) was with a fresh reviewer
-at head `d5b212b`; your first task is its outcome and the after-merge edits listed in the addendum. Next task note:
-rows 6 and 5 together, scored against the board's five (0 of 7 caught outright today). The client alert channel is
+(every load) merged `f870048`. Row 12 (one org per read) merged `a06be8e`, after-merge edits done (`3075982`).
+**Your first task: the task note for rows 6 and 5 together**, scored against the board's five (0 of 7 caught outright today). The client alert channel is
 decided: built last (PATH). Open with Kylor: a second small track for Skills 10 and 6, ERP read access, folding the
 small fix-queue rows. Work may run on the MacBook: see the addendum's machine notes.
 
