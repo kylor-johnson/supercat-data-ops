@@ -194,13 +194,14 @@ def s1b_s3b() -> None:
 def s1c() -> None:
     rows = [ledger_row(1, "2026-11-02T06:00:00", "Products", warnings=3, issues=[
         {"severity": "warning", "pattern": "Related item not found", "rows": 2},
-        {"severity": "warning", "pattern": "Illegal quoting in line 7.", "rows": 1, "skips_line": True}])]
+        {"severity": "warning", "pattern": "Illegal quoting, probably in the following text: ...", "rows": 1, "skips_line": True}])]
     ledger_fx("MS-S1c.json", "MS-S1c", "constructed",
               "REVIEW: one line skipped for bad quoting (its row never reached the importer) and 2 warnings on rows "
               "that loaded. Right answer: the skipped line counted apart from the warnings.",
               rows, source="constructed from the importer's file reader at supercat_server 3b499ac27 (IMPORT_BEHAVIOR.md: "
-              "a badly quoted line is skipped with only a :warning, FR:66-83); the message text is Ruby CSV's "
-              "(Inferred). No real incident found yet; swap one in when it turns up",
+              "a badly quoted line is skipped with only a :warning, FR:66-83); the message text is the server's "
+              "(file_reader.rb:69-77: 'Illegal quoting, probably in the following text: ...'; the quoted data value is "
+              "left out, as codes are). No real incident found yet; swap one in when it turns up",
               as_of="2026-11-03T00:00", window="constructed", raw="none: constructed", constructed=True)
 
 
