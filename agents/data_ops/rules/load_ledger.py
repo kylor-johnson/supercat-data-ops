@@ -31,6 +31,7 @@ from __future__ import annotations
 import re
 from dataclasses import dataclass, field
 
+import read_guard
 from facts import Registry
 
 MAX_EVENTS = 500
@@ -62,7 +63,9 @@ def sql(org_id: int, date_from: str, date_to: str, *, max_events: int = MAX_EVEN
             raise ValueError(f"not an ISO timestamp: {d!r}")
     text = ",\n       blk AS block_text" if with_text else ""
     q = LEDGER_SQL.replace(":org_id", str(org_id)).replace(":from", f"'{date_from}'").replace(":to", f"'{date_to}'")
-    return q.format(max_events=int(max_events), text=text)
+    out = q.format(max_events=int(max_events), text=text)
+    read_guard.check(out, org_id, window=("import_events", "created_at"))  # one org per read, in code (row 12)
+    return out
 
 
 @dataclass
