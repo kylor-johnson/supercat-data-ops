@@ -18,8 +18,31 @@ SKIP_BLOCK = ("Products\n  - - - :warning\n      - 'Line 7: Illegal quoting, pro
               "    - - :error\n      - 'Line 12: error=Validation failed: Name can''t be blank, BaseItemCode=A-1'\n")
 
 
-def run() -> list[str]:
+def guarded() -> list[str]:
+    """Row 12: sql() passes its output through the read guard and returns it unchanged; a bad org id is refused."""
+    import hashlib
+
+    import read_guard
+
     bad = []
+    before = {False: "e9d8c3c6f278b7d82ebcf47167826d743b1bb6239bd6b741ac2fa96c4b6e96ff",  # main 664e70c, org 4242
+              True: "7eed812d13fb778974463030d64655d1e9f42f764b380d700c15cca2d8566719"}
+    for t, sha in before.items():
+        if hashlib.sha256(L.sql(4242, "2026-10-06T00:00", "2026-11-05T00:00", with_text=t).encode()).hexdigest() != sha:
+            bad.append(f"ledger: sql(with_text={t}) output changed under the guard")
+    for org in (0, -3):
+        try:
+            L.sql(org, "2026-10-06T00:00", "2026-11-05T00:00")
+            bad.append(f"ledger: sql() accepted org {org}")
+        except read_guard.ReadRefused:
+            pass
+    if not isinstance(read_guard.ReadRefused(1, "x"), ValueError):
+        bad.append("ledger: ReadRefused must stay a ValueError (callers catch ValueError)")
+    return bad
+
+
+def run() -> list[str]:
+    bad = guarded()
     fx = json.loads(FIX.read_text(encoding="utf-8"))
     rows = fx["rows"]
     by_event: dict[str, list] = {}

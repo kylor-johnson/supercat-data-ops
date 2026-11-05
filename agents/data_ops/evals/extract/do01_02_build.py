@@ -1,3 +1,4 @@
+# Historic fleet read (2026-10-27), kept as a dated record: rules/read_guard.py refuses it (many orgs); a fleet read needs Kylor's yes.
 """Writes the DO-01 counter and DO-02 fixtures from the SQL results captured on 2026-10-27 00:22Z.
 
 Source rows are kept privately, outside data_ops/, in the directory named by

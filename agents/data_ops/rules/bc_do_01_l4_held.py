@@ -36,7 +36,7 @@ SELECT
               AND NOT x.to_export AND NOT x.is_exported
             ORDER BY x.submit_date LIMIT 20) h) AS held_rows
 FROM organizations g
-LEFT JOIN orders o ON o.organization_id = g.id
+LEFT JOIN orders o ON o.organization_id = :org_id
   AND o.is_submitted AND o.order_state = 'active' AND NOT COALESCE(o.is_marked_deleted, false)
   AND o.submit_date >= :from AND o.submit_date < :to
 WHERE g.id = :org_id
