@@ -4,7 +4,21 @@ Read this first in a new session on any machine. It holds the state, the links, 
 the traps the lead has already hit. The lead's notes on the first machine (Claude Code memory) do
 not travel; what matters from them is copied here.
 
-## Current state (2026-11-04, skills doc merged; read this first, the log below is history)
+## Current state (2026-11-05, measure merged; read this first, the log below is history)
+
+**Measure (path step 2): stamped and merged at `d7e7f6d`.** 25 new cases (the board's five split into 7, plus 18
+today-skill cases); 4 existing ones scored too. Baseline in `evals/BASELINE_v3.md`: the board's five, 0 caught
+outright, 2 half, 2 missed, 2 not visible and not said, 1 no rule; today skills, 2 caught, 5 half, 6 missed, 5 no rule.
+The common miss: the agent never says what it can't see (the required not-checked part, fix queue row 6). On the
+merge: rule output 68/68 with 26 soft assertions recorded as misses (0 now caught, 6 cases with no rule); golden set
+219/219, and 219/219 under `--strict`; claim check 0 of 754 parts dropped; path gate PASS; name scan clean. Live reads:
+4 queries (F21 inventory, F54 twice, F22 failed pushes), within Kylor's yes. After the merge the orchestrator pinned
+the baseline in the release record (C2), moved PATH's NOW marker to step 3 and wrote `plan/tasks/EVERY_LOAD.md` (fix
+queue row 2, branch `do/every-load`). Still open from the worker: the factory runner skips an assertion on a field the
+candidate lacks, so a miss reads as ok (worked around in `run_rules.py` for the new cases); proposing that to
+agent-factory waits on Kylor's yes.
+
+**Skills doc (history, 2026-11-04):**
 
 **Skills doc (path step 1): stamped and merged at `d7fe9c3`.** `plan/SKILLS.md`: 43 jobs scored and stage-tagged, 11
 skills (five today, four next, two later), the board's five cases kept as tests (the ones we can't see are tests that

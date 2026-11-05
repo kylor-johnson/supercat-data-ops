@@ -122,6 +122,9 @@ sources:
 - path: agents/data_ops/evals/rules_run/claim_check.json
   git_blob_sha: 5a91275c34f3ac7ce18e3b3343b0d03a2b3e64a6
   sha256: 4166f005270a3e639b1fe0d59e228f0a5e22b2e649589aea448fe3a0280ab9a9
+- path: agents/data_ops/evals/BASELINE_v3.md
+  git_blob_sha: a31bbe81074b3b6f1d6a330fe20f91320c0fda78
+  sha256: 06622b9178a08c8fcc68bb9f4a206bfe8a2e5db9b3f6f3d30616e75cee01a564
 - path: agents/data_ops/evals/fixtures/BC-DO-01-L4-counter.json
   git_blob_sha: 28586b6a55617524f47d4befd432cc9c7108fb38
   sha256: 29d7e8862af66d2544ff90953c63cfb7bdc0642c4b66eca51d4694a6e1525cec
@@ -797,7 +800,7 @@ controls:
     - 'common.run_record(): one JSON per run with contract and template version, rule version, inputs, N of M, the sentence, the support note, the facts it used, banned hits for both and gaps; written by run_order_truth.py to the private folder only (44 current records on 2026-11-03: 26 order-truth, 18 L4; two August records superseded by the briefing runs). Fixture provenance stays in each fixture header.'
   C2:
     status: implemented
-    version: golden set v0.26
+    version: golden set v0.28; baseline v3
     sources:
     - path: agents/data_ops/evals/golden_set.json
       git_blob_sha: 0afc3a256f7db707718ad5a95494ccb73d1cd308
@@ -814,6 +817,9 @@ controls:
     - path: agents/data_ops/evals/rules_run/claim_check.json
       git_blob_sha: 5a91275c34f3ac7ce18e3b3343b0d03a2b3e64a6
       sha256: 4166f005270a3e639b1fe0d59e228f0a5e22b2e649589aea448fe3a0280ab9a9
+    - path: agents/data_ops/evals/BASELINE_v3.md
+      git_blob_sha: a31bbe81074b3b6f1d6a330fe20f91320c0fda78
+      sha256: 06622b9178a08c8fcc68bb9f4a206bfe8a2e5db9b3f6f3d30616e75cee01a564
     - path: agents/data_ops/evals/fixtures/BC-DO-01-L4-counter.json
       git_blob_sha: 28586b6a55617524f47d4befd432cc9c7108fb38
       sha256: 29d7e8862af66d2544ff90953c63cfb7bdc0642c4b66eca51d4694a6e1525cec
@@ -1061,6 +1067,7 @@ controls:
       git_blob_sha: 887c7bb1603df7df9c7e2ecee342b4220a25730f
       sha256: 89fc9b707c0326419cc70c932c021d107b69e6ab76dc2d78eba0f48cfe544bb4
     evidence:
+    - '2026-11-05: path step 2 (measure), merged d7e7f6d. 219 cases, PASS 219/219 and PASS 219/219 under --strict (85 pass, 134 trip); rule output PASS 68/68 with 26 soft assertions recorded as today''s misses (baseline tag on each), 0 now caught, 6 cases with no rule today; the 49 earlier rule results unchanged. Case-by-case baseline: evals/BASELINE_v3.md. Step 3 rule: a fix counts only when a scored line turns ok and its assertion goes back to gate in the same commit.'
     - '2026-11-04: 194 cases, PASS 194/194 (60 pass, 134 trip); rule output PASS 49/49; foundation tests PASS (facts, 43 claim cases, ledger, check.yml). Earlier: 167 cases on the factory runner (standards/evals/run_golden_set.py): PASS 167/167 (52 pass, 115 trip; every card asserts its audience, client or support; the support note is asserted through the turn''s internal_note field); rule output PASS 41/41 via agents/data_ops/rules/run_rules.py. No Langfuse dataset runs (ADR 006 covers conversational agents).'
   C3:
     status: draft

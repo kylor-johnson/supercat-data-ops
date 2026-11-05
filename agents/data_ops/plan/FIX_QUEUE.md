@@ -17,7 +17,7 @@ How it works:
 
 ## Next (in order)
 
-**Re-ordered 2026-11-04 under the skills doc's harness backlog** (`plan/SKILLS.md` section 5, merged `d7fe9c3`): a gap that blocks many skills goes ahead of a fix that touches one. Kylor's call holds: "every load accounted for" runs first. **Path step 2 (measure: the golden cases, which block all 11 skills) runs before any row here.** Row numbers are ids and don't change; the Order column is the run order.
+**Re-ordered 2026-11-04 under the skills doc's harness backlog** (`plan/SKILLS.md` section 5, merged `d7fe9c3`): a gap that blocks many skills goes ahead of a fix that touches one. Kylor's call holds: "every load accounted for" runs first. **Path step 2 (measure) is done (`d7e7f6d`, 2026-11-05): every row below is scored against `evals/BASELINE_v3.md`; a row counts only when its scored lines turn ok and go back to gate, and no other line gets worse. Order 1 (row 2) is running: task note `plan/tasks/EVERY_LOAD.md`.** Row numbers are ids and don't change; the Order column is the run order.
 
 | Order | # | Fix (audit number) | What | Owner | Size | Waits on | Why here (`plan/SKILLS.md` section 5) |
 |---|---|---|---|---|---|---|---|

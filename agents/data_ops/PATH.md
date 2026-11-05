@@ -60,8 +60,8 @@ Felix's runtime on supercat_server `felix/local`. What we take is in `plan/FELIX
 | 0 | Foundation: the harness (typed facts, claim check, ledger, check files, release record); then the audit and charter | Done (`91eba8b`, `e712d49`) |
 | 0a | Importer reference corrected (fix queue row 1), because every skill cites it | Done (`2f79aa4`) |
 | 1 | **Skills doc:** the job matrix for the whole data pipe and its commercial future (ERP connections, ingestion and mapping, every import event, change propagation, catalog QA, orders landing; client admin, client data-ops person or integrator, SuperCat support, onboarding, engineering), stage-tagged; each job as a skill in the five parts, tied to its wedge and board case; the harness backlog ranked by how many skills each gap blocks, which becomes the build order | Done (`d7fe9c3`): `plan/SKILLS.md`, 11 skills over 43 jobs; its harness backlog is the build order |
-| 2 | **Measure:** build the board's five-case golden set, plus our cases; score today's agent: caught, missed, or not visible from our side | **NOW**: task note `plan/tasks/MEASURE.md` (`do/measure`) |
-| 3 | **Make it good:** `plan/FIX_QUEUE.md`, re-ordered under the step 1 backlog (done 2026-11-04); one change at a time against the baseline | After 2 |
+| 2 | **Measure:** build the board's five-case golden set, plus our cases; score today's agent: caught, missed, or not visible from our side | Done (`d7e7f6d`): 25 new cases; baseline in `evals/BASELINE_v3.md` (board's five: 0 caught outright, 2 half, 2 missed, 2 not visible and not said, 1 no rule; today skills: 2 caught, 5 half, 6 missed, 5 no rule). The common miss: the agent never says what it can't see |
+| 3 | **Make it good:** `plan/FIX_QUEUE.md`, re-ordered under the step 1 backlog (done 2026-11-04); one change at a time against the baseline: a fix counts only when its scored lines turn ok and go back to gate, and no other line gets worse | **NOW**: fix queue row 2, task note `plan/tasks/EVERY_LOAD.md` (`do/every-load`) |
 | 4 | **Decide:** the charter's seven-condition bar as launch checks; the board's monitor-screen and alert-channel spec; the Rails read contracts and schedule handed to engineering, each written in the SFS ticket shape (Why, Scope, Out of scope, Acceptance criteria, Examples, Starting point, Definition of done) so it enters the CTO's SFS Ticket-to-QA Harness (Confluence wiki/x/AgACc) directly | After 3 |
 | 5 | **Learn:** one design-partner client admin (the strategy's research program); pilot metrics; every miss becomes a test | After 4 |
 | 6 | **Next and later:** diagnose and propose; then map and load (the north star), growing into Product Ingestion | After 5 |
@@ -82,6 +82,7 @@ into NetSuite as Sales Orders. The path lives in GitHub (this file), not Jira (K
 5. **Refresh the sources** at each orchestrator start: the strategy page and the newest research board edition. Note
    any change here, dated.
    - 2026-11-04 (third orchestrator): newest board edition still Oct 30; no change.
+   - 2026-11-05 (fourth orchestrator): newest board edition still Oct 30; no change. Onboarding Reality claims are leads, not facts: check the org's own state for that date before a case relies on one (Kylor, 2026-11-05; its Nov 4 "36 days overdue" for F28's image feed was an irregular feed, last run Sep 29).
 
 ## 5. Sources (what wins: Kylor > live read > server code > Confluence > CEO pages > blueprint > thesis)
 

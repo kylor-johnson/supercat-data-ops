@@ -43,7 +43,13 @@ strategy, the board and Felix's skills method all dropped.
   `--strict` run of the hand answers; one change to `rules/run_rules.py` (a case names its rule, `"rule_pair"`, and
   soft misses print). Approval conditions are in the private addendum `ORCHESTRATOR_ADDENDUM_2026-11-04c.md`.
 
-**Your next task: review the measure step's Stop 2** against `plan/tasks/MEASURE.md`, `PATH.md` and the Stop 1
+**Update 2026-11-05 (fourth orchestrator):** measure Stop 2 reviewed, stamped by a fresh reviewer, merged `d7e7f6d`.
+PATH step 2 done; **NOW: step 3, fix queue row 2**, task note `plan/tasks/EVERY_LOAD.md` (`do/every-load`). Your next
+task: review that worker's Stop 1 (the line-per-load shape, its ledger change, how each target baseline line turns
+ok). Kylor's yes on the measure reads is recorded in addendum 04c. Open: proposing the factory runner's skip-on-absent-
+field fix to agent-factory (needs Kylor's yes); `../supercat-data-ops-measure` can go once its session ends.
+
+**History, the measure Stop 2 review (done):** against `plan/tasks/MEASURE.md`, `PATH.md` and the Stop 1
 conditions:
 - every case from the Stop 1 page is built, or written as a spec only for next- and later-stage skills;
 - only the assertion today's rule misses is soft, each with its baseline tag; hand answers pass `--strict`; no

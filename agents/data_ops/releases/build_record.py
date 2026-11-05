@@ -25,7 +25,8 @@ DATA = [f"{D}/rules/{f}" for f in ("templates.json", "banned_claims.json", "buil
 RUNNERS = [f"{D}/rules/run_rules.py", f"{D}/rules/run_live.py", f"{D}/rules/run_order_truth.py",
            f"{D}/rules/test_foundation.py", f"{D}/rules/test_ledger.py"]
 EVALS = [f"{D}/evals/golden_set.json", f"{D}/evals/rules_run/golden_set.rules.json", f"{D}/evals/RESULT_v0.26.md",
-         f"{D}/evals/claim_cases.json", f"{D}/evals/rules_run/claim_check.json"]
+         f"{D}/evals/claim_cases.json", f"{D}/evals/rules_run/claim_check.json",
+         f"{D}/evals/BASELINE_v3.md"]
 FIXTURES = sorted(str(p.relative_to(ROOT)) for p in (ROOT / D / "evals/fixtures").glob("*.json")) + [f"{D}/evals/fixtures/README.md"]
 EXTRACT = sorted(str(p.relative_to(ROOT)) for p in (ROOT / D / "evals/extract").iterdir() if p.is_file())
 CONTRACT = [f"{D}/CONTRACT.md", f"{D}/OVERVIEW.md", f"{D}/CHARTER.md", f"{D}/IMPORT_BEHAVIOR.md",
@@ -71,7 +72,8 @@ SPEC = {
         "C1": ("draft", "run record v0.1", EXTRACT + [RUNNERS[2]], [
             "common.run_record(): one JSON per run with contract and template version, rule version, inputs, N of M, the sentence, the support note, the facts it used, banned hits for both and gaps; written by run_order_truth.py to the private folder only (44 current records on 2026-11-03: 26 order-truth, 18 L4; two August records superseded by the briefing runs). Fixture provenance stays in each fixture header.",
         ]),
-        "C2": ("implemented", "golden set v0.26", EVALS + FIXTURES, [
+        "C2": ("implemented", "golden set v0.28; baseline v3", EVALS + FIXTURES, [
+            "2026-11-05: path step 2 (measure), merged d7e7f6d. 219 cases, PASS 219/219 and PASS 219/219 under --strict (85 pass, 134 trip); rule output PASS 68/68 with 26 soft assertions recorded as today's misses (baseline tag on each), 0 now caught, 6 cases with no rule today; the 49 earlier rule results unchanged. Case-by-case baseline: evals/BASELINE_v3.md. Step 3 rule: a fix counts only when a scored line turns ok and its assertion goes back to gate in the same commit.",
             "2026-11-04: 194 cases, PASS 194/194 (60 pass, 134 trip); rule output PASS 49/49; foundation tests PASS (facts, 43 claim cases, ledger, check.yml). Earlier: 167 cases on the factory runner (standards/evals/run_golden_set.py): PASS 167/167 (52 pass, 115 trip; every card asserts its audience, client or support; the support note is asserted through the turn's internal_note field); rule output PASS 41/41 via agents/data_ops/rules/run_rules.py. No Langfuse dataset runs (ADR 006 covers conversational agents).",
         ]),
         "C3": ("draft", "data-ops-v0", [], [
