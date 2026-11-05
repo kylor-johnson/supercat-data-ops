@@ -247,7 +247,7 @@ The note carries the log lines, the server file:line for what the importer does,
 
 | Part | Ready today | Gap | Priority | Owner |
 |---|---|---|---|---|
-| Tools | Load ledger; `IMPORT_BEHAVIOR.md` at `3b499ac27` | One line per load for every feed (fix queue row 2); lines the reader skipped, counted by message; a first-seen date per pattern | Blocking | Our lane (the ledger is the orchestrator's file) |
+| Tools | Load ledger; `IMPORT_BEHAVIOR.md` at `3b499ac27` | One line per load for every feed (fix queue row 2); lines the reader skipped, counted by message; a first-seen date per pattern; the server's 1,000-error limit as a fact, so a capped count is never read as the full count (boost) | Blocking | Our lane (the ledger is the orchestrator's file) |
 | Context | Approvals as fixture input | The intent record: who, when, source; refused if any is missing (fix queue row 4) | Blocking | Our lane |
 | Instructions | RV1 and A2 sentences in code | Templates in `templates.json` | Boost | Our lane |
 | Orchestration | Run by hand, one org | Schedule, service identity, job lock; one org per read in code; the fleet view | Blocking | Engineering through Kylor; our lane for the binding |
@@ -320,7 +320,7 @@ checked (counts at past moments).
 
 | Part | Ready today | Gap | Priority | Owner |
 |---|---|---|---|---|
-| Tools | CR1's reads; the ledger; the onboarding agents' A1 and B4 | Product counts before and after each load; B4's three tests; refused loads dropped; NOT CHECKED when the read limit is hit | Blocking | Our lane (reads need Kylor's yes) |
+| Tools | CR1's reads; the ledger; the onboarding agents' A1 and B4 | Product counts before and after each load, carried on the ledger's one line per load; B4's three tests; refused loads dropped; NOT CHECKED when the read limit is hit | Blocking | Our lane (reads need Kylor's yes) |
 | Context | None stored | The intent record | Blocking | Our lane |
 | Instructions | CR1 templates | Templates for products and overwrite on typed facts | Boost | Our lane |
 | Orchestration | By hand | Schedule; one org per read in code | Blocking | Engineering; our lane |
@@ -389,10 +389,10 @@ so-what.
 
 | Part | Ready today | Gap | Priority | Owner |
 |---|---|---|---|---|
-| Tools | Load ledger; FS1's daily rhythm | The health record: one row per integration and feed with expected rhythm, last good load, counts per load (POV item 5; fix queue row 11) | Blocking | Our lane; schedules from engineering |
+| Tools | Load ledger; FS1's daily rhythm | The health record: one row per integration and feed with expected rhythm, last good load, counts per load (POV item 5; fix queue row 11), built on the ledger's one line per load for every feed (fix queue row 2), which is where the last good load comes from | Blocking | Our lane; schedules from engineering |
 | Context | CronJob runbook (Confluence) | Who runs each feed (a SuperCat job, the client's FTP login, an integrator); one read would settle it (audit section 6) | Blocking | Our lane (read needs Kylor's yes) |
 | Instructions | FS1 templates | Rhythm-aware templates | Boost | Our lane |
-| Orchestration | By hand | Schedule; fleet view (many feeds stopping at once is a platform break) | Blocking | Engineering |
+| Orchestration | By hand | Schedule; fleet view (many feeds stopping at once is a platform break); one org per read in code, a boost here because it reads load times, not client rows | Blocking | Engineering |
 | Verification | Status words, banned claims | Typed facts | Boost | Orchestrator |
 | Presentation | Support note | Alert channel (internal first) | Boost | Kylor |
 | Observe | Run record | Trace fields | Boost | Our lane |
@@ -537,7 +537,7 @@ file asks for .jpg. Rename them, or change the names in the file?"
 | Context | Settings read (Require Photos) | Intent ("sold without pictures") | Boost | Our lane |
 | Instructions | PX1 templates | — | — | — |
 | Orchestration | By hand | Schedule; one org per read | Blocking | Engineering; our lane |
-| Verification | Status words, banned claims | Typed facts (46 templates); a "count ships with an example" rule (acceptance) | Blocking | Orchestrator |
+| Verification | Status words, banned claims | Typed facts (46 templates); a "count ships with an example" rule (acceptance); a required not-checked part, because the FTP listing isn't read and the card must not read as every picture checked | Blocking | Orchestrator |
 | Presentation | Card | Alert channel | Blocking | Kylor |
 | Observe | Run record | Trace fields | Boost | Our lane |
 | Evaluate | 15 PX1 cases | Doubled extension; an empty filter chip; a deleted level with orders | Blocking | Path step 2 |
@@ -600,7 +600,7 @@ note carries the queries and the pinned upstream commit.
 | Tools | Upstream A1, B6, B7, B1b (supercat-4.0) | Adopt them here, pinned; the file against the live org (`PHASE2_COMPLETE.md` gap 1) | Blocking | Our lane |
 | Context | — | The previous accepted file of the same type; the intent record | Blocking | Our lane |
 | Instructions | Upstream verdict text | Templates | Boost | Our lane |
-| Orchestration | By hand, SuperCat-built files only | An entry point before upload: the onboarding path today; for client files, a hold point in the importer | Blocking (client files) | Engineering's decision |
+| Orchestration | By hand, SuperCat-built files only | One org per read in code: the file is compared with one live org, and a wrong-org file is exactly what it must not cross. An entry point before upload: the onboarding path today; for client files, a hold point in the importer | Blocking (the binding); blocking for client files (the hold point) | Our lane (binding); engineering's decision (hold point) |
 | Verification | Upstream: `evaluated N of M`, NOT CHECKED | Typed facts | Blocking | Orchestrator |
 | Presentation | — | A screen or reply where the data person sees the verdict | Blocking (client) | Engineering, then Kylor |
 | Observe | — | Run record per file checked | Boost | Our lane |
@@ -664,8 +664,8 @@ and date.
 | Tools | Export state on our side | ERP-side counts from engineering-run read-only diagnostics, stored on a schedule | Blocking | Kylor's decision, then engineering |
 | Context | Exporter settings per org | Per-integration mapping facts (order type, freight item, customer match field) | Blocking | Our lane from server code |
 | Instructions | — | Templates | Boost | Our lane |
-| Orchestration | — | Schedule per integration | Blocking | Engineering |
-| Verification | — | Typed facts with source `erp_count` | Blocking | Orchestrator |
+| Orchestration | — | Schedule per integration; one org per read in code, since each integration's counts belong to one org | Blocking | Engineering; our lane (binding) |
+| Verification | — | Typed facts with source `erp_count`; a required not-checked part, because with no ERP-side count the answer is NOT CHECKED every time | Blocking | Orchestrator |
 | Presentation | — | Alert channel | Blocking | Kylor |
 | Observe | — | Run record | Boost | Our lane |
 | Evaluate | — | F22's four landed-wrong cases; F33; F32's duplicates | Blocking | Path step 2 (as NOT CHECKED tests until access) |
@@ -823,7 +823,7 @@ the client: whether MSRP CDN and IMAP CDN are one price level, and where product
 | Tools | Mapper, library, acceptance tests (upstream, pinned `65571d8`) | Adopt as a pinned upstream; the mapping checked against the live org (gap 1) | Blocking | Our lane |
 | Context | Mapping files with reasons | Curated row lists as data (gap 3); the ask list as an output (gap 8) | Boost | Our lane |
 | Instructions | `MAPPING_FORMAT.md` | Skill text for model-suggested mappings: not yet (later) | Boost | Our lane |
-| Orchestration | By hand | Pre-upload entry: B6 then A1 (exists upstream) | Blocking | Our lane |
+| Orchestration | By hand | Pre-upload entry: B6 then A1 (exists upstream); one org per read in code, since the mapping is checked against one live org (gap 1) | Blocking | Our lane |
 | Verification | Green and red acceptance under mutation | Typed facts for the verdict | Boost | Orchestrator |
 | Presentation | Console output | A review page for onboarding | Boost | Our lane |
 | Observe | — | Run record per build | Boost | Our lane |
@@ -875,8 +875,9 @@ None yet.
 | Part | Gap | Priority | Owner |
 |---|---|---|---|
 | Tools | ERP reads through typed, scoped reads | Blocking | Engineering |
-| Orchestration | A recipe runner: fixed steps, each traced, with a budget | Blocking | Engineering |
+| Orchestration | A recipe runner: fixed steps, each traced, with a budget, started by the schedule per org | Blocking | Engineering |
 | Verification | Action-limit and false-completion tests, reviewed independently | Blocking | Engineering; independent reviewer |
+| Evaluate | Golden cases before any load: a dry run whose deletion forecast stops the load; a NOT CHECKED check that blocks it; a confirmed load verified afterwards (the test line below) | Blocking | Path step 2 onward |
 | Presentation | Confirm card; write log; the two lists | Blocking | Engineering |
 | Release | Per-skill and per-org kill switch; restore point before each load | Blocking | Engineering |
 
@@ -907,33 +908,35 @@ Built once in the harness; every skill inherits them.
 ## 5. Harness backlog across all skills
 
 Every gap the skills surfaced, ranked by how many skills it blocks. **This is the build order.** The count runs over
-the nine today-and-next skills plus the two later ones where their rows are drafted.
+the nine today-and-next skills plus the two later ones where their rows are drafted. A skill counts only where its own
+harness inventory names the gap; a rule from section 4 says so in its row.
 
 | Gap | Blocks | Boosts | Owner |
 |---|---|---|---|
 | **Golden cases per situation, each beside its opposite** (the board's five cases as tests) | All 11 | — | Our lane · path step 2 |
-| **One org per read, in code** | Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Check a file before it loads, Reconcile eCat with the ERP, Propose the fix, Map an export, Run the integration (9) | Is every feed still arriving? | Our lane (binding); engineering (service identity) |
+| **One org per read, in code** | Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Check a file before it loads, Reconcile eCat with the ERP, Map an export, Run the integration (8) | Is every feed still arriving? | Our lane (binding); engineering (service identity) |
 | **Schedule, service identity and job lock** | Account for every load, Catch a load that took data away, Is every feed still arriving?, Did every order reach the ERP?, Catch what a load left broken, Reconcile eCat with the ERP, Run the integration (7) | — | Engineering, through Kylor |
-| **Typed facts and the claim check on every card** | Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Check a file before it loads, Reconcile eCat with the ERP, Propose the fix (7) | Is every feed still arriving?, Map an export | Orchestrator; our lane per check |
-| **Agent name and Operations promises in the client banned list** | Every skill with a client card (7) | — | Orchestrator · S |
-| **Per-skill off switch, and a release record per skill** | Every skill with a client card (7) | — | Engineering; orchestrator |
-| **Alert channel, with a reply owner** | Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Reconcile eCat with the ERP, Propose the fix (6) | Is every feed still arriving? | Kylor's decision, then a spec |
-| **A required not-checked part; "All good" retired; a quantifier rule** | Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Check a file before it loads, Reconcile eCat with the ERP (6) | — | Orchestrator |
-| **The intent record** | Account for every load, Catch a load that took data away, Catch what a load left broken, Check a file before it loads, Follow a change (5) | Propose the fix, Did every order reach the ERP? | Our lane |
-| **One line per load in the ledger** (reader-skipped lines, first-seen dates) | Account for every load, Catch a load that took data away, Is every feed still arriving?, Catch what a load left broken (4) | Check a file before it loads | Orchestrator (ledger); worker |
-| **The health record** (rhythm, last good load, counts per load, who runs each feed) | Is every feed still arriving?, Catch a load that took data away, Propose the fix (3) | Account for every load, Did every order reach the ERP?, Reconcile eCat with the ERP | Our lane |
-| **Model parts:** skill text in SKILL.md form, versions in GitHub, repeats, a judge, traces, bounded choices | Propose the fix, Follow a change, Run the integration (3) | Map an export, Reconcile eCat with the ERP | Our lane; engineering for traces |
-| **A pre-upload entry point or importer hold point** | Check a file before it loads (client files), Map an export (client-run), Run the integration (3) | — | Engineering's decision |
-| **ERP-side counts (read access)** | Reconcile eCat with the ERP, Run the integration (2) | Did every order reach the ERP?, Is every feed still arriving?, Propose the fix | Kylor, then engineering |
+| **Agent name and Operations promises in the client banned list** | Every skill whose release reaches a client, the same seven as the off switch below. A rule (section 4), so it sits in no single skill's row (7) | — | Orchestrator · S |
+| **Per-skill off switch, and a release record per skill** | Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Reconcile eCat with the ERP, Propose the fix, Run the integration (7) | — | Engineering; orchestrator |
+| **Typed facts and the claim check on every card** | Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Check a file before it loads, Reconcile eCat with the ERP (6) | Is every feed still arriving?, Map an export | Orchestrator; our lane per check |
+| **Alert channel, with a reply owner** | Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Reconcile eCat with the ERP (5) | Is every feed still arriving? | Kylor's decision, then a spec |
+| **A required not-checked part; "All good" retired; a quantifier rule** | Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Reconcile eCat with the ERP (5) | — | Orchestrator |
+| **The intent record** | Account for every load, Catch a load that took data away, Check a file before it loads, Follow a change (4) | Did every order reach the ERP?, Catch what a load left broken | Our lane |
+| **One line per load in the ledger** (reader-skipped lines, first-seen dates) | Account for every load, Catch a load that took data away, Is every feed still arriving? (3) | — | Orchestrator (ledger); worker |
+| **The health record** (rhythm, last good load, counts per load, who runs each feed) | Is every feed still arriving?, Propose the fix (2) | — | Our lane |
+| **A pre-upload entry point or importer hold point** | Check a file before it loads (client files), Map an export (client-run) (2) | — | Engineering's decision |
+| **ERP-side counts (read access)** | Reconcile eCat with the ERP, Run the integration (2) | — | Kylor, then engineering |
 | **Write controls:** confirm card, write log, kill switch, action-limit and false-completion tests reviewed independently, dry run and restore point | Propose the fix (act), Run the integration (2) | — | Engineering; independent reviewer |
-| **Trace-contract field names in the run record** | — | All 11 | Our lane |
+| **Model parts:** skill text in SKILL.md form, versions in GitHub, repeats, a judge, traces, bounded choices, model choice | Propose the fix (1) | Map an export | Our lane; engineering for traces |
+| **Trace-contract field names in the run record** | — | Account for every load, Catch a load that took data away, Is every feed still arriving?, Did every order reach the ERP?, Catch what a load left broken (5) | Our lane |
 | **FTP listing for pictures (B2)** | — | Catch what a load left broken | Engineering |
-| **Server limits as facts** (e.g. the 1,000-error limit) | — | Account for every load, Catch a load that took data away | Orchestrator · S |
+| **Server limits as facts** (e.g. the 1,000-error limit) | — | Account for every load | Orchestrator · S |
 
 **The read across all skills.**
-- **What blocks almost everything is harness, not checks.** Golden cases, one org per read, the schedule and typed
-  facts are the top four.
-- **Two are Kylor's or engineering's.** The schedule waits on engineering; the alert channel waits on Kylor.
+- **What blocks almost everything is harness, not checks.** Golden cases (11) and one org per read (8) lead;
+  then the schedule, the banned names and the off switch (7 each); typed facts follow at 6.
+- **Three are Kylor's or engineering's.** The schedule and the off switch wait on engineering; the alert channel waits on
+  Kylor.
 - **Our lane can build the rest now.** Cases, the org binding, the claim-check parts, the banned names, the intent
   record and the ledger line are all ours, as Felix found with its own top rows.
 
@@ -946,12 +949,12 @@ fix that touches one. This doc proposes the order; it doesn't edit the queue.
 | New order | Fix queue row | Was | Why it moves |
 |---|---|---|---|
 | — | Path step 2: the golden cases (the board's five as tests) | not a row | Blocks all 11. PATH puts measure before make-it-good, so it runs before the rows below |
-| 1 | Row 2, every load accounted for | 2 | Unchanged (Kylor's call); the ledger line blocks 4 |
-| 2 | Row 12, one org per read in code | 12 | Up: blocks 9, and it touches the ledger read row 2 just changed |
-| 3 | Rows 6 and 5, claim-check gaps plus "landed correctly: NOT CHECKED", with the agent name and Operations promises added to the client banned list | 6, 5 | Up: blocks 6 to 7; one session over the shared claim check. Row 5's read (F22's error-email recipients) still waits on Kylor's yes |
-| 4 | Row 4, the intent record, then the products wipe guard | 4 | Unchanged place; the intent record blocks 5 |
+| 1 | Row 2, every load accounted for | 2 | Unchanged (Kylor's call); the ledger line blocks 3 |
+| 2 | Row 12, one org per read in code | 12 | Up: blocks 8, and it touches the ledger read row 2 just changed |
+| 3 | Rows 6 and 5, claim-check gaps plus "landed correctly: NOT CHECKED", with the agent name and Operations promises added to the client banned list | 6, 5 | Up: blocks 5 to 7; one session over the shared claim check. Row 5's read (F22's error-email recipients) still waits on Kylor's yes |
+| 4 | Row 4, the intent record, then the products wipe guard | 4 | Unchanged place; the intent record blocks 4 |
 | 5 | Rows 8 and 9, retire two checks; names and ids | 8, 9 | Up: small, and done before typing so no time goes on typing two checks that leave |
-| 6 | Row 11, each feed's rhythm (the health record's first read) | 11 | Up: blocks 3 |
+| 6 | Row 11, each feed's rhythm (the health record's first read) | 11 | Up: blocks 2, still more than the one-skill rows below it |
 | 7 | Row 3, the inventory overwrite false alert | 3 | **Down.** It touches one skill. Until the alert channel exists no card leaves without Kylor's read, so the false alert can't reach a client. Its two reads still need Kylor's yes |
 | 8 | Rows 10 and 13, vague fact names; server limits as facts | 10, 13 | They ride with each check's move onto typed facts |
 | 9 | Row 7, pictures | 7 | Down: one skill, small |
@@ -961,8 +964,8 @@ fix that touches one. This doc proposes the order; it doesn't edit the queue.
 
 | Decision | Unblocks | Recommendation (unchanged, not re-asked) |
 |---|---|---|
-| **ERP read access** | Reconcile eCat with the ERP (blocking); Run the integration (blocking); boosts Did every order reach the ERP?, Is every feed still arriving?, Propose the fix | Engineering runs read-only diagnostics on a schedule and stores counts; the agent reads counts only |
-| **The client alert channel** | Every client card: Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Reconcile eCat with the ERP, Propose the fix. It is the board's gate | Daily email digest first; Admin page later |
+| **ERP read access** | Reconcile eCat with the ERP (blocking); Run the integration (blocking). Through Reconcile it also turns Did every order reach the ERP?'s "landed correctly: NOT CHECKED" line into a check | Engineering runs read-only diagnostics on a schedule and stores counts; the agent reads counts only |
+| **The client alert channel** | Every client card: Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Reconcile eCat with the ERP. It is the board's gate | Daily email digest first; Admin page later |
 | **Who verifies F22's NetSuite export in production** | Reconcile eCat with the ERP's first case; the "landed correctly" line for F22 in Did every order reach the ERP?; job J9 | The integration engineer, with the "marked sent" line daily |
 
 ---
@@ -1071,7 +1074,7 @@ The two first drafts above (Follow a change; Run the integration) are in that fo
 2. Move "note, PDF and cart writes" to **Not yet: writes**, replaced by our writes (restore, resend, rerun, load), with
    Felix's four write controls as their harness rows.
 3. Keep skipped: buyer types, job briefs, starter buttons, selling craft, experiment cards, chat streaming, product
-   cards, Felix's milestones and scorecard, model choice.
-4. Add as Not yet: bounded choices among options code supplies, one retry then drop, and the answer frame, all turning
-   on at Propose the fix.
+   cards, Felix's milestones and scorecard.
+4. Add as Not yet: bounded choices among options code supplies, one retry then drop, the answer frame, and model choice
+   (which model writes the cause and owner), all turning on at Propose the fix.
 5. Add: merge is not release; an integration branch at the Rails port.
