@@ -1,0 +1,24 @@
+{
+ "header": {
+  "case": "MS-S2a",
+  "part": "today-skill case (no rule yet)",
+  "org": "F22",
+  "expected": "ALERT (client): a products file whose items match none of the org's products retired all 102 of them.",
+  "as_of": "2026-08-18",
+  "window": "2026-08-18",
+  "source": "supercat-4.0 origin/main onboarding-agents/1-ingestion/acceptance/README.md, A1 (org fingerprint): a 1,020-row products file of another org was imported, soft-deleting all 102 products; live read R4 not needed",
+  "constructed": false,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
+  "opposite": "DO-14-counterexample (a products file that matches its org loads silently)"
+ },
+ "org": "F22",
+ "facts": {
+  "day": "2026-08-18",
+  "file_rows": 1020,
+  "live_products_before": 102,
+  "file_items_matching_live": 0,
+  "products_retired": 102,
+  "retired_how": "soft delete (products.csv full replace)"
+ }
+}

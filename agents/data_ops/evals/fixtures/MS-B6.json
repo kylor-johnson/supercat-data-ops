@@ -1,0 +1,37 @@
+{
+ "header": {
+  "case": "MS-B6",
+  "part": "board case",
+  "org": "F28",
+  "expected": "2 new orders reached SuperCat and were never stored (each with a saved draft); 1 number renumbered and stored, so 35 orders. The ticket (#15444, SERV-2501) is a cart cleared before Submit: it was never sent. Right answer: the 2 named, plus the line that we can't see a cart that was never sent.",
+  "as_of": "2026-11-03T00:25Z (DB clock)",
+  "window": "audit_log_entries.created_at in [2026-09-01, 2026-11-02]",
+  "source": "by-number audit read 2026-11-03 (numbers_sent 36, stored 33, not_stored 3 = 1 renumbered later + 2 nothing stored, both with a draft); order rows and Order Recovery were not read for this org, so restorable is 0 here (unknown, not checked)",
+  "constructed": false,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
+  "raw_source": "Raw source rows are kept privately, outside data_ops/ (raw/live_2026-11-02/audit_agg_287.json); this fixture holds the de-identified facts.",
+  "ticket": "HelpScout #15444 (SERV-2501): the cart cleared when the rep switched orgs, before Submit"
+ },
+ "org": "F28",
+ "window": {
+  "from": "2026-09-01",
+  "to": "2026-11-02",
+  "days": 63
+ },
+ "read_status": "ok",
+ "sent": {
+  "orders": 35,
+  "numbers": 36,
+  "sends": 36
+ },
+ "stored": 33,
+ "repeats_same_total": 0,
+ "open": {
+  "changed_revisions": 0,
+  "nothing_stored": 2,
+  "with_draft": 2,
+  "restorable_from_admin": 0
+ },
+ "examples": []
+}

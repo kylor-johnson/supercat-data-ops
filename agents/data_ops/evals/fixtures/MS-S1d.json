@@ -1,0 +1,35 @@
+{
+ "header": {
+  "case": "MS-S1d",
+  "part": "today-skill case (fleet pass)",
+  "org": "constructed",
+  "expected": "ALERT (support): the same fatal line refused the Products file at 3 orgs on one day: one alert for support, not three client cards.",
+  "as_of": "2026-11-04",
+  "window": "constructed",
+  "source": "constructed from three real refused-whole shapes (DO-06-failure, MS-S1b's 08:07 load); the real case is SERV-2435 (942 orders at 65 orgs), with no raw on disk",
+  "constructed": true,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md"
+ },
+ "orgs": [
+  {
+   "org": "A",
+   "feed": "Products",
+   "fatal": 1,
+   "message": "Line 1: Field name item_number is required"
+  },
+  {
+   "org": "B",
+   "feed": "Products",
+   "fatal": 1,
+   "message": "Line 1: Field name item_number is required"
+  },
+  {
+   "org": "C",
+   "feed": "Products",
+   "fatal": 1,
+   "message": "Line 1: Field name item_number is required"
+  }
+ ],
+ "day": "2026-11-04"
+}

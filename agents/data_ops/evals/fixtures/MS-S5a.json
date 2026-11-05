@@ -1,0 +1,41 @@
+{
+ "header": {
+  "case": "MS-S5a",
+  "part": "today-skill case (doubled extension)",
+  "org": "F20 (derived)",
+  "expected": "ALERT (client): a selling product's picture was uploaded with .jpg twice, so it isn't attached. Right answer: its own kind, never 'never uploaded'.",
+  "as_of": "2026-11-03 (DB clock)",
+  "window": "current products and files",
+  "source": "F20's real file list has doubled names (raw pictures/org155.txt, e.g. a _es.jpg.jpg beside its plain .jpg); this fixture puts one on a product whose picture is missing (derived). Product and file names replaced",
+  "constructed": true,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
+  "opposite": "a plain .jpg matches (the 3,352 products whose picture shows)"
+ },
+ "org": {
+  "requires_photo": false
+ },
+ "active": 3353,
+ "shown": 3352,
+ "refused_names": [],
+ "ledger_summary": {
+  "feed": "Products",
+  "loads": 0,
+  "days": 0
+ },
+ "missing": [
+  [
+   "P1001",
+   "P1001_Front.jpg",
+   true,
+   false
+  ]
+ ],
+ "no_name": [],
+ "candidate_files": [
+  [
+   "p1001_front.jpg.jpg",
+   false
+  ]
+ ]
+}

@@ -5,6 +5,12 @@ case's fixture and writes its answer as a candidate. The factory runner then sco
 those candidates against the same assertions the hand-written answers pass.
 Trip cases are left out: they hold wrong hand answers that test the assertions.
 
+A case may name the rule that runs on it ("rule_pair", the RULES key); without that key its pair_id is used, as
+before. "rule_pair": null means no rule runs today: the case is a recorded miss and stays out of the subset.
+An assertion today's rule misses is soft (threshold 1, with a "baseline" tag): the runner scores it as a recorded miss
+that does not block. Every soft assertion is listed after the run, as still missed or as now caught; a now-caught one
+goes back to gate in the commit that fixed it (plan/tasks/MEASURE.md; evals/BASELINE_v3.md).
+
     python3 -I agents/data_ops/rules/run_rules.py            # from the repo root
     DATAOPS_FACTORY=~/scratch/dataops/agent-factory           # runner checkout (default)
 """
@@ -59,7 +65,9 @@ def main() -> int:
     if test_foundation.main():
         return 1
     manifest = json.loads((DATA_OPS / "evals" / "golden_set.json").read_text(encoding="utf-8"))
-    cases = [c for c in manifest["cases"] if c["expect"] == "pass" and c["pair_id"] in RULES]
+    passes = [c for c in manifest["cases"] if c["expect"] == "pass"]
+    no_rule = [c for c in passes if "rule_pair" in c and c["rule_pair"] is None]
+    cases = [c for c in passes if rule_key(c) in RULES]
 
     cand_dir = OUT / "candidates"
     cand_dir.mkdir(parents=True, exist_ok=True)
@@ -68,10 +76,12 @@ def main() -> int:
 
     outputs: dict[str, object] = {}
     for case in cases:
-        rule = RULES[case["pair_id"]]
+        rule = RULES[rule_key(case)]
         result = rule.evaluate(load_fixture(REPO_ROOT / case["fixture"]))
         outputs[case["id"]] = result
         cand = result.candidate(rule.QUESTION)
+        if "rule_pair" in case:
+            blank_missing_fields(cand, case)
         (cand_dir / f"{case['id']}.json").write_text(json.dumps(cand, indent=1) + "\n", encoding="utf-8")
         hand = case["turns"][0]["answer"]
         same = "same as hand answer" if result.answer == hand else "differs from hand answer"
@@ -94,10 +104,56 @@ def main() -> int:
     print(proc.stdout.strip())
     if proc.stderr.strip():
         print(proc.stderr.strip(), file=sys.stderr)
+    report_baseline(runner, subset_path, cand_dir, cases, no_rule)
     claims_failed = claim_check_all(manifest, outputs)
     code = proc.returncode or (1 if claims_failed else 0)
     print(f"exit {code}")
     return code
+
+
+def blank_missing_fields(cand: dict, case: dict) -> None:
+    """A field the hand answer has and the rule's output lacks (a support note the rule never writes) is written empty,
+    so an assertion on it is scored as missed. The factory runner skips an assertion on an absent field, which would
+    show a miss as ok. Only for cases that name their rule (rule_pair): the earlier cases' candidates are unchanged."""
+    turn = cand["turns"][0]
+    for field in ("internal_note", "audience"):
+        if field in case["turns"][0] and field not in turn:
+            turn[field] = ""
+
+
+def rule_key(case: dict):
+    """The RULES key for a case: its rule_pair when it names one (None = no rule today), else its pair_id."""
+    return case["rule_pair"] if "rule_pair" in case else case["pair_id"]
+
+
+def report_baseline(runner: Path, subset_path: Path, cand_dir: Path, cases: list, no_rule: list) -> None:
+    """List every soft assertion on rule output: still missed (the baseline) or now caught (make it a gate). Runner
+    code only: it reads the factory runner's own per-check records (--json) and changes no result."""
+    soft = {c["id"]: [a for a in c["assertions"] if a.get("severity") == "soft"] for c in cases}
+    if not any(soft.values()) and not no_rule:
+        return
+    proc = subprocess.run([sys.executable, "-I", str(runner), str(subset_path), "--candidates", str(cand_dir), "--json"],
+                          capture_output=True, text=True)
+    results = {r["id"]: r for r in json.loads(proc.stdout)["results"]}
+    missed, caught = 0, 0
+    print("BASELINE (soft assertions on today's rule output):")
+    for cid, assertions in soft.items():
+        if not assertions:
+            continue
+        records = [r for r in results[cid]["checks"] if r.get("severity") == "soft"]
+        if len(records) != len(assertions) or results[cid].get("skipped"):
+            print(f"  UNSCORED   {cid}: {results[cid].get('skipped')} (a skipped check is not a result)")
+        for a, rec in zip(assertions, records):
+            what = f"{a['check']} {a.get('field', '')} {a.get('value')}".replace("  ", " ")[:110]
+            if rec["ok"]:
+                caught += 1
+                print(f"  now caught {cid}: {what} -> make it a gate ({a.get('baseline', '')})")
+            else:
+                missed += 1
+                print(f"  missed     {cid}: {what} ({a.get('baseline', '')})")
+    for c in no_rule:
+        print(f"  no rule    {c['id']}: recorded miss, not in the rules subset")
+    print(f"BASELINE: {missed} soft assertions missed, {caught} now caught, {len(no_rule)} cases with no rule today")
 
 
 def claim_check_all(manifest: dict, outputs: dict) -> int:

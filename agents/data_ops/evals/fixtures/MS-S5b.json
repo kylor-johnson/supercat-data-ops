@@ -1,0 +1,34 @@
+{
+ "header": {
+  "case": "MS-S5b",
+  "part": "today-skill case (no rule yet)",
+  "org": "F21",
+  "expected": "WARN: 3 filter chips registered yes/no carry Yes/No, which no chip matches: 1,828 values.",
+  "as_of": "2026-09-05",
+  "window": "see facts",
+  "source": "supercat-4.0 ground-truth OPEN_ITEMS.md A5/A19 (confirmed live 2026-09-05)",
+  "constructed": false,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
+  "opposite": "a chip whose values match products (not built: no rule)"
+ },
+ "org": "F21",
+ "facts": {
+  "chips": [
+   {
+    "field": "Dimmable",
+    "values": 880
+   },
+   {
+    "field": "SlopeCeilingCompatible",
+    "values": 786
+   },
+   {
+    "field": "MotionSensor",
+    "values": 162
+   }
+  ],
+  "values": 1828,
+  "matches": "the filter matches Y, T or digits"
+ }
+}

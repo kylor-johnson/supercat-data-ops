@@ -1,0 +1,22 @@
+{
+ "header": {
+  "case": "MS-S5c",
+  "part": "today-skill case (no rule yet)",
+  "org": "F57",
+  "expected": "WARN: 12 orders ($264,130.00) point at a price level that no longer exists.",
+  "as_of": "2026-09-05",
+  "window": "see facts",
+  "source": "supercat-4.0 ground-truth BUILD_SPEC.md A3 and SCORECARD.md (confirmed: 12 orders, $264,130.00, the level absent from all 13 current levels)",
+  "constructed": false,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
+  "opposite": "a level that resolves (not built: no rule)"
+ },
+ "org": "F57",
+ "facts": {
+  "orders": 12,
+  "total": "264130.00",
+  "level": "a deleted level",
+  "levels_now": 13
+ }
+}

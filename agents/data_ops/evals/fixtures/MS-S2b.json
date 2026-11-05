@@ -1,0 +1,26 @@
+{
+ "header": {
+  "case": "MS-S2b",
+  "part": "today-skill case (no rule yet)",
+  "org": "F21",
+  "expected": "SILENT: 83 items went to zero stock, the same 83 the client marked as intended; the intent is cited with who, when and the source.",
+  "as_of": "2026-11-04",
+  "window": "see facts",
+  "source": "HelpScout #14754 (July 2026: 83 zero-stock items the client meant); the intent record is constructed (no intent record exists yet)",
+  "constructed": true,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
+  "opposite": "DO-14-failure (a removal not marked is a review item, asked once)"
+ },
+ "org": "F21",
+ "facts": {
+  "items_to_zero": 83,
+  "intent": {
+   "items": 83,
+   "who": "the client's admin",
+   "when": "2026-07",
+   "source": "HelpScout #14754"
+  },
+  "same_items_as_intent": true
+ }
+}

@@ -1,0 +1,55 @@
+{
+ "header": {
+  "case": "MS-S2d",
+  "part": "today-skill case (wipe)",
+  "org": "constructed (base: F21's clean read)",
+  "expected": "ALERT (client): a customers file with a header and no rows loaded clean (no fatal, nothing refused) and replaced the list: 0 customers now, 277 before.",
+  "as_of": "2026-11-03T23:00:00",
+  "window": "90 days",
+  "source": "constructed from Importer::CustomerImporter at supercat_server 3b499ac27 (no row fails a check, so the org's customers are deleted and none copied in); base read BC-DO-11-clean.json",
+  "constructed": true,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
+  "opposite": "BC-DO-11-whole (a file refused whole changes nothing)"
+ },
+ "source": "",
+ "schedule": "",
+ "customers": {},
+ "case": "F21 (Business Central; HelpScout #15344, missing customers reported 2026-10-14; runbook 'flag missing customers')",
+ "as_of": "2026-11-03T23:00:00",
+ "customers_now": 0,
+ "latest_refused": [],
+ "ledger": [
+  {
+   "event_id": "L1",
+   "loaded_at": "2026-09-17T19:14:13",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": null
+  },
+  {
+   "event_id": "L2",
+   "loaded_at": "2026-10-23T17:41:14",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": null
+  },
+  {
+   "event_id": "L3",
+   "loaded_at": "2026-11-03T05:10:00",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": null
+  }
+ ],
+ "customers_now_as_of": "2026-11-03",
+ "customers_now_source": "live_table",
+ "customers_before_last_load": 277,
+ "last_file_rows": 0
+}

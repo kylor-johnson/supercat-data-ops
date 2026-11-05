@@ -1,0 +1,551 @@
+{
+ "header": {
+  "case": "MS-S2c",
+  "part": "today-skill case (B4 drift)",
+  "org": "constructed (collections from F52's real read)",
+  "expected": "SILENT: one inventory file whose warning count drifts 1 -> 14 -> 17 is one file, not files taking turns.",
+  "as_of": "2026-11-03",
+  "window": "2026-10-05 to 2026-11-03",
+  "source": "supercat-4.0 acceptance README, B4: a feed that ran clean 5,641 of 5,865 times, drifting 1 -> 14 -> 17 warnings over six months, was called three competing files by B4's first version. Loads built at ~93 characters per warning",
+  "constructed": true,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
+  "opposite": "BC-DO-08-overwrite (two files taking turns are named)"
+ },
+ "case": "Kylor 2026-11-03: a normal inventory feed",
+ "collections": [
+  {
+   "code": "C01",
+   "products": 830,
+   "with_inv": 751
+  },
+  {
+   "code": "C02",
+   "products": 230,
+   "with_inv": 0
+  },
+  {
+   "code": "C03",
+   "products": 168,
+   "with_inv": 0
+  },
+  {
+   "code": "C04",
+   "products": 117,
+   "with_inv": 0
+  },
+  {
+   "code": "C05",
+   "products": 116,
+   "with_inv": 0
+  },
+  {
+   "code": "C06",
+   "products": 111,
+   "with_inv": 0
+  },
+  {
+   "code": "C07",
+   "products": 98,
+   "with_inv": 0
+  },
+  {
+   "code": "C08",
+   "products": 71,
+   "with_inv": 0
+  },
+  {
+   "code": "C09",
+   "products": 55,
+   "with_inv": 0
+  },
+  {
+   "code": "C10",
+   "products": 49,
+   "with_inv": 0
+  },
+  {
+   "code": "C11",
+   "products": 45,
+   "with_inv": 17
+  },
+  {
+   "code": "C12",
+   "products": 43,
+   "with_inv": 0
+  },
+  {
+   "code": "C13",
+   "products": 42,
+   "with_inv": 13
+  },
+  {
+   "code": "C14",
+   "products": 38,
+   "with_inv": 0
+  },
+  {
+   "code": "C15",
+   "products": 36,
+   "with_inv": 4
+  },
+  {
+   "code": "C16",
+   "products": 34,
+   "with_inv": 14
+  },
+  {
+   "code": "C17",
+   "products": 33,
+   "with_inv": 0
+  },
+  {
+   "code": "C18",
+   "products": 32,
+   "with_inv": 0
+  },
+  {
+   "code": "C19",
+   "products": 32,
+   "with_inv": 0
+  },
+  {
+   "code": "C20",
+   "products": 31,
+   "with_inv": 0
+  },
+  {
+   "code": "C21",
+   "products": 30,
+   "with_inv": 0
+  },
+  {
+   "code": "C22",
+   "products": 30,
+   "with_inv": 0
+  },
+  {
+   "code": "C23",
+   "products": 30,
+   "with_inv": 0
+  },
+  {
+   "code": "C24",
+   "products": 29,
+   "with_inv": 10
+  },
+  {
+   "code": "C25",
+   "products": 29,
+   "with_inv": 0
+  },
+  {
+   "code": "C26",
+   "products": 26,
+   "with_inv": 12
+  },
+  {
+   "code": "C27",
+   "products": 24,
+   "with_inv": 0
+  },
+  {
+   "code": "C28",
+   "products": 24,
+   "with_inv": 13
+  },
+  {
+   "code": "C29",
+   "products": 23,
+   "with_inv": 0
+  },
+  {
+   "code": "C30",
+   "products": 23,
+   "with_inv": 0
+  },
+  {
+   "code": "C31",
+   "products": 23,
+   "with_inv": 4
+  },
+  {
+   "code": "C32",
+   "products": 22,
+   "with_inv": 0
+  },
+  {
+   "code": "C33",
+   "products": 22,
+   "with_inv": 8
+  },
+  {
+   "code": "C34",
+   "products": 21,
+   "with_inv": 9
+  },
+  {
+   "code": "C35",
+   "products": 21,
+   "with_inv": 2
+  },
+  {
+   "code": "C36",
+   "products": 20,
+   "with_inv": 0
+  },
+  {
+   "code": "C37",
+   "products": 20,
+   "with_inv": 0
+  },
+  {
+   "code": "C38",
+   "products": 20,
+   "with_inv": 9
+  },
+  {
+   "code": "C39",
+   "products": 19,
+   "with_inv": 0
+  },
+  {
+   "code": "C40",
+   "products": 19,
+   "with_inv": 11
+  }
+ ],
+ "inv_rows_total": 1160,
+ "ledger": [
+  {
+   "event_id": "L1",
+   "loaded_at": "2026-10-05 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 113,
+   "information": 0
+  },
+  {
+   "event_id": "L2",
+   "loaded_at": "2026-10-06 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 113,
+   "information": 0
+  },
+  {
+   "event_id": "L3",
+   "loaded_at": "2026-10-07 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 113,
+   "information": 0
+  },
+  {
+   "event_id": "L4",
+   "loaded_at": "2026-10-08 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 113,
+   "information": 0
+  },
+  {
+   "event_id": "L5",
+   "loaded_at": "2026-10-09 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 113,
+   "information": 0
+  },
+  {
+   "event_id": "L6",
+   "loaded_at": "2026-10-10 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 113,
+   "information": 0
+  },
+  {
+   "event_id": "L7",
+   "loaded_at": "2026-10-11 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 113,
+   "information": 0
+  },
+  {
+   "event_id": "L8",
+   "loaded_at": "2026-10-12 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 113,
+   "information": 0
+  },
+  {
+   "event_id": "L9",
+   "loaded_at": "2026-10-13 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 113,
+   "information": 0
+  },
+  {
+   "event_id": "L10",
+   "loaded_at": "2026-10-14 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 113,
+   "information": 0
+  },
+  {
+   "event_id": "L11",
+   "loaded_at": "2026-10-15 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 14,
+   "block_chars": 1322,
+   "information": 0
+  },
+  {
+   "event_id": "L12",
+   "loaded_at": "2026-10-16 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 14,
+   "block_chars": 1322,
+   "information": 0
+  },
+  {
+   "event_id": "L13",
+   "loaded_at": "2026-10-17 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 14,
+   "block_chars": 1322,
+   "information": 0
+  },
+  {
+   "event_id": "L14",
+   "loaded_at": "2026-10-18 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 14,
+   "block_chars": 1322,
+   "information": 0
+  },
+  {
+   "event_id": "L15",
+   "loaded_at": "2026-10-19 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 14,
+   "block_chars": 1322,
+   "information": 0
+  },
+  {
+   "event_id": "L16",
+   "loaded_at": "2026-10-20 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 14,
+   "block_chars": 1322,
+   "information": 0
+  },
+  {
+   "event_id": "L17",
+   "loaded_at": "2026-10-21 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 14,
+   "block_chars": 1322,
+   "information": 0
+  },
+  {
+   "event_id": "L18",
+   "loaded_at": "2026-10-22 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 14,
+   "block_chars": 1322,
+   "information": 0
+  },
+  {
+   "event_id": "L19",
+   "loaded_at": "2026-10-23 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 14,
+   "block_chars": 1322,
+   "information": 0
+  },
+  {
+   "event_id": "L20",
+   "loaded_at": "2026-10-24 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 14,
+   "block_chars": 1322,
+   "information": 0
+  },
+  {
+   "event_id": "L21",
+   "loaded_at": "2026-10-25 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 17,
+   "block_chars": 1601,
+   "information": 0
+  },
+  {
+   "event_id": "L22",
+   "loaded_at": "2026-10-26 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 17,
+   "block_chars": 1601,
+   "information": 0
+  },
+  {
+   "event_id": "L23",
+   "loaded_at": "2026-10-27 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 17,
+   "block_chars": 1601,
+   "information": 0
+  },
+  {
+   "event_id": "L24",
+   "loaded_at": "2026-10-28 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 17,
+   "block_chars": 1601,
+   "information": 0
+  },
+  {
+   "event_id": "L25",
+   "loaded_at": "2026-10-29 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 17,
+   "block_chars": 1601,
+   "information": 0
+  },
+  {
+   "event_id": "L26",
+   "loaded_at": "2026-10-30 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 17,
+   "block_chars": 1601,
+   "information": 0
+  },
+  {
+   "event_id": "L27",
+   "loaded_at": "2026-10-31 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 17,
+   "block_chars": 1601,
+   "information": 0
+  },
+  {
+   "event_id": "L28",
+   "loaded_at": "2026-11-01 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 17,
+   "block_chars": 1601,
+   "information": 0
+  },
+  {
+   "event_id": "L29",
+   "loaded_at": "2026-11-02 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 17,
+   "block_chars": 1601,
+   "information": 0
+  },
+  {
+   "event_id": "L30",
+   "loaded_at": "2026-11-03 06:01:10",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 17,
+   "block_chars": 1601,
+   "information": 0
+  }
+ ]
+}
