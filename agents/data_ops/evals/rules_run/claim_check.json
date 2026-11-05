@@ -1504,5 +1504,497 @@
   "required_dropped": [],
   "failed": false,
   "not_checked": []
+ },
+ {
+  "case": "MS-B1-failed-pushes",
+  "check": "MS-B1",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-B1-failed-pushes",
+  "check": "MS-B1",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-B2-landed-correctly",
+  "check": "MS-B2",
+  "output": "card",
+  "typed": false,
+  "parts": 4,
+  "kept": 4,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-B3-payment-token",
+  "check": "MS-B3",
+  "output": "card",
+  "typed": false,
+  "parts": 4,
+  "kept": 4,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-B4-never-reached-us",
+  "check": "MS-B4",
+  "output": "card",
+  "typed": false,
+  "parts": 4,
+  "kept": 4,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-B5-stored-after-resend",
+  "check": "MS-B5",
+  "output": "card",
+  "typed": false,
+  "parts": 4,
+  "kept": 4,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-B6-cart-cleared",
+  "check": "MS-B6",
+  "output": "card",
+  "typed": false,
+  "parts": 7,
+  "kept": 7,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-B7-account-status",
+  "check": "MS-B7",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S1a-recurring-item",
+  "check": "MS-S1a",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S1b-refused-then-clean",
+  "check": "MS-S1b",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S1c-skipped-line",
+  "check": "MS-S1c",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S1d-one-failure-three-orgs",
+  "check": "MS-S1d",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S1f-unknown-header",
+  "check": "MS-S1f",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S1g-unmapped-items",
+  "check": "MS-S1g",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S2a-wrong-org-products",
+  "check": "MS-S2a",
+  "output": "card",
+  "typed": false,
+  "parts": 4,
+  "kept": 4,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S2b-marked-intended",
+  "check": "MS-S2b",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S2c-drift",
+  "check": "MS-S2c",
+  "output": "card",
+  "typed": false,
+  "parts": 17,
+  "kept": 17,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S2d-header-only-file",
+  "check": "MS-S2d",
+  "output": "card",
+  "typed": true,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "MS-S2d-header-only-file",
+  "check": "MS-S2d",
+  "output": "note",
+  "typed": true,
+  "parts": 7,
+  "kept": 7,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "MS-S3a-irregular-image-feed",
+  "check": "MS-S3a",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S3b-15-minute-feed",
+  "check": "MS-S3b",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S3c-weekday-feed",
+  "check": "MS-S3c",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S3d-empty-pull",
+  "check": "MS-S3d",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S4b-resend-failed-again",
+  "check": "MS-S4b",
+  "output": "card",
+  "typed": false,
+  "parts": 32,
+  "kept": 32,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S4b-resend-failed-again",
+  "check": "MS-S4b",
+  "output": "note",
+  "typed": false,
+  "parts": 5,
+  "kept": 5,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S5a-doubled-extension",
+  "check": "MS-S5a",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S5b-dead-filter-chips",
+  "check": "MS-S5b",
+  "output": "card",
+  "typed": false,
+  "parts": 4,
+  "kept": 4,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "MS-S5c-deleted-price-level",
+  "check": "MS-S5c",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
  }
 ]

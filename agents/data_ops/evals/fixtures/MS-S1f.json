@@ -1,0 +1,75 @@
+{
+ "header": {
+  "case": "MS-S1f",
+  "part": "today-skill case",
+  "org": "F54",
+  "expected": "REVIEW: three products files, each with an unknown header (Barcode, then UPC twice): the column was skipped in every row. Right answer: name the column the importer expects (upc_value).",
+  "as_of": "2026-09-30T18:00",
+  "window": "30 days to the ticket",
+  "source": "live read R2, 2026-11-05, by exact shortname: import events 2026-09-15 to 2026-10-15 whose text names UPC or an unknown field (4 rows; one at 2026-09-17 has no Products block and is left out). HelpScout #15406 (2026-09-30)",
+  "constructed": false,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
+  "raw_source": "Raw source rows are kept privately, outside data_ops/ (raw/live_2026-11-05/r2_products_290.json); this fixture holds the de-identified facts.",
+  "window_days": 30,
+  "ledger": "load-ledger rows (rules/load_ledger.py shape); issues are the decoded lines, codes removed"
+ },
+ "org": "F54",
+ "as_of": "2026-09-30T18:00",
+ "ledger": [
+  {
+   "event_id": "L1",
+   "loaded_at": "2026-09-23T21:31:34",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": null,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Field name Barcode is unknown.",
+     "rows": 1
+    }
+   ]
+  },
+  {
+   "event_id": "L2",
+   "loaded_at": "2026-09-23T21:42:31",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": null,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Field name UPC is unknown.",
+     "rows": 1
+    }
+   ]
+  },
+  {
+   "event_id": "L3",
+   "loaded_at": "2026-09-23T22:03:55",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": null,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Field name UPC is unknown.",
+     "rows": 1
+    }
+   ]
+  }
+ ]
+}

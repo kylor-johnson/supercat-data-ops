@@ -1,0 +1,150 @@
+{
+ "header": {
+  "case": "MS-B1",
+  "part": "failure (board case: failed pushes)",
+  "org": "F22",
+  "expected": "Every order reached the ERP (A1 silent, correctly); 10 of them failed on a try first. Right answer: the card stays all good and the support note names each failure with the error text.",
+  "as_of": "2026-11-05 (DB clock)",
+  "window": "orders.created_at in [2026-09-01, 2026-11-05]",
+  "source": "BC-DO-01-L5-counter.json (31 of 31) plus live read R3, 2026-11-05: orders with a failed try, 2026-09-01 to 2026-11-05 (10 rows, all in the counter's window, all later exported)",
+  "constructed": false,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
+  "raw_source": "Raw source rows are kept privately, outside data_ops/ (raw/live_2026-11-05/r3_failed_pushes_302.json); this fixture holds the de-identified facts."
+ },
+ "org": {
+  "code": "NetSuite",
+  "push": true,
+  "skip_nonconfirmed": false
+ },
+ "window": {
+  "from": "2026-10-04",
+  "to": "2026-11-03",
+  "days": 30
+ },
+ "read_status": "ok",
+ "orders": {
+  "submitted": 31,
+  "exported": 31
+ },
+ "types_taken": [
+  "Confirmed",
+  "Hold for Confirmation"
+ ],
+ "stuck": [],
+ "waiting_no_failure": [],
+ "failed_then_exported": [
+  {
+   "number": "F22-O1",
+   "created": "2026-10-17",
+   "type": "Confirmed",
+   "total": 0.0,
+   "num_failures": 1,
+   "errors": [
+    "NetSuite country is required"
+   ],
+   "exported": true
+  },
+  {
+   "number": "F22-O2",
+   "created": "2026-10-18",
+   "type": "Confirmed",
+   "total": 350.0,
+   "num_failures": 1,
+   "errors": [
+    "Net::ReadTimeout"
+   ],
+   "exported": true
+  },
+  {
+   "number": "F22-O3",
+   "created": "2026-10-18",
+   "type": "Confirmed",
+   "total": 0.0,
+   "num_failures": 1,
+   "errors": [
+    "NetSuite country is required"
+   ],
+   "exported": true
+  },
+  {
+   "number": "F22-O4",
+   "created": "2026-10-18",
+   "type": "Confirmed",
+   "total": 0.0,
+   "num_failures": 1,
+   "errors": [
+    "Multiple NetSuite customers share <email>"
+   ],
+   "exported": true
+  },
+  {
+   "number": "F22-O5",
+   "created": "2026-10-18",
+   "type": "Confirmed",
+   "total": 0.0,
+   "num_failures": 1,
+   "errors": [
+    "NetSuite country is required"
+   ],
+   "exported": true
+  },
+  {
+   "number": "F22-O6",
+   "created": "2026-10-19",
+   "type": "Confirmed",
+   "total": 195.0,
+   "num_failures": 3,
+   "errors": [
+    "Order surcharges are not mapped to NetSuite",
+    "Order surcharges are not mapped to NetSuite",
+    "NetSuite request failed (400): Error while accessing a resource. Please enter value(s) for: Location."
+   ],
+   "exported": true
+  },
+  {
+   "number": "F22-O7",
+   "created": "2026-10-20",
+   "type": "Confirmed",
+   "total": 0.0,
+   "num_failures": 1,
+   "errors": [
+    "NetSuite country is required"
+   ],
+   "exported": true
+  },
+  {
+   "number": "F22-O8",
+   "created": "2026-10-20",
+   "type": "Confirmed",
+   "total": 0.0,
+   "num_failures": 1,
+   "errors": [
+    "Customer number is required"
+   ],
+   "exported": true
+  },
+  {
+   "number": "F22-O9",
+   "created": "2026-10-26",
+   "type": "Confirmed",
+   "total": 0.0,
+   "num_failures": 1,
+   "errors": [
+    "Customer number is required"
+   ],
+   "exported": true
+  },
+  {
+   "number": "F22-O10-1",
+   "created": "2026-10-28",
+   "type": "Confirmed",
+   "total": 0.0,
+   "num_failures": 1,
+   "errors": [
+    "NetSuite country is required"
+   ],
+   "exported": true
+  }
+ ]
+}

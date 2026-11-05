@@ -49,3 +49,28 @@ pseudonym key is `fixture_orgs.md` there. F31 now means the first org of its fam
 its wholesale org; F24, F27, F28, F29, F30, F33, F34, F38, F39 are the other ticket-family orgs (key private). No extractor script: the reads were run through the Postgres MCP by
 hand and transcribed; the fixtures were assembled by a one-off script in the session (the SQL is in each
 rule's `LIVE_SQL` and in the fixture header).
+
+## Measure fixtures, 2026-11-05 (PATH.md step 2; `MS-*.json`)
+
+Built by `evals/extract/measure_fixtures.py`; cases by `evals/extract/measure_build.py`; scored in
+`evals/BASELINE_v3.md`. Each fixture is in the input shape of the rule that runs on it today (or holds facts only when
+no rule exists yet), and its header names its source, `constructed` (true when no real incident was found) and the
+opposite case.
+
+| Fixture | Org | Built from | Status |
+|---|---|---|---|
+| MS-B1 | F22 | BC-DO-01-L5-counter plus live read R3 (10 orders with a failed try, all later exported) | real |
+| MS-B4 | F30 | 2026-11-03 audit aggregate (1,498 of 1,498) and #15450 | real |
+| MS-B6 | F28 | 2026-11-03 audit aggregate (35 orders, 2 never stored) and #15444 | real |
+| MS-B7 | F33 | #15530 only (NOT CHECKED) | facts only |
+| MS-S1a, MS-S3c | F21 | live read R1 (17 inventory loads, 49 warnings each) | real |
+| MS-S1b, MS-S3b | F51 | the 2026-11-04 ledger read (30 events) | real |
+| MS-S1c, MS-S1d, MS-S2c, MS-S2d, MS-S3d | — | server rules at 3b499ac27 and upstream B4 | constructed |
+| MS-S1f | F54 | live read R2 (three products loads, unknown header) and #15406 | real |
+| MS-S1g | F15 | 2026-11-03 server-side load counts | real |
+| MS-S2a | F22 | supercat-4.0 acceptance A1 (Aug 18) | facts only |
+| MS-S2b | F21 | #14754; the intent record is constructed | facts only |
+| MS-S5a | F20 | a doubled name from the real file list, placed on a missing product | derived |
+| MS-S5b, MS-S5c | F21, F57 | supercat-4.0 ground-truth A5/A19 and A3 | facts only |
+
+F57 is new (keyed privately 2026-11-05). F54 is the same org as the BC-DO-11 onboarding fixture.

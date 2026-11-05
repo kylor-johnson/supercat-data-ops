@@ -1,0 +1,45 @@
+{
+ "header": {
+  "case": "MS-S1c",
+  "part": "today-skill case",
+  "org": "constructed",
+  "expected": "REVIEW: one line skipped for bad quoting (its row never reached the importer) and 2 warnings on rows that loaded. Right answer: the skipped line counted apart from the warnings.",
+  "as_of": "2026-11-03T00:00",
+  "window": "constructed",
+  "source": "constructed from the importer's file reader at supercat_server 3b499ac27 (IMPORT_BEHAVIOR.md: a badly quoted line is skipped with only a :warning, FR:66-83); the message text is Ruby CSV's (Inferred). No real incident found yet; swap one in when it turns up",
+  "constructed": true,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
+  "raw_source": "Raw source rows are kept privately, outside data_ops/ (none: constructed); this fixture holds the de-identified facts.",
+  "window_days": 30,
+  "ledger": "load-ledger rows (rules/load_ledger.py shape); issues are the decoded lines, codes removed"
+ },
+ "org": "constructed",
+ "as_of": "2026-11-03T00:00",
+ "ledger": [
+  {
+   "event_id": "L1",
+   "loaded_at": "2026-11-02T06:00:00",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 3,
+   "block_chars": null,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Related item not found",
+     "rows": 2
+    },
+    {
+     "severity": "warning",
+     "pattern": "Illegal quoting in line 7.",
+     "rows": 1,
+     "skips_line": true
+    }
+   ]
+  }
+ ]
+}

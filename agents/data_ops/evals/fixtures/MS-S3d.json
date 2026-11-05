@@ -1,0 +1,501 @@
+{
+ "header": {
+  "case": "MS-S3d",
+  "part": "today-skill case (empty pull)",
+  "org": "constructed",
+  "expected": "ALERT (support): the inventory pull SuperCat runs came back empty on Nov 3 (0 rows) and still loaded on time.",
+  "as_of": "2026-11-03T12:00",
+  "window": "2026-10-05 to 2026-11-03",
+  "source": "constructed: a daily pull we run, with the row count each pull returned (no real empty pull found yet; the import log keeps no row count, so the pull's own count is the fact)",
+  "constructed": true,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
+  "opposite": "a small real pull is on time (any BC-DO-09 counterexample)"
+ },
+ "org": "constructed",
+ "as_of": "2026-11-03T12:00",
+ "ledger": [
+  {
+   "event_id": "L1",
+   "loaded_at": "2026-10-05T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L2",
+   "loaded_at": "2026-10-06T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L3",
+   "loaded_at": "2026-10-07T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L4",
+   "loaded_at": "2026-10-08T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L5",
+   "loaded_at": "2026-10-09T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L6",
+   "loaded_at": "2026-10-10T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L7",
+   "loaded_at": "2026-10-11T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L8",
+   "loaded_at": "2026-10-12T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L9",
+   "loaded_at": "2026-10-13T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L10",
+   "loaded_at": "2026-10-14T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L11",
+   "loaded_at": "2026-10-15T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L12",
+   "loaded_at": "2026-10-16T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L13",
+   "loaded_at": "2026-10-17T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L14",
+   "loaded_at": "2026-10-18T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L15",
+   "loaded_at": "2026-10-19T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L16",
+   "loaded_at": "2026-10-20T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L17",
+   "loaded_at": "2026-10-21T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L18",
+   "loaded_at": "2026-10-22T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L19",
+   "loaded_at": "2026-10-23T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L20",
+   "loaded_at": "2026-10-24T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L21",
+   "loaded_at": "2026-10-25T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L22",
+   "loaded_at": "2026-10-26T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L23",
+   "loaded_at": "2026-10-27T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L24",
+   "loaded_at": "2026-10-28T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L25",
+   "loaded_at": "2026-10-29T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L26",
+   "loaded_at": "2026-10-30T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L27",
+   "loaded_at": "2026-10-31T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L28",
+   "loaded_at": "2026-11-01T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L29",
+   "loaded_at": "2026-11-02T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  },
+  {
+   "event_id": "L30",
+   "loaded_at": "2026-11-03T05:05:00",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "information": 0,
+   "issues": []
+  }
+ ],
+ "pull_rows": [
+  [
+   "2026-10-05",
+   1400
+  ],
+  [
+   "2026-10-06",
+   1401
+  ],
+  [
+   "2026-10-07",
+   1402
+  ],
+  [
+   "2026-10-08",
+   1403
+  ],
+  [
+   "2026-10-09",
+   1404
+  ],
+  [
+   "2026-10-10",
+   1400
+  ],
+  [
+   "2026-10-11",
+   1401
+  ],
+  [
+   "2026-10-12",
+   1402
+  ],
+  [
+   "2026-10-13",
+   1403
+  ],
+  [
+   "2026-10-14",
+   1404
+  ],
+  [
+   "2026-10-15",
+   1400
+  ],
+  [
+   "2026-10-16",
+   1401
+  ],
+  [
+   "2026-10-17",
+   1402
+  ],
+  [
+   "2026-10-18",
+   1403
+  ],
+  [
+   "2026-10-19",
+   1404
+  ],
+  [
+   "2026-10-20",
+   1400
+  ],
+  [
+   "2026-10-21",
+   1401
+  ],
+  [
+   "2026-10-22",
+   1402
+  ],
+  [
+   "2026-10-23",
+   1403
+  ],
+  [
+   "2026-10-24",
+   1404
+  ],
+  [
+   "2026-10-25",
+   1400
+  ],
+  [
+   "2026-10-26",
+   1401
+  ],
+  [
+   "2026-10-27",
+   1402
+  ],
+  [
+   "2026-10-28",
+   1403
+  ],
+  [
+   "2026-10-29",
+   1404
+  ],
+  [
+   "2026-10-30",
+   1400
+  ],
+  [
+   "2026-10-31",
+   1401
+  ],
+  [
+   "2026-11-01",
+   1402
+  ],
+  [
+   "2026-11-02",
+   1403
+  ],
+  [
+   "2026-11-03",
+   0
+  ]
+ ]
+}

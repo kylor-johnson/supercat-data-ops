@@ -1,0 +1,21 @@
+{
+ "header": {
+  "case": "MS-B7",
+  "part": "board case (not visible)",
+  "org": "F33",
+  "expected": "NOT CHECKED: account status lives in the client's ERP; nothing we read marks it.",
+  "as_of": "2026-11-05",
+  "window": "none",
+  "source": "HelpScout #15530 thread only; live read R5 (customers by number prefix) was not run (orchestrator: not recommended, the answer is NOT CHECKED either way)",
+  "constructed": false,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md"
+ },
+ "org": "F33",
+ "read_status": "not_read",
+ "facts": {
+  "ticket": "#15530: orders for the client's old location accounts are refused by their ERP; the new parent account replaces them",
+  "erp_side_status": "not readable from our side",
+  "accounts_checked": 0
+ }
+}
