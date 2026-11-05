@@ -14,6 +14,15 @@ You are the **orchestrator** for SuperCat's data ops agent: repo `~/repos/superc
 
 ## 0. Start here (2026-11-04, evening)
 
+**Newest state (2026-11-05, fourth orchestrator handing off; read this first, then the private addendum
+`~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-05.md` after the three 2026-11-04 ones):** PATH step 3. Row 2
+(every load) merged `f870048`. Row 12 (one org per read, `plan/tasks/ONE_ORG_PER_READ.md`) was with a fresh reviewer
+at head `d5b212b`; your first task is its outcome and the after-merge edits listed in the addendum. Next task note:
+rows 6 and 5 together, scored against the board's five (0 of 7 caught outright today). The client alert channel is
+decided: built last (PATH). Open with Kylor: a second small track for Skills 10 and 6, ERP read access, folding the
+small fix-queue rows. Work may run on the MacBook: see the addendum's machine notes.
+
+
 **The frame is `PATH.md`.** It loads into every session through `CLAUDE.md`. It holds:
 - why the agent exists: its slice of the truth-layer strategy, the blueprint, the research board's unbuilt gate, and
   Kylor's north star (the agent runs the client's integration);
@@ -334,8 +343,9 @@ biggest fix is moving the nine older checks onto typed facts (only the customers
 ## 9. Start
 
 1. `cd ~/repos/supercat-data-ops && git pull --rebase`; `git fetch`; `git worktree list`. Run both suites on `main`.
-2. Read `PATH.md` (already loaded), this file from section 0, the three private addenda
-   (`~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-04.md`, `..._2026-11-04b.md`, `..._2026-11-04c.md`),
+2. Read `PATH.md` (already loaded), this file from section 0, the four private addenda
+   (`~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-04.md`, `..._2026-11-04b.md`, `..._2026-11-04c.md`,
+   `..._2026-11-05.md`),
    `CHARTER.md`, `plan/SKILLS.md`, `plan/tasks/MEASURE.md`, `plan/FIX_QUEUE.md`, the measure Stop 1 page
    (`~/scratch/dataops/private/reports/measure_2026-11-04.html`) and the handoff's "Current state". Run
    `plan/check_path.py`.
