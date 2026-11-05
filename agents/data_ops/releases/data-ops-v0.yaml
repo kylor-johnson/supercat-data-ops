@@ -51,8 +51,8 @@ sources:
   git_blob_sha: aa47d4d4f71a53a296ed1b4adccca705dfee215a
   sha256: f8dcd4591996f8a9c4dfe1f66f2c0bb92c55feef1bb18e7aabbdf66142825929
 - path: agents/data_ops/rules/RULES.md
-  git_blob_sha: c066640b9d27cb4821ed98620fe1b2992446996a
-  sha256: dabe4f49c5dbba8a219c49143b4ed9bc9b11c643b3879d6a5d43da65955ea4c4
+  git_blob_sha: 7132e6291e76442e9dc383586c04c7367864fb21
+  sha256: cc56995173f2be55b155d391f116a69ca3ebe3c10c166309b1b01268c5dbbd7c
 - path: agents/data_ops/rules/bc_do_01_l4_held.py
   git_blob_sha: 29ec88c0e65480063c91cb23bcfb89ed069e2a94
   sha256: 79bff5039c045681eebb21d8343f53ab5c5947a5290ab0cf34c8a397a26f3087
@@ -539,8 +539,8 @@ runtime_layers:
       git_blob_sha: aa47d4d4f71a53a296ed1b4adccca705dfee215a
       sha256: f8dcd4591996f8a9c4dfe1f66f2c0bb92c55feef1bb18e7aabbdf66142825929
     - path: agents/data_ops/rules/RULES.md
-      git_blob_sha: c066640b9d27cb4821ed98620fe1b2992446996a
-      sha256: dabe4f49c5dbba8a219c49143b4ed9bc9b11c643b3879d6a5d43da65955ea4c4
+      git_blob_sha: 7132e6291e76442e9dc383586c04c7367864fb21
+      sha256: cc56995173f2be55b155d391f116a69ca3ebe3c10c166309b1b01268c5dbbd7c
     - path: agents/data_ops/rules/bc_do_01_l4_held.py
       git_blob_sha: 29ec88c0e65480063c91cb23bcfb89ed069e2a94
       sha256: 79bff5039c045681eebb21d8343f53ab5c5947a5290ab0cf34c8a397a26f3087
@@ -645,8 +645,8 @@ runtime_layers:
       git_blob_sha: aa47d4d4f71a53a296ed1b4adccca705dfee215a
       sha256: f8dcd4591996f8a9c4dfe1f66f2c0bb92c55feef1bb18e7aabbdf66142825929
     - path: agents/data_ops/rules/RULES.md
-      git_blob_sha: c066640b9d27cb4821ed98620fe1b2992446996a
-      sha256: dabe4f49c5dbba8a219c49143b4ed9bc9b11c643b3879d6a5d43da65955ea4c4
+      git_blob_sha: 7132e6291e76442e9dc383586c04c7367864fb21
+      sha256: cc56995173f2be55b155d391f116a69ca3ebe3c10c166309b1b01268c5dbbd7c
     - path: agents/data_ops/rules/bc_do_01_l4_held.py
       git_blob_sha: 29ec88c0e65480063c91cb23bcfb89ed069e2a94
       sha256: 79bff5039c045681eebb21d8343f53ab5c5947a5290ab0cf34c8a397a26f3087
