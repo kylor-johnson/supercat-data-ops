@@ -4,7 +4,15 @@ Read this first in a new session on any machine. It holds the state, the links, 
 the traps the lead has already hit. The lead's notes on the first machine (Claude Code memory) do
 not travel; what matters from them is copied here.
 
-## Current state (2026-11-05, one org per read at Stop 2; read this first, the log below is history)
+## Current state (2026-11-05, one org per read merged; read this first, the log below is history)
+
+**One org per read, in code (fix queue row 12): stamped and merged at `a06be8e`.** `rules/read_guard.py` v0.2 checks
+every live read in the repo; the orchestrator probed it with 13 bad reads after round 2, all refused. After the merge
+the orchestrator added guardrail 5 (every hand-run read goes through the guard, receipt on the saved read), set
+charter bar 4 to met in code, pinned the guard and its tests in the release record, moved row 12 to Done. **Next: rows
+6 and 5 together, scored against the board's five; task note to come.**
+
+**Earlier today:**
 
 **One org per read, in code (fix queue row 12, PATH step 3): at Stop 2 on `do/one-org-per-read`, pushed, not merged.**
 Three commits: `de42ece` the guard (`rules/read_guard.py` v0.1, `rules/test_read_guard.py`, run by `run_rules.py`;

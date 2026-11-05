@@ -133,10 +133,13 @@ orchestrator's.
 2. **No wording rounds** on the cards without a new signal from Kylor or Kyla.
 3. **Cross-check every "all good"** against the CEO pages before calling a case silent. (F22 was called silent while
    Onboarding Reality said 24 orders were held; they had been released, but nobody checked.)
-4. **One question at a time** to Kylor, recommendation first, and only for decisions that are his. Three are open in
-   the POV (ERP read access, alert channel, who verifies F22's NetSuite export). Don't re-ask them; wait for his answer.
+4. **One question at a time** to Kylor, recommendation first, and only for decisions that are his. Two are open
+   (ERP read access, who verifies F22's NetSuite export); the alert channel is decided: built last (PATH). Don't re-ask them; wait for his answer.
 5. **Reads:** SELECT only, under 30 s, a LIMIT, a date window, one org per query. Tell Kylor before running more than
    5. A correlated query over thousands of rows times out: pull the lists and match in Python.
+   **Run every live SQL through `python3 -I agents/data_ops/rules/read_guard.py --org <id> <file.sql>` and paste what
+   it prints. Put its receipt line at the top of the saved raw read. If it refuses, fix the SQL; never work around it**
+   (fix queue row 12).
 6. **No new check until the last one is shown to Kylor** on a private page and he has read it.
 7. **One branch per session; one working tree, more than one session.** Every session works on its own branch
    (`do/<item>`, e.g. `do/foundation`), never on `main`. If another session or a reviewer is in the repo folder, use a

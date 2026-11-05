@@ -91,7 +91,7 @@ Until every condition holds for a check, its client cards go through Kylor. Toda
 | 1 | The check's tests pass, and every "don't send" from Kylor or the support lead has become a test | Met |
 | 2 | Every number cites a fact with its date; a card that loses a required part fails | Customers check only |
 | 3 | A run of real cards graded "send as it is" (how many in a row is Kylor's call; Inferred) | None graded |
-| 4 | One org per read, enforced in code, not by habit | Habit only |
+| 4 | One org per read, enforced in code, not by habit | In code for every read in the repo (`rules/read_guard.py`, `a06be8e`); the MCP hand path by command plus habit until engineering runs the reads |
 | 5 | It runs on a schedule and can be switched off per org (the off switch is Inferred) | Run by hand |
 | 6 | The client alert channel exists, and someone owns the reply | Decided: built last, once the agent is hardened and tested (Kylor, 2026-11-05) |
 | 7 | Nothing names the agent or promises Operations features or dates | Met in every template |
