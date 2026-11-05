@@ -40,12 +40,30 @@ assistant, and do not cite it in this agent's plans.
 - A release record that pins the commit, each file by fingerprint and the checks, verified before use,
   with older records kept for rollback (Felix C3).
 
+**Not yet** (updated 2026-11-04 from `plan/SKILLS.md` section 8, accepted by Kylor at its Stop 1). These were on the
+Skip list. They are model parts, and model parts are "not yet", never "skip": today's skills are deterministic, but
+diagnosing and mapping need a model.
+
+- The model loop and tool rounds; prompts, prompt serving and pinning (in GitHub, not Langfuse, until a model part
+  ships); repeat runs and judge rubrics; Langfuse traces and dataset runs. They turn on at the next-stage skills
+  (Check a file before it loads, Reconcile eCat with the ERP, Propose the fix) and stay on for the later ones (Map a
+  client's export, Run the client's integration).
+- Bounded choices among options code supplies (Felix's `choice_in_options`); one retry, then drop; the answer frame;
+  model choice (which model writes the cause and owner). All turn on at Propose the fix. Until then, a dropped
+  required part fails the card.
+
+**Not yet: writes.** Felix's note, PDF and cart writes are replaced by ours: restore, resend, rerun an import action,
+and later a load. Each carries Felix's four write controls as harness rows: a confirm card showing the exact change, a
+write log, a kill switch per skill and org, and action-limit and false-completion tests reviewed independently. A load
+into a client's data also needs a dry run with the deletion forecast and a restore point.
+
+**Take, added 2026-11-04:** a merge is not a release (only a regenerated release record that passes the launch checks
+is); an integration branch at the Rails port (Felix's branch convention).
+
 **Skip**
 
-The model loop and tool rounds; the conversation folder and token trimming; prompts, prompt serving and
-pinning; buyer types, job briefs and starter buttons; selling craft, experiment cards, repeat runs and
-judge rubrics; chat streaming and product cards; note, PDF and
-cart writes; Langfuse traces and dataset runs; Felix's milestones and scorecard; model choice.
+Buyer types, job briefs and starter buttons; selling craft and experiment cards; chat streaming and product cards;
+the conversation folder and token trimming; Felix's milestones and scorecard.
 
 Source: the Felix Runtime Reference (staging release `felix-m1-frozen-staging-df7c82f9`, read 2026-10-30).
 

@@ -50,7 +50,8 @@ Felix's runtime on supercat_server `felix/local`. What we take is in `plan/FELIX
   observe, evaluate, release.
 - **Division of labor:** our lane writes contracts, rules and tests; engineering owns the runtime. Production facts
   come from one fact path in Rails; our Python reads are the spec we hand over. When work crosses, we swap the
-  contract and a commit id. Ticket branches go into an integration branch, and a merge is not a release.
+  contract and a commit id. Ticket branches go into an integration branch, and a merge is not a release: only a regenerated release record that
+  passes the launch checks is one (adopted from Felix's branch convention, `plan/SKILLS.md` section 8).
 
 ## 3. The path (one step is NOW)
 
@@ -58,9 +59,9 @@ Felix's runtime on supercat_server `felix/local`. What we take is in `plan/FELIX
 |---|---|---|
 | 0 | Foundation: the harness (typed facts, claim check, ledger, check files, release record); then the audit and charter | Done (`91eba8b`, `e712d49`) |
 | 0a | Importer reference corrected (fix queue row 1), because every skill cites it | Done (`2f79aa4`) |
-| 1 | **Skills doc:** the job matrix for the whole data pipe and its commercial future (ERP connections, ingestion and mapping, every import event, change propagation, catalog QA, orders landing; client admin, client data-ops person or integrator, SuperCat support, onboarding, engineering), stage-tagged; each job as a skill in the five parts, tied to its wedge and board case; the harness backlog ranked by how many skills each gap blocks, which becomes the build order | **NOW**: task note `plan/tasks/SKILLS_DOC.md`, worker running (`do/skills-doc`) |
-| 2 | **Measure:** build the board's five-case golden set, plus our cases; score today's agent: caught, missed, or not visible from our side | Next |
-| 3 | **Make it good:** `plan/FIX_QUEUE.md`, re-ordered under the step 1 backlog; one change at a time against the baseline | After 2 |
+| 1 | **Skills doc:** the job matrix for the whole data pipe and its commercial future (ERP connections, ingestion and mapping, every import event, change propagation, catalog QA, orders landing; client admin, client data-ops person or integrator, SuperCat support, onboarding, engineering), stage-tagged; each job as a skill in the five parts, tied to its wedge and board case; the harness backlog ranked by how many skills each gap blocks, which becomes the build order | Done (`d7fe9c3`): `plan/SKILLS.md`, 11 skills over 43 jobs; its harness backlog is the build order |
+| 2 | **Measure:** build the board's five-case golden set, plus our cases; score today's agent: caught, missed, or not visible from our side | **NOW**: task note `plan/tasks/MEASURE.md` (`do/measure`) |
+| 3 | **Make it good:** `plan/FIX_QUEUE.md`, re-ordered under the step 1 backlog (done 2026-11-04); one change at a time against the baseline | After 2 |
 | 4 | **Decide:** the charter's seven-condition bar as launch checks; the board's monitor-screen and alert-channel spec; the Rails read contracts and schedule handed to engineering, each written in the SFS ticket shape (Why, Scope, Out of scope, Acceptance criteria, Examples, Starting point, Definition of done) so it enters the CTO's SFS Ticket-to-QA Harness (Confluence wiki/x/AgACc) directly | After 3 |
 | 5 | **Learn:** one design-partner client admin (the strategy's research program); pilot metrics; every miss becomes a test | After 4 |
 | 6 | **Next and later:** diagnose and propose; then map and load (the north star), growing into Product Ingestion | After 5 |
@@ -80,6 +81,7 @@ into NetSuite as Sales Orders. The path lives in GitHub (this file), not Jira (K
    from the fix queue alone.
 5. **Refresh the sources** at each orchestrator start: the strategy page and the newest research board edition. Note
    any change here, dated.
+   - 2026-11-04 (third orchestrator): newest board edition still Oct 30; no change.
 
 ## 5. Sources (what wins: Kylor > live read > server code > Confluence > CEO pages > blueprint > thesis)
 

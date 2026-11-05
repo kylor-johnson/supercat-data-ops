@@ -4,7 +4,19 @@ Read this first in a new session on any machine. It holds the state, the links, 
 the traps the lead has already hit. The lead's notes on the first machine (Claude Code memory) do
 not travel; what matters from them is copied here.
 
-## Current state (2026-11-04, importer-docs fix stamped; read this first, the log below is history)
+## Current state (2026-11-04, skills doc merged; read this first, the log below is history)
+
+**Skills doc (path step 1): stamped and merged at `d7fe9c3`.** `plan/SKILLS.md`: 43 jobs scored and stage-tagged, 11
+skills (five today, four next, two later), the board's five cases kept as tests (the ones we can't see are tests that
+the agent says so), the rules every answer follows, the harness backlog ranked by skills blocked (golden cases 11; one
+org per read 8; schedule, banned agent name, off switch 7), the roadmap, the commercial-readiness ledger and the Felix
+table. Reviewed twice: the first reviewer found counts above what the skills' rows support (fixed `dc76cf5`). On the
+merge: rule output 49/49, golden set 194/194, claim check 0 of 622 parts dropped, path gate PASS. The orchestrator then
+moved PATH's NOW marker to step 2, applied the Felix parts-map edits, re-ordered `plan/FIX_QUEUE.md` under the backlog
+and wrote `plan/tasks/MEASURE.md`. **Next: path step 2, measure** (branch `do/measure`). The importer-docs entry below
+is history.
+
+**Importer-docs fix (history, 2026-11-04):**
 
 **Importer-docs fix (2026-11-04, fix queue row 1, path step 0a): stamped and merged to main.** Branch
 `do/importer-docs` at `8c5a235`, merged with `--no-ff` at `2f79aa4`; on the merge: rule output 49/49, golden set
