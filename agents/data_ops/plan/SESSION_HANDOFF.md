@@ -6,8 +6,11 @@ not travel; what matters from them is copied here.
 
 ## Current state (2026-11-05, every load at Stop 2; read this first, the log below is history)
 
-**Every load accounted for (fix queue row 2, PATH step 3): built on `do/every-load`, pushed, not merged; waiting for
-the orchestrator's review.** Three commits: `63da8f3` the load ledger (its own commit: decode, mask from supercat-4.0
+**Every load accounted for (fix queue row 2, PATH step 3): built on `do/every-load`, pushed, not merged; review fixes
+done at `47b4ada`, waiting for the orchestrator.** Review (FIX FIRST): `942e51f` (ledger: `in_every_load` only when a
+pattern is in every load of a read of more than one load; tests for 1 of 3 and a one-load read) and `47b4ada` (a
+pattern counted per load drops its line total from the answer: no "833 warnings"). Protected answers unchanged; all
+gates rerun green. First Stop 2 record: Three commits: `63da8f3` the load ledger (its own commit: decode, mask from supercat-4.0
 `65571d8`, reader skips, `per_load`; SQL unchanged; the six checks' output byte-identical before and after), `4e072ec`
 MS-S1c's message as the server writes it (Kylor's yes), `bc7d8b3` RV1 v0.2 on typed facts. MS-S1a, S1c, S1f, S1g
 caught and back to gate; no expectation changed. Rule output 68/68 (13 soft below threshold, was 17); baseline 22
