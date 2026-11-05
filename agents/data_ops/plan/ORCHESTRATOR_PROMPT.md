@@ -162,7 +162,7 @@ Tests (from the repo root, both must pass): `python3 -I agents/data_ops/rules/ru
 On `main` at `685bf0a`: rule output 49/49, golden set 194/194, and the claim check drops 0 of 622 card parts.
 
 **Felix, what we took and what we skipped.** Felix lives in Rails on supercat_server branch **`felix/local`** (read at
-`bc649401d`). `spike/ecat-web` is stale since Oct 27, and agent-factory holds only Felix's skill files and evals (read
+`bc649401d`). `spike/ecat-web` has no Felix commits since Oct 27 (it is the active branch for SFS tickets), and agent-factory holds only Felix's skill files and evals (read
 at `944c7a34`). We took the shapes: the typed fact, the claim rules, the skill file, an honest "not built" list in the
 release record, and branch per session. We skipped everything that needs a model: the model loop, Langfuse, prompt
 serving, retries, five repeats, a model judge, slot streaming. Felix itself is unproven: its Nov 4 real-model test

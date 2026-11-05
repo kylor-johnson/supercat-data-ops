@@ -107,8 +107,8 @@ keeps the original recommendations for the record.
 ## 7. The foundation session (2026-11-04): what was taken from Felix, and what was skipped
 
 Kylor, 2026-11-04: "yes go" on one session that puts the shared harness under every check, taken from Felix's
-merged code. **Felix's code now lives on supercat_server `felix/local`** (read at `bc649401d`); `spike/ecat-web` has been
-stale since Oct 27. Factory side read at agent-factory `origin/main` `944c7a34`. Both pins are in the release record
+merged code. **Felix's code now lives on supercat_server `felix/local`** (read at `bc649401d`); `spike/ecat-web` has no Felix commits since Oct 27 (it is the active integration branch for SFS tickets, merges on
+Nov 4, per the CTO's SFS Ticket-to-QA Harness, Confluence wiki/x/AgACc). Factory side read at agent-factory `origin/main` `944c7a34`. Both pins are in the release record
 (`releases/data-ops-v0.yaml`, `foundation`).
 
 | Felix part (where) | Taken as | Skipped, and why |
