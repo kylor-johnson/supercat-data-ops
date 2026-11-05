@@ -72,6 +72,53 @@ names each fact (`{open.count}`), `common.fill()` fills it from the read and ref
 `common.check_banned()` runs `banned_claims.json` on every sentence before it is returned. Reword in the
 JSON, not in the rule. A1 to RV1 still hold their sentences in code; moving them is a later step.
 
+## Reads: one org, in code
+
+Fix queue row 12 (2026-11-05): charter bar 4. Every live read this repo defines passes `rules/read_guard.py`
+(v0.1) before it runs; `rules/test_read_guard.py` walks every module-level constant in `rules/*.py` whose name starts
+with `LIVE_SQL` or ends in `_SQL` and fails if one is undeclared or refused. This section is the read contract as it
+stands; PATH step 4 hands it to engineering for the Rails read path as it is.
+
+A read is allowed only when all seven hold:
+
+1. **One SELECT.** It starts with SELECT or WITH. No write or session keyword (INSERT, UPDATE, DELETE, MERGE,
+   TRUNCATE, DROP, ALTER, CREATE, GRANT, COPY, CALL, DO, SET, INTO, LOCK, ...). No `pg_` functions. Nothing after a `;`.
+2. **Known tables only.** Each table it reads is on the list, with its org column. A table not on the list is refused
+   until it is added with that column.
+3. **Every org table is filtered to the one org by its own alias:** `x.organization_id = <org>`, or
+   `organizations.id = <org>`. A table joined through another table's org column (`o.organization_id = g.id`) doesn't
+   count. Two tables have no org column and have one path each: `audit_log_entries` through
+   `parent_type = 'OrgUser'` and `parent_id IN (SELECT id FROM org_users WHERE organization_id = <org>)`; `users`
+   through `EXISTS (SELECT 1 FROM org_users ou WHERE ou.user_id = u.id AND ou.organization_id = <org>)`.
+4. **One org, named once.** The org id is one positive integer, put in place by the guard. An org column compared
+   any other way is refused: another number, IN, ANY, BETWEEN, a range, a subquery, or an OR beside the filter.
+   There is no fleet mode; a read across orgs needs Kylor's yes.
+5. **Bounded rows.** At least one of these holds: a top-level LIMIT; a one-row aggregate (no GROUP BY); one
+   organizations row by id; or every org table inside a scope that has its own LIMIT (the load ledger: at most 500
+   events).
+6. **A date window where the read needs one.** A read over an event table declares its date column (import_events,
+   orders, login_events, audit_log_entries, shared_order_drafts) and must have a lower bound on it. A lookup keyed
+   on an outer row needs no window. A read of current state needs none.
+7. **Typed binds, all filled.** `:from`/`:to` are ISO timestamps. A list is ints or plain strings, quoted by the
+   guard. An unfilled `:name` or `{placeholder}` is refused.
+
+Each bound read gets a receipt: the guard version, the org, the first 12 characters of the bound SQL's sha256, and the
+time (UTC).
+
+**The hand path.** Live reads still run through the Postgres MCP by hand. Until engineering runs them (PATH step 4),
+they are guarded by habit plus this command, never by the MCP itself:
+
+    python3 -I agents/data_ops/rules/read_guard.py --org <id> [--from ISO --to ISO] [--window table.col] \
+        [--bind name=a,b] [--bind-int name=1,2] <file.sql>
+
+It prints the receipt line, then the SQL to paste. On a refusal it exits 2 and prints no SQL. Put the receipt line
+at the top of each saved raw read.
+
+**Limits.** This is a text guard, not a SQL parser. It refuses every shape in its tests and passes every read in
+the repo; it can't stop someone deliberately getting around it. The binding that can is a read path holding one
+org's connection, which is engineering's. The October fleet extracts (`evals/extract/do01_02_build.py`,
+`do01_v2_build.py`) are dated records the guard refuses.
+
 ## Kylor's decisions, 2026-10-27
 
 1. **Only a fatal import is an alert.** Files that went through with refused rows or warnings are flagged

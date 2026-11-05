@@ -1,3 +1,4 @@
+# Historic fleet read (2026-10-27), kept as a dated record: rules/read_guard.py refuses it (many orgs); a fleet read needs Kylor's yes.
 """Writes the DO-01 failure fixture for rule A1 v0.2 from the SQL result captured on 2026-10-27.
 
 A1 v0.2 counts a stuck order only when its order type is one the org's ERP accepted at least once

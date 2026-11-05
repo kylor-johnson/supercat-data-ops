@@ -15,17 +15,17 @@ LOOKBACK_DAYS = 180
 LIVE_SQL = f"""
 SELECT
   COALESCE(g.send_order_email_on_submit, false) AS device_on,
-  EXISTS (SELECT 1 FROM mobile_sites ms WHERE ms.organization_id = g.id
+  EXISTS (SELECT 1 FROM mobile_sites ms WHERE ms.organization_id = :org_id
     AND COALESCE((ms.properties->'flags'->>'send_confirmation_email_to_order_email_recipient')::boolean,
                  (ms.properties->'flags'->>'send_order_confirmation_emails')::boolean, false)) AS web_on,
   (COALESCE(btrim(g.order_email_recipient), '') <> '') AS org_recipient_set,
   (COALESCE(btrim(g.backup_order_email_recipient), '') <> '') AS backup_recipient_set,
-  (SELECT count(*) FROM user_types u WHERE u.organization_id = g.id) AS user_groups,
-  (SELECT count(*) FROM user_types u WHERE u.organization_id = g.id
+  (SELECT count(*) FROM user_types u WHERE u.organization_id = :org_id) AS user_groups,
+  (SELECT count(*) FROM user_types u WHERE u.organization_id = :org_id
      AND COALESCE(btrim(u.order_email_recipient), '') <> '') AS user_groups_with_recipient,
-  (SELECT count(*) FROM orders o WHERE o.organization_id = g.id AND o.is_submitted
+  (SELECT count(*) FROM orders o WHERE o.organization_id = :org_id AND o.is_submitted
      AND o.submit_date >= now() - interval '{LOOKBACK_DAYS} days') AS orders_180d,
-  (SELECT max(o.submit_date) FROM orders o WHERE o.organization_id = g.id AND o.is_submitted
+  (SELECT max(o.submit_date) FROM orders o WHERE o.organization_id = :org_id AND o.is_submitted
      AND o.submit_date >= now() - interval '{LOOKBACK_DAYS} days') AS last_submit
 FROM organizations g
 WHERE g.id = :org_id

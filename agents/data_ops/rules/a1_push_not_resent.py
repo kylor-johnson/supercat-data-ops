@@ -30,12 +30,13 @@ SELECT
   min(o.submit_date) FILTER (WHERE o.num_failures >= 1 AND o.to_export AND NOT o.is_exported) AS first_stuck,
   max(o.submit_date) FILTER (WHERE o.num_failures >= 1 AND o.to_export AND NOT o.is_exported) AS last_stuck
 FROM organizations g
-LEFT JOIN orders o ON o.organization_id = g.id
+LEFT JOIN orders o ON o.organization_id = :org_id
   AND o.is_submitted AND o.order_state = 'active' AND NOT COALESCE(o.is_marked_deleted, false)
   AND o.submit_date >= now() - interval '{LOOKBACK_DAYS} days'
   AND o.submit_date < now() - interval '{GRACE_HOURS} hours'
 WHERE g.id = :org_id
 GROUP BY g.export_type, o.order_type
+LIMIT 50
 """
 
 # v0.3, card v2 (plan/history/CONNECTOR_HEALTH.md; Kylor 2026-11-03: concrete, who has to do what). One row per order that
