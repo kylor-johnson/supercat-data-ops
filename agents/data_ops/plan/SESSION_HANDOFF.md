@@ -4,7 +4,17 @@ Read this first in a new session on any machine. It holds the state, the links, 
 the traps the lead has already hit. The lead's notes on the first machine (Claude Code memory) do
 not travel; what matters from them is copied here.
 
-## Current state (2026-11-05, every load merged; read this first, the log below is history)
+## Current state (2026-11-05, one org per read at Stop 2; read this first, the log below is history)
+
+**One org per read, in code (fix queue row 12, PATH step 3): at Stop 2 on `do/one-org-per-read`, pushed, not merged.**
+Three commits: `de42ece` the guard (`rules/read_guard.py` v0.1, `rules/test_read_guard.py`, run by `run_rules.py`;
+A1, A3 and L4 now name `:org_id` on every table, Kylor's Stop 1 call; RULES.md "Reads: one org, in code"; the two
+October fleet extracts marked as dated records), `ae3ad86` the ledger's `sql()` calls the guard (its own commit, for
+the orchestrator's line review), `2d214a5` the release record regenerated (hashes only). 20 reads declared, 36
+refusals tested; rule output and all 70 `evals/rules_run` files byte-identical; both suites, `--strict`, path gate
+and name scan green. Waiting on: a reviewer's stamp; the orchestrator's edits proposed in the Stop 2 report (guardrail
+5 wording, the charter's bar 4 "Today" cell, adding `read_guard.py` and its test to the release record SPEC). Page:
+private `reports/one_org_2026-11-05.html`.
 
 **Every load accounted for (fix queue row 2, PATH step 3): stamped by a fresh reviewer after one FIX FIRST round and
 merged at `f870048`.** `main` had an earlier merge of the pre-review head (`6986b36`, 10:57); it was not made from this
