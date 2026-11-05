@@ -10,8 +10,9 @@ not travel; what matters from them is copied here.
 Three commits: `de42ece` the guard (`rules/read_guard.py` v0.1, `rules/test_read_guard.py`, run by `run_rules.py`;
 A1, A3 and L4 now name `:org_id` on every table, Kylor's Stop 1 call; RULES.md "Reads: one org, in code"; the two
 October fleet extracts marked as dated records), `ae3ad86` the ledger's `sql()` calls the guard (its own commit, for
-the orchestrator's line review), `2d214a5` the release record regenerated (hashes only). 20 reads declared, 36
-refusals tested; rule output and all 70 `evals/rules_run` files byte-identical; both suites, `--strict`, path gate
+the orchestrator's line review), `2d214a5` the release record regenerated (hashes only). Orchestrator review
+fixes: guard v0.2 (comma joins, a filter only as a plain AND condition, LIMIT at most 50,000) and its record. 20 reads
+declared, 50 refusals and 5 opposites tested; rule output and all 70 `evals/rules_run` files byte-identical; both suites, `--strict`, path gate
 and name scan green. Waiting on: a reviewer's stamp; the orchestrator's edits proposed in the Stop 2 report (guardrail
 5 wording, the charter's bar 4 "Today" cell, adding `read_guard.py` and its test to the release record SPEC). Page:
 private `reports/one_org_2026-11-05.html`.
