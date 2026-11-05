@@ -4,10 +4,16 @@ Read this first in a new session on any machine. It holds the state, the links, 
 the traps the lead has already hit. The lead's notes on the first machine (Claude Code memory) do
 not travel; what matters from them is copied here.
 
-## Current state (2026-11-05, every load at Stop 2; read this first, the log below is history)
+## Current state (2026-11-05, every load merged; read this first, the log below is history)
 
-**Every load accounted for (fix queue row 2, PATH step 3): built on `do/every-load`, pushed, not merged; review fixes
-done at `47b4ada`, waiting for the orchestrator.** Review (FIX FIRST): `942e51f` (ledger: `in_every_load` only when a
+**Every load accounted for (fix queue row 2, PATH step 3): stamped by a fresh reviewer after one FIX FIRST round and
+merged at `f870048`.** `main` had an earlier merge of the pre-review head (`6986b36`, 10:57); it was not made from this
+Mac's checkouts and the reviewer didn't make it; `f870048` puts the two review fixes on top, so `main` is the stamped
+version. Rule: nothing merges before the stamp. After the merge the orchestrator moved row 2 to Done, added F51's
+refused-customer case to Skill 1, marked the ledger-line backlog row built, and corrected F21's load times in Skill 3.
+Next: fix queue row 12 (one org per read, in code); task note to come. Known limits: the per-load item count runs only
+for a pattern in every load of a feed; `rules/test_ledger.py` runs through `test_foundation.py` (alone it needs the
+rules folder on the path, so `python3 -I` can't import it). Worker's record of the build: Review (FIX FIRST): `942e51f` (ledger: `in_every_load` only when a
 pattern is in every load of a read of more than one load; tests for 1 of 3 and a one-load read) and `47b4ada` (a
 pattern counted per load drops its line total from the answer: no "833 warnings"). Protected answers unchanged; all
 gates rerun green. First Stop 2 record: Three commits: `63da8f3` the load ledger (its own commit: decode, mask from supercat-4.0

@@ -50,6 +50,13 @@ ok). Kylor's yes on the measure reads is recorded in addendum 04c. Kylor, 2026-1
 (agent-factory, supercat_server): `git fetch`/`git show` only; never propose a change there, not even for his yes. The
 factory runner's skip-on-absent-field gap stays worked around in `run_rules.py`. Open: `../supercat-data-ops-measure` can go once its session ends.
 
+**Update 2026-11-05, later (fourth orchestrator):** every load (row 2) stamped after one FIX FIRST round ("in every
+load" claimed for a pattern in 1 of 3 loads; MS-S1a still led with 833 warnings) and merged `f870048`. Lesson: read the
+answers the cases now produce, not only the numbers. An early merge of the pre-review head (`6986b36`) reached `main`
+before the stamp, from no checkout on this Mac; superseded. **Your next task: write the task note for fix queue row 12
+(one org per read, in code)**, re-reading PATH.md first. `../supercat-data-ops-every-load` and `-measure` can go once
+their sessions end (ask Kylor).
+
 **History, the measure Stop 2 review (done):** against `plan/tasks/MEASURE.md`, `PATH.md` and the Stop 1
 conditions:
 - every case from the Stop 1 page is built, or written as a spec only for next- and later-stage skills;

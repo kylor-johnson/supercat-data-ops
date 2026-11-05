@@ -209,7 +209,7 @@ agent *says* it can't see it, never a case dropped from the set.
 |---|---|
 | **Moment** | The morning after any load, on any feed, at any org: what did yesterday's files and pulls do to the data reps use? |
 | **Today** | The warnings check (RV1) ran at one org; approvals exist only in a fixture. The rejected-file check (A2) last ran in full on Oct 27. The load ledger (`rules/load_ledger.py`) counts severities per load but not lines the file reader skipped. No check reads every feed (audit) |
-| **Real cases** | F21's 'Product not found' for one item on every inventory load since Oct 15. F51's refused products load on Nov 4, clean 15 minutes later (the opposite: silent). About 290 ghost items at F15. A client's CSV-header warning #15406. SERV-2435 (65 orgs at once) is the fleet case |
+| **Real cases** | F21's 'Product not found' for one item on every inventory load since Oct 15. F51's refused products load on Nov 4, clean 15 minutes later (the opposite: silent). F51's customers row refused on every load Oct 23 to 26 ("Buyer last name is too long"), the rows-refused case. About 290 ghost items at F15. A client's CSV-header warning #15406. SERV-2435 (65 orgs at once) is the fleet case |
 
 **The skill**
 
@@ -355,7 +355,7 @@ header-only customers file.
 |---|---|
 | **Moment** | A feed that should have loaded didn't: a SuperCat-run pull, a client's FTP drop, an integrator's push, an emailed report |
 | **Today** | The feed-stopped check (FS1) knows only daily feeds and is support only. Monitoring today is a missed-run alarm and an error log (POV) |
-| **Real cases** | F28's image feed, 36 days overdue; other clients' products feed 30 days overdue and image feeds 41 and 113 days (Onboarding Reality Nov 4); F21's nightly Business Central pull. Opposite: F21's inventory email lands in the support inbox's spam folder, while its loads still run every weekday at about 05:05 UTC (Oct 15 to Nov 4; the email arrives at about 10:10 UTC; orchestrator read, Nov 4) |
+| **Real cases** | F28's image feed, 36 days overdue; other clients' products feed 30 days overdue and image feeds 41 and 113 days (Onboarding Reality Nov 4); F21's nightly Business Central pull. Opposite: F21's inventory email lands in the support inbox's spam folder, while its loads still run every weekday right after the email, at about 10:11 UTC (11:11 UTC after the Nov 1 clock change; read R1, 2026-11-05; the 05:05 UTC events are empty, no file) |
 
 **The skill**
 
@@ -922,7 +922,7 @@ harness inventory names the gap; a rule from section 4 says so in its row.
 | **Alert channel, with a reply owner** | Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Reconcile eCat with the ERP (5) | Is every feed still arriving? | Kylor's decision, then a spec |
 | **A required not-checked part; "All good" retired; a quantifier rule** | Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Reconcile eCat with the ERP (5) | — | Orchestrator |
 | **The intent record** | Account for every load, Catch a load that took data away, Check a file before it loads, Follow a change (4) | Did every order reach the ERP?, Catch what a load left broken | Our lane |
-| **One line per load in the ledger** (reader-skipped lines, first-seen dates) | Account for every load, Catch a load that took data away, Is every feed still arriving? (3) | — | Orchestrator (ledger); worker |
+| **One line per load in the ledger** (reader-skipped lines, first-seen dates): built, RV1 v0.2 (`f870048`) | Account for every load, Catch a load that took data away, Is every feed still arriving? (3) | — | Orchestrator (ledger); worker |
 | **The health record** (rhythm, last good load, counts per load, who runs each feed) | Is every feed still arriving?, Propose the fix (2) | — | Our lane |
 | **A pre-upload entry point or importer hold point** | Check a file before it loads (client files), Map an export (client-run) (2) | — | Engineering's decision |
 | **ERP-side counts (read access)** | Reconcile eCat with the ERP, Run the integration (2) | — | Kylor, then engineering |
