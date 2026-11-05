@@ -752,25 +752,25 @@ the org's level is 'map'. Those rows don't load. Lower-case the code and resend.
 name: follow-a-change
 description: Use when a client discontinues items, removes or launches a collection, or moves prices, to say whether the change reached every surface.
 ---
-## When
+#### When
 A load that discontinued, retired, launched or repriced items (from Account for every load and Catch a load that took data away, with intent marked).
-## Inputs
+#### Inputs
 The change set (items, collection); each surface's state: iPad sync, eCat Online, SmartLists, portal, open orders.
-## Steps
+#### Steps
 1. Take the change set only from a recorded load, with intent.
 2. Read each surface's state for those items.
 3. Say which surfaces carry the change and which don't, with N of M.
-## Hard rules
+#### Hard rules
 A price move is shared with the pricing-truth neighbour: this skill says where it reached, never whether the price is right.
-## Empty / fail
+#### Empty / fail
 No surface readable: NOT CHECKED. No intended change on record: nothing to follow.
-## Outputs
+#### Outputs
 One line per surface; a note for support.
-## Called by
+#### Called by
 Account for every load (a change recorded as intended).
-## Do not include
+#### Do not include
 Pricing validation. Writing to any surface.
-## Proof this exists
+#### Proof this exists
 None yet. Evidence needed (board: change propagation heat 0).
 ```
 
@@ -848,27 +848,27 @@ the client: whether MSRP CDN and IMAP CDN are one price level, and where product
 name: run-the-integration
 description: Use when the agent runs a client's data pipe end to end: read the ERP, map, check, load, verify.
 ---
-## When
+#### When
 A client whose integration the agent runs (the north star), after Kylor decides on writes.
-## Inputs
+#### Inputs
 ERP-side reads (counts first, then records, through engineering's typed reads); the client's mapping; the live org.
-## Steps
+#### Steps
 1. Read the ERP extract through a scoped, typed read.
 2. Map it (Map a client's export into eCat files).
 3. Check it (Check a file before it loads): the deletion forecast and the live-org check.
 4. Show the client a confirm card: what this load would change.
 5. On the client's yes, load; then verify (Account for every load; Catch a load that took data away).
-## Hard rules
+#### Hard rules
 No load without a dry run and a deletion forecast. No load without the client's yes until the class has a long clean record (autonomy last, class by class). Per-org kill switch.
-## Empty / fail
+#### Empty / fail
 Any check NOT CHECKED: no load.
-## Outputs
+#### Outputs
 A write log entry per load; the two lists, outstanding and done.
-## Called by
+#### Called by
 The schedule, per org.
-## Do not include
+#### Do not include
 Writing to the client's ERP. Rep-facing work.
-## Proof this exists
+#### Proof this exists
 None yet.
 ```
 
