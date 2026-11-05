@@ -5,11 +5,14 @@ other typed binds in place and returns the SQL plus a receipt; check() verifies 
 (load_ledger.sql() fills its own). Either raises ReadRefused, naming the rule, when:
 
   1. the statement isn't one SELECT (or WITH ... SELECT): a write keyword, SELECT ... INTO, or a second statement;
-  2. it reads a table not on TABLES (CTE names, unnest and json_array_elements aren't tables);
+  2. it reads a table not on TABLES, including any table in a comma-separated FROM list (CTE names, unnest and
+     json_array_elements aren't tables);
   3. an org table isn't filtered to the one org by its own alias (alias.organization_id = <org>; organizations by
-     id = <org>); the two tables with no org column must be reached by their one declared path (PATHS);
+     id = <org>), as a plain top-level AND condition of its WHERE or ON (not under NOT, CASE, a function, or
+     parentheses holding anything but AND); the two tables with no org column must be reached by their one declared
+     path (PATHS), each clause a plain AND condition too;
   4. it names an org column any other way: another number, IN, ANY, BETWEEN, a range, a subquery, an OR beside it;
-  5. rows aren't bounded: no top-level LIMIT, not a one-row aggregate, not organizations by id, and not every org
+  5. a LIMIT isn't a number up to MAX_LIMIT (50,000), or rows aren't bounded: no top-level LIMIT, not a one-row aggregate, not organizations by id, and not every org
      table inside a scope with its own LIMIT;
   6. the read declares a window (table, date column) and has no lower bound on it;
   7. a bind or format placeholder is left unfilled, or a bind has the wrong type.
@@ -33,7 +36,8 @@ import re
 import sys
 from datetime import datetime, timezone
 
-VERSION = "0.1"
+VERSION = "0.2"
+MAX_LIMIT = 50_000  # the largest LIMIT in the repo is 40,000 (PX1's file list)
 
 # Every table our reads use, and its org column. None: no org column; reached only by its PATHS entry.
 TABLES: dict[str, str | None] = {
@@ -141,13 +145,90 @@ def _scope(code: str, depth: list[int], pos: int) -> tuple[int, int]:
     return s, e
 
 
+def _close(code: str, open_at: int) -> int:
+    """Index of the ')' matching the '(' at open_at."""
+    d = 0
+    for i in range(open_at, len(code)):
+        if code[i] == "(":
+            d += 1
+        elif code[i] == ")":
+            d -= 1
+            if d == 0:
+                return i
+    raise ReadRefused(1, "unbalanced parentheses")
+
+
+TOKEN = re.compile(r"''|[a-z_][\w.]*|\d+(?:\.\d+)?|[(),]|[^\s\w(),']+")
+CLAUSE_START = {"where", "on"}
+CLAUSE_END = {"where", "group", "order", "limit", "having", "union", "except", "intersect", "window", "offset", "fetch",
+              "join", "left", "right", "inner", "full", "cross", "natural", "returning"}
+NOT_BEFORE = {"or", "not", "when", "then", "else", "case", "between", ",", "select", "from", "by", "having", "limit",
+              "end", "in", "is", "like", "distinct", "filter"}
+
+
+def _plain_and(body: str, depth: list[int], toks: list[tuple[int, int, str]], s: int, e: int) -> bool:
+    """True when body[s:e] is a plain top-level AND condition of its WHERE or ON clause: reached from WHERE/ON
+    through AND only, followed by AND or the clause's end, with no OR beside it at its level; parentheses around it
+    count only when they hold nothing but AND and are themselves such a condition. Not under NOT, CASE, a function."""
+    i0 = next(i for i, t in enumerate(toks) if t[0] >= s)
+    i1 = max(i for i, t in enumerate(toks) if t[1] <= e)
+    d = depth[s]
+    prev = toks[i0 - 1][2] if i0 > 0 else None
+    if prev not in ("where", "on", "and", "("):
+        return False
+    # forward, at this level: AND or the end of the clause; no OR
+    j = i1 + 1
+    if j < len(toks) and toks[j][2] not in ("and", ")") and toks[j][2] not in CLAUSE_END:
+        return False
+    while j < len(toks):
+        ts, _, tk = toks[j]
+        if depth[ts] < d or (depth[ts] == d and tk in CLAUSE_END):
+            break
+        if depth[ts] == d and tk == "or":
+            return False
+        j += 1
+    # backward, at this level, to WHERE/ON (or the '(' of a wrapping group)
+    j = i0 - 1
+    while j >= 0:
+        ts, _, tk = toks[j]
+        if depth[ts] == d - 1 and tk == "(":  # wrapped in parentheses that aren't a subquery
+            close = _close(body, ts)
+            return _plain_and(body, depth, toks, ts, close + 1)
+        if depth[ts] == d:
+            if tk in CLAUSE_START:
+                return True
+            if tk in NOT_BEFORE and not (tk == "not" and j != i0 - 1):
+                return False
+        j -= 1
+    return False
+
+
 def _refs(code: str) -> tuple[list[tuple[str, str | None, int]], set[str]]:
     ctes = set(re.findall(r"(?:\bwith|,) ?([a-z_]\w*) as ?\(", code))
     for c in ctes:
         if c in TABLES:
             raise ReadRefused(2, f"a CTE named like a table: {c}")
     refs = []
-    for m in re.finditer(r"\b(?:from|join) ([a-z_][\w.]*)( ?\()?(?: (?:as )?([a-z_]\w*))?", code):
+    item = re.compile(r"([a-z_][\w.]*)( ?\()?(?: (?:as )?([a-z_]\w*))?")
+    sources = []  # every FROM/JOIN item, and every item after a comma in a FROM list (a comma join is a join)
+    for m in re.finditer(r"\b(?:from|join) ", code):
+        pos = m.end()
+        while True:
+            it = item.match(code, pos)
+            if not it:
+                break
+            sources.append(it)
+            end = it.end()
+            if it.group(2):  # a function: skip its arguments, then any alias
+                end = _close(code, it.end() - 1) + 1
+                al = re.compile(r" (?:as )?[a-z_]\w*(?: ?\([^()]*\))?").match(code, end)
+                if al and al.group(0).split()[-1].split("(")[0] not in NOT_ALIAS:
+                    end = al.end()
+            nxt = re.compile(r" ?, ?").match(code, end)
+            if not nxt:
+                break
+            pos = nxt.end()
+    for m in sources:
         name, call, alias = m.group(1), m.group(2), m.group(3)
         if call:
             if name not in FUNCTIONS:
@@ -219,15 +300,21 @@ def check(sql: str, org_id: int, *, window: tuple[str, str] | None = None) -> No
         for m in re.finditer(pat, body):
             if not re.match(rf" = {org_id}(?!\w)", body[m.end():]):
                 raise ReadRefused(4, f"organizations id not compared to the one org: '{body[m.start():m.end() + 24]}'")
+    toks = [(m.start(), m.end(), m.group(0)) for m in TOKEN.finditer(body)]
     for m in re.finditer(rf"(?:\b[a-z_]\w*\.)?(?:organization_id|id) = {org_id}(?!\w)", body):
         _no_or(body, m)
+        if not _plain_and(body, depth, toks, m.start(), m.end()):
+            raise ReadRefused(3, f"the org filter is not a plain AND condition of its WHERE or ON: '{m.group(0)}'")
     # rule 3: each org table filtered by its own alias (counted: n refs need n filters)
     need: dict[tuple[str | None, str], int] = {}
     for t, a, _ in refs:
         col = TABLES[t]
         if col is None:
-            if not all(re.search(p.format(a=re.escape(a or t), org=org_id), full) for p in PATHS[t]):
-                raise ReadRefused(3, f"{t} reached other than by its one declared path")
+            for p in PATHS[t]:
+                pat = p.format(a=re.escape(a or t), org=org_id)
+                bm = re.search(pat.replace("'orguser'", "''"), body)
+                if not re.search(pat, full) or not bm or not _plain_and(body, depth, toks, bm.start(), bm.end()):
+                    raise ReadRefused(3, f"{t} reached other than by its one declared path, as a plain AND condition")
             continue
         need[(a, col)] = need.get((a, col), 0) + 1
     for (a, col), k in need.items():
@@ -236,7 +323,12 @@ def check(sql: str, org_id: int, *, window: tuple[str, str] | None = None) -> No
             who = f"{a}.{col}" if a else col
             raise ReadRefused(3, f"{k} read(s) of a table by '{a or '(no alias)'}' but {have} filter(s) "
                                  f"'{who} = {org_id}'")
-    # rule 5: rows bounded
+    # rule 5: rows bounded, by a number no larger than MAX_LIMIT
+    for m in re.finditer(r"\blimit (\w+)", body):
+        if not m.group(1).isdigit():
+            raise ReadRefused(5, f"LIMIT must be a number: 'limit {m.group(1)}'")
+        if int(m.group(1)) > MAX_LIMIT:
+            raise ReadRefused(5, f"LIMIT {m.group(1)} is above {MAX_LIMIT:,}")
     top_limit = any(depth[m.start()] == 0 for m in re.finditer(r"\blimit \d+\b", body))
     outer = [m.start() for m in re.finditer(r"\bselect\b", body) if depth[m.start()] == 0][-1]
     outer_from = next((m.start() for m in re.finditer(r"\bfrom\b", body) if m.start() > outer and depth[m.start()] == 0),

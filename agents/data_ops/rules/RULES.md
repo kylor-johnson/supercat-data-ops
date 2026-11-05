@@ -75,7 +75,7 @@ JSON, not in the rule. A1 to RV1 still hold their sentences in code; moving them
 ## Reads: one org, in code
 
 Fix queue row 12 (2026-11-05): charter bar 4. Every live read this repo defines passes `rules/read_guard.py`
-(v0.1) before it runs; `rules/test_read_guard.py` walks every module-level constant in `rules/*.py` whose name starts
+(v0.2) before it runs; `rules/test_read_guard.py` walks every module-level constant in `rules/*.py` whose name starts
 with `LIVE_SQL` or ends in `_SQL` and fails if one is undeclared or refused. This section is the read contract as it
 stands; PATH step 4 hands it to engineering for the Rails read path as it is.
 
@@ -83,17 +83,22 @@ A read is allowed only when all seven hold:
 
 1. **One SELECT.** It starts with SELECT or WITH. No write or session keyword (INSERT, UPDATE, DELETE, MERGE,
    TRUNCATE, DROP, ALTER, CREATE, GRANT, COPY, CALL, DO, SET, INTO, LOCK, ...). No `pg_` functions. Nothing after a `;`.
-2. **Known tables only.** Each table it reads is on the list, with its org column. A table not on the list is refused
-   until it is added with that column.
+2. **Known tables only.** Each table it reads is on the list, with its org column. That includes every table in a
+   comma-separated FROM list, because a comma join is a join. A table not on the list is refused until it is added
+   with that column.
 3. **Every org table is filtered to the one org by its own alias:** `x.organization_id = <org>`, or
    `organizations.id = <org>`. A table joined through another table's org column (`o.organization_id = g.id`) doesn't
-   count. Two tables have no org column and have one path each: `audit_log_entries` through
+   count. The filter counts only as a plain top-level AND condition of its WHERE or ON clause. It doesn't count
+   under NOT, CASE or a function, compared again (`= false`), with an OR at its level, or in parentheses that hold
+   anything but AND. Two tables have no org column and have one path each: `audit_log_entries` through
    `parent_type = 'OrgUser'` and `parent_id IN (SELECT id FROM org_users WHERE organization_id = <org>)`; `users`
-   through `EXISTS (SELECT 1 FROM org_users ou WHERE ou.user_id = u.id AND ou.organization_id = <org>)`.
+   through `EXISTS (SELECT 1 FROM org_users ou WHERE ou.user_id = u.id AND ou.organization_id = <org>)`. Each path
+   clause must be a plain AND condition too.
 4. **One org, named once.** The org id is one positive integer, put in place by the guard. An org column compared
    any other way is refused: another number, IN, ANY, BETWEEN, a range, a subquery, or an OR beside the filter.
    There is no fleet mode; a read across orgs needs Kylor's yes.
-5. **Bounded rows.** At least one of these holds: a top-level LIMIT; a one-row aggregate (no GROUP BY); one
+5. **Bounded rows.** Every LIMIT is a number no larger than 50,000. The largest in the repo is 40,000, PX1's file
+   list; a read that needs more is split or raised with Kylor. At least one of these holds: a top-level LIMIT; a one-row aggregate (no GROUP BY); one
    organizations row by id; or every org table inside a scope that has its own LIMIT (the load ledger: at most 500
    events).
 6. **A date window where the read needs one.** A read over an event table declares its date column (import_events,

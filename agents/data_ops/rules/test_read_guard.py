@@ -90,6 +90,28 @@ REFUSE: list[tuple[str, int, str, dict, tuple | None]] = [
     ("audit log reached another way", 3,
      "SELECT a.id FROM audit_log_entries a WHERE a.parent_id = 5 AND a.created_at >= now() - interval '1 day' LIMIT 5", {}, None),
     ("users reached without org_users", 3, "SELECT u.id FROM users u WHERE u.id = ANY(:ids) LIMIT 5", {"ids": [1]}, None),
+    # orchestrator review of Stop 2 (2026-11-05): comma joins, wrapped filters, any LIMIT
+    ("a comma join, second table unfiltered", 3,
+     "SELECT count(*) FROM orders o, customers c WHERE o.organization_id = :org_id", {}, None),
+    ("a comma join, no aliases", 3, f"SELECT count(*) FROM orders, customers WHERE {O}", {}, None),
+    ("a comma join after a function", 3,
+     "SELECT count(*) FROM orders o, json_array_elements(o.order_items::json) e, customers c WHERE o.organization_id = :org_id", {}, None),
+    ("a negated filter", 3, "SELECT count(*) FROM orders o WHERE NOT (o.organization_id = :org_id)", {}, None),
+    ("NOT without parentheses", 3, "SELECT count(*) FROM orders o WHERE NOT o.organization_id = :org_id", {}, None),
+    ("a filter under CASE", 3,
+     "SELECT count(*) FROM orders o WHERE CASE WHEN o.organization_id = :org_id THEN true ELSE true END", {}, None),
+    ("a filter inside a function", 3,
+     "SELECT count(*) FROM orders o WHERE COALESCE(o.organization_id = :org_id, true)", {}, None),
+    ("a filter compared again", 3, "SELECT count(*) FROM orders o WHERE o.organization_id = :org_id = false", {}, None),
+    ("a filter in parentheses with an OR", 4,
+     "SELECT count(*) FROM orders o WHERE (o.organization_id = :org_id OR o.total > 0)", {}, None),
+    ("a filter in parentheses with an OR further on", 3,
+     "SELECT count(*) FROM orders o WHERE (o.organization_id = :org_id AND o.is_submitted OR o.total > 0)", {}, None),
+    ("the audit path under NOT", 3,
+     "SELECT a.id FROM audit_log_entries a WHERE a.parent_type = 'OrgUser' AND NOT (a.parent_id IN (SELECT id FROM "
+     "org_users WHERE organization_id = :org_id)) AND a.created_at >= now() - interval '1 day' LIMIT 5", {}, None),
+    ("a LIMIT above 50,000", 5, f"SELECT * FROM products WHERE {O} LIMIT 100000000", {}, None),
+    ("LIMIT ALL", 5, f"SELECT * FROM products WHERE {O} LIMIT ALL", {}, None),
     ("an unfilled :from", 7, f"SELECT id FROM orders WHERE {O} AND created_at >= :from LIMIT 10", {}, None),
     ("a bad :from", 7, f"SELECT id FROM orders WHERE {O} AND created_at >= :from LIMIT 10", {"from": "now()"}, None),
     ("a quote in a list bind", 7, f"SELECT id FROM orders WHERE {O} AND order_number = ANY(:n) LIMIT 10", {"n": ["a'b"]}, None),
@@ -171,6 +193,25 @@ def run() -> list[str]:
         except G.ReadRefused as e:
             if e.rule != rule:
                 bad.append(f"read_guard: '{name}' refused by rule {e.rule} ({e}), expected rule {rule}")
+    # the ledger with a LIMIT above the cap is refused
+    try:
+        L.sql(ORG, FROM, TO, max_events=50_001)
+        bad.append("read_guard: ledger sql() with max_events 50,001 passed")
+    except G.ReadRefused as e:
+        if e.rule != 5:
+            bad.append(f"read_guard: ledger max_events 50,001 refused by rule {e.rule}, expected 5")
+    # opposites of the review cases: these still pass
+    for name, sql in (
+        ("a comma join, both tables filtered",
+         f"SELECT count(*) FROM orders o, customers c WHERE o.{O} AND c.{O} AND c.customer_num = o.customer_num"),
+        ("a filter in AND-only parentheses", f"SELECT count(*) FROM orders o WHERE (o.{O} AND o.is_submitted)"),
+        ("NOT on another condition", f"SELECT count(*) FROM orders o WHERE NOT o.is_exported AND o.{O}"),
+        ("a LIMIT of exactly 50,000", f"SELECT id FROM products WHERE {O} LIMIT 50000"),
+    ):
+        try:
+            G.bind(sql, ORG)
+        except G.ReadRefused as e:
+            bad.append(f"read_guard: refused what must pass ({name}): {e}")
     # one trailing semicolon is fine
     try:
         G.bind(cr1.LIVE_SQL_COUNT + ";", ORG)
@@ -184,7 +225,7 @@ def main() -> int:
     for b in bad:
         print("FAIL", b)
     n = len(READS)
-    print(f"READ GUARD: {'FAIL' if bad else 'PASS'} ({n} reads declared; {len(REFUSE) + 6} refusals; ledger and CR1 unchanged)")
+    print(f"READ GUARD: {'FAIL' if bad else 'PASS'} ({n} reads declared; {len(REFUSE) + 7} refusals, 5 opposites; ledger and CR1 unchanged)")
     return 1 if bad else 0
 
 
