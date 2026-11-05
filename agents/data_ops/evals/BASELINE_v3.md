@@ -59,12 +59,12 @@ The hand answer leaves both out; no assertion depends on them.
 
 | Case | Org | Skill | Rule today | Result | What today's output misses |
 |---|---|---|---|---|---|
-| MS-S1a-recurring-item | F21 | Account for every load | RV1 v0.2 | **caught** (was half caught under v0.1; gate since 2026-11-05) | v0.1 counted 833 warnings; v0.2 says 49 items in every one of the 17 loads. Read 2026-11-05: 49 distinct codes = 49 lines in the latest two loads |
+| MS-S1a-recurring-item | F21 | Account for every load | RV1 v0.2 | **caught** (was half caught under v0.1; gate since 2026-11-05) | v0.1 counted 833 warnings; v0.2 says 49 items in every one of the 17 loads and leaves the line total out of the answer (review fix, 2026-11-05). Read 2026-11-05: 49 distinct codes = 49 lines in the latest two loads |
 | MS-S1b-refused-then-clean | F51 | Account for every load | A2 v0.2 | **caught** | Silent: refused at 08:07, clean 15 minutes later |
 | MS-S1c-skipped-line (constructed) | — | Account for every load | RV1 v0.2 | **caught** (was missed under v0.1; gate since 2026-11-05) | v0.2 counts the line skipped for bad quoting apart, as a row that didn't load. The fixture's message is now the server's (`file_reader.rb:69-77`, Kylor's yes); its answer is unchanged |
 | MS-S1d-one-failure-three-orgs (constructed) | — | Account for every load (fleet pass) | none | **no rule** | No pass across orgs |
 | MS-S1f-unknown-header | F54 | Account for every load | RV1 v0.2 | **caught** (was half caught under v0.1; gate since 2026-11-05) | v0.2 says the whole column was skipped in every row and names upc_value for UPC only; Barcode is named as skipped with no column guessed (Kylor, Stop 1) |
-| MS-S1g-unmapped-items | F15 | Account for every load | RV1 v0.2 | **caught** (was half caught under v0.1; gate since 2026-11-05) | v0.1 counted 20,460 warnings; v0.2 says 897 items in each daily load since October 29 (932 to 936 a day, October 15 to 28). Read 2026-11-05: 897 distinct codes = 897 lines (Nov 4), 896 = 896 (Nov 5) |
+| MS-S1g-unmapped-items | F15 | Account for every load | RV1 v0.2 | **caught** (was half caught under v0.1; gate since 2026-11-05) | v0.1 counted 20,460 warnings; v0.2 says 897 items in each daily load since October 29 (932 to 936 a day, October 15 to 28), with no line total in the answer. Read 2026-11-05: 897 distinct codes = 897 lines (Nov 4), 896 = 896 (Nov 5) |
 | MS-S2a-wrong-org-products | F22 | Catch a load that took data away | none | **no rule** | The products guard (A1 org fingerprint, upstream) isn't wired |
 | MS-S2b-marked-intended (constructed intent) | F21 | Catch a load that took data away | none | **no rule** | No intent record |
 | MS-S2c-drift (constructed) | — | Catch a load that took data away | OW1 v0.3 | **caught** | Silent: one drifting file isn't two files taking turns |
