@@ -9,8 +9,13 @@ not travel; what matters from them is copied here.
 **One org per read, in code (fix queue row 12): stamped and merged at `a06be8e`.** `rules/read_guard.py` v0.2 checks
 every live read in the repo; the orchestrator probed it with 13 bad reads after round 2, all refused. After the merge
 the orchestrator added guardrail 5 (every hand-run read goes through the guard, receipt on the saved read), set
-charter bar 4 to met in code, pinned the guard and its tests in the release record, moved row 12 to Done. **Next: rows
-6 and 5 together, scored against the board's five; task note to come.**
+charter bar 4 to met in code, pinned the guard and its tests in the release record, moved row 12 to Done.
+
+**Later (fifth orchestrator, MacBook):** task note for rows 6 and 5 together, row 9 folded in:
+`plan/tasks/NOT_CHECKED.md`, branch `do/not-checked`, scored against the board's five. Kylor's four decisions of
+2026-11-05 recorded in PATH ("Decided") and the fix queue: support-only weekly hand runs for 3 or 4 clients once rows
+6+5 merge; the queue shortened (row 4, then rows 11 and 3, then step 4, small rows folded); engineering ticket drafts
+start now, private; a second track (Skill 10, then Skill 6) after rows 6+5 merge, one worker at a time.
 
 **Earlier today:**
 

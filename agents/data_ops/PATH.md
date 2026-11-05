@@ -61,7 +61,7 @@ Felix's runtime on supercat_server `felix/local`. What we take is in `plan/FELIX
 | 0a | Importer reference corrected (fix queue row 1), because every skill cites it | Done (`2f79aa4`) |
 | 1 | **Skills doc:** the job matrix for the whole data pipe and its commercial future (ERP connections, ingestion and mapping, every import event, change propagation, catalog QA, orders landing; client admin, client data-ops person or integrator, SuperCat support, onboarding, engineering), stage-tagged; each job as a skill in the five parts, tied to its wedge and board case; the harness backlog ranked by how many skills each gap blocks, which becomes the build order | Done (`d7fe9c3`): `plan/SKILLS.md`, 11 skills over 43 jobs; its harness backlog is the build order |
 | 2 | **Measure:** build the board's five-case golden set, plus our cases; score today's agent: caught, missed, or not visible from our side | Done (`d7e7f6d`): 25 new cases; baseline in `evals/BASELINE_v3.md` (board's five: 0 caught outright, 2 half, 2 missed, 2 not visible and not said, 1 no rule; today skills: 2 caught, 5 half, 6 missed, 5 no rule). The common miss: the agent never says what it can't see |
-| 3 | **Make it good:** `plan/FIX_QUEUE.md`, re-ordered under the step 1 backlog (done 2026-11-04); one change at a time against the baseline: a fix counts only when its scored lines turn ok and go back to gate, and no other line gets worse | **NOW**: row 2, every load accounted for, done (`f870048`, 2026-11-05): MS-S1a, S1c, S1f, S1g back to gate; baseline 22 soft misses, was 26. Row 12, one org per read in code, done (`a06be8e`). Next: rows 6 and 5 together (the required NOT CHECKED part; orders landed correctly), scored against the board's five; task note to come |
+| 3 | **Make it good:** `plan/FIX_QUEUE.md`, re-ordered under the step 1 backlog (done 2026-11-04); one change at a time against the baseline: a fix counts only when its scored lines turn ok and go back to gate, and no other line gets worse | **NOW**: row 2, every load accounted for, done (`f870048`, 2026-11-05): MS-S1a, S1c, S1f, S1g back to gate; baseline 22 soft misses, was 26. Row 12, one org per read in code, done (`a06be8e`). Running: rows 6 and 5 together, with row 9 folded in (the required NOT CHECKED part; orders landed correctly), scored against the board's five: task note `plan/tasks/NOT_CHECKED.md`. Then row 4 (intent), rows 11 and 3, then step 4; the small rows ride in those sessions (Kylor, 2026-11-05) |
 | 4 | **Decide:** the charter's seven-condition bar as launch checks; the board's monitor-screen spec (the client alert channel itself is built last, see below); the Rails read contracts and schedule handed to engineering, each written in the SFS ticket shape (Why, Scope, Out of scope, Acceptance criteria, Examples, Starting point, Definition of done) so it enters the CTO's SFS Ticket-to-QA Harness (Confluence wiki/x/AgACc) directly | After 3 |
 | 5 | **Learn:** one design-partner client admin (the strategy's research program); pilot metrics; every miss becomes a test | After 4 |
 | 6 | **Next and later:** diagnose and propose; then map and load (the north star), growing into Product Ingestion | After 5 |
@@ -69,7 +69,23 @@ Felix's runtime on supercat_server `felix/local`. What we take is in `plan/FELIX
 Decided (Kylor, 2026-11-05): **the client alert channel is built at the very end, once the agent is hardened and tested
 through and through;** until then every output is support-only and nothing reaches a client.
 
-Open decisions that are Kylor's (track, don't re-ask): ERP read access; who verifies F22's
+Decided (Kylor, 2026-11-05, later):
+1. **Real use sooner, support-only.** Once rows 6+5 merge, the today checks run by hand once a week for 3 or 4 live
+   clients, and the support notes go to Kylor on a private page. He reads every note first and decides what goes to
+   the account owner; nothing reaches a client. Every "wrong" or "useless" becomes a test. This is step 5's evidence
+   gathered early; no alert channel is needed. The orchestrator proposes the clients and the weekly routine.
+2. **A shorter queue.** After rows 6+5, row 4 (intent); then rows 11 and 3; then step 4. The small rows (8, 9, 10,
+   13, 7) ride in the sessions that touch the same files (`plan/FIX_QUEUE.md` says which), not one session each.
+3. **Engineering tickets start now, alongside the fixes.** The schedule, service identity and read-contract tickets
+   are drafted privately in the SFS ticket shape (step 4's hand-over). Kylor decides when they go to engineering;
+   the orchestrator never files anything.
+4. **A second track, after rows 6+5 merge:** Map a client's export into eCat files (Skill 10, adopting the
+   onboarding agents' mapper read-only, no ERP access), then Check a file before it loads (Skill 6). One worker at
+   a time on it, and never at the same time as a main-track worker without Kylor's say. It is step 6's head start,
+   taken early. ERP read access stays his open decision.
+
+Open decisions that are Kylor's (track, don't re-ask): ERP read access; when the drafted engineering tickets go to
+engineering; who verifies F22's
 NetSuite export in production; whether to tell engineering that F22's Hold for Confirmation orders and Quotes go
 into NetSuite as Sales Orders. The path lives in GitHub (this file), not Jira (Kylor, 2026-11-04).
 
@@ -85,6 +101,7 @@ into NetSuite as Sales Orders. The path lives in GitHub (this file), not Jira (K
 5. **Refresh the sources** at each orchestrator start: the strategy page and the newest research board edition. Note
    any change here, dated.
    - 2026-11-04 (third orchestrator): newest board edition still Oct 30; no change.
+   - 2026-11-05 (fifth orchestrator, on the MacBook): newest board edition still Oct 30 (dashboard read); no change.
    - 2026-11-05 (fourth orchestrator): newest board edition still Oct 30; no change. Onboarding Reality claims are leads, not facts: check the org's own state for that date before a case relies on one (Kylor, 2026-11-05; its Nov 4 "36 days overdue" for F28's image feed was an irregular feed, last run Sep 29).
 
 ## 5. Sources (what wins: Kylor > live read > server code > Confluence > CEO pages > blueprint > thesis)

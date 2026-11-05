@@ -14,7 +14,15 @@ You are the **orchestrator** for SuperCat's data ops agent: repo `~/repos/superc
 
 ## 0. Start here (2026-11-04, evening)
 
-**Newest state (2026-11-05, fourth orchestrator handing off; read this first, then the private addendum
+**Newest state (2026-11-05, fifth orchestrator, on the MacBook):** new-Mac check all OK. Task note for rows 6+5 (row 9
+folded in) written: `plan/tasks/NOT_CHECKED.md`, branch `do/not-checked`; worker paste given. Kylor's four decisions
+(real use sooner, support-only; a shorter queue; engineering tickets drafted now; a second track after rows 6+5) are in
+PATH "Decided" and the fix queue; his words in the 2026-11-05 addendum's "Fifth orchestrator" section. His yes on the
+F22 error-email recipient read is given (run last, through the guard, receipt on the saved read). Owed by the
+orchestrator: the engineering ticket drafts (private), and at the rows 6+5 Stop 1 review, the proposed clients and
+weekly routine for the hand run.
+
+**Earlier state (2026-11-05, fourth orchestrator handing off; read this first, then the private addendum
 `~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-05.md` after the three 2026-11-04 ones):** PATH step 3. Row 2
 (every load) merged `f870048`. Row 12 (one org per read) merged `a06be8e`, after-merge edits done (`3075982`).
 **Your first task: the task note for rows 6 and 5 together**, scored against the board's five (0 of 7 caught outright today). The client alert channel is
