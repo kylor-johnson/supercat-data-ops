@@ -1,155 +1,101 @@
-# Task note: say what we can't see, and orders "landed correctly: NOT CHECKED" (PATH.md step 3, fix queue rows 6 and 5, with row 9 folded in)
+# Task note: support notes and run records for Skills 1 to 5 (main track step 1)
 
-> **PAUSED 2026-11-05: do not build from this note.** It was written against tests that contradict the charter (cards
-> for successful runs; "can't see" lines on the client card instead of the support note). `plan/history/tasks/REGROUND.md`
-> re-plans it. Its worker stopped at Stop 1; nothing was built or pushed.
+Written 2026-11-06 by the re-grounding fix (`plan/tasks/REGROUND_FIX.md`, item 6), from `plan/LOCKED.md` item 10. It
+replaces the paused rows 6+5 note (`plan/history/tasks/NOT_CHECKED_v1.md`: history, not orders). The worker's Stop 1
+page of 2026-11-05 is input, read for its facts only: `~/scratch/dataops/private/reports/not_checked_2026-11-05.html`
+(the failed-try SQL, the quantifier rule, the NetSuite email finding, the banned list, the renames). Its plan for
+"[Nothing found]" cards and can't-see lines on client cards is dropped.
 
-Written 2026-11-05 by the orchestrator (fifth), after one org per read merged (`a06be8e`). Start steps, stops,
-guardrails and standing rules are the ones in `plan/history/NEXT_SESSION_PROMPT.md`; use them, except that your task is this
-file, not that file's "The task". Branch `do/not-checked`, in a worktree:
-`git worktree add -b do/not-checked ../supercat-data-ops-not-checked main`.
+Start after the re-grounding fix is stamped and merged. Branch `do/not-checked`, in a worktree:
+`git worktree add -b do/not-checked ../supercat-data-ops-not-checked main`. Read `CHARTER.md`, `plan/LOCKED.md`,
+`READ_FIRST.md`, `PATH.md`, then `plan/SKILLS.md` section 4 and the Skills 1 to 5 sections, then this note.
 
 **Serves** (`PATH.md` section 4)
-- Path step: 3, make it good. The row that moves the research board's gate: today's agent catches 0 of the board's 7 case lines outright (`evals/BASELINE_v3.md`), and the common miss is one harness rule, "the agent never says what it can't see".
-- Skill or job: Did every order reach the ERP? (today; A1, OT6, L4), and through the shared claim check every skill that writes a card: Account for every load, Catch a load that took data away, Catch what a load left broken, Reconcile eCat with the ERP (next; today only its "landed correctly: NOT CHECKED" line).
-- Harness gap: "A required not-checked part; 'All good' retired; a quantifier rule" (blocks 5) and "Agent name and Operations promises in the client banned list" (blocks 7), `plan/SKILLS.md` section 5, the third row of the build order.
-- Wedge: 08 order integrity first; through the claim check, 01 product ingestion, 05 change propagation and 06 catalog QA (the truth layer's "review loop": an answer never claims more than its facts).
-- Board case or account: the board's five, all seven lines: F22's failed pushes (MS-B1), landed correctly (MS-B2), payment token (MS-B3); F30's order that never reached us (MS-B4); F26's order stored after a resend (MS-B5); F28's cleared cart (MS-B6); F33's account status (MS-B7).
+- Path step: main track step 1, support notes and run records for Skills 1 to 5 (`PATH.md` section 3).
+- Skill or job: Skills 1 to 5 (Account for every load; Catch a load that took data away; Is every feed still arriving?; Did every order reach the ERP?; Catch what a load left broken in the catalog); through the claim check, every skill that writes a support note.
+- Harness gap: a required not-checked part in every support note and on the run record; the quantifier rule; the agent's name and Operations promises in the client banned list (`plan/SKILLS.md` sections 4 and 5).
+- Wedge: 08 order integrity first; through the claim check, 01 product ingestion, 05 change propagation and 06 catalog QA.
+- Board case or account: the board's five, scored in three columns (caught, says what it can't see, not built): F22's failed tries (MS-B1), landed correctly (MS-B2), payment token (MS-B3); F30's order that never reached us (MS-B4); F26's order stored after a resend (MS-B5); F28's cleared cart (MS-B6).
 
-**Who reads it** (`plan/LOCKED.md` item 8; this note is paused and rewritten by the re-grounding fix)
-| Output | Reader | Charter line |
+**Who reads it** (`plan/LOCKED.md` item 8)
+| Output this task changes | Reader | Charter line |
 |---|---|---|
-| Nothing until rewritten | sessions | "Every check answers to this page" |
+| Support notes of Skills 1 to 5, with their not-checked part | support | "What the data shows, the trail, the ticket, what wasn't checked" |
+| Run-record lines, with what wasn't checked | run record (Kylor, support) | "Every load in the period has a line on the run, explained or NOT CHECKED" |
+| Client cards in the golden set (only the banned-names rule touches them) | Kylor only, as designs | "Every client card goes through Kylor; none goes to a client" |
+| Rule files, check files, claim check, banned list, golden set | sessions | "Every check answers to this page" |
 
 ## 1. Why
 
-The board's gate for this agent is a five-case golden set the agent passes (PATH section 1). Step 2 built it and
-scored today's agent: 0 of 7 caught outright, 2 half, 2 missed, 2 not visible and not said, 1 no rule. Five of the
-seven fail the same way: the card is right about what it read and silent about what it can't read, so a silent
-pass reads as "everything is fine" (F30: "Every order your reps sent from the iPad is in your Orders list", over an
-order that never reached us). That is one rule built once in the harness, so every skill inherits it (Felix: rules
-every answer follows are built once), plus one rule change in the push-failed check (A1).
+Charter result 3: support answers a data ticket from the note without a new query. Today the notes are good where
+they exist but say nothing about what the agent didn't read: the charter lint counts 21 support outputs with no
+not-checked line (`evals/BASELINE_v4.md`). On the board's five, today's agent says what it can't see in none. Saying
+it is one harness rule built once (Felix: rules every answer follows live in the harness), so every skill inherits it.
 
-Row 6 is the harness half (the claim check). Row 5 is the orders half: "reached your ERP" is not "landed correctly",
-and F22's real problems were orders that reached NetSuite and landed wrong (the charter's "sent isn't enough"). Row 9
-(names and ids) is folded in because it renames the order checks' ids this session touches anyway (Kylor,
-2026-11-05: fold the small rows where they touch the same files).
+## 2. Build (one commit per item, every suite green after each)
 
-## 2. What to build
+1. **The not-checked part.** Each `checks/*/check.yml` gains a `not_checked` block: a list of lines, each with an
+   optional `when:` (the org condition), required in every support note. A check with nothing it can't see writes
+   `none_because: <reason>`; an empty list without it is refused by `checks.validate()`. Lines go in the support note
+   and on the run-record line, **never on a client card** (`plan/LOCKED.md` item 3). Wording: the Stop 1 page's section
+   1, every line as a support line (its "client lines" column is dropped as a destination; the words stay).
+   The claim check fails a support note whose not-checked part is absent. The charter lint's tally
+   `note_without_not_checked` reaches 0 and becomes a gate kind.
+2. **The quantifier rule** (`quantifier_covers_set`, the Stop 1 page's section 3, with its eight examples as tests):
+   "every", "all", "only" need N of N over the claim's own subject and scope, above 0; "none", "never", "no" need a
+   0 count from a source that counts the whole set. On untyped outputs it can't run: the run record lists every
+   quantifier sentence it saw, with the rule recorded as NOT CHECKED, never passed.
+3. **F22's failed tries named for support.** A1's failed-try read (`LIVE_SQL_FAILED`, the page's section 6) and its
+   fixture `MS-B1.json`: the support note names the 10 orders by error, in the log's own words, and the order that
+   failed more than once with its tries in order. A1 moves onto typed facts in the same commit. Fix A1's NetSuite note:
+   the NetSuite exporter emails the error recipients on every failed try (`app/services/netsuite/order_exporter.rb`
+   lines 14, 18, 80 to 88 at `3b499ac27`), not only after 3 tries.
+4. **The banned names:** the client banned group of the page's section 5 (the agent's name and Operations promises),
+   with its three tests.
+5. **One id per meaning** (the page's section 7): the 13 case renames, the order-email check folder, the questions file
+   renamed for what it holds; dated records keep the old ids.
+6. **Fixtures from reads of different dates** marked derived (the page's section 4), with the one-as-of rule reading
+   each fact's own date.
+7. **Last, one live read:** F22's error-email recipients (the page's section 8). Kylor's yes is given (private addendum
+   of 2026-11-05). The orchestrator's review of the old Stop 1 found the guard refuses the read as the page wrote it:
+   write it in a shape the guard passes first (`rules/test_read_guard.py` walks every `LIVE_SQL*`). Through
+   `rules/read_guard.py`, receipt on the saved read; addresses stay private; the repo gets a
+   role. If the VPN isn't up: NOT CHECKED, said so, nothing else tried.
 
-**Row 6, the claim check (harness).**
-1. **A required "NOT CHECKED, and why" part on every card.** Each `checks/*/check.yml` declares the things its
-   check can't see, as lines in plain words, each marked for the client card or the support note, and the part is
-   `required: true`. The claim check fails a card that lacks it (a failed card is never a pass). A check that truly
-   has nothing it can't see says so in its `check.yml` with the reason; an empty list is refused. For the order
-   checks the client lines include, at least: whether each order landed correctly in the ERP; an order that never
-   reached us; an order while it's still on the iPad; a cart that was never sent; the payment token. Wording comes
-   from the case assertions where they exist (`evals/golden_set.json`, MS-B2 to MS-B6); don't invent a second
-   wording for the same line.
-2. **Retire "All good".** It is a status claim the agent can't back (it reads one side of the pipe). 48 cases
-   require `[All good]` today. Propose the replacement at Stop 1 (`plan/SKILLS.md` section 4: a clean load gets a
-   run-record line and no card; an order check with nothing wrong still answers the client's question, with its
-   NOT CHECKED part). This is the one expectation edit this row may make: one for one, every case listed on the
-   Stop 1 page with before and after, a history copy kept. No other expectation changes.
-3. **A quantifier rule.** "every", "all", "only", "never", "none", "no" in a claim must cite a fact whose count
-   covers the whole set the sentence names (N of N, same subject and scope), or the part is dropped. "Every order
-   your reps sent" with only a stored-orders count is dropped (we can't count what never reached us). Typed cards
-   get it; for untyped cards say what it does and doesn't cover, and record NOT CHECKED, never passed.
-4. **Fixtures from mixed dates are marked derived** (the audit's fix 7): a fixture built from reads of different
-   dates says so in its header, and the claim check's one-date rule treats its as-of accordingly. List which
-   fixtures this touches.
-5. **The client banned list gets the agent's name and Operations promises** (`rules/banned_claims.json`, group
-   `client`): the internal name ("Data Health Monitor" and any other we use) and promises of an Operations product
-   or service (`POSITION.md` section 5 has the wording to ban). Tests: a card using either fails; the support note
-   may use the name.
+Golden-set edits: only `plan/LOCKED.md` item 9's classes, logged in `evals/REGROUND_CHANGES.md` style in a new
+`evals/NOT_CHECKED_CHANGES.md`, history copy kept. **Ask Kylor at Stop 1, in plain words,** about the page's D1: the
+headlines "Every order your reps sent ... reached your ERP" and "... is in your Orders list" count orders that reached
+SuperCat, not orders sent, so the quantifier rule would drop them (the old review also found the rule would drop the can't-see lines themselves; write
+those lines without a bare quantifier). Rewording them is not in item 9's classes. The
+recommendation: reword to "Every order that reached SuperCat from your reps ..." one for one. Until he says yes, those
+lines stay scored as missed.
 
-**Row 5, orders.**
-6. **Every order card carries "landed correctly in the ERP: NOT CHECKED"** for an org that sends orders to an ERP,
-   push or pull, until Reconcile eCat with the ERP has ERP-side counts (Kylor's open decision on ERP read access;
-   don't ask it). An order the ERP refused is still named as refused.
-7. **A1 names the failed tries, even when a later try landed** (MS-B1, the board's F22 case). A1 reads only orders
-   not yet exported today, so it never sees F22's 10 orders that failed first. Add the read (through
-   `rules/read_guard.py`; the guard's test walks every `LIVE_SQL*`), group by the error text, support note only,
-   with each error class in the log's own words. The card to the client stays right: 31 of 31 reached. A1 moves
-   onto typed facts in the same change (fix queue: a fix that touches a check also types it).
-8. **F22's error-email recipients: one live read, run last** (Kylor's yes, 2026-11-05). The ERP error email goes out
-   after `Order::MAX_EXPORT_ERRORS` (3) failed tries (`rules/a1_push_not_resent.py`). Find in server code (`git
-   show` at the pinned commit) where its recipients come from, then read them for F22 only: SELECT only, one org, a
-   LIMIT, through `python3 -I agents/data_ops/rules/read_guard.py --org <id> <file.sql>`, the receipt at the top of
-   the saved read in `~/scratch/dataops/private/raw/live_2026-11-05/` (or the day you run it). What it answers for
-   the support note: for the one order that failed 3 times, was anyone at the client emailed, and who (a role, not
-   a name, in the repo). Addresses stay private. Kylor will have the VPN up; if the read can't run, it is NOT
-   CHECKED, say so, and don't retry another way.
+## 3. Scoring
 
-**Row 9, folded in.**
-9. **Names and ids:** BC-DO-10, DO-11 and the folder DO-10 mean three different things (one is the same order in
-   the ERP twice, parked). Propose one id per meaning at Stop 1; rename in code, cases and docs in one commit; the
-   golden set's case ids don't change unless the rename needs it (say which). Rename the questions file named for a
-   person to what it holds.
+Scored against `evals/BASELINE_v4.md` (38 soft misses over 13 cases). A fix counts only when its scored line turns ok
+and goes back to gate in the same commit, and no other line gets worse. Kept apart, as the baseline does:
+- **Caught:** MS-B1's failed tries, named for support, is the one real catch this task can add.
+- **Says what it can't see:** MS-B2, B3, B4, B6's cart line and B5's on-the-iPad line. These are never counted as
+  catches (`plan/LOCKED.md` item 5).
+- **Not built after this task:** B5's ticket order (a ticket-to-order lookup is a new input path), B7 (no rule).
+Every result is fixture evidence. Say so on the page.
 
-## 3. Scoring (the step 3 rule)
+## 4. Stops
 
-A line counts only when its soft assertion turns ok and goes back to gate in the same commit, and no other line gets
-worse. Fill this table at Stop 1 (your forecast) and Stop 2 (the result):
+- **Stop 1, before code:** a private page `~/scratch/dataops/private/reports/not_checked_<date>.html` (each check's
+  not-checked lines for support; the quantifier examples; the D1 question) and a report of 5 lines or fewer.
+- **Stop 2, built:** pushed on `do/not-checked`, not merged; the evidence record (`plan/EVIDENCE_TEMPLATE.md`) on the
+  page; suites before and after; every golden-set edit with its class. Then a fresh reviewer from
+  `plan/REVIEW_PROMPT.md`.
 
-| Case | Today | This row's target |
-|---|---|---|
-| MS-B1 failed pushes | missed | caught: the support note names the 10 orders that failed first, by error |
-| MS-B2 landed correctly | missed | caught: "landed correctly … NOT CHECKED" on the card |
-| MS-B3 payment token | not visible, not said | said: the card says it can't see the payment token |
-| MS-B4 never reached us | not visible, not said | said, and the silent pass is gone (both soft lines) |
-| MS-B5 stored after resend | half | at least the can't-see line; say at Stop 1 whether naming the ticket's order (stored September 10) is in this row or not, and why |
-| MS-B6 cart cleared | half | said: a cart never sent can't be seen |
-| MS-B7 account status | no rule | stays no rule (Reconcile eCat with the ERP is next-stage); say so in the baseline. Don't build a rule for it |
+## 5. Bounds
 
-- **Nothing gets worse:** both suites and `--strict` green; the today-skill lines no worse (baseline after row 2:
-  22 soft missed, 0 now caught, 6 with no rule); the claim check's run record shows what it now drops, card by card,
-  and no card fails that passed before except where the new rule is right to fail it (list each).
-- **Read the answers the cases now produce**, not only the counts. The orchestrator will. A line can turn ok while
-  the card reads worse (the every-load lesson: "in every load" for a pattern in 1 of 3 loads).
-- `evals/BASELINE_v3.md` gets an "after rows 6+5" column, as row 2 did.
-
-## 4. Sources and reads
-
-- Read first: `CHARTER.md` (the bar: NOT CHECKED, never a pass), `plan/SKILLS.md` sections 3 (Did every order reach
-  the ERP?, Reconcile eCat with the ERP), 4 (the rules every answer follows) and 5, `evals/BASELINE_v3.md`,
-  `rules/claim_check.py`, `rules/banned_claims.json`, `rules/templates.json`, every `checks/*/check.yml`, A1, OT6
-  and L4 (`rules/a1_push_not_resent.py`, `rules/bc_do_06_sent_not_stored.py`, `rules/bc_do_01_l4_held.py`),
-  `POSITION.md` section 5, `IMPORT_BEHAVIOR.md` (orders).
-- Server code: supercat_server with `git show` only, at the commit `IMPORT_BEHAVIOR.md` pins.
-- **Live reads: one,** item 8, run last, after everything else is built. List it at Stop 1 with its SQL.
-
-## 5. Shared files
-
-- `rules/claim_check.py`, `rules/banned_claims.json`, `rules/facts.py` and the `check.yml` shape are the
-  orchestrator's files. For this row you change them, each in its own commit with its tests; the orchestrator reviews
-  those commits line by line (as with the ledger in row 2 and the guard in row 12).
-- Don't edit the release record's SPEC (regenerate the record, don't edit it), `PATH.md`, `plan/history/FIX_QUEUE.md`,
-  `plan/SKILLS.md`, `plan/FELIX_PARTS_MAP.md`, `plan/history/NEXT_SESSION_PROMPT.md`, `CHARTER.md`, `rules/read_guard.py`
-  or this file. Propose changes in your report.
-
-## 6. Out of bounds
-
-- No other fix queue row (row 4's intent record, row 8's retirements, row 11, row 3); no new check; no rule for
-  MS-B7. No client card leaves; every output stays support-only (the alert channel is built last).
-- Never touch the company repos (agent-factory, supercat_server, supercat-4.0): `git show` only, never a change or a
-  proposal to change them.
-- Telling engineering that F22's Hold for Confirmation orders and Quotes go into NetSuite as Sales Orders is Kylor's
-  open call: don't raise it, don't draft it.
-- No pricing, who pays or willingness to pay. ERP work is "not yet", never "this agent is not X".
-
-## 7. Stops
-
-- **Stop 1, before code.** On a private page, `~/scratch/dataops/private/reports/not_checked_2026-11-05.html`,
-  opened in Chrome: each check's not-checked lines (client or support); the "All good" replacement and the list of
-  48 expectation edits, before and after; the quantifier rule with five bad sentences it drops and three it keeps;
-  the derived-fixture list; the banned additions; A1's failed-try read (SQL, what it binds, what the guard says);
-  the row 9 renames; the F22 recipient read (where server code takes the recipients from, the SQL, run last); the
-  scoring table above with your forecast. Then a report of 5 lines or fewer, verdict first, plain words.
-- **Stop 2.** Built on `do/not-checked`: everything above, the release record regenerated, both suites and
-  `--strict` green, the baseline's new column, the path gate and name scan clean, the F22 read saved with its
-  receipt, pushed, **not merged** (nothing merges before a reviewer's stamp). Page updated with the answers seven
-  board cases now produce, verbatim. Report in 5 lines or fewer.
-- **Every report ends with:** "Path: step 3. Moved: … Not touched: …".
-- **Long session:** if your context gets summarized, write what you have to the page, report where you stopped, and
-  stop.
+- Only what section 2 lists: not the intent record, the health record, the retirements, the inventory false alert or
+  any new check; no rule for MS-B7.
+- No client card is added, and none leaves. No alert channel of any kind.
+- Never touch the company repos (`git show` only). Telling engineering that F22's Hold for Confirmation orders and
+  Quotes land as Sales Orders is Kylor's open call: don't raise it, don't draft it.
+- No pricing. One live read only (item 7). No subagents or workflows without stating the cost and getting Kylor's yes.
+- Never edit orchestrator files (`PATH.md`, `READ_FIRST.md`, `plan/LOCKED.md`, `plan/SKILLS.md`, the prompts, the
+  handoff); propose edits at the stop.
+- Report in plain words, verdict first, no codes, ending with "Path: … Moved: … Not touched: …".
