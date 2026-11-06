@@ -8,7 +8,7 @@ not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHEST
 **Main track step 1 is merged** (`78da933`, stamped in review round 2; reviews in `plan/reviews/`). Every support note and
 run-record line carries its check's not-checked lines (21 notes without one went to 0; the lint gates it); the
 every/only/none rule blocks on the order-push check, and 75 sentences on other typed checks are recorded, never passed;
-Tempaper's (F22) failed tries are named for support on typed facts; the agent's name and Operations promises are banned on
+F22's failed tries are named for support on typed facts; the agent's name and Operations promises are banned on
 client cards; the order headlines, count lines and tails say "orders that reached SuperCat" (LOCKED 17, 19, 21); two ids
 renamed (order email = BC-DO-12, same order twice = BC-DO-10). Edit classes F to I added (LOCKED 17 to 22). One live
 read: nobody is set to receive F22's NetSuite error emails today (telling anyone is Kylor's open call).
