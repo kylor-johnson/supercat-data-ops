@@ -75,3 +75,19 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     Orders.
 15. **Cards that offer "Do it for me"** are left as they are in existing designs. No new case asserts an offer to
     change an org (that's the next and later stages).
+
+## Added 2026-11-06 (orchestrator, on Kylor's "figure it out"; closes the next task's two Stop 1 questions)
+
+16. **A clean run's not-checked lines go on its run-record line, not into a note.** A clean run gets a support note
+    only when there is something to explain: an open ticket about this very check, an earlier problem now recovered,
+    a removal marked intended, or a check that couldn't run. "The note mentions a ticket" alone is not enough; the
+    ticket must be about what this run checked. A clean run with nothing else to explain is one run-record line,
+    carrying N of M and its not-checked lines. (Items 1 to 3; the re-grounding reviewer's concern.)
+17. **The two order headlines are reworded to what we counted:** "Every order your reps sent … reached your ERP"
+    becomes "Every order that reached SuperCat from your reps … reached your ERP", and "Every order your reps sent
+    from the iPad is in your Orders list" becomes "Every order that reached SuperCat from your reps' iPads is in your
+    Orders list", one for one in every case that carries them. This is an approved edit class (call it **F**), logged
+    like the others. (Kylor said "sure" to it on 2026-11-05; the quantifier rule needs it.)
+18. **The real-name slip in history stays.** One client name reached two commits on 2026-11-05 (`1fa5fe4`, removed in
+    `abbc24c`). The repo is private with one collaborator, and porting copies the folder, never the history
+    (`PORTING.md`). No rewrite or force-push; the name scan runs over every orchestrator commit too, not only workers'.

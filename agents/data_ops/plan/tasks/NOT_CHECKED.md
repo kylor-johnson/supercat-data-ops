@@ -43,8 +43,9 @@ it is one harness rule built once (Felix: rules every answer follows live in the
    `note_without_not_checked` reaches 0 and becomes a gate kind. Watch one thing the re-grounding review raised:
    `rules/common.py` `explains()` keeps a clean run's support note when the note names a ticket, a reason wider than
    `plan/LOCKED.md` item 2's list. Once every note has a not-checked part, every clean run with a note would stay a
-   support note: say at Stop 1 how a clean run's not-checked lines reach the run-record line instead, so a clean run
-   stays a run-record line (LOCKED item 1).
+   support note. Decided (`plan/LOCKED.md` item 16): a clean run's not-checked lines go on its run-record line, and a
+   clean run keeps a note only for a ticket about this very check, a recovered problem, a marked intent, or a check
+   that couldn't run. Narrow `explains()` to that.
 2. **The quantifier rule** (`quantifier_covers_set`, the Stop 1 page's section 3, with its eight examples as tests):
    "every", "all", "only" need N of N over the claim's own subject and scope, above 0; "none", "never", "no" need a
    0 count from a source that counts the whole set. On untyped outputs it can't run: the run record lists every
@@ -67,12 +68,9 @@ it is one harness rule built once (Felix: rules every answer follows live in the
    role. If the VPN isn't up: NOT CHECKED, said so, nothing else tried.
 
 Golden-set edits: only `plan/LOCKED.md` item 9's classes, logged in `evals/REGROUND_CHANGES.md` style in a new
-`evals/NOT_CHECKED_CHANGES.md`, history copy kept. **Ask Kylor at Stop 1, in plain words,** about the page's D1: the
-headlines "Every order your reps sent ... reached your ERP" and "... is in your Orders list" count orders that reached
-SuperCat, not orders sent, so the quantifier rule would drop them (the old review also found the rule would drop the can't-see lines themselves; write
-those lines without a bare quantifier). Rewording them is not in item 9's classes. The
-recommendation: reword to "Every order that reached SuperCat from your reps ..." one for one. Until he says yes, those
-lines stay scored as missed.
+`evals/NOT_CHECKED_CHANGES.md`, history copy kept. **Decided, don't ask** (`plan/LOCKED.md` item 17): the two order headlines are reworded to "Every order that
+reached SuperCat from your reps ..." one for one, as edit class F, logged. Write the can't-see lines without a bare
+quantifier (the old review found the rule would drop them).
 
 ## 3. Scoring
 
