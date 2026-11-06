@@ -52,7 +52,9 @@ is pasted below. Kylor Johnson is the only stakeholder; he reads your verdict.
 - **Fix first:** numbered; each concrete, with its evidence (file:line or the read), and who fixes it.
 - **Path:** step N. Moved: … Not touched: …
 
-On STAMP, merge: `git checkout main && git pull --rebase && git merge --no-ff origin/<branch>`, run every suite on the
+Write your reply, with the suite numbers you saw, to `agents/data_ops/plan/reviews/<branch>_round<N>.md` and commit it
+(on FIX FIRST too), so the orchestrator reads your findings in the repo. On STAMP, merge:
+`git checkout main && git pull --rebase && git merge --no-ff origin/<branch>` (never a fast-forward), run every suite on the
 merge, push `main`, and reply "stamped, merged at <commit>". On FIX FIRST, nothing is merged. Never touch the company
 repos. Don't propose new checks or re-ask Kylor's open decisions; if you think the plan is wrong, say so in one line
 with the evidence.

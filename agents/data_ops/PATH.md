@@ -130,6 +130,13 @@ Confirmation orders and Quotes go into NetSuite as Sales Orders. The path lives 
    any change here, dated.
    - 2026-11-04 (third orchestrator): newest board edition still Oct 30; no change.
    - 2026-11-05 (fifth orchestrator, on the MacBook): newest board edition still Oct 30 (dashboard read); no change.
+   - 2026-11-06 (seventh orchestrator): **new board edition, Nov 6** (approved rebaseline; Data Health Monitor #1 at 56).
+     Its gate is now six cases: F22's Hold for Confirmation order landed as a Sales Order, F22's duplicate-customer block,
+     F22's order with no freight (intent unconfirmed), F33's active/inactive import break, F30's order never received,
+     and **F32's silent import outage from Nov 2 (a stuck QuickBooks job)**. F26's and F28's cases left the gate (they
+     stay in our set). Three of the six are ERP-side (Skill 7, waits on Kylor's ERP read decision); F32 is Skill 3's
+     first fresh live case for the health record (step 3). The board still names a client alert channel as its gate;
+     Kylor's call (built last) wins. Strategy page text identical to the saved copy. Saved: `review/research/agent-research-2026-11-06.*`.
    - 2026-11-05 (fourth orchestrator): newest board edition still Oct 30; no change. Onboarding Reality claims are leads, not facts: check the org's own state for that date before a case relies on one (Kylor, 2026-11-05; its Nov 4 "36 days overdue" for F28's image feed was an irregular feed, last run Sep 29).
 
 ## 5. Sources (what wins: Kylor > live read > server code > Confluence > CEO pages > blueprint > thesis)

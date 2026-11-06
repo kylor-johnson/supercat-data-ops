@@ -85,7 +85,8 @@ Every result is fixture evidence. Say so on the page.
 ## 4. Stops
 
 - **Stop 1, before code:** a private page `~/scratch/dataops/private/reports/not_checked_<date>.html` (each check's
-  not-checked lines for support; the quantifier examples; the D1 question) and a report of 5 lines or fewer.
+  not-checked lines for support; the quantifier examples) and a report of 5 lines or fewer. No questions for Kylor: `plan/LOCKED.md` items 16
+  and 17 settle the two earlier ones.
 - **Stop 2, built:** pushed on `do/not-checked`, not merged; the evidence record (`plan/EVIDENCE_TEMPLATE.md`) on the
   page; suites before and after; every golden-set edit with its class. Then a fresh reviewer from
   `plan/REVIEW_PROMPT.md`.
