@@ -1,0 +1,33 @@
+{
+ "receipt": "-- read_guard 0.2 | org 1 | sha256 5c337de63bdb | 2026-11-06T22:21Z",
+ "org_id": 1,
+ "as_of": "2026-11-06",
+ "read": "a1_orders",
+ "frozen": "live run 2026-11-06, client L3; scrubbed by evals/extract/live_run_freeze.py",
+ "rows": [
+  {
+   "export_type": "NetSuite",
+   "push": true,
+   "order_type": "Confirmed",
+   "submitted": 31,
+   "exported": 31,
+   "failed": 10,
+   "stuck": 0,
+   "stuck_one_attempt": 0,
+   "first_stuck": null,
+   "last_stuck": null
+  },
+  {
+   "export_type": "NetSuite",
+   "push": true,
+   "order_type": "Hold for Confirmation",
+   "submitted": 1,
+   "exported": 1,
+   "failed": 0,
+   "stuck": 0,
+   "stuck_one_attempt": 0,
+   "first_stuck": null,
+   "last_stuck": null
+  }
+ ]
+}
