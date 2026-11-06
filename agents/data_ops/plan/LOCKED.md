@@ -72,7 +72,8 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     intent record and the health record, not before.
 14. **Kylor's open decisions (track; never ask):** ERP read access; when the engineering drafts go; who verifies
     F22's NetSuite export; whether to tell engineering that Hold for Confirmation orders and Quotes land as Sales
-    Orders.
+    Orders; whether to tell support or F22 that nobody receives F22's NetSuite error emails today (step 1's live
+    read, 2026-11-06).
 15. **Cards that offer "Do it for me"** are left as they are in existing designs. No new case asserts an offer to
     change an org (that's the next and later stages).
 
