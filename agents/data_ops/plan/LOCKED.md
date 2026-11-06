@@ -107,3 +107,7 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     reworded to "orders that reached SuperCat from your reps" only where the count is of orders that reached
     SuperCat; where "sent" comes from the iPad's own record, it stays. Logged as class **G**. (Kylor chose "Yes,
     reword them" on 2026-11-06.)
+22. **The six "case lines"** (DO-02, DO-13, DO-14, MS-S1d, MS-S2b, MS-S5c: cases with no check file yet) keep the
+    not-checked lines the step 1 worker wrote, as edit class **I**, support notes and run-record lines only. When each
+    check is built, its declared `not_checked` list must contain the line, or the line is rewritten then and logged.
+    (Kylor chose "Yes, approve them" on 2026-11-06.)
