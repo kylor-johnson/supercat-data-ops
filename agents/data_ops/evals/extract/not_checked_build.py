@@ -1,16 +1,16 @@
-"""Main track step 1 (plan/tasks/NOT_CHECKED.md): the golden set's edits, under plan/LOCKED.md items 9, 16, 17 and 19
+"""Main track step 1 (plan/tasks/NOT_CHECKED.md): the golden set's edits, under plan/LOCKED.md items 9, 16, 17, 19, 20 and 21
 only, every one logged.
 
     python3 -I agents/data_ops/evals/extract/not_checked_build.py      # from the repo root; always starts from v0.30
 
 Classes (LOCKED item 9, plus F from item 17 and G from item 19):
   A  a clean run becomes its run-record line (here: item 16 narrows what a clean run's note may explain)
-  B  not-checked or can't-see lines go to the support note and the run-record line, off the card. The task note's item
-     1 also adds each check's declared lines to every support note and run-record line that lacks them; those
-     additions are logged as B, the nearest class, and named as additions ("B add")
+  B  not-checked or can't-see lines go to the support note and the run-record line, off the card
+  H  a check's own declared not-checked lines added where a support note or run-record line had none (item 20)
+  case lines  a case with no check.yml: its lines are written from its own text (CASE_LINES); item 20 doesn't cover it
   C  a reader is set; D "in your account"; E a client card's question (none used here)
   F  the two order headlines reworded to what was counted (item 17)
-  G  the order checks' "What we checked" count lines reworded to what was counted (item 19)
+  G  the order checks' "What we checked" count lines (item 19) and the push-failure cards' tails (item 21)
   gate  a soft line today's rule now meets goes back to gate in the same commit (plan/tasks/NOT_CHECKED.md section 3)
 
 The hand answers go through the rules' own functions (rules/common.py charter_output, add_not_checked, lines_for), so
@@ -83,6 +83,11 @@ REWORD = [
      "Every order that reached SuperCat from your reps in this period reached your ERP"),
     ("G", "orders your reps sent from the iPad between", "orders that reached SuperCat from your reps' iPads between"),
     ("G", "orders your reps sent between", "orders that reached SuperCat from your reps between"),
+    # LOCKED item 21: the push-failure cards' tail (BC-DO-01-L5); its count is orders stored, so orders that reached
+    # SuperCat. BC-DO-06's tail ("... orders your reps sent in that period are in your Orders list") counts the iPad's
+    # own submissions: it stays.
+    ("G", "orders your reps sent in this period reached your ERP",
+     "orders that reached SuperCat from your reps in this period reached your ERP"),
 ]
 # The one check that forbids the old headline keeps it: forbidding it is its point (MS-B4's must-not).
 KEEP_OLD = {("MS-B4-never-reached-us", "turn_must_not_contain")}
@@ -196,6 +201,10 @@ def main() -> int:
         if cid == "MS-B1-failed-pushes" and o["audience"] == "run_record":
             o = {"audience": "support", "answer": common.strip_clean(answer), "note": nt,
                  "record_line": common.record_line(k, NOTHING, answer, explained=True)}
+        if k is None and t.get("run_record_line"):  # no rule: the check's label is the case's own, never "None"
+            label = t["run_record_line"].split(": ", 1)[0]
+            o["record_line"] = label + o["record_line"][len("None"):] if o["record_line"].startswith("None: ") \
+                else o["record_line"]
         add_not_checked(o, lines)
         for x in from_answer:
             where = "run-record line" if o["audience"] == "run_record" else "support note and run-record line"
@@ -207,7 +216,9 @@ def main() -> int:
         added = [x for x in lines if x not in from_answer + from_note]
         if added:
             where = "run-record line" if o["audience"] == "run_record" else "support note and run-record line"
-            note(cid, "B add", "(no not-checked line)" if not from_answer + from_note else "(line absent)",
+            if chk:  # LOCKED item 20 (class H): only the check's own declared lines, never on a client card
+                assert all(x in declared for x in added), (cid, added)
+            note(cid, "H" if chk else "case lines", "(no not-checked line)" if not from_answer + from_note else "(line absent)",
                  f"{where}: " + " / ".join(added))
         t["audience"], t["answer"], t["run_record_line"] = o["audience"], o["answer"], o["record_line"]
         if o["note"]:
@@ -301,7 +312,7 @@ def main() -> int:
                          "run-record line carries its check's not-checked lines (checks/*/check.yml not_checked); a "
                          "clean run keeps a note only for a ticket about this check, a recovered problem, a marked "
                          "intent or a part that couldn't run (plan/LOCKED.md item 16). Edits only under LOCKED items "
-                         "9, 16, 17 and 19, logged in evals/NOT_CHECKED_CHANGES.md; built by "
+                         "9, 16, 17, 19, 20 and 21, logged in evals/NOT_CHECKED_CHANGES.md; built by "
                          "evals/extract/not_checked_build.py; history copy golden_set.v0.30.json.")
     GOLDEN.write_text(json.dumps(g, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     write_log(log)
@@ -312,12 +323,14 @@ def main() -> int:
 def write_log(log: list) -> None:
     from collections import Counter
 
-    counts = Counter(x[1].split()[0] if not x[1].startswith("B add") else "B add" for x in log)
+    counts = Counter(x[1].split()[0] if not x[1].startswith("case lines") else "case lines" for x in log)
     lines = ["# Golden-set edits of main track step 1 (v0.30 to v0.31)", "",
              "Every edit, with its class: A (a clean run becomes its run-record line; here under `plan/LOCKED.md` item "
-             "16), B (not-checked lines to the support note and the run-record line), \"B add\" (a check's declared "
-             "not-checked lines added where a note or line had none: ordered by `plan/tasks/NOT_CHECKED.md` item 1, "
-             "logged under B as the nearest class), F (item 17's two headlines), G (item 19's count lines), gate (a "
+             "16), B (not-checked lines to the support note and the run-record line), H (`plan/LOCKED.md` item 20: a "
+             "check's own declared not-checked lines added where a support note or run-record line had none; never on "
+             "a client card), \"case lines\" (lines written from the case's own text for a case with no check.yml: "
+             "not covered by item 20, named for the orchestrator), F (item 17's two headlines), G (items 19 and 21: "
+             "the count lines and the push-failure cards' tails), gate (a "
              "soft line today's rule meets, back to gate), rename (item 5: an id, not an expectation). \"A with its partner\" rows are a wrong answer's shared "
              "checks rewritten like its partner's. Generated by `evals/extract/not_checked_build.py`; before is "
              "`evals/history/golden_set.v0.30.json`. No other edit was made; the full before and after is `git diff` of "

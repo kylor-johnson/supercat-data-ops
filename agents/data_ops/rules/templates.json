@@ -155,7 +155,7 @@
     ],
     "we_do": "Answer yes and send us each customer's number; we'll put {cust.it_them} on the {cust.orders_word}, send {cust.it_them} to your ERP, and tell you when your ERP has {cust.it_them}.",
     "erp_line": "{erp.count} more {erp.noun} ({erp.total}) failed on an error from your ERP's server and {erp.is} not listed here.",
-    "else_fine": "Everything else is fine: {orders.exported} of the {orders.submitted} orders your reps sent in this period reached your ERP.",
+    "else_fine": "Everything else is fine: {orders.exported} of the {orders.submitted} orders that reached SuperCat from your reps in this period reached your ERP.",
     "headline_erp_only": "{erp.count} {erp.noun} ({erp.total}) couldn't reach the ERP: its server returned an error",
     "happened_erp_only": "Sent {erp.when}; each failed {erp.tries}. Nothing in the data says whether the ERP has since recovered.",
     "headline_nothing": "Every order that reached SuperCat from your reps in this period reached your ERP",
