@@ -72,8 +72,9 @@ record it ends with (`plan/EVIDENCE_TEMPLATE.md`), and its bounds. Every stop re
 - 2026-11-06: the re-grounding fix is merged (`8568e5a`, stamped in review round 2). The Mac check expects rule output
   68/68 with 40 soft misses, golden set 219/219 twice, charter lint 0 hits as a gate. Next: the main track's worker on
   `plan/tasks/NOT_CHECKED.md`.
-- Owed by the orchestrator after that merge: the private engineering ticket drafts (`plan/LOCKED.md` item 12) at
-  `~/scratch/dataops/private/reports/eng_tickets_draft_<date>.md`.
+- Written 2026-11-06, private: the engineering ticket drafts (`plan/LOCKED.md` item 12) at
+  `~/scratch/dataops/private/reports/eng_tickets_draft_2026-11-06.md` (schedule with lock and off switch, one-org
+  read identity, typed Rails reads). Kylor decides when they go; nothing is filed.
 - Parked until Skills 1 to 5 have their support notes, the intent record and the health record: the weekly
   support-only hand run (`plan/LOCKED.md` item 13). Ask Kylor once then, not before.
 

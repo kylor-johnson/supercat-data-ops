@@ -18,7 +18,7 @@ built to `plan/LOCKED.md`). What it did:
   `plan/history/` with a line each; `PATH.md` section 3 rewritten by skill with one NOW.
 
 **Next:** the main track's next worker: `plan/tasks/NOT_CHECKED.md` (not started). The Mac check expects the numbers
-below. The orchestrator owes the private engineering ticket drafts (`plan/LOCKED.md` item 12).
+below. The private engineering ticket drafts are written (`plan/LOCKED.md` item 12); when they go is Kylor's call.
 
 **Suites on `main`:** rule output PASS 68/68 with 40 soft misses over 15 cases, 0 now caught, 6 cases with no
 rule; golden set 219/219 and 219/219 under `--strict`; claim check 124 outputs, 0 dropped; charter lint 0 hits; read
