@@ -129,6 +129,20 @@ def run() -> list[str]:
     r.answer = "2 orders reached your ERP.\nWhat we checked: 3 of 3."
     expect("the opposite: no quantifier, nothing listed", quantifier_record(r)["sentences"] == [])
 
+    import json as _json
+
+    import a1_push_not_resent
+    from facts import latest_read, read_as_of
+
+    fx = _json.loads((HERE.parent / "evals" / "fixtures" / "MS-B1.json").read_text(encoding="utf-8"))
+    expect("derived fixture: each section names its read", read_as_of(fx, "orders", "x") == "2026-11-03"
+           and read_as_of(fx, "failed_then_exported", "x") == "2026-11-05" and latest_read(fx, "2026-11-01") == "2026-11-05")
+    reg = a1_push_not_resent.evaluate(fx).cards["card"][1]
+    expect("A1: the count carries its own read's date, the failed tries theirs (item 6)",
+           reg["orders.submitted"].period["as_of"] == "2026-11-03" and reg["ft.count"].period["as_of"] == "2026-11-05")
+    expect("the opposite: a one-read fixture's facts carry its one date",
+           read_as_of({"header": {"as_of": "2026-11-03"}}, "orders", "2026-11-03") == "2026-11-03")
+
     from common import check_banned
 
     expect("banned: a client card naming the agent fails",

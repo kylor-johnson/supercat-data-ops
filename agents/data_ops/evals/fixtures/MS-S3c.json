@@ -13,7 +13,18 @@
   "raw_source": "Raw source rows are kept privately, outside data_ops/ (raw/live_2026-11-05/r1_inventory_288.json); this fixture holds the de-identified facts.",
   "window_days": 30,
   "ledger": "load-ledger rows (rules/load_ledger.py shape); issues are the decoded lines, codes removed",
-  "opposite_of": "a daily feed two days late is named (BC-DO-09-failure)"
+  "opposite_of": "a daily feed two days late is named (BC-DO-09-failure)",
+  "derived": "Judged at 2026-11-04T12:00, about an hour after its last load (11:13), from live read R1 made 2026-11-05: a replay point inside the read, not a slip (the Stop 1 page of 2026-11-06 called it one; corrected at Stop 2).",
+  "reads": [
+   {
+    "read": "R1 (raw/live_2026-11-05/r1_inventory_288.json)",
+    "as_of": "2026-11-05",
+    "holds": [
+     "ledger"
+    ]
+   }
+  ],
+  "as_of_kind": "derived"
  },
  "org": "F21",
  "as_of": "2026-11-04T12:00",

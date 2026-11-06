@@ -31,7 +31,27 @@
     "evaluated": "evaluated 0 of 1630 orders submitted",
     "as_of": "2026-10-30 (ORDER_TRUTH.md §3.5)",
     "sql": "rules/bc_do_01_l4_held.py LIVE_SQL v0.1 (orders, submitted, active, not deleted, submit_date in the window; held = stored, not marked for export and not exported; push org only), one org per query, LIMIT 20 held rows not hit",
-    "window": "orders since 2026-07-01, read 2026-10-30"
+    "window": "orders since 2026-07-01, read 2026-10-30",
+    "derived": "Two reads: the order counts and held rows as of the ORDER_TRUTH section 3.5 read (2026-10-30); the export setting from the push-org read of 2026-11-02 (raw/live_2026-11-02/l4_push_orgs.json).",
+    "reads": [
+      {
+        "read": "ORDER_TRUTH section 3.5",
+        "as_of": "2026-10-30",
+        "holds": [
+          "orders",
+          "held",
+          "window"
+        ]
+      },
+      {
+        "read": "push-org read (raw/live_2026-11-02/l4_push_orgs.json)",
+        "as_of": "2026-11-02",
+        "holds": [
+          "export"
+        ]
+      }
+    ],
+    "as_of_kind": "derived"
   },
   "org": "F26",
   "window": {

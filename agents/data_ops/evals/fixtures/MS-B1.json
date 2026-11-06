@@ -10,7 +10,28 @@
   "constructed": false,
   "fixture_run": "This is a frozen fixture, never a customer alert.",
   "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
-  "raw_source": "Raw source rows are kept privately, outside data_ops/ (raw/live_2026-11-05/r3_failed_pushes_302.json); this fixture holds the de-identified facts."
+  "raw_source": "Raw source rows are kept privately, outside data_ops/ (raw/live_2026-11-05/r3_failed_pushes_302.json); this fixture holds the de-identified facts.",
+  "derived": "Two reads: the 31 of 31 count and the stuck and waiting rows from the BC-DO-01-L5 counter read (2026-11-03, window to Nov 3); the orders that failed a try and later reached NetSuite from live read R3 (2026-11-05). Each fact carries its own read's date; the card speaks as of the later one.",
+  "reads": [
+   {
+    "read": "BC-DO-01-L5-counter (A1 v0.3 counter read)",
+    "as_of": "2026-11-03",
+    "holds": [
+     "orders",
+     "types_taken",
+     "stuck",
+     "waiting_no_failure"
+    ]
+   },
+   {
+    "read": "R3 (failed tries, raw/live_2026-11-05/r3_failed_pushes_302.json)",
+    "as_of": "2026-11-05",
+    "holds": [
+     "failed_then_exported"
+    ]
+   }
+  ],
+  "as_of_kind": "derived"
  },
  "org": {
   "code": "NetSuite",

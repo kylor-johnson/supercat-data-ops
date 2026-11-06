@@ -6,6 +6,7 @@ import checks
 import claim_check
 from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, day, day_range, internal_note,
                     parse_ts, plural, template, window_days)
+from facts import latest_read, read_as_of
 from typed import Book, CardFailed, join
 
 RULE_ID = "A1"
@@ -121,8 +122,10 @@ def evaluate_rows(fx: dict) -> Result:
     submitted = int(orders.get("submitted") or 0)
     exported = int(orders.get("exported") or 0)
     org = fx["org"]
-    as_of = _as_of(fx)
+    as_of = latest_read(fx, _as_of(fx))  # a derived fixture's card speaks as of its latest read (item 6)
     b = Book(as_of, str((fx.get("header") or {}).get("org") or "org"))
+    b.card_as_of = as_of
+    b.as_of = read_as_of(fx, "orders", as_of)  # each section's facts carry their own read's date
     W = dict(source="live_table", frm=win["from"][:10])
     b.put("window.from", first, raw=win["from"][:10], kind="org", metric="date", scope="window", source="live_table")
     b.put("window.to", last, raw=win["to"][:10], kind="org", metric="date", scope="window", source="live_table")
@@ -141,6 +144,7 @@ def evaluate_rows(fx: dict) -> Result:
     taken = set(fx.get("types_taken") or [])
     skip_nc = bool(org.get("skip_nonconfirmed"))
     rows, skipped = [], []
+    b.as_of = read_as_of(fx, "stuck", as_of)
     for r in fx.get("stuck") or []:
         typ = r.get("type")
         if (taken and typ not in taken) or (skip_nc and typ != "Confirmed"):
@@ -264,6 +268,7 @@ def evaluate_rows(fx: dict) -> Result:
         outcome, layout = NOTHING, "card2"
 
     notes = _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted)
+    b.as_of = b.card_as_of
     return _typed_result(b, parts, layout, outcome, audience, notes, submitted, base, rows)
 
 
@@ -328,6 +333,7 @@ def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted) ->
             lines.append((f"note_again{i}", _tries_line(b, r, f"ra{i}", "note_failed_again")))
         if waiting:
             items = []
+            b.as_of = read_as_of(fx, "waiting_no_failure", b.card_as_of)
             for i, w in enumerate(waiting):
                 b.put("li.number", w["number"], fid=f"nw{i}.number", kind="order", metric="code", scope="order",
                       source="live_table")
@@ -341,6 +347,7 @@ def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted) ->
             b.word("note.waiting", _and_said(items))
             lines.append(("note_waiting", F("note_waiting", ("code.a1",))))
     later = fx.get("failed_then_exported") or []
+    b.as_of = read_as_of(fx, "failed_then_exported", b.card_as_of)
     if later:  # read R3: orders that failed a try and reached the ERP on a later one, named for support (MS-B1)
         b.word("ft.erp", erp_name)
         b.put("ft.count", len(later), kind="order", metric="count", scope="failed_then_exported", **W)

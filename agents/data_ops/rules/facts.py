@@ -107,3 +107,19 @@ class Registry:
 
     def to_dict(self) -> dict:
         return {k: f.to_dict() for k, f in self._facts.items()}
+
+
+def read_as_of(fx: dict, key: str, default: str) -> str:
+    """The date of the read a fixture section came from (main track step 1: a fixture built from reads of different
+    dates says which read holds which section, header "reads"); the default when the fixture is one read. A fact
+    registered from that section carries this date, so one_as_of judges each fact by its own read."""
+    for r in (fx.get("header") or {}).get("reads") or []:
+        if key in (r.get("holds") or []):
+            return str(r["as_of"])
+    return default
+
+
+def latest_read(fx: dict, default: str) -> str:
+    """The latest read a fixture holds: a derived card speaks as of it, never as of an earlier one."""
+    reads = [str(r["as_of"]) for r in (fx.get("header") or {}).get("reads") or []]
+    return max(reads + [default], key=lambda x: as_dt(x)) if reads else default

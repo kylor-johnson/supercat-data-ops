@@ -2057,6 +2057,32 @@
     },
     "source": "live_table"
    }
+  ],
+  "two_reads": [
+   {
+    "id": "counted",
+    "value": 31,
+    "subject_kind": "order",
+    "subject_name": "F0",
+    "metric": "count",
+    "scope": "counted",
+    "period": {
+     "as_of": "2026-11-03"
+    },
+    "source": "live_table"
+   },
+   {
+    "id": "failed_first",
+    "value": 10,
+    "subject_kind": "order",
+    "subject_name": "F0",
+    "metric": "count",
+    "scope": "failed_first",
+    "period": {
+     "as_of": "2026-11-05"
+    },
+    "source": "live_table"
+   }
   ]
  },
  "cases": [
@@ -3814,6 +3840,68 @@
         },
         "cites": [
          "o1"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "two-reads-ok",
+   "facts": "two_reads",
+   "why": "A fixture built from two reads (MS-B1): each fact keeps its own read's date; a card as of the later read may quote both (item 6).",
+   "expect": {},
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-05",
+    "parts": [
+     {
+      "name": "note",
+      "claims": [
+       {
+        "text": "10 of the 31 orders failed on a try and reached the ERP on a later try.",
+        "about": {
+         "kind": "order"
+        },
+        "cites": [
+         "counted",
+         "failed_first"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "two-reads-early-trip",
+   "opposite": "two-reads-ok",
+   "facts": "two_reads",
+   "why": "The same sentence on a card as of the earlier read quotes a fact read two days later: dropped.",
+   "expect": {
+    "dropped": [
+     [
+      "note",
+      "one_as_of"
+     ]
+    ]
+   },
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-03",
+    "parts": [
+     {
+      "name": "note",
+      "claims": [
+       {
+        "text": "10 of the 31 orders failed on a try and reached the ERP on a later try.",
+        "about": {
+         "kind": "order"
+        },
+        "cites": [
+         "counted",
+         "failed_first"
         ]
        }
       ]
