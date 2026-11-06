@@ -30,6 +30,7 @@ run_record: one line per load and per order run, clean or not; a clean run write
 claim_rules:
 - status_words
 - banned_claims
+- quantifier_covers_set
 owns_cases:
 - DO-01-failure
 - DO-01-counterexample

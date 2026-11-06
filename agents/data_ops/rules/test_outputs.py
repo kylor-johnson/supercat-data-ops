@@ -119,6 +119,15 @@ def run() -> list[str]:
     expect("lint: the opposite, a client card with a question and no can't-see line, is not flagged",
            "b" not in h["client_no_question"])
 
+    from common import Result, quantifier_record
+
+    r = Result("X", "0", NOTHING, 3, 3, "Every order your reps sent reached your ERP.\nWhat we checked: 3 of 3.")
+    q = quantifier_record(r)
+    expect("run record: an untyped run lists its quantifier sentences and records the rule NOT CHECKED",
+           q["rule"].startswith("NOT CHECKED") and q["sentences"] == ["Every order your reps sent reached your ERP."])
+    r.answer = "2 orders reached your ERP.\nWhat we checked: 3 of 3."
+    expect("the opposite: no quantifier, nothing listed", quantifier_record(r)["sentences"] == [])
+
     import checks
     import claim_check
 

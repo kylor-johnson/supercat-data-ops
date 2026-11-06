@@ -274,9 +274,23 @@ def run_record(result: "Result", *, contract: str, org: str, inputs: dict, facts
         "run_record_line": result.record_line,  # LOCKED item 1: the line for this run, clean or not (finish())
         "note_banned_hits": check_banned(result.note, contract, audience="internal") if result.note else [],
         "gaps": gaps or [],
+        "quantifiers": quantifier_record(result),
         "action": None,
         "rubric": rubric_record(),
     }
+
+
+def quantifier_record(result: "Result") -> dict:
+    """The quantifier rule on this run (main track step 1): on a typed run it ran on the cards (rules/claim_check.py);
+    on an untyped run it can't run, so every quantifier sentence the run wrote is listed and the rule is NOT CHECKED,
+    never passed."""
+    import claim_check
+
+    if result.cards:
+        return {"rule": "run on the typed cards", "sentences": []}
+    text = "\n".join(x for x in (result.answer, result.note) if x)
+    said = [ln.lstrip("- ").strip() for ln in text.split("\n") if claim_check.quantifiers_in(ln.lstrip("- "))]
+    return {"rule": "NOT CHECKED (untyped output)", "sentences": said}
 
 
 _RUBRIC = json.loads((HERE / "rubric.json").read_text(encoding="utf-8"))

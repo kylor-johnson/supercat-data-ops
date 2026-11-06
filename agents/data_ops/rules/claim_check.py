@@ -18,6 +18,16 @@ parts plus the as-of it speaks for. Rules, in the order they run (the first fail
 | cause_requires_fact | cause_requires_fact.rb | a causal phrase with no cited cause fact (metric in facts.CAUSE_METRICS) whose words the sentence reuses (two significant words, Felix's overlap test) |
 | status_words | status_in_allowed_values.rb | a headline whose status tag is not in the fixed list, or a status word outside it ("fixed", "resolved", ...) |
 | banned_claims | (ours: banned_claims.json) | a banned term for the audience |
+| quantifier_covers_set | (ours: main track step 1) | "every", "all", "only" without a count and a total of the claim's own subject and scope, equal and above 0; "none", "never", "no <noun>" without a 0 count of that subject from a source that counts the whole set (import log, live table, audit log) |
+
+quantifier_covers_set trusts the claim's about.scope: a sentence about orders sent, tagged with scope 'received', gets
+past it. That is why the order headlines were reworded (plan/LOCKED.md items 17 and 19) rather than re-tagged. A
+claim that states a limit (NOT CHECKED, "can't see", "isn't in this check") claims nothing about the set and is not
+judged by it. It drops a part only on a check whose check.yml lists it in claim_rules (enforced); on any other typed
+card each sentence it can't back is kept and recorded (Outcome.quantifiers, "not covered: ..."), counted on the run,
+never passed: the checks that cite no count for their "every" and "none" yet (main track step 1's finding). On untyped
+cards it can't run: the outcome lists every quantifier sentence it saw
+(Outcome.quantifiers) and records the rule as NOT CHECKED, never as passed.
 
 A support note must carry its not-checked part (main track step 1; plan/LOCKED.md item 3): a note card lists
 `not_checked` in `needs`, and a needed part that is absent fails the card ("not_checked (absent)"), the same as a
@@ -45,7 +55,7 @@ _STATUS = json.loads((HERE / "templates.json").read_text(encoding="utf-8"))["sta
 STATUS_TAGS = tuple(f"[{v}]" for v in _STATUS.values())
 
 TYPED_RULES = ("fact_ids_resolve", "one_as_of", "subject_matches", "no_bare_numbers", "cause_requires_fact",
-               "status_words", "banned_claims")
+               "status_words", "banned_claims", "quantifier_covers_set")
 UNTYPED_RULES = ("status_words", "banned_claims")
 
 
@@ -79,6 +89,7 @@ class Outcome:
     dropped: list[dict]
     required_dropped: list[str]
     not_checked: list[str]
+    quantifiers: list[str] = field(default_factory=list)  # untyped: the quantifier sentences the rule couldn't judge
 
     @property
     def failed(self) -> bool:
@@ -86,7 +97,8 @@ class Outcome:
 
     def record(self) -> dict:
         return {"parts": len(self.kept) + len(self.dropped), "kept": len(self.kept), "dropped": self.dropped,
-                "required_dropped": self.required_dropped, "failed": self.failed, "not_checked": self.not_checked}
+                "required_dropped": self.required_dropped, "failed": self.failed, "not_checked": self.not_checked,
+                **({"quantifiers_not_checked": self.quantifiers} if self.quantifiers else {})}
 
 
 # ------------------------------------------------------------------------------------------------ helpers
@@ -273,13 +285,92 @@ def banned_claims(claim: Claim, reg: Registry, card: Card) -> str | None:
     return f"banned: {'; '.join(hits)}" if hits else None
 
 
+COUNTED = ("orders?|rows?|lines?|customers?|items?|products?|pictures?|loads?|files?|updates?|collections?|"
+           "feeds?|reps?")
+UNIVERSAL = re.compile(r"\b(every|all|only)\b", re.I)
+ZERO = re.compile(rf"\b(none|never)\b|\b(no)\s+(?:[a-z]+\s+)?(?={COUNTED}\b)", re.I)
+FREQUENCY = re.compile(r"\bevery\s+(?:\d[\d,]*|few)\s+(?:minutes?|hours?|days?|weekdays?|weeks?|months?|years?)\b",
+                       re.I)  # a schedule ("every 2 hours"); "every day this month" stays a claim over days
+STATES_A_LIMIT = re.compile(r"(?i:not checked)|\bcan(?:'|no)t see\b|isn't in this check|aren't in this check|^Serves:")
+WHOLE_SET = ("import_log", "live_table", "audit_log")
+INSTRUCTION_PARTS = ("self_serve", "steps", "ask", "we_do", "question")  # what to do, not a claim about a set
+_SKIP = {"other", "of", "the", "your", "these", "those", "its", "their", "this", "that", "one", "single", "but"}
+
+
+def quantifiers_in(text: str) -> list[tuple[str, str]]:
+    """The quantifiers a sentence uses as a claim about a set, each with the noun it governs ('' when none follows).
+    A stated limit, and a frequency ("every 2 hours", "every day"), are not claims about a set."""
+    if STATES_A_LIMIT.search(text):
+        return []
+    body = FREQUENCY.sub(" ", re.sub(r"^\[[^\]]*\]\s*", "", text.strip()))
+    out = []
+    for m in list(UNIVERSAL.finditer(body)) + list(ZERO.finditer(body)):
+        if m.group(0).lower() == "only" and re.search(r"\b(?:the|an?|its|their|your)\s+$", body[:m.start()], re.I):
+            continue  # "the only count": an adjective, not a claim over a set
+        word = (m.group(1) or m.group(2) or m.group(0)).lower() if m.lastindex else m.group(0).lower()
+        ahead = [w.lower() for w in re.findall(r"[A-Za-z][A-Za-z']*|\d[\d,]*", body[m.end():])[:8]
+                 if w.lower() not in _SKIP and not w[0].isdigit()]
+        noun = next((w for w in ahead[:3] if w in UNIT_WORDS), ahead[0] if ahead else "")
+        out.append((word, noun))
+    return out
+
+
+def _subject(noun: str, about: dict) -> tuple[set, bool]:
+    """The subject kinds or metrics a quantified noun counts (UNIT_WORDS); the claim's about.kind when the noun
+    names none. The bool says whether the claim's scope applies (only when the noun is the claim's own subject)."""
+    kinds = UNIT_WORDS.get(noun)
+    if not kinds:
+        return {about.get("kind")}, True
+    return set(kinds), about.get("kind") in kinds
+
+
+def quantifier_covers_set(claim: Claim, reg: Registry, card: Card) -> str | None:
+    found = quantifiers_in(claim.text)
+    if not found:
+        return None
+    about = claim.about or {}
+    nums = [reg[c] for c in claim.cites if reg[c] and reg[c].numeric]
+    for word, noun in found:
+        kinds, own_scope = _subject(noun, about)
+        scope = about.get("scope") if own_scope else None
+        own = [f for f in nums if (f.subject_kind in kinds or f.metric in kinds) and (scope is None or f.scope == scope)]
+        what = f"{noun or about.get('kind')} {scope or ''}".strip()
+        if word in ("every", "all", "only"):
+            totals = [f for f in own if f.metric == "total"]
+            counts = [f for f in own if f.metric != "total"]
+            if not any(t.value > 0 and any(c.value == t.value for c in counts) for t in totals):
+                have = ", ".join(f"{f.id}={f.value} ({f.metric}, {f.scope})" for f in own) or "no count of that subject"
+                return f"'{word}' needs N of N {what}, above 0; cites {have}"
+        elif not any(f.value == 0 and f.metric != "total" and f.source in WHOLE_SET for f in own):
+            return f"'{word}' needs a 0 count of {what} from a source that counts the whole set"
+    return None
+
+
 RULES = {"fact_ids_resolve": fact_ids_resolve, "one_as_of": one_as_of, "subject_matches": subject_matches,
          "no_bare_numbers": no_bare_numbers, "cause_requires_fact": cause_requires_fact,
-         "status_words": status_words, "banned_claims": banned_claims}
+         "status_words": status_words, "banned_claims": banned_claims,
+         "quantifier_covers_set": quantifier_covers_set}
 
 
-def first_failure(claim: Claim, reg: Registry, card: Card, names: tuple[str, ...], headline: bool) -> tuple | None:
+_ENFORCED: dict = {}
+
+
+def quantifier_enforced(check_id: str) -> bool:
+    """True when the card's check.yml lists quantifier_covers_set in claim_rules (rules/checks.py)."""
+    if check_id not in _ENFORCED:
+        import checks
+
+        folder = checks.check_of(check_id) or check_id
+        path = checks.CHECKS / folder / "check.yml"
+        _ENFORCED[check_id] = path.is_file() and "quantifier_covers_set" in (checks.load(path).get("claim_rules") or [])
+    return _ENFORCED[check_id]
+
+
+def first_failure(claim: Claim, reg: Registry, card: Card, names: tuple[str, ...], headline: bool,
+                  part: str = "") -> tuple | None:
     for name in names:
+        if name == "quantifier_covers_set" and (part in INSTRUCTION_PARTS or not quantifier_enforced(card.check)):
+            continue
         rule = RULES[name]
         detail = rule(claim, reg, card, headline=headline) if name == "status_words" else rule(claim, reg, card)
         if detail:
@@ -298,7 +389,7 @@ def check(card: Card, reg: Registry | None = None, rules: tuple[str, ...] | None
     for i, part in enumerate(card.parts):
         fail = None
         for j, claim in enumerate(part.claims):
-            hit = first_failure(claim, reg, card, names, headline=(i == 0 and j == 0))
+            hit = first_failure(claim, reg, card, names, headline=(i == 0 and j == 0), part=part.name)
             if hit:
                 fail = {"part": part.name, "claim": claim.text, "rule": hit[0], "detail": hit[1]}
                 break
@@ -311,7 +402,14 @@ def check(card: Card, reg: Registry | None = None, rules: tuple[str, ...] | None
     present = {p.name for p in card.parts}
     req += [f"{n} (absent)" for n in card.needs if n not in present]
     not_checked = [] if card.typed else [r for r in TYPED_RULES if r not in names]
-    return Outcome(kept, dropped, req, not_checked)
+    if "quantifier_covers_set" not in names:  # untyped: the rule can't run; every quantifier sentence is listed
+        quants = [c.text for p in card.parts for c in p.claims if p.name not in INSTRUCTION_PARTS and quantifiers_in(c.text)]
+    elif not quantifier_enforced(card.check):  # typed, not enforced: kept, recorded as not covered, never passed
+        quants = [f"not covered: {c.text} ({d})" for p in card.parts if p.name not in INSTRUCTION_PARTS
+                  for c in p.claims for d in [quantifier_covers_set(c, reg, card)] if d]
+    else:
+        quants = []
+    return Outcome(kept, dropped, req, not_checked, quants)
 
 
 _SAYS = re.compile(r"NOT CHECKED|\bcan't see\b")

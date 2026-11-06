@@ -207,6 +207,11 @@ def claim_check_all(manifest: dict, outputs: dict) -> int:
     for r in rows:
         for d in r["dropped"]:
             print(f"  dropped {r['case']} {r['output']}.{d['part']} by {d['rule']}: {d['detail']}")
+    q_typed = sum(len(r.get("quantifiers_not_checked", [])) for r in rows if r["typed"])
+    q_untyped = sum(len(r.get("quantifiers_not_checked", [])) for r in rows if not r["typed"])
+    print(f"QUANTIFIERS: {q_typed} sentences on typed cards not covered by a count of their set (kept and recorded: "
+          f"their checks don't enforce the rule yet); {q_untyped} on untyped cards, rule NOT CHECKED (listed in "
+          f"evals/rules_run/claim_check.json)")
     return failed
 
 
