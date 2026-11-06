@@ -89,7 +89,7 @@ def run() -> list[str]:
 
 
 def every_load(fx: dict) -> list[str]:
-    """Fix queue row 2: decode, mask, reader skips, one line per load (plan/tasks/EVERY_LOAD.md)."""
+    """Fix queue row 2: decode, mask, reader skips, one line per load (plan/history/tasks/EVERY_LOAD.md)."""
     bad = []
     fatal = next(r for r in fx["rows"] if r["fatal"])
     lines = L.decode_block(fatal["block_text"])

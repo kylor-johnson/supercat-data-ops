@@ -13,7 +13,7 @@ charter bar 4 to met in code, pinned the guard and its tests in the release reco
 
 **Latest (2026-11-05, late): re-grounding first.** Kylor caught the drift (cards for successful runs; "can't see" lines
 on client cards; every session narrowing to the health-monitor checks). Step 3 is paused; the next session is a fresh
-orchestrator running `plan/tasks/REGROUND.md`. The rows 6+5 note is paused (worker at Stop 1, nothing built).
+orchestrator running `plan/history/tasks/REGROUND.md`. The rows 6+5 note is paused (worker at Stop 1, nothing built).
 
 **Later (fifth orchestrator, MacBook):** task note for rows 6 and 5 together, row 9 folded in:
 `plan/tasks/NOT_CHECKED.md`, branch `do/not-checked`, scored against the board's five. Kylor's four decisions of
@@ -39,7 +39,7 @@ merged at `f870048`.** `main` had an earlier merge of the pre-review head (`6986
 Mac's checkouts and the reviewer didn't make it; `f870048` puts the two review fixes on top, so `main` is the stamped
 version. Rule: nothing merges before the stamp. After the merge the orchestrator moved row 2 to Done, added F51's
 refused-customer case to Skill 1, marked the ledger-line backlog row built, and corrected F21's load times in Skill 3.
-Next: fix queue row 12 (one org per read, in code), task note `plan/tasks/ONE_ORG_PER_READ.md`. Known limits: the per-load item count runs only
+Next: fix queue row 12 (one org per read, in code), task note `plan/history/tasks/ONE_ORG_PER_READ.md`. Known limits: the per-load item count runs only
 for a pattern in every load of a feed; `rules/test_ledger.py` runs through `test_foundation.py` (alone it needs the
 rules folder on the path, so `python3 -I` can't import it). Worker's record of the build: Review (FIX FIRST): `942e51f` (ledger: `in_every_load` only when a
 pattern is in every load of a read of more than one load; tests for 1 of 3 and a one-load read) and `47b4ada` (a
@@ -62,7 +62,7 @@ The common miss: the agent never says what it can't see (the required not-checke
 merge: rule output 68/68 with 26 soft assertions recorded as misses (0 now caught, 6 cases with no rule); golden set
 219/219, and 219/219 under `--strict`; claim check 0 of 754 parts dropped; path gate PASS; name scan clean. Live reads:
 4 queries (F21 inventory, F54 twice, F22 failed pushes), within Kylor's yes. After the merge the orchestrator pinned
-the baseline in the release record (C2), moved PATH's NOW marker to step 3 and wrote `plan/tasks/EVERY_LOAD.md` (fix
+the baseline in the release record (C2), moved PATH's NOW marker to step 3 and wrote `plan/history/tasks/EVERY_LOAD.md` (fix
 queue row 2, branch `do/every-load`). Still open from the worker: the factory runner skips an assertion on a field the
 candidate lacks, so a miss reads as ok (worked around in `run_rules.py` for the new cases); Kylor, 2026-11-05: never touch
 the company repos; the workaround stays here and nothing goes to agent-factory.
@@ -76,7 +76,7 @@ org per read 8; schedule, banned agent name, off switch 7), the roadmap, the com
 table. Reviewed twice: the first reviewer found counts above what the skills' rows support (fixed `dc76cf5`). On the
 merge: rule output 49/49, golden set 194/194, claim check 0 of 622 parts dropped, path gate PASS. The orchestrator then
 moved PATH's NOW marker to step 2, applied the Felix parts-map edits, re-ordered `plan/FIX_QUEUE.md` under the backlog
-and wrote `plan/tasks/MEASURE.md`. **Next: path step 2, measure** (branch `do/measure`). The importer-docs entry below
+and wrote `plan/history/tasks/MEASURE.md`. **Next: path step 2, measure** (branch `do/measure`). The importer-docs entry below
 is history.
 
 **Importer-docs fix (history, 2026-11-04):**
@@ -124,7 +124,7 @@ pass on the merge (rule output 49/49, golden set 194/194, claim check 0 of 622 p
 
 The 2026-11-03 record below is history.
 
-**Start the next session with `plan/NEXT_SESSION_PROMPT.md`.** The plan is `plan/DATA_HEALTH_POV.md`: this agent is
+**Start the next session with `plan/history/NEXT_SESSION_PROMPT.md`.** The plan is `plan/DATA_HEALTH_POV.md`: this agent is
 the Data Health Monitor.
 
 **Next (2026-11-04): the audit, no new check.** The foundation was stamped and merged at `91eba8b` (golden set
@@ -316,9 +316,9 @@ questions parked in `evals/QUESTIONS_for_Brent.md` (do not re-ask).
 
 
 - **Main session: the Mac mini** (from 2026-10-29; the MacBook session is closed). It holds
-  `~/scratch/dataops/private/`. Any other machine runs `plan/NEXT_SESSION_PROMPT.md` in PULL mode and never
+  `~/scratch/dataops/private/`. Any other machine runs `plan/history/NEXT_SESSION_PROMPT.md` in PULL mode and never
   holds client data. **Always `git pull --rebase` before starting.**
-- **Done 2026-10-29:** Step 2 and Tasks A1, B and C of `plan/NEXT_SESSION_PROMPT.md`.
+- **Done 2026-10-29:** Step 2 and Tasks A1, B and C of `plan/history/NEXT_SESSION_PROMPT.md`.
   - A1, importer facts from code: `evals/incidents/FILE_LANDING_F14.md` (Code check, supercat_server `66c0651`).
     A `.failed` file still loads its non-fatal lines; taxonomy, inventory and products all replace.
   - B, decision 1 tested: `evals/incidents/F14_DECISION1_TEST.md`. DO-14 pair proposed on active orgs F15/F16,

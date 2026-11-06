@@ -1,6 +1,6 @@
 # Data ops skills
 
-Written 2026-11-04 (path step 1, task note `plan/tasks/SKILLS_DOC.md`). The skill list (eleven skills) was approved by
+Written 2026-11-04 (path step 1, task note `plan/history/tasks/SKILLS_DOC.md`). The skill list (eleven skills) was approved by
 Kylor at Stop 1, with six corrections that are applied here. Orgs are pseudonyms (key private). Staff are named by role.
 A line with no source is a design call of this doc and says Inferred.
 

@@ -1,4 +1,4 @@
-"""Fixtures for the measure step (PATH.md step 2; plan/tasks/MEASURE.md): the board's five cases and the missing
+"""Fixtures for the measure step (PATH.md step 2; plan/history/tasks/MEASURE.md): the board's five cases and the missing
 cases of the five today skills. Each fixture is in the input shape of the rule that runs on it today, so the baseline
 scores that rule's real output. A case whose skill has no rule yet gets a facts-only fixture.
 
@@ -38,7 +38,7 @@ def header(case: str, part: str, org: str, expected: str, *, source: str, as_of:
            constructed: bool = False, **extra) -> dict:
     h = {"case": case, "part": part, "org": org, "expected": expected, "as_of": as_of, "window": window,
          "source": source, "constructed": constructed, "fixture_run": RUN,
-         "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md"}
+         "measure": "PATH.md step 2 (plan/history/tasks/MEASURE.md); scored in evals/BASELINE_v3.md"}
     h.update(extra)
     return h
 

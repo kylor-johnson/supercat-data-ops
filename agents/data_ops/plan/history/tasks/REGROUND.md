@@ -1,3 +1,5 @@
+> **Done (re-grounding Part A, the audit; private page `reports/reground_2026-11-06.html`). History, not orders: replaced by `plan/LOCKED.md` and `plan/tasks/REGROUND_FIX.md`.**
+
 # Task note: re-ground the whole agent on its charter, then re-plan (orchestrator, before any other work)
 
 Written 2026-11-05 (late) by the fifth orchestrator, on Kylor's call, after he caught the drift below. **This runs

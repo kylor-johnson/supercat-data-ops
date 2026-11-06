@@ -1,3 +1,5 @@
+> **Done (PATH step 1, `d7fe9c3`). History, not orders: its output is `plan/SKILLS.md`.**
+
 # Task note: the data ops skills doc (PATH.md step 1)
 
 Written 2026-11-04 by the orchestrator, after two rounds of Kylor's corrections. It may run alongside the

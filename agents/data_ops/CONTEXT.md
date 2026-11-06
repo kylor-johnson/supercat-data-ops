@@ -11,7 +11,7 @@ beside them.
 
 | File | What it is |
 |---|---|
-| `plan/NEXT_SESSION_PROMPT.md` | How a session starts, the stop points, the guardrails, how it ends |
+| `plan/history/NEXT_SESSION_PROMPT.md` | How a session starts, the stop points, the guardrails, how it ends |
 | `plan/SESSION_HANDOFF.md` ("Current state" section only) | What is built, what is waiting, open decisions. The log below it is history |
 | `plan/DATA_HEALTH_POV.md` | **The plan**: what the agent is (the Data Health Monitor), the order of work, Kylor's open decisions |
 | `plan/ORCHESTRATOR_PROMPT.md` | How the orchestrator runs the sessions (task notes, stop reviews, Kylor's goal); replaces `plan/history/ORCHESTRATOR_HANDOFF.md` |

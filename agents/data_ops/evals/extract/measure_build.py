@@ -1,4 +1,4 @@
-"""Golden cases for the measure step (PATH.md step 2; plan/tasks/MEASURE.md): the board's five cases (B1 to B7, F22
+"""Golden cases for the measure step (PATH.md step 2; plan/history/tasks/MEASURE.md): the board's five cases (B1 to B7, F22
 split three ways) and the missing cases of the five today skills (S1a to S5c). Fixtures: measure_fixtures.py.
 
 Each case holds the right answer (the hand answer), and its assertions check it. A case names the rule that runs on it

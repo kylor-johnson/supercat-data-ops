@@ -9,7 +9,7 @@ A case may name the rule that runs on it ("rule_pair", the RULES key); without t
 before. "rule_pair": null means no rule runs today: the case is a recorded miss and stays out of the subset.
 An assertion today's rule misses is soft (threshold 1, with a "baseline" tag): the runner scores it as a recorded miss
 that does not block. Every soft assertion is listed after the run, as still missed or as now caught; a now-caught one
-goes back to gate in the commit that fixed it (plan/tasks/MEASURE.md; evals/BASELINE_v3.md).
+goes back to gate in the commit that fixed it (plan/history/tasks/MEASURE.md; evals/BASELINE_v3.md).
 
     python3 -I agents/data_ops/rules/run_rules.py            # from the repo root
     DATAOPS_FACTORY=~/scratch/dataops/agent-factory           # runner checkout (default)
@@ -110,9 +110,21 @@ def main() -> int:
         print(proc.stderr.strip(), file=sys.stderr)
     report_baseline(runner, subset_path, cand_dir, cases, no_rule)
     claims_failed = claim_check_all(manifest, outputs)
-    code = proc.returncode or (1 if claims_failed else 0)
+    lint_failed = charter_lint_all(manifest)
+    code = proc.returncode or (1 if claims_failed or lint_failed else 0)
     print(f"exit {code}")
     return code
+
+
+def charter_lint_all(manifest: dict) -> int:
+    """The charter lint over the golden set's right answers (plan/LOCKED.md item 8). Soft until its hits reach zero,
+    then a gate (charter_lint.GATE)."""
+    sys.path.insert(0, str(DATA_OPS / "evals"))
+    import charter_lint
+
+    hits = charter_lint.lint(manifest)
+    print(charter_lint.report(hits))
+    return 1 if charter_lint.GATE and charter_lint.gate_hits(hits) else 0
 
 
 def blank_missing_fields(cand: dict, case: dict) -> None:

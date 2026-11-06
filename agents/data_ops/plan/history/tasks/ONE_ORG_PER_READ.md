@@ -1,3 +1,5 @@
+> **Done (fix queue row 12, merged `a06be8e`). History, not orders: replaced by `PATH.md` section 3.**
+
 # Task note: one org per read, in code (PATH.md step 3, fix queue row 12)
 
 Written 2026-11-05 by the orchestrator, after every load accounted for merged (`f870048`). Start steps, stops,

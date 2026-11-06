@@ -1,3 +1,5 @@
+> **Done (PATH step 2, `d7e7f6d`). History, not orders: re-scored in `evals/BASELINE_v4.md`; replaced by `PATH.md` section 3.**
+
 # Task note: measure today's agent (PATH.md step 2)
 
 Written 2026-11-04 by the orchestrator, after the skills doc merged (`d7fe9c3`). Start steps, stops, guardrails and

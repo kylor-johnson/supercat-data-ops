@@ -1,3 +1,5 @@
+> **Moved to history 2026-11-06 (re-grounding fix). History, not orders: it framed the agent as the Data Health Monitor and the client cards as the product, which the charter does not. Replaced by `READ_FIRST.md`, `CHARTER.md`, `PATH.md` and `plan/ORCHESTRATOR_PROMPT.md`.**
+
 # Next session: take over the data ops agent as the Data Health Monitor
 
 Written 2026-11-03 at the end of a long session that drifted. Read this whole file before doing anything. It replaces

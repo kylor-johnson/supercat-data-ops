@@ -1,6 +1,6 @@
 # Baseline v3: today's agent on the board's five cases and the today skills' missing cases
 
-Measured 2026-11-05 on `do/measure` (PATH.md step 2; task note `plan/tasks/MEASURE.md`). Golden set `data-ops-v0.28`
+Measured 2026-11-05 on `do/measure` (PATH.md step 2; task note `plan/history/tasks/MEASURE.md`). Golden set `data-ops-v0.28`
 (history copy of v0.27: `history/golden_set.v0.27.json`). No rule logic changed: every line below is the rule as it
 stands on main `c4d53a2`. Codes only; the key is private.
 

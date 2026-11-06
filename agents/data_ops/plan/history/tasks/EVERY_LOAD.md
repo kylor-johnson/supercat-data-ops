@@ -1,3 +1,5 @@
+> **Done (fix queue row 2, merged `f870048`). History, not orders: replaced by `plan/tasks/REGROUND_FIX.md` and `PATH.md` section 3.**
+
 # Task note: every load accounted for (PATH.md step 3, fix queue row 2)
 
 Written 2026-11-05 by the orchestrator, after the measure step merged (`d7e7f6d`). Start steps, stops, guardrails and

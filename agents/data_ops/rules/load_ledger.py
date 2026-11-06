@@ -20,7 +20,7 @@ the LIMIT is hit, the read is partial: `Ledger.limit_hit` is set and a gap is re
 for what fell outside. The SQL avoids the shapes the MCP validator rejects (CONTEXT.md, Traps): concat() and chr(10),
 no '||', no '%', no regexp, no LATERAL.
 
-Every load accounted for (fix queue row 2, 2026-11-05; plan/tasks/EVERY_LOAD.md): the block text, when a check asks
+Every load accounted for (fix queue row 2, 2026-11-05; plan/history/tasks/EVERY_LOAD.md): the block text, when a check asks
 for it, is decoded in Python (decode_block), each message masked to its shape (mask, from the onboarding agents) and
 classed as a reader skip or not (is_reader_skip), and per_load() gives one line per load. The SQL is unchanged: the
 MCP validator rejects regexp, so all of this runs over the text with_text=True already fetches.

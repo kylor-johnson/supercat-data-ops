@@ -9,7 +9,7 @@ expected pattern once; approved patterns are counted, never flagged again.
 
 Lane: internal_ops until D6 (who sends the files) is answered; then also customer_product.
 
-v0.2 (fix queue row 2, every load accounted for; plan/tasks/EVERY_LOAD.md, 2026-11-05):
+v0.2 (fix queue row 2, every load accounted for; plan/history/tasks/EVERY_LOAD.md, 2026-11-05):
 - one line per load, every feed, in the support note (load_ledger.per_load): clean, warnings that skip nothing, rows
   refused, refused whole (A2's tier; A2 keeps its own alert), each pattern recurring or new;
 - a pattern in every load of a feed is counted per load (items each load names), not as the total of its lines: the

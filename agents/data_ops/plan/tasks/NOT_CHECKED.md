@@ -1,11 +1,11 @@
 # Task note: say what we can't see, and orders "landed correctly: NOT CHECKED" (PATH.md step 3, fix queue rows 6 and 5, with row 9 folded in)
 
 > **PAUSED 2026-11-05: do not build from this note.** It was written against tests that contradict the charter (cards
-> for successful runs; "can't see" lines on the client card instead of the support note). `plan/tasks/REGROUND.md`
+> for successful runs; "can't see" lines on the client card instead of the support note). `plan/history/tasks/REGROUND.md`
 > re-plans it. Its worker stopped at Stop 1; nothing was built or pushed.
 
 Written 2026-11-05 by the orchestrator (fifth), after one org per read merged (`a06be8e`). Start steps, stops,
-guardrails and standing rules are the ones in `plan/NEXT_SESSION_PROMPT.md`; use them, except that your task is this
+guardrails and standing rules are the ones in `plan/history/NEXT_SESSION_PROMPT.md`; use them, except that your task is this
 file, not that file's "The task". Branch `do/not-checked`, in a worktree:
 `git worktree add -b do/not-checked ../supercat-data-ops-not-checked main`.
 
@@ -15,6 +15,11 @@ file, not that file's "The task". Branch `do/not-checked`, in a worktree:
 - Harness gap: "A required not-checked part; 'All good' retired; a quantifier rule" (blocks 5) and "Agent name and Operations promises in the client banned list" (blocks 7), `plan/SKILLS.md` section 5, the third row of the build order.
 - Wedge: 08 order integrity first; through the claim check, 01 product ingestion, 05 change propagation and 06 catalog QA (the truth layer's "review loop": an answer never claims more than its facts).
 - Board case or account: the board's five, all seven lines: F22's failed pushes (MS-B1), landed correctly (MS-B2), payment token (MS-B3); F30's order that never reached us (MS-B4); F26's order stored after a resend (MS-B5); F28's cleared cart (MS-B6); F33's account status (MS-B7).
+
+**Who reads it** (`plan/LOCKED.md` item 8; this note is paused and rewritten by the re-grounding fix)
+| Output | Reader | Charter line |
+|---|---|---|
+| Nothing until rewritten | sessions | "Every check answers to this page" |
 
 ## 1. Why
 
@@ -120,7 +125,7 @@ worse. Fill this table at Stop 1 (your forecast) and Stop 2 (the result):
   orchestrator's files. For this row you change them, each in its own commit with its tests; the orchestrator reviews
   those commits line by line (as with the ledger in row 2 and the guard in row 12).
 - Don't edit the release record's SPEC (regenerate the record, don't edit it), `PATH.md`, `plan/FIX_QUEUE.md`,
-  `plan/SKILLS.md`, `plan/FELIX_PARTS_MAP.md`, `plan/NEXT_SESSION_PROMPT.md`, `CHARTER.md`, `rules/read_guard.py`
+  `plan/SKILLS.md`, `plan/FELIX_PARTS_MAP.md`, `plan/history/NEXT_SESSION_PROMPT.md`, `CHARTER.md`, `rules/read_guard.py`
   or this file. Propose changes in your report.
 
 ## 6. Out of bounds

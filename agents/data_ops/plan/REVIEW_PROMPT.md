@@ -13,7 +13,7 @@ verdict and paste your reply back to the worker.
 
 1. `git pull --rebase`.
 2. `agents/data_ops/CONTEXT.md`: sources, which documents are current, which source wins on a conflict.
-3. `plan/DATA_HEALTH_POV.md` (the plan and its order of work), `plan/NEXT_SESSION_PROMPT.md` (the stops and the
+3. `plan/DATA_HEALTH_POV.md` (the plan and its order of work), `plan/history/NEXT_SESSION_PROMPT.md` (the stops and the
    guardrails), and the "Current state" section of `plan/SESSION_HANDOFF.md`.
 4. The worker's commits since the last stamp (`git log`, `git show --stat`, then the rule, fixtures, cases and result
    record they touched), and the private page it names under `~/scratch/dataops/private/reports/`.

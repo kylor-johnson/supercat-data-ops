@@ -15,7 +15,7 @@ You are the **orchestrator** for SuperCat's data ops agent: repo `~/repos/superc
 ## 0. Start here (2026-11-04, evening)
 
 **NEWEST (2026-11-05, late, fifth orchestrator handing off on Kylor's call): your first and only task is
-`plan/tasks/REGROUND.md`, the re-grounding audit.** Kylor caught the work narrowing again: the rows 6+5 plan kept
+`plan/history/tasks/REGROUND.md`, the re-grounding audit.** Kylor caught the work narrowing again: the rows 6+5 plan kept
 client cards for successful runs and put "can't see" lines on the client card. Step 3 is paused (banner at the top
 of `PATH.md`); the rows 6+5 note is paused; its worker stopped at Stop 1 with nothing built or pushed. Read the
 2026-11-05 private addendum's last section ("Fifth orchestrator, re-grounding") for his words. Everything below this
@@ -58,7 +58,7 @@ strategy, the board and Felix's skills method all dropped.
 - After the merge the orchestrator: moved PATH's NOW marker to step 2 and added "a merge is not a release"; applied
   the accepted Felix parts-map edits (model parts and writes move from Skip to Not yet); re-ordered
   `plan/FIX_QUEUE.md` under the backlog; wrote the step 2 task note.
-- **NOW: path step 2, measure.** Task note `plan/tasks/MEASURE.md`, branch `do/measure`, worktree
+- **NOW: path step 2, measure.** Task note `plan/history/tasks/MEASURE.md`, branch `do/measure`, worktree
   `../supercat-data-ops-measure`. **Stop 1 approved 2026-11-05 by the third orchestrator** (page
   `~/scratch/dataops/private/reports/measure_2026-11-04.html`): 25 new cases (the board's five split into 7, plus 18
   today-skill cases) and 4 existing; a baseline miss is a `"severity": "soft"` assertion tagged
@@ -67,7 +67,7 @@ strategy, the board and Felix's skills method all dropped.
   soft misses print). Approval conditions are in the private addendum `ORCHESTRATOR_ADDENDUM_2026-11-04c.md`.
 
 **Update 2026-11-05 (fourth orchestrator):** measure Stop 2 reviewed, stamped by a fresh reviewer, merged `d7e7f6d`.
-PATH step 2 done; **NOW: step 3, fix queue row 2**, task note `plan/tasks/EVERY_LOAD.md` (`do/every-load`). Your next
+PATH step 2 done; **NOW: step 3, fix queue row 2**, task note `plan/history/tasks/EVERY_LOAD.md` (`do/every-load`). Your next
 task: review that worker's Stop 1 (the line-per-load shape, its ledger change, how each target baseline line turns
 ok). Kylor's yes on the measure reads is recorded in addendum 04c. Kylor, 2026-11-05: **never touch the company repos**
 (agent-factory, supercat_server): `git fetch`/`git show` only; never propose a change there, not even for his yes. The
@@ -76,10 +76,10 @@ factory runner's skip-on-absent-field gap stays worked around in `run_rules.py`.
 **Update 2026-11-05, later (fourth orchestrator):** every load (row 2) stamped after one FIX FIRST round ("in every
 load" claimed for a pattern in 1 of 3 loads; MS-S1a still led with 833 warnings) and merged `f870048`. Lesson: read the
 answers the cases now produce, not only the numbers. An early merge of the pre-review head (`6986b36`) reached `main`
-before the stamp, from no checkout on this Mac; superseded. Row 12's task note is written (`plan/tasks/ONE_ORG_PER_READ.md`); **your next task: review its Stop 1.** The measure and
+before the stamp, from no checkout on this Mac; superseded. Row 12's task note is written (`plan/history/tasks/ONE_ORG_PER_READ.md`); **your next task: review its Stop 1.** The measure and
 every-load worktrees are removed (Kylor, 2026-11-05: nothing running).
 
-**History, the measure Stop 2 review (done):** against `plan/tasks/MEASURE.md`, `PATH.md` and the Stop 1
+**History, the measure Stop 2 review (done):** against `plan/history/tasks/MEASURE.md`, `PATH.md` and the Stop 1
 conditions:
 - every case from the Stop 1 page is built, or written as a spec only for next- and later-stage skills;
 - only the assertion today's rule misses is soft, each with its baseline tag; hand answers pass `--strict`; no
@@ -213,14 +213,14 @@ people) are private in `~/scratch/dataops/review/felix/`.
 ## 4. Where things stand, and your first task
 
 **Now (2026-11-04, later):** the audit was stamped and merged (`e712d49`). Its fixes are queued in `plan/FIX_QUEUE.md`.
-Row 1, the importer-docs fix, has its task note in `plan/NEXT_SESSION_PROMPT.md` (branch `do/importer-docs`). Your
+Row 1, the importer-docs fix, has its task note in `plan/history/NEXT_SESSION_PROMPT.md` (branch `do/importer-docs`). Your
 job: review its stops, then write the next row's task note. The text below is how the audit went; keep its
 "carry forward" lessons.
 
 **Done 2026-11-04:** the foundation (harness) session. Stamped by a fresh reviewer and merged to `main` at `91eba8b`.
 
 **Running now: the audit**, branch `do/audit`, worktree `~/repos/supercat-data-ops-audit` (head `f67c33d`). Task note:
-`plan/NEXT_SESSION_PROMPT.md` on that branch. It has two parts:
+`plan/history/NEXT_SESSION_PROMPT.md` on that branch. It has two parts:
 - **Part A, the charter (Stop 1):** a redraft on the private page `~/scratch/dataops/private/reports/charter_draft_2026-11-04.html`.
   - **Round 1** drifted into who-pays. Kylor parked it, and the session redrafted in CONTEXT.md's order of authority.
   - **Round 2** narrowed the results to "nothing lost quietly" and had a permanent "doesn't build integrations" line.
@@ -360,7 +360,7 @@ biggest fix is moving the nine older checks onto typed facts (only the customers
 2. Read `PATH.md` (already loaded), this file from section 0, the four private addenda
    (`~/scratch/dataops/private/ORCHESTRATOR_ADDENDUM_2026-11-04.md`, `..._2026-11-04b.md`, `..._2026-11-04c.md`,
    `..._2026-11-05.md`),
-   `CHARTER.md`, `plan/SKILLS.md`, `plan/tasks/MEASURE.md`, `plan/FIX_QUEUE.md`, the measure Stop 1 page
+   `CHARTER.md`, `plan/SKILLS.md`, `plan/history/tasks/MEASURE.md`, `plan/FIX_QUEUE.md`, the measure Stop 1 page
    (`~/scratch/dataops/private/reports/measure_2026-11-04.html`) and the handoff's "Current state". Run
    `plan/check_path.py`.
 3. Reply to Kylor in a few lines: what's running, and that you're ready for the measure step's Stop 2. Plain words,
