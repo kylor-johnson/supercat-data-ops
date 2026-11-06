@@ -894,13 +894,13 @@ Built once in the harness; every skill inherits them.
 | Rule | What the harness needs | Exists today |
 |---|---|---|
 | **N of M** on every result | A required "What we checked" part, N and M as facts | Partly: card3's required `checked` part; typed only for the customers check |
-| **NOT CHECKED, never a pass** | A required not-checked part in every support note and on the run record, never on a client card (`plan/LOCKED.md` item 3; edited 2026-11-06, the re-grounding fix); "All good" removed, not renamed | Partly: `status_words` and the banned "pass" group in `rules/banned_claims.json`; the not-checked line lives in the optional note (fix queue row 6) |
+| **NOT CHECKED, never a pass** | A required not-checked part in every support note and on the run record, never on a client card (`plan/LOCKED.md` item 3; edited 2026-11-06, the re-grounding fix); "All good" removed, not renamed | Yes (main track step 1, `78da933`): every check's `not_checked` block, required in every support note and run-record line; the claim check fails a note without it; the charter lint gates it |
 | **Intent judged before calling anything a problem** | The intent record (who, when, source; refused if any is missing), read by every skill | No (fix queue row 4) |
-| **One org per read** | Each read bound to one org by the harness; a read without the binding refuses to run | No: habit only (fix queue row 12; charter bar 4) |
+| **One org per read** | Each read bound to one org by the harness; a read without the binding refuses to run | Yes for every read in the repo (`rules/read_guard.py`, `a06be8e`); the MCP hand path by command plus habit |
 | **Every number a fact with its date** | Typed facts with `as_of`; a card never quotes a fact newer than its own as-of | Yes for the customers check (`rules/facts.py`, `one_as_of` in `rules/claim_check.py`); nine checks untyped |
 | **No cause without a log line or code** | A cause fact the sentence reuses | Yes: `cause_requires_fact`; the banned "cause" group |
 | **Client card vs support note** | The note never reaches the card; banned groups per audience | Yes: `common.internal_note()`; groups marked `client` or `internal` |
-| **No agent name or Operations promise** | Both in the client banned-claims list | No: neither is in `rules/banned_claims.json`; met today only because no template uses them (`POSITION.md` section 5) |
+| **No agent name or Operations promise** | Both in the client banned-claims list | Yes (main track step 1, `78da933`): the client group "agent name and Operations promises" in `rules/banned_claims.json`, with three tests |
 | Fleet view: many orgs at once is one internal alert | A cross-org pass after the per-org runs | No (charter step 3) |
 
 ---

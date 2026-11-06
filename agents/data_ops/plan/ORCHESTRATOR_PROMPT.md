@@ -94,6 +94,10 @@ Answer each from the repo, not from a summary. Any "no" is a FIX FIRST, said to 
 
 ## 5. Where things stand
 
+- 2026-11-06 (seventh orchestrator): main track step 1 merged (`78da933`, review round 2). Mac check expects rule output
+  68/68 with 27 soft misses, golden set 219/219 plain and --strict. NOW: the second track (Skill 10); its task note
+  `plan/tasks/MAP_EXPORT.md` is the next thing to write. LOCKED items 19 to 22 added (edit classes G, H, I).
+
 - 2026-11-06: the re-grounding fix is merged (`8568e5a`, stamped in review round 2). The Mac check expects rule output
   68/68 with 40 soft misses, golden set 219/219 twice, charter lint 0 hits as a gate. Next: the main track's worker on
   `plan/tasks/NOT_CHECKED.md`.

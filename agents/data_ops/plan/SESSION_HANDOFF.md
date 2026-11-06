@@ -3,7 +3,23 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-06)
+## Current state (2026-11-06, after main track step 1 merged)
+
+**Main track step 1 is merged** (`78da933`, stamped in review round 2; reviews in `plan/reviews/`). Every support note and
+run-record line carries its check's not-checked lines (21 notes without one went to 0; the lint gates it); the
+every/only/none rule blocks on the order-push check, and 75 sentences on other typed checks are recorded, never passed;
+Tempaper's (F22) failed tries are named for support on typed facts; the agent's name and Operations promises are banned on
+client cards; the order headlines, count lines and tails say "orders that reached SuperCat" (LOCKED 17, 19, 21); two ids
+renamed (order email = BC-DO-12, same order twice = BC-DO-10). Edit classes F to I added (LOCKED 17 to 22). One live
+read: nobody is set to receive F22's NetSuite error emails today (telling anyone is Kylor's open call).
+
+**Suites on `main`:** rule output 68/68, 27 soft misses, 0 caught, 6 no rule; golden set 219/219 plain and --strict;
+claim check 138 outputs, 879 parts, 0 dropped; charter lint 0 hits; guard (21 reads), foundation, outputs, path gate PASS.
+
+**Next:** the second track, Skill 10 (task note `plan/tasks/MAP_EXPORT.md`, to be written by the orchestrator); then main
+track step 2, the intent record.
+
+## Earlier state (2026-11-06, after the re-grounding fix)
 
 **The re-grounding fix is merged** (`8568e5a`, stamped by a fresh reviewer in round 2; task note `plan/tasks/REGROUND_FIX.md`,
 built to `plan/LOCKED.md`). What it did:

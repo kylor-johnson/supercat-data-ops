@@ -19,12 +19,12 @@ What we can't see goes in the support note and the run record, never on a client
 Result 2 of the charter ("the client hears before their reps notice") is measured on paper today: was the agent's
 finding dated before the first ticket about the same thing? We can answer that without sending anything.
 
-## The two NOWs
+## Now and next
 
-- **Main track (NOW):** support notes and run records for Skills 1 to 5: the required not-checked lines, the
-  quantifier rule, F22's failed tries named for support, the banned names. Task note `plan/tasks/NOT_CHECKED.md`.
-- **Second track (next, not NOW):** Skill 10 (map a client's export, adopting the onboarding mapper read-only), then
-  Skill 6. It starts only after the main track's first step merges, one worker at a time (`plan/LOCKED.md` item 11).
+- **Second track (NOW):** Skill 10 (map a client's export, adopting the onboarding mapper read-only, no ERP access),
+  then Skill 6. Task note `plan/tasks/MAP_EXPORT.md` (to be written). One worker at a time (`plan/LOCKED.md` item 11).
+- **Main track (next):** step 2, the intent record (Skills 1 and 2). Step 1 (support notes and run records for
+  Skills 1 to 5) merged on 2026-11-06 (`78da933`).
 
 ## Bounds
 
