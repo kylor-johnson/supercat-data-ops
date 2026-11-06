@@ -91,3 +91,10 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
 18. **The real-name slip in history stays.** One client name reached two commits on 2026-11-05 (`1fa5fe4`, removed in
     `abbc24c`). The repo is private with one collaborator, and porting copies the folder, never the history
     (`PORTING.md`). No rewrite or force-push; the name scan runs over every orchestrator commit too, not only workers'.
+
+## Added 2026-11-06 (Kylor's yes, at the step 1 worker's Stop 1)
+
+19. **The order checks' "What we checked" count lines are reworded to what we counted**, the same way as item 17:
+    "N of N orders your reps sent …" becomes "N of N orders that reached SuperCat from your reps …", only where the
+    count is of orders that reached SuperCat. Where "sent" comes from the iPad's own record, it stays. One for one in
+    every case and test that carries it, logged as edit class **G**. (Kylor chose "Yes, reword them" on 2026-11-06.)
