@@ -297,19 +297,25 @@
   "case": "RV1-counterexample",
   "check": "RV1",
   "output": "card",
-  "typed": false,
+  "typed": true,
   "parts": 1,
   "kept": 1,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
+ },
+ {
+  "case": "RV1-counterexample",
+  "check": "RV1",
+  "output": "note",
+  "typed": true,
+  "parts": 86,
+  "kept": 86,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
  },
  {
   "case": "DO-14-failure",
@@ -1216,8 +1222,26 @@
   "check": "BC-DO-08",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 17,
+  "kept": 17,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact"
+  ]
+ },
+ {
+  "case": "BC-DO-08-normal",
+  "check": "BC-DO-08",
+  "output": "note",
+  "typed": false,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1473,19 +1497,25 @@
   "case": "BC-DO-11-clean",
   "check": "BC-DO-11",
   "output": "card",
-  "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "typed": true,
+  "parts": 3,
+  "kept": 3,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
+ },
+ {
+  "case": "BC-DO-11-clean",
+  "check": "BC-DO-11",
+  "output": "note",
+  "typed": true,
+  "parts": 7,
+  "kept": 7,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
  },
  {
   "case": "MS-B1-failed-pushes",
@@ -1839,19 +1869,25 @@
   "case": "MS-S2d-header-only-file",
   "check": "MS-S2d",
   "output": "card",
-  "typed": false,
-  "parts": 4,
-  "kept": 4,
+  "typed": true,
+  "parts": 3,
+  "kept": 3,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
+ },
+ {
+  "case": "MS-S2d-header-only-file",
+  "check": "MS-S2d",
+  "output": "note",
+  "typed": true,
+  "parts": 7,
+  "kept": 7,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
  },
  {
   "case": "MS-S3a-irregular-image-feed",

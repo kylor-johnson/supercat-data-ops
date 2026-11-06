@@ -327,6 +327,9 @@ _DROP_LINES = ("Nothing to do here.", "Details:")
 _EXPLAINS = re.compile(r"Earlier,|took turns until|marked as intended|already reviewed|left out of this check|"
                        r"are left out|a day late|not counted|sent twice|turned away whole|in your ticket|NOT CHECKED|"
                        r"[Ww]e can't see|last ran on|no regular rhythm")
+# A clean run's note also counts as something to explain when it carries what wasn't checked or a ticket (LOCKED item
+# 3: what we didn't check goes in the support note and the run record; review of the fix, 2026-11-06).
+_NOTE_EXPLAINS = re.compile(r"(?i)not checked|\bnot read\b|we can't see|HelpScout #|\bticket\b|#\d{4,}")
 _PER_LOAD = re.compile(r"^- (?:One line per load|[A-Z][a-z]{2} \d{1,2} \d{1,2}:\d{2} )")
 
 
@@ -367,8 +370,8 @@ def record_line(key: str, outcome: str, answer: str, evaluated: int = 0, in_scop
     return "\n".join([re.sub(r" {2,}", " ", line).replace(".. ", ". ").replace(";.", "."), *loads])
 
 
-def explains(answer: str) -> bool:
-    return bool(_EXPLAINS.search(answer))
+def explains(answer: str, note: str = "") -> bool:
+    return bool(_EXPLAINS.search(answer) or (note and _NOTE_EXPLAINS.search(note)))
 
 
 def strip_clean(answer: str) -> str:
@@ -386,7 +389,7 @@ def charter_output(key: str, outcome: str, answer: str, audience: str | None, no
                    in_scope: int = 0) -> dict:
     """What the charter lets this run write: {audience, answer, note, record_line}. Used on rule output (finish) and
     on the golden set's hand answers (evals/extract/reground_build.py), so both follow one rule."""
-    explained = outcome == NOTHING and explains(answer)
+    explained = outcome == NOTHING and explains(answer, note)
     line = record_line(key, outcome, answer, evaluated, in_scope, note, explained)
     if outcome == NOTHING and not explained:  # LOCKED item 2: a clean run is its run-record line and nothing else
         return {"audience": "run_record", "answer": line, "note": "", "record_line": line}

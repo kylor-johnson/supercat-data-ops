@@ -45,10 +45,11 @@ would write.
 
 So of the 6 catches, 2 are on fixtures we constructed.
 
-## Soft-miss count: 22 before, 38 now, and why that is not worse
+## Soft-miss count: 22 before, 40 now, and why that is not worse
 
-`run_rules.py` printed 22 soft misses on v0.29 and prints 38 on v0.30, over the **same 13 cases**; no case that
-passed got worse and no gate failed. The 16 new soft lines are the same misses seen from the charter's side:
+`run_rules.py` printed 22 soft misses on v0.29 and prints 40 on v0.30. 38 of them are over the **same 13 cases**; no
+case that passed got worse and no gate failed. The 16 new soft lines on those cases are the same misses seen from
+the charter's side:
 
 - 11 reader lines: where the right answer is a support note (B1 to B5, S3a, S3d) or a client card (S2d, S5a) or a
   run-record line (S3b, S3c), today's rule writes a different output, because it misses the content that would make
@@ -57,6 +58,12 @@ passed got worse and no gate failed. The 16 new soft lines are the same misses s
   right answer is a finding (or clean).
 - 3 old "no [All good] tag" lines became "the run-record line must not say clean" (S2d, S3d, S5a). The tag no longer
   exists, so the old line would have passed on any output; that would have been a catch nobody made.
+
+The other 2 are on two clean runs, the load-warnings check's clean run (RV1-counterexample) and the drifting
+inventory file (MS-S2c). There today's rule writes a support note with not-checked lines, which makes its output a
+support note, while the right answer, written before the charter, has no note and so is a run-record line. The rule
+is closer to the charter here (`plan/LOCKED.md` item 3). Adding those lines to the right answers isn't one of the
+five edit classes, so they stay soft. The next task adds the required not-checked part and settles both.
 
 The next task (`plan/tasks/NOT_CHECKED.md`) is scored against these lines.
 

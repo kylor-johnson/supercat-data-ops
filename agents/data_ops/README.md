@@ -22,7 +22,7 @@ Start with `READ_FIRST.md`. Where we are on the path: `PATH.md` section 3.
 ## Suite numbers (2026-11-06, branch `do/reground`)
 
 - Golden set v0.30: PASS 219/219, and 219/219 under `--strict` (85 right answers, 134 wrong answers that must trip).
-- Rule output: PASS 68/68; 38 soft assertions recorded as today's misses over 13 cases; 6 cases with no rule yet.
-- Claim check: 120 outputs over 85 cases, 0 parts dropped. Charter lint: 0 hits (a gate). Read guard, foundation and
+- Rule output: PASS 68/68; 40 soft assertions recorded as today's misses over 15 cases; 6 cases with no rule yet.
+- Claim check: 124 outputs over 85 cases, 0 parts dropped. Charter lint: 0 hits (a gate). Read guard, foundation and
   output tests, path gate: PASS.
 - Every result is fixture evidence. No skill is validated on real output or accepted yet (`evals/BASELINE_v4.md`).

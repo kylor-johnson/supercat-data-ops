@@ -40,6 +40,12 @@ def run() -> list[str]:
            and "Nothing to do here" not in o["record_line"] and "What we checked: 31 of 31" in o["record_line"])
     o = charter_output("BC-DO-01-L5", NOTHING, CLEAN, "client", "For SuperCat support:\n- mechanism")
     expect("a clean run drops a note that explains nothing", o["audience"] == "run_record" and not o["note"])
+    o = charter_output("BC-DO-08", NOTHING, CLEAN, "support", "For SuperCat support:\n- Not checked: which collections "
+                       "each file carries.")
+    expect("a clean run whose note says what wasn't checked keeps that note (review of the fix)",
+           o["audience"] == "support" and "Not checked" in o["note"])
+    o = charter_output("BC-DO-11", NOTHING, CLEAN, "support", "For SuperCat support:\n- Serves: HelpScout #15344.")
+    expect("a clean run whose note names a ticket keeps that note", o["audience"] == "support" and o["note"])
     o = charter_output("BC-DO-11", NOTHING, RECOVERED, "support", "For SuperCat support:\n- trail")
     expect("an earlier problem now recovered keeps a support note, without the tag",
            o["audience"] == "support" and o["answer"].startswith("Every customer") and o["note"]

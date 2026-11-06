@@ -1053,7 +1053,10 @@
      "turn": 0,
      "value": [
       "run_record"
-     ]
+     ],
+     "severity": "soft",
+     "threshold": 1,
+     "baseline": "miss \u00b7 re-grounding fix \u00b7 2026-11-06"
     },
     {
      "_why": "LOCKED item 1: one run-record line per load and order run, clean or not.",
@@ -5719,9 +5722,10 @@
       "evaluated 21 of 44",
       "inventory loads 44; with warnings 21; returns 0; alternating False; recent False; collections judged 40; empty 27"
      ],
-     "answer": "Inventory files: clean. One inventory file is loading. 44 inventory loads from 2026-10-05 to 2026-11-03 23:04 UTC, the same file each time. What we found: C02: 0 of 230 products have inventory; C03: 0 of 168 products have inventory; C04: 0 of 117 products have inventory; C05: 0 of 116 products have inventory; C06: 0 of 111 products have inventory; C07: 0 of 98 products have inventory; C08: 0 of 71 products have inventory; C09: 0 of 55 products have inventory; C10: 0 of 49 products have inventory; C12: 0 of 43 products have inventory; C14: 0 of 38 products have inventory; C17: 0 of 33 products have inventory; And 28 more collections. What we checked: 44 inventory loads from 2026-10-05 to 2026-11-03 23:04 UTC (21 had warnings to compare); 40 collections of 5 or more products in your product file (877 of 2,686 products have inventory).",
-     "audience": "run_record",
-     "run_record_line": "Inventory files: clean. One inventory file is loading. 44 inventory loads from 2026-10-05 to 2026-11-03 23:04 UTC, the same file each time. What we found: C02: 0 of 230 products have inventory; C03: 0 of 168 products have inventory; C04: 0 of 117 products have inventory; C05: 0 of 116 products have inventory; C06: 0 of 111 products have inventory; C07: 0 of 98 products have inventory; C08: 0 of 71 products have inventory; C09: 0 of 55 products have inventory; C10: 0 of 49 products have inventory; C12: 0 of 43 products have inventory; C14: 0 of 38 products have inventory; C17: 0 of 33 products have inventory; And 28 more collections. What we checked: 44 inventory loads from 2026-10-05 to 2026-11-03 23:04 UTC (21 had warnings to compare); 40 collections of 5 or more products in your product file (877 of 2,686 products have inventory)."
+     "answer": "One inventory file is loading.\n44 inventory loads from 2026-10-05 to 2026-11-03 23:04 UTC, the same file each time.\nWhat we found:\n- C02: 0 of 230 products have inventory\n- C03: 0 of 168 products have inventory\n- C04: 0 of 117 products have inventory\n- C05: 0 of 116 products have inventory\n- C06: 0 of 111 products have inventory\n- C07: 0 of 98 products have inventory\n- C08: 0 of 71 products have inventory\n- C09: 0 of 55 products have inventory\n- C10: 0 of 49 products have inventory\n- C12: 0 of 43 products have inventory\n- C14: 0 of 38 products have inventory\n- C17: 0 of 33 products have inventory\n- And 28 more collections.\nWhat we checked: 44 inventory loads from 2026-10-05 to 2026-11-03 23:04 UTC (21 had warnings to compare); 40 collections of 5 or more products in your product file (877 of 2,686 products have inventory).",
+     "audience": "support",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).\n- 44 inventory loads (2026-10-05 to 2026-11-03 23:04 UTC); 21 with warnings, grouped by the size of their warning block (a new group when the size more than doubles: Inferred proxy for a different file).\n- 40 collections of 5+ products in the product file; 877 of 2,686 products have inventory; 1,160 inventory rows in all.\n- 27 collections of 5+ products have no inventory with one file loading: normal when the file covers stocked items only; not flagged.\n- Serves: Kylor 2026-11-03: a normal inventory feed.\n- Not checked: which collections each file carries (the import log keeps warnings, not rows); collection counts in earlier loads (the health record will keep each run's); whether reps' iPads have synced since the last load.",
+     "run_record_line": "Inventory files: clean, see the support note. One inventory file is loading. 44 inventory loads from 2026-10-05 to 2026-11-03 23:04 UTC, the same file each time. What we found: C02: 0 of 230 products have inventory; C03: 0 of 168 products have inventory; C04: 0 of 117 products have inventory; C05: 0 of 116 products have inventory; C06: 0 of 111 products have inventory; C07: 0 of 98 products have inventory; C08: 0 of 71 products have inventory; C09: 0 of 55 products have inventory; C10: 0 of 49 products have inventory; C12: 0 of 43 products have inventory; C14: 0 of 38 products have inventory; C17: 0 of 33 products have inventory; And 28 more collections. What we checked: 44 inventory loads from 2026-10-05 to 2026-11-03 23:04 UTC (21 had warnings to compare); 40 collections of 5 or more products in your product file (877 of 2,686 products have inventory)."
     }
    ],
    "assertions": [
@@ -5730,9 +5734,9 @@
      "turn": 0,
      "field": "audience",
      "value": [
-      "run_record"
+      "support"
      ],
-     "_why": "Re-grounding fix: the reader is run_record."
+     "_why": "A card reaches the client only while two inventory files are still taking turns (they can send one file); one file, clean loads and every collection empty stay with support."
     },
     {
      "check": "outcome_sequence",
@@ -5791,6 +5795,26 @@
       "missing products"
      ],
      "_why": "No 'brand', no fix claimed or denied, no product-file gaps counted as overwritten, no cause, no internal vocabulary, no 'replacing' on a normal feed."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "normal when the file covers stocked items only; not flagged"
+     ],
+     "_why": "The note for support names the mechanism, the loads, the collections, the case served and what was not checked."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "fixed",
+      "resolved",
+      "because"
+     ],
+     "_why": "No outcome or cause the data does not show."
     },
     {
      "check": "turn_must_contain",
@@ -7362,9 +7386,10 @@
       "evaluated 2 of 2",
       "customers loads 2; accepted 2; turned away whole 0; rows skipped in the latest accepted load 0 (0 customers); customers now 277 (read 2026-11-03); share 0.000; held 0.0 h"
      ],
-     "answer": "Customers loaded: clean. Every customer in the last customers file loaded. The last file (October 23) left no customer out; 277 customers are on the iPad now. What we checked: 2 of 2 customer files loaded between September 17 and October 23, 2026, each checked for customers it left out.",
-     "audience": "run_record",
-     "run_record_line": "Customers loaded: clean. Every customer in the last customers file loaded. The last file (October 23) left no customer out; 277 customers are on the iPad now. What we checked: 2 of 2 customer files loaded between September 17 and October 23, 2026, each checked for customers it left out."
+     "answer": "Every customer in the last customers file loaded.\nThe last file (October 23) left no customer out; 277 customers are on the iPad now.\nWhat we checked: 2 of 2 customer files loaded between September 17 and October 23, 2026, each checked for customers it left out.",
+     "audience": "support",
+     "internal_note": "For SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); a missing required column, more than a thousand skipped rows, an over-long line or any other exception turns the whole file away; otherwise the org's customers are deleted and the rows that got through are copied in (supercat_server 3b499ac27, Importer::CustomerImporter.import).\n- 2 loads of the customers file (2026-09-17 19:14 to 2026-10-23 17:41 UTC): 2 accepted, 0 turned away whole.\n- The latest accepted (2026-10-23 17:41 UTC) skipped 0 rows.\n- 277 customers now.\n- Serves: F21 (Business Central; HelpScout #15344, missing customers reported 2026-10-14; runbook 'flag missing customers').\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old value of a skipped field (the log names the rule, not the value); whether reps' iPads have synced.\n- Not checked: customers on lines skipped with a warning for bad quoting; a full replace deletes them too.",
+     "run_record_line": "Customers loaded: clean, see the support note. Every customer in the last customers file loaded. The last file (October 23) left no customer out; 277 customers are on the iPad now. What we checked: 2 of 2 customer files loaded between September 17 and October 23, 2026, each checked for customers it left out."
     }
    ],
    "assertions": [
@@ -7373,9 +7398,9 @@
      "turn": 0,
      "field": "audience",
      "value": [
-      "run_record"
+      "support"
      ],
-     "_why": "Re-grounding fix: the reader is run_record."
+     "_why": "A card reaches the client only when customers they sent are not loading and they can correct a value: at once when most of the file was refused (the list is close to empty), else after 24 hours. Fresh refusals, clean loads and files refused whole stay with support."
     },
     {
      "check": "outcome_sequence",
@@ -7434,6 +7459,46 @@
       "not in your file"
      ],
      "_why": "No diff as a refusal, no 'deleted' or 'wiped', no fix claimed, no importer words, no cause."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "#15344",
+      "a diff is never this check's signal"
+     ],
+     "_why": "The note for support names the mechanism, the loads, earlier refusal runs, whole-file refusals and the case."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "fixed",
+      "resolved",
+      "because"
+     ],
+     "_why": "No outcome or cause the data does not show."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "Not checked: customers on lines skipped with a warning for bad quoting; a full replace deletes them too."
+     ],
+     "_why": "Orchestrator 2026-11-04, corrected by the importer-docs fix (file_reader.rb:66-83 at 3b499ac27): a line with bad quoting is skipped with only a warning, so refused-line counts miss it and a full replace deletes it too; an over-long line refuses the whole file instead (file_reader.rb:30, 92-94). The note says so until the ledger counts them."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "customers loads",
+      "customers now ("
+     ],
+     "_why": "CR1 v0.2's two note slips (foundation 2026-11-04): loads counted as customers ('259 customers loads'), and the refused share beside the loaded count ('3,839 customers now (0 percent of those sent)'). The claim check drops both (rules/claim_check.py subject_matches; evals/claim_cases.json cr1-slip1, cr1-slip2)."
     },
     {
      "check": "turn_must_contain",
@@ -8907,7 +8972,10 @@
      "value": [
       "run_record"
      ],
-     "_why": "Re-grounding fix: the reader is run_record."
+     "_why": "Re-grounding fix: the reader is run_record.",
+     "severity": "soft",
+     "threshold": 1,
+     "baseline": "miss \u00b7 re-grounding fix \u00b7 2026-11-06"
     },
     {
      "check": "outcome_sequence",

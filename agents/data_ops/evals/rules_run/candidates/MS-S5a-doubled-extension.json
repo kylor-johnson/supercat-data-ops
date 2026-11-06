@@ -9,9 +9,10 @@
     "evaluated 3353 of 3353",
     "active 3353; main picture showing 3352; near 0; refused 0; never uploaded 1; no picture named 0; require photos False"
    ],
-   "answer": "Pictures an import failed: clean. Every picture you uploaded is attached to its product. No picture name was refused by an import, and no uploaded picture is a little off from the name a product asks for. What we checked: 3,353 of 3,353 active products, each checked for whether its main picture shows (3,352 do).",
-   "audience": "run_record",
-   "run_record_line": "Pictures an import failed: clean. Every picture you uploaded is attached to its product. No picture name was refused by an import, and no uploaded picture is a little off from the name a product asks for. What we checked: 3,353 of 3,353 active products, each checked for whether its main picture shows (3,352 do)."
+   "answer": "Every picture you uploaded is attached to its product.\nNo picture name was refused by an import, and no uploaded picture is a little off from the name a product asks for.\nWhat we checked: 3,353 of 3,353 active products, each checked for whether its main picture shows (3,352 do).",
+   "audience": "support",
+   "internal_note": "For SuperCat support (not shown to the client):\n- By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 1 (1 sold; main-name endings: _front 1); no picture named 0.\n- Require Photos is off (organizations.product_synch_requires_photo): when on, a product without a main picture is not sent to the iPad.\n- Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.\n- Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.\n- Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures.",
+   "run_record_line": "Pictures an import failed: clean, see the support note. Every picture you uploaded is attached to its product. No picture name was refused by an import, and no uploaded picture is a little off from the name a product asks for. What we checked: 3,353 of 3,353 active products, each checked for whether its main picture shows (3,352 do)."
   }
  ]
 }

@@ -133,14 +133,9 @@ def main() -> int:
         cid = c["id"]
         k = key_of(c)
         had = t.get("audience")
-        if c["expect"] == "trip" and t["outcome"] != NOTHING:
-            # a wrong answer that raises or declines keeps its text; only a missing reader is set (class C)
-            if had is None:
-                o = charter_output(k, t["outcome"], t["answer"], None, t.get("internal_note", ""))
-                t["audience"] = o["audience"]
-                note(cid, "C", "(no reader)", o["audience"])
-            t["run_record_line"] = charter_output(k, t["outcome"], t["answer"], t.get("audience"),
-                                                  t.get("internal_note", ""))["record_line"]
+        if c["expect"] == "trip":
+            # a wrong answer keeps its text, its note and its reader; only a missing reader is set (class C), after
+            # the right answers, from its partner on the same fixture (review of the fix, 2026-11-06)
             continue
         o = charter_output(k, t["outcome"], t["answer"], had, t.get("internal_note", ""))
         if (cid == "MS-B1-failed-pushes" and o["audience"] == "run_record"):
@@ -166,10 +161,45 @@ def main() -> int:
         if c["expect"] == "pass":
             note(cid, "A", "(no run-record line)", o["record_line"].split("\n")[0][:110])
 
+    pass_reader = {}
+    for c in g["cases"]:
+        if c["expect"] == "pass":
+            pass_reader.setdefault(c.get("fixture"), c["turns"][0]["audience"])
+    for c in g["cases"]:
+        t = c["turns"][0]
+        if c["expect"] == "trip" and t.get("audience") is None:
+            reader = pass_reader.get(c.get("fixture")) or charter_output(
+                key_of(c), t["outcome"], t["answer"], None, t.get("internal_note", ""))["audience"]
+            t["audience"] = reader
+            note(c["id"], "C", "(no reader)", f"reader {reader} (its partner's)")
+
     # ---- 2. assertions, pass cases first; each trip gets the same rewrite as its partner on the same fixture
     by_fixture: dict[str, list] = {}
     for c in g["cases"]:
         by_fixture.setdefault(c.get("fixture"), []).append(c)
+
+    def show(a: dict) -> str:
+        sev = " (soft)" if a.get("severity") == "soft" else ""
+        return f"{a['check']} {a.get('field', '')} {json.dumps(a.get('value'), ensure_ascii=False)}{sev}".replace("  ", " ")
+
+    def log_assertions(cid, before, after, why=""):
+        """Every removed and every added check, one row each, with its full value (LOCKED item 9: before and
+        after for every edit)."""
+        gone = [a for a in before if a not in after]
+        new = [a for a in after if a not in before]
+        tag = f"A/C{(' ' + why) if why else ''}"
+        for a in gone:
+            match = next((b for b in new if b.get("check") == a.get("check") and b.get("field") == a.get("field")), None)
+            if match is None:  # a check moved to another field keeps its baseline tag: pair it, don't call it removed
+                match = next((b for b in new if b.get("check") == a.get("check") and a.get("baseline")
+                              and b.get("baseline") == a.get("baseline")), None)
+            if match is not None:
+                new.remove(match)
+                note(cid, tag, f"check: {show(a)}", f"check: {show(match)}")
+            else:
+                note(cid, tag, f"check: {show(a)}", "removed")
+        for b in new:
+            note(cid, tag, "(none)", f"check added: {show(b)}")
 
     def rewrite(c: dict, partner_new: dict, rule) -> list:
         """The case's assertions under its new reader. partner_new is the right answer's new turn."""
@@ -223,6 +253,8 @@ def main() -> int:
             if not agrees_aud:
                 b.update({"severity": "soft", "threshold": 1, "baseline": BASELINE})
             out.append(b)
+        if c["expect"] == "trip":
+            return out  # wrong answers carry no run-record line, so a check on it would be skipped (dead)
         line = {"_why": "LOCKED item 1: one run-record line per load and order run, clean or not.", "check":
                 "turn_must_contain", "field": "run_record_line", "turn": 0,
                 "value": [f"{record_title(key_of(c))}: {STATUS[t['outcome']]}", "What we checked: "]}
@@ -238,7 +270,7 @@ def main() -> int:
         before = c["assertions"]
         c["assertions"] = rewrite(c, new_turn[c["id"]], rules.get(c["id"]))
         if c["assertions"] != before:
-            note(c["id"], "A/C", f"{len(before)} assertions", f"{len(c['assertions'])} assertions (see the diff)")
+            log_assertions(c["id"], before, c["assertions"])
 
     for c in g["cases"]:
         if c["expect"] != "trip":
@@ -260,7 +292,7 @@ def main() -> int:
         before = c["assertions"]
         c["assertions"] = new_shared + [x for x in own]
         if c["assertions"] != before:
-            note(c["id"], "A", f"shares {len(shared)} with {p['id']}", "rewritten with its partner")
+            log_assertions(c["id"], before, c["assertions"], f"with its partner {p['id']}")
 
     g["release_id"] = "data-ops-v0.30"
     g["contract"] = "agents/data_ops/CHARTER.md"  # the old product contract moved to plan/history (metadata only)
@@ -280,7 +312,7 @@ def main() -> int:
 def write_log(log: list) -> None:
     from collections import Counter
 
-    counts = Counter(x[1] for x in log)
+    counts = Counter(x[1].split()[0] for x in log)
     lines = ["# Golden-set edits of the re-grounding fix (v0.29 to v0.30)", "",
              "Every edit, with its class from `plan/LOCKED.md` item 9 (A clean run to run-record line; B can't-see "
              "lines to the support note; C reader set; D \"in your account\" reworded; E question added or "

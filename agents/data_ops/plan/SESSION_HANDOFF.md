@@ -21,8 +21,8 @@ built to `plan/LOCKED.md`). What it did:
 and sets the Mac check's expected numbers. Then the main track's next worker: `plan/tasks/NOT_CHECKED.md` (not
 started).
 
-**Suites on `do/reground`:** rule output PASS 68/68 with 38 soft misses over 13 cases, 0 now caught, 6 cases with no
-rule; golden set 219/219 and 219/219 under `--strict`; claim check 120 outputs, 0 dropped; charter lint 0 hits; read
+**Suites on `do/reground`:** rule output PASS 68/68 with 40 soft misses over 15 cases, 0 now caught, 6 cases with no
+rule; golden set 219/219 and 219/219 under `--strict`; claim check 124 outputs, 0 dropped; charter lint 0 hits; read
 guard, foundation and output tests, path gate PASS.
 
 **Kylor's open decisions (tracked; never asked):** ERP read access; when the engineering drafts go; who verifies

@@ -72,7 +72,7 @@ lines stay scored as missed.
 
 ## 3. Scoring
 
-Scored against `evals/BASELINE_v4.md` (38 soft misses over 13 cases). A fix counts only when its scored line turns ok
+Scored against `evals/BASELINE_v4.md` (40 soft misses over 15 cases, including the two clean runs where the rule already writes not-checked lines the right answer lacks). A fix counts only when its scored line turns ok
 and goes back to gate in the same commit, and no other line gets worse. Kept apart, as the baseline does:
 - **Caught:** MS-B1's failed tries, named for support, is the one real catch this task can add.
 - **Says what it can't see:** MS-B2, B3, B4, B6's cart line and B5's on-the-iPad line. These are never counted as
