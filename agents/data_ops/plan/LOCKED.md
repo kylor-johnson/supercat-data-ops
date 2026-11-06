@@ -98,3 +98,11 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     "N of N orders your reps sent …" becomes "N of N orders that reached SuperCat from your reps …", only where the
     count is of orders that reached SuperCat. Where "sent" comes from the iPad's own record, it stays. One for one in
     every case and test that carries it, logged as edit class **G**. (Kylor chose "Yes, reword them" on 2026-11-06.)
+20. **Adding a check's declared not-checked lines where a support note or run-record line had none** is an approved
+    edit class, **H** (the worker's "B add"). Each added line must be one of that check's declared `not_checked`
+    lines, only in support notes and run-record lines, never on a client card; every wrong answer must still trip.
+    (Kylor chose "Yes, approve them" on 2026-11-06, at the step 1 worker's Stop 2, for the 74 additions.)
+21. **Item 19 extends to the "Everything else is fine: N of M orders your reps sent …" tails** on the order cards:
+    reworded to "orders that reached SuperCat from your reps" only where the count is of orders that reached
+    SuperCat; where "sent" comes from the iPad's own record, it stays. Logged as class **G**. (Kylor chose "Yes,
+    reword them" on 2026-11-06.)
