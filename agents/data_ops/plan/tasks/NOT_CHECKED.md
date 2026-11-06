@@ -40,7 +40,11 @@ it is one harness rule built once (Felix: rules every answer follows live in the
    and on the run-record line, **never on a client card** (`plan/LOCKED.md` item 3). Wording: the Stop 1 page's section
    1, every line as a support line (its "client lines" column is dropped as a destination; the words stay).
    The claim check fails a support note whose not-checked part is absent. The charter lint's tally
-   `note_without_not_checked` reaches 0 and becomes a gate kind.
+   `note_without_not_checked` reaches 0 and becomes a gate kind. Watch one thing the re-grounding review raised:
+   `rules/common.py` `explains()` keeps a clean run's support note when the note names a ticket, a reason wider than
+   `plan/LOCKED.md` item 2's list. Once every note has a not-checked part, every clean run with a note would stay a
+   support note: say at Stop 1 how a clean run's not-checked lines reach the run-record line instead, so a clean run
+   stays a run-record line (LOCKED item 1).
 2. **The quantifier rule** (`quantifier_covers_set`, the Stop 1 page's section 3, with its eight examples as tests):
    "every", "all", "only" need N of N over the claim's own subject and scope, above 0; "none", "never", "no" need a
    0 count from a source that counts the whole set. On untyped outputs it can't run: the run record lists every

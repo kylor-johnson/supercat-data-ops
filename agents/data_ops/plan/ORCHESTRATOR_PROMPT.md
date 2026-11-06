@@ -69,10 +69,9 @@ record it ends with (`plan/EVIDENCE_TEMPLATE.md`), and its bounds. Every stop re
 
 ## 5. Where things stand
 
-- 2026-11-06: the re-grounding fix (`plan/tasks/REGROUND_FIX.md`) is built on `do/reground`, pushed, not merged; it
-  waits for a fresh reviewer's stamp. After the stamp: merge, remove the worktree, set the Mac check's expected numbers
-  (rule output 68/68 with 40 soft misses, golden set 219/219 twice, charter lint 0 hits as a gate), and give Kylor the
-  paste for the main track's next worker (`plan/tasks/NOT_CHECKED.md`).
+- 2026-11-06: the re-grounding fix is merged (`8568e5a`, stamped in review round 2). The Mac check expects rule output
+  68/68 with 40 soft misses, golden set 219/219 twice, charter lint 0 hits as a gate. Next: the main track's worker on
+  `plan/tasks/NOT_CHECKED.md`.
 - Owed by the orchestrator after that merge: the private engineering ticket drafts (`plan/LOCKED.md` item 12) at
   `~/scratch/dataops/private/reports/eng_tickets_draft_<date>.md`.
 - Parked until Skills 1 to 5 have their support notes, the intent record and the health record: the weekly

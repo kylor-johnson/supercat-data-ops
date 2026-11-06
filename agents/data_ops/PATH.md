@@ -85,7 +85,7 @@ Each step ends with an evidence record. Nothing is "validated" until it ran on l
 
 | Step | What | Serves | State |
 |---|---|---|---|
-| 0 | Foundation, audit and charter; importer reference; skills doc; measure; every load accounted for; one org per read; the re-grounding fix (loop checks, the run record as the product, golden set v0.30, docs) | All | Done (`91eba8b`, `e712d49`, `2f79aa4`, `d7fe9c3`, `d7e7f6d`, `f870048`, `a06be8e`); the re-grounding fix on `do/reground`, waiting for its review |
+| 0 | Foundation, audit and charter; importer reference; skills doc; measure; every load accounted for; one org per read; the re-grounding fix (loop checks, the run record as the product, golden set v0.30, docs) | All | Done (`91eba8b`, `e712d49`, `2f79aa4`, `d7fe9c3`, `d7e7f6d`, `f870048`, `a06be8e`, the re-grounding fix `8568e5a`, reviewed and merged 2026-11-06) |
 | 1 | **Support notes and run records for Skills 1 to 5:** the required not-checked lines in every support note; the quantifier rule; F22's failed tries named for support; the banned names (agent name, Operations promises); the old row 9 renames. Serves charter result 3 (support doesn't dig) | Skills 1 to 5 | **NOW**: task note `plan/tasks/NOT_CHECKED.md` (not started) |
 | 2 | **The intent record** (old row 4, with old row 8): who marked a change intended, when, and the source; refused if any is missing. Serves "whether each change looks intended" | Skills 1, 2 | After step 1 |
 | 3 | **The health record** (old row 11, with old rows 10 and 13): each feed's rhythm | Skill 3 | After step 2 |

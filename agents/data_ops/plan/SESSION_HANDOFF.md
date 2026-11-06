@@ -5,7 +5,7 @@ not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHEST
 
 ## Current state (2026-11-06)
 
-**The re-grounding fix is built on `do/reground`, pushed, not merged** (task note `plan/tasks/REGROUND_FIX.md`,
+**The re-grounding fix is merged** (`8568e5a`, stamped by a fresh reviewer in round 2; task note `plan/tasks/REGROUND_FIX.md`,
 built to `plan/LOCKED.md`). What it did:
 - **Loop checks:** `plan/check_path.py` refuses a task note without a "Who reads it" table; the charter lint
   (`evals/charter_lint.py`) runs in `rules/run_rules.py` and in the Mac check: 201 hits on the old set, 0 now, a gate.
@@ -17,11 +17,10 @@ built to `plan/LOCKED.md`). What it did:
 - **Docs:** `READ_FIRST.md` new; `CLAUDE.md` loads the charter, the path and it; the pre-charter docs moved to
   `plan/history/` with a line each; `PATH.md` section 3 rewritten by skill with one NOW.
 
-**Next:** a fresh reviewer from `plan/REVIEW_PROMPT.md`; after its stamp the orchestrator merges, removes the worktree
-and sets the Mac check's expected numbers. Then the main track's next worker: `plan/tasks/NOT_CHECKED.md` (not
-started).
+**Next:** the main track's next worker: `plan/tasks/NOT_CHECKED.md` (not started). The Mac check expects the numbers
+below. The orchestrator owes the private engineering ticket drafts (`plan/LOCKED.md` item 12).
 
-**Suites on `do/reground`:** rule output PASS 68/68 with 40 soft misses over 15 cases, 0 now caught, 6 cases with no
+**Suites on `main`:** rule output PASS 68/68 with 40 soft misses over 15 cases, 0 now caught, 6 cases with no
 rule; golden set 219/219 and 219/219 under `--strict`; claim check 124 outputs, 0 dropped; charter lint 0 hits; read
 guard, foundation and output tests, path gate PASS.
 
