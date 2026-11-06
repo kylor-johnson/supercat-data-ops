@@ -1,6 +1,6 @@
 {
   "header": {
-    "case": "DO-10",
+    "case": "BC-DO-12",
     "part": "failure",
     "expected": "ALERT: order email is on through the device setting, but there is no recipient at org, backup or any of 22 user groups, and 994 orders were submitted in 180 days (last 2026-10-26). The org has no ERP export, so email is its only landing path. The web flag is false, so the alert comes from the device setting.",
     "as_of": "2026-10-27T01:00Z (DB clock; 2026-10-26 evening US time)",

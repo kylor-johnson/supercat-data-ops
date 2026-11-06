@@ -29,7 +29,7 @@ PRIVATE = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).e
 RAW = PRIVATE / RUN
 RUNS = PRIVATE.parent / "runs"  # private run records, one per org per run (plan/LOCKED.md item 1)
 RELEASE = "data-ops-v0.30"
-KEYS = {a1: "DO-01", a2: "DO-06", a3: "DO-10"}
+KEYS = {a1: "DO-01", a2: "DO-06", a3: "BC-DO-12"}
 PSEUDONYMS = {227: "L1", 287: "L2"}  # key kept privately in fixture_orgs.md
 
 

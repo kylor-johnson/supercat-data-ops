@@ -1,6 +1,6 @@
 {
   "header": {
-    "case": "DO-11",
+    "case": "BC-DO-10",
     "part": "counter",
     "expected": "SILENT: each of the 10 later orders repeats the uuid of an earlier order placed 0.1 to 7.9 minutes before (two base orders each have both a -1 and a -2). A repeat inside 30 days is a normal revision that the server lets through by design. Neither copy of any pair was exported to an ERP (is_exported false on all 18), so there is no ERP duplicate to report.",
     "as_of": "2026-10-27T01:37Z (DB clock; 2026-10-26 evening US time)",
@@ -28,7 +28,7 @@
     "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified copy.",
     "org": "F9",
     "rule_basis": "A -1/-2 suffix marks a resubmission (app/models/order.rb:797-816), and reps may resubmit a revised order under the same uuid. The server suppresses a repeat only when the earlier copy is more than 30 days old (app/services/orders/create.rb:89-104), and skips even that when the order_type differs, for users whose latest login is on iPad build 20260808 or newer, and for one bypass-listed org (create.rb:20-25,193-229). Signal = a uuid repeated more than 30 days after its earlier copy. Two copies both exported (is_exported) may be a duplicate at the ERP.",
-    "export_state": "is_exported and to_export are false on both copies of every pair; F9 has no ERP export (see DO-10-failure).",
+    "export_state": "is_exported and to_export are false on both copies of every pair; F9 has no ERP export (see BC-DO-12-failure).",
     "scope": "This fixture is the 10 pairs only. Across 180 days F9 also has 13 orders repeating a uuid more than 30 days old (none exported); they are not part of this fixture."
   },
   "summary": {

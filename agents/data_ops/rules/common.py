@@ -325,7 +325,7 @@ CHARTER_OUTPUTS = True
 RECORD_TITLES = {  # the run record's name for each check, by rule key (run_rules.RULES) or pair id
     "DO-01": "Orders to the ERP", "BC-DO-01-L5": "Orders to the ERP", "BC-DO-01-L4": "Orders held back from the ERP",
     "DO-02": "ERP refusals", "DO-04": "Drafts submitted with no order", "DO-06": "Files refused whole",
-    "DO-10": "Order email recipients", "DO-11": "Order replays past the window", "DO-12": "Customer price codes",
+    "BC-DO-12": "Order email recipients", "BC-DO-10": "Order replays past the window", "DO-12": "Customer price codes",
     "DO-13": "Prices on visible levels", "DO-14": "Products file against the live catalog",
     "RV1": "Loads with refused lines or warnings", "BC-DO-05": "Pictures an import failed",
     "BC-DO-06": "Orders sent and stored", "BC-DO-07": "Reps' app builds", "BC-DO-08": "Inventory files",

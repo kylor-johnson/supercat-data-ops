@@ -71,7 +71,7 @@ truth and card notes, and the rest.
 ## How things are named
 
 - Orgs are F-codes everywhere in the repo (key private). Contracts are BC-DO-01 to BC-DO-09 (built or written),
-  BC-DO-10 is parked (same order in the ERP twice); BC-DO-11 is the customers check (CR1, 2026-11-03); the next free id is **BC-DO-12**. Check
+  BC-DO-10 is parked (same order in the ERP twice; its cases were DO-11-* until 2026-11-06); BC-DO-11 is the customers check (CR1, 2026-11-03); BC-DO-12 is the order-email check (A3; folder and cases were DO-10 until 2026-11-06); the next free id is **BC-DO-13**. Check
   `plan/history/BEHAVIOR_CONTRACTS.md` **and** `plan/history/ORDER_TRUTH.md` before you take one.
 - Rules have short ids with versions (A1, OT6, FS1, PX1, OW1), listed in `rules/RULES.md`.
 - Golden set releases are `data-ops-v0.NN`, with a `RESULT_v0.NN.md` for each.

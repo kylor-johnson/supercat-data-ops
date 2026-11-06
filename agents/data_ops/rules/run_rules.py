@@ -42,7 +42,7 @@ from common import finish, load_fixture  # noqa: E402
 RULES = {
     "DO-01": a1_push_not_resent,
     "DO-06": a2_rejected_no_recovery,
-    "DO-10": a3_order_email_no_recipient,
+    "BC-DO-12": a3_order_email_no_recipient,
     "RV1": rv1_accepted_with_issues,
     "BC-DO-01-L4": bc_do_01_l4_held,
     "BC-DO-06": bc_do_06_sent_not_stored,

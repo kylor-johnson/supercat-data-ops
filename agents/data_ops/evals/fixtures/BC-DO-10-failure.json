@@ -1,6 +1,6 @@
 {
   "header": {
-    "case": "DO-11",
+    "case": "BC-DO-10",
     "part": "failure",
     "expected": "ALERT: 483 orders in 180 days repeat the uuid of an earlier order of the same org created 30.2 to 932.1 days before. 479 of them have both copies exported to the ERP, so the ERP may hold duplicates. 27 also match the earlier copy on order type, total and customer number; those are the strongest duplicate candidates and all 10 kept rows are among them (gaps 57.1 to 194.6 days; one earlier order is repeated twice, as -1 and -2). 163 repeats change order_type (for example quote to order), which the server treats as legitimate.",
     "as_of": "2026-10-27T01:37Z (DB clock; 2026-10-26 evening US time)",

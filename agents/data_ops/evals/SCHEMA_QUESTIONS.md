@@ -1,4 +1,6 @@
-# Questions for Brent: NOT CHECKED fixture cases
+# Schema questions: the tables and columns the NOT CHECKED cases need, and what code and Postgres answered
+
+(Renamed 2026-11-06 from `QUESTIONS_for_Brent.md`, for what it holds; main track step 1.)
 
 Checked against `supercat_server` master `69181e6`, `db/structure.sql`, 2026-10-26. Each line names the table and column the rule needs, says it does not exist, and says why the rule needs it.
 

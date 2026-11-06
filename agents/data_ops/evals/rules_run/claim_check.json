@@ -237,8 +237,8 @@
   ]
  },
  {
-  "case": "DO-10-failure",
-  "check": "DO-10",
+  "case": "BC-DO-12-failure",
+  "check": "BC-DO-12",
   "output": "card",
   "typed": false,
   "parts": 1,
@@ -256,8 +256,8 @@
   ]
  },
  {
-  "case": "DO-10-failure",
-  "check": "DO-10",
+  "case": "BC-DO-12-failure",
+  "check": "BC-DO-12",
   "output": "note",
   "typed": false,
   "parts": 2,
@@ -275,8 +275,8 @@
   ]
  },
  {
-  "case": "DO-10-counterexample",
-  "check": "DO-10",
+  "case": "BC-DO-12-counterexample",
+  "check": "BC-DO-12",
   "output": "card",
   "typed": false,
   "parts": 1,
@@ -294,8 +294,8 @@
   ]
  },
  {
-  "case": "DO-11-failure",
-  "check": "DO-11",
+  "case": "BC-DO-10-failure",
+  "check": "BC-DO-10",
   "output": "card",
   "typed": false,
   "parts": 1,
@@ -313,8 +313,8 @@
   ]
  },
  {
-  "case": "DO-11-counterexample",
-  "check": "DO-11",
+  "case": "BC-DO-10-counterexample",
+  "check": "BC-DO-10",
   "output": "card",
   "typed": false,
   "parts": 1,

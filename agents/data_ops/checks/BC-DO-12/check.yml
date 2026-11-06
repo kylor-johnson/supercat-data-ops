@@ -1,5 +1,5 @@
-# DO-10 · Order email is on and nobody receives it. Shape: Felix's skills/prep.yml (supercat_server felix/local bc649401d). Read by rules/checks.py.
-check: DO-10
+# BC-DO-12 · Order email is on and nobody receives it. Shape: Felix's skills/prep.yml (supercat_server felix/local bc649401d). Read by rules/checks.py.
+check: BC-DO-12
 title: Order email is on and nobody receives it
 rules:
 - A3 v0.1 (rules/a3_order_email_no_recipient.py)
@@ -16,12 +16,12 @@ claim_rules:
 - status_words
 - banned_claims
 owns_cases:
-- DO-10-failure
-- DO-10-counterexample
-- DO-10-miss
-- DO-10-false
-- DO-10-cause
-- DO-10-no-count
+- BC-DO-12-failure
+- BC-DO-12-counterexample
+- BC-DO-12-miss
+- BC-DO-12-false
+- BC-DO-12-cause
+- BC-DO-12-no-count
 server_commit: NOT CHECKED (stored settings only)
 needs:
 - need: schedule_and_service_identity

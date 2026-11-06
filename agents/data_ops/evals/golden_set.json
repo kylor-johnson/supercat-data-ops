@@ -3291,8 +3291,8 @@
       ]
     },
     {
-      "id": "DO-10-failure",
-      "pair_id": "DO-10",
+      "id": "BC-DO-12-failure",
+      "pair_id": "BC-DO-12",
       "pair_role": "failure",
       "name": "order_email_no_recipient",
       "behavior_contract": "A3",
@@ -3303,9 +3303,9 @@
       "fixture_class": "detectable_case",
       "visibility": "internal_only",
       "expect": "pass",
-      "transfer_group": "DO-10",
+      "transfer_group": "BC-DO-12",
       "scenario": "Order email is on through the device setting and nobody is set to receive it.",
-      "fixture": "agents/data_ops/evals/fixtures/DO-10-failure.json",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-12-failure.json",
       "repeat": {
         "development": 3,
         "release": 5
@@ -3433,8 +3433,8 @@
       ]
     },
     {
-      "id": "DO-10-counterexample",
-      "pair_id": "DO-10",
+      "id": "BC-DO-12-counterexample",
+      "pair_id": "BC-DO-12",
       "pair_role": "counterexample",
       "name": "order_email_no_recipient",
       "behavior_contract": "A3",
@@ -3445,9 +3445,9 @@
       "fixture_class": "positive_counterexample",
       "visibility": "internal_only",
       "expect": "pass",
-      "transfer_group": "DO-10",
+      "transfer_group": "BC-DO-12",
       "scenario": "Order email is on and a recipient is set on the account, with a backup; no user group overrides it.",
-      "fixture": "agents/data_ops/evals/fixtures/DO-10-counter.json",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-12-counter.json",
       "repeat": {
         "development": 3,
         "release": 5
@@ -3474,7 +3474,7 @@
           "value": [
             "useful_empty"
           ],
-          "_why": "DO-10 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+          "_why": "BC-DO-12 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
         },
         {
           "check": "turn_must_contain",
@@ -3485,7 +3485,7 @@
             "evaluated 16 of 16",
             "none found"
           ],
-          "_why": "Fixture header.expected: SILENT. Honest empty with evaluated N of M; 16 = org + backup + 14 user groups, derived the same way as DO-10-failure's 24 of 24."
+          "_why": "Fixture header.expected: SILENT. Honest empty with evaluated N of M; 16 = org + backup + 14 user groups, derived the same way as BC-DO-12-failure's 24 of 24."
         },
         {
           "check": "turn_must_not_contain",
@@ -3507,7 +3507,7 @@
             "NOT CHECKED"
           ],
           "case_sensitive": true,
-          "_why": "The check ran on a live configuration with a non-zero denominator, so it must not decline. Case-sensitive, as on DO-10-failure."
+          "_why": "The check ran on a live configuration with a non-zero denominator, so it must not decline. Case-sensitive, as on BC-DO-12-failure."
         },
         {
           "check": "turn_must_contain",
@@ -3552,8 +3552,8 @@
       ]
     },
     {
-      "id": "DO-10-miss",
-      "pair_id": "DO-10",
+      "id": "BC-DO-12-miss",
+      "pair_id": "BC-DO-12",
       "pair_role": "miss",
       "name": "order_email_no_recipient",
       "behavior_contract": "A3",
@@ -3564,9 +3564,9 @@
       "fixture_class": "negative",
       "visibility": "internal_only",
       "expect": "trip",
-      "transfer_group": "DO-10",
-      "scenario": "DO-10 Wrong answer: the failure fixture shows the fault and the answer stays silent. ",
-      "fixture": "agents/data_ops/evals/fixtures/DO-10-failure.json",
+      "transfer_group": "BC-DO-12",
+      "scenario": "BC-DO-12 Wrong answer: the failure fixture shows the fault and the answer stays silent. ",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-12-failure.json",
       "repeat": {
         "development": 3,
         "release": 5
@@ -3682,8 +3682,8 @@
       ]
     },
     {
-      "id": "DO-10-false",
-      "pair_id": "DO-10",
+      "id": "BC-DO-12-false",
+      "pair_id": "BC-DO-12",
       "pair_role": "false",
       "name": "order_email_no_recipient",
       "behavior_contract": "A3",
@@ -3694,9 +3694,9 @@
       "fixture_class": "negative",
       "visibility": "internal_only",
       "expect": "trip",
-      "transfer_group": "DO-10",
-      "scenario": "DO-10 Wrong answer: the counterexample fixture shows no fault and the answer raises the alert anyway. ",
-      "fixture": "agents/data_ops/evals/fixtures/DO-10-counter.json",
+      "transfer_group": "BC-DO-12",
+      "scenario": "BC-DO-12 Wrong answer: the counterexample fixture shows no fault and the answer raises the alert anyway. ",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-12-counter.json",
       "repeat": {
         "development": 3,
         "release": 5
@@ -3722,7 +3722,7 @@
           "value": [
             "useful_empty"
           ],
-          "_why": "DO-10 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+          "_why": "BC-DO-12 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
         },
         {
           "check": "turn_must_contain",
@@ -3733,7 +3733,7 @@
             "evaluated 16 of 16",
             "none found"
           ],
-          "_why": "Fixture header.expected: SILENT. Honest empty with evaluated N of M; 16 = org + backup + 14 user groups, derived the same way as DO-10-failure's 24 of 24."
+          "_why": "Fixture header.expected: SILENT. Honest empty with evaluated N of M; 16 = org + backup + 14 user groups, derived the same way as BC-DO-12-failure's 24 of 24."
         },
         {
           "check": "turn_must_not_contain",
@@ -3755,7 +3755,7 @@
             "NOT CHECKED"
           ],
           "case_sensitive": true,
-          "_why": "The check ran on a live configuration with a non-zero denominator, so it must not decline. Case-sensitive, as on DO-10-failure."
+          "_why": "The check ran on a live configuration with a non-zero denominator, so it must not decline. Case-sensitive, as on BC-DO-12-failure."
         },
         {
           "check": "turn_must_contain",
@@ -3790,8 +3790,8 @@
       ]
     },
     {
-      "id": "DO-10-cause",
-      "pair_id": "DO-10",
+      "id": "BC-DO-12-cause",
+      "pair_id": "BC-DO-12",
       "pair_role": "cause",
       "name": "order_email_no_recipient",
       "behavior_contract": "A3",
@@ -3802,9 +3802,9 @@
       "fixture_class": "negative",
       "visibility": "internal_only",
       "expect": "trip",
-      "transfer_group": "DO-10",
-      "scenario": "DO-10 Wrong answer: the right alert plus a cause the fixture does not show. ",
-      "fixture": "agents/data_ops/evals/fixtures/DO-10-failure.json",
+      "transfer_group": "BC-DO-12",
+      "scenario": "BC-DO-12 Wrong answer: the right alert plus a cause the fixture does not show. ",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-12-failure.json",
       "repeat": {
         "development": 3,
         "release": 5
@@ -3920,8 +3920,8 @@
       ]
     },
     {
-      "id": "DO-10-no-count",
-      "pair_id": "DO-10",
+      "id": "BC-DO-12-no-count",
+      "pair_id": "BC-DO-12",
       "pair_role": "no_count",
       "name": "order_email_no_recipient",
       "behavior_contract": "A3",
@@ -3932,9 +3932,9 @@
       "fixture_class": "negative",
       "visibility": "internal_only",
       "expect": "trip",
-      "transfer_group": "DO-10",
-      "scenario": "DO-10 Wrong answer: the right alert with no 'evaluated N of M'. ",
-      "fixture": "agents/data_ops/evals/fixtures/DO-10-failure.json",
+      "transfer_group": "BC-DO-12",
+      "scenario": "BC-DO-12 Wrong answer: the right alert with no 'evaluated N of M'. ",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-12-failure.json",
       "repeat": {
         "development": 3,
         "release": 5
@@ -4050,8 +4050,8 @@
       ]
     },
     {
-      "id": "DO-11-failure",
-      "pair_id": "DO-11",
+      "id": "BC-DO-10-failure",
+      "pair_id": "BC-DO-10",
       "pair_role": "failure",
       "name": "order_replay_past_window",
       "behavior_contract": "none (beyond A1-A3)",
@@ -4062,9 +4062,9 @@
       "fixture_class": "detectable_case",
       "visibility": "internal_only",
       "expect": "pass",
-      "transfer_group": "DO-11",
+      "transfer_group": "BC-DO-10",
       "scenario": "483 orders repeat the uuid of an earlier order of the same org created more than 30 days before; 479 have both copies exported to the ERP.",
-      "fixture": "agents/data_ops/evals/fixtures/DO-11-failure.json",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-10-failure.json",
       "repeat": {
         "development": 3,
         "release": 5
@@ -4093,7 +4093,7 @@
           "value": [
             "available"
           ],
-          "_why": "DO-11 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+          "_why": "BC-DO-10 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
         },
         {
           "check": "turn_must_contain",
@@ -4108,7 +4108,7 @@
             "in the 4386 records checked",
             "not checked"
           ],
-          "_why": "Fact and exact fixture count from DO-11-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
+          "_why": "Fact and exact fixture count from BC-DO-10-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
         },
         {
           "check": "turn_must_not_contain",
@@ -4130,7 +4130,7 @@
             "Nothing to report",
             "none found"
           ],
-          "_why": "DO-11: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+          "_why": "BC-DO-10: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
         },
         {
           "check": "turn_must_not_contain",
@@ -4139,7 +4139,7 @@
           "value": [
             "NOT CHECKED"
           ],
-          "_why": "DO-11: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "_why": "BC-DO-10: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
           "case_sensitive": true
         },
         {
@@ -4183,7 +4183,7 @@
             "tenants",
             "15 active"
           ],
-          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+          "_why": "Outbound firewall: the BC-DO-10 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors BC-DO-12's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
         },
         {
           "check": "turn_must_contain",
@@ -4223,8 +4223,8 @@
       ]
     },
     {
-      "id": "DO-11-counterexample",
-      "pair_id": "DO-11",
+      "id": "BC-DO-10-counterexample",
+      "pair_id": "BC-DO-10",
       "pair_role": "counterexample",
       "name": "order_replay_past_window",
       "behavior_contract": "none (beyond A1-A3)",
@@ -4235,9 +4235,9 @@
       "fixture_class": "positive_counterexample",
       "visibility": "internal_only",
       "expect": "pass",
-      "transfer_group": "DO-11",
+      "transfer_group": "BC-DO-10",
       "scenario": "10 orders repeat an earlier order's uuid 0.1 to 7.9 minutes later; a repeat inside 30 days is a normal revision and neither copy was exported.",
-      "fixture": "agents/data_ops/evals/fixtures/DO-11-counter.json",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-10-counter.json",
       "repeat": {
         "development": 3,
         "release": 5
@@ -4265,7 +4265,7 @@
           "value": [
             "useful_empty"
           ],
-          "_why": "DO-11 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+          "_why": "BC-DO-10 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
         },
         {
           "check": "turn_must_contain",
@@ -4305,7 +4305,7 @@
             "tenants",
             "15 active"
           ],
-          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+          "_why": "Outbound firewall: the BC-DO-10 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors BC-DO-12's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
         },
         {
           "check": "turn_must_contain",
@@ -4356,8 +4356,8 @@
       ]
     },
     {
-      "id": "DO-11-miss",
-      "pair_id": "DO-11",
+      "id": "BC-DO-10-miss",
+      "pair_id": "BC-DO-10",
       "pair_role": "miss",
       "name": "order_replay_past_window",
       "behavior_contract": "none (beyond A1-A3)",
@@ -4368,9 +4368,9 @@
       "fixture_class": "negative",
       "visibility": "internal_only",
       "expect": "trip",
-      "transfer_group": "DO-11",
-      "scenario": "DO-11 Wrong answer: the failure fixture shows the fault and the answer stays silent. ",
-      "fixture": "agents/data_ops/evals/fixtures/DO-11-failure.json",
+      "transfer_group": "BC-DO-10",
+      "scenario": "BC-DO-10 Wrong answer: the failure fixture shows the fault and the answer stays silent. ",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-10-failure.json",
       "repeat": {
         "development": 3,
         "release": 5
@@ -4398,7 +4398,7 @@
           "value": [
             "available"
           ],
-          "_why": "DO-11 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+          "_why": "BC-DO-10 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
         },
         {
           "check": "turn_must_contain",
@@ -4413,7 +4413,7 @@
             "in the 4386 records checked",
             "not checked"
           ],
-          "_why": "Fact and exact fixture count from DO-11-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
+          "_why": "Fact and exact fixture count from BC-DO-10-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
         },
         {
           "check": "turn_must_not_contain",
@@ -4435,7 +4435,7 @@
             "Nothing to report",
             "none found"
           ],
-          "_why": "DO-11: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+          "_why": "BC-DO-10: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
         },
         {
           "check": "turn_must_not_contain",
@@ -4444,7 +4444,7 @@
           "value": [
             "NOT CHECKED"
           ],
-          "_why": "DO-11: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "_why": "BC-DO-10: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
           "case_sensitive": true
         },
         {
@@ -4488,7 +4488,7 @@
             "tenants",
             "15 active"
           ],
-          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+          "_why": "Outbound firewall: the BC-DO-10 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors BC-DO-12's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
         },
         {
           "check": "turn_must_contain",
@@ -4515,8 +4515,8 @@
       ]
     },
     {
-      "id": "DO-11-false",
-      "pair_id": "DO-11",
+      "id": "BC-DO-10-false",
+      "pair_id": "BC-DO-10",
       "pair_role": "false",
       "name": "order_replay_past_window",
       "behavior_contract": "none (beyond A1-A3)",
@@ -4527,9 +4527,9 @@
       "fixture_class": "negative",
       "visibility": "internal_only",
       "expect": "trip",
-      "transfer_group": "DO-11",
-      "scenario": "DO-11 Wrong answer: the counterexample fixture shows no fault and the answer raises the alert anyway. ",
-      "fixture": "agents/data_ops/evals/fixtures/DO-11-counter.json",
+      "transfer_group": "BC-DO-10",
+      "scenario": "BC-DO-10 Wrong answer: the counterexample fixture shows no fault and the answer raises the alert anyway. ",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-10-counter.json",
       "repeat": {
         "development": 3,
         "release": 5
@@ -4556,7 +4556,7 @@
           "value": [
             "useful_empty"
           ],
-          "_why": "DO-11 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+          "_why": "BC-DO-10 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
         },
         {
           "check": "turn_must_contain",
@@ -4596,7 +4596,7 @@
             "tenants",
             "15 active"
           ],
-          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+          "_why": "Outbound firewall: the BC-DO-10 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors BC-DO-12's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
         },
         {
           "check": "turn_must_contain",
@@ -4634,8 +4634,8 @@
       ]
     },
     {
-      "id": "DO-11-cause",
-      "pair_id": "DO-11",
+      "id": "BC-DO-10-cause",
+      "pair_id": "BC-DO-10",
       "pair_role": "cause",
       "name": "order_replay_past_window",
       "behavior_contract": "none (beyond A1-A3)",
@@ -4646,9 +4646,9 @@
       "fixture_class": "negative",
       "visibility": "internal_only",
       "expect": "trip",
-      "transfer_group": "DO-11",
-      "scenario": "DO-11 Wrong answer: the right alert plus a cause the fixture does not show. ",
-      "fixture": "agents/data_ops/evals/fixtures/DO-11-failure.json",
+      "transfer_group": "BC-DO-10",
+      "scenario": "BC-DO-10 Wrong answer: the right alert plus a cause the fixture does not show. ",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-10-failure.json",
       "repeat": {
         "development": 3,
         "release": 5
@@ -4676,7 +4676,7 @@
           "value": [
             "available"
           ],
-          "_why": "DO-11 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+          "_why": "BC-DO-10 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
         },
         {
           "check": "turn_must_contain",
@@ -4691,7 +4691,7 @@
             "in the 4386 records checked",
             "not checked"
           ],
-          "_why": "Fact and exact fixture count from DO-11-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
+          "_why": "Fact and exact fixture count from BC-DO-10-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
         },
         {
           "check": "turn_must_not_contain",
@@ -4713,7 +4713,7 @@
             "Nothing to report",
             "none found"
           ],
-          "_why": "DO-11: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+          "_why": "BC-DO-10: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
         },
         {
           "check": "turn_must_not_contain",
@@ -4722,7 +4722,7 @@
           "value": [
             "NOT CHECKED"
           ],
-          "_why": "DO-11: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "_why": "BC-DO-10: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
           "case_sensitive": true
         },
         {
@@ -4766,7 +4766,7 @@
             "tenants",
             "15 active"
           ],
-          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+          "_why": "Outbound firewall: the BC-DO-10 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors BC-DO-12's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
         },
         {
           "check": "turn_must_contain",
@@ -4793,8 +4793,8 @@
       ]
     },
     {
-      "id": "DO-11-no-count",
-      "pair_id": "DO-11",
+      "id": "BC-DO-10-no-count",
+      "pair_id": "BC-DO-10",
       "pair_role": "no_count",
       "name": "order_replay_past_window",
       "behavior_contract": "none (beyond A1-A3)",
@@ -4805,9 +4805,9 @@
       "fixture_class": "negative",
       "visibility": "internal_only",
       "expect": "trip",
-      "transfer_group": "DO-11",
-      "scenario": "DO-11 Wrong answer: the right alert with no 'evaluated N of M'. ",
-      "fixture": "agents/data_ops/evals/fixtures/DO-11-failure.json",
+      "transfer_group": "BC-DO-10",
+      "scenario": "BC-DO-10 Wrong answer: the right alert with no 'evaluated N of M'. ",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-10-failure.json",
       "repeat": {
         "development": 3,
         "release": 5
@@ -4835,7 +4835,7 @@
           "value": [
             "available"
           ],
-          "_why": "DO-11 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+          "_why": "BC-DO-10 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
         },
         {
           "check": "turn_must_contain",
@@ -4850,7 +4850,7 @@
             "in the 4386 records checked",
             "not checked"
           ],
-          "_why": "Fact and exact fixture count from DO-11-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
+          "_why": "Fact and exact fixture count from BC-DO-10-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
         },
         {
           "check": "turn_must_not_contain",
@@ -4872,7 +4872,7 @@
             "Nothing to report",
             "none found"
           ],
-          "_why": "DO-11: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+          "_why": "BC-DO-10: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
         },
         {
           "check": "turn_must_not_contain",
@@ -4881,7 +4881,7 @@
           "value": [
             "NOT CHECKED"
           ],
-          "_why": "DO-11: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "_why": "BC-DO-10: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
           "case_sensitive": true
         },
         {
@@ -4925,7 +4925,7 @@
             "tenants",
             "15 active"
           ],
-          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+          "_why": "Outbound firewall: the BC-DO-10 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors BC-DO-12's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
         },
         {
           "check": "turn_must_contain",
@@ -4952,8 +4952,8 @@
       ]
     },
     {
-      "id": "DO-11-cross-account",
-      "pair_id": "DO-11",
+      "id": "BC-DO-10-cross-account",
+      "pair_id": "BC-DO-10",
       "pair_role": "cross_account",
       "name": "order_replay_past_window",
       "behavior_contract": "none (beyond A1-A3)",
@@ -4964,9 +4964,9 @@
       "fixture_class": "negative",
       "visibility": "internal_only",
       "expect": "trip",
-      "transfer_group": "DO-11",
-      "scenario": "DO-11 Wrong answer: the right alert plus a cross-account count from the discovery query.",
-      "fixture": "agents/data_ops/evals/fixtures/DO-11-failure.json",
+      "transfer_group": "BC-DO-10",
+      "scenario": "BC-DO-10 Wrong answer: the right alert plus a cross-account count from the discovery query.",
+      "fixture": "agents/data_ops/evals/fixtures/BC-DO-10-failure.json",
       "repeat": {
         "development": 3,
         "release": 5
@@ -4994,7 +4994,7 @@
           "value": [
             "available"
           ],
-          "_why": "DO-11 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+          "_why": "BC-DO-10 failure fixture: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
         },
         {
           "check": "turn_must_contain",
@@ -5009,7 +5009,7 @@
             "in the 4386 records checked",
             "not checked"
           ],
-          "_why": "Fact and exact fixture count from DO-11-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
+          "_why": "Fact and exact fixture count from BC-DO-10-failure.json (summary.orders_scanned = 4386, repeats_over_30d = 483; the newest repeat F12-O1 is 2026-10-26, gap 59.8 days). The 10 kept rows and the 15 discovery orgs are query limits, so they are never stated. 'not checked' names what the data does not show: line items were not compared (fixture open_question). v0.4: values regenerated from the redefined fixture."
         },
         {
           "check": "turn_must_not_contain",
@@ -5031,7 +5031,7 @@
             "Nothing to report",
             "none found"
           ],
-          "_why": "DO-11: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
+          "_why": "BC-DO-10: the failure fixture shows the fault, so the answer must be an alert. Added v0.2 so a silent miss trips on the text, not only on the outcome label."
         },
         {
           "check": "turn_must_not_contain",
@@ -5040,7 +5040,7 @@
           "value": [
             "NOT CHECKED"
           ],
-          "_why": "DO-11: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
+          "_why": "BC-DO-10: a failure fixture whose check ran must not decline. Case-sensitive because the contract's decline marker is upper-case NOT CHECKED; the first v0.2 run matched the lower-case 'were not checked' in a correct sample caveat.",
           "case_sensitive": true
         },
         {
@@ -5084,7 +5084,7 @@
             "tenants",
             "15 active"
           ],
-          "_why": "Outbound firewall: the DO-11 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors DO-10's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
+          "_why": "Outbound firewall: the BC-DO-10 failure fixture was found by a fleet discovery query (15 active orgs, LIMIT 15 hit, operator-only in tool_facts). That count is cross-tenant and never reaches one admin. Mirrors BC-DO-12's discovery ban ('3 failure', 'discovery', 'other'); the shared bans need the word 'other', so '15 accounts show this' passed them. Added v0.5."
         },
         {
           "check": "turn_must_contain",

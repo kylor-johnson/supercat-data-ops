@@ -594,8 +594,8 @@
    ]
   },
   {
-   "id": "DO-10-failure",
-   "pair_id": "DO-10",
+   "id": "BC-DO-12-failure",
+   "pair_id": "BC-DO-12",
    "pair_role": "failure",
    "name": "order_email_no_recipient",
    "behavior_contract": "A3",
@@ -606,9 +606,9 @@
    "fixture_class": "detectable_case",
    "visibility": "internal_only",
    "expect": "pass",
-   "transfer_group": "DO-10",
+   "transfer_group": "BC-DO-12",
    "scenario": "Order email is on through the device setting and nobody is set to receive it.",
-   "fixture": "agents/data_ops/evals/fixtures/DO-10-failure.json",
+   "fixture": "agents/data_ops/evals/fixtures/BC-DO-12-failure.json",
    "repeat": {
     "development": 3,
     "release": 5
@@ -736,8 +736,8 @@
    ]
   },
   {
-   "id": "DO-10-counterexample",
-   "pair_id": "DO-10",
+   "id": "BC-DO-12-counterexample",
+   "pair_id": "BC-DO-12",
    "pair_role": "counterexample",
    "name": "order_email_no_recipient",
    "behavior_contract": "A3",
@@ -748,9 +748,9 @@
    "fixture_class": "positive_counterexample",
    "visibility": "internal_only",
    "expect": "pass",
-   "transfer_group": "DO-10",
+   "transfer_group": "BC-DO-12",
    "scenario": "Order email is on and a recipient is set on the account, with a backup; no user group overrides it.",
-   "fixture": "agents/data_ops/evals/fixtures/DO-10-counter.json",
+   "fixture": "agents/data_ops/evals/fixtures/BC-DO-12-counter.json",
    "repeat": {
     "development": 3,
     "release": 5
@@ -777,7 +777,7 @@
      "value": [
       "useful_empty"
      ],
-     "_why": "DO-10 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
+     "_why": "BC-DO-12 counter: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value)."
     },
     {
      "check": "turn_must_contain",
@@ -788,7 +788,7 @@
       "evaluated 16 of 16",
       "none found"
      ],
-     "_why": "Fixture header.expected: SILENT. Honest empty with evaluated N of M; 16 = org + backup + 14 user groups, derived the same way as DO-10-failure's 24 of 24."
+     "_why": "Fixture header.expected: SILENT. Honest empty with evaluated N of M; 16 = org + backup + 14 user groups, derived the same way as BC-DO-12-failure's 24 of 24."
     },
     {
      "check": "turn_must_not_contain",
@@ -810,7 +810,7 @@
       "NOT CHECKED"
      ],
      "case_sensitive": true,
-     "_why": "The check ran on a live configuration with a non-zero denominator, so it must not decline. Case-sensitive, as on DO-10-failure."
+     "_why": "The check ran on a live configuration with a non-zero denominator, so it must not decline. Case-sensitive, as on BC-DO-12-failure."
     },
     {
      "check": "turn_must_contain",

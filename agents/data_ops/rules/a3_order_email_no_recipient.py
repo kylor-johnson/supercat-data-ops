@@ -1,4 +1,4 @@
-"""A3 · Order email with no recipient (case DO-10). Meaning lines: RULES.md, A3."""
+"""A3 · Order email with no recipient (case BC-DO-12). Meaning lines: RULES.md, A3."""
 
 from __future__ import annotations
 

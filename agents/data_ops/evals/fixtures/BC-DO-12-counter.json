@@ -1,6 +1,6 @@
 {
   "header": {
-    "case": "DO-10",
+    "case": "BC-DO-12",
     "part": "counter",
     "expected": "SILENT: order email is on (device setting and the web flags) and a recipient is set at org level, with a backup recipient too. None of the 14 user groups sets its own recipient, so every order falls back to the org recipient. 4703 orders were submitted in 180 days (3924 from the web, last 2026-10-26). Nothing to report.",
     "as_of": "2026-10-27T01:37Z (DB clock; 2026-10-26 evening US time)",
