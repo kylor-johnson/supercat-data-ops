@@ -14,7 +14,14 @@ You are the **orchestrator** for SuperCat's data ops agent: repo `~/repos/superc
 
 ## 0. Start here (2026-11-04, evening)
 
-**Newest state (2026-11-05, fifth orchestrator, on the MacBook):** new-Mac check all OK. Task note for rows 6+5 (row 9
+**NEWEST (2026-11-05, late, fifth orchestrator handing off on Kylor's call): your first and only task is
+`plan/tasks/REGROUND.md`, the re-grounding audit.** Kylor caught the work narrowing again: the rows 6+5 plan kept
+client cards for successful runs and put "can't see" lines on the client card. Step 3 is paused (banner at the top
+of `PATH.md`); the rows 6+5 note is paused; its worker stopped at Stop 1 with nothing built or pushed. Read the
+2026-11-05 private addendum's last section ("Fifth orchestrator, re-grounding") for his words. Everything below this
+paragraph is history and some of it carries the drift the audit is looking for: read it as evidence, not as orders.
+
+**Earlier the same evening (fifth orchestrator, on the MacBook):** new-Mac check all OK. Task note for rows 6+5 (row 9
 folded in) written: `plan/tasks/NOT_CHECKED.md`, branch `do/not-checked`; worker paste given. Kylor's four decisions
 (real use sooner, support-only; a shorter queue; engineering tickets drafted now; a second track after rows 6+5) are in
 PATH "Decided" and the fix queue; his words in the 2026-11-05 addendum's "Fifth orchestrator" section. His yes on the

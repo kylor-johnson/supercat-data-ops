@@ -11,6 +11,10 @@ every live read in the repo; the orchestrator probed it with 13 bad reads after 
 the orchestrator added guardrail 5 (every hand-run read goes through the guard, receipt on the saved read), set
 charter bar 4 to met in code, pinned the guard and its tests in the release record, moved row 12 to Done.
 
+**Latest (2026-11-05, late): re-grounding first.** Kylor caught the drift (cards for successful runs; "can't see" lines
+on client cards; every session narrowing to the health-monitor checks). Step 3 is paused; the next session is a fresh
+orchestrator running `plan/tasks/REGROUND.md`. The rows 6+5 note is paused (worker at Stop 1, nothing built).
+
 **Later (fifth orchestrator, MacBook):** task note for rows 6 and 5 together, row 9 folded in:
 `plan/tasks/NOT_CHECKED.md`, branch `do/not-checked`, scored against the board's five. Kylor's four decisions of
 2026-11-05 recorded in PATH ("Decided") and the fix queue: support-only weekly hand runs for 3 or 4 clients once rows

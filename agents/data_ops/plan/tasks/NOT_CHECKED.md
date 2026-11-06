@@ -1,5 +1,9 @@
 # Task note: say what we can't see, and orders "landed correctly: NOT CHECKED" (PATH.md step 3, fix queue rows 6 and 5, with row 9 folded in)
 
+> **PAUSED 2026-11-05: do not build from this note.** It was written against tests that contradict the charter (cards
+> for successful runs; "can't see" lines on the client card instead of the support note). `plan/tasks/REGROUND.md`
+> re-plans it. Its worker stopped at Stop 1; nothing was built or pushed.
+
 Written 2026-11-05 by the orchestrator (fifth), after one org per read merged (`a06be8e`). Start steps, stops,
 guardrails and standing rules are the ones in `plan/NEXT_SESSION_PROMPT.md`; use them, except that your task is this
 file, not that file's "The task". Branch `do/not-checked`, in a worktree:

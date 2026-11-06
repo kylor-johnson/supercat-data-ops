@@ -1,5 +1,11 @@
 # The path: why this agent exists, how it's built, and where we are
 
+> **STOP, 2026-11-05 (Kylor): re-grounding first.** Sessions kept narrowing to the health-monitor checks and building
+> outputs the charter doesn't allow (cards for successful runs, "can't see" lines on client cards). Before any fix
+> queue row, second-track work or other task note, the orchestrator runs `plan/tasks/REGROUND.md`. Step 3 is paused
+> until its Stop 2. Today everything the agent writes is for Kylor and support; nothing goes to any client and there
+> is no alert channel of any kind until the very end (`CHARTER.md`).
+
 **Every session in this repo loads this file automatically** (`CLAUDE.md` imports it). It is the frame every task
 note, stop report, review and "what's next" answer is checked against. Owner: the orchestrator; changes need Kylor's
 say. Kylor, 2026-11-04: "this can't keep happening", meaning sessions working on one slice and losing the goal.
