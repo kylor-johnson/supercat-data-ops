@@ -129,6 +129,17 @@ def run() -> list[str]:
     r.answer = "2 orders reached your ERP.\nWhat we checked: 3 of 3."
     expect("the opposite: no quantifier, nothing listed", quantifier_record(r)["sentences"] == [])
 
+    from common import check_banned
+
+    expect("banned: a client card naming the agent fails",
+           bool(check_banned("Your Data Health Monitor found 2 orders.", "BC-DO-06", audience="client")))
+    expect("banned: a client card promising SuperCat for Operations fails",
+           bool(check_banned("This comes with SuperCat for Operations.", "BC-DO-11", audience="client")))
+    expect("banned: the opposite, a support note naming the Data Health Monitor, passes",
+           not check_banned("The Data Health Monitor read 31 orders.", "BC-DO-06", audience="internal"))
+    expect("banned: 'operations' alone stays usable on a card",
+           not check_banned("Ask your operations team to resend it.", "BC-DO-06", audience="client"))
+
     import checks
     import claim_check
 
