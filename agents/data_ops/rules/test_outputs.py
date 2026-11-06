@@ -136,7 +136,7 @@ def run() -> list[str]:
 
     fx = _json.loads((HERE.parent / "evals" / "fixtures" / "MS-B1.json").read_text(encoding="utf-8"))
     expect("derived fixture: each section names its read", read_as_of(fx, "orders", "x") == "2026-11-03"
-           and read_as_of(fx, "failed_then_exported", "x") == "2026-11-05" and latest_read(fx, "2026-11-01") == "2026-11-05")
+           and read_as_of(fx, "failed_then_exported", "x") == "2026-11-05" and latest_read(fx, "2026-11-01") == "2026-11-06")
     reg = a1_push_not_resent.evaluate(fx).cards["card"][1]
     expect("A1: the count carries its own read's date, the failed tries theirs (item 6)",
            reg["orders.submitted"].period["as_of"] == "2026-11-03" and reg["ft.count"].period["as_of"] == "2026-11-05")

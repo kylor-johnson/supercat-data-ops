@@ -11,7 +11,7 @@
   "fixture_run": "This is a frozen fixture, never a customer alert.",
   "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
   "raw_source": "Raw source rows are kept privately, outside data_ops/ (raw/live_2026-11-05/r3_failed_pushes_302.json); this fixture holds the de-identified facts.",
-  "derived": "Two reads: the 31 of 31 count and the stuck and waiting rows from the BC-DO-01-L5 counter read (2026-11-03, window to Nov 3); the orders that failed a try and later reached NetSuite from live read R3 (2026-11-05). Each fact carries its own read's date; the card speaks as of the later one.",
+  "derived": "Two reads: the 31 of 31 count and the stuck and waiting rows from the BC-DO-01-L5 counter read (2026-11-03, window to Nov 3); the orders that failed a try and later reached NetSuite from live read R3 (2026-11-05). Each fact carries its own read's date; the card speaks as of the later one. The error-email recipients count is from live read R4 (2026-11-06): 0 set; the addresses themselves stay private (none were set).",
   "reads": [
    {
     "read": "BC-DO-01-L5-counter (A1 v0.3 counter read)",
@@ -29,6 +29,13 @@
     "holds": [
      "failed_then_exported"
     ]
+   },
+   {
+    "read": "R4 (error-email recipients, raw/live_2026-11-06/not_checked/f22_error_recipients.json; read_guard receipt sha256 e296b96f0d2f)",
+    "as_of": "2026-11-06",
+    "holds": [
+     "org"
+    ]
    }
   ],
   "as_of_kind": "derived"
@@ -36,7 +43,9 @@
  "org": {
   "code": "NetSuite",
   "push": true,
-  "skip_nonconfirmed": false
+  "skip_nonconfirmed": false,
+  "error_recipients": 0,
+  "error_recipients_as_of": "2026-11-06"
  },
  "window": {
   "from": "2026-10-04",

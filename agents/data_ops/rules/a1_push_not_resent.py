@@ -365,6 +365,15 @@ def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted) ->
             b.put("code.netsuite_first", NETSUITE_SINCE[1], kind="org", metric="code", scope="netsuite_email",
                   source="server_code")
             lines.append(("note_email_tries", F("note_email_tries")))
+            if "error_recipients" in org:  # read R4 (item 7): who is set today, as a count; addresses stay private
+                b.as_of = read_as_of(fx, "org", b.card_as_of)
+                n_rec = int(org.get("error_recipients") or 0)
+                if "note.recipients" not in b.reg:
+                    b.put("note.recipients", n_rec, kind="org", metric="count", scope="error_recipients",
+                          source="live_table")
+                b.put("note.recipients_on", day(parse_ts(b.as_of)), raw=b.as_of, kind="org", metric="date",
+                      scope="error_recipients", source="live_table")
+                lines.append(("note_recipients", F("note_recipients_now" if n_rec == 0 else "note_recipients_some")))
         groups: dict[str, list] = {}
         for i, r in enumerate(later):
             if len(_tries(r)) <= 1 and int(r.get("num_failures") or 0) <= 1:

@@ -188,7 +188,9 @@
     "note_error_group": "\"{fg.error}\" ({fg.count} {fg.noun}): {fg.orders}.",
     "note_failed_more": "{tr.number} ({tr.date}, {tr.total}) failed {tr.times} times before it reached {tr.erp}; the log's messages, in order: {tr.msgs}.",
     "note_failed_again": "{tr.number} ({tr.date}, {tr.total}) failed {tr.times} times and is still not in the ERP; the log's messages, in order: {tr.msgs}.",
-    "note_email_tries": "Error email: the NetSuite exporter emails the error recipients each time a try fails ({code.netsuite}; on master since {code.netsuite_since}, {code.netsuite_first}); whether that code is what ran for each of these tries (deploy dates) and who was set then: NOT CHECKED (the setting keeps no history)."
+    "note_email_tries": "Error email: the NetSuite exporter emails the error recipients each time a try fails ({code.netsuite}; on master since {code.netsuite_since}, {code.netsuite_first}); whether that code is what ran for each of these tries (deploy dates) and who was set then: NOT CHECKED (the setting keeps no history).",
+    "note_recipients_now": "Error-email recipients set as of {note.recipients_on}: {note.recipients}; so today a failed try emails nobody set on the account. Who was set when these tries failed: NOT CHECKED (the setting keeps no history).",
+    "note_recipients_some": "Error-email recipients set as of {note.recipients_on}: {note.recipients}."
   },
   "BC-DO-09": {
     "contract_version": "0.1",
