@@ -114,6 +114,10 @@ Chrome, plus a report of 5 lines or fewer, verdict first, plain words, no codes.
 
 ## 5. Part B: the plan forward (Stop 2, after Kylor's read)
 
+**Superseded 2026-11-05 (late):** Part A is done (private page `reports/reground_2026-11-06.html`). Kylor read it and
+said "figure it out"; Part B is now `plan/tasks/REGROUND_FIX.md`, built to `plan/LOCKED.md`. The list below is kept as
+background.
+
 - **Rewrite `PATH.md` section 3 around skills, not the fix queue:** all 11 skills, stage-tagged; the harness as
   shared plumbing each skill needs; a NOW for the main track and one for the second track; the board's gate stated
   honestly. Fix queue rows become items inside the skills they serve.
