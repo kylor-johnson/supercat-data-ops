@@ -19,6 +19,12 @@ parts plus the as-of it speaks for. Rules, in the order they run (the first fail
 | status_words | status_in_allowed_values.rb | a headline whose status tag is not in the fixed list, or a status word outside it ("fixed", "resolved", ...) |
 | banned_claims | (ours: banned_claims.json) | a banned term for the audience |
 
+A support note must carry its not-checked part (main track step 1; plan/LOCKED.md item 3): a note card lists
+`not_checked` in `needs`, and a needed part that is absent fails the card ("not_checked (absent)"), the same as a
+dropped required part. On an untyped note a line is that part only when it is word for word a line the check.yml
+declares, so a reworded line counts as absent; a case with no check.yml (no rule today) is matched on the words
+NOT CHECKED or "can't see" instead, and says so in its record.
+
 Cards from a check not yet on typed facts are checked untyped: each line is a part, the headline and the "What we
 checked" line are required, and only status_words and banned_claims run. The other rules are recorded as NOT CHECKED
 for that card, never as passed.
@@ -64,6 +70,7 @@ class Card:
     as_of: str
     parts: list[Part]
     typed: bool = True
+    needs: tuple = ()  # part names that must be present at all (a support note: "not_checked")
 
 
 @dataclass
@@ -301,13 +308,20 @@ def check(card: Card, reg: Registry | None = None, rules: tuple[str, ...] | None
                 req.append(part.name)
         else:
             kept.append(part)
+    present = {p.name for p in card.parts}
+    req += [f"{n} (absent)" for n in card.needs if n not in present]
     not_checked = [] if card.typed else [r for r in TYPED_RULES if r not in names]
     return Outcome(kept, dropped, req, not_checked)
 
 
-def untyped(check_id: str, audience: str, as_of: str, text: str) -> Card:
+_SAYS = re.compile(r"NOT CHECKED|\bcan't see\b")
+
+
+def untyped(check_id: str, audience: str, as_of: str, text: str, declared: list[str] | None = ()) -> Card:
     """A rendered card or note from a check not yet on typed facts: one part per line. Required: the headline and
-    the 'What we checked' line (CONTRACT invariant: every check states N of M). Note headers are skipped."""
+    the 'What we checked' line (CONTRACT invariant: every check states N of M). Note headers are skipped. A note
+    (audience 'internal') needs its not-checked part: a line equal to one of `declared` (the check.yml's lines), or,
+    with declared=None (no check.yml for this case), a line that says NOT CHECKED or "can't see"."""
     parts = []
     lines = [x for x in text.split("\n") if x.strip()]
     for i, line in enumerate(lines):
@@ -316,8 +330,11 @@ def untyped(check_id: str, audience: str, as_of: str, text: str) -> Card:
         name = "headline" if i == 0 and audience == "client" else ("checked" if line.startswith("What we checked")
                                                                       else f"line{i}")
         body = re.sub(r"^(?:- |\d+\. )", "", line)
-        parts.append(Part(name, [Claim(body, {})], required=name in ("headline", "checked")))
-    return Card(check_id, audience, as_of, parts, typed=False)
+        if audience == "internal" and (body in (declared or ()) or (declared is None and _SAYS.search(body))):
+            name = "not_checked"
+        parts.append(Part(name, [Claim(body, {})], required=name in ("headline", "checked", "not_checked")))
+    needs = ("not_checked",) if audience == "internal" else ()
+    return Card(check_id, audience, as_of, parts, typed=False, needs=needs)
 
 
 def render(parts: list[Part]) -> list[str]:

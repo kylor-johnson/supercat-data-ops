@@ -61,3 +61,9 @@ needs:
   mark: boost
   state: not_built
   why: run_record() field names not yet aligned to the factory trace contract
+# What this check can't see (main track step 1, plan/tasks/NOT_CHECKED.md). Every line goes in the support note
+# and on the run-record line, never on a client card (plan/LOCKED.md items 3 and 16). `when:` names conditions the rule
+# sets on its Result (all must hold); a line without one always applies.
+not_checked:
+- line: Feeds that don't load daily aren't watched yet: NOT CHECKED until the health record is built.
+- line: Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read).

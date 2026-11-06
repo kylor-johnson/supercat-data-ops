@@ -10,9 +10,9 @@
     "map 0.2-draft",
     "exposed 0, unknown 0, checked 13 of 13"
    ],
-   "answer": "Reps' app builds: clean. Your reps' iPad app is up to date. All 13 reps we could check are on the current version. What we checked: 13 of 13 reps who used the iPad in the last 30 days, by the app version on their latest login.",
+   "answer": "Reps' app builds: clean. Your reps' iPad app is up to date. All 13 reps we could check are on the current version. What we checked: 13 of 13 reps who used the iPad in the last 30 days, by the app version on their latest login. The build of a rep with no login in the window: NOT CHECKED. Builds from logins before each rep's latest: NOT CHECKED. The build-to-defect map is a draft: its server commit is NOT CHECKED.",
    "audience": "run_record",
-   "run_record_line": "Reps' app builds: clean. Your reps' iPad app is up to date. All 13 reps we could check are on the current version. What we checked: 13 of 13 reps who used the iPad in the last 30 days, by the app version on their latest login."
+   "run_record_line": "Reps' app builds: clean. Your reps' iPad app is up to date. All 13 reps we could check are on the current version. What we checked: 13 of 13 reps who used the iPad in the last 30 days, by the app version on their latest login. The build of a rep with no login in the window: NOT CHECKED. Builds from logins before each rep's latest: NOT CHECKED. The build-to-defect map is a draft: its server commit is NOT CHECKED."
   }
  ]
 }

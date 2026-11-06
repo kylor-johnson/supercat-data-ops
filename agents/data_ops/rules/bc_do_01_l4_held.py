@@ -87,6 +87,13 @@ def looks_real(h: dict, types: dict | None, skip_nonconfirmed: bool = False) -> 
 
 
 def evaluate(fx: dict) -> Result:
+    res = _evaluate(fx)
+    if (fx.get("export") or {}).get("push"):  # the held state was read: checks/BC-DO-01/check.yml `when: held`
+        res.conditions = {"held", "erp"}
+    return res
+
+
+def _evaluate(fx: dict) -> Result:
     win = fx["window"]
     first, last = day_range(parse_ts(win["from"]), parse_ts(win["to"]))
     orders = fx.get("orders") or {}

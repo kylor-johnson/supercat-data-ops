@@ -6,6 +6,12 @@ judgment depends on, and what it needs from the shared foundation (each blocking
 The YAML is a small subset (no PyYAML in this environment): top-level `key: value`, lists of scalars (`- x`), and
 lists of flat mappings (`- name: x` then indented `key: value`). load() reads it; validate() refuses a file that
 names an unknown claim rule, a case that isn't in the golden set, or a need without a mark.
+
+Every check also declares what it can't see (main track step 1): a `not_checked` list of lines, each with an optional
+`when:` (conditions the rule sets on its Result, all of which must hold), or `none_because: <reason>` when it can see
+everything it claims. An empty list without a reason is refused. Each line says NOT CHECKED or "can't see", holds no
+digit (the claim check's no_bare_numbers runs on typed notes) and goes in the support note and on the run-record line,
+never on a client card (plan/LOCKED.md items 3 and 16; common.finish writes them).
 """
 
 from __future__ import annotations
@@ -20,6 +26,11 @@ FIELDS = ("check", "title", "rules", "audience", "typed", "fact_ids", "card_part
           "server_commit", "needs")
 MARKS = ("blocking", "boost")
 STATES = ("built", "not_built")
+# The check folder for each rule key (run_rules.RULES) or pair id: whose not_checked lines a run writes.
+CHECK_OF_KEY = {"DO-01": "BC-DO-01", "BC-DO-01-L5": "BC-DO-01", "BC-DO-01-L4": "BC-DO-01", "DO-06": "BC-DO-02",
+                "RV1": "BC-DO-03", "DO-10": "DO-10", "BC-DO-05": "BC-DO-05", "BC-DO-06": "BC-DO-06",
+                "BC-DO-07": "BC-DO-07", "BC-DO-08": "BC-DO-08", "BC-DO-09": "BC-DO-09", "BC-DO-11": "BC-DO-11"}
+SAYS_NOT_CHECKED = re.compile(r"NOT CHECKED|\bcan't see\b")
 
 
 def _scalar(v: str):
@@ -71,8 +82,38 @@ def required_parts(check: dict, reader: str) -> set:
     return out
 
 
+_ALL: dict | None = None
+
+
 def all_checks() -> dict[str, dict]:
     return {p.parent.name: load(p) for p in sorted(CHECKS.glob("*/check.yml"))}
+
+
+def check_of(key: str | None) -> str | None:
+    return CHECK_OF_KEY.get(key or "")
+
+
+def declared_lines(check_id: str | None) -> list[str]:
+    """Every not-checked line the check declares, whatever its condition (the claim check matches against these)."""
+    global _ALL
+    if _ALL is None:
+        _ALL = all_checks()
+    c = _ALL.get(check_id or "")
+    return [x["line"] for x in (c or {}).get("not_checked") or [] if isinstance(x, dict)]
+
+
+def not_checked_lines(check_id: str | None, conditions=()) -> list[str]:
+    """The lines that apply to this run: every line whose `when:` conditions all hold (a line without one always does)."""
+    global _ALL
+    if _ALL is None:
+        _ALL = all_checks()
+    c = _ALL.get(check_id or "")
+    held = set(conditions)
+    out = []
+    for x in (c or {}).get("not_checked") or []:
+        if isinstance(x, dict) and set(str(x.get("when") or "").split()) <= held:
+            out.append(x["line"])
+    return out
 
 
 def validate(golden: dict) -> list[str]:
@@ -101,6 +142,19 @@ def validate(golden: dict) -> list[str]:
                 bad.append(f"{name}: part {p.get('name')} required must be true, false, client or support")
         if not any(p.get("required") is True for p in c["card_parts"]):
             bad.append(f"{name}: no part required for every reader")
+        nc = c.get("not_checked")
+        if not nc and not c.get("none_because"):
+            bad.append(f"{name}: no not_checked lines and no none_because reason")
+        for x in nc or []:
+            line = x.get("line") if isinstance(x, dict) else None
+            if not line:
+                bad.append(f"{name}: a not_checked entry without a line: {x!r}")
+            elif not SAYS_NOT_CHECKED.search(line):
+                bad.append(f"{name}: not_checked line says neither NOT CHECKED nor can't see: {line!r}")
+            elif re.search(r"\d", line):
+                bad.append(f"{name}: not_checked line holds a digit (typed notes would drop it): {line!r}")
+        if not any(not str((x or {}).get("when") or "") for x in nc or [] if isinstance(x, dict)) and nc:
+            bad.append(f"{name}: every not_checked line has a condition; one must always apply")
         if not (CHECKS / name / "contract.md").is_file():
             bad.append(f"{name}: no contract.md")
     owned = [x for c in all_checks().values() for x in c.get("owns_cases", [])]

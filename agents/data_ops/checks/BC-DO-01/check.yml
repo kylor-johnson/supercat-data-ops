@@ -92,3 +92,19 @@ needs:
   mark: boost
   state: not_built
   why: run_record() field names not yet aligned to the factory trace contract
+# What this check can't see (main track step 1, plan/tasks/NOT_CHECKED.md). Every line goes in the support note
+# and on the run-record line, never on a client card (plan/LOCKED.md items 3 and 16). `when:` names conditions the rule
+# sets on its Result (all must hold); a line without one always applies.
+not_checked:
+- line: We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check.
+- line: We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check.
+- line: Whether each order landed correctly in your ERP (order type, freight, customer and PO number): NOT CHECKED. We can't see inside your ERP yet.
+  when: erp
+- line: The payment token your ERP gets with each order: NOT CHECKED. We can't see it from our side.
+  when: netsuite
+- line: Whether the error emails reached anyone: NOT CHECKED (no mail log is read).
+  when: push
+- line: Why an order waits with no failure recorded: NOT CHECKED (the job queue is not read).
+  when: push
+- line: Why each order was held: NOT CHECKED (it is written to the error tracker, which we don't read).
+  when: held

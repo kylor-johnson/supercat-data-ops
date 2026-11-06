@@ -54,3 +54,10 @@ needs:
   mark: boost
   state: not_built
   why: run_record() field names not yet aligned to the factory trace contract
+# What this check can't see (main track step 1, plan/tasks/NOT_CHECKED.md). Every line goes in the support note
+# and on the run-record line, never on a client card (plan/LOCKED.md items 3 and 16). `when:` names conditions the rule
+# sets on its Result (all must hold); a line without one always applies.
+not_checked:
+- line: The build of a rep with no login in the window: NOT CHECKED.
+- line: Builds from logins before each rep's latest: NOT CHECKED.
+- line: The build-to-defect map is a draft: its server commit is NOT CHECKED.

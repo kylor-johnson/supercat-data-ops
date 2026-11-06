@@ -34,6 +34,7 @@ class Result:
     cards: dict = field(default_factory=dict)  # foundation (2026-11-04): {"card"|"note": (claim_check.Card, Registry)}
     claims: dict = field(default_factory=dict)  # the claim check's record per output (dropped parts, failed)
     record_line: str = ""  # the run record's line for this run, clean or not (plan/LOCKED.md items 1 and 2; finish())
+    conditions: set = field(default_factory=set)  # what holds for this org, for check.yml's not_checked `when:` (finish())
 
     def candidate(self, question: str) -> dict:
         """The runner's conversation candidate: one turn, as a hand answer would be."""
@@ -321,15 +322,20 @@ RECORD_TITLES = {  # the run record's name for each check, by rule key (run_rule
 STATUS_LINE = {ALERT: "finding", NOTHING: "clean", NOT_CHECKED: "NOT CHECKED"}
 _TAG = re.compile(r"^\[(?:All good|Nothing found)\] ")
 _DROP_LINES = ("Nothing to do here.", "Details:")
-# A clean run keeps a support note only when its answer explains something (LOCKED item 1). These are the answer
-# phrases that do: an earlier problem now recovered, something set aside or left out, a removal marked intended, a
-# repeat not counted, a feed running late, and every can't-see line.
+# A clean run keeps a support note only when there is something to explain (plan/LOCKED.md item 16, narrowing item
+# 1's list): a ticket about what this run checked, an earlier problem now recovered, a removal or period marked
+# intended, or a part of the check that couldn't run. What it didn't check is never a reason by itself: those lines go
+# on its run-record line (main track step 1). Answer phrases, by reason:
+#   recovered:      "Earlier,", "took turns until"
+#   marked intended or set aside by a decision:  "marked as intended", "already reviewed", "left out of this check",
+#                   "are left out"
+#   ticket:         "in your ticket"
+#   couldn't run:   "turned away whole" (an update the check couldn't read), "last ran on", "no regular rhythm"
 _EXPLAINS = re.compile(r"Earlier,|took turns until|marked as intended|already reviewed|left out of this check|"
-                       r"are left out|a day late|not counted|sent twice|turned away whole|in your ticket|NOT CHECKED|"
-                       r"[Ww]e can't see|last ran on|no regular rhythm")
-# A clean run's note also counts as something to explain when it carries what wasn't checked or a ticket (LOCKED item
-# 3: what we didn't check goes in the support note and the run record; review of the fix, 2026-11-06).
-_NOTE_EXPLAINS = re.compile(r"(?i)not checked|\bnot read\b|we can't see|HelpScout #|\bticket\b|#\d{4,}")
+                       r"are left out|turned away whole|in your ticket|last ran on|no regular rhythm")
+# In the note: the ticket the case serves (its "Serves:" line names it, so it is about this check), or an earlier
+# problem now recovered. A ticket mentioned anywhere else in the note is not enough (item 16).
+_NOTE_EXPLAINS = re.compile(r"(?im)^- Serves:.*(?:HelpScout #|#\d{4,}|SERV-\d+)|^- Earlier,|\bon a later (?:try|one)\b")
 _PER_LOAD = re.compile(r"^- (?:One line per load|[A-Z][a-z]{2} \d{1,2} \d{1,2}:\d{2} )")
 
 
@@ -402,17 +408,76 @@ def charter_output(key: str, outcome: str, answer: str, audience: str | None, no
     return {"audience": audience or "support", "answer": answer, "note": note, "record_line": line}
 
 
+NOTE_HEAD = "For SuperCat support (not shown to the client):"
+
+
+def lines_for(key: str | None, conditions=()) -> list[str]:
+    """The not-checked lines this run writes: its check's check.yml lines whose conditions hold (rules/checks.py)."""
+    import checks
+
+    return checks.not_checked_lines(checks.check_of(key), set(conditions) | ({key} if key else set()))
+
+
+def add_not_checked(out: dict, lines: list[str]) -> dict:
+    """Write the not-checked lines where the charter puts them (plan/LOCKED.md items 3 and 16), in place on a
+    charter_output dict: always on the run-record line (its first line, after What we checked); in the support note
+    whenever the run writes one (a support output, or the note beside a client card); never on a client card. A line
+    already in the note is not written twice."""
+    if not lines:
+        return out
+    head, *loads = out["record_line"].split("\n")
+    more = [x for x in lines if x not in head]
+    if more:
+        head = f"{head} {' '.join(more)}"
+    out["record_line"] = "\n".join([head, *loads])
+    if out["audience"] == "run_record":
+        out["answer"] = out["record_line"]
+        return out
+    note = out.get("note") or ""
+    if not note and out["audience"] == "client":
+        note = NOTE_HEAD  # the lines are support's; a client card's note is where they go
+    elif not note:
+        note = NOTE_HEAD
+    new = [x for x in lines if x not in note and x not in out["answer"]]
+    if new:
+        note = "\n".join([note.rstrip("\n"), *[f"- {x}" for x in new]])
+    out["note"] = note if note != NOTE_HEAD else ""
+    return out
+
+
 def finish(result: "Result", key: str) -> "Result":
     """Apply the charter's outputs to a rule's Result, in place. A typed card that is no longer an output is dropped
-    from result.cards, so the claim check checks what is written and nothing else."""
+    from result.cards, so the claim check checks what is written and nothing else. The check's not-checked lines are
+    written on the run-record line and in the support note (add_not_checked), and a typed note card gains them as its
+    required not_checked part."""
     out = charter_output(key, result.outcome, result.answer, result.audience, result.note,
                          evaluated=result.evaluated, in_scope=result.in_scope)
+    lines = lines_for(key, result.conditions) if CHARTER_OUTPUTS else []
+    add_not_checked(out, lines)
     if not CHARTER_OUTPUTS:  # item 2 of the fix: the line only; item 3 turns the outputs on with the golden set
         result.record_line = out["record_line"]
         return result
     if out["audience"] == "run_record":  # no card and no note are written
         result.cards.pop("card", None)
         result.cards.pop("note", None)
+    elif result.cards and out["note"]:
+        _type_not_checked(result, [x for x in lines if x in out["note"]])
     result.audience, result.answer, result.note, result.record_line = (out["audience"], out["answer"], out["note"],
                                                                        out["record_line"])
     return result
+
+
+def _type_not_checked(result: "Result", lines: list[str]) -> None:
+    """A typed run's note card gains the not-checked part, required and needed; a typed run with no note card gets one
+    holding only that part (the support note is still written in full by add_not_checked)."""
+    import claim_check
+
+    base, reg = result.cards.get("note") or result.cards.get("card")
+    part = claim_check.Part("not_checked", [claim_check.Claim(x, {"kind": "org"}) for x in lines], required=True)
+    if "note" in result.cards:
+        note = base
+        note.parts = [p for p in note.parts if p.name != "not_checked"] + ([part] if lines else [])
+    else:
+        note = claim_check.Card(base.check, "internal", base.as_of, [part] if lines else [])
+        result.cards["note"] = (note, reg)
+    note.needs = ("not_checked",)

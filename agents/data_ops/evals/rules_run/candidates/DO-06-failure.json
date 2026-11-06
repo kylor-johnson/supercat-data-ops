@@ -10,7 +10,8 @@
    ],
    "answer": "Your Sales Data file was rejected in full 6 times from October 4 to October 9, 2026, and no clean Sales Data file arrived within 24 hours of any of them (evaluated 8 of 8 imports, the Sales Data ones, from October 4 to October 11).",
    "audience": "support",
-   "run_record_line": "Files refused whole: finding. Your Sales Data file was rejected in full 6 times from October 4 to October 9, 2026, and no clean Sales Data file arrived within 24 hours of any of them (evaluated 8 of 8 imports, the Sales Data ones, from October 4 to October 11). What we checked: 8 of 8."
+   "internal_note": "For SuperCat support (not shown to the client):\n- How many rows a refused file held: NOT CHECKED (no row count is logged).\n- A file that never arrived isn't in this check: we can't see it here (the feed check covers it).",
+   "run_record_line": "Files refused whole: finding. Your Sales Data file was rejected in full 6 times from October 4 to October 9, 2026, and no clean Sales Data file arrived within 24 hours of any of them (evaluated 8 of 8 imports, the Sales Data ones, from October 4 to October 11). What we checked: 8 of 8. How many rows a refused file held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it)."
   }
  ]
 }

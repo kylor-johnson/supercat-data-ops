@@ -221,9 +221,22 @@ def evaluate_rows(fx: dict) -> Result:
     return Result(RULE_ID, VERSION, outcome, submitted, submitted, answer, base, rows, note, audience)
 
 
+def conditions(fx: dict) -> set:
+    """What holds for this org, for the not_checked lines' `when:` (checks/BC-DO-01/check.yml): orders pushed to an ERP,
+    and which exporter."""
+    org = fx.get("org") or {}
+    push = bool(org.get("push"))
+    code = str(org.get("code") or org.get("export_type") or "").lower()
+    return ({"push", "erp"} if push else set()) | ({"netsuite"} if push and "netsuite" in code else set())
+
+
 def evaluate(fx: dict) -> Result:
-    if "stuck" in fx:
-        return evaluate_rows(fx)
+    res = evaluate_rows(fx) if "stuck" in fx else _evaluate_v02(fx)
+    res.conditions = conditions(fx)
+    return res
+
+
+def _evaluate_v02(fx: dict) -> Result:
     # v0.2 path (sentence): the older fixtures carry counts per order type only.
     org = fx["org"]
     days = window_days(fx["header"].get("window", ""), LOOKBACK_DAYS)

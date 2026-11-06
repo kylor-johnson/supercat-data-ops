@@ -8,9 +8,9 @@
     "rule A2 v0.2",
     "evaluated 23 of 30"
    ],
-   "answer": "Files refused whole: clean. Nothing to report for Products files: evaluated 23 of 30 imports (the Products ones), none found without a clean file within 24 hours. What we checked: 23 of 30.",
+   "answer": "Files refused whole: clean. Nothing to report for Products files: evaluated 23 of 30 imports (the Products ones), none found without a clean file within 24 hours. What we checked: 23 of 30. How many rows a refused file held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it).",
    "audience": "run_record",
-   "run_record_line": "Files refused whole: clean. Nothing to report for Products files: evaluated 23 of 30 imports (the Products ones), none found without a clean file within 24 hours. What we checked: 23 of 30."
+   "run_record_line": "Files refused whole: clean. Nothing to report for Products files: evaluated 23 of 30 imports (the Products ones), none found without a clean file within 24 hours. What we checked: 23 of 30. How many rows a refused file held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it)."
   }
  ]
 }

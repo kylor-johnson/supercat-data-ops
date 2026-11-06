@@ -10,7 +10,8 @@
    ],
    "answer": "Order email is on for iPad orders, but no recipient is set on your account, its backup, or any of your 22 user groups, and 994 orders were submitted in the last 180 days, the latest on October 26, 2026 (evaluated 24 of 24 recipient settings).",
    "audience": "support",
-   "run_record_line": "Order email recipients: finding. Order email is on for iPad orders, but no recipient is set on your account, its backup, or any of your 22 user groups, and 994 orders were submitted in the last 180 days, the latest on October 26, 2026 (evaluated 24 of 24 recipient settings). What we checked: 24 of 24."
+   "internal_note": "For SuperCat support (not shown to the client):\n- We can't see whether the order emails reach anyone: we read the settings, not a mail log.\n- We can't see bounced or blocked addresses.",
+   "run_record_line": "Order email recipients: finding. Order email is on for iPad orders, but no recipient is set on your account, its backup, or any of your 22 user groups, and 994 orders were submitted in the last 180 days, the latest on October 26, 2026 (evaluated 24 of 24 recipient settings). What we checked: 24 of 24. We can't see whether the order emails reach anyone: we read the settings, not a mail log. We can't see bounced or blocked addresses."
   }
  ]
 }

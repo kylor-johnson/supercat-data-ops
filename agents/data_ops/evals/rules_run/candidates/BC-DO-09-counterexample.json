@@ -9,9 +9,9 @@
     "evaluated 5 of 7",
     "watched 5 of 7 file types; stopped 0"
    ],
-   "answer": "Feeds still arriving: clean. Every file that loads daily is still arriving. Images, Inventory, Product Stories, Products and Taxonomies: each loaded on its usual day. What we checked: 5 of 7 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched.",
+   "answer": "Feeds still arriving: clean. Every file that loads daily is still arriving. Images, Inventory, Product Stories, Products and Taxonomies: each loaded on its usual day. What we checked: 5 of 7 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched. Feeds that don't load daily aren't watched yet: NOT CHECKED until the health record is built. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read).",
    "audience": "run_record",
-   "run_record_line": "Feeds still arriving: clean. Every file that loads daily is still arriving. Images, Inventory, Product Stories, Products and Taxonomies: each loaded on its usual day. What we checked: 5 of 7 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched."
+   "run_record_line": "Feeds still arriving: clean. Every file that loads daily is still arriving. Images, Inventory, Product Stories, Products and Taxonomies: each loaded on its usual day. What we checked: 5 of 7 file types load on a daily rhythm and were checked. Customers and Product Image Downloads load irregularly and aren't watched. Feeds that don't load daily aren't watched yet: NOT CHECKED until the health record is built. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)."
   }
  ]
 }

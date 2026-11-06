@@ -188,9 +188,13 @@ def claim_check_all(manifest: dict, outputs: dict) -> int:
         else:
             as_of = "2100-01-01"  # untyped: the as-of rule does not run
             checked = [("card", claim_check.check(claim_check.untyped(case["pair_id"], "client", as_of, turn["answer"])))]
-            if turn.get("internal_note"):
+            if turn.get("internal_note"):  # its not-checked part: the check.yml's lines, word for word (None: no check)
+                import checks
+
+                chk = checks.check_of(rule_key(case))
+                declared = checks.declared_lines(chk) if chk else None
                 checked.append(("note", claim_check.check(
-                    claim_check.untyped(case["pair_id"], "internal", as_of, turn["internal_note"]))))
+                    claim_check.untyped(case["pair_id"], "internal", as_of, turn["internal_note"], declared))))
         for name, out in checked:
             rec = {"case": case["id"], "check": case["pair_id"], "output": name, "typed": bool(cards), **out.record()}
             rows.append(rec)
