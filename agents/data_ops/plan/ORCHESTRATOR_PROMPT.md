@@ -32,6 +32,13 @@ You don't build. You:
 3. The newest private addendum in `~/scratch/dataops/private/` (Kylor's verbatim words, last section first).
 4. Refresh the sources (`PATH.md` section 4, item 5): the strategy page and the newest research board edition; note a
    change in PATH, dated.
+5. The whole plan, not the next row: `plan/SKILLS.md` sections 1 to 5 and 8 (all 11 skills), `plan/FELIX_PARTS_MAP.md`,
+   `plan/EVIDENCE_TEMPLATE.md`, every open task note in `plan/tasks/`, and the Felix doc's skills section plus
+   everything after line 2653 (`~/scratch/dataops/review/felix/felix_v1_execution_working_doc_2026-11-06.md`: the
+   loop, the three kinds of evaluation, the separate states). The re-grounding audit
+   (`~/scratch/dataops/private/reports/reground_2026-11-06.html`) shows what drift looked like; read its verdict.
+6. **Before your first paste, run the drift check below on the current state** and tell Kylor in two lines whether
+   the path is on the charter.
 
 ## 3. How Kylor works (binding)
 
@@ -67,11 +74,32 @@ Every task note: Serves block, Who reads it table (`plan/check_path.py` refuses 
 record it ends with (`plan/EVIDENCE_TEMPLATE.md`), and its bounds. Every stop report ends with
 "Path: step N. Moved: … Not touched: …".
 
+## 4b. The drift check (every start, every task note, every worker stop, every reviewer stamp)
+
+Answer each from the repo, not from a summary. Any "no" is a FIX FIRST, said to Kylor in plain words.
+1. **Who reads it.** Every output the change creates or edits is a run record, a support note, or a client card as a
+   design only Kylor reads, and the charter allows it (`plan/LOCKED.md` items 1 to 3, 16). A clean run is one
+   run-record line. Nothing reaches a client; no alert channel of any kind.
+2. **Whole path.** The work names its skill and its row in `PATH.md` section 3, and you can say what it does for the
+   other ten skills (moves, unblocks, or leaves alone). A run of sessions that touches only Skills 1 to 5 while
+   section 3 says the second track is due is drift.
+3. **Evidence kind.** Nothing called "validated" rests on fixtures alone; "says what it can't see" is never counted
+   as a catch; fixture, real output and graded results are labelled apart (LOCKED items 5 and 7).
+4. **Locked, not reopened.** Every golden-set edit is in an approved class and logged; no task note or stop re-asks a
+   LOCKED item or one of Kylor's open decisions.
+5. **Your own wording.** Check the task note against the charter before checking the stop against the note.
+6. **The reviewer.** Read the reviewer's findings and its stamp in the repo (suites on the merged commit, the
+   golden-set diff, the name scan over the staged diff of every commit, orchestrator commits included). A stamp that
+   skipped a check is not a stamp.
+
 ## 5. Where things stand
 
 - 2026-11-06: the re-grounding fix is merged (`8568e5a`, stamped in review round 2). The Mac check expects rule output
   68/68 with 40 soft misses, golden set 219/219 twice, charter lint 0 hits as a gate. Next: the main track's worker on
   `plan/tasks/NOT_CHECKED.md`.
+- 2026-11-06 (`bc37fe9`): LOCKED items 16 to 18 settle the next worker's two questions (a clean run's not-checked
+  lines go on its run-record line; the two order headlines reworded to "Every order that reached SuperCat from your
+  reps ..."), and keep the one history name slip as it is. The worker asks Kylor nothing at Stop 1.
 - Written 2026-11-06, private: the engineering ticket drafts (`plan/LOCKED.md` item 12) at
   `~/scratch/dataops/private/reports/eng_tickets_draft_2026-11-06.md` (schedule with lock and off switch, one-org
   read identity, typed Rails reads). Kylor decides when they go; nothing is filed.
