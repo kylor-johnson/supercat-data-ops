@@ -20,7 +20,7 @@ RULES = [f"{D}/rules/{f}" for f in ("a1_push_not_resent.py", "a2_rejected_no_rec
                                      "rv1_accepted_with_issues.py", "bc_do_06_sent_not_stored.py", "bc_do_07_exposed_builds.py",
                                      "common.py", "RULES.md", "bc_do_01_l4_held.py", "bc_do_09_feed_stopped.py", "bc_do_05_pictures.py",
                                      "bc_do_08_inventory_overwrite.py", "bc_do_11_customers_refused.py",
-                                     "facts.py", "claim_check.py", "load_ledger.py", "checks.py", "read_guard.py")]
+                                     "facts.py", "claim_check.py", "load_ledger.py", "checks.py", "read_guard.py", "typed.py")]
 DATA = [f"{D}/rules/{f}" for f in ("templates.json", "banned_claims.json", "build_defect_map.json", "rubric.json")]
 RUNNERS = [f"{D}/rules/run_rules.py", f"{D}/rules/run_live.py", f"{D}/rules/run_order_truth.py",
            f"{D}/rules/test_foundation.py", f"{D}/rules/test_ledger.py", f"{D}/rules/test_read_guard.py",

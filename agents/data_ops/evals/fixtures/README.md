@@ -1,5 +1,7 @@
 # Fixture status, 2026-10-26 (rebuilt 2026-10-27 01:10Z on active orgs; DO-10 counter and DO-11 redone 01:37Z)
 
+Ids renamed 2026-11-06 (main track step 1, one id per meaning): the order-email check DO-10 is now **BC-DO-12** (fixtures `BC-DO-12-*.json`, folder `checks/BC-DO-12`); the parked same-order-twice cases DO-11 are now **BC-DO-10** (fixtures `BC-DO-10-*.json`). This dated page keeps the old ids below.
+
 Raw source rows are kept privately, outside `data_ops/`. The extractors read them from `$DATAOPS_RAW` (default `~/scratch/dataops/private/raw`). This folder holds only the de-identified fixtures. Each fixture header says the same in `raw_source`.
 
 | Case | Failure | Counter | Status |

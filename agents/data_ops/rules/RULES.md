@@ -1,7 +1,7 @@
 # Detection rules: what each one means
 
 Written by the lead from the code and fixtures. Kylor set the meaning lines for A1, A2 and A3 on
-2026-10-27 (decision 4) and RV1 and the DO-11 line below (decisions 1 and 2). Each rule is read against
+2026-10-27 (decision 4) and RV1 and the BC-DO-10 line below (decisions 1 and 2). Each rule is read against
 the server code and Postgres; the Rails owner is asked only what those cannot answer. Each rule is a module in this folder with a version, a live read
 (`LIVE_SQL`, one org per run) and `evaluate()`, which turns the read into one fixed sentence.
 
@@ -13,7 +13,7 @@ A3 v0.1, RV1 v0.1, OT6 v0.2, OT7 v0.1); later the same day PASS 17/17; with OT1-
 | --- | --- | --- | --- | --- | --- | --- |
 | A1 v0.3 | DO-01, BC-DO-01-L5 | Did my submitted orders reach my ERP? | An active submitted order in a push org had a failed send, is still unexported, was submitted 24 hours to 180 days ago, and is of an order type the org's ERP accepted at least once in that window | Every counted order with a failed send was exported later; stuck orders of types the ERP never accepted are named as not counted | Export type is blank or Pull (no push); no failed send in the window | Orders with at least one failed send in the window |
 | A2 v0.2 | DO-06 | Did the data files I sent load? | A file type was rejected whole (fatal) and no clean file of that type arrived within 24 hours | Every whole-file rejection was followed by a clean file within 24 hours; nothing rejected whole | No import in the last 30 days | Imports of that file type, out of all imports in the window |
-| A3 v0.1 | DO-10 | Is anyone receiving my order emails? | Order email is on (device setting, or the web flag) and no recipient is set at the account, backup or any user group, with orders submitted in 180 days | A recipient is set; order email is off; no orders in 180 days | Never: every input is a stored setting | Recipient settings: account, backup, one per user group |
+| A3 v0.1 | BC-DO-12 | Is anyone receiving my order emails? | Order email is on (device setting, or the web flag) and no recipient is set at the account, backup or any user group, with orders submitted in 180 days | A recipient is set; order email is off; no orders in 180 days | Never: every input is a stored setting | Recipient settings: account, backup, one per user group |
 | RV1 v0.2 | RV1 | Which accepted files need a review? | A file was accepted (not rejected whole) with refused rows or warnings, and the issue's pattern has not been approved. Not an alert: a review item. Patterns in 2 or more files are marked repeating. v0.2 (2026-11-05, fix queue row 2): a pattern in every load of a feed is counted per load (items each load names); lines the file reader skipped are counted apart, as rows that didn't load; an unknown header is named as a column skipped in every row; one line per load, every feed, in the support note; on typed facts and the claim check; support only | No accepted file has an unapproved issue; approved patterns are counted and named as approved | No import in the last 30 days | Imports in the last 30 days |
 | OT6 v0.4 | BC-DO-06 | Did every order my reps sent from the iPad get stored? | Per order (uuid), the rep's last send in the window is not stored, no later version is stored, and it is not a same-total repeat: a changed revision never stored, or a new order with nothing stored. Repeats (same total as the stored copy) are named and not counted. Next step: Order Recovery where it can show the order, else the rep resends. v0.3, with the org briefing: an open order whose base number support reviewed with the org is named "already reviewed" and not counted again; one last sent inside a period set aside by decision is named as left out, never as reviewed | Every order sent is stored, renumbered or a repeat | The audit record could not be read; no order sent in the window | Orders (uuids) sent in the window |
 | OT1-L4 v0.2 | BC-DO-01 (class L4) | Is any order my reps sent stored but held back from my ERP? | In a push org, a submitted, active order in the window is not marked for export and not exported (the server stored it and holds it). Orders whose earlier copy (same uuid) the ERP took are named in their own sentence with a question for the rep, not a release. The hold reason is never named. Next step: ask SuperCat support to release it; the order page's Resend does not send a held order | Every order submitted in the window is marked for export (exported or not: A1 covers failed sends) | Export type is blank or Pull (every order reads not-for-export); no order submitted in the window; the read failed | Orders submitted in the window |
@@ -131,7 +131,7 @@ org's connection, which is engineering's. The October fleet extracts (`evals/ext
    configured in the Admin Console that the file does not carry, or a customer field such as an address
    that is not filled. Built as RV1; A2 is unchanged except its window (30 days, was 8).
 2. **A resubmitted order matters only when its order number changed.** A1 is unchanged: an order sent
-   again under the same order number is the same order. A new rule (DO-11, below) flags an order that came
+   again under the same order number is the same order. A new rule (BC-DO-10, below) flags an order that came
    in again under a new order number, so the admin knows to check the ERP for copies when reconciling.
 3. **A1 keeps 180 days.** No age cap.
 4. **The meaning lines above stand.**
@@ -154,12 +154,12 @@ org's connection, which is engineering's. The October fleet extracts (`evals/ext
 
 ## Not yet a rule
 
-- **DO-11, same order sent again under a new order number** (decision 2). Flag for review when an order's
+- **BC-DO-10, same order sent again under a new order number** (decision 2). Flag for review when an order's
   uuid appears again on a later order whose order number differs (the server adds a suffix,
   `app/models/order.rb:797-816`) and the earlier copy was exported, so both may sit in the ERP. Silent when
   the order number is unchanged, or the earlier copy never reached the ERP. Post-fix data (after 12 Aug):
   244 of 404 same-type repeats had a suffixed number; 91 repeats were exported twice, at 5 orgs. Lane:
-  review item, internal first; customer-facing once the per-export-type duplicate table (`plan/history/SPEC_A1_RESEND.md`) is checked against the receiving system. DO-11 is parked.
+  review item, internal first; customer-facing once the per-export-type duplicate table (`plan/history/SPEC_A1_RESEND.md`) is checked against the receiving system. BC-DO-10 is parked.
 - **DO-13, imported prices did not land** (drift edit 2): fire only on a visible imported level that at
   least one customer defaults to and that is priced on fewer than half of active products; a level priced
   through contract prices, and a mostly unpriced level no customer uses, stay silent.

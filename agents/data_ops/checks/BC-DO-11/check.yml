@@ -129,3 +129,9 @@ needs:
   mark: boost
   state: not_built
   why: run_record() field names not yet aligned to the factory trace contract
+# What this check can't see (main track step 1, plan/tasks/NOT_CHECKED.md). Every line goes in the support note
+# and on the run-record line, never on a client card (plan/LOCKED.md items 3 and 16). `when:` names conditions the rule
+# sets on its Result (all must hold); a line without one always applies.
+not_checked:
+- line: Whether your ERP's customer list matches: NOT CHECKED.
+- line: Whether a customer left out of a file was left out on purpose: NOT CHECKED; what a file holds is the client's choice.

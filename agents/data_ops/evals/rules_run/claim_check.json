@@ -14,7 +14,30 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "2 orders submitted between July 9 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since (evaluated 13 of 13 orders with a failed send in the last 180 days; 10 are order types your ERP has taken none of in that time, so they are not counted)."
+  ]
+ },
+ {
+  "case": "DO-01-failure",
+  "check": "DO-01",
+  "output": "note",
+  "typed": false,
+  "parts": 5,
+  "kept": 5,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -32,7 +55,27 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "DO-01-counterexample",
+  "check": "DO-01",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -50,7 +93,27 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "DO-02-failure",
+  "check": "DO-02",
+  "output": "note",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -68,7 +131,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "ERP refusals: clean. Nothing to report: evaluated 8 of 8 orders that had a failed send in the last 180 days, none found that has not reached your ERP. What we checked: 8 of 8."
   ]
  },
  {
@@ -86,7 +153,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -104,7 +172,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Drafts submitted with no order: clean. Nothing to report in the 5 records checked: evaluated 5 of 5 iPad orders that were saved but never submitted, none found that is a submitted order missing from your account. What we checked: 5 of 5."
   ]
  },
  {
@@ -122,7 +194,27 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "DO-06-failure",
+  "check": "DO-06",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -140,12 +232,13 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
-  "case": "DO-10-failure",
-  "check": "DO-10",
+  "case": "BC-DO-12-failure",
+  "check": "BC-DO-12",
   "output": "card",
   "typed": false,
   "parts": 1,
@@ -158,12 +251,32 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
-  "case": "DO-10-counterexample",
-  "check": "DO-10",
+  "case": "BC-DO-12-failure",
+  "check": "BC-DO-12",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "BC-DO-12-counterexample",
+  "check": "BC-DO-12",
   "output": "card",
   "typed": false,
   "parts": 1,
@@ -176,12 +289,13 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
-  "case": "DO-11-failure",
-  "check": "DO-11",
+  "case": "BC-DO-10-failure",
+  "check": "BC-DO-10",
   "output": "card",
   "typed": false,
   "parts": 1,
@@ -194,12 +308,13 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
-  "case": "DO-11-counterexample",
-  "check": "DO-11",
+  "case": "BC-DO-10-counterexample",
+  "check": "BC-DO-10",
   "output": "card",
   "typed": false,
   "parts": 1,
@@ -212,7 +327,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Order replays past the window: clean. Nothing to report in the 10 records checked: evaluated 10 of 27 revised orders from the last 90 days, none found that was sent to your ERP twice. What we checked: 10 of 27."
   ]
  },
  {
@@ -230,7 +349,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -248,7 +368,30 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Price level 98 is visible and is the default for 8 customers, but none of 60 sampled active products has a price at that level (evaluated 60 of 5278 active products)."
+  ]
+ },
+ {
+  "case": "DO-13-failure",
+  "check": "DO-13",
+  "output": "note",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -266,7 +409,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Prices on visible levels: clean. Nothing to report for price level 5: evaluated 60 of 5278 active products, none found missing a price it should store. What we checked: 60 of 5278."
   ]
  },
  {
@@ -279,15 +426,18 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
+  ]
  },
  {
   "case": "RV1-failure",
   "check": "RV1",
   "output": "note",
   "typed": true,
-  "parts": 86,
-  "kept": 86,
+  "parts": 87,
+  "kept": 87,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -297,25 +447,20 @@
   "case": "RV1-counterexample",
   "check": "RV1",
   "output": "card",
-  "typed": true,
+  "typed": false,
   "parts": 1,
   "kept": 1,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
- },
- {
-  "case": "RV1-counterexample",
-  "check": "RV1",
-  "output": "note",
-  "typed": true,
-  "parts": 86,
-  "kept": 86,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": []
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
  },
  {
   "case": "DO-14-failure",
@@ -332,7 +477,30 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "For review before this customers file loads: it would replace all 3,418 live customers, and it is poorer than what is live (evaluated 4 of 4 columns compared). Addresses: the file fills the bill-to address on 749 of 3,517 rows; live has it on 3,418 of 3,418, so about 2,669 addresses would be blanked. Price levels: every customer would move from a discount-net level to a list level (49 of 49 sampled customers differ). City and state also differ on 45% and 26% of sampled customers. Is this change intended, or is the file missing data? Mark it intended and it will not be flagged again; otherwise send a corrected file."
+  ]
+ },
+ {
+  "case": "DO-14-failure",
+  "check": "DO-14",
+  "output": "note",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -350,7 +518,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Products file against the live catalog: clean. Nothing to review: this products file matches the file that produced your live catalog, with no item dropped and no column blanked or changed (evaluated 1,029 of 1,029 live items, brand, collection and category compared by name). What we checked: 1,029 of 1,029."
   ]
  },
  {
@@ -368,7 +540,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -376,8 +549,8 @@
   "check": "BC-DO-06",
   "output": "note",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 7,
+  "kept": 7,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -386,7 +559,12 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 0, changed revisions 268, same-total repeats 1,169 (not counted).",
+   "Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record."
   ]
  },
  {
@@ -404,7 +582,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -422,7 +601,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -440,7 +620,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "These versions can drop an order or send one twice. The current version, build 20260909, has every fix we know of."
   ]
  },
  {
@@ -448,8 +632,8 @@
   "check": "BC-DO-07",
   "output": "note",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -458,7 +642,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "1 of the named reps logged in on more than one device; only the latest login's build is read."
   ]
  },
  {
@@ -476,7 +664,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "These versions can drop an order or send one twice. The current version, build 20260909, has every fix we know of."
   ]
  },
  {
@@ -484,8 +676,8 @@
   "check": "BC-DO-07",
   "output": "note",
   "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -494,7 +686,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -512,7 +705,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Want us to add all 4 to your Orders list? Reply \"Do it for me\", or \"I'll do it myself\" (steps below). If only some, tell us which."
   ]
  },
  {
@@ -520,8 +717,8 @@
   "check": "BC-DO-06",
   "output": "note",
   "typed": false,
-  "parts": 5,
-  "kept": 5,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -530,7 +727,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted)."
   ]
  },
  {
@@ -538,8 +739,8 @@
   "check": "BC-DO-06",
   "output": "card",
   "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "parts": 1,
+  "kept": 1,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -548,7 +749,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -566,7 +768,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -574,8 +777,8 @@
   "check": "BC-DO-06",
   "output": "note",
   "typed": false,
-  "parts": 4,
-  "kept": 4,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -584,7 +787,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 1, changed revisions 0, same-total repeats 4 (not counted)."
   ]
  },
  {
@@ -602,7 +809,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -620,7 +828,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "[Needs action] A $10,029.00 Quote from Sam Ortiz for Willow Creek Homes is saved in SuperCat but never went to your ERP."
   ]
  },
  {
@@ -628,8 +840,8 @@
   "check": "BC-DO-01-L4",
   "output": "note",
   "typed": false,
-  "parts": 5,
-  "kept": 5,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -638,7 +850,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 1. Expected or repeat holds: 0. Support only until the held orders are explained (the client sees nothing from this check)."
   ]
  },
  {
@@ -656,7 +872,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -664,8 +881,8 @@
   "check": "BC-DO-01-L4",
   "output": "card",
   "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "parts": 1,
+  "kept": 1,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -674,25 +891,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
-  ]
- },
- {
-  "case": "BC-DO-01-L4-earlier-copy",
-  "check": "BC-DO-01-L4",
-  "output": "note",
-  "typed": false,
-  "parts": 4,
-  "kept": 4,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -710,7 +910,30 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "So no order can be held back from one."
+  ]
+ },
+ {
+  "case": "BC-DO-01-L4-no-push",
+  "check": "BC-DO-01-L4",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -728,7 +951,27 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "BC-DO-06-reviewed",
+  "check": "BC-DO-06",
+  "output": "note",
+  "typed": false,
+  "parts": 4,
+  "kept": 4,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -746,7 +989,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -754,8 +998,8 @@
   "check": "BC-DO-06",
   "output": "note",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 7,
+  "kept": 7,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -764,7 +1008,12 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 0, changed revisions 5, same-total repeats 518 (not counted).",
+   "Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record."
   ]
  },
  {
@@ -782,80 +1031,57 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
   "case": "BC-DO-01-L5-failure",
   "check": "BC-DO-01-L5",
   "output": "card",
-  "typed": false,
-  "parts": 32,
-  "kept": 32,
+  "typed": true,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-01-L5-failure",
   "check": "BC-DO-01-L5",
   "output": "note",
-  "typed": false,
-  "parts": 4,
-  "kept": 4,
+  "typed": true,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-01-L5-mixed",
   "check": "BC-DO-01-L5",
   "output": "card",
-  "typed": false,
-  "parts": 14,
-  "kept": 14,
+  "typed": true,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-01-L5-mixed",
   "check": "BC-DO-01-L5",
   "output": "note",
-  "typed": false,
-  "parts": 4,
-  "kept": 4,
+  "typed": true,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-01-L5-counterexample",
@@ -872,44 +1098,33 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
   "case": "BC-DO-01-L5-other",
   "check": "BC-DO-01-L5",
   "output": "card",
-  "typed": false,
-  "parts": 5,
-  "kept": 5,
+  "typed": true,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-01-L5-other",
   "check": "BC-DO-01-L5",
   "output": "note",
-  "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "typed": true,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-09-failure",
@@ -926,7 +1141,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Images, Inventory, Product Stories, Products and Taxonomies usually have a file every day. None has arrived since September 30, 2026."
   ]
  },
  {
@@ -934,8 +1153,8 @@
   "check": "BC-DO-09",
   "output": "note",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -944,7 +1163,12 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "A connector run leaves only the import_events row of each file it produces; success pings the snitch and failure goes to Rollbar (supercat_server CronTask.run_*). What stopped is not visible here.",
+   "Other file types loaded in the gap (Customers): the import itself ran (Inferred: the files never arrived)."
   ]
  },
  {
@@ -952,8 +1176,8 @@
   "check": "BC-DO-09",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 1,
+  "kept": 1,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -962,7 +1186,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -980,7 +1205,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -998,7 +1224,27 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "BC-DO-09-no-daily",
+  "check": "BC-DO-09",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1016,7 +1262,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches."
   ]
  },
  {
@@ -1024,8 +1274,8 @@
   "check": "BC-DO-05",
   "output": "note",
   "typed": false,
-  "parts": 5,
-  "kept": 5,
+  "parts": 7,
+  "kept": 7,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1034,7 +1284,12 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "By product: a little off (dash for underscore, extension, hidden character or space) 19 (dash 17, extension 1, hidden 1; 12 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 1,491 (143 sold; main-name endings: _front 1,459, _alt1 31, _angle1 1); no picture named 45.",
+   "Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card."
   ]
  },
  {
@@ -1052,7 +1307,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches."
   ]
  },
  {
@@ -1060,8 +1319,8 @@
   "check": "BC-DO-05",
   "output": "note",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1070,7 +1329,14 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "By product: a little off (dash for underscore, extension, hidden character or space) 1 (extension 1; 1 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,933 (6 sold; main-name endings: (item number only) 4,930, _z140 1, _22z22 1, _pp261 1); no picture named 2.",
+   "Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.",
+   "Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.",
+   "Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10."
   ]
  },
  {
@@ -1088,7 +1354,12 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "[Needs action] 21 products can't show a picture: the import refused or couldn't match the picture names, but none sold in the last year or is new.",
+   "Names the import refused (/, ( or )): 21. Pictures uploaded a little off from the name the products file asks for: 0. Support only: nothing shows the client needs these."
   ]
  },
  {
@@ -1096,8 +1367,8 @@
   "check": "BC-DO-05",
   "output": "note",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1106,7 +1377,14 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,934 (7 sold; main-name endings: (item number only) 4,931, _z140 1, _22z22 1, _pp261 1); no picture named 2.",
+   "Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.",
+   "Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.",
+   "Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10."
   ]
  },
  {
@@ -1124,7 +1402,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "\"Require Photos?\" is on, so a product without a picture isn't sent to the iPad, and these have no picture yet."
   ]
  },
  {
@@ -1132,8 +1414,8 @@
   "check": "BC-DO-05",
   "output": "note",
   "typed": false,
-  "parts": 4,
-  "kept": 4,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1142,7 +1424,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 0 (0 sold; main-name endings: none); no picture named 43."
   ]
  },
  {
@@ -1160,7 +1446,13 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Each inventory file replaces all the inventory before it, so only the last file's items keep their stock. Right now 7 collections (436 products) have no stock loaded.",
+   "Can your team send one inventory file with all your items in it?",
+   "Put every collection's items in one inventory file."
   ]
  },
  {
@@ -1168,8 +1460,8 @@
   "check": "BC-DO-08",
   "output": "note",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1178,7 +1470,12 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
+   "15 collections of 5+ products in the product file; 567 of 1,026 products have inventory; 567 inventory rows in all."
   ]
  },
  {
@@ -1196,11 +1493,77 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Two different inventory files took turns until 2026-10-12. The same file has loaded every time since 2026-10-15."
   ]
  },
  {
   "case": "BC-DO-08-held",
+  "check": "BC-DO-08",
+  "output": "note",
+  "typed": false,
+  "parts": 10,
+  "kept": 10,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
+   "15 collections of 5+ products in the product file; 987 of 1,026 products have inventory; 1,887 inventory rows in all.",
+   "Two file shapes took turns until 2026-10-12 (last switch back); one shape every load since 2026-10-15."
+  ]
+ },
+ {
+  "case": "BC-DO-08-normal",
+  "check": "BC-DO-08",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "BC-DO-08-clean",
+  "check": "BC-DO-08",
+  "output": "card",
+  "typed": false,
+  "parts": 17,
+  "kept": 17,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "BC-DO-08-clean",
   "check": "BC-DO-08",
   "output": "note",
   "typed": false,
@@ -1214,79 +1577,13 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
-  ]
- },
- {
-  "case": "BC-DO-08-normal",
-  "check": "BC-DO-08",
-  "output": "card",
-  "typed": false,
-  "parts": 17,
-  "kept": 17,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
- },
- {
-  "case": "BC-DO-08-normal",
-  "check": "BC-DO-08",
-  "output": "note",
-  "typed": false,
-  "parts": 6,
-  "kept": 6,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
- },
- {
-  "case": "BC-DO-08-clean",
-  "check": "BC-DO-08",
-  "output": "card",
-  "typed": false,
-  "parts": 17,
-  "kept": 17,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
- },
- {
-  "case": "BC-DO-08-clean",
-  "check": "BC-DO-08",
-  "output": "note",
-  "typed": false,
-  "parts": 6,
-  "kept": 6,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
+   "13 collections of 5+ products in the product file; 3,724 of 6,632 products have inventory; 3,724 inventory rows in all.",
+   "No load had a warning, so the log cannot tell one file from another. The health record (each run's counts per collection) will."
   ]
  },
  {
@@ -1304,7 +1601,12 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "[Needs action] No collection has inventory loaded.",
+   "Every collection is empty after the last inventory load (2026-11-03 07:01 UTC), so this is not one file replacing another. Support only: nothing goes to the client from this check."
   ]
  },
  {
@@ -1312,8 +1614,8 @@
   "check": "BC-DO-08",
   "output": "note",
   "typed": false,
-  "parts": 6,
-  "kept": 6,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1322,7 +1624,13 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
+   "15 collections of 5+ products in the product file; 0 of 1,026 products have inventory; 0 inventory rows in all.",
+   "Every collection empty: the wipe guard's case (POV order of work, item 1). No client card from this check."
   ]
  },
  {
@@ -1335,7 +1643,10 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: Everything else is fine: every other customer in each update loaded. ('every' needs N of N customer, above 0; cites no count of that subject)"
+  ]
  },
  {
   "case": "BC-DO-11-failure",
@@ -1359,7 +1670,12 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: [Needs action] None of the 363 customers in your last customers file are on your reps' iPads. ('none' needs a 0 count of customers from a source that counts the whole set)",
+   "not covered: Your customers file of April 18 gives every customer's country as \"USA\"; eCat needs the 2-letter code, \"US\", so none of them loaded. Until a corrected file loads, reps see no customers and can't write orders. ('every' needs N of N customer's, above 0; cites code.country_letters=2 (code_length, validation))",
+   "not covered: All 363 customers: the country is \"USA\" instead of the 2-letter code (for example US) ('all' needs N of N customers, above 0; cites n.country=363 (count, refused), code.country_letters=2 (code_length, validation))"
+  ]
  },
  {
   "case": "BC-DO-11-wipe",
@@ -1383,7 +1699,12 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: [Needs action] None of the customers in your last customers file are on your reps' iPads. ('none' needs a 0 count of customers from a source that counts the whole set)",
+   "not covered: Your customers file of April 27 gives every customer the price code \"net\", and you don't have a price level with that code, so none of them loaded. Until a corrected file loads, reps see no customers and can't write orders. ('every' needs N of N customer, above 0; cites no count of that subject)",
+   "not covered: All 389 rows: the price code \"net\" isn't one of your price levels ('all' needs N of N rows, above 0; cites n.price_code=389 (refused_lines, refused))"
+  ]
  },
  {
   "case": "BC-DO-11-wipe-price",
@@ -1431,7 +1752,12 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: [All good] Every customer in the last update from Business Central loaded. ('every' needs N of N customer, above 0; cites no count of that subject)",
+   "not covered: The last update (November 3) left no customer out; 3,839 customers are on the iPad now. ('no' needs a 0 count of customer from a source that counts the whole set)",
+   "not covered: Earlier, 33 updates in a row (October 23 to October 26) left out 1 customer row; it has loaded on every update since October 26. ('every' needs N of N update, above 0; cites run1.n=33 (count, run1), run1.max=1 (refused_lines, run1))"
+  ]
  },
  {
   "case": "BC-DO-11-recovered",
@@ -1455,7 +1781,12 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: [All good] Every customer in the last update from Business Central loaded. ('every' needs N of N customer, above 0; cites no count of that subject)",
+   "not covered: The last update (November 1) left no customer out. ('no' needs a 0 count of customer from a source that counts the whole set)",
+   "not covered: Earlier, 33 updates in a row (October 23 to October 26) left out 1 customer row; it has loaded on every update since October 26. ('every' needs N of N update, above 0; cites run1.n=33 (count, run1), run1.max=1 (refused_lines, run1))"
+  ]
  },
  {
   "case": "BC-DO-11-counterexample",
@@ -1479,7 +1810,11 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: [All good] Every customer in the last customers file loaded. ('every' needs N of N customer, above 0; cites no count of that subject)",
+   "not covered: The last file (October 12) left no customer out; 42 customers are on the iPad now. ('no' needs a 0 count of customer from a source that counts the whole set)"
+  ]
  },
  {
   "case": "BC-DO-11-loaded-soon",
@@ -1503,7 +1838,11 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: [All good] Every customer in the last customers file loaded. ('every' needs N of N customer, above 0; cites no count of that subject)",
+   "not covered: The last file (October 23) left no customer out; 277 customers are on the iPad now. ('no' needs a 0 count of customer from a source that counts the whole set)"
+  ]
  },
  {
   "case": "BC-DO-11-clean",
@@ -1521,45 +1860,33 @@
   "case": "MS-B1-failed-pushes",
   "check": "MS-B1",
   "output": "card",
-  "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "typed": true,
+  "parts": 3,
+  "kept": 3,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "MS-B1-failed-pushes",
   "check": "MS-B1",
   "output": "note",
-  "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "typed": true,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "MS-B2-landed-correctly",
   "check": "MS-B2",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 1,
+  "kept": 1,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1568,7 +1895,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1576,8 +1904,8 @@
   "check": "MS-B3",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 1,
+  "kept": 1,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1586,7 +1914,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1594,8 +1923,8 @@
   "check": "MS-B4",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 1,
+  "kept": 1,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1604,7 +1933,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1622,7 +1952,30 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Every order that reached SuperCat from your reps' iPads is in your Orders list."
+  ]
+ },
+ {
+  "case": "MS-B5-stored-after-resend",
+  "check": "MS-B5",
+  "output": "note",
+  "typed": false,
+  "parts": 4,
+  "kept": 4,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1640,7 +1993,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1648,8 +2002,8 @@
   "check": "MS-B6",
   "output": "note",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1658,7 +2012,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1676,7 +2031,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1689,19 +2045,42 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: Inventory: 17 of 17 files. Most frequent: \"Product not found, record ignored\" in 17 files: 49 items that aren't in your catalog, in every one of the 17 loads, one issue repeating. ('every' needs N of N loads, above 0; cites Inventory.files_flagged=17 (count, all), Inventory.files=17 (count, all), Inventory.Product not found, record ignored..files=17 (count, all), Inventory.loads=17 (count, all))",
+   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
+  ]
  },
  {
   "case": "MS-S1a-recurring-item",
   "check": "MS-S1a",
   "output": "note",
   "typed": true,
-  "parts": 18,
-  "kept": 18,
+  "parts": 19,
+  "kept": 19,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: Oct 13 10:13 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load0.warnings=49 (warning_lines, warned))",
+   "not covered: Oct 14 10:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load1.warnings=49 (warning_lines, warned))",
+   "not covered: Oct 15 10:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load2.warnings=49 (warning_lines, warned))",
+   "not covered: Oct 16 10:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load3.warnings=49 (warning_lines, warned))",
+   "not covered: Oct 19 10:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load4.warnings=49 (warning_lines, warned))",
+   "not covered: Oct 20 10:12 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load5.warnings=49 (warning_lines, warned))",
+   "not covered: Oct 21 10:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load6.warnings=49 (warning_lines, warned))",
+   "not covered: Oct 22 10:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load7.warnings=49 (warning_lines, warned))",
+   "not covered: Oct 23 10:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load8.warnings=49 (warning_lines, warned))",
+   "not covered: Oct 26 10:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load9.warnings=49 (warning_lines, warned))",
+   "not covered: Oct 27 10:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load10.warnings=49 (warning_lines, warned))",
+   "not covered: Oct 28 10:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load11.warnings=49 (warning_lines, warned))",
+   "not covered: Oct 29 10:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load12.warnings=49 (warning_lines, warned))",
+   "not covered: Oct 30 10:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load13.warnings=49 (warning_lines, warned))",
+   "not covered: Nov 2 10:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load14.warnings=49 (warning_lines, warned))",
+   "not covered: Nov 3 11:11 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load15.warnings=49 (warning_lines, warned))",
+   "not covered: Nov 4 11:13 Inventory: loaded; 49 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load16.warnings=49 (warning_lines, warned))"
+  ]
  },
  {
   "case": "MS-S1b-refused-then-clean",
@@ -1718,7 +2097,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1731,15 +2111,18 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
+  ]
  },
  {
   "case": "MS-S1c-skipped-line",
   "check": "MS-S1c",
   "output": "note",
   "typed": true,
-  "parts": 2,
-  "kept": 2,
+  "parts": 3,
+  "kept": 3,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1760,7 +2143,27 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "MS-S1d-one-failure-three-orgs",
+  "check": "MS-S1d",
+  "output": "note",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1773,15 +2176,19 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: Each unknown field name means the whole column was skipped in every row: UPC (the importer's name for it is upc_value), Barcode. ('every' needs N of N row, above 0; cites no count of that subject)",
+   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
+  ]
  },
  {
   "case": "MS-S1f-unknown-header",
   "check": "MS-S1f",
   "output": "note",
   "typed": true,
-  "parts": 4,
-  "kept": 4,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1797,19 +2204,57 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
+  ]
  },
  {
   "case": "MS-S1g-unmapped-items",
   "check": "MS-S1g",
   "output": "note",
   "typed": true,
-  "parts": 34,
-  "kept": 34,
+  "parts": 35,
+  "kept": 35,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: Oct 5 6:01 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load0.warnings=34 (warning_lines, warned))",
+   "not covered: Oct 6 6:02 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load1.warnings=257 (warning_lines, warned))",
+   "not covered: Oct 7 6:01 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load2.warnings=34 (warning_lines, warned))",
+   "not covered: Oct 8 6:00 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load3.warnings=34 (warning_lines, warned))",
+   "not covered: Oct 8 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load4.warnings=257 (warning_lines, warned))",
+   "not covered: Oct 9 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load5.warnings=257 (warning_lines, warned))",
+   "not covered: Oct 10 6:00 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load6.warnings=257 (warning_lines, warned))",
+   "not covered: Oct 10 6:01 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load7.warnings=34 (warning_lines, warned))",
+   "not covered: Oct 11 6:01 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load8.warnings=34 (warning_lines, warned))",
+   "not covered: Oct 12 6:00 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load9.warnings=34 (warning_lines, warned))",
+   "not covered: Oct 12 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load10.warnings=257 (warning_lines, warned))",
+   "not covered: Oct 13 6:02 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load11.warnings=257 (warning_lines, warned))",
+   "not covered: Oct 14 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load12.warnings=257 (warning_lines, warned))",
+   "not covered: Oct 15 6:01 Inventory: loaded; 935 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load13.warnings=935 (warning_lines, warned))",
+   "not covered: Oct 16 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load14.warnings=934 (warning_lines, warned))",
+   "not covered: Oct 17 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load15.warnings=934 (warning_lines, warned))",
+   "not covered: Oct 18 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load16.warnings=934 (warning_lines, warned))",
+   "not covered: Oct 19 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load17.warnings=934 (warning_lines, warned))",
+   "not covered: Oct 20 6:02 Inventory: loaded; 936 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load18.warnings=936 (warning_lines, warned))",
+   "not covered: Oct 21 6:01 Inventory: loaded; 936 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load19.warnings=936 (warning_lines, warned))",
+   "not covered: Oct 22 6:01 Inventory: loaded; 936 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load20.warnings=936 (warning_lines, warned))",
+   "not covered: Oct 23 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load21.warnings=933 (warning_lines, warned))",
+   "not covered: Oct 24 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load22.warnings=933 (warning_lines, warned))",
+   "not covered: Oct 25 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load23.warnings=933 (warning_lines, warned))",
+   "not covered: Oct 26 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load24.warnings=933 (warning_lines, warned))",
+   "not covered: Oct 27 6:01 Inventory: loaded; 932 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load25.warnings=932 (warning_lines, warned))",
+   "not covered: Oct 28 6:01 Inventory: loaded; 932 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load26.warnings=932 (warning_lines, warned))",
+   "not covered: Oct 29 6:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load27.warnings=897 (warning_lines, warned))",
+   "not covered: Oct 30 6:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load28.warnings=897 (warning_lines, warned))",
+   "not covered: Oct 31 6:02 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load29.warnings=897 (warning_lines, warned))",
+   "not covered: Nov 1 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load30.warnings=897 (warning_lines, warned))",
+   "not covered: Nov 2 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load31.warnings=897 (warning_lines, warned))",
+   "not covered: Nov 3 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load32.warnings=897 (warning_lines, warned))"
+  ]
  },
  {
   "case": "MS-S2a-wrong-org-products",
@@ -1826,7 +2271,12 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "[Needs action] The products file loaded on August 18 removed all 102 of your products from the iPad.",
+   "None of the file's 1,020 items matches any of your products, so the file looks like it isn't yours."
   ]
  },
  {
@@ -1844,7 +2294,27 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "MS-S2b-marked-intended",
+  "check": "MS-S2b",
+  "output": "note",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1862,7 +2332,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1875,7 +2346,10 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": []
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: [All good] Every customer in the last customers file loaded. ('every' needs N of N customer, above 0; cites no count of that subject)"
+  ]
  },
  {
   "case": "MS-S2d-header-only-file",
@@ -1904,7 +2378,30 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Every file that loads daily is still arriving."
+  ]
+ },
+ {
+  "case": "MS-S3a-irregular-image-feed",
+  "check": "MS-S3a",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1922,7 +2419,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1940,7 +2438,8 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -1958,44 +2457,52 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "MS-S3d-empty-pull",
+  "check": "MS-S3d",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
   "case": "MS-S4b-resend-failed-again",
   "check": "MS-S4b",
   "output": "card",
-  "typed": false,
-  "parts": 32,
-  "kept": 32,
+  "typed": true,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "MS-S4b-resend-failed-again",
   "check": "MS-S4b",
   "output": "note",
-  "typed": false,
-  "parts": 5,
-  "kept": 5,
+  "typed": true,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact"
-  ]
+  "not_checked": []
  },
  {
   "case": "MS-S5a-doubled-extension",
@@ -2012,7 +2519,27 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "MS-S5a-doubled-extension",
+  "check": "MS-S5a",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -2030,7 +2557,11 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "They hold Yes and No, and these filters only match Y. 1,828 values across the three."
   ]
  },
  {
@@ -2048,7 +2579,27 @@
    "one_as_of",
    "subject_matches",
    "no_bare_numbers",
-   "cause_requires_fact"
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "MS-S5c-deleted-price-level",
+  "check": "MS-S5c",
+  "output": "note",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  }
 ]

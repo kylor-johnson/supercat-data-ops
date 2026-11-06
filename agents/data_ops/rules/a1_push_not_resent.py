@@ -2,11 +2,15 @@
 
 from __future__ import annotations
 
-from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, day, day_range, fill, internal_note,
+import checks
+import claim_check
+from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, day, day_range, internal_note,
                     parse_ts, plural, template, window_days)
+from facts import latest_read, read_as_of
+from typed import Book, CardFailed, join
 
 RULE_ID = "A1"
-VERSION = "0.3"
+VERSION = "0.4"
 CONTRACT = "BC-DO-01-L5"
 QUESTION = "Did my submitted orders reach my ERP?"
 LOOKBACK_DAYS = 180
@@ -45,7 +49,8 @@ LIMIT 50
 # exporter's validate_order; QuickBooks "Customer number is required"); after the customer is set up, the order's
 # "Bill to code" must be filled before Resend (no code copies the number onto an existing order). ERP server errors
 # and anything else go to support only. An order waiting over a day with no failure recorded is A1's blind spot:
-# support note only. The error email goes out only after Order::MAX_EXPORT_ERRORS (3) failed tries.
+# support note only. The generic path emails after Order::MAX_EXPORT_ERRORS (3) failed tries; the NetSuite exporter
+# emails on every failed try (NETSUITE_EMAIL_LINES below).
 ROWS_SQL = """
 SELECT o.order_number, o.order_type, o.total, o.created_at, o.num_failures, o.export_errors,
        o.bill_to_company_name, o.customer_num, o.rep_first_name, o.rep_last_name
@@ -56,6 +61,29 @@ WHERE o.organization_id = :org_id AND o.is_submitted AND o.order_state = 'active
 ORDER BY o.created_at LIMIT 200
 """
 MAX_TRIES = 3
+# The NetSuite exporter emails the error recipients on every failed try, not only after MAX_TRIES (Verified,
+# supercat_server 3b499ac27 app/services/netsuite/order_exporter.rb: a validation error at line 14 and a failed push at
+# line 18 both call notify_export_error, lines 80 to 88, which sends each recipient Notifications.order_export_error).
+# The generic path's email after MAX_TRIES (order_exporting.rb) comes on top.
+NETSUITE_EMAIL_LINES = "app/services/netsuite/order_exporter.rb lines 14, 18 and 80 to 88 at 3b499ac27"
+# The exporter, with notify_export_error on every failed try, was first added on master on 2026-10-14 (aeb0d1237, git
+# log --diff-filter=A), reverted on 2026-10-15 (fa1d29083) and re-added the same day (6f70c863a): on master since
+# 2026-10-15, and every failed try the fixture holds (Oct 17 to 28) falls after it. The Stop 1 page of 2026-11-05
+# named 69181e6cb (Oct 23), which is another commit. Master is not production: what ran for a given try (deploy
+# dates) is not read.
+NETSUITE_SINCE = ("2026-10-15", "6f70c863a")
+
+# Read R3 (main track step 1): the orders in the window that failed at least once, exported or not, so the support
+# note can name the ones that failed and reached the ERP later, by error, in the log's own words. Same filters and
+# window as ROWS_SQL, minus "not yet exported", plus "failed at least once". Bind :org_id, :from, :to.
+LIVE_SQL_FAILED = """
+SELECT o.order_number, o.order_type, o.total, o.created_at, o.num_failures, o.is_exported, o.to_export, o.export_errors
+FROM orders o
+WHERE o.organization_id = :org_id AND o.is_submitted AND o.order_state = 'active'
+  AND NOT COALESCE(o.is_marked_deleted, false) AND o.created_at >= :from AND o.created_at < :to
+  AND o.num_failures >= 1
+ORDER BY o.created_at LIMIT 200
+"""
 
 
 def classify(error: str) -> str:
@@ -75,18 +103,39 @@ def _and(items: list[str]) -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
+def _as_of(fx: dict) -> str:
+    """The read's date (the fixture header's DB clock), else the window's end."""
+    head = str((fx.get("header") or {}).get("as_of") or "")
+    return head.split(" ")[0][:10] or fx["window"]["to"][:10]
+
+
+def _erp_name(org: dict) -> str:
+    code = str(org.get("code") or "")
+    return code if code and not any(c.isdigit() for c in code) and code.lower() not in ("push", "pull") else "the ERP"
+
+
 def evaluate_rows(fx: dict) -> Result:
-    """Card v2 path: the fixture lists the orders that have not reached the ERP."""
+    """Card v2 path, on typed facts (main track step 1): the fixture lists the orders that have not reached the ERP,
+    and (read R3) the orders that failed a try and reached it later. Every number a sentence shows is a fact in the
+    run's registry (rules/facts.py) and the claim check runs over the card and the note before they are shown."""
     win = fx["window"]
     first, last = day_range(parse_ts(win["from"]), parse_ts(win["to"]))
     orders = fx.get("orders") or {}
     submitted = int(orders.get("submitted") or 0)
-    facts: dict = {"window": {"from": first, "to": last},
-                   "orders": {"submitted": f"{submitted:,}", "exported": f"{int(orders.get('exported') or 0):,}"},
-                   "skipped": {"note": ""}}
-    T = lambda name: template(CONTRACT, name)  # noqa: E731
-    F = lambda name: fill(T(name), facts)[0]  # noqa: E731
+    exported = int(orders.get("exported") or 0)
     org = fx["org"]
+    as_of = latest_read(fx, _as_of(fx))  # a derived fixture's card speaks as of its latest read (item 6)
+    b = Book(as_of, str((fx.get("header") or {}).get("org") or "org"))
+    b.card_as_of = as_of
+    b.as_of = read_as_of(fx, "orders", as_of)  # each section's facts carry their own read's date
+    W = dict(source="live_table", frm=win["from"][:10])
+    b.put("window.from", first, raw=win["from"][:10], kind="org", metric="date", scope="window", source="live_table")
+    b.put("window.to", last, raw=win["to"][:10], kind="org", metric="date", scope="window", source="live_table")
+    b.put("orders.submitted", f"{submitted:,}", raw=submitted, kind="order", metric="total", scope="received", **W)
+    b.put("orders.exported", f"{exported:,}", raw=exported, kind="order", metric="count", scope="received", **W)
+    b.word("skipped.note", "")
+    T = lambda name: template(CONTRACT, name)  # noqa: E731
+    F = lambda name, extra=(): b.say(T(name), extra)  # noqa: E731
     if not org.get("push"):
         answer = card2("not_checked", F("headline_no_push"), happened=[T("happened_no_push")], checked=F("checked_no_push"))
         return Result(RULE_ID, VERSION, NOT_CHECKED, 0, submitted, answer, ["no push exporter"])
@@ -97,6 +146,7 @@ def evaluate_rows(fx: dict) -> Result:
     taken = set(fx.get("types_taken") or [])
     skip_nc = bool(org.get("skip_nonconfirmed"))
     rows, skipped = [], []
+    b.as_of = read_as_of(fx, "stuck", as_of)
     for r in fx.get("stuck") or []:
         typ = r.get("type")
         if (taken and typ not in taken) or (skip_nc and typ != "Confirmed"):
@@ -105,9 +155,10 @@ def evaluate_rows(fx: dict) -> Result:
             rows.append({**r, "cls": classify(r.get("error_text", ""))})
     if skipped:
         n = len(skipped)
-        facts["skipped"] = {"count": n, "is": plural(n, "is", "are"), "it": plural(n, "it", "they"),
-                            "isnt": plural(n, "isn't", "aren't")}
-        facts["skipped"]["note"] = " " + F("skipped_note")
+        b.put("skipped.count", n, kind="order", metric="count", scope="type_not_taken", **W)
+        for k, v in (("is", plural(n, "is", "are")), ("it", plural(n, "it", "they")), ("isnt", plural(n, "isn't", "aren't"))):
+            b.word(f"skipped.{k}", v)
+        b.word("skipped.note", join([" ", F("skipped_note")]))
     cust = [r for r in rows if r["cls"] == "customer"]
     erp = [r for r in rows if r["cls"] == "erp"]
     other = [r for r in rows if r["cls"] == "other"]
@@ -116,11 +167,23 @@ def evaluate_rows(fx: dict) -> Result:
     base = [f"submitted {submitted}; reached the ERP {orders.get('exported')}; not reached: no customer number {len(cust)}, "
             f"ERP server error {len(erp)}, other {len(other)}, type not taken {len(skipped)}; waiting with no failure {len(waiting)}"]
 
-    def row_facts(r):
-        return {"number": r["number"], "date": day(parse_ts(r["created"]), year=False), "customer": r.get("customer") or "a customer we couldn't read",
-                "type": r.get("type") or "no order type", "total": _money(float(r.get("total") or 0)),
-                "rep": (r.get("rep_name") or "").strip() or "a rep we couldn't read"}
+    def row_facts(r, i: str):
+        b.put("row.number", r["number"], fid=f"o{i}.number", kind="order", metric="code", scope="order", source="live_table")
+        b.put("row.date", day(parse_ts(r["created"]), year=False), raw=r["created"][:10], fid=f"o{i}.created",
+              kind="order", metric="date", scope="order", source="live_table")
+        b.put("row.customer", r.get("customer") or "a customer we couldn't read", fid=f"o{i}.customer", kind="order",
+              metric="name", scope="order", source="live_table")
+        b.put("row.total", _money(float(r.get("total") or 0)), fid=f"o{i}.total", kind="order", metric="money",
+              scope="order", source="live_table")
+        b.put("row.rep", (r.get("rep_name") or "").strip() or "a rep we couldn't read", fid=f"o{i}.rep", kind="order",
+              metric="name", scope="order", source="live_table")
+        b.word("row.type", r.get("type") or "no order type")
 
+    def money_fact(path: str, rs: list, scope: str):
+        b.put(path, _money(sum(float(r.get("total") or 0) for r in rs)), fid=f"{path}", kind="order", metric="money",
+              scope=scope, **W)
+
+    parts: dict = {}
     audience = "client"
     if cust:
         n = len(cust)
@@ -129,101 +192,297 @@ def evaluate_rows(fx: dict) -> Result:
         customers = {r.get("customer") for r in cust}
         emailed = sum(1 for r in cust if int(r.get("num_failures") or 0) >= MAX_TRIES)
         nc = len(customers)
-        facts["cust"] = {"count": n, "noun": plural(n, "order", "orders"), "total": _money(sum(float(r["total"]) for r in cust)),
-                         "their": plural(n, "its", "their"), "customers_have": plural(nc, "customer has", "customers have"),
-                         "them": plural(n, "it", "them"), "they": plural(nc, "it", "they"), "have": plural(nc, "has", "have"),
-                         "customers_were": plural(nc, "a customer", "customers"),
-                         "when": f"on {day(parse_ts(dates[0]))}" if dates[0] == dates[-1] else f"between {f2} and {l2}",
-                         "these": plural(n, "this order", "these orders"), "it_them": plural(n, "it", "them"),
-                         "orders_word": plural(n, "order", "orders"), "emailed": emailed, "once": n - emailed}
+        b.put("cust.count", n, kind="order", metric="count", scope="customer", **W)
+        b.put("cust.emailed", emailed, kind="order", metric="count", scope="emailed", **W)
+        money_fact("cust.total", cust, "customer")
+        b.put("cust.first", f2, raw=dates[0], kind="order", metric="date", scope="customer", source="live_table")
+        b.put("cust.last", l2, raw=dates[-1], kind="order", metric="date", scope="customer", source="live_table")
+        b.put("cust.only", day(parse_ts(dates[0])), raw=dates[0], fid="cust.only_day", kind="order", metric="date",
+              scope="customer", source="live_table")
+        when = (b.say("on {cust.only}") if dates[0] == dates[-1] else b.say("between {cust.first} and {cust.last}"))
+        for k, v in (("noun", plural(n, "order", "orders")), ("their", plural(n, "its", "their")),
+                     ("customers_have", plural(nc, "customer has", "customers have")), ("them", plural(n, "it", "them")),
+                     ("they", plural(nc, "it", "they")), ("have", plural(nc, "has", "have")),
+                     ("customers_were", plural(nc, "a customer", "customers")),
+                     ("these", plural(n, "this order", "these orders")), ("it_them", plural(n, "it", "them")),
+                     ("orders_word", plural(n, "order", "orders")),
+                     ("they_orders", plural(n, "it", "the orders")), ("the_orders", plural(n, "the order", "the orders")),
+                     ("about", plural(n, "it", "these")), ("some", " If only some, tell us which." if n > 1 else ""),
+                     ("each_number", plural(nc, "the customer's number", "each customer's number")),
+                     ("number_word", plural(nc, "the customer's number", "each customer's number"))):
+            b.word(f"cust.{k}", v)
+        b.word("cust.when", when)
         reps = {(r.get("rep_name") or "").strip() for r in cust}
-        facts["cust"]["who_cap"] = next(iter(reps)) if len(reps) == 1 and "" not in reps else "Your reps"
-        facts["cust"]["told"] = F("told_some") if emailed else ""
-        found = []
-        for r in cust:
-            facts["row"] = row_facts(r)
-            found.append(F("row"))
+        b.word("cust.who_cap", next(iter(reps)) if len(reps) == 1 and "" not in reps else "Your reps")
+        b.word("cust.told", F("told_some") if emailed else F("told_none"))
+        found3 = []
+        for i, r in enumerate(cust):
+            row_facts(r, f"c{i}")
+            found3.append(F("v3_row"))
         tail = []
         if erp:
-            facts["erp"] = {"count": len(erp), "noun": plural(len(erp), "order", "orders"),
-                            "total": _money(sum(float(r["total"]) for r in erp)), "is": plural(len(erp), "is", "are")}
+            b.put("erp.count", len(erp), kind="order", metric="count", scope="erp", **W)
+            money_fact("erp.total", erp, "erp")
+            b.word("erp.noun", plural(len(erp), "order", "orders"))
+            b.word("erp.is", plural(len(erp), "is", "are"))
             tail.append(F("erp_line"))
         tail.append(F("else_fine"))
-        # Client card, wireframe layout (Kylor 2026-11-03); how the alert email works stays in the support note.
-        facts["cust"].update({"they_orders": plural(n, "it", "the orders"), "the_orders": plural(n, "the order", "the orders"),
-                              "about": plural(n, "it", "these"), "some": " If only some, tell us which." if n > 1 else "",
-                              "each_number": plural(nc, "the customer's number", "each customer's number"),
-                              "number_word": plural(nc, "the customer's number", "each customer's number")})
-        if not emailed:
-            facts["cust"]["told"] = F("told_none")
-        found3 = []
-        for r in cust:
-            facts["row"] = row_facts(r)
-            found3.append(F("v3_row"))
-        answer = card3("alert", F("v3_head"), F("v3_line"), F("v3_q"),
-                       found_title=T("v3_found_title_one" if n == 1 else "v3_found_title"), found=found3,
-                       self_serve=list(T("steps")), we_do=[F("v3_we_do")], tail=tail, checked=checked)
-        outcome = ALERT
+        parts = {"headline": F("v3_head"), "happened": F("v3_line"), "ask": F("v3_q"), "found": found3,
+                 "self_serve": list(T("steps")), "we_do": [F("v3_we_do")], "tail": tail, "checked": checked,
+                 "found_title": T("v3_found_title_one" if n == 1 else "v3_found_title")}
+        outcome, layout = ALERT, "card3"
     elif erp or other:
         audience = "support"
         grp = erp or other
         dates = sorted(r["created"][:10] for r in grp)
         f2, l2 = day_range(parse_ts(dates[0]), parse_ts(dates[-1]))
         tries = sorted({int(r.get("num_failures") or 0) for r in grp})
-        facts["erp"] = {"count": len(grp), "noun": plural(len(grp), "order", "orders"),
-                        "total": _money(sum(float(r["total"]) for r in grp)), "first": f2, "last": l2,
-                        "when": f"on {day(parse_ts(dates[0]))}" if dates[0] == dates[-1] else f"between {f2} and {l2}",
-                        "tries": "once" if tries == [1] else "one or more times"}
+        b.put("erp.count", len(grp), kind="order", metric="count", scope="erp", **W)
+        money_fact("erp.total", grp, "erp")
+        b.put("erp.first", f2, raw=dates[0], kind="order", metric="date", scope="erp", source="live_table")
+        b.put("erp.last", l2, raw=dates[-1], kind="order", metric="date", scope="erp", source="live_table")
+        b.put("erp.only", day(parse_ts(dates[0])), raw=dates[0], fid="erp.only_day", kind="order", metric="date",
+              scope="erp", source="live_table")
+        b.word("erp.noun", plural(len(grp), "order", "orders"))
+        b.word("erp.when", b.say("on {erp.only}") if dates[0] == dates[-1] else b.say("between {erp.first} and {erp.last}"))
+        b.word("erp.tries", "once" if tries == [1] else "one or more times")
         found = []
-        for r in grp:
-            facts["row"] = row_facts(r)
+        for i, r in enumerate(grp):
+            row_facts(r, f"e{i}")
             found.append(F("row"))
         if erp:
             head, happened = "headline_erp_only", "happened_erp_only"
         else:  # neither a customer number nor the ERP's server: quote the exporter's own message, never a cause
             msgs = sorted({(r.get("error_text") or "").strip(' []"') for r in grp})
-            facts["erp"]["error"] = msgs[0] if len(msgs) == 1 else f"{msgs[0]}\" and {len(msgs) - 1} other {plural(len(msgs) - 1, 'message', 'messages')}"
+            b.put("erp.first_error", msgs[0], kind="order", metric="export_error", scope="other", source="live_table")
+            if len(msgs) == 1:
+                b.word("erp.error", b.say("{erp.first_error}"))
+            else:
+                b.put("erp.more", len(msgs) - 1, kind="order", metric="count", scope="other_messages", **W)
+                b.word("erp.more_word", plural(len(msgs) - 1, "message", "messages"))
+                b.word("erp.error", b.say("{erp.first_error}\" and {erp.more} other {erp.more_word}"))
             head, happened = "headline_other", "happened_other"
-        answer = card2("alert", F(head), happened=[F(happened)], found=found, checked=checked)
-        outcome = ALERT
+        parts = {"headline": F(head), "happened": F(happened), "found": found, "checked": checked}
+        outcome, layout = ALERT, "card2"
     else:
-        answer = card2("nothing", T("headline_nothing"), happened=[T("happened_nothing")], checked=checked)
-        outcome = NOTHING
+        parts = {"headline": F("headline_nothing", ("orders.submitted", "orders.exported")),
+                 "happened": T("happened_nothing"), "checked": checked}
+        outcome, layout = NOTHING, "card2"
 
-    lines = []
+    notes = _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted)
+    b.as_of = b.card_as_of
+    return _typed_result(b, parts, layout, outcome, audience, notes, submitted, base, rows)
+
+
+def _tries(r: dict) -> list[str]:
+    errs = r.get("errors")
+    if errs:
+        return [str(e) for e in errs]
+    return [x.strip() for x in str(r.get("error_text") or "").split(" | ") if x.strip()]
+
+
+def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted) -> list:
+    """The support note's lines, each a Said with its cites (named, so a dropped one is counted by name)."""
+    lines: list[tuple[str, object]] = []
+    erp_name = _erp_name(org)
+    b.put("code.class", "L5", fid="code.class", kind="order", metric="code", scope="class", source="server_code")
+    b.put("code.a1", "A1", fid="code.a1", kind="order", metric="code", scope="check", source="server_code")
+    W = dict(source="live_table", frm=fx["window"]["from"][:10])
     if rows or waiting:
-        facts["note"] = {"cust": len(cust), "cust_total": _money(sum(float(r["total"]) for r in cust)), "erp": len(erp),
-                         "erp_total": _money(sum(float(r["total"]) for r in erp)), "other": len(other),
-                         "max": MAX_TRIES, "recipients": int(org.get("error_recipients") or 0),
-                         "emailed": sum(1 for r in rows if int(r.get("num_failures") or 0) >= MAX_TRIES)}
+        b.put("note.cust", len(cust), kind="order", metric="count", scope="customer", **W)
+        b.put("note.erp", len(erp), kind="order", metric="count", scope="erp", **W)
+        b.put("note.other", len(other), kind="order", metric="count", scope="other", **W)
+        b.put("note.cust_total", _money(sum(float(r["total"]) for r in cust)), kind="order", metric="money",
+              scope="customer", **W)
+        b.put("note.erp_total", _money(sum(float(r["total"]) for r in erp)), kind="order", metric="money", scope="erp", **W)
         if rows:
-            lines.append(F("note_class"))
+            lines.append(("note_class", F("note_class", ("code.class",))))
         if cust:
-            lines.append(T("note_no_backfill"))
+            lines.append(("note_backfill", T("note_no_backfill")))
         if rows and "error_recipients" in org:
-            lines.append(F("note_email"))
+            b.put("note.recipients", int(org.get("error_recipients") or 0), kind="org", metric="count",
+                  scope="error_recipients", source="live_table")
+            b.put("note.emailed", sum(1 for r in rows if int(r.get("num_failures") or 0) >= MAX_TRIES), kind="order",
+                  metric="count", scope="emailed", **W)
+            if erp_name == "NetSuite":
+                b.put("code.netsuite", NETSUITE_EMAIL_LINES, kind="org", metric="code", scope="netsuite_email",
+                      source="server_code")
+                lines.append(("note_email", F("note_email_netsuite")))
+            else:
+                b.put("note.max", MAX_TRIES, kind="order", metric="max_tries", scope="error_email", source="server_code")
+                lines.append(("note_email", F("note_email")))
         if erp and cust:
-            facts["note"]["erp_list"] = _and([f"{r['number']} ({_money(float(r['total']))})" for r in erp])
-            lines.append(F("note_erp"))
+            items = []
+            for i, r in enumerate(erp):
+                b.put("li.number", r["number"], fid=f"ne{i}.number", kind="order", metric="code", scope="order",
+                      source="live_table")
+                b.put("li.total", _money(float(r["total"])), fid=f"ne{i}.total", kind="order", metric="money",
+                      scope="order", source="live_table")
+                items.append(b.say("{li.number} ({li.total})"))
+            b.word("note.erp_list", _and_said(items))
+            lines.append(("note_erp", F("note_erp")))
         if other:
-            facts["note"]["other_list"] = _and([f"{r['number']} ({(r.get('error_text') or '')[:60]})" for r in other])
-            lines.append(F("note_other"))
+            items = []
+            for i, r in enumerate(other):
+                b.put("li.number", r["number"], fid=f"no{i}.number", kind="order", metric="code", scope="order",
+                      source="live_table")
+                b.put("li.error", (r.get("error_text") or "")[:60], fid=f"no{i}.error", kind="order",
+                      metric="export_error", scope="order", source="live_table")
+                items.append(b.say("{li.number} ({li.error})"))
+            b.word("note.other_list", _and_said(items))
+            lines.append(("note_other", F("note_other")))
+        for i, r in enumerate(x for x in rows if int(x.get("num_failures") or 0) > 1):
+            lines.append((f"note_again{i}", _tries_line(b, r, f"ra{i}", "note_failed_again")))
         if waiting:
-            facts["note"]["waiting"] = _and([f"{w['number']} ({w.get('type')}, {_money(float(w['total']))}, since "
-                                             f"{day(parse_ts(w['created']), year=False)}"
-                                             f"{', no customer number' if w.get('has_customer_number') is False else ''})"
-                                             for w in waiting])
-            lines.append(F("note_waiting"))
-    note = internal_note(CONTRACT, lines) if lines else ""
+            items = []
+            b.as_of = read_as_of(fx, "waiting_no_failure", b.card_as_of)
+            for i, w in enumerate(waiting):
+                b.put("li.number", w["number"], fid=f"nw{i}.number", kind="order", metric="code", scope="order",
+                      source="live_table")
+                b.put("li.total", _money(float(w["total"])), fid=f"nw{i}.total", kind="order", metric="money",
+                      scope="order", source="live_table")
+                b.put("li.date", day(parse_ts(w["created"]), year=False), raw=w["created"][:10], fid=f"nw{i}.created",
+                      kind="order", metric="date", scope="order", source="live_table")
+                b.word("li.type", w.get("type") or "no order type")
+                b.word("li.nocust", ", no customer number" if w.get("has_customer_number") is False else "")
+                items.append(b.say("{li.number} ({li.type}, {li.total}, since {li.date}{li.nocust})"))
+            b.word("note.waiting", _and_said(items))
+            lines.append(("note_waiting", F("note_waiting", ("code.a1",))))
+    later = fx.get("failed_then_exported") or []
+    b.as_of = read_as_of(fx, "failed_then_exported", b.card_as_of)
+    if later:  # read R3: orders that failed a try and reached the ERP on a later one, named for support (MS-B1)
+        b.word("ft.erp", erp_name)
+        b.put("ft.count", len(later), kind="order", metric="count", scope="failed_then_exported", **W)
+        dates = sorted(r["created"][:10] for r in later)
+        f2, l2 = day_range(parse_ts(dates[0]), parse_ts(dates[-1]))
+        b.put("ft.first", f2, raw=dates[0], kind="order", metric="date", scope="failed_then_exported", source="live_table")
+        b.put("ft.last", l2, raw=dates[-1], kind="order", metric="date", scope="failed_then_exported", source="live_table")
+        lines.append(("note_failed_then", F("note_failed_then", ("orders.submitted",))))
+        if erp_name == "NetSuite":
+            if "code.netsuite" not in b.reg:
+                b.put("code.netsuite", NETSUITE_EMAIL_LINES, kind="org", metric="code", scope="netsuite_email",
+                      source="server_code")
+            b.put("code.netsuite_since", "October 15, 2026", raw=NETSUITE_SINCE[0], kind="org", metric="date",
+                  scope="netsuite_email", source="server_code")
+            b.put("code.netsuite_first", NETSUITE_SINCE[1], kind="org", metric="code", scope="netsuite_email",
+                  source="server_code")
+            lines.append(("note_email_tries", F("note_email_tries")))
+            if "error_recipients" in org:  # read R4 (item 7): who is set today, as a count; addresses stay private
+                b.as_of = read_as_of(fx, "org", b.card_as_of)
+                n_rec = int(org.get("error_recipients") or 0)
+                if "note.recipients" not in b.reg:
+                    b.put("note.recipients", n_rec, kind="org", metric="count", scope="error_recipients",
+                          source="live_table")
+                b.put("note.recipients_on", day(parse_ts(b.as_of)), raw=b.as_of, kind="org", metric="date",
+                      scope="error_recipients", source="live_table")
+                lines.append(("note_recipients", F("note_recipients_now" if n_rec == 0 else "note_recipients_some")))
+        groups: dict[str, list] = {}
+        for i, r in enumerate(later):
+            if len(_tries(r)) <= 1 and int(r.get("num_failures") or 0) <= 1:
+                groups.setdefault((_tries(r) or ["no message logged"])[0], []).append((i, r))
+        for j, (msg, members) in enumerate(sorted(groups.items(), key=lambda kv: (-len(kv[1]), kv[0]))):
+            b.put("fg.error", msg, fid=f"fg{j}.error", kind="order", metric="export_error", scope="order",
+                  source="live_table")
+            b.put("fg.count", len(members), fid=f"fg{j}.count", kind="order", metric="count", scope="error_group", **W)
+            nums = []
+            for i, r in members:
+                b.put("li.number", r["number"], fid=f"ft{i}.number", kind="order", metric="code", scope="order",
+                      source="live_table")
+                nums.append(b.say("{li.number}"))
+            b.word("fg.orders", _and_said(nums))
+            b.word("fg.noun", plural(len(members), "order", "orders"))
+            lines.append((f"note_error{j}", F("note_error_group")))
+        for i, r in enumerate(x for x in later if len(_tries(x)) > 1 or int(x.get("num_failures") or 0) > 1):
+            lines.append((f"note_tries{i}", _tries_line(b, r, f"fm{i}", "note_failed_more", erp_name)))
+    return lines
+
+
+def _tries_line(b, r: dict, fid: str, name: str, erp_name: str = "the ERP"):
+    """An order that failed more than once, with its tries in order, in the log's own words."""
+    b.put("tr.number", r["number"], fid=f"{fid}.number", kind="order", metric="code", scope="order", source="live_table")
+    b.put("tr.date", day(parse_ts(r["created"]), year=False), raw=r["created"][:10], fid=f"{fid}.created", kind="order",
+          metric="date", scope="order", source="live_table")
+    b.put("tr.total", _money(float(r.get("total") or 0)), fid=f"{fid}.total", kind="order", metric="money",
+          scope="order", source="live_table")
+    b.put("tr.times", int(r.get("num_failures") or len(_tries(r))), fid=f"{fid}.times", kind="order",
+          metric="failed_tries", scope="order", source="live_table")
+    msgs = []
+    for k, m in enumerate(_tries(r)):
+        b.put("tr.msg", m, fid=f"{fid}.msg{k}", kind="order", metric="export_error", scope="order", source="live_table")
+        msgs.append(b.say("\"{tr.msg}\""))
+    b.word("tr.msgs", join(msgs[:1] + [join([", then ", m]) for m in msgs[1:]]) if msgs else "no message logged")
+    b.word("tr.erp", erp_name)
+    return b.say(template(CONTRACT, name))
+
+
+def _and_said(items: list):
+    if len(items) == 1:
+        return items[0]
+    return join([join(items[:-1], ", "), " and ", items[-1]])
+
+
+def _typed_result(b, parts: dict, layout: str, outcome: str, audience: str, notes: list, submitted: int, base, rows):
+    """The claim check over the card and the note (enforced: BC-DO-01 lists quantifier_covers_set); a dropped part is
+    left out of what is shown and counted; a dropped required part fails the card (CardFailed)."""
+    req = checks.required_parts(checks.load(checks.CHECKS / "BC-DO-01" / "check.yml"), audience)
+    order = ["headline", "happened", "found", "ask", "self_serve", "we_do", "tail", "checked"]
+    # the clean headline speaks for every order that reached SuperCat (scope received: LOCKED item 17); a finding's
+    # headline counts its own orders
+    about = {"kind": "order", "scope": "received"} if outcome == NOTHING else {"kind": "order"}
+    cparts = []
+    for name in order:
+        if name not in parts:
+            continue
+        xs = parts[name] if isinstance(parts[name], list) else [parts[name]]
+        cparts.append(claim_check.Part(name, [claim_check.Claim(str(x), about if name == "headline" else {"kind": "order"},
+                                                                list(getattr(x, "cites", ()))) for x in xs if x],
+                                       name in req))
+    card = claim_check.Card(CONTRACT, "client" if audience == "client" else "internal", b.as_of, cparts)
+    out = claim_check.check(card, b.reg)
+    if out.failed:
+        raise CardFailed(f"{CONTRACT}: required part dropped: {out.dropped}")
+    gone = {d["part"] for d in out.dropped}
+    keep = {k: v for k, v in parts.items() if k not in gone}
+    if layout == "card3":
+        answer = card3("alert", keep["headline"], keep["happened"], keep["ask"], found_title=keep["found_title"],
+                       found=keep.get("found"), self_serve=keep.get("self_serve"), we_do=keep.get("we_do"),
+                       tail=keep.get("tail"), checked=keep["checked"])
+    else:
+        answer = card2("alert" if outcome == ALERT else "nothing", keep["headline"], happened=[keep["happened"]],
+                       found=keep.get("found"), checked=keep["checked"])
     hits = check_banned(answer, CONTRACT)
     if hits:
         raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
-    return Result(RULE_ID, VERSION, outcome, submitted, submitted, answer, base, rows, note, audience)
+    res = Result(RULE_ID, VERSION, outcome, submitted, submitted, answer, base, rows, "", audience)
+    res.cards = {"card": (card, b.reg)}
+    res.claims = {"card": out.record()}
+    if notes:
+        ncard = claim_check.Card(CONTRACT, "internal", b.as_of,
+                                 [claim_check.Part(n, [claim_check.Claim(str(x), {"kind": "order"},
+                                                                         list(getattr(x, "cites", ())))]) for n, x in notes])
+        nout = claim_check.check(ncard, b.reg)
+        res.note = internal_note(CONTRACT, [c.text for p in nout.kept for c in p.claims])
+        res.cards["note"] = (ncard, b.reg)
+        res.claims["note"] = nout.record()
+    return res
+
+
+def conditions(fx: dict) -> set:
+    """What holds for this org, for the not_checked lines' `when:` (checks/BC-DO-01/check.yml): orders pushed to an ERP,
+    and which exporter."""
+    org = fx.get("org") or {}
+    push = bool(org.get("push"))
+    code = str(org.get("code") or org.get("export_type") or "").lower()
+    return ({"push", "erp"} if push else set()) | ({"netsuite"} if push and "netsuite" in code else set())
 
 
 def evaluate(fx: dict) -> Result:
-    if "stuck" in fx:
-        return evaluate_rows(fx)
+    res = evaluate_rows(fx) if "stuck" in fx else _evaluate_v02(fx)
+    res.conditions = conditions(fx)
+    return res
+
+
+def _evaluate_v02(fx: dict) -> Result:
     # v0.2 path (sentence): the older fixtures carry counts per order type only.
     org = fx["org"]
     days = window_days(fx["header"].get("window", ""), LOOKBACK_DAYS)

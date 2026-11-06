@@ -32,6 +32,7 @@ READS: dict[str, object] = {
     "load_ledger.LEDGER_SQL": LEDGER,
     "a1_push_not_resent.LIVE_SQL": (("orders", "submit_date"), {}),
     "a1_push_not_resent.ROWS_SQL": (("orders", "created_at"), {"from": FROM, "to": TO}),
+    "a1_push_not_resent.LIVE_SQL_FAILED": (("orders", "created_at"), {"from": FROM, "to": TO}),  # read R3, step 1
     "a2_rejected_no_recovery.LIVE_SQL": LEDGER,
     "a3_order_email_no_recipient.LIVE_SQL": (("orders", "submit_date"), {}),
     "bc_do_01_l4_held.LIVE_SQL": (("orders", "submit_date"), {"from": FROM, "to": TO}),

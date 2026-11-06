@@ -14,8 +14,10 @@ It reads the right answers (expect: pass) in evals/golden_set.json and fails on:
                       (the test that a clean run produces a run-record line and no card)
   tag_on_clean        the "All good" or "Nothing found" tag, or "Nothing to do here", on a clean run (LOCKED item 2)
 
-Two tallies are recorded and never fail (the next task's to-do list, plan/tasks/NOT_CHECKED.md):
-  note_without_not_checked  a support output with no not-checked line (LOCKED item 3; rows 6+5 build the lines)
+  note_without_not_checked  a support output with no not-checked line (LOCKED item 3); a gate since main track step 1
+                      reached 0 (plan/tasks/NOT_CHECKED.md item 1)
+
+One tally is recorded and never fails:
   client_card_without_note  a client card with no support note beside it
 
 GATE is True once the hits reached zero (re-grounding fix, item 3). run_rules.py calls lint() and fails the suite on
@@ -35,8 +37,8 @@ GOLDEN = Path(__file__).resolve().parent / "golden_set.json"
 GATE = True
 READERS = ("run_record", "support", "client")
 KINDS = ("clean_run_client", "cant_see_on_client", "client_no_question", "in_your_account", "no_reader",
-         "no_record_line", "clean_not_record", "tag_on_clean")
-TALLIES = ("note_without_not_checked", "client_card_without_note")
+         "no_record_line", "clean_not_record", "tag_on_clean", "note_without_not_checked")
+TALLIES = ("client_card_without_note",)
 CANT_SEE = re.compile(r"(?i:\bwe can(?:'|no)t see\b|\bwe don't read\b|\bisn't in this check\b|\[not checked\])"
                       r"|NOT CHECKED")
 NOT_CHECKED_LINE = re.compile(r"(?i)not checked|\bwe can(?:'|no)t see\b|\bwe don't read\b|\bnot read\b")

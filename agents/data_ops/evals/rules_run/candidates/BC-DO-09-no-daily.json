@@ -11,7 +11,8 @@
    ],
    "answer": "[Not checked] No file loads on a daily rhythm here.\nSo there is nothing to watch for a feed that stopped.\nWhat we checked: 0 of 4 file types load daily. Customers, Images, Inventory and Products load irregularly and aren't watched.",
    "audience": "support",
-   "run_record_line": "Feeds still arriving: NOT CHECKED. No file loads on a daily rhythm here. What we checked: 0 of 4 file types load daily. Customers, Images, Inventory and Products load irregularly and aren't watched."
+   "internal_note": "For SuperCat support (not shown to the client):\n- Feeds that don't load daily aren't watched yet: NOT CHECKED until the health record is built.\n- Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read).",
+   "run_record_line": "Feeds still arriving: NOT CHECKED. No file loads on a daily rhythm here. What we checked: 0 of 4 file types load daily. Customers, Images, Inventory and Products load irregularly and aren't watched. Feeds that don't load daily aren't watched yet: NOT CHECKED until the health record is built. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)."
   }
  ]
 }

@@ -42,7 +42,7 @@ from common import finish, load_fixture  # noqa: E402
 RULES = {
     "DO-01": a1_push_not_resent,
     "DO-06": a2_rejected_no_recovery,
-    "DO-10": a3_order_email_no_recipient,
+    "BC-DO-12": a3_order_email_no_recipient,
     "RV1": rv1_accepted_with_issues,
     "BC-DO-01-L4": bc_do_01_l4_held,
     "BC-DO-06": bc_do_06_sent_not_stored,
@@ -188,9 +188,13 @@ def claim_check_all(manifest: dict, outputs: dict) -> int:
         else:
             as_of = "2100-01-01"  # untyped: the as-of rule does not run
             checked = [("card", claim_check.check(claim_check.untyped(case["pair_id"], "client", as_of, turn["answer"])))]
-            if turn.get("internal_note"):
+            if turn.get("internal_note"):  # its not-checked part: the check.yml's lines, word for word (None: no check)
+                import checks
+
+                chk = checks.check_of(rule_key(case))
+                declared = checks.declared_lines(chk) if chk else None
                 checked.append(("note", claim_check.check(
-                    claim_check.untyped(case["pair_id"], "internal", as_of, turn["internal_note"]))))
+                    claim_check.untyped(case["pair_id"], "internal", as_of, turn["internal_note"], declared))))
         for name, out in checked:
             rec = {"case": case["id"], "check": case["pair_id"], "output": name, "typed": bool(cards), **out.record()}
             rows.append(rec)
@@ -203,6 +207,11 @@ def claim_check_all(manifest: dict, outputs: dict) -> int:
     for r in rows:
         for d in r["dropped"]:
             print(f"  dropped {r['case']} {r['output']}.{d['part']} by {d['rule']}: {d['detail']}")
+    q_typed = sum(len(r.get("quantifiers_not_checked", [])) for r in rows if r["typed"])
+    q_untyped = sum(len(r.get("quantifiers_not_checked", [])) for r in rows if not r["typed"])
+    print(f"QUANTIFIERS: {q_typed} sentences on typed cards not covered by a count of their set (kept and recorded: "
+          f"their checks don't enforce the rule yet); {q_untyped} on untyped cards, rule NOT CHECKED (listed in "
+          f"evals/rules_run/claim_check.json)")
     return failed
 
 
