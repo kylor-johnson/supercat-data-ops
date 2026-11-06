@@ -121,6 +121,8 @@ The scores are this doc's (Inferred), not measurements, as Felix's were. Ties go
 | J40 | Order email is on and nobody receives it | Admin | 7 (1·1·2·3) | A3; audit: a setting, not an import event | — | not this agent (the config check) |
 | J41 | Reps on an app build that can lose an order | Sup | 5 (1·1·2·1) | OT7; audit: the build map is a draft, never checked in code | — | support reference only |
 | J42 | A read-only API or connector so a client can check eCat against its own systems | Admin | 5 (1·2·1·1) | #15550 (board; Support Reality Nov 4) | — | not this agent (catalog syndication, platform) |
+| J44 | Repetitive admin work on the catalog: update product details, mark items discontinued, on the owner's yes | Admin, Onb, Agent | 9 (3·2·2·2) | The CEO's frame (2026-11-06, charter); F21's discontinued removals (July, Sep 21) show the pattern | next (propose); later (act) | Propose the fix, then make it on the owner's yes |
+| J45 | Data readiness before go-live: is a new client's data good enough to load | Onb, Data | 9 (2·3·2·2) | The CEO's frame (2026-11-06, charter); the onboarding agents' mapper and acceptance checks | next | Map a client's export into eCat files; Check a file before it loads |
 | J43 | Turn a PDF catalog into structured data | Onb | 7 (1·3·2·1) | A churned client's 400-page PDF catalog (board Oct 2); board: the PDF slice is "research needed" | — | not covered (research) |
 
 **The read across the matrix.**

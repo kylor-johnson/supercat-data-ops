@@ -111,3 +111,11 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     not-checked lines the step 1 worker wrote, as edit class **I**, support notes and run-record lines only. When each
     check is built, its declared `not_checked` list must contain the line, or the line is rewritten then and logged.
     (Kylor chose "Yes, approve them" on 2026-11-06.)
+23. **Two charter lines added** (Kylor: "add the lines", 2026-11-06): the CEO's frame under "Why this matters", and in
+    "Next": data readiness and repetitive admin work (updating product details, marking items discontinued), each
+    change only on the owner's yes. Jobs J44 and J45 added to `plan/SKILLS.md` for them. Writes still wait on Kylor.
+24. **The week's order** (Kylor's yes, 2026-11-06; goal: hand the agent to the CEO in about a week, ready the way a
+    Felix skill is): (1) the live run of Skills 1 to 5 on four clients, read-only, pulled forward from main track
+    step 5; this un-parks item 13; (2) the second track's first item, Skill 10; (3) the handoff package in Felix's
+    shape; (4) the intent and health records if time allows, else first on the package's build list. One worker at a
+    time.

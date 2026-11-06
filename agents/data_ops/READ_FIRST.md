@@ -21,10 +21,9 @@ finding dated before the first ticket about the same thing? We can answer that w
 
 ## Now and next
 
-- **Second track (NOW):** Skill 10 (map a client's export, adopting the onboarding mapper read-only, no ERP access),
-  then Skill 6. Task note `plan/tasks/MAP_EXPORT.md` (to be written). One worker at a time (`plan/LOCKED.md` item 11).
-- **Main track (next):** step 2, the intent record (Skills 1 and 2). Step 1 (support notes and run records for
-  Skills 1 to 5) merged on 2026-11-06 (`78da933`).
+- **NOW: the live run** of Skills 1 to 5 on four clients, read-only (main track step 5, pulled forward). Task note
+  `plan/tasks/LIVE_RUN.md`. Then the second track (Skill 10), then the handoff package (`plan/LOCKED.md` item 24).
+- Step 1 (support notes and run records for Skills 1 to 5) merged on 2026-11-06 (`78da933`).
 
 ## Bounds
 

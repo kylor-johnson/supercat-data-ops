@@ -1,6 +1,7 @@
 # Data ops agent: charter
 
-Approved by Kylor on 2026-11-04 (audit, Stop 1, five rounds). Every check answers to this page. It replaces the
+Approved by Kylor on 2026-11-04 (audit, Stop 1, five rounds); two lines added on 2026-11-06 with his yes (the CEO's
+frame, and data readiness and admin work in "Next"). Every check answers to this page. It replaces the
 bottom-up charter of the foundation session (git history). Sources follow `CONTEXT.md`'s order of authority: Kylor's
 calls first, then live reads and server code, then engineering's Confluence pages. The CEO System pages only name the
 accounts that matter; the blueprint sets direction only. Internally this agent is the Data Health Monitor; that name
@@ -22,6 +23,9 @@ never reaches a client. Orgs are pseudonyms (key private). Inferred lines say so
   definition includes "flags conflicting multi-file feeds that overwrite each other, missing-but-expected columns,
   unmapped items". "Next" and "later" grow toward both; Product Ingestion is where the north star lives. (Agent
   Research, Oct 30; the growth direction is Inferred.)
+- **The CEO's frame** (2026-11-06, through Kylor): an agentic tool for SuperCat Operations that helps admins and
+  data/ops teams fix issues, streamline data work and, in time, act for them. Its value: less friction in onboarding
+  and data readiness, so operational blockers stop slowing deals. This charter is the read-first start of that tool.
 
 ## The job
 
@@ -53,7 +57,9 @@ No baseline exists yet for any sign. The signs are Inferred (the simplest test f
 ## Where this is going
 
 - **Today:** watch and explain every load. Read-only.
-- **Next:** diagnose, and propose the fix to whoever owns it.
+- **Next:** diagnose, and propose the fix to whoever owns it. Help with data readiness (map a client's export into
+  eCat files, check a file before it loads) and with the repetitive admin work around the pipe (updating product
+  details, marking items discontinued), each change made only on the owner's yes.
 - **Later (Kylor's north star):** the agent runs the client's integration itself: reads the ERP, maps to eCat's format,
   loads. That replaces hand-built pipelines and third-party integrators. Examples (Kylor): F22's NetSuite work and the
   exporter engineering built; F14's third-party integrator; the ERP pulls SuperCat runs for F21, F32, F55 and F56;

@@ -87,17 +87,17 @@ Each step ends with an evidence record. Nothing is "validated" until it ran on l
 |---|---|---|---|
 | 0 | Foundation, audit and charter; importer reference; skills doc; measure; every load accounted for; one org per read; the re-grounding fix (loop checks, the run record as the product, golden set v0.30, docs) | All | Done (`91eba8b`, `e712d49`, `2f79aa4`, `d7fe9c3`, `d7e7f6d`, `f870048`, `a06be8e`, the re-grounding fix `8568e5a`, reviewed and merged 2026-11-06) |
 | 1 | **Support notes and run records for Skills 1 to 5:** the required not-checked lines in every support note; the quantifier rule; F22's failed tries named for support; the banned names (agent name, Operations promises); the old row 9 renames. Serves charter result 3 (support doesn't dig) | Skills 1 to 5 | Done (`78da933`, stamped in review round 2, `plan/reviews/`). The every/only/none rule blocks on the order-push check only; 75 sentences on other typed checks are recorded, never passed |
-| 2 | **The intent record** (old row 4, with old row 8): who marked a change intended, when, and the source; refused if any is missing. Serves "whether each change looks intended" | Skills 1, 2 | Next, after the second track's first item |
+| 2 | **The intent record** (old row 4, with old row 8): who marked a change intended, when, and the source; refused if any is missing. Serves "whether each change looks intended" | Skills 1, 2 | After the live run, the second track's first item and the handoff package (`plan/LOCKED.md` item 24) |
 | 3 | **The health record** (old row 11, with old rows 10 and 13): each feed's rhythm | Skill 3 | After step 2 |
 | 4 | **The rest of the today skills' misses:** the inventory false alert (old row 3), pictures (old row 7), the wrong-org guard adopted read-only, dead filter chips, the deleted price level | Skills 2, 5 | After step 3 |
-| 5 | **Validate on real output:** run Skills 1 to 5 by hand on live data, read-only, one org per read through the read guard; run records and support notes on a private page. Then ask Kylor about his parked weekly run, and offer him grading (`plan/GRADING_RUBRIC.md`, aimed at notes). Every "wrong" or "useless" becomes a test. Only then is a skill "validated on real output" | Skills 1 to 5 | After step 4 |
+| 5 | **Validate on real output:** run Skills 1 to 5 by hand on live data, read-only, one org per read through the read guard; run records and support notes on a private page. Then ask Kylor about his parked weekly run, and offer him grading (`plan/GRADING_RUBRIC.md`, aimed at notes). Every "wrong" or "useless" becomes a test. Only then is a skill "validated on real output" | Skills 1 to 5 | **NOW** (pulled forward 2026-11-06 for the CEO handoff, `plan/LOCKED.md` item 24): four clients, task note `plan/tasks/LIVE_RUN.md` |
 | 6 | **Decide:** the charter's bar as launch checks; the Rails read contracts and schedule handed to engineering when Kylor says, in the SFS ticket shape. The client alert channel stays last | All | After step 5 |
 | 7 | **Learn:** one design-partner client admin; pilot metrics; every miss a test | All | After step 6 |
 | 8 | **Next and later:** diagnose and propose (Skill 8); then map and load (Skills 10, 11), growing into Product Ingestion | Skills 6 to 11 | After step 7 |
 
-**Second track** (**NOW**, 2026-11-06: step 1 merged; task note to write, `plan/tasks/MAP_EXPORT.md`): Skill 10 (map an export, adopting the onboarding mapper read-only, no ERP access),
-The orchestrator put it ahead of main track step 2 because a run of sessions on Skills 1 to 5 alone while the second
-track is due is drift (`ORCHESTRATOR_PROMPT.md` section 4b, question 2); one worker at a time either way.
+**Second track** (next, after the live run; task note to write, `plan/tasks/MAP_EXPORT.md`): Skill 10 (map an export, adopting the onboarding mapper read-only, no ERP access),
+The order of this week is `plan/LOCKED.md` item 24: the live run, then this, then the handoff package. Running
+only Skills 1 to 5 while the second track is due is drift (`ORCHESTRATOR_PROMPT.md` section 4b, question 2).
 then Skill 6. It starts after main track step 1 merges, one worker at a time, never alongside a main-track worker
 without Kylor's say (`plan/LOCKED.md` item 11).
 
