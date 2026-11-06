@@ -25,7 +25,7 @@ import a1_push_not_resent as r5  # noqa: E402
 import bc_do_01_l4_held as r4  # noqa: E402
 import bc_do_06_sent_not_stored as r6  # noqa: E402
 import bc_do_07_exposed_builds as r7  # noqa: E402
-from common import run_record  # noqa: E402
+from common import finish, run_record  # noqa: E402
 
 RUN = "live_2026-11-02"
 PRIVATE = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser()
@@ -219,7 +219,7 @@ def main() -> int:
                      {"as_of": "2026-11-03T08:20Z", "window_days": 90}, ["every file block read"]))
 
     for rule, contract, org_id, fx, inputs, gaps in runs:
-        result = rule.evaluate(fx)
+        result = finish(rule.evaluate(fx), contract)
         org = CODES[org_id]
         facts_used = next((f for f in result.facts if f.startswith("facts used")), "")
         record = run_record(result, contract=contract, org=org, inputs=inputs, facts_used=[facts_used], facts=fx,
@@ -228,6 +228,7 @@ def main() -> int:
         path.write_text(json.dumps(record, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"{org} {contract} {result.rule_id} v{result.rule_version} -> {result.outcome} "
               f"(evaluated {result.evaluated} of {result.in_scope}); record {path.name}")
+        print(f"  run record: {result.record_line}")
         print(f"  {result.answer}")
         if record["banned_hits"]:
             print(f"  BANNED: {record['banned_hits']}")

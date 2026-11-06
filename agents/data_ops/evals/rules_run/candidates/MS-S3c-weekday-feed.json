@@ -10,7 +10,8 @@
     "watched 0 of 1 file types; stopped 0"
    ],
    "answer": "[Not checked] No file loads on a daily rhythm here.\nSo there is nothing to watch for a feed that stopped.\nWhat we checked: 0 of 1 file types load daily. Inventory loads irregularly and isn't watched.",
-   "audience": "support"
+   "audience": "support",
+   "run_record_line": "Feeds still arriving: NOT CHECKED. No file loads on a daily rhythm here. What we checked: 0 of 1 file types load daily. Inventory loads irregularly and isn't watched."
   }
  ]
 }

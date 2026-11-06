@@ -10,7 +10,8 @@
     "export type is blank or Pull: push not configured"
    ],
    "answer": "NOT CHECKED: no order push to an ERP is configured for your account, so this check did not run (evaluated 0 of 317 submitted orders in the last 30 days).",
-   "audience": "client"
+   "audience": "client",
+   "run_record_line": "Orders to the ERP: NOT CHECKED. NOT CHECKED: no order push to an ERP is configured for your account, so this check did not run (evaluated 0 of 317 submitted orders in the last 30 days). What we checked: 0 of 317."
   }
  ]
 }

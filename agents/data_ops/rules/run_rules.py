@@ -37,7 +37,7 @@ import bc_do_08_inventory_overwrite  # noqa: E402
 import bc_do_09_feed_stopped  # noqa: E402
 import bc_do_11_customers_refused  # noqa: E402
 import rv1_accepted_with_issues  # noqa: E402
-from common import load_fixture  # noqa: E402
+from common import finish, load_fixture  # noqa: E402
 
 RULES = {
     "DO-01": a1_push_not_resent,
@@ -81,7 +81,7 @@ def main() -> int:
     outputs: dict[str, object] = {}
     for case in cases:
         rule = RULES[rule_key(case)]
-        result = rule.evaluate(load_fixture(REPO_ROOT / case["fixture"]))
+        result = finish(rule.evaluate(load_fixture(REPO_ROOT / case["fixture"])), rule_key(case))
         outputs[case["id"]] = result
         cand = result.candidate(rule.QUESTION)
         if "rule_pair" in case:
@@ -132,7 +132,7 @@ def blank_missing_fields(cand: dict, case: dict) -> None:
     so an assertion on it is scored as missed. The factory runner skips an assertion on an absent field, which would
     show a miss as ok. Only for cases that name their rule (rule_pair): the earlier cases' candidates are unchanged."""
     turn = cand["turns"][0]
-    for field in ("internal_note", "audience"):
+    for field in ("internal_note", "audience", "run_record_line"):
         if field in case["turns"][0] and field not in turn:
             turn[field] = ""
 

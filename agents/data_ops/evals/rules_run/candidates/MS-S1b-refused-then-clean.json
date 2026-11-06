@@ -9,7 +9,8 @@
     "evaluated 23 of 30"
    ],
    "answer": "Nothing to report for Products files: evaluated 23 of 30 imports (the Products ones), none found without a clean file within 24 hours.",
-   "audience": "client"
+   "audience": "client",
+   "run_record_line": "Files refused whole: clean. Nothing to report for Products files: evaluated 23 of 30 imports (the Products ones), none found without a clean file within 24 hours. What we checked: 23 of 30."
   }
  ]
 }

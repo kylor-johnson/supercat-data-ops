@@ -9,7 +9,8 @@
     "evaluated 8 of 8"
    ],
    "answer": "Your Sales Data file was rejected in full 6 times from October 4 to October 9, 2026, and no clean Sales Data file arrived within 24 hours of any of them (evaluated 8 of 8 imports, the Sales Data ones, from October 4 to October 11).",
-   "audience": "client"
+   "audience": "client",
+   "run_record_line": "Files refused whole: finding. Your Sales Data file was rejected in full 6 times from October 4 to October 9, 2026, and no clean Sales Data file arrived within 24 hours of any of them (evaluated 8 of 8 imports, the Sales Data ones, from October 4 to October 11). What we checked: 8 of 8."
   }
  ]
 }

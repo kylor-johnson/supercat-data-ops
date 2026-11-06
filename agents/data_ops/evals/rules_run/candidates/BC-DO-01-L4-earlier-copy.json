@@ -11,7 +11,8 @@
    ],
    "answer": "[All good] Nothing held back from your ERP needs your attention.\nNothing to do here.\nWhat we checked: 1,236 of 1,236 orders submitted between August 13 and November 2, 2026. 1 held copy of an order your ERP already has is not counted.",
    "audience": "client",
-   "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 0. Expected or repeat holds: 1. Support only until the held orders are explained (the client sees nothing from this check).\n- 4400-092226-7-1: a $0.00 copy with no order type, of order 4400-021518-7 that the ERP took on February 15, 2018. Fits the hold rule's purpose (Inferred); not shown to the client.\n- The org's Skip Non-Confirmed Orders setting was not read in this run.\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar)."
+   "internal_note": "For SuperCat support (not shown to the client):\n- Class L4: stored, to_export false, never exported, in a push org. Look like real orders the ERP should get: 0. Expected or repeat holds: 1. Support only until the held orders are explained (the client sees nothing from this check).\n- 4400-092226-7-1: a $0.00 copy with no order type, of order 4400-021518-7 that the ERP took on February 15, 2018. Fits the hold rule's purpose (Inferred); not shown to the client.\n- The org's Skip Non-Confirmed Orders setting was not read in this run.\n- The hold reason is written only to Rollbar, never to the order (not checked: Rollbar).",
+   "run_record_line": "Orders held back from the ERP: clean, see the support note. Nothing held back from your ERP needs your attention. What we checked: 1,236 of 1,236 orders submitted between August 13 and November 2, 2026. 1 held copy of an order your ERP already has is not counted."
   }
  ]
 }

@@ -47,6 +47,9 @@ card_parts:
   required: true  # the note's first line: N of M loads, rows sent NOT CHECKED
 - name: load[*]
   required: false  # one line per load in the note
+- name: note
+  required: client
+run_record: one line per load and per order run, clean or not; a clean run writes only this line (plan/LOCKED.md items 1 and 2; rules/common.py finish)
 claim_rules:
 - fact_ids_resolve
 - one_as_of

@@ -33,6 +33,7 @@ class Result:
     # client only when something they expected did not happen and there is a concrete thing to do)
     cards: dict = field(default_factory=dict)  # foundation (2026-11-04): {"card"|"note": (claim_check.Card, Registry)}
     claims: dict = field(default_factory=dict)  # the claim check's record per output (dropped parts, failed)
+    record_line: str = ""  # the run record's line for this run, clean or not (plan/LOCKED.md items 1 and 2; finish())
 
     def candidate(self, question: str) -> dict:
         """The runner's conversation candidate: one turn, as a hand answer would be."""
@@ -50,6 +51,7 @@ class Result:
                     "answer": self.answer,
                     "audience": self.audience,
                     **({"internal_note": self.note} if self.note else {}),
+                    **({"run_record_line": self.record_line} if self.record_line else {}),
                 }
             ]
         }
@@ -268,6 +270,7 @@ def run_record(result: "Result", *, contract: str, org: str, inputs: dict, facts
         "banned_hits": check_banned(result.answer, contract),
         "internal_note": result.note,
         "audience": result.audience,
+        "run_record_line": result.record_line,  # LOCKED item 1: the line for this run, clean or not (finish())
         "note_banned_hits": check_banned(result.note, contract, audience="internal") if result.note else [],
         "gaps": gaps or [],
         "action": None,
@@ -290,3 +293,121 @@ def rubric_html() -> str:
                    for i, q in enumerate(_RUBRIC["questions"], 1))
     return (f"<table class=rubric><caption>Grade this card (rubric v{_RUBRIC['version']}, scored apart from the "
             f"tests)</caption><tr><th>Question</th><th>Answer with</th><th>Kylor / Kyla</th></tr>{rows}</table>")
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# The charter's outputs (plan/LOCKED.md items 1 to 3, re-grounding fix 2026-11-06). Every runner calls finish() on a
+# rule's Result before it is scored, printed or recorded; the golden set's hand answers are the same transform of the
+# old answers (evals/REGROUND_CHANGES.md).
+#   run record    one line per load and per order run, clean or not: the main product, for Kylor and support
+#   support note  only when there is something to explain: a finding, a check that couldn't run, an earlier problem
+#                 now recovered, a removal marked intended, something set aside, a line on what we can't see
+#   client card   a design only Kylor reads; only a finding the client can act on, with its one question
+# A clean run is its run-record line and nothing else: no card, no note, no tag.
+
+CHARTER_OUTPUTS = False
+
+RECORD_TITLES = {  # the run record's name for each check, by rule key (run_rules.RULES) or pair id
+    "DO-01": "Orders to the ERP", "BC-DO-01-L5": "Orders to the ERP", "BC-DO-01-L4": "Orders held back from the ERP",
+    "DO-02": "Orders the ERP refused", "DO-04": "Drafts submitted with no order", "DO-06": "Files refused whole",
+    "DO-10": "Order email recipients", "DO-11": "Order replays past the window", "DO-12": "Customer price codes",
+    "DO-13": "Prices on visible levels", "DO-14": "Products file against the live catalog",
+    "RV1": "Loads with refused lines or warnings", "BC-DO-05": "Pictures an import failed",
+    "BC-DO-06": "Orders sent and stored", "BC-DO-07": "Reps' app builds", "BC-DO-08": "Inventory files",
+    "BC-DO-09": "Feeds still arriving", "BC-DO-11": "Customers loaded", "MS-B7": "ERP account status",
+    "MS-S1d": "Shared load failures", "MS-S2a": "Products file from the right org", "MS-S2b": "Stock removals",
+    "MS-S5b": "Filter chips", "MS-S5c": "Price levels",
+}
+STATUS_LINE = {ALERT: "finding", NOTHING: "clean", NOT_CHECKED: "NOT CHECKED"}
+_TAG = re.compile(r"^\[(?:All good|Nothing found)\] ")
+_DROP_LINES = ("Nothing to do here.", "Details:")
+# A clean run keeps a support note only when its answer explains something (LOCKED item 1). These are the answer
+# phrases that do: an earlier problem now recovered, something set aside or left out, a removal marked intended, a
+# repeat not counted, a feed running late, and every can't-see line.
+_EXPLAINS = re.compile(r"Earlier,|took turns until|marked as intended|already reviewed|left out of this check|"
+                       r"are left out|a day late|not counted|sent twice|turned away whole|in your ticket|NOT CHECKED|"
+                       r"[Ww]e can't see|last ran on|no regular rhythm")
+_PER_LOAD = re.compile(r"^- (?:One line per load|[A-Z][a-z]{2} \d{1,2} \d{1,2}:\d{2} )")
+
+
+def record_title(key: str) -> str:
+    return RECORD_TITLES.get(key, key)
+
+
+def _checked(answer: str, evaluated: int, in_scope: int) -> str:
+    m = re.search(r"What we checked: (.+)", answer)
+    if m:
+        return m.group(1).strip().rstrip(".")
+    m = re.search(r"evaluated (\d[\d,]*) of (\d[\d,]*)", answer)
+    return f"{m.group(1)} of {m.group(2)}" if m else f"{evaluated:,} of {in_scope:,}"
+
+
+def record_line(key: str, outcome: str, answer: str, evaluated: int = 0, in_scope: int = 0, note: str = "",
+                explained: bool = False) -> str:
+    """The run record's line: '<check>: <clean | clean, see the support note | finding | NOT CHECKED>. <what the
+    answer says, one line, no tag; a finding gives its headline only>. What we checked: <N of M ...>.' A load check adds one line per load from its note."""
+    status = STATUS_LINE.get(outcome, outcome)
+    if outcome == NOTHING and explained:
+        status = "clean, see the support note"
+    body = []
+    lines = answer.split("\n")
+    if outcome != NOTHING:  # a finding or a check that couldn't run: its headline; the card or note holds the rest
+        lines = [re.sub(r"^\[[A-Za-z ]+\] ", "", lines[0])]
+    for ln in lines:
+        ln = _TAG.sub("", ln.strip())
+        if not ln or ln in _DROP_LINES or ln.startswith("What we checked"):
+            continue
+        ln = ln.replace(" Nothing to do here.", "")
+        body.append(ln[2:] if ln.startswith("- ") else ln)
+    text = " ".join(x if x.endswith((".", ":", "?", ")")) else x + ";" for x in body).rstrip(";")
+    line = f"{record_title(key)}: {status}. {text} What we checked: {_checked(answer, evaluated, in_scope)}."
+    loads = [x[2:] for x in note.split("\n") if _PER_LOAD.match(x)]
+    return "\n".join([re.sub(r" {2,}", " ", line).replace(".. ", ". ").replace(";.", "."), *loads])
+
+
+def explains(answer: str) -> bool:
+    return bool(_EXPLAINS.search(answer))
+
+
+def strip_clean(answer: str) -> str:
+    """A clean run's answer as a support note: the tag and 'Nothing to do here' removed, its sentences kept."""
+    lines = []
+    for ln in answer.split("\n"):
+        ln = _TAG.sub("", ln)
+        if ln.strip() == "Nothing to do here.":
+            continue
+        lines.append(ln.replace(" Nothing to do here.", ""))
+    return "\n".join(lines)
+
+
+def charter_output(key: str, outcome: str, answer: str, audience: str | None, note: str = "", *, evaluated: int = 0,
+                   in_scope: int = 0) -> dict:
+    """What the charter lets this run write: {audience, answer, note, record_line}. Used on rule output (finish) and
+    on the golden set's hand answers (evals/extract/reground_build.py), so both follow one rule."""
+    explained = outcome == NOTHING and explains(answer)
+    line = record_line(key, outcome, answer, evaluated, in_scope, note, explained)
+    if outcome == NOTHING and not explained:  # LOCKED item 2: a clean run is its run-record line and nothing else
+        return {"audience": "run_record", "answer": line, "note": "", "record_line": line}
+    if outcome == NOTHING:  # something to explain: a support note, without the tag
+        return {"audience": "support", "answer": strip_clean(answer), "note": note, "record_line": line}
+    if outcome == NOT_CHECKED:  # LOCKED item 1: a check that couldn't run is a support note, never a client card
+        return {"audience": "support", "answer": answer, "note": note, "record_line": line}
+    if audience == "client" and "?" not in answer:  # a client card with no question is support-only (class E)
+        return {"audience": "support", "answer": answer, "note": note, "record_line": line}
+    return {"audience": audience or "support", "answer": answer, "note": note, "record_line": line}
+
+
+def finish(result: "Result", key: str) -> "Result":
+    """Apply the charter's outputs to a rule's Result, in place. A typed card that is no longer an output is dropped
+    from result.cards, so the claim check checks what is written and nothing else."""
+    out = charter_output(key, result.outcome, result.answer, result.audience, result.note,
+                         evaluated=result.evaluated, in_scope=result.in_scope)
+    if not CHARTER_OUTPUTS:  # item 2 of the fix: the line only; item 3 turns the outputs on with the golden set
+        result.record_line = out["record_line"]
+        return result
+    if out["audience"] == "run_record":  # no card and no note are written
+        result.cards.pop("card", None)
+        result.cards.pop("note", None)
+    result.audience, result.answer, result.note, result.record_line = (out["audience"], out["answer"], out["note"],
+                                                                       out["record_line"])
+    return result

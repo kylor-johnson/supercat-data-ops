@@ -65,7 +65,8 @@ card_parts:
 - name: happened
   required: true
 - name: note
-  required: false
+  required: client
+run_record: one line per load and per order run, clean or not; a clean run writes only this line (plan/LOCKED.md items 1 and 2; rules/common.py finish)
 claim_rules:
 - fact_ids_resolve
 - one_as_of

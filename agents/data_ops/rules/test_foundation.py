@@ -102,9 +102,14 @@ def main() -> int:
         import test_ledger
 
         bad += test_ledger.run()
+    if (HERE / "test_outputs.py").is_file():  # re-grounding fix: the charter's outputs, the lint, the path gate
+        import test_outputs
+
+        bad += test_outputs.run()
     n = len(json.loads(CASES.read_text(encoding="utf-8"))["cases"]) if CASES.is_file() else 0
     print(f"FOUNDATION TESTS: {'PASS' if not bad else 'FAIL'} (facts; {n} claim cases"
-          f"{'; ledger' if 'test_ledger' in sys.modules else ''}{'; check.yml' if 'checks' in sys.modules else ''})")
+          f"{'; ledger' if 'test_ledger' in sys.modules else ''}{'; check.yml' if 'checks' in sys.modules else ''}"
+          f"{'; outputs' if 'test_outputs' in sys.modules else ''})")
     for b in bad:
         print(f"  FAIL {b}")
     return 1 if bad else 0

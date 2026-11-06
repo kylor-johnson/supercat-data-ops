@@ -10,7 +10,8 @@
     "watched 1 of 1 file types; stopped 0"
    ],
    "answer": "[All good] Every file that loads daily is still arriving.\nInventory: each loaded on its usual day. Nothing to do here.\nWhat we checked: 1 of 1 file types load on a daily rhythm and were checked.",
-   "audience": "support"
+   "audience": "support",
+   "run_record_line": "Feeds still arriving: clean. Every file that loads daily is still arriving. Inventory: each loaded on its usual day. What we checked: 1 of 1 file types load on a daily rhythm and were checked."
   }
  ]
 }

@@ -11,7 +11,8 @@
    ],
    "answer": "[Needs action] 1 order ($495.00) couldn't be sent to the ERP: \"Warehouse custom field is required\".\nSent on October 19, 2026; each failed once with that message from the order export.\nWhat we found:\n- Order 151-101926-10, sent October 19: Harbor Home Co, Confirmed, $495.00, from Jordan Lee\nWhat we checked: 28 of 28 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
    "audience": "support",
-   "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 0 ($0.00); ERP server error 0 ($0.00); other 1.\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 1 recipient(s); 0 of the listed orders reached that count.\n- Other errors, not shown to the client: 151-101926-10 (Warehouse custom field is required)."
+   "internal_note": "For SuperCat support (not shown to the client):\n- Class L5 (push failed, not resent), by the error text: no customer number 0 ($0.00); ERP server error 0 ($0.00); other 1.\n- Error email: sent after 3 failed tries (Order::MAX_EXPORT_ERRORS) to 1 recipient(s); 0 of the listed orders reached that count.\n- Other errors, not shown to the client: 151-101926-10 (Warehouse custom field is required).",
+   "run_record_line": "Orders to the ERP: finding. 1 order ($495.00) couldn't be sent to the ERP: \"Warehouse custom field is required\". What we checked: 28 of 28 orders your reps sent between October 4 and November 3, 2026, each checked for whether it reached your ERP."
   }
  ]
 }

@@ -9,7 +9,8 @@
     "evaluated 24 of 24"
    ],
    "answer": "Order email is on for iPad orders, but no recipient is set on your account, its backup, or any of your 22 user groups, and 994 orders were submitted in the last 180 days, the latest on October 26, 2026 (evaluated 24 of 24 recipient settings).",
-   "audience": "client"
+   "audience": "client",
+   "run_record_line": "Order email recipients: finding. Order email is on for iPad orders, but no recipient is set on your account, its backup, or any of your 22 user groups, and 994 orders were submitted in the last 180 days, the latest on October 26, 2026 (evaluated 24 of 24 recipient settings). What we checked: 24 of 24."
   }
  ]
 }
