@@ -119,3 +119,15 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     step 5; this un-parks item 13; (2) the second track's first item, Skill 10; (3) the handoff package in Felix's
     shape; (4) the intent and health records if time allows, else first on the package's build list. One worker at a
     time.
+25. **The week's order, revised** (Kylor: "yes to both, go ahead", 2026-11-06): one **client context record** per
+    client replaces the intent record and the health record: integration go-live dates and rules (which order types
+    go, what each order needs), who is building it and whether it's in progress, changes marked intended, each feed's
+    rhythm. Sources: the server's docs and code history (read-only), call transcripts, HelpScout via BigQuery, Kylor.
+    Order: hardening from the live run; the context record; rerun the four clients and Kylor grades; the handoff
+    package; the second track (Skill 10) only if the week allows, else first on the package's build list.
+26. **Failures before an integration's go-live are build noise, not findings** (Kylor, 2026-11-06: "any errors flagged
+    before that integration was wrapped up are null"). F22's 10 failed tries (Oct 17 to 28; go-live Oct 30) are not a
+    catch; the step 1 claim is withdrawn. Changing MS-B1's expectation to "during the build, not counted" is approved
+    as edit class **J**: a finding dated before the context record's go-live date becomes a run-record line saying
+    so, logged. Orders of a type the client's rules don't send (F22: Quotes, and Hold for Confirmation as a sales
+    order) are never "stuck".

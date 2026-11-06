@@ -88,13 +88,9 @@ per client, real names on the page (codes here):
     yet**.
 
   Kylor reads the page and grades.
-- **Stop 3, after his grades:**
-  - every "wrong" or "useless" frozen from the saved reads into a new golden case, with its opposite;
-  - new cases only: no existing expectation changes beyond `plan/LOCKED.md` items 9 and 17 to 22 without his yes;
-  - the evidence record updated with his grades;
-  - then a fresh reviewer from `plan/REVIEW_PROMPT.md`.
-
-  A skill is "validated on real output" only for the outputs he read.
+- **Stop 3: folded into `plan/tasks/HARDEN.md` and `plan/tasks/CONTEXT_RECORD.md`** (2026-11-06, `plan/LOCKED.md` item
+  25). Kylor's feedback is this run's first grade: F22's failed tries fell during the build (item 26). This task ends
+  at Stop 2 and a reviewer's stamp.
 
 ## 4. Bounds
 

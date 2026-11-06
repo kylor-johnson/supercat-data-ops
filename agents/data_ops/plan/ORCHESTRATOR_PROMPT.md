@@ -94,6 +94,11 @@ Answer each from the repo, not from a summary. Any "no" is a FIX FIRST, said to 
 
 ## 5. Where things stand
 
+- 2026-11-06 (later): first live run done (`do/live-run`, review pending). Kylor: failures before an integration's
+  go-live are build noise; step 1's F22 catch withdrawn (LOCKED 26). New order (LOCKED 25): hardening (`HARDEN.md`, NOW),
+  then the client context record and graded rerun (`CONTEXT_RECORD.md`), then the handoff package. Private facts:
+  `~/scratch/dataops/private/integration_timelines_2026-11-06.md`.
+
 - 2026-11-06 (seventh orchestrator): main track step 1 merged (`78da933`, review round 2). Mac check expects rule output
   68/68 with 27 soft misses, golden set 219/219 plain and --strict. NOW: the second track (Skill 10); its task note
   `plan/tasks/MAP_EXPORT.md` is the next thing to write. LOCKED items 19 to 22 added (edit classes G, H, I).

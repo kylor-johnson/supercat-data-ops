@@ -21,9 +21,9 @@ finding dated before the first ticket about the same thing? We can answer that w
 
 ## Now and next
 
-- **NOW: the live run** of Skills 1 to 5 on four clients, read-only (main track step 5, pulled forward). Task note
-  `plan/tasks/LIVE_RUN.md`. Then the second track (Skill 10), then the handoff package (`plan/LOCKED.md` item 24).
-- Step 1 (support notes and run records for Skills 1 to 5) merged on 2026-11-06 (`78da933`).
+- **NOW: hardening from the first live run** (`plan/tasks/HARDEN.md`): the run's eight mistakes as tests and fixes,
+  and three shared rules. **Next:** the client context record (go-live dates, order-type rules, intent, rhythm), then
+  rerun the four clients for grading, then the handoff package (`plan/LOCKED.md` items 25 and 26).
 
 ## Bounds
 
