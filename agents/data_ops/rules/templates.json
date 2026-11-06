@@ -40,7 +40,7 @@
     "we_do_restore": "Answer yes and SuperCat support will restore {fix.it_them} for you, {fix.each_as} the order type {rep.who} picked, and tell you when {fix.they_are} in your Orders list.",
     "we_do_changed": "Answer yes and we'll send you the list of changed orders, by rep and order number.",
     "test_line": "We also received {test.count} {test.noun} for {test.customers} and didn't save {test.them}. {test.they_cap} {test.look} like {test.tests}, so we haven't listed {test.them} above. If {test.was} real, tell us.",
-    "else_fine": "Everything else is fine: the other {sent.fine} orders your reps sent in that period are in your Orders list.",
+    "else_fine": "Everything else is fine: the other {sent.fine} orders that reached SuperCat from your reps in that period are in your Orders list.",
     "headline_nothing": "Every order that reached SuperCat from your reps' iPads is in your Orders list",
     "headline_nothing_excluded": "Nothing new is missing from your Orders list",
     "headline_test_only": "Only test orders are missing from your account",
@@ -188,7 +188,7 @@
     "note_error_group": "\"{fg.error}\" ({fg.count} {fg.noun}): {fg.orders}.",
     "note_failed_more": "{tr.number} ({tr.date}, {tr.total}) failed {tr.times} times before it reached {tr.erp}; the log's messages, in order: {tr.msgs}.",
     "note_failed_again": "{tr.number} ({tr.date}, {tr.total}) failed {tr.times} times and is still not in the ERP; the log's messages, in order: {tr.msgs}.",
-    "note_email_tries": "Error email: the NetSuite exporter emails the error recipients each time a try fails ({code.netsuite}; on master since {code.netsuite_since}, {code.netsuite_first}); whether that code is what ran for each of these tries (deploy dates) and who was set then: NOT CHECKED (the setting keeps no history).",
+    "note_email_tries": "Error email: the NetSuite exporter emails the error recipients each time a try fails ({code.netsuite}; on master since {code.netsuite_since}, {code.netsuite_first}, re-added after a one-day revert; every failed try here falls after it); whether that code is what ran for each of these tries (deploy dates) and who was set then: NOT CHECKED (the setting keeps no history).",
     "note_recipients_now": "Error-email recipients set as of {note.recipients_on}: {note.recipients}; so today a failed try emails nobody set on the account. Who was set when these tries failed: NOT CHECKED (the setting keeps no history).",
     "note_recipients_some": "Error-email recipients set as of {note.recipients_on}: {note.recipients}."
   },

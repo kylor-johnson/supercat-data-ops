@@ -84,10 +84,14 @@ REWORD = [
     ("G", "orders your reps sent from the iPad between", "orders that reached SuperCat from your reps' iPads between"),
     ("G", "orders your reps sent between", "orders that reached SuperCat from your reps between"),
     # LOCKED item 21: the push-failure cards' tail (BC-DO-01-L5); its count is orders stored, so orders that reached
-    # SuperCat. BC-DO-06's tail ("... orders your reps sent in that period are in your Orders list") counts the iPad's
-    # own submissions: it stays.
+    # SuperCat. BC-DO-06's tail ("... orders your reps sent in that period are in your Orders list") is orders minus
+    # open (rules/bc_do_06_sent_not_stored.py, facts["sent"]["fine"]), where orders is the server's own submission
+    # record (audit_log_entries 'order submission'), the same count its "What we checked" line carries: so G applies
+    # (review do-not-checked_round1.md, fix first).
     ("G", "orders your reps sent in this period reached your ERP",
      "orders that reached SuperCat from your reps in this period reached your ERP"),
+    ("G", "orders your reps sent in that period are in your Orders list",
+     "orders that reached SuperCat from your reps in that period are in your Orders list"),
 ]
 # The one check that forbids the old headline keeps it: forbidding it is its point (MS-B4's must-not).
 KEEP_OLD = {("MS-B4-never-reached-us", "turn_must_not_contain")}

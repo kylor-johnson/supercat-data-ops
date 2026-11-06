@@ -66,10 +66,12 @@ MAX_TRIES = 3
 # line 18 both call notify_export_error, lines 80 to 88, which sends each recipient Notifications.order_export_error).
 # The generic path's email after MAX_TRIES (order_exporting.rb) comes on top.
 NETSUITE_EMAIL_LINES = "app/services/netsuite/order_exporter.rb lines 14, 18 and 80 to 88 at 3b499ac27"
-# The exporter, with notify_export_error on every failed try, was added on master on 2026-10-14 (aeb0d1237, git log
-# --diff-filter=A); the Stop 1 page of 2026-11-05 named 69181e6cb (Oct 23), which is another commit. Master is not
-# production: what ran for a given try (deploy dates) is not read.
-NETSUITE_SINCE = ("2026-10-14", "aeb0d1237")
+# The exporter, with notify_export_error on every failed try, was first added on master on 2026-10-14 (aeb0d1237, git
+# log --diff-filter=A), reverted on 2026-10-15 (fa1d29083) and re-added the same day (6f70c863a): on master since
+# 2026-10-15, and every failed try the fixture holds (Oct 17 to 28) falls after it. The Stop 1 page of 2026-11-05
+# named 69181e6cb (Oct 23), which is another commit. Master is not production: what ran for a given try (deploy
+# dates) is not read.
+NETSUITE_SINCE = ("2026-10-15", "6f70c863a")
 
 # Read R3 (main track step 1): the orders in the window that failed at least once, exported or not, so the support
 # note can name the ones that failed and reached the ERP later, by error, in the log's own words. Same filters and
@@ -360,7 +362,7 @@ def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted) ->
             if "code.netsuite" not in b.reg:
                 b.put("code.netsuite", NETSUITE_EMAIL_LINES, kind="org", metric="code", scope="netsuite_email",
                       source="server_code")
-            b.put("code.netsuite_since", "October 14, 2026", raw=NETSUITE_SINCE[0], kind="org", metric="date",
+            b.put("code.netsuite_since", "October 15, 2026", raw=NETSUITE_SINCE[0], kind="org", metric="date",
                   scope="netsuite_email", source="server_code")
             b.put("code.netsuite_first", NETSUITE_SINCE[1], kind="org", metric="code", scope="netsuite_email",
                   source="server_code")
