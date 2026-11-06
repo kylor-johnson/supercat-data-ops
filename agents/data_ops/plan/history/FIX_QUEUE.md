@@ -1,3 +1,5 @@
+> **Moved to history 2026-11-06 (re-grounding fix). History, not orders: it was the only engine of step 3 and covered 5 of the 11 skills. Its open rows are items inside the skills they serve in `PATH.md` section 3.**
+
 # Fix queue: the audit's fixes, in the order they run
 
 Owner: the orchestrator. Source: the audit's Stop 2 fix list (branch `do/audit`, 2026-11-04; the private page

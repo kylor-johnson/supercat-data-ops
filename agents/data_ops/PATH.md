@@ -1,13 +1,7 @@
 # The path: why this agent exists, how it's built, and where we are
 
-> **STOP, 2026-11-05 (Kylor): re-grounding first.** Sessions kept narrowing to the health-monitor checks and building
-> outputs the charter doesn't allow (cards for successful runs, "can't see" lines on client cards). The audit is done
-> (private page `reports/reground_2026-11-06.html`). **Before anything else, run `plan/tasks/REGROUND_FIX.md`, built to
-> `plan/LOCKED.md`** (decided; not open questions). Step 3 is paused until it merges. Today everything the agent writes
-> is a run record or a support note for Kylor and support; a client card is a design only Kylor reads; nothing goes to
-> any client and there is no alert channel of any kind until the very end (`CHARTER.md`).
-
-**Every session in this repo loads this file automatically** (`CLAUDE.md` imports it). It is the frame every task
+**Every session in this repo loads this file automatically** (`CLAUDE.md` imports it, with `CHARTER.md` and
+`READ_FIRST.md`; the fenced decisions are `plan/LOCKED.md`). It is the frame every task
 note, stop report, review and "what's next" answer is checked against. Owner: the orchestrator; changes need Kylor's
 say. Kylor, 2026-11-04: "this can't keep happening", meaning sessions working on one slice and losing the goal.
 
@@ -60,51 +54,78 @@ Felix's runtime on supercat_server `felix/local`. What we take is in `plan/FELIX
   contract and a commit id. Ticket branches go into an integration branch, and a merge is not a release: only a regenerated release record that
   passes the launch checks is one (adopted from Felix's branch convention, `plan/SKILLS.md` section 8).
 
-## 3. The path (one step is NOW)
+## 3. The path, by skill (one step is NOW)
 
-| Step | What | State |
-|---|---|---|
-| 0 | Foundation: the harness (typed facts, claim check, ledger, check files, release record); then the audit and charter | Done (`91eba8b`, `e712d49`) |
-| 0a | Importer reference corrected (fix queue row 1), because every skill cites it | Done (`2f79aa4`) |
-| 1 | **Skills doc:** the job matrix for the whole data pipe and its commercial future (ERP connections, ingestion and mapping, every import event, change propagation, catalog QA, orders landing; client admin, client data-ops person or integrator, SuperCat support, onboarding, engineering), stage-tagged; each job as a skill in the five parts, tied to its wedge and board case; the harness backlog ranked by how many skills each gap blocks, which becomes the build order | Done (`d7fe9c3`): `plan/SKILLS.md`, 11 skills over 43 jobs; its harness backlog is the build order |
-| 2 | **Measure:** build the board's five-case golden set, plus our cases; score today's agent: caught, missed, or not visible from our side | Done (`d7e7f6d`): 25 new cases; baseline in `evals/BASELINE_v3.md` (board's five: 0 caught outright, 2 half, 2 missed, 2 not visible and not said, 1 no rule; today skills: 2 caught, 5 half, 6 missed, 5 no rule). The common miss: the agent never says what it can't see |
-| 3 | **Make it good:** `plan/FIX_QUEUE.md`, re-ordered under the step 1 backlog (done 2026-11-04); one change at a time against the baseline: a fix counts only when its scored lines turn ok and go back to gate, and no other line gets worse | **NOW**: row 2, every load accounted for, done (`f870048`, 2026-11-05): MS-S1a, S1c, S1f, S1g back to gate; baseline 22 soft misses, was 26. Row 12, one org per read in code, done (`a06be8e`). Running: rows 6 and 5 together, with row 9 folded in (the required NOT CHECKED part; orders landed correctly), scored against the board's five: task note `plan/tasks/NOT_CHECKED.md`. Then row 4 (intent), rows 11 and 3, then step 4; the small rows ride in those sessions (Kylor, 2026-11-05) |
-| 4 | **Decide:** the charter's seven-condition bar as launch checks; the board's monitor-screen spec (the client alert channel itself is built last, see below); the Rails read contracts and schedule handed to engineering, each written in the SFS ticket shape (Why, Scope, Out of scope, Acceptance criteria, Examples, Starting point, Definition of done) so it enters the CTO's SFS Ticket-to-QA Harness (Confluence wiki/x/AgACc) directly | After 3 |
-| 5 | **Learn:** one design-partner client admin (the strategy's research program); pilot metrics; every miss becomes a test | After 4 |
-| 6 | **Next and later:** diagnose and propose; then map and load (the north star), growing into Product Ingestion | After 5 |
+Rewritten 2026-11-06 by the re-grounding fix (`plan/tasks/REGROUND_FIX.md`, built to `plan/LOCKED.md`). The plan runs
+by skills, all 11 (`plan/SKILLS.md`); the old fix queue's rows are items inside the skills they serve
+(`plan/history/FIX_QUEUE.md` is history). Felix's loop per skill: specify, build, evaluate on real output, improve,
+then an evidence record (`plan/EVIDENCE_TEMPLATE.md`). Three states are kept apart: **built**, **validated on real
+output**, **accepted**. Today every result is fixture evidence (`evals/BASELINE_v4.md`); no skill is validated or
+accepted.
+
+### The skills
+
+| # | Skill | Stage | Felix state, with its evidence | Harness pieces it needs (blocking first) | Next item |
+|---|---|---|---|---|---|
+| 1 | Account for every load | today | Built in part: one line per load in the load check's support note (`f870048`), files refused whole; the run-record line on every run (re-grounding fix). Fixture evidence only. Not validated, not accepted | Run record per org with one line per load for every feed (blocking); intent record; schedule (engineering) | The support note's required not-checked part (main track step 1); then one run-record line per load for every feed, and the fleet pass |
+| 2 | Catch a load that took data away | today | Built in part: customers refused (typed), inventory files taking turns. The Aug 18 wrong-org wipe guard isn't wired; a header-only customers file is missed. Fixture evidence only | Intent record (blocking); the upstream wrong-org guard, adopted read-only | The intent record (old row 4, with old row 8); then the products wipe guard |
+| 3 | Is every feed still arriving? | today | Built for daily feeds only; 15-minute and weekday feeds read as irregular; an empty pull isn't seen. Fixture evidence only | Health record: each feed's rhythm (blocking) | The health record (old row 11, with old rows 10 and 13) |
+| 4 | Did every order reach the ERP? | today | Built: push failed, sent never stored, held back. One real catch on a fixture frozen from a real read (F28's 2 orders). Run records exist from the Nov 2 to 3 hand runs; none graded | Typed facts for the push check (blocking); ERP read access for "landed correctly" (Kylor's decision) | F22's failed tries named for support, the not-checked lines, the quantifier rule (main track step 1) |
+| 5 | Catch what a load left broken in the catalog | today | Pictures built; the doubled ".jpg.jpg" is missed; dead filter chips and a deleted price level have no rule. Fixture evidence only | Typed facts | The doubled extension (old row 7) and the two missing rules (main track step 4) |
+| 6 | Check a file before it loads | next | Specified. Upstream checks (wrong org, poorer than live, carry-forward) built and tested in supercat-4.0; not adopted here | A pre-upload entry point (engineering's decision) | Second track, after Skill 10 |
+| 7 | Reconcile eCat with the ERP | next | Specified only | ERP read access (Kylor's decision) | Nothing until his call; not asked |
+| 8 | Propose the fix | next / later | Specified. Existing card designs already offer "Do it for me" (left as they are; `plan/LOCKED.md` item 15) | Model parts: skill text, a judge, traces | Write its cases from the support notes we already have |
+| 9 | Follow a change to every surface | later | First draft | Evidence (no fresh board case) | None yet |
+| 10 | Map a client's export into eCat files | next / later | Specified here. The upstream mapper is built and validated on real output there: byte-identical for F15 and F22; blind scores 88.6% and 66.2% of cells | None to adopt it read-only | Second track, first item: adopt the mapper read-only, no ERP access |
+| 11 | Run the client's integration | later | First draft | ERP access; write controls | None yet |
+
+### The main track, in order (one NOW)
+
+Each step ends with an evidence record. Nothing is "validated" until it ran on live data and a person read it.
+
+| Step | What | Serves | State |
+|---|---|---|---|
+| 0 | Foundation, audit and charter; importer reference; skills doc; measure; every load accounted for; one org per read; the re-grounding fix (loop checks, the run record as the product, golden set v0.30, docs) | All | Done (`91eba8b`, `e712d49`, `2f79aa4`, `d7fe9c3`, `d7e7f6d`, `f870048`, `a06be8e`); the re-grounding fix on `do/reground`, waiting for its review |
+| 1 | **Support notes and run records for Skills 1 to 5:** the required not-checked lines in every support note; the quantifier rule; F22's failed tries named for support; the banned names (agent name, Operations promises); the old row 9 renames. Serves charter result 3 (support doesn't dig) | Skills 1 to 5 | **NOW**: task note `plan/tasks/NOT_CHECKED.md` (not started) |
+| 2 | **The intent record** (old row 4, with old row 8): who marked a change intended, when, and the source; refused if any is missing. Serves "whether each change looks intended" | Skills 1, 2 | After step 1 |
+| 3 | **The health record** (old row 11, with old rows 10 and 13): each feed's rhythm | Skill 3 | After step 2 |
+| 4 | **The rest of the today skills' misses:** the inventory false alert (old row 3), pictures (old row 7), the wrong-org guard adopted read-only, dead filter chips, the deleted price level | Skills 2, 5 | After step 3 |
+| 5 | **Validate on real output:** run Skills 1 to 5 by hand on live data, read-only, one org per read through the read guard; run records and support notes on a private page. Then ask Kylor about his parked weekly run, and offer him grading (`plan/GRADING_RUBRIC.md`, aimed at notes). Every "wrong" or "useless" becomes a test. Only then is a skill "validated on real output" | Skills 1 to 5 | After step 4 |
+| 6 | **Decide:** the charter's bar as launch checks; the Rails read contracts and schedule handed to engineering when Kylor says, in the SFS ticket shape. The client alert channel stays last | All | After step 5 |
+| 7 | **Learn:** one design-partner client admin; pilot metrics; every miss a test | All | After step 6 |
+| 8 | **Next and later:** diagnose and propose (Skill 8); then map and load (Skills 10, 11), growing into Product Ingestion | Skills 6 to 11 | After step 7 |
+
+**Second track (next, not NOW):** Skill 10 (map an export, adopting the onboarding mapper read-only, no ERP access),
+then Skill 6. It starts after main track step 1 merges, one worker at a time, never alongside a main-track worker
+without Kylor's say (`plan/LOCKED.md` item 11).
+
+**Orchestrator, alongside the main track:** the private engineering ticket drafts (schedule, service identity, read
+contracts; SFS ticket shape) after the re-grounding fix merges (`plan/LOCKED.md` item 12). Nothing is ever filed.
+
+**The board's gate, stated honestly** (`evals/BASELINE_v4.md`): of the board's five cases (seven lines), today's agent
+catches 1 (F28's 2 orders), partly answers 1 (F26), says what it can't see in none, and 5 are not built.
 
 Decided (Kylor, 2026-11-05): **the client alert channel is built at the very end, once the agent is hardened and tested
-through and through;** until then every output is support-only and nothing reaches a client.
-
-Decided (Kylor, 2026-11-05, later):
-1. **Real use sooner, support-only.** Once rows 6+5 merge, the today checks run by hand once a week for 3 or 4 live
-   clients, and the support notes go to Kylor on a private page. He reads every note first and decides what goes to
-   the account owner; nothing reaches a client. Every "wrong" or "useless" becomes a test. This is step 5's evidence
-   gathered early; no alert channel is needed. The orchestrator proposes the clients and the weekly routine.
-2. **A shorter queue.** After rows 6+5, row 4 (intent); then rows 11 and 3; then step 4. The small rows (8, 9, 10,
-   13, 7) ride in the sessions that touch the same files (`plan/FIX_QUEUE.md` says which), not one session each.
-3. **Engineering tickets start now, alongside the fixes.** The schedule, service identity and read-contract tickets
-   are drafted privately in the SFS ticket shape (step 4's hand-over). Kylor decides when they go to engineering;
-   the orchestrator never files anything.
-4. **A second track, after rows 6+5 merge:** Map a client's export into eCat files (Skill 10, adopting the
-   onboarding agents' mapper read-only, no ERP access), then Check a file before it loads (Skill 6). One worker at
-   a time on it, and never at the same time as a main-track worker without Kylor's say. It is step 6's head start,
-   taken early. ERP read access stays his open decision.
+through and through;** until then every output is a run record or a support note and nothing reaches a client. The
+weekly support-only hand run stays parked until Skills 1 to 5 have their support notes, the intent record and the
+health record (`plan/LOCKED.md` item 13).
 
 Open decisions that are Kylor's (track, don't re-ask): ERP read access; when the drafted engineering tickets go to
-engineering; who verifies F22's
-NetSuite export in production; whether to tell engineering that F22's Hold for Confirmation orders and Quotes go
-into NetSuite as Sales Orders. The path lives in GitHub (this file), not Jira (Kylor, 2026-11-04).
+engineering; who verifies F22's NetSuite export in production; whether to tell engineering that F22's Hold for
+Confirmation orders and Quotes go into NetSuite as Sales Orders. The path lives in GitHub (this file), not Jira
+(Kylor, 2026-11-04).
 
 ## 4. The gate: every session follows this
 
 1. **Every task note opens with a "Serves" block:** path step; the skill or job; the harness gap; the strategy wedge;
-   the board case or account. A task note without it isn't started. `plan/check_path.py` checks it.
+   the board case or account. **And a "Who reads it" table:** each output the task changes, its reader (run record,
+   support, or a client card as a design Kylor reads) and the charter line that allows it. A task note without either
+   isn't started. `plan/check_path.py` checks both; the charter lint checks the golden set (`plan/LOCKED.md` item 8).
 2. **Every stop report ends with one line:** "Path: step N. Moved: … Not touched: …".
 3. **A reviewer fails any stop** that can't name its path step, or that moves a fix ahead of a blocking harness gap
    without saying why.
-4. **The orchestrator re-reads this file** before writing any task note or answering "what's next". It never answers
-   from the fix queue alone.
+4. **The orchestrator re-reads this file** before writing any task note or answering "what's next". It answers by skill (section 3), never from a
+   list of fixes alone.
 5. **Refresh the sources** at each orchestrator start: the strategy page and the newest research board edition. Note
    any change here, dated.
    - 2026-11-04 (third orchestrator): newest board edition still Oct 30; no change.
@@ -119,7 +140,8 @@ into NetSuite as Sales Orders. The path lives in GitHub (this file), not Jira (K
 | Position (strategy, factory, Felix) | `POSITION.md` |
 | How imports behave (server code) | `IMPORT_BEHAVIOR.md` |
 | Felix parts: take and skip | `plan/FELIX_PARTS_MAP.md` |
-| Fix queue | `plan/FIX_QUEUE.md` |
+| Decided calls | `plan/LOCKED.md` |
+| Skills and the harness backlog | `plan/SKILLS.md` |
 | Strategy thesis, research board, CEO pages | `https://ceosystem.supercatsolutions.com/dashboard`; saved copies in `~/scratch/dataops/review/` (archive in `review/research/archive/`) |
 | Felix docs (they name people: private) | `~/scratch/dataops/review/felix/` |
 | Real names, private pages, saved sources, Claude memory | `~/scratch/dataops/private/`, `review/`, `bin/` and the memory folder are symlinks into iCloud Drive `dataops/`, shared by every Mac. New Mac: run `zsh ~/Library/Mobile\ Documents/com~apple~CloudDocs/dataops/setup_this_mac.sh` once. Run sessions on one machine at a time |

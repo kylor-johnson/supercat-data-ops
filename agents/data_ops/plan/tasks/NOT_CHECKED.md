@@ -124,7 +124,7 @@ worse. Fill this table at Stop 1 (your forecast) and Stop 2 (the result):
 - `rules/claim_check.py`, `rules/banned_claims.json`, `rules/facts.py` and the `check.yml` shape are the
   orchestrator's files. For this row you change them, each in its own commit with its tests; the orchestrator reviews
   those commits line by line (as with the ledger in row 2 and the guard in row 12).
-- Don't edit the release record's SPEC (regenerate the record, don't edit it), `PATH.md`, `plan/FIX_QUEUE.md`,
+- Don't edit the release record's SPEC (regenerate the record, don't edit it), `PATH.md`, `plan/history/FIX_QUEUE.md`,
   `plan/SKILLS.md`, `plan/FELIX_PARTS_MAP.md`, `plan/history/NEXT_SESSION_PROMPT.md`, `CHARTER.md`, `rules/read_guard.py`
   or this file. Propose changes in your report.
 

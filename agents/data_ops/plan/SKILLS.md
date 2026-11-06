@@ -942,7 +942,7 @@ harness inventory names the gap; a rule from section 4 says so in its row.
 
 ### The fix queue under this backlog
 
-The fix queue (`plan/FIX_QUEUE.md`, the orchestrator's) re-ordered under the backlog. Kylor's call holds: the importer
+The fix queue (`plan/history/FIX_QUEUE.md`, the orchestrator's) re-ordered under the backlog. Kylor's call holds: the importer
 docs first (done, `2f79aa4`), then every load accounted for. After that, a gap that blocks many skills goes ahead of a
 fix that touches one. This doc proposes the order; it doesn't edit the queue.
 
