@@ -16,8 +16,9 @@ sys.path.insert(0, str(HERE.parent / "plan"))
 
 from common import ALERT, NOT_CHECKED, NOTHING, add_not_checked, charter_output, lines_for  # noqa: E402
 
-CLEAN = ("[All good] Every order your reps sent in this period reached your ERP.\nNothing to do here.\n"
-         "What we checked: 31 of 31 orders your reps sent between October 4 and November 3, 2026.")
+CLEAN = ("[All good] Every order that reached SuperCat from your reps in this period reached your ERP.\nNothing to do "
+         "here.\nWhat we checked: 31 of 31 orders that reached SuperCat from your reps between October 4 and November 3, "
+         "2026.")  # LOCKED items 17 and 19 (classes F and G)
 RECOVERED = ("[All good] Every customer in the last customers file loaded.\nEarlier, the file of September 16 left out 4 "
              "customer rows; they loaded with the next file.\nWhat we checked: 5 of 5 customer files.")
 CARD = ("[Needs action] 1 order can't go to your ERP.\nCan your team add the Bill to code? Reply \"Do it for me\".\n"
@@ -121,10 +122,10 @@ def run() -> list[str]:
 
     from common import Result, quantifier_record
 
-    r = Result("X", "0", NOTHING, 3, 3, "Every order your reps sent reached your ERP.\nWhat we checked: 3 of 3.")
+    r = Result("X", "0", NOTHING, 3, 3, "Every customer in the file loaded.\nWhat we checked: 3 of 3.")
     q = quantifier_record(r)
     expect("run record: an untyped run lists its quantifier sentences and records the rule NOT CHECKED",
-           q["rule"].startswith("NOT CHECKED") and q["sentences"] == ["Every order your reps sent reached your ERP."])
+           q["rule"].startswith("NOT CHECKED") and q["sentences"] == ["Every customer in the file loaded."])
     r.answer = "2 orders reached your ERP.\nWhat we checked: 3 of 3."
     expect("the opposite: no quantifier, nothing listed", quantifier_record(r)["sentences"] == [])
 

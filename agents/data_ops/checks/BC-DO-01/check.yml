@@ -76,7 +76,7 @@ needs:
 - need: typed_facts_and_claim_check
   mark: blocking
   state: not_built
-  why: the check still renders untyped text; the claim check runs only status_words and banned_claims on it
+  why: A1 (class L5) is on typed facts and the claim check since main track step 1 (rules/a1_push_not_resent.py, rules/typed.py); OT1-L4 (class L4) still renders untyped text
 - need: alert_channel
   mark: boost
   state: not_built

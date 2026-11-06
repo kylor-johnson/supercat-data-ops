@@ -731,8 +731,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted).",
-   "No customer number on 2 of the listed orders (5100-101726-13 and 5100-101726-14): customers created on the iPad. Check the customer before an export."
+   "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted)."
   ]
  },
  {
@@ -1040,91 +1039,49 @@
   "case": "BC-DO-01-L5-failure",
   "check": "BC-DO-01-L5",
   "output": "card",
-  "typed": false,
-  "parts": 32,
-  "kept": 32,
+  "typed": true,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Your reps sent them from the iPad between October 16 and October 21, 2026, but their customers have no customer number from your ERP, so the orders can't be sent. Only 1 of these sent you an alert.",
-   "Want us to send these orders to your ERP once their customers have a customer number? Reply \"Do it for me\" with each customer's number, or \"I'll do it myself\" (steps below). If only some, tell us which."
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-01-L5-failure",
   "check": "BC-DO-01-L5",
   "output": "note",
-  "typed": false,
-  "parts": 9,
-  "kept": 9,
+  "typed": true,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Class L5 (push failed, not resent), by the error text: no customer number 18 ($272,712.42); ERP server error 2 ($28,301.92); other 0.",
-   "ERP server errors (support only until they repeat): 482-101626-11 ($10,405.00) and 488-102626-29 ($17,896.92)."
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-01-L5-mixed",
   "check": "BC-DO-01-L5",
   "output": "card",
-  "typed": false,
-  "parts": 14,
-  "kept": 14,
+  "typed": true,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Jordan Lee sent it from the iPad on October 27, 2026, but its customer has no customer number from your ERP, so it can't be sent. Nobody was notified about it."
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-01-L5-mixed",
   "check": "BC-DO-01-L5",
   "output": "note",
-  "typed": false,
-  "parts": 9,
-  "kept": 9,
+  "typed": true,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Class L5 (push failed, not resent), by the error text: no customer number 1 ($8,800.00); ERP server error 0 ($0.00); other 0."
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-01-L5-counterexample",
@@ -1149,42 +1106,25 @@
   "case": "BC-DO-01-L5-other",
   "check": "BC-DO-01-L5",
   "output": "card",
-  "typed": false,
-  "parts": 5,
-  "kept": 5,
+  "typed": true,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-01-L5-other",
   "check": "BC-DO-01-L5",
   "output": "note",
-  "typed": false,
-  "parts": 8,
-  "kept": 8,
+  "typed": true,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Class L5 (push failed, not resent), by the error text: no customer number 0 ($0.00); ERP server error 0 ($0.00); other 1."
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-09-failure",
@@ -1800,10 +1740,7 @@
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [],
-  "quantifiers_not_checked": [
-   "not covered: Left out since 2026-10-23 22:33 UTC, under a day before the read: support only until then. ('only' needs N of N until, above 0; cites no count of that subject)"
-  ]
+  "not_checked": []
  },
  {
   "case": "BC-DO-11-recovered",
@@ -1923,42 +1860,25 @@
   "case": "MS-B1-failed-pushes",
   "check": "MS-B1",
   "output": "card",
-  "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "typed": true,
+  "parts": 3,
+  "kept": 3,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Every order your reps sent in this period reached your ERP."
-  ]
+  "not_checked": []
  },
  {
   "case": "MS-B1-failed-pushes",
   "check": "MS-B1",
   "output": "note",
-  "typed": false,
+  "typed": true,
   "parts": 8,
   "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
+  "not_checked": []
  },
  {
   "case": "MS-B2-landed-correctly",
@@ -2564,48 +2484,25 @@
   "case": "MS-S4b-resend-failed-again",
   "check": "MS-S4b",
   "output": "card",
-  "typed": false,
-  "parts": 32,
-  "kept": 32,
+  "typed": true,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Your reps sent them from the iPad between October 16 and October 21, 2026, but their customers have no customer number from your ERP, so the orders can't be sent. Only 1 of these sent you an alert.",
-   "Want us to send these orders to your ERP once their customers have a customer number? Reply \"Do it for me\" with each customer's number, or \"I'll do it myself\" (steps below). If only some, tell us which."
-  ]
+  "not_checked": []
  },
  {
   "case": "MS-S4b-resend-failed-again",
   "check": "MS-S4b",
   "output": "note",
-  "typed": false,
-  "parts": 10,
-  "kept": 10,
+  "typed": true,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Class L5 (push failed, not resent), by the error text: no customer number 18 ($272,712.42); ERP server error 2 ($28,301.92); other 0.",
-   "ERP server errors (support only until they repeat): 482-101626-11 ($10,405.00) and 488-102626-29 ($17,896.92).",
-   "484-102126-27 (October 21, $944.99) failed 3 times: no customer number, then an error from the ERP's server. It reached the error-email count and is still not in your ERP."
-  ]
+  "not_checked": []
  },
  {
   "case": "MS-S5a-doubled-extension",

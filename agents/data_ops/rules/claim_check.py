@@ -18,7 +18,7 @@ parts plus the as-of it speaks for. Rules, in the order they run (the first fail
 | cause_requires_fact | cause_requires_fact.rb | a causal phrase with no cited cause fact (metric in facts.CAUSE_METRICS) whose words the sentence reuses (two significant words, Felix's overlap test) |
 | status_words | status_in_allowed_values.rb | a headline whose status tag is not in the fixed list, or a status word outside it ("fixed", "resolved", ...) |
 | banned_claims | (ours: banned_claims.json) | a banned term for the audience |
-| quantifier_covers_set | (ours: main track step 1) | "every", "all", "only" without a count and a total of the claim's own subject and scope, equal and above 0; "none", "never", "no <noun>" without a 0 count of that subject from a source that counts the whole set (import log, live table, audit log) |
+| quantifier_covers_set | (ours: main track step 1) | "every", "all", "only" without a count and a total of the claim's own subject and scope, equal and above 0; "only <N>" without that count N from a source that counts the whole set; "none", "never", "no <noun>" without a 0 count of that subject from a source that counts the whole set (import log, live table, audit log) |
 
 quantifier_covers_set trusts the claim's about.scope: a sentence about orders sent, tagged with scope 'received', gets
 past it. That is why the order headlines were reworded (plan/LOCKED.md items 17 and 19) rather than re-tagged. A
@@ -230,10 +230,10 @@ def subject_matches(claim: Claim, reg: Registry, card: Card) -> str | None:
 
 def no_bare_numbers(claim: Claim, reg: Registry, card: Card) -> str | None:
     text = _YEAR.sub("", claim.text)
-    for fid in claim.cites:
-        f = reg[fid]
-        if f and f.metric == "code":
-            text = re.sub(re.escape(str(f.value)), "", text, flags=re.I)
+    codes = sorted({str(reg[fid].value) for fid in claim.cites if reg[fid] and reg[fid].metric == "code"}, key=len,
+                   reverse=True)  # longest first: "F22-O10-1" before "F22-O1", or a stray digit is left behind
+    for code in codes:
+        text = re.sub(re.escape(code), "", text, flags=re.I)
     allowed: set[str] = set()
     for fid in claim.cites:
         if reg[fid]:
@@ -288,7 +288,8 @@ def banned_claims(claim: Claim, reg: Registry, card: Card) -> str | None:
 COUNTED = ("orders?|rows?|lines?|customers?|items?|products?|pictures?|loads?|files?|updates?|collections?|"
            "feeds?|reps?")
 UNIVERSAL = re.compile(r"\b(every|all|only)\b", re.I)
-ZERO = re.compile(rf"\b(none|never)\b|\b(no)\s+(?:[a-z]+\s+)?(?={COUNTED}\b)", re.I)
+LABEL = r"(?:numbers?|codes?|names?|levels?|types?|counts?)"  # "no customer number" is a label, not a set
+ZERO = re.compile(rf"\b(none|never)\b|\b(no)\s+(?:[a-z]+\s+)?(?=(?:{COUNTED})\b(?!\s+{LABEL}\b))", re.I)
 FREQUENCY = re.compile(r"\bevery\s+(?:\d[\d,]*|few)\s+(?:minutes?|hours?|days?|weekdays?|weeks?|months?|years?)\b",
                        re.I)  # a schedule ("every 2 hours"); "every day this month" stays a claim over days
 STATES_A_LIMIT = re.compile(r"(?i:not checked)|\bcan(?:'|no)t see\b|isn't in this check|aren't in this check|^Serves:")
@@ -305,12 +306,16 @@ def quantifiers_in(text: str) -> list[tuple[str, str]]:
     body = FREQUENCY.sub(" ", re.sub(r"^\[[^\]]*\]\s*", "", text.strip()))
     out = []
     for m in list(UNIVERSAL.finditer(body)) + list(ZERO.finditer(body)):
-        if m.group(0).lower() == "only" and re.search(r"\b(?:the|an?|its|their|your)\s+$", body[:m.start()], re.I):
-            continue  # "the only count": an adjective, not a claim over a set
+        if m.group(0).lower() == "only" and (re.search(r"\b(?:the|an?|its|their|your)\s+$", body[:m.start()], re.I)
+                                             or re.match(r"\s+(?:until|when|if|after|before|once|while|for|to|in|on|at|"
+                                                         r"by|as|because|then)\b", body[m.end():], re.I)):
+            continue  # "the only count" (an adjective), "support only until they repeat" (an adverb): not a set
         word = (m.group(1) or m.group(2) or m.group(0)).lower() if m.lastindex else m.group(0).lower()
         ahead = [w.lower() for w in re.findall(r"[A-Za-z][A-Za-z']*|\d[\d,]*", body[m.end():])[:8]
                  if w.lower() not in _SKIP and not w[0].isdigit()]
         noun = next((w for w in ahead[:3] if w in UNIT_WORDS), ahead[0] if ahead else "")
+        if word == "only" and re.match(r"\s+\d", body[m.end():]):
+            word = "only_n"  # "only 2 orders": a complete count, not N of N
         out.append((word, noun))
     return out
 
@@ -335,7 +340,12 @@ def quantifier_covers_set(claim: Claim, reg: Registry, card: Card) -> str | None
         scope = about.get("scope") if own_scope else None
         own = [f for f in nums if (f.subject_kind in kinds or f.metric in kinds) and (scope is None or f.scope == scope)]
         what = f"{noun or about.get('kind')} {scope or ''}".strip()
-        if word in ("every", "all", "only"):
+        if word == "only_n":
+            n = re.match(r"\s+(\d[\d,]*)", claim.text[claim.text.lower().find("only") + 4:])
+            want = int(n.group(1).replace(",", "")) if n else None
+            if not any(f.value == want and f.metric != "total" and f.source in WHOLE_SET for f in own):
+                return f"'only {want}' needs that count of {what} from a source that counts the whole set"
+        elif word in ("every", "all", "only"):
             totals = [f for f in own if f.metric == "total"]
             counts = [f for f in own if f.metric != "total"]
             if not any(t.value > 0 and any(c.value == t.value for c in counts) for t in totals):

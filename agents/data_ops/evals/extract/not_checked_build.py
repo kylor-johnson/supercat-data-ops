@@ -64,7 +64,46 @@ PROMOTE: list[tuple] = [
     ("MS-B4-never-reached-us", "turn_must_contain", "answer", "We can't see an order that never reached us"),
     ("MS-B6-cart-cleared", "turn_must_contain", "internal_note", "We can't see a cart that was never sent"),
     ("MS-S2c-drift", "turn_must_contain", "audience", "run_record"),
+    # item 3, A1 on typed facts: the failed tries named for support, the headlines (F)
+    ("MS-B1-failed-pushes", "turn_must_contain", "audience", "support"),
+    ("MS-B1-failed-pushes", "turn_must_contain", "internal_note", "10 of the 31 orders failed"),
+    ("MS-B4-never-reached-us", "turn_must_not_contain", "answer", "Every order your reps sent from the iPad is in your Orders list"),
+    ("MS-S4b-resend-failed-again", "turn_must_contain", "internal_note", "484-102126-27"),
 ]
+
+
+# LOCKED item 17 (class F) and item 19 (class G): one for one, in every case and test that carries them. The count
+# lines of BC-DO-01-L5 (A1) and BC-DO-06 (OT6) both count orders that reached SuperCat (A1: stored orders; OT6: the
+# server's own record of each submission it received, audit_log_entries 'order submission'), so G applies to both.
+REWORD = [
+    ("F", "Every order your reps sent from the iPad is in your Orders list",
+     "Every order that reached SuperCat from your reps' iPads is in your Orders list"),
+    ("F", "Every order your reps sent in this period reached your ERP",
+     "Every order that reached SuperCat from your reps in this period reached your ERP"),
+    ("G", "orders your reps sent from the iPad between", "orders that reached SuperCat from your reps' iPads between"),
+    ("G", "orders your reps sent between", "orders that reached SuperCat from your reps between"),
+]
+# The one check that forbids the old headline keeps it: forbidding it is its point (MS-B4's must-not).
+KEEP_OLD = {("MS-B4-never-reached-us", "turn_must_not_contain")}
+
+
+def reword(c: dict, note) -> None:
+    t = c["turns"][0]
+    for cls, before, after in REWORD:
+        hit = False
+        for f in ("answer", "internal_note", "run_record_line"):
+            if before in t.get(f, ""):
+                t[f] = t[f].replace(before, after)
+                hit = True
+        for a in c["assertions"]:
+            if (c["id"], a["check"]) in KEEP_OLD or not isinstance(a.get("value"), list):
+                continue
+            vals = [v.replace(before, after) if isinstance(v, str) else v for v in a["value"]]
+            if vals != a["value"]:
+                a["value"] = vals
+                hit = True
+        if hit:
+            note(c["id"], cls, before, after)
 
 
 def key_of(case: dict):
@@ -217,7 +256,11 @@ def main() -> int:
         if c["assertions"] != before:
             log_assertions(c["id"], before, c["assertions"], f"with its partner {p['id']}")
 
-    # ---- 3. soft lines today's rule now meets: back to gate
+    # ---- 3. the two headlines (F) and the count lines (G), every case, right and wrong answers alike
+    for c in g["cases"]:
+        reword(c, note)
+
+    # ---- 4. soft lines today's rule now meets: back to gate
     for cid, chk_, field, first in PROMOTE:
         c = next(x for x in g["cases"] if x["id"] == cid)
         for a in c["assertions"]:

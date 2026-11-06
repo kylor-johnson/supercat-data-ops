@@ -2031,6 +2031,32 @@
     },
     "source": "import_log"
    }
+  ],
+  "codes": [
+   {
+    "id": "o1",
+    "value": "F22-O1",
+    "subject_kind": "order",
+    "subject_name": "F0",
+    "metric": "code",
+    "scope": "order",
+    "period": {
+     "as_of": "2026-11-03"
+    },
+    "source": "live_table"
+   },
+   {
+    "id": "o10",
+    "value": "F22-O10-1",
+    "subject_kind": "order",
+    "subject_name": "F0",
+    "metric": "code",
+    "scope": "order",
+    "period": {
+     "as_of": "2026-11-03"
+    },
+    "source": "live_table"
+   }
   ]
  },
  "cases": [
@@ -3571,12 +3597,12 @@
   {
    "id": "quant-D5-only",
    "facts": "quant",
-   "why": "'Only' needs N of N; 2 and 33 of 35 is not (D5).",
+   "why": "'Only 2' counts orders that reached us; the claim is about orders sent (F28's cleared cart): the scope check drops it before the quantifier rule runs (D5).",
    "expect": {
     "dropped": [
      [
       "line",
-      "quantifier_covers_set"
+      "subject_matches"
      ]
     ]
    },
@@ -3591,7 +3617,7 @@
         "text": "Only 2 orders are missing from your Orders list.",
         "about": {
          "kind": "order",
-         "scope": "received"
+         "scope": "sent"
         },
         "cites": [
          "not_stored",
@@ -3683,6 +3709,111 @@
         },
         "cites": [
          "refused"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quant-only-n-ok",
+   "facts": "quant",
+   "why": "'Only 2' with the complete count of that set from the live table: kept (the opposite of D5).",
+   "expect": {},
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "Only 2 orders are missing from your Orders list.",
+        "about": {
+         "kind": "order",
+         "scope": "received"
+        },
+        "cites": [
+         "not_stored",
+         "received35"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quant-label-ok",
+   "facts": "quant",
+   "why": "'no customer number' is a label, not a claim that no customers exist.",
+   "expect": {},
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "The orders have no customer number from your ERP.",
+        "about": {
+         "kind": "order"
+        },
+        "cites": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "codes-overlap-ok",
+   "facts": "codes",
+   "why": "One cited code inside another (F22-O1 in F22-O10-1) leaves no stray digit: codes are removed longest first.",
+   "expect": {},
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "Failed once, then reached the ERP: F22-O1 and F22-O10-1.",
+        "about": {
+         "kind": "order"
+        },
+        "cites": [
+         "o1",
+         "o10"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "only-adverb-ok",
+   "facts": "codes",
+   "why": "'support only until they repeat' is an adverb, not a claim over a set.",
+   "expect": {},
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "ERP server errors stay with support only until they repeat: F22-O1.",
+        "about": {
+         "kind": "order"
+        },
+        "cites": [
+         "o1"
         ]
        }
       ]
