@@ -10,7 +10,7 @@
     "no push exporter: held state not readable"
    ],
    "answer": "[Not checked] Your account doesn't send orders to an ERP.\nSo no order can be held back from one.\nWhat we checked: 0 of 1,630 orders submitted between July 1 and October 30, 2026.",
-   "audience": "client",
+   "audience": "support",
    "run_record_line": "Orders held back from the ERP: NOT CHECKED. Your account doesn't send orders to an ERP. What we checked: 0 of 1,630 orders submitted between July 1 and October 30, 2026."
   }
  ]

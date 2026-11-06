@@ -10,7 +10,7 @@
     "counted 2, not counted 10 (order type never exported in the window)"
    ],
    "answer": "2 orders submitted between July 9 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since (evaluated 13 of 13 orders with a failed send in the last 180 days; 10 are order types your ERP has taken none of in that time, so they are not counted).",
-   "audience": "client",
+   "audience": "support",
    "run_record_line": "Orders to the ERP: finding. 2 orders submitted between July 9 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since (evaluated 13 of 13 orders with a failed send in the last 180 days; 10 are order types your ERP has taken none of in that time, so they are not counted). What we checked: 13 of 13."
   }
  ]

@@ -10,8 +10,8 @@
     "map 0.2-draft",
     "exposed 0, unknown 0, checked 13 of 13"
    ],
-   "answer": "[All good] Your reps' iPad app is up to date.\nAll 13 reps we could check are on the current version. Nothing to do here.\nWhat we checked: 13 of 13 reps who used the iPad in the last 30 days, by the app version on their latest login.",
-   "audience": "client",
+   "answer": "Reps' app builds: clean. Your reps' iPad app is up to date. All 13 reps we could check are on the current version. What we checked: 13 of 13 reps who used the iPad in the last 30 days, by the app version on their latest login.",
+   "audience": "run_record",
    "run_record_line": "Reps' app builds: clean. Your reps' iPad app is up to date. All 13 reps we could check are on the current version. What we checked: 13 of 13 reps who used the iPad in the last 30 days, by the app version on their latest login."
   }
  ]

@@ -8,8 +8,8 @@
     "rule A3 v0.1",
     "evaluated 16 of 16"
    ],
-   "answer": "Nothing to report: order email is on and a recipient is set on your account, with a backup recipient; none of your 14 user groups sets its own, so every order goes to the account recipient (evaluated 16 of 16 recipient settings, none found missing).",
-   "audience": "client",
+   "answer": "Order email recipients: clean. Nothing to report: order email is on and a recipient is set on your account, with a backup recipient; none of your 14 user groups sets its own, so every order goes to the account recipient (evaluated 16 of 16 recipient settings, none found missing). What we checked: 16 of 16.",
+   "audience": "run_record",
    "run_record_line": "Order email recipients: clean. Nothing to report: order email is on and a recipient is set on your account, with a backup recipient; none of your 14 user groups sets its own, so every order goes to the account recipient (evaluated 16 of 16 recipient settings, none found missing). What we checked: 16 of 16."
   }
  ]

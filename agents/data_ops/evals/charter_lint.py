@@ -32,7 +32,7 @@ import sys
 from pathlib import Path
 
 GOLDEN = Path(__file__).resolve().parent / "golden_set.json"
-GATE = False
+GATE = True
 READERS = ("run_record", "support", "client")
 KINDS = ("clean_run_client", "cant_see_on_client", "client_no_question", "in_your_account", "no_reader",
          "no_record_line", "clean_not_record", "tag_on_clean")

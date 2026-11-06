@@ -305,11 +305,11 @@ def rubric_html() -> str:
 #   client card   a design only Kylor reads; only a finding the client can act on, with its one question
 # A clean run is its run-record line and nothing else: no card, no note, no tag.
 
-CHARTER_OUTPUTS = False
+CHARTER_OUTPUTS = True
 
 RECORD_TITLES = {  # the run record's name for each check, by rule key (run_rules.RULES) or pair id
     "DO-01": "Orders to the ERP", "BC-DO-01-L5": "Orders to the ERP", "BC-DO-01-L4": "Orders held back from the ERP",
-    "DO-02": "Orders the ERP refused", "DO-04": "Drafts submitted with no order", "DO-06": "Files refused whole",
+    "DO-02": "ERP refusals", "DO-04": "Drafts submitted with no order", "DO-06": "Files refused whole",
     "DO-10": "Order email recipients", "DO-11": "Order replays past the window", "DO-12": "Customer price codes",
     "DO-13": "Prices on visible levels", "DO-14": "Products file against the live catalog",
     "RV1": "Loads with refused lines or warnings", "BC-DO-05": "Pictures an import failed",
@@ -361,7 +361,9 @@ def record_line(key: str, outcome: str, answer: str, evaluated: int = 0, in_scop
         body.append(ln[2:] if ln.startswith("- ") else ln)
     text = " ".join(x if x.endswith((".", ":", "?", ")")) else x + ";" for x in body).rstrip(";")
     line = f"{record_title(key)}: {status}. {text} What we checked: {_checked(answer, evaluated, in_scope)}."
-    loads = [x[2:] for x in note.split("\n") if _PER_LOAD.match(x)]
+    # a finding from a load check adds its note's one line per load; a clean run stays one line (its loads are
+    # counted in What we checked; one line per load for every feed is Skill 1's next item, PATH.md section 3)
+    loads = [x[2:] for x in note.split("\n") if _PER_LOAD.match(x)] if outcome != NOTHING else []
     return "\n".join([re.sub(r" {2,}", " ", line).replace(".. ", ". ").replace(";.", "."), *loads])
 
 

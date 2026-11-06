@@ -8,8 +8,8 @@
     "rule A2 v0.2",
     "evaluated 3 of 7"
    ],
-   "answer": "Nothing to report for Portal Invoices files: evaluated 3 of 7 imports (the Portal Invoices ones), none found without a clean file within 24 hours.",
-   "audience": "client",
+   "answer": "Files refused whole: clean. Nothing to report for Portal Invoices files: evaluated 3 of 7 imports (the Portal Invoices ones), none found without a clean file within 24 hours. What we checked: 3 of 7.",
+   "audience": "run_record",
    "run_record_line": "Files refused whole: clean. Nothing to report for Portal Invoices files: evaluated 3 of 7 imports (the Portal Invoices ones), none found without a clean file within 24 hours. What we checked: 3 of 7."
   }
  ]

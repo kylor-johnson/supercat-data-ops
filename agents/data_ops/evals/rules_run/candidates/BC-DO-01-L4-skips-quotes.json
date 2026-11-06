@@ -9,8 +9,8 @@
     "evaluated 1964 of 1964",
     "submitted 1964; exported 1898; held and not sent 0; flagged to the client 0; kept to the support note 0"
    ],
-   "answer": "[All good] No orders are being held back from your ERP.\nNothing to do here.\nWhat we checked: 1,964 of 1,964 orders submitted between August 13 and November 2, 2026.",
-   "audience": "client",
+   "answer": "Orders held back from the ERP: clean. No orders are being held back from your ERP. What we checked: 1,964 of 1,964 orders submitted between August 13 and November 2, 2026.",
+   "audience": "run_record",
    "run_record_line": "Orders held back from the ERP: clean. No orders are being held back from your ERP. What we checked: 1,964 of 1,964 orders submitted between August 13 and November 2, 2026."
   }
  ]
