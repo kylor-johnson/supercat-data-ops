@@ -31,7 +31,7 @@ EVALS = [f"{D}/evals/golden_set.json", f"{D}/evals/rules_run/golden_set.rules.js
          f"{D}/evals/REGROUND_CHANGES.md"]
 FIXTURES = sorted(str(p.relative_to(ROOT)) for p in (ROOT / D / "evals/fixtures").glob("*.json")) + [f"{D}/evals/fixtures/README.md"]
 EXTRACT = sorted(str(p.relative_to(ROOT)) for p in (ROOT / D / "evals/extract").iterdir() if p.is_file())
-CONTRACT = [f"{D}/CONTRACT.md", f"{D}/OVERVIEW.md", f"{D}/CHARTER.md", f"{D}/IMPORT_BEHAVIOR.md",
+CONTRACT = [f"{D}/plan/history/CONTRACT.md", f"{D}/plan/history/OVERVIEW.md", f"{D}/CHARTER.md", f"{D}/IMPORT_BEHAVIOR.md",
             f"{D}/plan/GRADING_RUBRIC.md"]
 CHECK_FILES = sorted(str(p.relative_to(ROOT)) for p in (ROOT / D / "checks").glob("*/*") if p.is_file())
 

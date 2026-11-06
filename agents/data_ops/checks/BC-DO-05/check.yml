@@ -60,9 +60,9 @@ needs:
   state: not_built
   why: the check still renders untyped text; the claim check runs only status_words and banned_claims on it
 - need: alert_channel
-  mark: blocking
+  mark: boost
   state: not_built
-  why: POV item 3: where the admin sees the card (spec only)
+  why: built last, after hardening (Kylor, 2026-11-05; plan/LOCKED.md item 4); no channel of any kind until then
 - need: trace_contract_fields
   mark: boost
   state: not_built

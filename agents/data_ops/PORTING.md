@@ -10,7 +10,7 @@ Target: `SuperCatSolutionsLLC/agent-factory`, `agents/data_ops/` (beside `agents
 
 | Here | Factory equivalent | Ready? |
 |---|---|---|
-| `OVERVIEW.md`, `CONTRACT.md` | same names in `agents/sales_assistant/` | Yes |
+| `CHARTER.md`, `READ_FIRST.md` (the pre-charter `OVERVIEW.md` and `CONTRACT.md` are in `plan/history/` and are not ported) | `CONTRACT.md` and its overview in `agents/sales_assistant/` | Yes, after Kylor says |
 | `evals/golden_set.json`, fixtures, extractors | `agents/<agent>/evals/`, scored by `standards/evals/run_golden_set.py` | Yes; already run with the factory runner |
 | `releases/data-ops-v0.yaml` | `agents/sales_assistant/releases/felix-v0.json` (R1-R6, C1-C3) | Yes; same parts, ADR 006 |
 | `schemas/release_manifest.schema.yaml` | `agents/sales_assistant/schemas/` | Yes; a local copy with documented changes at its top |

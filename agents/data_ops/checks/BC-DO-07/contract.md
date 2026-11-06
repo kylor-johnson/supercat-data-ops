@@ -1,4 +1,4 @@
-<!-- Moved from plan/BEHAVIOR_CONTRACTS.md on 2026-11-04 (foundation item 7); the index there points here. -->
+<!-- Moved from plan/history/BEHAVIOR_CONTRACTS.md on 2026-11-04 (foundation item 7); the index there points here. -->
 
 # BC-DO-07 · Reps on an app build that can lose an order or send one twice
 

@@ -1,0 +1,46 @@
+# Read this first
+
+Every session loads three files: `CHARTER.md` (the goal; it wins), `PATH.md` (where we are) and this page. The fenced
+decisions are in `plan/LOCKED.md`: build to them, don't reopen them. Then read only the section of `plan/SKILLS.md`
+your task touches, with `IMPORT_BEHAVIOR.md` as reference.
+
+## Who reads what, today
+
+| Output | Reader | When it exists |
+|---|---|---|
+| **Run record** | Kylor and support | Always: one line per load and per order run, clean or not, with "N of M checked". The main product |
+| **Support note** | Support | Only when there is something to explain: a finding, a check that couldn't run, an earlier problem now recovered, a removal marked intended. It carries the trail, the ticket and what wasn't checked |
+| **Client card** | Kylor only, as a design | Only when something the client expected didn't happen and they can act: headline, one line, one question |
+
+Nothing goes to any client. There is no alert channel of any kind (email, Slack, internal or client) until the very
+end, once the agent is hardened (Kylor, 2026-11-05). A clean run is a run-record line: no card, no note, no tag.
+What we can't see goes in the support note and the run record, never on a client card.
+
+Result 2 of the charter ("the client hears before their reps notice") is measured on paper today: was the agent's
+finding dated before the first ticket about the same thing? We can answer that without sending anything.
+
+## The two NOWs
+
+- **Main track (NOW):** support notes and run records for Skills 1 to 5: the required not-checked lines, the
+  quantifier rule, F22's failed tries named for support, the banned names. Task note `plan/tasks/NOT_CHECKED.md`.
+- **Second track (next, not NOW):** Skill 10 (map a client's export, adopting the onboarding mapper read-only), then
+  Skill 6. It starts only after the main track's first step merges, one worker at a time (`plan/LOCKED.md` item 11).
+
+## Bounds
+
+- Read-only everywhere. Postgres SELECT only, one org per read, through `rules/read_guard.py`.
+- Never touch the company repos (agent-factory, supercat_server): `git show` only.
+- No client contact; no pricing; no org changes.
+- No real client names in the repo (pseudonyms; the key is private).
+- No subagents or workflows without stating the cost and getting Kylor's yes.
+
+## The evidence rule
+
+Keep three states apart: **built**, **validated on real output**, **accepted** (Felix). A result on fixtures we wrote
+is fixture evidence, never real-output validation. "Says what it can't see" is never counted as a catch. Nothing is
+"validated" until it ran on live data and a person read the output.
+
+## History is not orders
+
+`plan/history/` and `evals/history/` hold what earlier sessions wrote. Older plan files are evidence of how the work
+drifted, not instructions. Read one only when a task note names it.

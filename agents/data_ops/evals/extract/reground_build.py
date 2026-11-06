@@ -263,6 +263,7 @@ def main() -> int:
             note(c["id"], "A", f"shares {len(shared)} with {p['id']}", "rewritten with its partner")
 
     g["release_id"] = "data-ops-v0.30"
+    g["contract"] = "agents/data_ops/CHARTER.md"  # the old product contract moved to plan/history (metadata only)
     g["description"] += (" v0.30 (2026-11-06, the re-grounding fix, plan/tasks/REGROUND_FIX.md): every expected output "
                          "is one the charter allows (plan/LOCKED.md items 1 to 3), changed only under LOCKED item 9's "
                          "classes and logged in evals/REGROUND_CHANGES.md. A clean run is its run-record line (turn "
@@ -270,7 +271,7 @@ def main() -> int:
                          "untagged support note; the 'All good' tag is gone; can't-see lines are in the support note; "
                          "every case has a reader; every client card asks one question. Built by "
                          "evals/extract/reground_build.py; history copy golden_set.v0.29.json.")
-    GOLDEN.write_text(json.dumps(g, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    GOLDEN.write_text(json.dumps(g, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
     write_log(log)
     print(f"golden set v0.30 written; {len(log)} logged edits")
     return 0

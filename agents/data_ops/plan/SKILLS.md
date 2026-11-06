@@ -159,13 +159,13 @@ reps on exposed app builds (BC-DO-07, OT7) leave the scheduled run and stay as a
 
 **Onboarding (J37)** is the same skills with a different reader and moment: Account for every load, Catch a load that
 took data away, Catch what a load left broken in the catalog and Check a file before it loads, read by SuperCat
-onboarding before go-live (`plan/BEHAVIOR_CONTRACTS.md`, Next phase).
+onboarding before go-live (`plan/history/BEHAVIOR_CONTRACTS.md`, Next phase).
 
 ### Where the board's five cases land
 
 The research board's gate for this agent (Agent Research, Oct 30) is a five-case golden set plus a monitor screen and an
 alert channel. **Every case stays in the set as a test.** A case the agent can't see from our side is a test that the
-agent *says* it can't see it, never a case dropped from the set.
+agent *says* it can't see it, in the support note and the run record (never on a client card; `plan/LOCKED.md` item 3), never a case dropped from the set.
 
 | Case | Lands on | Why |
 |---|---|---|
@@ -233,7 +233,7 @@ rows. One item, 10106-02, isn't in your catalog; it has been in every file since
 | Recurring pattern marked intended | Silent, with the intent cited in the note | Asking again |
 | The same failure at many orgs | One internal alert to Kylor and engineering | A card per client |
 
-*Card and note.* The card carries a headline, one line, one question and "What we checked: N of M loads". M is the
+*Card and note.* A clean run is a run-record line: no card, no note, no tag (`plan/LOCKED.md` item 2). The card carries a headline, one line, one question and "What we checked: N of M loads". M is the
 loads in the window; the rows sent in each file are NOT CHECKED, because no row count is logged (`IMPORT_BEHAVIOR.md`).
 The note carries the log lines, the server file:line for what the importer does, and what wasn't checked.
 
@@ -305,7 +305,7 @@ the iPad. The file's items match another catalog, not yours. Was this the right 
 | Two inventory files taking turns (coverage ≥ 0.90, alternations ≥ 5 and ≥ 30%, volume ≥ 10) | Collections with no stock now; ask for one file | Firing on drift; a schedule called two files |
 | A header-only customers file | Client card: zero customers loaded | "No problem found" |
 
-*Card and note.* The card names the customers or collections, the date in words and one question. The note carries the
+*Card and note.* A clean run is a run-record line: no card, no note, no tag (`plan/LOCKED.md` item 2). The card names the customers or collections, the date in words and one question. The note carries the
 deletion count, the server file:line (`customer_importer.rb:169-175`; `product_importer.rb:81, 112`), and what wasn't
 checked (counts at past moments).
 
@@ -376,7 +376,7 @@ are loading as usual."
 | The email behind a feed is in spam, while the loads still run | Silent: the loads are what count | An alert |
 | No feed of that type, ever | NOT CHECKED, said once | A pass |
 
-*Card and note.* Support note first. The note carries the expected rhythm and its source (the CronJob runbook, or the
+*Card and note.* A clean run is a run-record line: no card, no note, no tag (`plan/LOCKED.md` item 2). Support note first. The note carries the expected rhythm and its source (the CronJob runbook, or the
 org's own history), the last good load, and what wasn't checked. A client card goes only for a client-sent feed with a
 so-what.
 
@@ -446,7 +446,7 @@ reps' iPads and can be restored from Order Recovery. Want us to walk you through
 | A cart cleared before Submit | "We can't see a cart that was never sent" | Treating it as an order |
 | Same order twice in the ERP | Parked until the alert channel | A card today |
 
-*Card and note.* As card v2: rep, customer, order number and type; one yes/no question per order; what the admin can do
+*Card and note.* A clean run is a run-record line: no card, no note, no tag (`plan/LOCKED.md` item 2). As card v2: rep, customer, order number and type; one yes/no question per order; what the admin can do
 now; what SuperCat does on a yes. The note holds the trail, the ticket and what wasn't checked.
 
 *Never.*
@@ -520,7 +520,7 @@ file asks for .jpg. Rename them, or change the names in the file?"
 | A stored reference that resolves to nothing | The orders or sites it touches | A count with no example |
 | A catalog mis-tagged at scale (later) | — | — |
 
-*Card and note.* The card shows a few pairs and the count, and one fix. The note holds the full list, the server rule
+*Card and note.* A clean run is a run-record line: no card, no note, no tag (`plan/LOCKED.md` item 2). The card shows a few pairs and the count, and one fix. The note holds the full list, the server rule
 (`UpdatesProductImageAttributes`), and what wasn't checked (the FTP listing; files that failed processing).
 
 *Never.*
@@ -585,7 +585,7 @@ different catalog. Don't load it here."
 | Codes don't match the live setup (price code, territory, collection) | Every row that would be refused | A file-format diagnosis |
 | A file type with no comparable live table | Decline, and say why | A guess |
 
-*Card and note.* For the data person: the verdict (load, or don't and why), the forecast with N of M, and one fix. The
+*Card and note.* A clean run is a run-record line: no card, no note, no tag (`plan/LOCKED.md` item 2). For the data person: the verdict (load, or don't and why), the forecast with N of M, and one fix. The
 note carries the queries and the pinned upstream commit.
 
 *Never.*
@@ -649,7 +649,7 @@ Orders where the order was a Hold for Confirmation, and one is missing its freig
 | A mismatch the exporter's code explains (type mapping) | The mapping, with file:line, to engineering | Telling the client before Kylor says so |
 | A customer active and inactive in both systems | The pair, if the customers file carries the flag | A guess at the client's ERP behavior |
 
-*Card and note.* The client sees mismatches, named. Engineering gets the code line. The note holds the counts' source
+*Card and note.* A clean run is a run-record line: no card, no note, no tag (`plan/LOCKED.md` item 2). The client sees mismatches, named. Engineering gets the code line. The note holds the counts' source
 and date.
 
 *Never.*
@@ -712,7 +712,7 @@ the org's level is 'map'. Those rows don't load. Lower-case the code and resend.
 | Several causes fit | The options code supplies, the chosen one, and why (a bounded choice, traced) | Picking silently |
 | Act (later) | A confirm card: the exact change, before and after | Acting without the yes |
 
-*Card and note.* The ask, one per owner. Later: the confirm card, then "done" only when the data shows it done.
+*Card and note.* A clean run is a run-record line: no card, no note, no tag (`plan/LOCKED.md` item 2). The ask, one per owner. Later: the confirm card, then "done" only when the data shows it done.
 
 *Never.*
 - Act without a named owner's yes.
@@ -894,7 +894,7 @@ Built once in the harness; every skill inherits them.
 | Rule | What the harness needs | Exists today |
 |---|---|---|
 | **N of M** on every result | A required "What we checked" part, N and M as facts | Partly: card3's required `checked` part; typed only for the customers check |
-| **NOT CHECKED, never a pass** | A required not-checked part on every card; "All good" retired | Partly: `status_words` and the banned "pass" group in `rules/banned_claims.json`; the not-checked line lives in the optional note (fix queue row 6) |
+| **NOT CHECKED, never a pass** | A required not-checked part in every support note and on the run record, never on a client card (`plan/LOCKED.md` item 3; edited 2026-11-06, the re-grounding fix); "All good" removed, not renamed | Partly: `status_words` and the banned "pass" group in `rules/banned_claims.json`; the not-checked line lives in the optional note (fix queue row 6) |
 | **Intent judged before calling anything a problem** | The intent record (who, when, source; refused if any is missing), read by every skill | No (fix queue row 4) |
 | **One org per read** | Each read bound to one org by the harness; a read without the binding refuses to run | No: habit only (fix queue row 12; charter bar 4) |
 | **Every number a fact with its date** | Typed facts with `as_of`; a card never quotes a fact newer than its own as-of | Yes for the customers check (`rules/facts.py`, `one_as_of` in `rules/claim_check.py`); nine checks untyped |
@@ -965,7 +965,7 @@ fix that touches one. This doc proposes the order; it doesn't edit the queue.
 | Decision | Unblocks | Recommendation (unchanged, not re-asked) |
 |---|---|---|
 | **ERP read access** | Reconcile eCat with the ERP (blocking); Run the integration (blocking). Through Reconcile it also turns Did every order reach the ERP?'s "landed correctly: NOT CHECKED" line into a check | Engineering runs read-only diagnostics on a schedule and stores counts; the agent reads counts only |
-| **The client alert channel** | Every client card: Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken, Reconcile eCat with the ERP. It is the board's gate | Daily email digest first; Admin page later |
+| **The client alert channel** | Built last, after hardening (Kylor, 2026-11-05; `plan/LOCKED.md` item 4): not a blocking gap for any skill today. Every output is a run record or a support note until then; it will serve the client cards of Account for every load, Catch a load that took data away, Did every order reach the ERP?, Catch what a load left broken and Reconcile eCat with the ERP | Built last, after hardening; no channel of any kind until then |
 | **Who verifies F22's NetSuite export in production** | Reconcile eCat with the ERP's first case; the "landed correctly" line for F22 in Did every order reach the ERP?; job J9 | The integration engineer, with the "marked sent" line daily |
 
 ---

@@ -1,3 +1,5 @@
+> **Moved to history 2026-11-06 (re-grounding fix). History, not orders: it called the whole agent the Data Health Monitor with the client first. The Data Health Monitor is Skills 1 to 5 of `plan/SKILLS.md`, not the agent. Replaced by `CHARTER.md`, `PATH.md` section 3 and `plan/LOCKED.md`.**
+
 # Data Health Monitor: point of view (2026-11-03)
 
 The plan this agent follows from here. Written after Kylor asked whether the work was grounded in the CEO System

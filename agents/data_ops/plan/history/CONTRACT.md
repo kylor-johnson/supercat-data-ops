@@ -1,3 +1,5 @@
+> **Moved to history 2026-11-06 (re-grounding fix). History, not orders: it set the lane as the client alert page and daily email. Replaced by `CHARTER.md` (its Never list) and `rules/banned_claims.json`. Rules it holds that the charter lacks are listed for Kylor at the re-grounding stop; none was carried over without his yes.**
+
 # Data Ops Agent product contract
 
 **Status:** L0 Foundation (brief §4d). Nothing is built. No customer has seen an

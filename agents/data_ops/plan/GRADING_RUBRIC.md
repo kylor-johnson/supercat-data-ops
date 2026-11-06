@@ -1,4 +1,10 @@
-# Grading rubric: how Kylor and the support lead grade a card
+# Grading rubric: how Kylor and the support lead grade an output
+
+**Aimed first at support notes and run records (re-grounding fix, 2026-11-06).** Under the charter those are today's
+outputs; a client card is a design Kylor reads. This rubric is the judgment step of Felix's loop: Kylor grades real
+support notes when he chooses (`plan/LOCKED.md` item 7). Where a question below says "card", read "the output"; for a
+support note, question 1 becomes "Could support answer the ticket from this note without a new query?" (charter
+result 3).
 
 Five questions, printed under every card on each private page (`common.rubric_html()`) and recorded with every run
 (`common.run_record()`, field `rubric`, scores empty until a person fills them). The questions are data:

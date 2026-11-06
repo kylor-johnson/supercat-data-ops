@@ -1,4 +1,4 @@
-"""BC-DO-05 · Pictures the import did not attach (rule PX1). Plan: plan/BEHAVIOR_CONTRACTS.md, BC-DO-05.
+"""BC-DO-05 · Pictures the import did not attach (rule PX1). Plan: plan/history/BEHAVIOR_CONTRACTS.md, BC-DO-05.
 
 Kylor 2026-11-03: flag pictures only when an import fails them, never a catalog that simply has few pictures; every
 client card needs a "so what"; check how the server really imports pictures (the Require Photos setting he hit).

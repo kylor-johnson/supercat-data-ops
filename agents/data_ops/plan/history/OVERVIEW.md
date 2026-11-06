@@ -1,3 +1,5 @@
+> **Moved to history 2026-11-06 (re-grounding fix). History, not orders: it said the agent tells a client's admin each morning whether their data landed, through one Admin page and a daily email. Replaced by `CHARTER.md` (today the agent reports to Kylor and support only) and `READ_FIRST.md`.**
+
 # Data Ops Agent
 
 The data ops agent tells a customer's admin, each morning, whether the data

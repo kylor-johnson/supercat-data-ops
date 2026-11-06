@@ -24,7 +24,8 @@ background.
   "not committed releases".
 - **What the blueprint asks for first, before committing Operations:** "Admin jobs, data and order failures,
   willingness to pay, product readiness." So in Wave 2 terms this agent's job now is to **produce that evidence**:
-  real failures, at named accounts, with counts, and cards admins act on.
+  real failures, at named accounts, with counts, as evidence Kylor reads (run records and support notes; client cards
+  are designs he reads, and nothing goes to a client today).
 - **External posture:** "SuperCat for Operations: next", season level only: "no feature list, standalone page, agent
   name or promised date". **"Data Health Monitor" is an internal name.** No client card, page or message may name the
   agent or promise Operations features.

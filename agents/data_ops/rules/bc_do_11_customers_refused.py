@@ -1,4 +1,4 @@
-"""BC-DO-11 · Customers the client sent that did not load (rule CR1). Plan: plan/BEHAVIOR_CONTRACTS.md, BC-DO-11.
+"""BC-DO-11 · Customers the client sent that did not load (rule CR1). Plan: plan/history/BEHAVIOR_CONTRACTS.md, BC-DO-11.
 
 Serves the wipe guard (POV order of work, item 1; the F21 runbook's open "flag missing customers"; HelpScout #15344,
 where F21 reported missing customers on 2026-10-14). Kylor 2026-11-03: start from loads that actually refused rows,

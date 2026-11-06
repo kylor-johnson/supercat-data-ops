@@ -1,4 +1,4 @@
-<!-- Moved from plan/BEHAVIOR_CONTRACTS.md on 2026-11-04 (foundation item 7); the index there points here. -->
+<!-- Moved from plan/history/BEHAVIOR_CONTRACTS.md on 2026-11-04 (foundation item 7); the index there points here. -->
 
 # BC-DO-06 · Orders the rep sent that SuperCat never stored
 

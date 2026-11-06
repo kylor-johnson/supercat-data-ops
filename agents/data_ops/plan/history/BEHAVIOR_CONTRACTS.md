@@ -1,3 +1,5 @@
+> **Moved to history 2026-11-06 (re-grounding fix). History, not orders: written from the pre-charter experience doc (its R6 is what the client admin sees). Built contracts live in `checks/<id>/contract.md`; skills not yet built are specified in `plan/SKILLS.md`.**
+
 # Data ops: behavior contracts
 
 The testable form of `plan/history/EXPERIENCE_NORTH_STAR.md`, in Felix's common contract format (agent-factory

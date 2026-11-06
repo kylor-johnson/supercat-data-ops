@@ -114,9 +114,9 @@ needs:
   state: built
   why: CR1 v0.3 states only typed facts; every card and note part is claim-checked (foundation item 8)
 - need: alert_channel
-  mark: blocking
+  mark: boost
   state: not_built
-  why: POV item 3: where the admin sees the card (spec only)
+  why: built last, after hardening (Kylor, 2026-11-05; plan/LOCKED.md item 4); no channel of any kind until then
 - need: health_record
   mark: boost
   state: not_built

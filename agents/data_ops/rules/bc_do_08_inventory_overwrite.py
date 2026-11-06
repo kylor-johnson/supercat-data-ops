@@ -1,4 +1,4 @@
-"""BC-DO-08 · One inventory file replaced another's (rule OW1). Plan: plan/BEHAVIOR_CONTRACTS.md, BC-DO-08.
+"""BC-DO-08 · One inventory file replaced another's (rule OW1). Plan: plan/history/BEHAVIOR_CONTRACTS.md, BC-DO-08.
 
 Serves F15 (HelpScout #15469 and #15492: two collection files, each replacing the other; Customer Success Assist
 2026-10-28, which asked whether the Oct 28 warning was a recurrence). POV order of work, item 1. Blast radius: every

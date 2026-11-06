@@ -147,8 +147,8 @@ org's connection, which is engineering's. The October fleet extracts (`evals/ext
   accepts but sends rarely, with none in the window, is not counted. Live run (L2): 3 of 9 counted orders
   had more than one failed attempt; the sentence drops "on their one attempt" then.
 - A2: D6, who sends the files. Until it is answered, A2 and RV1 run in the internal lane only.
-- RV1: approvals are an input list today (`approved` in the fixture). Where approvals are stored comes with the hosted page (L2); the customer's admin
-  approves their own patterns. Not yet run against a second org.
+- RV1: approvals are an input list today (`approved` in the fixture). Where approvals are stored is the intent record's
+  job (who marked it intended, when, the source; `PATH.md` section 3); no client approves anything today. Not yet run against a second org.
 - A3: an org with no account recipient but a recipient on some user groups is silent today. Reps in the
   other groups send email to nobody. Not yet a case; needs a fixture before the rule changes.
 

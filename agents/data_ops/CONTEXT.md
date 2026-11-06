@@ -3,35 +3,36 @@
 One page so no session has to guess what exists. It **points** to sources and does not copy them: copies go stale,
 and some sources are private. Read this at the start of every session, after the handoff's "Current state".
 
-**Read order:** `CHARTER.md` (the principles), `POSITION.md` (where the agent sits), `IMPORT_BEHAVIOR.md` (how feeds
-land), `plan/SESSION_HANDOFF.md` ("Current state"), `plan/DATA_HEALTH_POV.md` (the plan). This page is the reference
-beside them.
+**Read order:** `CHARTER.md` (the goal; it wins), `PATH.md` (where we are), `READ_FIRST.md` (who reads what, the
+two NOWs, the bounds). `plan/LOCKED.md` holds the fenced decisions. Then only the `plan/SKILLS.md` section a task
+names, with `IMPORT_BEHAVIOR.md` as reference. This page is the reference beside them.
 
-## Which documents are current (plan from these; everything else in `plan/` is history)
+## Which documents are current (plan from these; everything in `plan/history/` is history, not orders)
 
 | File | What it is |
 |---|---|
-| `plan/history/NEXT_SESSION_PROMPT.md` | How a session starts, the stop points, the guardrails, how it ends |
-| `plan/SESSION_HANDOFF.md` ("Current state" section only) | What is built, what is waiting, open decisions. The log below it is history |
-| `plan/DATA_HEALTH_POV.md` | **The plan**: what the agent is (the Data Health Monitor), the order of work, Kylor's open decisions |
-| `plan/ORCHESTRATOR_PROMPT.md` | How the orchestrator runs the sessions (task notes, stop reviews, Kylor's goal); replaces `plan/history/ORCHESTRATOR_HANDOFF.md` |
-| `plan/REVIEW_PROMPT.md` | How a fresh reviewer session stamps a worker session's output |
-| `CHARTER.md` | The one page every check answers to: the job, the two results, who reads what, three steps, never, how it sounds |
-| `IMPORT_BEHAVIOR.md` | How each feed lands in eCat (replace or delta, row vs whole-file refusals, logging, the trap), proved at supercat_server `3b499ac27` |
-| `checks/<id>/` | One folder per built check: `contract.md` and `check.yml` (facts it may cite, card parts, claim rules, cases, server commit, shared needs) |
-| `plan/BEHAVIOR_CONTRACTS.md` | The index of contracts, the common format, and the contracts not yet built (built ones moved to `checks/`) |
-| `POSITION.md` | Where this agent sits in the strategy of record (Operations, Wave 2) and the agent factory (layer, lane, topology, ADR 006 harness); what it shares with Felix and where it diverges; unwind risks |
-| `rules/RULES.md`, `CONTRACT.md`, `OVERVIEW.md`, `README.md` | What each rule means; what the agent may and may never say; what exists with test results |
+| `CHARTER.md` | The one page every check answers to: the job, three results, who reads what, steps, the bar, never |
+| `PATH.md` | Why, how, and the path by skill (section 3), with one NOW |
+| `READ_FIRST.md` | One page: who reads what today, the two NOWs, the bounds, the evidence rule |
+| `plan/LOCKED.md` | Decisions fenced on 2026-11-05; build to them |
+| `plan/SKILLS.md` | The 11 skills over 43 jobs, each in five parts, and the harness backlog |
+| `plan/tasks/*.md` | The current task notes (Serves block and Who reads it table, checked by `plan/check_path.py`) |
+| `plan/ORCHESTRATOR_PROMPT.md`, `plan/REVIEW_PROMPT.md` | How the orchestrator runs sessions; how a fresh reviewer stamps a stop |
+| `plan/SESSION_HANDOFF.md` | Current state only (the log is `plan/history/SESSION_HANDOFF_LOG.md`) |
+| `plan/EVIDENCE_TEMPLATE.md`, `plan/GRADING_RUBRIC.md` | Felix's evidence record per skill increment; the judgment step (Kylor grades real support notes when he chooses) |
+| `IMPORT_BEHAVIOR.md` | How each feed lands in eCat, proved at supercat_server `3b499ac27` |
+| `checks/<id>/` | One folder per built check: `contract.md` and `check.yml` |
+| `POSITION.md` | Where the agent sits in the strategy, the factory and next to Felix |
+| `plan/FELIX_PARTS_MAP.md` | What we take from Felix and what we skip |
+| `rules/RULES.md`, `README.md` | What each rule means; what exists, with suite numbers |
 
-History (in `plan/history/`), read only when a task points at it: `plan/history/ORDER_TRUTH.md`, `plan/history/CARD_V2.md`, `plan/history/CONNECTOR_HEALTH.md`,
-`plan/history/NORTH_STAR_v2.md`, `plan/history/NORTH_STAR_CHECK_2026-11-03.md`, `plan/history/EXPERIENCE_NORTH_STAR.md`, `plan/history/RESEARCH_BOARD_REVIEW.md`,
-`plan/history/ALIGNMENT_REVIEW*.md`, `plan/history/ORDER_LANDING_MEMO.md`, `plan/history/ORCHESTRATOR_HANDOFF.md`, `plan/history/FRESH_AGENT_PROMPT.md`,
-`plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md`, `plan/history/BUILD_DEFECT_MAP.md`, `plan/history/SPEC_*.md`, `plan/history/BIWEEKLY_RUN.md`, `plan/history/TEAM_UPDATE.md`,
-`plan/history/PARTS_AND_HOMES.md`, `plan/history/FELIX_FOUNDATION_CHECK.md`. `FELIX_PARTS_MAP.md` stays live (see Harness: Felix below).
+History (in `plan/history/`), read only when a task note names it: the old session prompt, the Data Health Monitor
+POV, the product contract and overview, the behavior contracts index, the fix queue, the done task notes, the order
+truth and card notes, and the rest.
 
 ## Who decides, and which source wins on a conflict
 
-1. **Kylor's word** (he is the only stakeholder). His binding calls are quoted in the handoff and the POV.
+1. **Kylor's word** (he is the only stakeholder). His binding calls are quoted in `PATH.md`, `plan/LOCKED.md` and the private addenda.
 2. **A live read** (Postgres, SELECT only) over any document, including ours.
 3. **Server code** at `supercat_server` `origin/master`, read with `git show`.
 4. **Engineering's Confluence pages** (integration docs and runbooks).
@@ -71,7 +72,7 @@ History (in `plan/history/`), read only when a task points at it: `plan/history/
 
 - Orgs are F-codes everywhere in the repo (key private). Contracts are BC-DO-01 to BC-DO-09 (built or written),
   BC-DO-10 is parked (same order in the ERP twice); BC-DO-11 is the customers check (CR1, 2026-11-03); the next free id is **BC-DO-12**. Check
-  `plan/BEHAVIOR_CONTRACTS.md` **and** `plan/history/ORDER_TRUTH.md` before you take one.
+  `plan/history/BEHAVIOR_CONTRACTS.md` **and** `plan/history/ORDER_TRUTH.md` before you take one.
 - Rules have short ids with versions (A1, OT6, FS1, PX1, OW1), listed in `rules/RULES.md`.
 - Golden set releases are `data-ops-v0.NN`, with a `RESULT_v0.NN.md` for each.
 

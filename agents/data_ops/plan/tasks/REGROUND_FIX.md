@@ -88,7 +88,7 @@ Main track, in order. Each step ends with an evidence record, and nothing is "va
 1. **Support notes and run records for Skills 1 to 5** (the re-planned rows 6+5 plus row 9):
    - the required not-checked lines;
    - the quantifier rule;
-   - Tempaper's failed tries;
+   - F22's failed tries;
    - the banned names.
 
    This serves charter result 3 (support doesn't dig).

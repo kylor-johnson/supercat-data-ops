@@ -1,35 +1,35 @@
 # Instructions for an agent or LLM session in this repo
 
-This repo is the working home of SuperCat's **data ops agent**: it tells a customer's admin whether the
-data they sent actually landed, and what to do about it. Phase 1 is read-only; fixes are parked. It is built to move into
-SuperCat's agent-factory as one folder (`agents/data_ops/`). Read `agents/data_ops/PORTING.md` for that.
+This repo is the working home of SuperCat's **data ops agent**. Its job (from `agents/data_ops/CHARTER.md`): account
+for every import event in each client's data pipe, both ways, and say what landed, what didn't and why, and whether
+each change looks intended. Today it is read-only and reports to Kylor and support only: its outputs are run records
+and support notes; a client card is a design only Kylor reads, and nothing goes to any client. It is built to move into
+SuperCat's agent-factory as one folder (`agents/data_ops/`; `agents/data_ops/PORTING.md`).
+
+This file holds the repo rules and pointers only. The goal is in the charter, not here.
 
 ## Start every session like this
 
 1. `git pull --rebase` (the work moves between machines).
-2. Read, in order:
-   0. `agents/data_ops/PATH.md` (loaded automatically): why the agent exists, how it's built, the path and the gate.
-   1. `agents/data_ops/plan/history/NEXT_SESSION_PROMPT.md`: how a session starts, stops and ends (follow it).
-   2. `agents/data_ops/CHARTER.md`: the principles; every check answers to it.
-   3. `agents/data_ops/POSITION.md`: where the agent sits in the strategy of record, the agent factory, and next to Felix.
-   4. `agents/data_ops/IMPORT_BEHAVIOR.md`: how each feed lands in eCat, proved in server code.
-   5. `agents/data_ops/plan/SESSION_HANDOFF.md` ("Current state" only): what is built, what is waiting.
-   6. `agents/data_ops/plan/DATA_HEALTH_POV.md`: the plan and its order of work.
-   Then, as reference: `agents/data_ops/CONTEXT.md` (every source and which one wins), `agents/data_ops/README.md`
-   (what exists, with test results), `agents/data_ops/rules/RULES.md` (what each rule means and Kylor's decisions),
-   and anything the handoff names as the next step.
-3. Run both tests from the repo root; they must pass before and after any change:
+2. `CLAUDE.md` loads `agents/data_ops/CHARTER.md`, `agents/data_ops/PATH.md` and `agents/data_ops/READ_FIRST.md`.
+   Read your task note next (`agents/data_ops/plan/tasks/`), then only the `plan/SKILLS.md` section it names.
+   `plan/LOCKED.md` is decided: build to it. `plan/history/` is history, not orders.
+3. Run the suites from the repo root; they must pass before and after any change:
    ```
    python3 -I agents/data_ops/rules/run_rules.py
    python3 -I ~/scratch/dataops/agent-factory/standards/evals/run_golden_set.py agents/data_ops/evals/golden_set.json
+   python3 -I agents/data_ops/plan/check_path.py
    ```
-4. Before you stop: update `agents/data_ops/plan/SESSION_HANDOFF.md`, commit, push, and say what went up.
+4. Before you stop: update the "Current state" of `agents/data_ops/plan/SESSION_HANDOFF.md`, commit, push, and say
+   what went up.
 
 ## Rules that are never relaxed
 
 - **No client names in this repo.** Orgs are pseudonyms (F-codes in fixtures, L-codes in live runs,
   X-codes for custom exporters). Real names, raw rows and client files live only in
   `~/scratch/dataops/private/` on the Mac mini. Scan every changed file for names before each commit.
+- **Never touch the company repos.** agent-factory and supercat_server are `git show` only: no PR, issue or
+  push, and never offer one (Kylor, 2026-11-05).
 - **Read-only everywhere else.** agent-factory and supercat_server are read with `git show
   origin/<branch>:<path>`; never change their working trees, never push to them. Postgres is SELECT only,
   one org at a time, with a LIMIT. Never change a client org; never send anything to a client.

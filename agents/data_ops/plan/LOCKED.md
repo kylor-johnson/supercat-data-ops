@@ -57,7 +57,7 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
 ## Kept from earlier calls (not reopened)
 
 10. From the paused rows 6+5 plan, these stay:
-    - Tempaper's failed tries are named for support;
+    - F22's failed tries are named for support;
     - "every", "only", "never" and "none" only when the whole set was counted;
     - the agent's name and Operations promises are banned on client cards;
     - the row 9 renames.
@@ -71,7 +71,7 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
 13. **The weekly support-only hand run** stays parked. Ask Kylor once Skills 1 to 5 have their support notes, the
     intent record and the health record, not before.
 14. **Kylor's open decisions (track; never ask):** ERP read access; when the engineering drafts go; who verifies
-    Tempaper's NetSuite export; whether to tell engineering that Hold for Confirmation orders and Quotes land as Sales
+    F22's NetSuite export; whether to tell engineering that Hold for Confirmation orders and Quotes land as Sales
     Orders.
 15. **Cards that offer "Do it for me"** are left as they are in existing designs. No new case asserts an offer to
     change an org (that's the next and later stages).
