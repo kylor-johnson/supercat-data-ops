@@ -301,7 +301,8 @@ def evaluate(fx: dict) -> Result:
                 type_txt = (next(iter(types)) if len(types) == 1
                             else "; ".join(f"{k} for {_and(v)}" for k, v in types.items()))
             else:
-                refs, type_txt = f"the {restorable} orders listed there", "as sent"
+                refs = f"the {restorable} {plural(restorable, 'order', 'orders')} listed there"  # mistake 4: plurals
+                type_txt = "as sent"
             n = restorable
             facts["fix"] = {"refs": refs, "types": type_txt, "each_keeps": plural(n, "it keeps", "each keeps"),
                             "they_cap": plural(n, "It", "They"), "they": plural(n, "it", "they"), "show": plural(n, "shows", "show"),
@@ -322,6 +323,7 @@ def evaluate(fx: dict) -> Result:
         # Client card, wireframe layout (Kylor 2026-11-03): headline, one line, one question, the rest under Details.
         n_ipads = 1 if (rep_name or one_rep) else 2
         facts["open"].update({"count_word": str(open_count), "arent": plural(open_count, "isn't", "aren't"),
+                              "orders_word": plural(open_count, "order", "orders"),  # mistake 4 (hardening): plurals
                               "they_cap": plural(open_count, "It", "They"),
                               "shows": "shows" if n_ipads == 1 else "show"})
         facts["rep"]["ipad_cap"] = (f"{rep_name}'s iPad" if rep_name else "The rep's iPad" if one_rep else "Your reps' iPads")

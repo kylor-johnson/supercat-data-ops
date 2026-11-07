@@ -65,7 +65,7 @@
     "note_changed": "Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record.",
     "ask_restore_unlisted": "Do you want the {fix.restorable} {fix.order_noun} on your Order Recovery page restored to your Orders list? Yes or no.",
     "v3_head_one_rep": "{open.count_word} of {rep.name}'s orders {open.arent} in your Orders list",
-    "v3_head_reps": "{open.count_word} orders your reps sent {open.arent} in your Orders list",
+    "v3_head_reps": "{open.count_word} {open.orders_word} your reps sent {open.arent} in your Orders list",
     "v3_head_changed": "{open.count} changes your reps made to orders {open.arent} in your Orders list",
     "v3_head_mixed": "{open.count} orders and changes your reps sent aren't in your Orders list",
     "v3_line_new": "{rep.ipad_cap} {open.shows} {open.them} as sent ({open.span}, {open.total}). {open.they_cap} reached SuperCat, but we didn't save {open.them}. That's on us.",
