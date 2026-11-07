@@ -196,7 +196,10 @@ def evaluate(fx: dict) -> Result:
         outcome, audience, extra = NOT_CHECKED, "support", [T("note_clean")]
     else:
         facts["empty"] = {"n": len(empty)}
-        answer = card2("nothing", T("headline_nothing"), happened=[F("happened_one_shape")], found=rows, checked=checked)
+        # mistake 6 (hardening): a clean run-record line carries counts only; the collection rows stay only when some
+        # collection has no stock to speak of (a finding keeps its rows in the note)
+        answer = card2("nothing", T("headline_nothing"), happened=[F("happened_one_shape")], found=rows if empty else None,
+                       checked=checked)
         outcome, audience, extra = NOTHING, "support", ([F("note_empty_colls")] if empty else [])
 
     hits = check_banned(answer, CONTRACT)
