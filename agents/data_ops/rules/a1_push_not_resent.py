@@ -89,7 +89,7 @@ ORDER BY o.created_at LIMIT 200
 
 
 # The exporter's own words for an order whose customer has no customer number. Review round 2: matching any
-# "customer number" called an ERP's ship-to complaint ("Customer number: 109373. No records found for the specified
+# "customer number" called an ERP's ship-to complaint ("Customer number: C0002. No records found for the specified
 # ShipTo = 1.") a missing customer number; the ERP named a number there.
 MISSING_CUSTOMER_NUMBER = re.compile(r"customer number is (?:blank|required|missing)|\bno customer number\b|customer_num|"
                                      r"ipad-created customer")
@@ -274,15 +274,23 @@ def evaluate_rows(fx: dict) -> Result:
         if erp:
             head, happened = "headline_erp_only", "happened_erp_only"
         else:  # neither a customer number nor the ERP's server: quote the exporter's own message, never a cause
-            msgs = sorted({(r.get("error_text") or "").strip(' []"') for r in grp})
+            # review round 3: one line per message (a log message's line breaks are folded, so a quote always closes
+            # on the same line); with several messages, the most common by orders is named, never the first by
+            # alphabet, and the sentence says how many different messages there are
+            by_msg: dict[str, int] = {}
+            for r in grp:
+                m = " ".join((r.get("error_text") or "").strip(' []"').split())
+                by_msg[m] = by_msg.get(m, 0) + 1
+            msgs = sorted(by_msg, key=lambda m: (-by_msg[m], m))
             b.put("erp.first_error", msgs[0], kind="order", metric="export_error", scope="other", source="live_table")
             if len(msgs) == 1:
                 b.word("erp.error", b.say("{erp.first_error}"))
+                head, happened = "headline_other", "happened_other"
             else:
-                b.put("erp.more", len(msgs) - 1, kind="order", metric="count", scope="other_messages", **W)
-                b.word("erp.more_word", plural(len(msgs) - 1, "message", "messages"))
-                b.word("erp.error", b.say("{erp.first_error}\" and {erp.more} other {erp.more_word}"))
-            head, happened = "headline_other", "happened_other"
+                b.put("erp.messages", len(msgs), kind="order", metric="count", scope="other_messages", **W)
+                b.put("erp.top", by_msg[msgs[0]], kind="order", metric="count", scope="top_message", **W)
+                b.word("erp.top_noun", plural(by_msg[msgs[0]], "order", "orders"))
+                head, happened = "headline_other_many", "happened_other_many"
         parts = {"headline": F(head), "happened": F(happened), "found": found, "checked": checked}
         outcome, layout = ALERT, "card2"
     else:
@@ -384,7 +392,7 @@ def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted) ->
             for i, r in enumerate(other):
                 b.put("li.number", r["number"], fid=f"no{i}.number", kind="order", metric="code", scope="order",
                       source="live_table")
-                b.put("li.error", (r.get("error_text") or "")[:60], fid=f"no{i}.error", kind="order",
+                b.put("li.error", " ".join((r.get("error_text") or "").split())[:60], fid=f"no{i}.error", kind="order",
                       metric="export_error", scope="order", source="live_table")
                 items.append(b.say("{li.number} ({li.error})"))
             b.word("note.other_list", _and_said(items))

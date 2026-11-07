@@ -128,7 +128,39 @@ def test_kept_quantifiers_recorded() -> None:
     expect(q["sentences"] == [], f"opposite: an enforcing check lists kept sentences: {q['sentences'][:2]}")
 
 
-TESTS = [test_code_version, test_lookup_shape, test_tie_order, test_kept_quantifiers_recorded]
+def _line_problems(line: str) -> list[str]:
+    head, *loads = line.split("\n")
+    out = []
+    if "What we checked" not in head:
+        out.append("first line has no 'What we checked' (cut off)")
+    out += [f"unbalanced quotes: {x[:120]}" for x in [head, *loads] if x.count('"') % 2]
+    return out
+
+
+def test_record_lines_whole() -> None:
+    """Review round 3: every run-record line is whole: its first line carries What we checked, and no line (the
+    headline or a per-load line) leaves a quote open. Over every golden pass case a rule runs on (the HD-* cases are
+    frozen from all four live-run clients); the private reruns are checked the same way at each stop."""
+    import json
+
+    import run_rules
+
+    golden = json.loads((HERE.parent / "evals" / "golden_set.json").read_text(encoding="utf-8"))
+    bad = []
+    for c in golden["cases"]:
+        key = run_rules.rule_key(c)
+        if c["expect"] != "pass" or key not in run_rules.RULES:
+            continue
+        res = common.finish(run_rules.RULES[key].evaluate(common.load_fixture(HERE.parent.parent.parent / c["fixture"])), key)
+        bad += [f"{c['id']}: {p}" for p in _line_problems(res.record_line)]
+    expect(not bad, "record lines not whole: " + "; ".join(bad[:4]))
+    expect(_line_problems('Orders: finding. 9 orders couldn\'t be sent: "400 Bad Request What we checked: 9 of 9.'),
+           "opposite: an open quote on the line isn't caught")
+    expect(_line_problems("Orders: finding. 9 orders couldn't be sent: \"400 Bad Request"),
+           "opposite: a line cut before What we checked isn't caught")
+
+
+TESTS = [test_code_version, test_lookup_shape, test_tie_order, test_kept_quantifiers_recorded, test_record_lines_whole]
 
 
 def main() -> int:

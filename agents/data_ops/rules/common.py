@@ -422,7 +422,10 @@ def record_line(key: str, outcome: str, answer: str, evaluated: int = 0, in_scop
     body = []
     lines = answer.split("\n")
     if outcome != NOTHING:  # a finding or a check that couldn't run: its headline; the card or note holds the rest
-        lines = [re.sub(r"^\[[A-Za-z ]+\] ", "", lines[0])]
+        head, k = lines[0], 1
+        while head.count('"') % 2 and k < len(lines):  # review round 3: never cut a headline inside an open quote
+            head, k = f"{head} {lines[k]}", k + 1
+        lines = [re.sub(r"^\[[A-Za-z ]+\] ", "", " ".join(head.split()))]
     for ln in lines:
         ln = _TAG.sub("", ln.strip())
         if not ln or ln in _DROP_LINES or ln.startswith("What we checked"):
