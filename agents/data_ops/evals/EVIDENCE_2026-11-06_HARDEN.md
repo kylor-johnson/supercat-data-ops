@@ -1,0 +1,86 @@
+# Evidence record: hardening from the first live run (main track step 2)
+
+Task note `plan/tasks/HARDEN.md`; Stop 1 plan on the private page `reports/harden_2026-11-06.html` (Kylor: "go").
+Form: `plan/EVIDENCE_TEMPLATE.md`.
+
+```
+Skill: 1 to 5 (Account for every load; Catch a load that took data away; Is every feed still arriving?; Did every
+order reach the ERP?; Catch what a load left broken in the catalog)
+Increment: three shared rules (a capped read says so; a failed sentence drops only itself; every run record names
+its code version) and the eight mistakes the live run found, each a golden case with its opposite
+Branch / merge: do/harden, not merged
+
+1. What was built
+   - Rule 1: load_ledger.coverage() and common.cover_line(): a read that hit its LIMIT names the dates it covered on
+     the run-record line and in the note ("This read covers October 30 to November 6, 2026, not 30 days ... NOT
+     CHECKED"). RV1 says the covered dates instead of "in the last 30 days"; DO-06 and CR1 carry the line; FS1 on a
+     capped read is NOT CHECKED with the dates and calls no feed irregular; the pictures check itself refuses a read
+     at its LIMIT. The live runner records each read's rows against its LIMIT and the dates covered (record "reads").
+   - Rule 2: a dropped required part no longer fails the run (A1, CR1): the card isn't shown, the finding is written
+     for support with its counts and N of M, and common.finish() names each dropped sentence and the rule that
+     dropped it (claim_check.Outcome.kept_card). The claim check no longer judges quoted log words as our claims
+     (quantifiers: the ERP's "No Order Created"; causes: the importer's "This may lead to ...").
+   - Rule 3: common.code_version(): every run record carries the commit and "tree changed" beside the release id.
+   - Mistakes: 2, "took none of" cites the 0 from the order-type read (fx type_counts); 3, no "Everything else is
+     fine" while orders wait with no failure or failed on an error the card doesn't show (the count stays); 4,
+     plurals on the sent-and-stored card; 5, no "All" before a part of the refused customers; 6, a clean inventory
+     line carries counts only (rows stay only when a collection has no stock); 7, FS1 names a feed that began loading
+     daily within 28 days and then missed days, as "NOT CHECKED: too new to watch", with its missed days and last
+     load; 1 and 8 are rule 1.
+   - Review items: RV1 sorts tied file types by count, then name; read_guard.ORG_ID_LOOKUP_SQL writes down the one
+     approved lookup shape (shortname, LIMIT 2), still refused by the guard; a correction file sits beside the private
+     receipt.
+   - Tests: rules/test_harden.py (code version, clean and changed tree; lookup shape; tie order under six hash seeds),
+     three claim cases, 28 golden cases HD-* (evals/extract/harden_build.py; fixtures frozen by
+     live_run_freeze.freeze_fx, which now scrubs rep and customer names, custom export types, customer numbers and
+     ERP document ids).
+
+2. Hard gates (tests)
+   - Suites before (main at 988e36a): rule output 68/68 (7 soft below threshold; baseline 27 soft missed, 0 caught,
+     6 no rule); golden set 219/219 plain and --strict; claim check 138 outputs, 879 parts, 0 dropped, 0 cards
+     failed; 57 claim cases; charter lint 0 hits; read guard PASS (21 reads); foundation, live run, outputs, path gate
+     PASS.
+   - Suites after: rule output 85/85 (same 7 soft, same baseline); golden set 247/247 plain and --strict; claim check
+     167 outputs, 1,650 parts, 0 dropped, 0 cards failed; 60 claim cases; charter lint 0 hits; read guard PASS;
+     foundation, live run, harden (3 tests), outputs, path gate PASS.
+   - Lines that turned ok and went back to gate: none (the 27 soft misses are unchanged).
+   - Wrong answers that still trip: all 134 earlier ones, plus the 11 new ones (each is what the code before the
+     hardening wrote on the same fixture). Checked by hand: HD-M3-orders-else-fine trips only on "Everything else is
+     fine"; HD-M8-pictures-judged (the old check said "There are no active products here" on the cut read) trips on
+     the missing "came back full" and on that sentence.
+
+3. Evidence kind (say which, never mix)
+   - Fixture: 17 inputs frozen from the saved 2026-11-06 reads of L1, L2, L3 and L4 (scrubbed, L-codes only); two
+     derived and marked so (L2's order reads without the per-type counts; L1's without the waiting orders).
+   - Real output: the four clients' saved 2026-11-06 reads rerun through rules/run_live.py, no new reads; before and
+     after on the private page. No database read, no client contact.
+   - Graded: Kylor's F22 feedback (failures before go-live are build noise), carried to step 3 (41e9fbe). Nothing
+     here is graded.
+
+4. Judgment and experience
+   - Judgment: not asked (the next grade is the rerun after the context record).
+   - Experience: run record (Kylor, support): "Every load in the period has a line on the run, explained or NOT
+     CHECKED". Support notes (support): "What the data shows, the trail, the ticket, what wasn't checked". Card
+     designs (Kylor only): "Every client card goes through Kylor; none goes to a client".
+
+5. Exceptions
+   - One existing hand answer is now behind the rule: BC-DO-01-L5-mixed (F48) still says "Everything else is fine"
+     while one order waits with no failure; the rule's output drops those four words and keeps "174 of the 176".
+     Every assertion still passes. Rewording the hand answer is outside LOCKED item 9's classes, so it waits on
+     Kylor's yes.
+   - BC-DO-08-normal and MS-S2c-drift (clean runs whose collections have no stock) keep their collection rows: an
+     existing assertion pins one ('C02: 0 of 230'), and a collection with no stock is worth a line.
+   - Mistake 7 names a feed only until the client context record gives each feed's rhythm (step 3); it says nothing
+     about why a feed stopped.
+   - Rule 2 on L2 showed the live run's NOT CHECKED order check hid a client-card finding (1 order, $31,219.00,
+     waiting for a customer number) and 8 more orders on other ERP errors; and the quoted-words false positive was
+     dropping five of its note lines.
+   - MS-B1 and L3's "10 of the 32 orders failed" line are untouched (step 3, class J).
+
+6. State after this increment
+   - Built: yes   Validated on real output: no (rerun on saved reads; not graded)   Accepted: no
+
+7. What's next
+   - Step 3, the client context record (go-live dates, order-type rules, each feed's rhythm); then rerun the four
+     clients for Kylor's grade.
+```

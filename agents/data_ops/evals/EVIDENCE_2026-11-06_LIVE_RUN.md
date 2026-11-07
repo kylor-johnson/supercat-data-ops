@@ -48,7 +48,7 @@ Branch / merge: do/live-run, not merged
    - The order-push check's card failed its own claim check on L2's data (NOT CHECKED there; proposed test below).
    - Two of nine checks (RV1, DO-06) have no templates.json contract: the runner writes "no template (sentence
      check)" as the record's contract version instead of raising (in run_live.py only; common.py unchanged).
-   - Proposed tests from what surprised (none written; Stop 3 turns graded "wrong" or "useless" into cases):
+   - Proposed tests from what surprised (written as golden cases HD-* in the hardening, do/harden):
      a. FS1 on a ledger whose LIMIT was hit says NOT CHECKED with the dates read; RV1 and DO-06 state the dates
         covered, not "last 30 days" (opposite: a full read is judged).
      b. A1 with a stuck order of a type the ERP took none of: the card renders and "none" cites a zero count
@@ -67,6 +67,9 @@ Branch / merge: do/live-run, not merged
      reads count)   Accepted: no
 
 7. What's next
-   - Stop 3 after Kylor's grades: freeze each "wrong" or "useless" into a golden case with its opposite; then a fresh
-     reviewer. The board's L1 stop waits on the health record (main track step 3).
+   - Superseded by 41e9fbe (2026-11-06): there is no Stop 3 and no grading of this page. Kylor's F22 feedback (failures
+     before go-live are build noise) is the grade, carried to main track step 3 (the client context record). The
+     proposed tests above became golden cases HD-* in the hardening (plan/tasks/HARDEN.md, branch do/harden,
+     evals/EVIDENCE_2026-11-06_HARDEN.md). The board's L1 stop is named for support there (too new to watch); its
+     rhythm waits on the context record.
 ```
