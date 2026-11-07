@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+
 import checks
 import claim_check
 from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, day, day_range, internal_note,
@@ -86,9 +88,16 @@ ORDER BY o.created_at LIMIT 200
 """
 
 
+# The exporter's own words for an order whose customer has no customer number. Review round 2: matching any
+# "customer number" called an ERP's ship-to complaint ("Customer number: 109373. No records found for the specified
+# ShipTo = 1.") a missing customer number; the ERP named a number there.
+MISSING_CUSTOMER_NUMBER = re.compile(r"customer number is (?:blank|required|missing)|\bno customer number\b|customer_num|"
+                                     r"ipad-created customer")
+
+
 def classify(error: str) -> str:
     t = (error or "").lower()
-    if "customer number" in t or "customer_num" in t or "ipad-created customer" in t:
+    if MISSING_CUSTOMER_NUMBER.search(t):
         return "customer"
     if "http" in t or "status code" in t or "timeout" in t or "timed out" in t or "connection" in t or " 50" in t:
         return "erp"
@@ -289,23 +298,38 @@ def evaluate_rows(fx: dict) -> Result:
 
 
 def not_reached_lines(cust, erp, other, skipped, waiting, submitted: int, exported: int) -> list[str]:
-    """Hardening rule 2 (round 1 review): the run-record line and the support note carry every class of order that
-    hasn't reached the ERP, each with its count and dollars, and how many of the orders reached it. Written when more
-    than one class is in play, or when an order is left out by type or waits with no failure recorded (a single
-    class is already its headline, with its count and dollars)."""
+    """Hardening rule 2 (review rounds 1 and 2): the run-record line and the support note account for every order that
+    hasn't reached the ERP, each class with its count and dollars, and how many of the orders reached it. The listed
+    orders are checked against submitted minus exported from the order-type read: any the waiting read doesn't list
+    (its window and filters differ) get their own count, dollars NOT CHECKED, so the line never closes on luck.
+    Written when more than one class is in play, an order is left out by type, one waits with no failure, or the two
+    reads disagree (a single class that closes is already its headline, with its count and dollars)."""
     classes = [(cust, "waiting for a customer number", ""), (erp, "failed on an error from your ERP's server", ""),
-               (other, "failed on other errors from your ERP", ""),
+               (other, "failed on other errors, from your ERP or from SuperCat's own checks before sending", ""),
                (skipped, "of an order type your ERP took none of in this period", ", not counted"),
                (waiting, "waiting more than a day with no failure recorded", "")]
     live = [(rs, what, tail) for rs, what, tail in classes if rs]
-    if not live or (len(live) == 1 and not skipped and not waiting):
+    listed = sum(len(rs) for rs, _w, _t in live)
+    gap = (submitted - exported) - listed
+    if not live and not gap:
+        return []
+    if not gap and len(live) == 1 and not skipped and not waiting:
         return []
     total = lambda rs: sum(float(r.get("total") or 0) for r in rs)  # noqa: E731
-    n = sum(len(rs) for rs, _w, _t in live)
-    each = "; ".join(f"{len(rs)} {what} ({_money(total(rs))}{tail})" for rs, what, tail in live)
-    return [f"Not in your ERP: {n} {plural(n, 'order', 'orders')} ({_money(sum(total(rs) for rs, _w, _t in live))}): "
-            f"{each}. {exported:,} of the {submitted:,} orders that reached SuperCat from your reps in this period "
-            "reached your ERP."]
+    money = _money(sum(total(rs) for rs, _w, _t in live))
+    each = [f"{len(rs)} {what} ({_money(total(rs))}{tail})" for rs, what, tail in live]
+    if gap > 0:
+        n = submitted - exported
+        head = f"{n} {plural(n, 'order', 'orders')} ({money} for the {listed} listed)"
+        each.append(f"{gap} more the waiting-orders read doesn't list (dollars NOT CHECKED: the reads' windows differ)")
+    elif gap < 0:
+        head = f"{listed} {plural(listed, 'order', 'orders')} ({money})"
+        each.append(f"the waiting-orders read lists {-gap} more than the order counts show not reached (NOT CHECKED "
+                    "which: the reads' windows differ)")
+    else:
+        head = f"{listed} {plural(listed, 'order', 'orders')} ({money})"
+    return [f"Not in your ERP: {head}: {'; '.join(each)}. {exported:,} of the {submitted:,} orders that reached SuperCat "
+            "from your reps in this period reached your ERP."]
 
 
 def _tries(r: dict) -> list[str]:

@@ -72,7 +72,7 @@ ISSUES_CAP = 40
 _names: dict[str, str] = {}
 _custnums: dict[str, str] = {}
 _exporters: dict[str, str] = {}
-CUSTNUM = re.compile(r"(Customer # = |customerid for )(\w+)")
+CUSTNUM = re.compile(r"(Customer # = |customerid for |Customer number: )(\w+)")
 DOCNUM = re.compile(r"DocNumber=.*? is assigned")
 TXNID = re.compile(r"TxnId=\d+")
 PARENS_NUM = re.compile(r"\((\d{4,})\)")
