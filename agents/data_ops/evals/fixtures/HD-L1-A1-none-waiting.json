@@ -51,7 +51,7 @@
    "total": 2520.5,
    "created": "2026-10-01",
    "num_failures": 2,
-   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0002 | QuickBooks customer id is missing from billto_qbocustomerid for C0002",
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0003 | QuickBooks customer id is missing from billto_qbocustomerid for C0003",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -84,7 +84,7 @@
    "total": 3570.5,
    "created": "2026-10-14",
    "num_failures": 3,
-   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0003 | QuickBooks customer id is missing from billto_qbocustomerid for C0003 | QuickBooks customer id is missing from billto_qbocustomerid for C0003",
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0004 | QuickBooks customer id is missing from billto_qbocustomerid for C0004 | QuickBooks customer id is missing from billto_qbocustomerid for C0004",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -95,7 +95,7 @@
    "total": 864.4,
    "created": "2026-10-14",
    "num_failures": 1,
-   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0004",
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0005",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -106,7 +106,7 @@
    "total": 894.0,
    "created": "2026-10-14",
    "num_failures": 1,
-   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0005",
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0006",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -117,7 +117,7 @@
    "total": 963.0,
    "created": "2026-10-14",
    "num_failures": 1,
-   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0006",
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0007",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -128,7 +128,7 @@
    "total": 180.0,
    "created": "2026-10-14",
    "num_failures": 1,
-   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0006",
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0007",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -139,7 +139,7 @@
    "total": 1005.0,
    "created": "2026-10-14",
    "num_failures": 1,
-   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0007",
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0008",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -150,7 +150,7 @@
    "total": 600.0,
    "created": "2026-10-14",
    "num_failures": 1,
-   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0008",
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0009",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -161,7 +161,7 @@
    "total": 600.0,
    "created": "2026-10-14",
    "num_failures": 2,
-   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0008 | : Duplicate Document Number Error:\n\tDuplicate Document Number Error : You must specify a different number. This number has already been used. DocNumber=D9 is assigned to TxnType=Estimate with TxnId=N",
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0009 | : Duplicate Document Number Error:\n\tDuplicate Document Number Error : You must specify a different number. This number has already been used. DocNumber=D10 is assigned to TxnType=Estimate with TxnId=N",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -172,7 +172,7 @@
    "total": 675.0,
    "created": "2026-10-14",
    "num_failures": 1,
-   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0009 0006",
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0010 0006",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -183,7 +183,7 @@
    "total": 600.0,
    "created": "2026-10-14",
    "num_failures": 2,
-   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0009 A178 | QuickBooks customer has no default GST/HST tax code",
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0010 A178 | QuickBooks customer has no default GST/HST tax code",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -194,7 +194,7 @@
    "total": 570.96,
    "created": "2026-10-15",
    "num_failures": 1,
-   "error_text": ": Duplicate Document Number Error:\n\tDuplicate Document Number Error : You must specify a different number. This number has already been used. DocNumber=D10 is assigned to TxnType=Estimate with TxnId=N",
+   "error_text": ": Duplicate Document Number Error:\n\tDuplicate Document Number Error : You must specify a different number. This number has already been used. DocNumber=D11 is assigned to TxnType=Estimate with TxnId=N",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -260,7 +260,7 @@
    "total": 55.0,
    "created": "2026-10-30",
    "num_failures": 5,
-   "error_text": "Customer number is required | QuickBooks customer id is missing from billto_qbocustomerid for C0010 | QuickBooks customer id is missing from billto_qbocustomerid for C0010 | QuickBooks customer id is missing from billto_qbocustomerid for C0010 | QuickBooks customer id is missing from billto_qbocustomerid for C0010",
+   "error_text": "Customer number is required | QuickBooks customer id is missing from billto_qbocustomerid for C0011 | QuickBooks customer id is missing from billto_qbocustomerid for C0011 | QuickBooks customer id is missing from billto_qbocustomerid for C0011 | QuickBooks customer id is missing from billto_qbocustomerid for C0011",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -282,7 +282,7 @@
    "total": 107.5,
    "created": "2026-11-03",
    "num_failures": 1,
-   "error_text": ": Duplicate Document Number Error:\n\tDuplicate Document Number Error : You must specify a different number. This number has already been used. DocNumber=D11 is assigned to TxnType=Estimate with TxnId=N",
+   "error_text": ": Duplicate Document Number Error:\n\tDuplicate Document Number Error : You must specify a different number. This number has already been used. DocNumber=D12 is assigned to TxnType=Estimate with TxnId=N",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false
@@ -293,7 +293,7 @@
    "total": 1170.86,
    "created": "2026-11-04",
    "num_failures": 1,
-   "error_text": ": Duplicate Document Number Error:\n\tDuplicate Document Number Error : You must specify a different number. This number has already been used. DocNumber=D11 is assigned to TxnType=Estimate with TxnId=N",
+   "error_text": ": Duplicate Document Number Error:\n\tDuplicate Document Number Error : You must specify a different number. This number has already been used. DocNumber=D12 is assigned to TxnType=Estimate with TxnId=N",
    "customer": null,
    "rep_name": "",
    "has_customer_number": false

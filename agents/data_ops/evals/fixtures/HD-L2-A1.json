@@ -125,7 +125,7 @@
    "total": 16941.0,
    "created": "2026-08-07",
    "num_failures": 1,
-   "error_text": "400 Bad Request\n{\"Message\":\"Customer number: 109373. No records found for the specified ShipTo = 1.\"}",
+   "error_text": "400 Bad Request\n{\"Message\":\"Customer number: C0002. No records found for the specified ShipTo = 1.\"}",
    "customer": "Customer Harbor",
    "rep_name": "Rep Fern",
    "has_customer_number": false
@@ -136,7 +136,7 @@
    "total": 31219.0,
    "created": "2026-08-07",
    "num_failures": 1,
-   "error_text": "400 Bad Request\n{\"Message\":\"Customer number: 109373. No records found for the specified ShipTo = 1.\"}",
+   "error_text": "400 Bad Request\n{\"Message\":\"Customer number: C0002. No records found for the specified ShipTo = 1.\"}",
    "customer": "Customer Harbor",
    "rep_name": "Rep Fern",
    "has_customer_number": false
