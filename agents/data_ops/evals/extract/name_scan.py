@@ -48,7 +48,35 @@ def load_names() -> list[tuple[str, re.Pattern]]:
     if xt.is_file():
         for x in xt.read_text(encoding="utf-8").split():
             pats.append(("export type (private list)", re.compile(re.escape(x))))
+    pats += customer_numbers()
     return pats
+
+
+CUSTNUM_IN_TEXT = re.compile(r"(?:Customer # = |customerid for |Customer number: )(\w+)")
+
+
+def customer_numbers() -> list[tuple[str, re.Pattern]]:
+    """Review round 3: real customer numbers from the saved order reads (a column, or named inside an ERP message),
+    5 characters or more so a count can't collide. Read from $DATAOPS_RAW (default ~/scratch/dataops/private/raw);
+    skipped if absent. Labels never print the number."""
+    import json
+
+    raw = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser()
+    found: set[str] = set()
+    for f in list(raw.glob("live_*/live_run/a1_*.json")) + list(raw.glob("live_*/live_run/l4_*.json")):
+        try:
+            rows = json.loads(f.read_text(encoding="utf-8")).get("rows") or []
+        except (OSError, ValueError):
+            continue
+        for r in rows:
+            if not isinstance(r, dict):
+                continue
+            for v in (r.get("customer_num"), r.get("bill_to_code")):
+                if v:
+                    found.add(str(v).strip())
+            found.update(CUSTNUM_IN_TEXT.findall(str(r.get("export_errors") or "")))
+    return [("customer number from a saved order read", re.compile(r"(?<![A-Za-z0-9_])" + re.escape(n) + r"(?![A-Za-z0-9_])"))
+            for n in sorted(found) if len(n) >= 5]
 
 
 def main(argv: list[str]) -> int:

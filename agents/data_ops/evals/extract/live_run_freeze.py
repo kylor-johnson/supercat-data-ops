@@ -16,7 +16,7 @@ own builder (rules/run_live.py) from the saved reads and then scrubbed, for a go
 - rep and customer names become "Rep <word>" and "Customer <word>" (Anvil, Basalt, ...; the order reads carry both;
   no digit, since the claim check reads a digit as a number);
 - a custom export type (a client's name; private export_types.txt) becomes "X<n>" (a digit, so the ERP is unnamed);
-- customer numbers in the log's or the ERP's words ("Customer # = 1407", "customerid for 1738C") become C<nnnn>; a
+- customer numbers in the log's or the ERP's words ("Customer # = <n>", "customerid for <code>") become C<nnnn>; a
   4+ digit number in parentheses (a PO number) becomes (N); a QuickBooks DocNumber (it can hold a rep's name) and
   TxnId are replaced;
 - a long list in a picture input is cut to a sample (SAMPLE) after its counts are taken, and the read's size and
