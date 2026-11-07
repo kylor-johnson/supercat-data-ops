@@ -209,7 +209,10 @@
     "note_check": "Not checked: the import host's crontab, the connector's snitch, Rollbar for the connector's import error, the FTP folder.",
     "note_running": "Other file types loaded in the gap ({stop.running}): the import itself ran (Inferred: the files never arrived).",
     "happened_late": "{late.names} {late.is} a day late (last loaded {late.last}). We flag a daily file after two missed days, so nothing to do yet.",
-    "headline_late": "No daily file has stopped yet"
+    "headline_late": "No daily file has stopped yet",
+    "headline_capped": "The import log we read covers only {cover.from} to {cover.to}, so no feed's rhythm was judged",
+    "happened_capped": "A feed is judged on its loads over {cover.days} days; this read stopped at its limit of {cover.limit} loads, so whether each feed still arrives on its rhythm is NOT CHECKED.",
+    "checked_capped": "0 of {feeds.total} file types judged."
   },
   "BC-DO-05": {
     "contract_version": "0.1",
@@ -267,7 +270,10 @@
     "note_standing": "Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.",
     "note_cats": "Named but never uploaded, by category code: {note.cats}.",
     "note_case": "Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.",
-    "note_not_checked": "Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+    "note_not_checked": "Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures.",
+    "headline_capped": "The picture check didn't run: the product read stopped at its limit",
+    "happened_capped": "The read of products and their pictures returned {read.rows} rows, its limit of {read.limit}, so products after the cut aren't in it. Judging pictures on part of the catalog would call pictures that show missing, so every product's picture is NOT CHECKED.",
+    "checked_capped": "0 of {read.rows} rows read were judged."
   },
   "BC-DO-08": {
     "contract_version": "0.3",

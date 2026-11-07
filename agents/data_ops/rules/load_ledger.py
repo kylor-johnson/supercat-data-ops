@@ -102,6 +102,17 @@ def build(org: str, rows: list[dict], *, max_events: int = MAX_EVENTS, window: t
     return led
 
 
+def coverage(led: Ledger, days: int | None = None) -> dict | None:
+    """Hardening rule 1: None when the read held everything in its window; else the dates it actually covered (the
+    newest events, since the SQL orders DESC before its LIMIT), its LIMIT and the window it was meant to cover. The
+    check sets it on its Result (Result.cover) and common.finish() writes the line."""
+    if not led.limit_hit or not led.rows:
+        return None
+    stamps = sorted(str(r["loaded_at"]) for r in led.rows)
+    return {"read": "import-log", "from": stamps[0], "to": stamps[-1], "days": days, "limit": led.max_events,
+            "rows": led.events, "unit": "loads"}
+
+
 def rows_from_event(event_id, loaded_at: str, data: str, *, with_text: bool = False) -> list[dict]:
     """The SQL's rows computed in Python from one event's full text: the same split and the same counts. Used for
     frozen full-text events and to test the SQL against Python on a real read."""

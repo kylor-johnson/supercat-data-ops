@@ -196,6 +196,12 @@ def checked_card(audience: str, as_of: str, parts: list[tuple], reg: Registry, r
 
 
 def evaluate(fx: dict) -> Result:
+    res = _evaluate(fx)
+    res.cover = load_ledger.coverage(load_ledger.from_fixture(fx), WINDOW_DAYS)  # hardening rule 1
+    return res
+
+
+def _evaluate(fx: dict) -> Result:
     c = classify(fx)
     loads, last, refused, now = c["loads"], c["last"], c["refused"], c["now"]
     T = lambda name: template(CONTRACT, name)  # noqa: E731

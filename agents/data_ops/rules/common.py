@@ -35,6 +35,8 @@ class Result:
     claims: dict = field(default_factory=dict)  # the claim check's record per output (dropped parts, failed)
     record_line: str = ""  # the run record's line for this run, clean or not (plan/LOCKED.md items 1 and 2; finish())
     conditions: set = field(default_factory=set)  # what holds for this org, for check.yml's not_checked `when:` (finish())
+    cover: dict | None = None  # hardening rule 1: a read that hit its LIMIT (load_ledger.coverage); finish() says so
+    record_extra: list = field(default_factory=list)  # lines a check adds to its run-record line and support note
 
     def candidate(self, question: str) -> dict:
         """The runner's conversation candidate: one turn, as a hand answer would be."""
@@ -499,6 +501,35 @@ def add_not_checked(out: dict, lines: list[str]) -> dict:
     return out
 
 
+def cover_line(cov: dict) -> str:
+    """Hardening rule 1: the dates a capped read actually covered, said on the run-record line and in the note. A
+    check that needs the whole window says NOT CHECKED for the rest; it never speaks for days it didn't read."""
+    first, last = day_range(parse_ts(str(cov["from"])), parse_ts(str(cov["to"])))
+    what = cov.get("read", "import-log")
+    unit = cov.get("unit", "loads")
+    days = f", not {cov['days']} days" if cov.get("days") else ""
+    return (f"This read covers {first} to {last}{days}: the {what} read stopped at its limit of {int(cov['limit']):,} "
+            f"{unit}, so what came before {first} is NOT CHECKED.")
+
+
+def add_extra(out: dict, lines: list[str]) -> dict:
+    """Lines every output that carries them must show (a capped read's dates, a dropped sentence): on the run-record
+    line, and in the support note whenever the run writes one (never on a client card)."""
+    lines = [x for x in lines if x]
+    if not lines:
+        return out
+    head, *loads = out["record_line"].split("\n")
+    head = " ".join([head, *[x for x in lines if x not in head]])
+    out["record_line"] = "\n".join([head, *loads])
+    if out["audience"] == "run_record":
+        out["answer"] = out["record_line"]
+        return out
+    note = out.get("note") or NOTE_HEAD
+    new = [x for x in lines if x not in note]
+    out["note"] = "\n".join([note.rstrip("\n"), *[f"- {x}" for x in new]]) if new else note
+    return out
+
+
 def finish(result: "Result", key: str) -> "Result":
     """Apply the charter's outputs to a rule's Result, in place. A typed card that is no longer an output is dropped
     from result.cards, so the claim check checks what is written and nothing else. The check's not-checked lines are
@@ -508,6 +539,7 @@ def finish(result: "Result", key: str) -> "Result":
                          evaluated=result.evaluated, in_scope=result.in_scope)
     lines = lines_for(key, result.conditions) if CHARTER_OUTPUTS else []
     add_not_checked(out, lines)
+    add_extra(out, [cover_line(result.cover) if result.cover else "", *result.record_extra])
     if not CHARTER_OUTPUTS:  # item 2 of the fix: the line only; item 3 turns the outputs on with the golden set
         result.record_line = out["record_line"]
         return result

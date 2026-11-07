@@ -21,8 +21,8 @@ from datetime import datetime, timedelta
 from statistics import median
 
 import load_ledger
-from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, day, fill, internal_note, parse_ts, plural,
-                    template)
+from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, day, day_range, fill, internal_note,
+                    parse_ts, plural, template)
 
 RULE_ID = "FS1"
 VERSION = "0.2"
@@ -44,6 +44,22 @@ LIVE_SQL = load_ledger.LEDGER_SQL
 
 def _and(items: list[str]) -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+READ_DAYS = 90  # the import-log read's window (rules/run_live.py, as_of minus 90 days)
+
+
+def _capped(led, cov: dict) -> Result:
+    """The read hit its LIMIT: no feed is judged, none is called irregular; the dates read are named."""
+    first, last = day_range(parse_ts(cov["from"]), parse_ts(cov["to"]))
+    n = len(led.feeds())
+    facts = {"cover": {"from": first, "to": last, "limit": f"{int(cov['limit']):,}", "days": READ_DAYS},
+             "feeds": {"total": n}}
+    T = lambda name: template(CONTRACT, name)  # noqa: E731
+    F = lambda name: fill(T(name), facts)[0]  # noqa: E731
+    answer = card2("not_checked", F("headline_capped"), happened=[F("happened_capped")], checked=F("checked_capped"))
+    base = [f"read capped at {cov['limit']} loads: {cov['from']} to {cov['to']}; judged 0 of {n} file types"]
+    return Result(RULE_ID, VERSION, NOT_CHECKED, 0, n, answer, base, audience="support")
 
 
 def judge(firsts: list[str], as_of: datetime) -> dict:
@@ -70,7 +86,11 @@ def judge(firsts: list[str], as_of: datetime) -> dict:
 
 def evaluate(fx: dict) -> Result:
     as_of = parse_ts(fx["as_of"])
-    feeds = load_ledger.first_ok_per_day(load_ledger.from_fixture(fx))
+    led = load_ledger.from_fixture(fx)
+    cov = load_ledger.coverage(led, READ_DAYS)
+    if cov:  # hardening rule 1: a rhythm needs the whole window; a capped read judges no feed, and calls none irregular
+        return _capped(led, cov)
+    feeds = load_ledger.first_ok_per_day(led)
     judged = {k: judge(v, as_of) for k, v in feeds.items()}
     watched = {k: j for k, j in judged.items() if j["watched"]}
     stopped = {k: j for k, j in watched.items() if j["missed"] >= MISSED_TO_FLAG}
