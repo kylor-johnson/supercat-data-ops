@@ -21,7 +21,9 @@ Branch / merge: do/harden, not merged
      dropped it (claim_check.Outcome.kept_card). The order check's run-record line and note carry every class of
      order not in the ERP, each with count and dollars, and N of the M reached (review round 1); the listed orders are
      checked against submitted minus exported and any gap is named, dollars NOT CHECKED (review round 2). A missing
-     customer number is matched by the exporter's own words only, not any "customer number" (round 2). The claim check no
+     customer number is matched by the exporter's own words only, not any "customer number" (round 2). With several
+     error messages the headline names how many and the most common by orders, folds a message's line breaks and
+     never cuts the run-record line inside a quote (round 3). The claim check no
      longer judges the log's own words as our claims: each quoted span on its own, and log text with quotes of its
      own is blanked by the fact it cites, only inside its quotes; an unpaired quote blanks nothing (claim_check.unquoted,
      rounds 1 and 2); our words between two quoted spans are still judged. A typed check that doesn't enforce the
@@ -49,7 +51,8 @@ Branch / merge: do/harden, not merged
      PASS.
    - Suites after: rule output 85/85 (same 7 soft, same baseline); golden set 247/247 plain and --strict; claim check
      167 outputs, 1,640 parts, 0 dropped, 0 cards failed; 66 claim cases; charter lint 0 hits; read guard PASS;
-     foundation (66 claim cases), live run, harden (4 tests), outputs, path gate PASS.
+     foundation (66 claim cases), live run, harden (5 tests, among them every run-record line whole), outputs, path
+     gate PASS. The name scan also flags real customer numbers from the saved order reads (round 3).
    - Lines that turned ok and went back to gate: none (the 27 soft misses are unchanged).
    - Wrong answers that still trip: all 134 earlier ones, plus the 11 new ones (each is what the code before the
      hardening wrote on the same fixture). Checked by hand: HD-M3-orders-else-fine trips only on "Everything else is
@@ -83,7 +86,8 @@ Branch / merge: do/harden, not merged
    - Mistake 7 names a feed only until the client context record gives each feed's rhythm (step 3); it says nothing
      about why a feed stopped.
    - Rule 2 on L2 showed the live run's NOT CHECKED order check hid 10 orders not in the ERP ($113,205.23): 9 on
-     errors from the ERP or SuperCat's own checks ($96,264.23) and 1 Quote left out by type ($16,941.00); 107 of the
+     errors from the ERP or SuperCat's own checks ($96,264.23; 7 different messages) and 1 Quote left out by type
+     ($16,941.00); 107 of the
      117 reached. None is a missing customer number (the $31,219.00 order's ERP message is a ship-to complaint), so
      L2's order finding is support-only: no card. L1: 24 not in the ERP: 23 listed ($119,795.69; 1 for a customer
      number, $8,800.00, a card design; 22 waiting with no failure recorded, $110,995.69) and 1 the waiting read
