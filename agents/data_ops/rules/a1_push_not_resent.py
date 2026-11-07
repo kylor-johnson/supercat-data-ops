@@ -236,7 +236,9 @@ def evaluate_rows(fx: dict) -> Result:
             b.word("erp.noun", plural(len(erp), "order", "orders"))
             b.word("erp.is", plural(len(erp), "is", "are"))
             tail.append(F("erp_line"))
-        tail.append(F("else_fine"))
+        # mistake 3 (hardening): no "Everything else is fine" while other orders wait with no failure recorded or
+        # failed on an error the card doesn't show; the count stays, without calling the rest fine
+        tail.append(F("else_count") if waiting or other else F("else_fine"))
         parts = {"headline": F("v3_head"), "happened": F("v3_line"), "ask": F("v3_q"), "found": found3,
                  "self_serve": list(T("steps")), "we_do": [F("v3_we_do")], "tail": tail, "checked": checked,
                  "found_title": T("v3_found_title_one" if n == 1 else "v3_found_title")}

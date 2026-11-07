@@ -192,7 +192,8 @@
     "note_recipients_now": "Error-email recipients set as of {note.recipients_on}: {note.recipients}; so today a failed try emails nobody set on the account. Who was set when these tries failed: NOT CHECKED (the setting keeps no history).",
     "note_recipients_some": "Error-email recipients set as of {note.recipients_on}: {note.recipients}.",
     "head_kept": "A finding whose card failed the claim check: the support note names the sentence dropped",
-    "happened_kept": "The card isn't shown; what the check found stays below and in the support note."
+    "happened_kept": "The card isn't shown; what the check found stays below and in the support note.",
+    "else_count": "{orders.exported} of the {orders.submitted} orders that reached SuperCat from your reps in this period reached your ERP."
   },
   "BC-DO-09": {
     "contract_version": "0.1",
