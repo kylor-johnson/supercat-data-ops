@@ -1,0 +1,13 @@
+{
+ "receipt": "-- read_guard 0.2 | org 1 | sha256 e296b96f0d2f | 2026-11-06T18:58Z",
+ "org_id": 1,
+ "as_of": "2026-11-06",
+ "read": "R4 (main track step 1, item 7; Kylor's yes: private addendum 2026-11-05)",
+ "frozen": "live run 2026-11-06, client L3; scrubbed by evals/extract/live_run_freeze.py",
+ "rows": [
+  {
+   "export_type": "NetSuite",
+   "error_email_recipients": []
+  }
+ ]
+}

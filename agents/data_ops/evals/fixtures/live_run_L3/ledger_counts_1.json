@@ -1,0 +1,399 @@
+{
+ "receipt": "-- read_guard 0.2 | org 1 | sha256 c3cac62c388d | 2026-11-06T22:21Z",
+ "org_id": 1,
+ "as_of": "2026-11-06",
+ "read": "ledger_counts",
+ "frozen": "live run 2026-11-06, client L3; scrubbed by evals/extract/live_run_freeze.py",
+ "rows": [
+  {
+   "event_id": 1929000,
+   "loaded_at": "2026-08-12 19:03:19",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 1929008,
+   "loaded_at": "2026-08-12 19:08:09",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 1930148,
+   "loaded_at": "2026-08-13 16:03:16",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 1935477,
+   "loaded_at": "2026-08-17 14:09:10",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 1936860,
+   "loaded_at": "2026-08-18 15:49:18",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 24,
+   "block_chars": 1681
+  },
+  {
+   "event_id": 1947801,
+   "loaded_at": "2026-08-25 21:52:11",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 1949427,
+   "loaded_at": "2026-08-26 22:41:10",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 1950528,
+   "loaded_at": "2026-08-27 16:16:09",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 1950569,
+   "loaded_at": "2026-08-27 16:55:09",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 1984173,
+   "loaded_at": "2026-09-16 21:46:58",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 2,
+   "block_chars": 783
+  },
+  {
+   "event_id": 1984187,
+   "loaded_at": "2026-09-16 21:57:15",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 882
+  },
+  {
+   "event_id": 1984195,
+   "loaded_at": "2026-09-16 22:06:14",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7,
+   "block_chars": 664
+  },
+  {
+   "event_id": 1984210,
+   "loaded_at": "2026-09-16 22:12:27",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 2,
+   "block_chars": 1085
+  },
+  {
+   "event_id": 1984235,
+   "loaded_at": "2026-09-16 22:24:58",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 679
+  },
+  {
+   "event_id": 1984247,
+   "loaded_at": "2026-09-16 22:34:37",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 551
+  },
+  {
+   "event_id": 1984324,
+   "loaded_at": "2026-09-16 23:27:11",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 15
+  },
+  {
+   "event_id": 1984324,
+   "loaded_at": "2026-09-16 23:27:11",
+   "block_no": 3,
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 4,
+   "warnings": 0,
+   "block_chars": 422
+  },
+  {
+   "event_id": 1984325,
+   "loaded_at": "2026-09-16 23:27:32",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14
+  },
+  {
+   "event_id": 1984328,
+   "loaded_at": "2026-09-16 23:29:10",
+   "block_no": 2,
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2003097,
+   "loaded_at": "2026-09-29 02:45:12",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2003101,
+   "loaded_at": "2026-09-29 02:54:09",
+   "block_no": 2,
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2003136,
+   "loaded_at": "2026-09-29 03:42:13",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2003137,
+   "loaded_at": "2026-09-29 03:43:09",
+   "block_no": 2,
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2003163,
+   "loaded_at": "2026-09-29 04:12:31",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 679
+  },
+  {
+   "event_id": 2003171,
+   "loaded_at": "2026-09-29 04:21:00",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 552
+  },
+  {
+   "event_id": 2003734,
+   "loaded_at": "2026-09-29 15:21:12",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2007103,
+   "loaded_at": "2026-10-01 19:19:11",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2016356,
+   "loaded_at": "2026-10-07 16:58:13",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2016386,
+   "loaded_at": "2026-10-07 17:12:36",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 138
+  },
+  {
+   "event_id": 2016425,
+   "loaded_at": "2026-10-07 17:42:13",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2016637,
+   "loaded_at": "2026-10-07 20:32:12",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2016688,
+   "loaded_at": "2026-10-07 21:05:13",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2019885,
+   "loaded_at": "2026-10-09 17:49:14",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 77
+  },
+  {
+   "event_id": 2024517,
+   "loaded_at": "2026-10-12 14:52:11",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2024667,
+   "loaded_at": "2026-10-12 16:44:11",
+   "block_no": 2,
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2025130,
+   "loaded_at": "2026-10-12 23:00:17",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 84
+  },
+  {
+   "event_id": 2025186,
+   "loaded_at": "2026-10-12 23:45:11",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2025187,
+   "loaded_at": "2026-10-12 23:45:12",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14
+  },
+  {
+   "event_id": 2061825,
+   "loaded_at": "2026-11-04 16:02:11",
+   "block_no": 2,
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  }
+ ]
+}

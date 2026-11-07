@@ -1,0 +1,229 @@
+{
+ "receipt": "-- read_guard 0.2 | org 1 | sha256 1566f8e06ced | 2026-11-06T22:21Z",
+ "org_id": 1,
+ "as_of": "2026-11-06",
+ "read": "ledger_text",
+ "frozen": "live run 2026-11-06, client L3; scrubbed by evals/extract/live_run_freeze.py",
+ "rows": [
+  {
+   "event_id": 2003097,
+   "loaded_at": "2026-09-29 02:45:12",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
+  },
+  {
+   "event_id": 2003101,
+   "loaded_at": "2026-09-29 02:54:09",
+   "block_no": 2,
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Customers\n  - []\n"
+  },
+  {
+   "event_id": 2003136,
+   "loaded_at": "2026-09-29 03:42:13",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
+  },
+  {
+   "event_id": 2003137,
+   "loaded_at": "2026-09-29 03:43:09",
+   "block_no": 2,
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Customers\n  - []\n"
+  },
+  {
+   "event_id": 2003163,
+   "loaded_at": "2026-09-29 04:12:31",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 679,
+   "block_text": "Images\n  - - - :information\n      - Image import halted early to let other jobs through. It will resume next chance\n        available\n    - - :information\n      - 'The following images were imported: it0001-3.jpg, it0002-1.jpg, it0003-1.jpg,\n        it0004-2.jpg, it0005-1.jpg, it0006-3.jpg, it0003-4.jpg, it0007-4.jpg, it0008-2.jpg,\n        it0009-2.jpg, it0010-4.jpg, it0011-2.jpg, it0012-2.jpg, it0011-3.jpg, it0013-1.jpg,\n        it0007-1.jpg, it0003-2.jpg, it0014-1.jpg, it0015-1.jpg, it0016-1.jpg, it0017-1.jpg,\n        it0018-2.jpg, it0019-2.jpg, it0020-1.jpg, it0019-1.jpg, it0021-2.jpg, it0022-3.jpg,\n        it0023-2.jpg, it0024-1.jpg, it0022-1.jpg and 88 more images'\n"
+  },
+  {
+   "event_id": 2003171,
+   "loaded_at": "2026-09-29 04:21:00",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 552,
+   "block_text": "Images\n  - - - :information\n      - 'The following images were imported: it0025-3.jpg, it0026-2.jpg, it0027-2.jpg,\n        it0028-1.jpg, it0029-2.jpg, it0030-2.jpg, it0031-2.jpg, it0032-2.jpg, it0027-1.jpg,\n        it0033-3.jpg, it0034-3.jpg, it0035-3.jpg, it0036-3.jpg, it0031-1.jpg, it0034-1.jpg,\n        it0037-2.jpg, it0038-3.jpg, it0032-1.jpg, it0039-2.jpg, it0040-2.jpg, it0041-1.jpg,\n        it0038-2.jpg, it0028-3.jpg, it0036-4.jpg, it0039-1.jpg, it0042-1.jpg, it0043-1.jpg,\n        it0044-1.jpg, it0033-1.jpg, it0045-1.jpg and 54 more images'\n"
+  },
+  {
+   "event_id": 2003734,
+   "loaded_at": "2026-09-29 15:21:12",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
+  },
+  {
+   "event_id": 2007103,
+   "loaded_at": "2026-10-01 19:19:11",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
+  },
+  {
+   "event_id": 2016356,
+   "loaded_at": "2026-10-07 16:58:13",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
+  },
+  {
+   "event_id": 2016386,
+   "loaded_at": "2026-10-07 17:12:36",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 138,
+   "block_text": "Images\n  - - - :information\n      - 'The following images were imported: it0046.jpg, it0047.jpg, it0048.jpg, it0047-2.jpg,\n        it0049.jpg'\n"
+  },
+  {
+   "event_id": 2016425,
+   "loaded_at": "2026-10-07 17:42:13",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
+  },
+  {
+   "event_id": 2016637,
+   "loaded_at": "2026-10-07 20:32:12",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
+  },
+  {
+   "event_id": 2016688,
+   "loaded_at": "2026-10-07 21:05:13",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
+  },
+  {
+   "event_id": 2019885,
+   "loaded_at": "2026-10-09 17:49:14",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 77,
+   "block_text": "Products\n  - - - :warning\n      - 'Line 1: Custom field ''SKU'' is missing.'\n"
+  },
+  {
+   "event_id": 2024517,
+   "loaded_at": "2026-10-12 14:52:11",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
+  },
+  {
+   "event_id": 2024667,
+   "loaded_at": "2026-10-12 16:44:11",
+   "block_no": 2,
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Customers\n  - []\n"
+  },
+  {
+   "event_id": 2025130,
+   "loaded_at": "2026-10-12 23:00:17",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 84,
+   "block_text": "Images\n  - - - :information\n      - 'The following images were imported: it0050.jpg'\n"
+  },
+  {
+   "event_id": 2025186,
+   "loaded_at": "2026-10-12 23:45:11",
+   "block_no": 2,
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
+  },
+  {
+   "event_id": 2025187,
+   "loaded_at": "2026-10-12 23:45:12",
+   "block_no": 2,
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "block_text": "Images\n  - []\n"
+  },
+  {
+   "event_id": 2061825,
+   "loaded_at": "2026-11-04 16:02:11",
+   "block_no": 2,
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Customers\n  - []\n"
+  }
+ ]
+}

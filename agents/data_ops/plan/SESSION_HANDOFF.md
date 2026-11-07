@@ -3,7 +3,18 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-06, after main track step 1 merged)
+## Current state (2026-11-06, the live run at Stop 2, branch `do/live-run`, not merged)
+
+**The live run of Skills 1 to 5 ran on four clients (L1 to L4), read-only, 40 of 40 database reads.** The runner
+(`rules/run_live.py`) covers all nine checks and writes one run record per client to the private runs folder; its test
+(`rules/test_live_run.py`) runs on a scrubbed frozen copy of L3's reads and is part of `run_rules.py`. Evidence record:
+`evals/EVIDENCE_2026-11-06_LIVE_RUN.md` (Graded: none yet). The private page is `reports/live_run_2026-11-06.html`.
+Suites unchanged plus the live-run test: rule output 68/68, golden set 219/219 (and --strict), path gate PASS.
+
+**Next:** Kylor grades on the private page; Stop 3 freezes each "wrong" or "useless" into a golden case with its
+opposite (eight proposed tests are listed in the evidence record), then a fresh reviewer.
+
+## Earlier state (2026-11-06, after main track step 1 merged)
 
 **Main track step 1 is merged** (`78da933`, stamped in review round 2; reviews in `plan/reviews/`). Every support note and
 run-record line carries its check's not-checked lines (21 notes without one went to 0; the lint gates it); the

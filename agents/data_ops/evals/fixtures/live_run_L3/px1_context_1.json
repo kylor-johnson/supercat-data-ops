@@ -1,0 +1,945 @@
+{
+ "receipt": "-- read_guard 0.2 | org 1 | sha256 cabb4fe77b79 | 2026-11-06T22:21Z",
+ "org_id": 1,
+ "as_of": "2026-11-06",
+ "read": "px1_context",
+ "frozen": "live run 2026-11-06, client L3; scrubbed by evals/extract/live_run_freeze.py",
+ "rows": [
+  {
+   "kind": "setting",
+   "item": "requires_photo",
+   "v": "false",
+   "t": null
+  },
+  {
+   "kind": "ordered",
+   "item": null,
+   "v": "IT0013-S\nIT0051-S\nIT0052-S\nIT0053-S\nIT0003-S\nIT0017-S\nIT0011-S\nIT0008-S\nIT0006-S\nIT0054-S\nIT0002-S\nIT0020-S\nIT0055-S\nIT0056-S\nIT0057-S\nIT0058-S\nIT0059-S\nIT0021-S\nIT0024-S\nIT0012-S\nIT0060-S\nIT0061-S\nIT0014-S\nIT0062-S\nIT0010-S\nIT0019-S\nIT0005-S\nIT0004-S\nIT0063-S\nIT0009-S\nIT0064-S\nIT0065-S\nIT0066-S\nIT0067-S\nIT0050\nIT0046\nIT0048\nIT0049\nIT0018-S\nIT0068-S\nIT0022-S\nIT0069-S\nIT0007-S\nIT0028-S\nIT0032-S\nIT0029-S\nIT0070-S\nIT0040-S\nIT0034-S\nIT0036-S\nIT0071-S\nIT0072-S\nIT0073-S\nIT0033-S\nIT0044-S\nIT0031-S",
+   "t": null
+  },
+  {
+   "kind": "prod",
+   "item": "IT0013",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0013-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0051",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0051-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0052",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0052-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0053",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0053-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0003",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0003-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0017",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0017-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0011",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0011-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0008",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0008-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0006",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0006-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0054",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0054-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0074",
+   "v": "false | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0074-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0015",
+   "v": "false | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0015-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0002",
+   "v": "false | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0002-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0020",
+   "v": "false | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0020-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0023",
+   "v": "false | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0023-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0055",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0055-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0056",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0056-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0057",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0057-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0058",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0058-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0059",
+   "v": "true | [\"CAT9\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0059-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0021",
+   "v": "true | [\"CAT9\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0021-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0001",
+   "v": "true | [\"CAT9\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0001-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0024",
+   "v": "true | [\"CAT9\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0024-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0012",
+   "v": "true | [\"CAT9\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0012-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0060",
+   "v": "true | [\"CAT9\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0060-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0061",
+   "v": "true | [\"CAT9\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0061-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0014",
+   "v": "true | [\"CAT9\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0014-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0062",
+   "v": "true | [\"CAT9\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0062-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0010",
+   "v": "true | [\"CAT9\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0010-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0019",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0019-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0005",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0005-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0004",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0004-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0063",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0063-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0009",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0009-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0064",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0064-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0065",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0065-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0066",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0066-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0067",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0067-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0018",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0018-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0068",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0068-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0022",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0022-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0069",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0069-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0007",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0007-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0075",
+   "v": "false | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0075-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0016",
+   "v": "false | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0016-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0028",
+   "v": "false | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0028-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0032",
+   "v": "false | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0032-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0029",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0029-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0070",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0070-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0040",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0040-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0034",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0034-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0036",
+   "v": "false | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0036-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0076",
+   "v": "false | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0076-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0077",
+   "v": "false | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0077-S",
+   "v": "false | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0050",
+   "v": "true | [\"CAT10\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0046",
+   "v": "true | [\"CAT10\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0071",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0071-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0025",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0025-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0072",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0072-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0073",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0073-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0033",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0033-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0039",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0039-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0035",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0035-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0044",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0044-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0026",
+   "v": "true | [\"CAT6\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0026-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0041",
+   "v": "true | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0041-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0078",
+   "v": "true | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0078-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0079",
+   "v": "true | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0079-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0030",
+   "v": "true | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0030-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0031",
+   "v": "true | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0031-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0080",
+   "v": "true | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0080-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0027",
+   "v": "true | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0027-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0081",
+   "v": "true | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0081-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0082",
+   "v": "true | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0082-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0037",
+   "v": "true | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0037-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0043",
+   "v": "true | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0043-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0045",
+   "v": "true | [\"CAT8\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0045-S",
+   "v": "true | [\"CAT7\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0048",
+   "v": "true | [\"CAT10\"]",
+   "t": "true"
+  },
+  {
+   "kind": "prod",
+   "item": "IT0049",
+   "v": "true | [\"CAT10\"]",
+   "t": "true"
+  }
+ ]
+}

@@ -1,0 +1,88 @@
+"""The live runner on a frozen copy of one client's reads (plan/tasks/LIVE_RUN.md; the copy is
+evals/fixtures/live_run_L3/, scrubbed by evals/extract/live_run_freeze.py from the 2026-11-06 run).
+
+What it pins is what the run produced for that client, so a change to a check or to the runner that moves it shows up
+here. It is fixture evidence about the runner, never real-output validation (READ_FIRST.md, the evidence rule).
+"""
+
+from __future__ import annotations
+
+import contextlib
+import io
+import json
+import re
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import run_live  # noqa: E402
+
+FROZEN = HERE.parent / "evals" / "fixtures" / "live_run_L3"
+EXPECT = {  # key -> (outcome, audience)
+    "RV1": ("available", "support"),
+    "DO-06": ("useful_empty", "run_record"),
+    "BC-DO-11": ("useful_empty", "support"),
+    "BC-DO-08": ("not applicable", "run_record"),
+    "BC-DO-09": ("suppressed_for_capability", "support"),
+    "BC-DO-01-L5": ("useful_empty", "support"),
+    "BC-DO-01-L4": ("useful_empty", "run_record"),
+    "BC-DO-06": ("available", "client"),
+    "BC-DO-05": ("useful_empty", "run_record"),
+}
+
+
+def main() -> int:
+    fails: list[str] = []
+    with tempfile.TemporaryDirectory() as out:
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            run_live.main(["--raw", str(FROZEN), "--out", out, "--org", "1=L3"])
+        printed = buf.getvalue()
+        rec = json.loads((Path(out) / "live-run-L3-2026-11-06.json").read_text(encoding="utf-8"))
+    checks = {c["key"]: c for s in rec["skills"] for c in s["checks"]}
+    if set(checks) != set(EXPECT):
+        fails.append(f"nine checks expected, got {sorted(checks)}")
+    for key, (outcome, audience) in EXPECT.items():
+        c = checks.get(key)
+        if not c:
+            continue
+        if (c["outcome"], c["audience"]) != (outcome, audience):
+            fails.append(f"{key}: {(c['outcome'], c['audience'])} != {(outcome, audience)}")
+        if not c["record_line"].strip():  # every check has a line, clean or not (plan/LOCKED.md item 1)
+            fails.append(f"{key}: empty run-record line")
+        if c["audience"] == "run_record" and (c["note"] or c["card"]):
+            fails.append(f"{key}: a run-record-only result wrote a note or card")
+        if c["card"] and c["audience"] != "client":
+            fails.append(f"{key}: a card on a non-client result")
+    if rec["checks_run"] != "7 of 9 checks ran":
+        fails.append(f"checks_run: {rec['checks_run']}")
+    # The output the tests say should show (plan/tasks/LIVE_RUN.md, question 3): failed tries named, and no recipient.
+    note = checks["BC-DO-01-L5"]["note"]
+    for want in ("10 of the 32 orders failed on a try to NetSuite", "Error-email recipients set as of November 6, 2026: 0"):
+        if want not in note:
+            fails.append(f"BC-DO-01-L5 note lacks: {want!r}")
+    if "not applicable: no inventory load in the 30-day window" not in checks["BC-DO-08"]["record_line"]:
+        fails.append("BC-DO-08: the not-applicable line doesn't say which fact makes it so")
+    if "6 orders" not in checks["BC-DO-06"]["card"]:
+        fails.append("BC-DO-06: the card doesn't count the 6 orders")
+    # It prints live codes only: no org id, no F-code.
+    if re.search(r"\b(F\d+|302)\b", printed) or "L3" not in printed:
+        fails.append(f"printed more than live codes: {printed[:200]!r}")
+    # A missing read is NOT CHECKED with the reason, never a pass.
+    with tempfile.TemporaryDirectory() as empty:
+        r = run_live.Reads(Path(empty), 1)
+        r.code = "L9"
+        miss = run_live.run_check("BC-DO-06", r)
+    if miss["outcome"] != "NOT CHECKED" or "not run" not in miss["record_line"]:
+        fails.append(f"missing read: {miss['outcome']} {miss['record_line']!r}")
+    for f in fails:
+        print("LIVE RUN TEST FAIL:", f)
+    print(f"LIVE RUN TEST: {'PASS' if not fails else 'FAIL'} (9 checks on the frozen L3 reads; {len(fails)} failures)")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
