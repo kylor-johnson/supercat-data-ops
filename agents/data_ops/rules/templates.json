@@ -190,7 +190,9 @@
     "note_failed_again": "{tr.number} ({tr.date}, {tr.total}) failed {tr.times} times and is still not in the ERP; the log's messages, in order: {tr.msgs}.",
     "note_email_tries": "Error email: the NetSuite exporter emails the error recipients each time a try fails ({code.netsuite}; on master since {code.netsuite_since}, {code.netsuite_first}, re-added after a one-day revert; every failed try here falls after it); whether that code is what ran for each of these tries (deploy dates) and who was set then: NOT CHECKED (the setting keeps no history).",
     "note_recipients_now": "Error-email recipients set as of {note.recipients_on}: {note.recipients}; so today a failed try emails nobody set on the account. Who was set when these tries failed: NOT CHECKED (the setting keeps no history).",
-    "note_recipients_some": "Error-email recipients set as of {note.recipients_on}: {note.recipients}."
+    "note_recipients_some": "Error-email recipients set as of {note.recipients_on}: {note.recipients}.",
+    "head_kept": "A finding whose card failed the claim check: the support note names the sentence dropped",
+    "happened_kept": "The card isn't shown; what the check found stays below and in the support note."
   },
   "BC-DO-09": {
     "contract_version": "0.1",
@@ -442,6 +444,8 @@
     "s_all_whole_unread": "None of them changed the customer list.",
     "share_part": ", {share_words} of those sent",
     "note_now_inferred": "{now} customers at this as-of (Inferred from the import code, not read).",
-    "note_not_checked_reader": "Not checked: customers on lines skipped with a warning for bad quoting; a full replace deletes them too."
+    "note_not_checked_reader": "Not checked: customers on lines skipped with a warning for bad quoting; a full replace deletes them too.",
+    "head_kept": "A finding whose card failed the claim check: the support note names the sentence dropped",
+    "happened_kept": "The card isn't shown; what the check found stays below and in the support note."
   }
 }

@@ -95,6 +95,11 @@ class Outcome:
     def failed(self) -> bool:
         return bool(self.required_dropped)
 
+    def kept_card(self, card: "Card") -> "Card":
+        """Hardening rule 2: the card as written after a drop, its kept parts only. A dropped sentence goes; the
+        finding stays (the check writes it for support, and common.finish names the sentence and the rule)."""
+        return Card(card.check, card.audience, card.as_of, list(self.kept), card.typed, ())
+
     def record(self) -> dict:
         return {"parts": len(self.kept) + len(self.dropped), "kept": len(self.kept), "dropped": self.dropped,
                 "required_dropped": self.required_dropped, "failed": self.failed, "not_checked": self.not_checked,

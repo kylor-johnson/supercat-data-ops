@@ -512,6 +512,18 @@ def cover_line(cov: dict) -> str:
             f"{unit}, so what came before {first} is NOT CHECKED.")
 
 
+def dropped_lines(result: "Result") -> list[str]:
+    """Hardening rule 2: each sentence the claim check dropped, with the rule that dropped it. The finding stays; only
+    the sentence goes, and support sees which and why."""
+    out = []
+    for name, rec in (result.claims or {}).items():
+        for d in rec.get("dropped") or []:
+            where = "client card" if name == "card" and result.audience == "client" else name
+            said_ = re.sub(r"\s+", " ", str(d["claim"])).strip()  # one line: the run record splits on newlines
+            out.append(f"Dropped from the {where} by the claim check ({d['rule']}: {d['detail']}): \"{said_}\"")
+    return out
+
+
 def add_extra(out: dict, lines: list[str]) -> dict:
     """Lines every output that carries them must show (a capped read's dates, a dropped sentence): on the run-record
     line, and in the support note whenever the run writes one (never on a client card)."""
@@ -539,7 +551,7 @@ def finish(result: "Result", key: str) -> "Result":
                          evaluated=result.evaluated, in_scope=result.in_scope)
     lines = lines_for(key, result.conditions) if CHARTER_OUTPUTS else []
     add_not_checked(out, lines)
-    add_extra(out, [cover_line(result.cover) if result.cover else "", *result.record_extra])
+    add_extra(out, [cover_line(result.cover) if result.cover else "", *result.record_extra, *dropped_lines(result)])
     if not CHARTER_OUTPUTS:  # item 2 of the fix: the line only; item 3 turns the outputs on with the golden set
         result.record_line = out["record_line"]
         return result
