@@ -19,9 +19,13 @@ Branch / merge: do/harden, not merged
    - Rule 2: a dropped required part no longer fails the run (A1, CR1): the card isn't shown, the finding is written
      for support with its counts and N of M, and common.finish() names each dropped sentence and the rule that
      dropped it (claim_check.Outcome.kept_card). The order check's run-record line and note carry every class of
-     order not in the ERP, each with count and dollars, and N of the M reached (review round 1). The claim check no
+     order not in the ERP, each with count and dollars, and N of the M reached (review round 1); the listed orders are
+     checked against submitted minus exported and any gap is named, dollars NOT CHECKED (review round 2). A missing
+     customer number is matched by the exporter's own words only, not any "customer number" (round 2). The claim check no
      longer judges the log's own words as our claims: each quoted span on its own, and log text with quotes of its
-     own is blanked by the fact it cites (claim_check.unquoted); our words between two quoted spans are still judged.
+     own is blanked by the fact it cites, only inside its quotes; an unpaired quote blanks nothing (claim_check.unquoted,
+     rounds 1 and 2); our words between two quoted spans are still judged. A typed check that doesn't enforce the
+     every/only/none rule keeps those sentences and its run record lists them (round 2).
    - Rule 3: common.code_version(): every run record carries the commit and "tree changed" beside the release id; an
      untracked .py counts as a change (review round 1).
    - Mistakes: 2, "took none of" cites the 0 from the order-type read (fx type_counts); 3, no "Everything else is
@@ -44,8 +48,8 @@ Branch / merge: do/harden, not merged
      failed; 57 claim cases; charter lint 0 hits; read guard PASS (21 reads); foundation, live run, outputs, path gate
      PASS.
    - Suites after: rule output 85/85 (same 7 soft, same baseline); golden set 247/247 plain and --strict; claim check
-     167 outputs, 1,650 parts, 0 dropped, 0 cards failed; 63 claim cases; charter lint 0 hits; read guard PASS;
-     foundation (63 claim cases), live run, harden (3 tests), outputs, path gate PASS.
+     167 outputs, 1,640 parts, 0 dropped, 0 cards failed; 66 claim cases; charter lint 0 hits; read guard PASS;
+     foundation (66 claim cases), live run, harden (4 tests), outputs, path gate PASS.
    - Lines that turned ok and went back to gate: none (the 27 soft misses are unchanged).
    - Wrong answers that still trip: all 134 earlier ones, plus the 11 new ones (each is what the code before the
      hardening wrote on the same fixture). Checked by hand: HD-M3-orders-else-fine trips only on "Everything else is
@@ -78,10 +82,12 @@ Branch / merge: do/harden, not merged
      existing assertion pins one ('C02: 0 of 230'), and a collection with no stock is worth a line.
    - Mistake 7 names a feed only until the client context record gives each feed's rhythm (step 3); it says nothing
      about why a feed stopped.
-   - Rule 2 on L2 showed the live run's NOT CHECKED order check hid 10 orders not in the ERP ($113,205.23): 1 for a
-     customer number ($31,219.00, a card design), 8 on other ERP errors ($65,045.23) and 1 Quote left out by type
-     ($16,941.00); 107 of the 117 reached. L1: 23 not in the ERP ($119,795.69), 22 of them waiting with no failure
-     recorded ($110,995.69).
+   - Rule 2 on L2 showed the live run's NOT CHECKED order check hid 10 orders not in the ERP ($113,205.23): 9 on
+     errors from the ERP or SuperCat's own checks ($96,264.23) and 1 Quote left out by type ($16,941.00); 107 of the
+     117 reached. None is a missing customer number (the $31,219.00 order's ERP message is a ship-to complaint), so
+     L2's order finding is support-only: no card. L1: 24 not in the ERP: 23 listed ($119,795.69; 1 for a customer
+     number, $8,800.00, a card design; 22 waiting with no failure recorded, $110,995.69) and 1 the waiting read
+     doesn't list, dollars NOT CHECKED; 881 of the 905 reached.
    - MS-B1 and L3's "10 of the 32 orders failed" line are untouched (step 3, class J).
 
 6. State after this increment
