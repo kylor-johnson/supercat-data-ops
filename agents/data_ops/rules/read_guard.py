@@ -37,6 +37,11 @@ import sys
 from datetime import datetime, timezone
 
 VERSION = "0.2"
+# The one approved shape for looking up an org's id by its shortname (review of the live run, round 1). The guard
+# refuses it today (rule 4: no name lookups; it ran once, outside the guard, on Kylor's yes). Written down so that if
+# a lookup is ever allowed it is this text: the column is `shortname` (not `short_name`), and LIMIT 2, so a duplicate
+# shortname shows as two rows instead of hiding behind the first. rules/test_harden.py pins it.
+ORG_ID_LOOKUP_SQL = "SELECT id, shortname FROM organizations WHERE shortname = :shortname LIMIT 2"
 MAX_LIMIT = 50_000  # the largest LIMIT in the repo is 40,000 (PX1's file list)
 
 # Every table our reads use, and its org column. None: no org column; reached only by its PATHS entry.

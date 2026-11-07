@@ -59,7 +59,47 @@ def test_code_version() -> None:
         common._CODE.clear()
 
 
-TESTS = [test_code_version]
+def test_lookup_shape() -> None:
+    """Review item: the approved org-id lookup names `shortname` and LIMIT 2; the guard still refuses it today."""
+    import re
+
+    import read_guard
+
+    q = read_guard.ORG_ID_LOOKUP_SQL
+    expect(re.search(r"\bshortname\b", q) is not None and "short_name" not in q, f"lookup column: {q}")
+    expect(re.search(r"\bLIMIT 2\s*$", q) is not None, f"lookup must be LIMIT 2 so a duplicate shows: {q}")
+    try:
+        read_guard.check(q.replace(":shortname", "'x'"), 1)
+        expect(False, "opposite: the guard ran a name lookup")
+    except read_guard.ReadRefused:
+        pass
+
+
+def test_tie_order() -> None:
+    """Review item: RV1 sorts tied file types by name, the same on every run, whatever the hash seed."""
+    code = ("import sys; sys.path.insert(0, %r); import rv1_accepted_with_issues as r, common as c; "
+            "fx = {'header': {'org': 'X', 'as_of': '2026-11-06', 'window_days': 30}, 'ledger': ["
+            "{'event_id': 1, 'loaded_at': '2026-11-01 01:00:00', 'feed': 'Taxonomies', 'fatal': 0, 'refused_lines': 0,"
+            " 'warnings': 6, 'block_chars': 1, 'issues': [{'severity': 'warning', 'pattern': 'Line N: tax', 'rows': 6,"
+            " 'named': None, 'skips_line': False}]},"
+            "{'event_id': 1, 'loaded_at': '2026-11-01 01:00:00', 'feed': 'Product Stories', 'fatal': 0,"
+            " 'refused_lines': 0, 'warnings': 6, 'block_chars': 1, 'issues': [{'severity': 'warning',"
+            " 'pattern': 'Line N: story', 'rows': 6, 'named': None, 'skips_line': False}]},"
+            "{'event_id': 2, 'loaded_at': '2026-11-02 01:00:00', 'feed': 'Products', 'fatal': 0, 'refused_lines': 9,"
+            " 'warnings': 0, 'block_chars': 1, 'issues': [{'severity': 'error', 'pattern': 'Line N: bad', 'rows': 9,"
+            " 'named': None, 'skips_line': False}]}]}; "
+            "print(c.finish(r.evaluate(fx), 'RV1').answer)") % str(HERE)
+    outs = set()
+    for seed in ("0", "1", "2", "3", "4", "5"):
+        env = {"PYTHONHASHSEED": seed, "PATH": "/usr/bin:/bin"}
+        outs.add(subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, env=env).stdout)
+    expect(len(outs) == 1, f"tied file types change order across hash seeds: {len(outs)} different outputs")
+    out = next(iter(outs))
+    a, b, c = out.find("Products:"), out.find("Product Stories:"), out.find("Taxonomies:")
+    expect(-1 < a < b < c, f"order: Products (9) first, then the tie by name (Product Stories, Taxonomies): {out[:400]}")
+
+
+TESTS = [test_code_version, test_lookup_shape, test_tie_order]
 
 
 def main() -> int:

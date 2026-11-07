@@ -286,7 +286,8 @@ def _evaluate(fx: dict, led, days: int) -> Result:
         return _finish(res, typed, [("sentence", [s.claim()])], note)
 
     parts = []
-    by_type = sorted({i["file_type"] for i in items}, key=lambda ft: -sum(i["rows"] for i in items if i["file_type"] == ft))
+    # review item from the live run (round 1): tied types sort by name, so a rerun prints the same order every time
+    by_type = sorted({i["file_type"] for i in items}, key=lambda ft: (-sum(i["rows"] for i in items if i["file_type"] == ft), ft))
     for ft in by_type:
         mine = sorted((i for i in items if i["file_type"] == ft), key=lambda i: (-i["files"], -i["rows"]))
         for i in mine:  # counted per load (items each load names), so its line total stays out of the answer
