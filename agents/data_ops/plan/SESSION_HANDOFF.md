@@ -3,7 +3,7 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-06, the hardening at Stop 2 after review round 3's fixes, branch `do/harden`, not merged)
+## Current state (2026-11-06, the hardening at Stop 2 after review round 4's fixes, branch `do/harden`, not merged)
 
 **Hardening from the first live run (main track step 2), built.** Three shared rules: a capped read names the dates it
 covered (`load_ledger.coverage`, `common.cover_line`; FS1 and the pictures check say NOT CHECKED on a capped read); a
@@ -12,7 +12,8 @@ sentence and its rule; the order check's line and note account for every order n
 count and dollars and any gap between the reads named; the log's own quoted words are not judged as our claims, one
 quoted span at a time, and an unpaired quote blanks nothing; kept every/only/none sentences are listed on the run
 record; a run-record line is never cut inside a quoted log message, and several messages are counted, not called
-"that message"); every run record names its commit
+"that message": each single message counts once per order, and a tie at the top is said); every run record names
+its commit
 and whether the tree had changed, untracked .py included (`common.code_version`). The eight mistakes are fixed, each a golden case with its
 opposite (golden set v0.32, 28 new HD-* cases, `evals/extract/harden_build.py`; no existing expectation changed).
 Review items: RV1's tie sort is stable; the org-id lookup's shape is `read_guard.ORG_ID_LOOKUP_SQL` (shortname, LIMIT 2).
@@ -22,13 +23,18 @@ run record before and after, from the saved reads; no new reads).
 **Suites:** rule output 85/85 (27 soft misses, unchanged); golden set 247/247 plain and --strict; claim check 0
 dropped; 66 claim cases; charter lint 0 hits; read guard, foundation, live run, harden, outputs, path gate PASS.
 
+**Deferred, written down (review rounds 3 and 4):** two quote escapes remain in the claim check: two stray quotes
+that pair up hide our words between them, and a claim written entirely inside quotes passes. Neither occurred on real
+output (867 typed claims in the four live runs). The proper fix is to mark the log's words where each note is built
+instead of guessing from quote marks; it waits for its own item.
+
 **Open for Kylor (raised at Stop 2):** BC-DO-01-L5-mixed's hand answer still says "Everything else is fine" while one
 order waits; the rule no longer writes it. Rewording the hand answer is outside LOCKED item 9's classes.
 
 Three existing order cases' rule output (F44, F48, MS-S4b) gains the "Not in your ERP" line; their hand answers are
 left as they are.
 
-**Next:** review round 4; then step 3, the client context record (`plan/tasks/CONTEXT_RECORD.md`).
+**Next:** review round 5; then step 3, the client context record (`plan/tasks/CONTEXT_RECORD.md`).
 
 ## Earlier state (2026-11-06, the live run at Stop 2, branch `do/live-run`, not merged)
 

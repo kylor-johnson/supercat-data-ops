@@ -1,0 +1,193 @@
+{
+ "header": {
+  "org": "L2",
+  "as_of": "2026-11-06",
+  "window": "orders.created_at in [2026-05-10, 2026-11-06]"
+ },
+ "org": {
+  "code": "X1",
+  "push": true,
+  "skip_nonconfirmed": false,
+  "error_recipients": 1
+ },
+ "window": {
+  "from": "2026-05-10",
+  "to": "2026-11-06",
+  "days": 180
+ },
+ "read_status": "ok",
+ "orders": {
+  "submitted": 117,
+  "exported": 107
+ },
+ "types_taken": [
+  "Confirmed",
+  "Confirmed Container"
+ ],
+ "type_counts": [
+  {
+   "type": "Confirmed",
+   "submitted": 106,
+   "exported": 98
+  },
+  {
+   "type": "Confirmed Container",
+   "submitted": 10,
+   "exported": 9
+  },
+  {
+   "type": "Quote",
+   "submitted": 1,
+   "exported": 0
+  }
+ ],
+ "stuck": [
+  {
+   "number": "100001-062526-13",
+   "type": "Confirmed Container",
+   "total": 28392.0,
+   "created": "2026-06-25",
+   "num_failures": 1,
+   "error_text": "400 Bad Request\n{\"Message\":\"The system couldn't capture the order.  Please try again later. Status: 400 Bad RequestResponse body result message: {\\\"Message\\\":\\\"Error: Following Hard Error(s) Found - No Order Created|-Invalid Promo Code|\\\"}\"}",
+   "customer": "Customer Basalt",
+   "rep_name": "Rep Basalt",
+   "has_customer_number": true
+  },
+  {
+   "number": "100001-072626-4",
+   "type": "Confirmed",
+   "total": 6985.0,
+   "created": "2026-07-26",
+   "num_failures": 1,
+   "error_text": "400 Bad Request\n{\"Message\":\"The system couldn't capture the order.  Please try again later. Status: 400 Bad RequestResponse body result message: {\\\"Message\\\":\\\"Error: Following Hard Error(s) Found - No Order Created|Header Create Failed - Customer On Credit Hold (N)|\\\"}\"}",
+   "customer": "Customer Dune",
+   "rep_name": "Rep Cobalt",
+   "has_customer_number": true
+  },
+  {
+   "number": "100001-072926-4",
+   "type": "Confirmed",
+   "total": 13220.0,
+   "created": "2026-07-29",
+   "num_failures": 2,
+   "error_text": "400 Bad Request\n{\"Message\":\"The system couldn't capture the order.  Please try again later. Status: 400 Bad RequestResponse body result message: {\\\"Message\\\":\\\"Error: Following Hard Error(s) Found - No Order Created|-Invalid Promo Code|\\\"}\"} | 400 Bad Request\n{\"Message\":\"The system couldn't capture the order.  Please try again later. Status: 400 Bad RequestResponse body result message: {\\\"Message\\\":\\\"Error: Following Hard Error(s) Found - No Order Created|Header Create Failed - Customer PO# Already Exists (N)|\\\"}\"}",
+   "customer": "Customer Ember",
+   "rep_name": "Rep Dune",
+   "has_customer_number": true
+  },
+  {
+   "number": "100001-073126-2",
+   "type": "Confirmed",
+   "total": 8374.1,
+   "created": "2026-08-01",
+   "num_failures": 2,
+   "error_text": "Warehouse custom field is required | 400 Bad Request\n{\"Message\":\"The system couldn't capture the order.  Please try again later. Status: 400 Bad RequestResponse body result message: {\\\"Message\\\":\\\"Error: Following Hard Error(s) Found - No Order Created|Header Create Failed - Customer PO# Already Exists (N)|\\\"}\"}",
+   "customer": "Customer Fern",
+   "rep_name": "Rep Ember",
+   "has_customer_number": true
+  },
+  {
+   "number": "100001-080326-3",
+   "type": "Confirmed",
+   "total": 7023.0,
+   "created": "2026-08-04",
+   "num_failures": 2,
+   "error_text": "Warehouse custom field is required | 400 Bad Request\n{\"Message\":\"The system couldn't capture the order.  Please try again later. Status: 400 Bad RequestResponse body result message: {\\\"Message\\\":\\\"Error: Following Hard Error(s) Found - No Order Created|Header Create Failed - Customer PO# Already Exists (N)|\\\"}\"}",
+   "customer": "Customer Granite",
+   "rep_name": "Rep Ember",
+   "has_customer_number": true
+  },
+  {
+   "number": "100001-080726-1",
+   "type": "Quote",
+   "total": 16941.0,
+   "created": "2026-08-07",
+   "num_failures": 1,
+   "error_text": "400 Bad Request\n{\"Message\":\"Customer number: C0002. No records found for the specified ShipTo = 1.\"}",
+   "customer": "Customer Harbor",
+   "rep_name": "Rep Fern",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-080726-2",
+   "type": "Confirmed",
+   "total": 31219.0,
+   "created": "2026-08-07",
+   "num_failures": 1,
+   "error_text": "400 Bad Request\n{\"Message\":\"Customer number: C0002. No records found for the specified ShipTo = 1.\"}",
+   "customer": "Customer Harbor",
+   "rep_name": "Rep Fern",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101926-56",
+   "type": "Confirmed",
+   "total": 495.0,
+   "created": "2026-10-19",
+   "num_failures": 1,
+   "error_text": "Warehouse custom field is required",
+   "customer": "Customer Indigo",
+   "rep_name": "Rep Granite",
+   "has_customer_number": true
+  }
+ ],
+ "waiting_no_failure": [],
+ "failed_then_exported": [
+  {
+   "number": "100001-051226-8",
+   "type": "Confirmed",
+   "total": 3143.0,
+   "created": "2026-05-12",
+   "num_failures": 1,
+   "error_text": "400 Bad Request\n{\"Message\":\"The system couldn't capture the order.  Please try again later. Status: 400 Bad RequestResponse body result message: {\\\"Message\\\":\\\"Error: Following Hard Error(s) Found - No Order Created|-Invalid Promo Code|\\\"}\"}",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-051426-9",
+   "type": "Confirmed",
+   "total": 5312.34,
+   "created": "2026-05-14",
+   "num_failures": 1,
+   "error_text": "400 Bad Request\n{\"Message\":\"The system couldn't capture the order.  Please try again later. Status: 400 Bad RequestResponse body result message: {\\\"Message\\\":\\\"Error: Following Hard Error(s) Found - No Order Created|-Invalid Promo Code|\\\"}\"}",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-061626-15",
+   "type": "Confirmed",
+   "total": 659.0,
+   "created": "2026-06-17",
+   "num_failures": 1,
+   "error_text": "400 Bad Request\n{\"Message\":\"The system couldn't capture the order.  Please try again later. Status: 400 Bad RequestResponse body result message: {\\\"Message\\\":\\\"Error: Following Hard Error(s) Found - No Order Created|Header Create Failed - Customer PO# Already Exists (N)|\\\"}\"}",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-073126-1",
+   "type": "Confirmed",
+   "total": 24267.0,
+   "created": "2026-07-31",
+   "num_failures": 2,
+   "error_text": "Warehouse custom field is required | Warehouse custom field is required",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-080526-4",
+   "type": "Confirmed",
+   "total": 6244.92,
+   "created": "2026-08-05",
+   "num_failures": 1,
+   "error_text": "Warehouse custom field is required",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  }
+ ],
+ "frozen": "live run 2026-11-06, client L2, check BC-DO-01-L5; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; custom export type replaced by an X-code; derived from HD-L2-A1.json: the two orders whose only message is the PO# 400 removed, so two messages tie at the top (derived; the opposite for the tie wording, review round 4)"
+}

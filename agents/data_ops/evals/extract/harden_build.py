@@ -40,11 +40,20 @@ FROZEN = {
     "HD-L2-CR1": (287, "L2", "BC-DO-11"), "HD-L4-OW1": (273, "L4", "BC-DO-08"),
     "HD-L2-PX1": (287, "L2", "BC-DO-05"), "HD-L3-PX1": (302, "L3", "BC-DO-05"),
 }
+def _tie(fx: dict) -> dict:
+    """L2's order reads with the two orders whose only message is the 'PO# Already Exists' 400 removed: that message
+    and 'Warehouse custom field is required' then tie at 3 orders each (the opposite for the tie wording)."""
+    fx["stuck"] = [r for r in fx["stuck"] if not ("Already Exists" in r.get("error_text", "") and " | " not in r["error_text"])]
+    return fx
+
+
 DERIVED = {
     "HD-L2-A1-no-type-counts": ("HD-L2-A1", "type_counts",
                                 "the order-type read's per-type counts removed, as the live run's input had them"),
     "HD-L1-A1-none-waiting": ("HD-L1-A1", "waiting_no_failure",
                               "the orders waiting with no failure removed (derived; the opposite of mistake 3)"),
+    "HD-L2-A1-tie": ("HD-L2-A1", _tie, "the two orders whose only message is the PO# 400 removed, so two messages "
+                                       "tie at the top (derived; the opposite for the tie wording, review round 4)"),
 }
 
 
@@ -58,9 +67,12 @@ def write_fixtures() -> None:
         print(f"froze {name} ({key}, {code}): {len(json.dumps(fx)):,} bytes")
     for name, (base, drop, why) in DERIVED.items():
         fx = json.loads((FIX / f"{base}.json").read_text(encoding="utf-8"))
-        fx[drop] = [] if drop == "waiting_no_failure" else None
-        if fx[drop] is None:
-            del fx[drop]
+        if callable(drop):
+            fx = drop(fx)
+        else:
+            fx[drop] = [] if drop == "waiting_no_failure" else None
+            if fx[drop] is None:
+                del fx[drop]
         fx["frozen"] = f"{fx['frozen']}; derived from {base}.json: {why}"
         (FIX / f"{name}.json").write_text(json.dumps(fx, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
         print(f"derived {name} from {base}")
@@ -144,8 +156,9 @@ CASES = [
                               "Dropped from the card by the claim check (quantifier_covers_set"],
        "every class not in the ERP with its count and dollars, the N of M, and the dropped sentence (review round 1)"),
       (N, "run_record_line", ["doesn't list"], "the counts close (117 - 107 = 10): no gap is named (review round 2)"),
-      (C, "run_record_line", ["couldn't be sent to the ERP, with 7 different messages; the most common, on 2 orders, is"],
-       "the headline is whole on the line (review round 3)"),
+      (C, "run_record_line", ["couldn't be sent to the ERP, with 5 different messages; the most common, returned for 5 of "
+                              "them, is", "Customer PO# Already Exists"],
+       "single messages counted, not try histories (review round 4); the headline whole on the line (round 3)"),
       (N, "run_record_line", ['"400 Bad Request What we checked', "with that message"],
        "never cut inside a quoted message; never 'that message' for orders with different ones (review round 3)"),
       (C, "internal_note", ["Not in your ERP: 10 orders ($113,205.23)", "9 failed on other errors, from your ERP or from "
@@ -160,12 +173,16 @@ CASES = [
      "found for the specified ShipTo = 1.') names a number and complains about the ship-to, so it is not a missing "
      "customer number; L2 has no client-card class left and the finding is support-only.",
      [(C, "audience", ["support"], "no class the client can act on: support only"),
-      (C, "answer", ["9 orders ($96,264.23) couldn't be sent to the ERP, with 7 different messages; the most common, on 2 "
-                     "orders, is", "Each order's own message is in the support note", "took none of in that time"],
-       "the finding, true of all nine, and the cited none (review round 3)"),
+      (C, "answer", ["9 orders ($96,264.23) couldn't be sent to the ERP, with 5 different messages; the most common, "
+                     "returned for 5 of them, is", "Customer PO# Already Exists",
+                     "Each order's full messages are in the support note", "took none of in that time"],
+       "the finding, counted by single message (review round 4), and the cited none"),
+      (C, "internal_note", ["Please try again later. Status: 400 Bad RequestResponse body result message",
+                            "Customer PO# Already Exists (N)", "Invalid Promo Code"],
+       "each order's full reason is in the note, not cut at 60 characters (review round 4)"),
       (N, "answer", ["with that message", "other messages\"", "\n{"],
        "no 'that message' for nine orders with seven messages, no stray quote, no line break inside a quote (round 3)"),
-      (C, "run_record_line", ["couldn't be sent to the ERP, with 7 different messages"], "whole on the line (round 3)"),
+      (C, "run_record_line", ["couldn't be sent to the ERP, with 5 different messages"], "whole on the line (round 3)"),
       (N, "run_record_line", ['"400 Bad Request What we checked'], "never cut inside a quoted message (round 3)"),
       (N, "answer", ["Everything else is fine", "can't go to your ERP until its customer has a customer number"],
        "a ship-to complaint is not a missing customer number (review round 2)"),
@@ -176,6 +193,13 @@ CASES = [
       (C, "internal_note", ["Not in your ERP: 10 orders ($113,205.23)"], "and in the note"),
       (N, "run_record_line", ["Dropped from", "NOT CHECKED: the check ran"], "nothing dropped")],
      ("HD-M2-orders-not-checked", "Wrong (the live run): the card thrown out by the wording rule.")),
+    ("HD-M2-orders-tied-messages", "HD-L2-A1-tie", "BC-DO-01-L5",
+     "Review round 4, opposite of the 'most common' wording: L2's order reads without the two orders whose only "
+     "message is the PO# 400 (derived), so that message and 'Warehouse custom field is required' tie at 3 orders; the "
+     "headline says they tie and names neither as the most common.",
+     [(C, "answer", ["with 5 different messages; 2 of them tie as the most common, each returned for 3 of the orders"],
+       "a tie at the top is said plainly"),
+      (N, "answer", ["the most common, returned for"], "no single 'most common' on a tie")], None),
     ("HD-M3-orders-waiting", "HD-L1-A1", "BC-DO-01-L5",
      "Mistake 3: L1 has 1 order waiting for a customer number ('Customer number is required': the opposite of L2's "
      "ship-to message) and 22 ($110,995.69) waiting since June with no failure recorded; the card keeps its count and "
