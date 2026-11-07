@@ -126,8 +126,8 @@ sources:
   git_blob_sha: 7124629b8de5e8e6f8d178be0eed807b20de681b
   sha256: 12332dafdeb41f603b56f8606c2cfb01ca1ed3e8cd4f964c6884ccd9ce284462
 - path: agents/data_ops/evals/rules_run/golden_set.rules.json
-  git_blob_sha: 10d1fe592ea97e3c90665449b3edf7ba81667c59
-  sha256: 98702e8342188ad604782a5de755c2b63f3f39486d0729e5fbb51debee683783
+  git_blob_sha: c114da237cf31ee0ab37817b03f7199b28d62b19
+  sha256: f38a0e6f89d5aae26049ae626b611b23fa83820efc6d2542ae8d7e83c5f8fc1b
 - path: agents/data_ops/evals/RESULT_v0.26.md
   git_blob_sha: 656f3cca7293f7e5c982044593d6bd82e04c4999
   sha256: 4c2c34f9ee55d9e87169cba5a7e6df0488842a7529f6bb60d69017571d0f4240
@@ -940,8 +940,8 @@ controls:
       git_blob_sha: 7124629b8de5e8e6f8d178be0eed807b20de681b
       sha256: 12332dafdeb41f603b56f8606c2cfb01ca1ed3e8cd4f964c6884ccd9ce284462
     - path: agents/data_ops/evals/rules_run/golden_set.rules.json
-      git_blob_sha: 10d1fe592ea97e3c90665449b3edf7ba81667c59
-      sha256: 98702e8342188ad604782a5de755c2b63f3f39486d0729e5fbb51debee683783
+      git_blob_sha: c114da237cf31ee0ab37817b03f7199b28d62b19
+      sha256: f38a0e6f89d5aae26049ae626b611b23fa83820efc6d2542ae8d7e83c5f8fc1b
     - path: agents/data_ops/evals/RESULT_v0.26.md
       git_blob_sha: 656f3cca7293f7e5c982044593d6bd82e04c4999
       sha256: 4c2c34f9ee55d9e87169cba5a7e6df0488842a7529f6bb60d69017571d0f4240
