@@ -271,8 +271,11 @@ def code_version(repo: Path | None = None) -> dict:
                                  check=True).stdout.strip()
             sha = subprocess.run(["git", "-C", top, "rev-parse", "HEAD"], capture_output=True, text=True,
                                  check=True).stdout.strip()
-            dirty = subprocess.run(["git", "-C", top, "status", "--porcelain", "--untracked-files=no"],
-                                   capture_output=True, text=True, check=True).stdout.strip()
+            status = subprocess.run(["git", "-C", top, "status", "--porcelain", "--untracked-files=all"],
+                                    capture_output=True, text=True, check=True).stdout.splitlines()
+            # a tracked file changed, or an untracked .py (code a run could import) anywhere in the tree (review
+            # round 1: an untracked module next to the rules ran unrecorded)
+            dirty = [x for x in status if not x.startswith("??") or x.rstrip().endswith(".py")]
             _CODE[key] = {"commit": sha, "tree_changed": bool(dirty)}
         except (OSError, subprocess.CalledProcessError):
             _CODE[key] = {"commit": "unknown", "tree_changed": None}

@@ -49,6 +49,15 @@ def test_code_version() -> None:
         clean = common.code_version(repo)
         expect(clean["tree_changed"] is False, f"rule 3: a clean tree reads as changed: {clean}")
         common._CODE.clear()
+        (repo / "notes.txt").write_text("an untracked note\n")
+        expect(common.code_version(repo)["tree_changed"] is False, "rule 3: an untracked non-code file marked the tree")
+        common._CODE.clear()
+        (repo / "agents" / "data_ops" / "rules").mkdir(parents=True)
+        (repo / "agents" / "data_ops" / "rules" / "extra.py").write_text("X = 1\n")
+        expect(common.code_version(repo)["tree_changed"] is True,
+               "rule 3 (review round 1): an untracked .py under the agent reads as an unchanged tree")
+        common._CODE.clear()
+        (repo / "agents" / "data_ops" / "rules" / "extra.py").unlink()
         (repo / "a.txt").write_text("two\n")
         changed = common.code_version(repo)
         expect(changed["tree_changed"] is True and changed["commit"] == clean["commit"],
