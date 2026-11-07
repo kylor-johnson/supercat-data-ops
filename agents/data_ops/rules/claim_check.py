@@ -297,6 +297,7 @@ LABEL = r"(?:numbers?|codes?|names?|levels?|types?|counts?)"  # "no customer num
 ZERO = re.compile(rf"\b(none|never)\b|\b(no)\s+(?:[a-z]+\s+)?(?=(?:{COUNTED})\b(?!\s+{LABEL}\b))", re.I)
 FREQUENCY = re.compile(r"\bevery\s+(?:\d[\d,]*|few)\s+(?:minutes?|hours?|days?|weekdays?|weeks?|months?|years?)\b",
                        re.I)  # a schedule ("every 2 hours"); "every day this month" stays a claim over days
+QUOTED = re.compile(r'"[\s\S]*"')  # first to last double quote: quoted log text ("No Order Created") is the log's
 STATES_A_LIMIT = re.compile(r"(?i:not checked)|\bcan(?:'|no)t see\b|isn't in this check|aren't in this check|^Serves:")
 WHOLE_SET = ("import_log", "live_table", "audit_log")
 INSTRUCTION_PARTS = ("self_serve", "steps", "ask", "we_do", "question")  # what to do, not a claim about a set
@@ -309,6 +310,7 @@ def quantifiers_in(text: str) -> list[tuple[str, str]]:
     if STATES_A_LIMIT.search(text):
         return []
     body = FREQUENCY.sub(" ", re.sub(r"^\[[^\]]*\]\s*", "", text.strip()))
+    body = QUOTED.sub(" ", body)  # hardening, mistake 2: a log's own words in quotes are not our claim about a set
     out = []
     for m in list(UNIVERSAL.finditer(body)) + list(ZERO.finditer(body)):
         if m.group(0).lower() == "only" and (re.search(r"\b(?:the|an?|its|their|your)\s+$", body[:m.start()], re.I)

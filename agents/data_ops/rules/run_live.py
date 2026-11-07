@@ -189,6 +189,8 @@ def fx_a1(r: Reads) -> tuple[dict, list[str]]:
           "window": {"from": WINDOWS["BC-DO-01-L5"][0], "to": AS_OF, "days": a1.LOOKBACK_DAYS}, "read_status": "ok",
           "orders": {"submitted": submitted, "exported": exported},
           "types_taken": sorted(t["order_type"] for t in types if int(t["exported"] or 0) and t["order_type"]),
+          "type_counts": [{"type": t["order_type"], "submitted": int(t["submitted"] or 0), "exported": int(t["exported"] or 0)}
+                          for t in types if t["order_type"]],
           "stuck": [order(o) for o in waiting if int(o["num_failures"] or 0) >= 1],
           "waiting_no_failure": [order(o) for o in waiting if not int(o["num_failures"] or 0)],
           "failed_then_exported": [order(o) for o in failed if o.get("is_exported")]}

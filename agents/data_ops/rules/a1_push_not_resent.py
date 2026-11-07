@@ -158,7 +158,17 @@ def evaluate_rows(fx: dict) -> Result:
         b.put("skipped.count", n, kind="order", metric="count", scope="type_not_taken", **W)
         for k, v in (("is", plural(n, "is", "are")), ("it", plural(n, "it", "they")), ("isnt", plural(n, "isn't", "aren't"))):
             b.word(f"skipped.{k}", v)
-        b.word("skipped.note", join([" ", F("skipped_note")]))
+        # mistake 2 (hardening): "took none of" cites the 0 the order-type read counted for each skipped type. With no
+        # per-type count in the read, the sentence has nothing behind it, and the claim check drops it (rule 2).
+        counts = {t.get("type"): t for t in fx.get("type_counts") or []}
+        zeros = []
+        for i, typ in enumerate(sorted({str(r.get("type")) for r in skipped})):
+            tc = counts.get(typ)
+            if tc is not None and int(tc.get("exported") or 0) == 0:
+                b.put(f"types.t{i}.exported", 0, fid=f"type.{typ}.exported", kind="order", metric="count",
+                      scope="type_exported", **W)
+                zeros.append(f"type.{typ}.exported")
+        b.word("skipped.note", join([" ", F("skipped_note", tuple(zeros))]))
     cust = [r for r in rows if r["cls"] == "customer"]
     erp = [r for r in rows if r["cls"] == "erp"]
     other = [r for r in rows if r["cls"] == "other"]
