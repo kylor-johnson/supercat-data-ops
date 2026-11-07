@@ -144,6 +144,10 @@ CASES = [
                               "Dropped from the card by the claim check (quantifier_covers_set"],
        "every class not in the ERP with its count and dollars, the N of M, and the dropped sentence (review round 1)"),
       (N, "run_record_line", ["doesn't list"], "the counts close (117 - 107 = 10): no gap is named (review round 2)"),
+      (C, "run_record_line", ["couldn't be sent to the ERP, with 7 different messages; the most common, on 2 orders, is"],
+       "the headline is whole on the line (review round 3)"),
+      (N, "run_record_line", ['"400 Bad Request What we checked', "with that message"],
+       "never cut inside a quoted message; never 'that message' for orders with different ones (review round 3)"),
       (C, "internal_note", ["Not in your ERP: 10 orders ($113,205.23)", "9 failed on other errors, from your ERP or from "
                             "SuperCat's own checks before sending ($96,264.23)",
                             "107 of the 117", "Dropped from the card by the claim check", "took none of"],
@@ -156,8 +160,13 @@ CASES = [
      "found for the specified ShipTo = 1.') names a number and complains about the ship-to, so it is not a missing "
      "customer number; L2 has no client-card class left and the finding is support-only.",
      [(C, "audience", ["support"], "no class the client can act on: support only"),
-      (C, "answer", ["9 orders ($96,264.23) couldn't be sent to the ERP", "took none of in that time"],
-       "the finding and the cited none"),
+      (C, "answer", ["9 orders ($96,264.23) couldn't be sent to the ERP, with 7 different messages; the most common, on 2 "
+                     "orders, is", "Each order's own message is in the support note", "took none of in that time"],
+       "the finding, true of all nine, and the cited none (review round 3)"),
+      (N, "answer", ["with that message", "other messages\"", "\n{"],
+       "no 'that message' for nine orders with seven messages, no stray quote, no line break inside a quote (round 3)"),
+      (C, "run_record_line", ["couldn't be sent to the ERP, with 7 different messages"], "whole on the line (round 3)"),
+      (N, "run_record_line", ['"400 Bad Request What we checked'], "never cut inside a quoted message (round 3)"),
       (N, "answer", ["Everything else is fine", "can't go to your ERP until its customer has a customer number"],
        "a ship-to complaint is not a missing customer number (review round 2)"),
       (C, "internal_note", ["no customer number 0 ($0.00)", "other 9"], "classed with the other errors"),
