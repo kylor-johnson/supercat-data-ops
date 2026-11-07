@@ -76,6 +76,11 @@ Branch / merge: do/harden, not merged
      designs (Kylor only): "Every client card goes through Kylor; none goes to a client".
 
 5. Exceptions
+   - Found in the round 4 re-derivation from the raw reads, not changed here (the refused-lines check's grouping on
+     main): its "Most frequent" pattern splits one importer message by item-code shape. On L2, "materials truncated"
+     appears 30,788 times in the 9 Products files; the record's 12,966 is only the digit-only item codes (10,672 more
+     have a "-S" code and 7,150 another shape); "Missing upcvalue" is 5,712 in all, 3,357 on the record. Each number
+     is true of its shape; the line doesn't say the message has other shapes. For a later item.
    - Two quote escapes remain in the claim check (review rounds 3 and 4), deferred: (1) two stray quotes that pair up
      hide our own words between them (e.g. 'The ERP said "Bad "x" and every order ... ; it also said "Bad "y".'); (2) a
      claim written entirely inside quotes passes, because any quoted span counts as the log's words. Neither occurred
