@@ -255,7 +255,7 @@ DENIAL = [re.compile(p, re.I) for p in (
 
 
 def cause_requires_fact(claim: Claim, reg: Registry, card: Card) -> str | None:
-    text = QUOTED.sub(" ", claim.text)  # the log's own words in quotes ("This may lead to ...") aren't our cause
+    text = unquoted(claim, reg)  # the log's own words ("This may lead to ...") aren't our cause; ours between them are
     if any(p.search(text) for p in DENIAL) or not any(p.search(text) for p in CAUSAL):
         return None
     hay = text.lower()
@@ -297,7 +297,24 @@ LABEL = r"(?:numbers?|codes?|names?|levels?|types?|counts?)"  # "no customer num
 ZERO = re.compile(rf"\b(none|never)\b|\b(no)\s+(?:[a-z]+\s+)?(?=(?:{COUNTED})\b(?!\s+{LABEL}\b))", re.I)
 FREQUENCY = re.compile(r"\bevery\s+(?:\d[\d,]*|few)\s+(?:minutes?|hours?|days?|weekdays?|weeks?|months?|years?)\b",
                        re.I)  # a schedule ("every 2 hours"); "every day this month" stays a claim over days
-QUOTED = re.compile(r'"[\s\S]*"')  # first to last double quote: quoted log text ("No Order Created") is the log's
+# Hardening (review round 1, fix 2): each quoted span on its own, never first quote to last, so our own words between
+# two quoted spans are still judged. Log text that holds quotes of its own (an ERP's JSON) is marked where the note is
+# built: a cited fact whose metric is one of LOG_METRICS is the log's words, and its exact text is blanked first.
+QUOTED = re.compile(r'"[^"\n]*"')
+LOG_METRICS = ("export_error", "refusal_line", "issue_pattern")
+
+
+def unquoted(claim: "Claim", reg) -> str:
+    """The claim's own words: the log text it cites (LOG_METRICS facts) blanked, then each quoted span on its own."""
+    text = claim.text
+    for fid in claim.cites:
+        f = reg[fid] if reg is not None else None
+        if f and f.metric in LOG_METRICS and isinstance(f.value, str) and f.value.strip():
+            for v in (f.value, re.sub(r" {2,}", " ", f.value).strip()):  # common.fill collapses runs of spaces
+                text = text.replace(v, " ")
+    return QUOTED.sub(" ", text)
+
+
 STATES_A_LIMIT = re.compile(r"(?i:not checked)|\bcan(?:'|no)t see\b|isn't in this check|aren't in this check|^Serves:")
 WHOLE_SET = ("import_log", "live_table", "audit_log")
 INSTRUCTION_PARTS = ("self_serve", "steps", "ask", "we_do", "question")  # what to do, not a claim about a set
@@ -337,7 +354,7 @@ def _subject(noun: str, about: dict) -> tuple[set, bool]:
 
 
 def quantifier_covers_set(claim: Claim, reg: Registry, card: Card) -> str | None:
-    found = quantifiers_in(claim.text)
+    found = quantifiers_in(unquoted(claim, reg))
     if not found:
         return None
     about = claim.about or {}
