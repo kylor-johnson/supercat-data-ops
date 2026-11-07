@@ -406,7 +406,9 @@ def _evaluate(fx: dict) -> Result:
                 b.put("n", n_, fid=f"n.{k[0]}", kind="customer" if named else "load",
                       metric="count" if named else "refused_lines", scope="refused", source="import_log", frm=frm)
                 b.word("why", why(*k))
-                out.append(F("row_all") if named else F("row_all_rows"))
+                # mistake 5 (hardening): "All" only when this one reason covers every refused customer (or line)
+                whole = n_ >= (lost if named else refused)
+                out.append(F(("row_all" if whole else "row_some") if named else ("row_all_rows" if whole else "row_some_rows")))
                 continue
             seen = list(dict.fromkeys(ns))
             for n in seen[:cap]:

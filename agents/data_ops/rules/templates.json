@@ -447,6 +447,8 @@
     "note_now_inferred": "{now} customers at this as-of (Inferred from the import code, not read).",
     "note_not_checked_reader": "Not checked: customers on lines skipped with a warning for bad quoting; a full replace deletes them too.",
     "head_kept": "A finding whose card failed the claim check: the support note names the sentence dropped",
-    "happened_kept": "The card isn't shown; what the check found stays below and in the support note."
+    "happened_kept": "The card isn't shown; what the check found stays below and in the support note.",
+    "row_some": "{n} customers: {why}",
+    "row_some_rows": "{n} rows: {why}"
   }
 }
