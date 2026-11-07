@@ -160,7 +160,20 @@ def test_record_lines_whole() -> None:
            "opposite: a line cut before What we checked isn't caught")
 
 
-TESTS = [test_code_version, test_lookup_shape, test_tie_order, test_kept_quantifiers_recorded, test_record_lines_whole]
+def test_record_line_quote_guard() -> None:
+    """Review round 4: common.record_line's own guard. A headline whose quoted text runs onto the next line of the
+    answer is joined, never cut inside the quote. Opposite: a headline with closed quotes keeps only its first line."""
+    answer = '[Needs action] 2 orders couldn\'t be sent: "400 Bad Request\n{x}" and more.\nSecond line.\nWhat we checked: 2 of 2.'
+    line = common.record_line("BC-DO-01-L5", common.ALERT, answer, 2, 2)
+    expect(not _line_problems(line) and '"400 Bad Request {x}" and more.' in line,
+           f"record_line cut a headline inside an open quote: {line[:160]}")
+    closed = '[Needs action] 2 orders couldn\'t be sent: "x".\nSecond line.\nWhat we checked: 2 of 2.'
+    line = common.record_line("BC-DO-01-L5", common.ALERT, closed, 2, 2)
+    expect("Second line" not in line, f"opposite: a closed headline pulled in its next line: {line[:160]}")
+
+
+TESTS = [test_code_version, test_lookup_shape, test_tie_order, test_kept_quantifiers_recorded, test_record_lines_whole,
+         test_record_line_quote_guard]
 
 
 def main() -> int:

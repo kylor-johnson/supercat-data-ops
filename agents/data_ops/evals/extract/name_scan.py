@@ -63,7 +63,8 @@ def customer_numbers() -> list[tuple[str, re.Pattern]]:
 
     raw = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser()
     found: set[str] = set()
-    for f in list(raw.glob("live_*/live_run/a1_*.json")) + list(raw.glob("live_*/live_run/l4_*.json")):
+    reads = ("a1_*.json", "l4_*.json", "ledger_text_*.json")  # round 4: the customer-import errors name numbers too
+    for f in [x for g in reads for x in raw.glob(f"live_*/live_run/{g}")]:
         try:
             rows = json.loads(f.read_text(encoding="utf-8")).get("rows") or []
         except (OSError, ValueError):
@@ -74,7 +75,7 @@ def customer_numbers() -> list[tuple[str, re.Pattern]]:
             for v in (r.get("customer_num"), r.get("bill_to_code")):
                 if v:
                     found.add(str(v).strip())
-            found.update(CUSTNUM_IN_TEXT.findall(str(r.get("export_errors") or "")))
+            found.update(CUSTNUM_IN_TEXT.findall(str(r.get("export_errors") or "") + " " + str(r.get("block_text") or "")))
     return [("customer number from a saved order read", re.compile(r"(?<![A-Za-z0-9_])" + re.escape(n) + r"(?![A-Za-z0-9_])"))
             for n in sorted(found) if len(n) >= 5]
 
