@@ -30,8 +30,8 @@ sources:
   git_blob_sha: c2fbce3b8034a73211a71a0e1ccc25833ca6899c
   sha256: c8e1afd3b57d97fc89b478a32fa06d4967520f53aa4a3dda4981840953859834
 - path: agents/data_ops/rules/a1_push_not_resent.py
-  git_blob_sha: 362184ca9c59966fd02f2a427db99bd2e797f766
-  sha256: f02fdfdd1d945831c808eb4e173cb15191c033f944a9ee7f3bc9517431133467
+  git_blob_sha: 8784470bbd9f3c43327afc0a1627570d52b3b143
+  sha256: 8675af0ea72568d4e697598855a5708388aa20f39d63ed9384b175c6bf127fb2
 - path: agents/data_ops/rules/a2_rejected_no_recovery.py
   git_blob_sha: 6a2a809138f7a822bf51210d476aae450c549ecc
   sha256: 92c1e496efb1b2f19857118d6f9c3cb747bdca6f0ac12637f87e8781a06a6507
@@ -48,8 +48,8 @@ sources:
   git_blob_sha: 97c85bd69a53d8d8919004106a3bef91c4105b18
   sha256: e9f4d3465a736858eb79ff044e96f41a3fa616ab0c8110baf3aa8d49010735a9
 - path: agents/data_ops/rules/common.py
-  git_blob_sha: d31e579ca43bc7dab36072f5bd9f11abcd283bee
-  sha256: 157a9647994e422c90f532cc709a80b35dbe0a2d320d4be13517fbf2df34737a
+  git_blob_sha: 11380e52058c5702f8026bd2fea520e9a729f9fc
+  sha256: 66753013ddbc003f1c3a23a2d9e2094066c697cd94c086c36aafacb0fc3382f3
 - path: agents/data_ops/rules/RULES.md
   git_blob_sha: 368756c0104fa81af362fce5863c3d1890e42948
   sha256: 501fec003ea824607d0f5640f0d235a8e88e4ffb6d8f27abacaebe3ef463fdb0
@@ -72,8 +72,8 @@ sources:
   git_blob_sha: f12bb72b3bc597d526be166ba2cfdd3e24c65e9e
   sha256: 729799bb08cfd76ad1979be05f1f3287fdc105ede779713f992f57f9205c3c14
 - path: agents/data_ops/rules/claim_check.py
-  git_blob_sha: a6965eb3bffaccd7d5db07956e195ca6aca96f39
-  sha256: d256c5c7508374001b63ee16b055340e80acd1298868ea66f67d9f72408fe7a9
+  git_blob_sha: b969033c1504c6bc0ec9fe31fb130fb4b5edee3f
+  sha256: a7e26d221e069ee6ffd052d818ffb94791cbb7e585da4775f0fc49cdec046318
 - path: agents/data_ops/rules/load_ledger.py
   git_blob_sha: 61604fd977a6d4e7d80ce077751653556e7d7087
   sha256: e47e9f484551fcdfbb7ef2af9b422398364dc2579f6e25378ca37e1ef79a6ed1
@@ -123,8 +123,8 @@ sources:
   git_blob_sha: 2459f6cc67d490950fc9ccf3cf4bada485644ef8
   sha256: d2fee1f112646f699d82f1cce03e952d4f0a652f957b8cccecded437ed6705ca
 - path: agents/data_ops/evals/golden_set.json
-  git_blob_sha: 573b6a78406583f8a59f160d2cf13e27a93c1c0f
-  sha256: feaa838d15f3ea08c42ee39f261c96aa03cdeb9acc9fa1f3d4db1f4ad8ed29ba
+  git_blob_sha: 7124629b8de5e8e6f8d178be0eed807b20de681b
+  sha256: 12332dafdeb41f603b56f8606c2cfb01ca1ed3e8cd4f964c6884ccd9ce284462
 - path: agents/data_ops/evals/rules_run/golden_set.rules.json
   git_blob_sha: 10d1fe592ea97e3c90665449b3edf7ba81667c59
   sha256: 98702e8342188ad604782a5de755c2b63f3f39486d0729e5fbb51debee683783
@@ -132,8 +132,8 @@ sources:
   git_blob_sha: 656f3cca7293f7e5c982044593d6bd82e04c4999
   sha256: 4c2c34f9ee55d9e87169cba5a7e6df0488842a7529f6bb60d69017571d0f4240
 - path: agents/data_ops/evals/claim_cases.json
-  git_blob_sha: 8648eacb460526cc9f395baec182c4f1cfcd8e1d
-  sha256: 2baf77bd5e9a0174892c26881169df2ba297297d1c7b513770922838fdb4864e
+  git_blob_sha: 8aeca4e2358760967dbb64bc6be1f9f600fcb1fb
+  sha256: a87645d5f51104cc90cad970ce474b6a00b25b91a1dcd7e918636861c5ae55c4
 - path: agents/data_ops/evals/rules_run/claim_check.json
   git_blob_sha: b8a814eeb9bcfcd28f7d76fd398c92c772c2ec65
   sha256: f4a532b1f880cffb87fb626bcd2d359a63e64a850f8279be805af6cd7aa18b3d
@@ -492,8 +492,8 @@ sources:
   git_blob_sha: 849016d47bb2b977b37bf2557836fe65bd4c88f4
   sha256: 2599cc7e179a46e71fbba7b25865d22f7c592022935d185bbb607d446593652c
 - path: agents/data_ops/evals/extract/harden_build.py
-  git_blob_sha: bb112a5316e67adb23596a3d64de35b824cbae72
-  sha256: 2a42d91c35bd041570a1560b998e35c433a72b1796867ccb56d3c431b2d60a11
+  git_blob_sha: 0ac1cb007d828840419b19b24e1ae6ae428476e7
+  sha256: dfd4371c136b30d0649351414c3f0bb6e62b94498ea47f6953fcfa26ed2f46a6
 - path: agents/data_ops/evals/extract/l0_extract.rb
   git_blob_sha: 437c8aee6c165450645c30032f645e234b3d4625
   sha256: 8534a931f6f5c76e9c193a98dfe525df009d6981b73735ee04f2cb3137a8961d
@@ -608,8 +608,8 @@ runtime_layers:
     version: rules A1 v0.3, A2 v0.2, A3 v0.1, RV1 v0.1, OT6 v0.5, OT7 v0.4, OT1-L4 v0.4, FS1 v0.2, PX1 v0.1, OW1 v0.3, CR1 v0.3; load ledger v0.1
     sources:
     - path: agents/data_ops/rules/a1_push_not_resent.py
-      git_blob_sha: 362184ca9c59966fd02f2a427db99bd2e797f766
-      sha256: f02fdfdd1d945831c808eb4e173cb15191c033f944a9ee7f3bc9517431133467
+      git_blob_sha: 8784470bbd9f3c43327afc0a1627570d52b3b143
+      sha256: 8675af0ea72568d4e697598855a5708388aa20f39d63ed9384b175c6bf127fb2
     - path: agents/data_ops/rules/a2_rejected_no_recovery.py
       git_blob_sha: 6a2a809138f7a822bf51210d476aae450c549ecc
       sha256: 92c1e496efb1b2f19857118d6f9c3cb747bdca6f0ac12637f87e8781a06a6507
@@ -626,8 +626,8 @@ runtime_layers:
       git_blob_sha: 97c85bd69a53d8d8919004106a3bef91c4105b18
       sha256: e9f4d3465a736858eb79ff044e96f41a3fa616ab0c8110baf3aa8d49010735a9
     - path: agents/data_ops/rules/common.py
-      git_blob_sha: d31e579ca43bc7dab36072f5bd9f11abcd283bee
-      sha256: 157a9647994e422c90f532cc709a80b35dbe0a2d320d4be13517fbf2df34737a
+      git_blob_sha: 11380e52058c5702f8026bd2fea520e9a729f9fc
+      sha256: 66753013ddbc003f1c3a23a2d9e2094066c697cd94c086c36aafacb0fc3382f3
     - path: agents/data_ops/rules/RULES.md
       git_blob_sha: 368756c0104fa81af362fce5863c3d1890e42948
       sha256: 501fec003ea824607d0f5640f0d235a8e88e4ffb6d8f27abacaebe3ef463fdb0
@@ -650,8 +650,8 @@ runtime_layers:
       git_blob_sha: f12bb72b3bc597d526be166ba2cfdd3e24c65e9e
       sha256: 729799bb08cfd76ad1979be05f1f3287fdc105ede779713f992f57f9205c3c14
     - path: agents/data_ops/rules/claim_check.py
-      git_blob_sha: a6965eb3bffaccd7d5db07956e195ca6aca96f39
-      sha256: d256c5c7508374001b63ee16b055340e80acd1298868ea66f67d9f72408fe7a9
+      git_blob_sha: b969033c1504c6bc0ec9fe31fb130fb4b5edee3f
+      sha256: a7e26d221e069ee6ffd052d818ffb94791cbb7e585da4775f0fc49cdec046318
     - path: agents/data_ops/rules/load_ledger.py
       git_blob_sha: 61604fd977a6d4e7d80ce077751653556e7d7087
       sha256: e47e9f484551fcdfbb7ef2af9b422398364dc2579f6e25378ca37e1ef79a6ed1
@@ -690,8 +690,8 @@ runtime_layers:
       git_blob_sha: e8dcfa629501f0042c89ecf2f1855a44809a40f9
       sha256: df5b20d64a27614a821b28bd720237f10147bb7db9e7b901f00304f0e9b82b3c
     - path: agents/data_ops/rules/common.py
-      git_blob_sha: d31e579ca43bc7dab36072f5bd9f11abcd283bee
-      sha256: 157a9647994e422c90f532cc709a80b35dbe0a2d320d4be13517fbf2df34737a
+      git_blob_sha: 11380e52058c5702f8026bd2fea520e9a729f9fc
+      sha256: 66753013ddbc003f1c3a23a2d9e2094066c697cd94c086c36aafacb0fc3382f3
     evidence:
     - 'No model (model: null). OT6, OT7 and OT1-L4 answer with admin cards v2 built from templates.json (common.card2(), which refuses an unfilled fact and a promise with no question): the rep, customer, order number and type; SuperCat''s part owned; What we need from you (one yes/no question per order), What you can do now, What we''ll do once you say yes. Each result also carries a note for support (common.internal_note()). templates.json names its facts; common.fill() fills every value from the read and refuses a missing fact. A1 to RV1 still hold their sentences in code.'
   R4:
@@ -729,8 +729,8 @@ runtime_layers:
     version: claim check v0.1; banned claims v0.5
     sources:
     - path: agents/data_ops/rules/a1_push_not_resent.py
-      git_blob_sha: 362184ca9c59966fd02f2a427db99bd2e797f766
-      sha256: f02fdfdd1d945831c808eb4e173cb15191c033f944a9ee7f3bc9517431133467
+      git_blob_sha: 8784470bbd9f3c43327afc0a1627570d52b3b143
+      sha256: 8675af0ea72568d4e697598855a5708388aa20f39d63ed9384b175c6bf127fb2
     - path: agents/data_ops/rules/a2_rejected_no_recovery.py
       git_blob_sha: 6a2a809138f7a822bf51210d476aae450c549ecc
       sha256: 92c1e496efb1b2f19857118d6f9c3cb747bdca6f0ac12637f87e8781a06a6507
@@ -747,8 +747,8 @@ runtime_layers:
       git_blob_sha: 97c85bd69a53d8d8919004106a3bef91c4105b18
       sha256: e9f4d3465a736858eb79ff044e96f41a3fa616ab0c8110baf3aa8d49010735a9
     - path: agents/data_ops/rules/common.py
-      git_blob_sha: d31e579ca43bc7dab36072f5bd9f11abcd283bee
-      sha256: 157a9647994e422c90f532cc709a80b35dbe0a2d320d4be13517fbf2df34737a
+      git_blob_sha: 11380e52058c5702f8026bd2fea520e9a729f9fc
+      sha256: 66753013ddbc003f1c3a23a2d9e2094066c697cd94c086c36aafacb0fc3382f3
     - path: agents/data_ops/rules/RULES.md
       git_blob_sha: 368756c0104fa81af362fce5863c3d1890e42948
       sha256: 501fec003ea824607d0f5640f0d235a8e88e4ffb6d8f27abacaebe3ef463fdb0
@@ -771,8 +771,8 @@ runtime_layers:
       git_blob_sha: f12bb72b3bc597d526be166ba2cfdd3e24c65e9e
       sha256: 729799bb08cfd76ad1979be05f1f3287fdc105ede779713f992f57f9205c3c14
     - path: agents/data_ops/rules/claim_check.py
-      git_blob_sha: a6965eb3bffaccd7d5db07956e195ca6aca96f39
-      sha256: d256c5c7508374001b63ee16b055340e80acd1298868ea66f67d9f72408fe7a9
+      git_blob_sha: b969033c1504c6bc0ec9fe31fb130fb4b5edee3f
+      sha256: a7e26d221e069ee6ffd052d818ffb94791cbb7e585da4775f0fc49cdec046318
     - path: agents/data_ops/rules/load_ledger.py
       git_blob_sha: 61604fd977a6d4e7d80ce077751653556e7d7087
       sha256: e47e9f484551fcdfbb7ef2af9b422398364dc2579f6e25378ca37e1ef79a6ed1
@@ -870,8 +870,8 @@ controls:
       git_blob_sha: 849016d47bb2b977b37bf2557836fe65bd4c88f4
       sha256: 2599cc7e179a46e71fbba7b25865d22f7c592022935d185bbb607d446593652c
     - path: agents/data_ops/evals/extract/harden_build.py
-      git_blob_sha: bb112a5316e67adb23596a3d64de35b824cbae72
-      sha256: 2a42d91c35bd041570a1560b998e35c433a72b1796867ccb56d3c431b2d60a11
+      git_blob_sha: 0ac1cb007d828840419b19b24e1ae6ae428476e7
+      sha256: dfd4371c136b30d0649351414c3f0bb6e62b94498ea47f6953fcfa26ed2f46a6
     - path: agents/data_ops/evals/extract/l0_extract.rb
       git_blob_sha: 437c8aee6c165450645c30032f645e234b3d4625
       sha256: 8534a931f6f5c76e9c193a98dfe525df009d6981b73735ee04f2cb3137a8961d
@@ -937,8 +937,8 @@ controls:
     version: golden set v0.32; baseline v4; charter lint
     sources:
     - path: agents/data_ops/evals/golden_set.json
-      git_blob_sha: 573b6a78406583f8a59f160d2cf13e27a93c1c0f
-      sha256: feaa838d15f3ea08c42ee39f261c96aa03cdeb9acc9fa1f3d4db1f4ad8ed29ba
+      git_blob_sha: 7124629b8de5e8e6f8d178be0eed807b20de681b
+      sha256: 12332dafdeb41f603b56f8606c2cfb01ca1ed3e8cd4f964c6884ccd9ce284462
     - path: agents/data_ops/evals/rules_run/golden_set.rules.json
       git_blob_sha: 10d1fe592ea97e3c90665449b3edf7ba81667c59
       sha256: 98702e8342188ad604782a5de755c2b63f3f39486d0729e5fbb51debee683783
@@ -946,8 +946,8 @@ controls:
       git_blob_sha: 656f3cca7293f7e5c982044593d6bd82e04c4999
       sha256: 4c2c34f9ee55d9e87169cba5a7e6df0488842a7529f6bb60d69017571d0f4240
     - path: agents/data_ops/evals/claim_cases.json
-      git_blob_sha: 8648eacb460526cc9f395baec182c4f1cfcd8e1d
-      sha256: 2baf77bd5e9a0174892c26881169df2ba297297d1c7b513770922838fdb4864e
+      git_blob_sha: 8aeca4e2358760967dbb64bc6be1f9f600fcb1fb
+      sha256: a87645d5f51104cc90cad970ce474b6a00b25b91a1dcd7e918636861c5ae55c4
     - path: agents/data_ops/evals/rules_run/claim_check.json
       git_blob_sha: b8a814eeb9bcfcd28f7d76fd398c92c772c2ec65
       sha256: f4a532b1f880cffb87fb626bcd2d359a63e64a850f8279be805af6cd7aa18b3d
