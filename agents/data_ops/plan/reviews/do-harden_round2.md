@@ -87,7 +87,7 @@ Not blocking, for the worker's next pass:
   log words are blanked. So nothing escapes today.
 - **For Kylor, a wording question on the card design, not this branch.** L2's $31,219.00 order is classed "waiting
   for a customer number" because its ERP message contains "customer number" (`a1_push_not_resent.py:91`). The
-  message is "Customer number: 109373. No records found for the specified ShipTo = 1." The order's own
+  message is "Customer number: C0002. No records found for the specified ShipTo = 1." The order's own
   customer_num is blank, but the ERP names a number and complains about the ship-to.
 
 ## Checks, one by one
