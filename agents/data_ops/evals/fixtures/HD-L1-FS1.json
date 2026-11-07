@@ -1,0 +1,1297 @@
+{
+ "header": {
+  "org": "L1"
+ },
+ "org": "L1",
+ "as_of": "2026-11-06T23:59:00",
+ "ledger": [
+  {
+   "event_id": 1927139,
+   "loaded_at": "2026-08-11 12:45:21",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 1928764,
+   "loaded_at": "2026-08-12 15:50:23",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 1947160,
+   "loaded_at": "2026-08-25 12:53:22",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 1959660,
+   "loaded_at": "2026-09-02 12:38:07",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 0,
+   "block_chars": 97
+  },
+  {
+   "event_id": 1959813,
+   "loaded_at": "2026-09-02 14:36:04",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 1983727,
+   "loaded_at": "2026-09-16 16:32:25",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 1987162,
+   "loaded_at": "2026-09-18 15:38:28",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 1994888,
+   "loaded_at": "2026-09-22 14:30:21",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2002654,
+   "loaded_at": "2026-09-28 18:31:22",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 0,
+   "block_chars": 130
+  },
+  {
+   "event_id": 2002662,
+   "loaded_at": "2026-09-28 18:36:24",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2016110,
+   "loaded_at": "2026-10-07 13:47:06",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 71,
+   "warnings": 14,
+   "block_chars": 8039
+  },
+  {
+   "event_id": 2016434,
+   "loaded_at": "2026-10-07 17:46:44",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 2,
+   "block_chars": 225
+  },
+  {
+   "event_id": 2016537,
+   "loaded_at": "2026-10-07 19:15:19",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 47,
+   "warnings": 0,
+   "block_chars": 6784
+  },
+  {
+   "event_id": 2017810,
+   "loaded_at": "2026-10-08 13:10:10",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 760
+  },
+  {
+   "event_id": 2017834,
+   "loaded_at": "2026-10-08 13:25:18",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 890
+  },
+  {
+   "event_id": 2017849,
+   "loaded_at": "2026-10-08 13:39:15",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 882
+  },
+  {
+   "event_id": 2017864,
+   "loaded_at": "2026-10-08 13:53:34",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 881
+  },
+  {
+   "event_id": 2017872,
+   "loaded_at": "2026-10-08 13:58:58",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 181
+  },
+  {
+   "event_id": 2017931,
+   "loaded_at": "2026-10-08 14:41:16",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 2,
+   "warnings": 0,
+   "block_chars": 277
+  },
+  {
+   "event_id": 2017952,
+   "loaded_at": "2026-10-08 14:55:21",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2017971,
+   "loaded_at": "2026-10-08 15:07:45",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2018005,
+   "loaded_at": "2026-10-08 15:21:34",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 394
+  },
+  {
+   "event_id": 2018011,
+   "loaded_at": "2026-10-08 15:26:01",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 120
+  },
+  {
+   "event_id": 2018076,
+   "loaded_at": "2026-10-08 16:13:53",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 266
+  },
+  {
+   "event_id": 2018273,
+   "loaded_at": "2026-10-08 18:44:20",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2018273,
+   "loaded_at": "2026-10-08 18:44:20",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2019449,
+   "loaded_at": "2026-10-09 11:54:27",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2019469,
+   "loaded_at": "2026-10-09 12:09:38",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 710
+  },
+  {
+   "event_id": 2019478,
+   "loaded_at": "2026-10-09 12:16:49",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 699
+  },
+  {
+   "event_id": 2019481,
+   "loaded_at": "2026-10-09 12:19:43",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 485
+  },
+  {
+   "event_id": 2019892,
+   "loaded_at": "2026-10-09 17:53:37",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2025863,
+   "loaded_at": "2026-10-13 13:06:37",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2025910,
+   "loaded_at": "2026-10-13 13:55:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 710
+  },
+  {
+   "event_id": 2025914,
+   "loaded_at": "2026-10-13 14:00:23",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2025940,
+   "loaded_at": "2026-10-13 14:18:51",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 471
+  },
+  {
+   "event_id": 2026046,
+   "loaded_at": "2026-10-13 15:48:12",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 106
+  },
+  {
+   "event_id": 2026065,
+   "loaded_at": "2026-10-13 16:05:58",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 106
+  },
+  {
+   "event_id": 2027382,
+   "loaded_at": "2026-10-14 12:10:28",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2027506,
+   "loaded_at": "2026-10-14 14:30:16",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2027856,
+   "loaded_at": "2026-10-14 18:53:21",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2027856,
+   "loaded_at": "2026-10-14 18:53:21",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2028225,
+   "loaded_at": "2026-10-14 23:50:19",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2028249,
+   "loaded_at": "2026-10-15 00:07:20",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2029419,
+   "loaded_at": "2026-10-15 16:59:22",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2031070,
+   "loaded_at": "2026-10-16 16:15:28",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 3,
+   "block_chars": 295
+  },
+  {
+   "event_id": 2036042,
+   "loaded_at": "2026-10-19 14:33:28",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 769
+  },
+  {
+   "event_id": 2036047,
+   "loaded_at": "2026-10-19 14:37:37",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 3,
+   "block_chars": 294
+  },
+  {
+   "event_id": 2036047,
+   "loaded_at": "2026-10-19 14:37:37",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2036058,
+   "loaded_at": "2026-10-19 14:46:41",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 898
+  },
+  {
+   "event_id": 2036069,
+   "loaded_at": "2026-10-19 14:58:49",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 893
+  },
+  {
+   "event_id": 2036073,
+   "loaded_at": "2026-10-19 15:00:26",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2036075,
+   "loaded_at": "2026-10-19 15:01:33",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 231
+  },
+  {
+   "event_id": 2036102,
+   "loaded_at": "2026-10-19 15:14:21",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2036212,
+   "loaded_at": "2026-10-19 17:03:26",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2036959,
+   "loaded_at": "2026-10-20 06:10:19",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2037012,
+   "loaded_at": "2026-10-20 07:04:30",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 4,
+   "block_chars": 397
+  },
+  {
+   "event_id": 2037062,
+   "loaded_at": "2026-10-20 07:43:24",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2037062,
+   "loaded_at": "2026-10-20 07:43:24",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2037530,
+   "loaded_at": "2026-10-20 15:00:36",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 4,
+   "block_chars": 397
+  },
+  {
+   "event_id": 2037670,
+   "loaded_at": "2026-10-20 16:49:38",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 2,
+   "warnings": 0,
+   "block_chars": 179
+  },
+  {
+   "event_id": 2038568,
+   "loaded_at": "2026-10-21 06:10:18",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2038665,
+   "loaded_at": "2026-10-21 07:43:23",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2038665,
+   "loaded_at": "2026-10-21 07:43:23",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2039331,
+   "loaded_at": "2026-10-21 17:23:18",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2039525,
+   "loaded_at": "2026-10-21 19:54:52",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 775
+  },
+  {
+   "event_id": 2039541,
+   "loaded_at": "2026-10-21 20:06:21",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 761
+  },
+  {
+   "event_id": 2040302,
+   "loaded_at": "2026-10-22 06:10:19",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2040358,
+   "loaded_at": "2026-10-22 07:03:31",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2040404,
+   "loaded_at": "2026-10-22 07:43:24",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2040404,
+   "loaded_at": "2026-10-22 07:43:24",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2041990,
+   "loaded_at": "2026-10-23 06:10:19",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2042031,
+   "loaded_at": "2026-10-23 07:03:46",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2042082,
+   "loaded_at": "2026-10-23 07:42:24",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2042082,
+   "loaded_at": "2026-10-23 07:42:24",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2042615,
+   "loaded_at": "2026-10-23 15:38:28",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2043659,
+   "loaded_at": "2026-10-24 06:09:20",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2043713,
+   "loaded_at": "2026-10-24 07:03:31",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2043746,
+   "loaded_at": "2026-10-24 07:42:22",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2043746,
+   "loaded_at": "2026-10-24 07:42:22",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2045231,
+   "loaded_at": "2026-10-25 06:09:18",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2045285,
+   "loaded_at": "2026-10-25 07:03:31",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2045318,
+   "loaded_at": "2026-10-25 07:42:25",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2045318,
+   "loaded_at": "2026-10-25 07:42:25",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2046847,
+   "loaded_at": "2026-10-26 06:10:20",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2046903,
+   "loaded_at": "2026-10-26 07:03:44",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2046937,
+   "loaded_at": "2026-10-26 07:43:22",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2046937,
+   "loaded_at": "2026-10-26 07:43:22",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2047284,
+   "loaded_at": "2026-10-26 13:14:35",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2047284,
+   "loaded_at": "2026-10-26 13:14:35",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2048490,
+   "loaded_at": "2026-10-27 06:09:20",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2048543,
+   "loaded_at": "2026-10-27 07:03:29",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 10,
+   "block_chars": 985
+  },
+  {
+   "event_id": 2048599,
+   "loaded_at": "2026-10-27 07:43:42",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2048599,
+   "loaded_at": "2026-10-27 07:43:42",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2049176,
+   "loaded_at": "2026-10-27 16:15:17",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2050208,
+   "loaded_at": "2026-10-28 06:10:17",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2050266,
+   "loaded_at": "2026-10-28 07:04:24",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 11,
+   "block_chars": 1082
+  },
+  {
+   "event_id": 2050300,
+   "loaded_at": "2026-10-28 07:43:25",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2050300,
+   "loaded_at": "2026-10-28 07:43:25",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2050640,
+   "loaded_at": "2026-10-28 13:07:23",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 5,
+   "warnings": 0,
+   "block_chars": 635
+  },
+  {
+   "event_id": 2050718,
+   "loaded_at": "2026-10-28 14:03:16",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2050750,
+   "loaded_at": "2026-10-28 14:23:14",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 219
+  },
+  {
+   "event_id": 2050765,
+   "loaded_at": "2026-10-28 14:37:27",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14
+  },
+  {
+   "event_id": 2050837,
+   "loaded_at": "2026-10-28 15:31:30",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2051137,
+   "loaded_at": "2026-10-28 19:15:31",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2051868,
+   "loaded_at": "2026-10-29 06:10:18",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2052281,
+   "loaded_at": "2026-10-29 13:09:37",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2052281,
+   "loaded_at": "2026-10-29 13:09:37",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2052287,
+   "loaded_at": "2026-10-29 13:16:10",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2052305,
+   "loaded_at": "2026-10-29 13:35:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 515
+  },
+  {
+   "event_id": 2052310,
+   "loaded_at": "2026-10-29 13:38:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 409
+  },
+  {
+   "event_id": 2052316,
+   "loaded_at": "2026-10-29 13:41:02",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 161
+  },
+  {
+   "event_id": 2052320,
+   "loaded_at": "2026-10-29 13:46:46",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14
+  },
+  {
+   "event_id": 2052352,
+   "loaded_at": "2026-10-29 14:15:10",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2052384,
+   "loaded_at": "2026-10-29 14:52:46",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 319
+  },
+  {
+   "event_id": 2052557,
+   "loaded_at": "2026-10-29 17:14:19",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 0,
+   "block_chars": 103
+  },
+  {
+   "event_id": 2052612,
+   "loaded_at": "2026-10-29 18:08:28",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2053313,
+   "loaded_at": "2026-10-30 06:10:19",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2053371,
+   "loaded_at": "2026-10-30 07:03:32",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2053410,
+   "loaded_at": "2026-10-30 07:43:23",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2053410,
+   "loaded_at": "2026-10-30 07:43:23",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2054563,
+   "loaded_at": "2026-10-31 06:10:19",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2054613,
+   "loaded_at": "2026-10-31 07:03:32",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2054652,
+   "loaded_at": "2026-10-31 07:43:25",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2054652,
+   "loaded_at": "2026-10-31 07:43:25",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2056086,
+   "loaded_at": "2026-11-01 06:10:19",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2056143,
+   "loaded_at": "2026-11-01 07:04:03",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2056185,
+   "loaded_at": "2026-11-01 07:43:26",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2056185,
+   "loaded_at": "2026-11-01 07:43:26",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2057738,
+   "loaded_at": "2026-11-02 07:03:52",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2057775,
+   "loaded_at": "2026-11-02 07:43:25",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2057775,
+   "loaded_at": "2026-11-02 07:43:25",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2061838,
+   "loaded_at": "2026-11-04 16:08:02",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 106
+  },
+  {
+   "event_id": 2061838,
+   "loaded_at": "2026-11-04 16:08:02",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16
+  },
+  {
+   "event_id": 2061838,
+   "loaded_at": "2026-11-04 16:08:02",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2061838,
+   "loaded_at": "2026-11-04 16:08:02",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2061957,
+   "loaded_at": "2026-11-04 17:48:20",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2062929,
+   "loaded_at": "2026-11-05 07:03:32",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 118,
+   "block_chars": 12100
+  },
+  {
+   "event_id": 2062983,
+   "loaded_at": "2026-11-05 07:43:22",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2062983,
+   "loaded_at": "2026-11-05 07:43:22",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  },
+  {
+   "event_id": 2064546,
+   "loaded_at": "2026-11-06 06:10:21",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17
+  },
+  {
+   "event_id": 2064600,
+   "loaded_at": "2026-11-06 07:03:34",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 119,
+   "block_chars": 12221
+  },
+  {
+   "event_id": 2064653,
+   "loaded_at": "2026-11-06 07:43:23",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 20
+  },
+  {
+   "event_id": 2064653,
+   "loaded_at": "2026-11-06 07:43:23",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23
+  }
+ ],
+ "frozen": "live run 2026-11-06, client L1, check BC-DO-09; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx"
+}

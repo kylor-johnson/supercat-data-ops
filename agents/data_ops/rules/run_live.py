@@ -50,7 +50,7 @@ RUN = f"live_{AS_OF}"
 PRIVATE = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser()
 RAW = PRIVATE / RUN / "live_run"
 RUNS = PRIVATE.parent / "runs"
-RELEASE = "data-ops-v0.30"
+RELEASE = json.loads((HERE.parent / "evals" / "golden_set.json").read_text(encoding="utf-8"))["release_id"]  # the set it ran against
 # Org id -> live code. The key to names is private (fixture_orgs.md). 227 kept its Oct 27 code (L1); 287 is L2.
 CODES = {302: "L3", 287: "L2", 273: "L4", 227: "L1"}
 

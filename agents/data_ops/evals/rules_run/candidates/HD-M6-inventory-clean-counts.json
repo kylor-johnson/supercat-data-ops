@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "useful_empty",
+   "question": "Is one of our inventory files replacing another?",
+   "tool_facts": [
+    "rule OW1 v0.3",
+    "evaluated 34 of 34",
+    "inventory loads 34; with warnings 34; returns 2; alternating False; recent False; collections judged 15; empty 0"
+   ],
+   "answer": "Inventory files: clean. One inventory file is loading. 34 inventory loads from 2026-10-07 to 2026-11-06 07:01 UTC, the same file each time. What we checked: 34 inventory loads from 2026-10-07 to 2026-11-06 07:01 UTC (34 had warnings to compare); 15 collections of 5 or more products in your product file (987 of 1,030 products have inventory). Whether the stock numbers match your ERP: NOT CHECKED. Inventory before the last load: NOT CHECKED (the current state is kept, not each day's; earlier days are read from import events).",
+   "audience": "run_record",
+   "run_record_line": "Inventory files: clean. One inventory file is loading. 34 inventory loads from 2026-10-07 to 2026-11-06 07:01 UTC, the same file each time. What we checked: 34 inventory loads from 2026-10-07 to 2026-11-06 07:01 UTC (34 had warnings to compare); 15 collections of 5 or more products in your product file (987 of 1,030 products have inventory). Whether the stock numbers match your ERP: NOT CHECKED. Inventory before the last load: NOT CHECKED (the current state is kept, not each day's; earlier days are read from import events)."
+  }
+ ]
+}

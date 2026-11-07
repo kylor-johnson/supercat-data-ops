@@ -1,0 +1,7967 @@
+{
+ "header": {
+  "org": "L2",
+  "as_of": "2026-11-06",
+  "window_days": 30
+ },
+ "ledger": [
+  {
+   "event_id": 2053270,
+   "loaded_at": "2026-10-30 05:24:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053272,
+   "loaded_at": "2026-10-30 05:28:17",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053274,
+   "loaded_at": "2026-10-30 05:31:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053278,
+   "loaded_at": "2026-10-30 05:34:09",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 145,
+   "issues": []
+  },
+  {
+   "event_id": 2053281,
+   "loaded_at": "2026-10-30 05:36:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053284,
+   "loaded_at": "2026-10-30 05:39:56",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053286,
+   "loaded_at": "2026-10-30 05:42:58",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 95,
+   "issues": []
+  },
+  {
+   "event_id": 2053287,
+   "loaded_at": "2026-10-30 05:45:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 149,
+   "issues": []
+  },
+  {
+   "event_id": 2053289,
+   "loaded_at": "2026-10-30 05:48:58",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 111,
+   "issues": []
+  },
+  {
+   "event_id": 2053291,
+   "loaded_at": "2026-10-30 05:51:53",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053294,
+   "loaded_at": "2026-10-30 05:54:53",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 95,
+   "issues": []
+  },
+  {
+   "event_id": 2053296,
+   "loaded_at": "2026-10-30 05:57:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053297,
+   "loaded_at": "2026-10-30 06:00:59",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053303,
+   "loaded_at": "2026-10-30 06:03:58",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 145,
+   "issues": []
+  },
+  {
+   "event_id": 2053309,
+   "loaded_at": "2026-10-30 06:06:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2053312,
+   "loaded_at": "2026-10-30 06:10:18",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 95,
+   "issues": []
+  },
+  {
+   "event_id": 2053317,
+   "loaded_at": "2026-10-30 06:14:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 111,
+   "issues": []
+  },
+  {
+   "event_id": 2053319,
+   "loaded_at": "2026-10-30 06:16:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 115,
+   "issues": []
+  },
+  {
+   "event_id": 2053323,
+   "loaded_at": "2026-10-30 06:19:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053327,
+   "loaded_at": "2026-10-30 06:25:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053329,
+   "loaded_at": "2026-10-30 06:28:01",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053331,
+   "loaded_at": "2026-10-30 06:31:35",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053336,
+   "loaded_at": "2026-10-30 06:34:38",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053339,
+   "loaded_at": "2026-10-30 06:37:02",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053344,
+   "loaded_at": "2026-10-30 06:40:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 111,
+   "issues": []
+  },
+  {
+   "event_id": 2053349,
+   "loaded_at": "2026-10-30 06:43:22",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053351,
+   "loaded_at": "2026-10-30 06:46:01",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053355,
+   "loaded_at": "2026-10-30 06:48:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2053357,
+   "loaded_at": "2026-10-30 06:52:04",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053361,
+   "loaded_at": "2026-10-30 06:54:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2053363,
+   "loaded_at": "2026-10-30 06:58:09",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2053365,
+   "loaded_at": "2026-10-30 07:01:04",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 117,
+   "issues": []
+  },
+  {
+   "event_id": 2053378,
+   "loaded_at": "2026-10-30 07:06:53",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053380,
+   "loaded_at": "2026-10-30 07:09:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053382,
+   "loaded_at": "2026-10-30 07:12:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 97,
+   "issues": []
+  },
+  {
+   "event_id": 2053386,
+   "loaded_at": "2026-10-30 07:16:35",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2053391,
+   "loaded_at": "2026-10-30 07:19:46",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 111,
+   "issues": []
+  },
+  {
+   "event_id": 2053395,
+   "loaded_at": "2026-10-30 07:22:16",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054483,
+   "loaded_at": "2026-10-31 04:04:27",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7191,
+   "block_chars": 1004281,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1439,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2054483,
+   "loaded_at": "2026-10-31 04:04:27",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 11,
+   "block_chars": 1083,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 11,
+     "named": 11,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2054483,
+   "loaded_at": "2026-10-31 04:04:27",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 22,
+   "issues": []
+  },
+  {
+   "event_id": 2054483,
+   "loaded_at": "2026-10-31 04:04:27",
+   "feed": "Taxonomies",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 18,
+   "issues": []
+  },
+  {
+   "event_id": 2054541,
+   "loaded_at": "2026-10-31 05:49:47",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054543,
+   "loaded_at": "2026-10-31 05:52:03",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 112,
+   "issues": []
+  },
+  {
+   "event_id": 2054547,
+   "loaded_at": "2026-10-31 05:55:38",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054549,
+   "loaded_at": "2026-10-31 05:58:20",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2054550,
+   "loaded_at": "2026-10-31 06:01:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054556,
+   "loaded_at": "2026-10-31 06:04:54",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 117,
+   "issues": []
+  },
+  {
+   "event_id": 2054561,
+   "loaded_at": "2026-10-31 06:07:25",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 95,
+   "issues": []
+  },
+  {
+   "event_id": 2054565,
+   "loaded_at": "2026-10-31 06:10:45",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054567,
+   "loaded_at": "2026-10-31 06:13:17",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054568,
+   "loaded_at": "2026-10-31 06:16:40",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 147,
+   "issues": []
+  },
+  {
+   "event_id": 2054569,
+   "loaded_at": "2026-10-31 06:19:09",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054573,
+   "loaded_at": "2026-10-31 06:22:36",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054575,
+   "loaded_at": "2026-10-31 06:25:09",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 95,
+   "issues": []
+  },
+  {
+   "event_id": 2054576,
+   "loaded_at": "2026-10-31 06:28:36",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054578,
+   "loaded_at": "2026-10-31 06:31:24",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 442,
+   "issues": []
+  },
+  {
+   "event_id": 2054586,
+   "loaded_at": "2026-10-31 06:34:53",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2054590,
+   "loaded_at": "2026-10-31 06:37:35",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054596,
+   "loaded_at": "2026-10-31 06:43:41",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 96,
+   "issues": []
+  },
+  {
+   "event_id": 2054603,
+   "loaded_at": "2026-10-31 06:49:08",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054605,
+   "loaded_at": "2026-10-31 06:52:01",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054608,
+   "loaded_at": "2026-10-31 06:56:16",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054610,
+   "loaded_at": "2026-10-31 06:59:16",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054612,
+   "loaded_at": "2026-10-31 07:02:15",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054618,
+   "loaded_at": "2026-10-31 07:05:06",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054622,
+   "loaded_at": "2026-10-31 07:07:56",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054629,
+   "loaded_at": "2026-10-31 07:13:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2054634,
+   "loaded_at": "2026-10-31 07:19:00",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2054639,
+   "loaded_at": "2026-10-31 07:22:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054642,
+   "loaded_at": "2026-10-31 07:30:58",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054645,
+   "loaded_at": "2026-10-31 07:34:37",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054647,
+   "loaded_at": "2026-10-31 07:37:01",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054650,
+   "loaded_at": "2026-10-31 07:40:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2054654,
+   "loaded_at": "2026-10-31 07:43:41",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 138,
+   "issues": []
+  },
+  {
+   "event_id": 2054656,
+   "loaded_at": "2026-10-31 07:47:09",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 111,
+   "issues": []
+  },
+  {
+   "event_id": 2055953,
+   "loaded_at": "2026-11-01 04:04:30",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7190,
+   "block_chars": 1004185,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1438,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2055953,
+   "loaded_at": "2026-11-01 04:04:30",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 11,
+   "block_chars": 1083,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 11,
+     "named": 11,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2055953,
+   "loaded_at": "2026-11-01 04:04:30",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 22,
+   "issues": []
+  },
+  {
+   "event_id": 2055953,
+   "loaded_at": "2026-11-01 04:04:30",
+   "feed": "Taxonomies",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 18,
+   "issues": []
+  },
+  {
+   "event_id": 2055971,
+   "loaded_at": "2026-11-01 04:12:21",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 95,
+   "issues": []
+  },
+  {
+   "event_id": 2055980,
+   "loaded_at": "2026-11-01 04:22:23",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2055983,
+   "loaded_at": "2026-11-01 04:25:03",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2055988,
+   "loaded_at": "2026-11-01 04:29:26",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2055989,
+   "loaded_at": "2026-11-01 04:32:22",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2055991,
+   "loaded_at": "2026-11-01 04:35:08",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2055995,
+   "loaded_at": "2026-11-01 04:37:47",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2055997,
+   "loaded_at": "2026-11-01 04:40:32",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2055999,
+   "loaded_at": "2026-11-01 04:43:10",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056002,
+   "loaded_at": "2026-11-01 04:46:51",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056003,
+   "loaded_at": "2026-11-01 04:50:17",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 95,
+   "issues": []
+  },
+  {
+   "event_id": 2056005,
+   "loaded_at": "2026-11-01 04:53:15",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056007,
+   "loaded_at": "2026-11-01 04:55:56",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056010,
+   "loaded_at": "2026-11-01 05:01:10",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056013,
+   "loaded_at": "2026-11-01 05:04:51",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 95,
+   "issues": []
+  },
+  {
+   "event_id": 2056023,
+   "loaded_at": "2026-11-01 05:08:21",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056026,
+   "loaded_at": "2026-11-01 05:11:18",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 97,
+   "issues": []
+  },
+  {
+   "event_id": 2056030,
+   "loaded_at": "2026-11-01 05:14:01",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2056034,
+   "loaded_at": "2026-11-01 05:17:31",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056037,
+   "loaded_at": "2026-11-01 05:20:43",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056047,
+   "loaded_at": "2026-11-01 05:32:43",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056051,
+   "loaded_at": "2026-11-01 05:35:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056054,
+   "loaded_at": "2026-11-01 05:38:48",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056057,
+   "loaded_at": "2026-11-01 05:41:44",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056060,
+   "loaded_at": "2026-11-01 05:44:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056065,
+   "loaded_at": "2026-11-01 05:50:10",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056068,
+   "loaded_at": "2026-11-01 05:52:46",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056071,
+   "loaded_at": "2026-11-01 05:58:10",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056075,
+   "loaded_at": "2026-11-01 06:02:23",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056078,
+   "loaded_at": "2026-11-01 06:05:20",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056082,
+   "loaded_at": "2026-11-01 06:07:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 95,
+   "issues": []
+  },
+  {
+   "event_id": 2056087,
+   "loaded_at": "2026-11-01 06:10:33",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 95,
+   "issues": []
+  },
+  {
+   "event_id": 2056089,
+   "loaded_at": "2026-11-01 06:13:17",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056091,
+   "loaded_at": "2026-11-01 06:16:21",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056095,
+   "loaded_at": "2026-11-01 06:20:23",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 97,
+   "issues": []
+  },
+  {
+   "event_id": 2056097,
+   "loaded_at": "2026-11-01 06:23:18",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056103,
+   "loaded_at": "2026-11-01 06:26:51",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056109,
+   "loaded_at": "2026-11-01 06:33:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056115,
+   "loaded_at": "2026-11-01 06:37:48",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056123,
+   "loaded_at": "2026-11-01 06:46:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056127,
+   "loaded_at": "2026-11-01 06:49:28",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056129,
+   "loaded_at": "2026-11-01 06:53:40",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056133,
+   "loaded_at": "2026-11-01 06:56:27",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056138,
+   "loaded_at": "2026-11-01 07:02:09",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056148,
+   "loaded_at": "2026-11-01 07:07:04",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056157,
+   "loaded_at": "2026-11-01 07:13:59",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056159,
+   "loaded_at": "2026-11-01 07:16:12",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056165,
+   "loaded_at": "2026-11-01 07:22:02",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056168,
+   "loaded_at": "2026-11-01 07:25:20",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056170,
+   "loaded_at": "2026-11-01 07:28:38",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056172,
+   "loaded_at": "2026-11-01 07:30:59",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056175,
+   "loaded_at": "2026-11-01 07:34:21",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056179,
+   "loaded_at": "2026-11-01 07:38:02",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2056182,
+   "loaded_at": "2026-11-01 07:40:42",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2056189,
+   "loaded_at": "2026-11-01 07:49:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057537,
+   "loaded_at": "2026-11-02 04:04:12",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7190,
+   "block_chars": 1004335,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1438,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2057537,
+   "loaded_at": "2026-11-02 04:04:12",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 11,
+   "block_chars": 1083,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 11,
+     "named": 11,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2057537,
+   "loaded_at": "2026-11-02 04:04:12",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 22,
+   "issues": []
+  },
+  {
+   "event_id": 2057537,
+   "loaded_at": "2026-11-02 04:04:12",
+   "feed": "Taxonomies",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 18,
+   "issues": []
+  },
+  {
+   "event_id": 2057553,
+   "loaded_at": "2026-11-02 04:10:16",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057558,
+   "loaded_at": "2026-11-02 04:13:36",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057563,
+   "loaded_at": "2026-11-02 04:18:59",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057566,
+   "loaded_at": "2026-11-02 04:22:20",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057568,
+   "loaded_at": "2026-11-02 04:25:39",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057570,
+   "loaded_at": "2026-11-02 04:27:58",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 115,
+   "issues": []
+  },
+  {
+   "event_id": 2057571,
+   "loaded_at": "2026-11-02 04:31:33",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057577,
+   "loaded_at": "2026-11-02 04:34:31",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057580,
+   "loaded_at": "2026-11-02 04:40:14",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 95,
+   "issues": []
+  },
+  {
+   "event_id": 2057583,
+   "loaded_at": "2026-11-02 04:43:35",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057586,
+   "loaded_at": "2026-11-02 04:46:19",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2057587,
+   "loaded_at": "2026-11-02 04:49:13",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057592,
+   "loaded_at": "2026-11-02 04:55:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057593,
+   "loaded_at": "2026-11-02 04:57:54",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057595,
+   "loaded_at": "2026-11-02 05:01:15",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057597,
+   "loaded_at": "2026-11-02 05:04:41",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057606,
+   "loaded_at": "2026-11-02 05:08:13",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 785,
+   "issues": []
+  },
+  {
+   "event_id": 2057608,
+   "loaded_at": "2026-11-02 05:10:41",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 234,
+   "issues": []
+  },
+  {
+   "event_id": 2057613,
+   "loaded_at": "2026-11-02 05:13:12",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057618,
+   "loaded_at": "2026-11-02 05:17:16",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057622,
+   "loaded_at": "2026-11-02 05:20:11",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2057630,
+   "loaded_at": "2026-11-02 05:25:27",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057633,
+   "loaded_at": "2026-11-02 05:28:02",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057636,
+   "loaded_at": "2026-11-02 05:32:11",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057639,
+   "loaded_at": "2026-11-02 05:35:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 113,
+   "issues": []
+  },
+  {
+   "event_id": 2057641,
+   "loaded_at": "2026-11-02 05:37:31",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057645,
+   "loaded_at": "2026-11-02 05:40:45",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057648,
+   "loaded_at": "2026-11-02 05:43:20",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057651,
+   "loaded_at": "2026-11-02 05:49:39",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057653,
+   "loaded_at": "2026-11-02 05:52:02",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057657,
+   "loaded_at": "2026-11-02 05:58:27",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057658,
+   "loaded_at": "2026-11-02 06:01:25",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057666,
+   "loaded_at": "2026-11-02 06:04:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057675,
+   "loaded_at": "2026-11-02 06:07:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057679,
+   "loaded_at": "2026-11-02 06:10:33",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057681,
+   "loaded_at": "2026-11-02 06:13:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057683,
+   "loaded_at": "2026-11-02 06:16:35",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057688,
+   "loaded_at": "2026-11-02 06:20:02",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 207,
+   "issues": []
+  },
+  {
+   "event_id": 2057693,
+   "loaded_at": "2026-11-02 06:23:59",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057700,
+   "loaded_at": "2026-11-02 06:31:47",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057705,
+   "loaded_at": "2026-11-02 06:34:21",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057709,
+   "loaded_at": "2026-11-02 06:36:59",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057714,
+   "loaded_at": "2026-11-02 06:44:04",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057717,
+   "loaded_at": "2026-11-02 06:46:41",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057724,
+   "loaded_at": "2026-11-02 06:52:43",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057729,
+   "loaded_at": "2026-11-02 06:55:03",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057731,
+   "loaded_at": "2026-11-02 06:58:27",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057739,
+   "loaded_at": "2026-11-02 07:04:22",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057747,
+   "loaded_at": "2026-11-02 07:06:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057750,
+   "loaded_at": "2026-11-02 07:09:59",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057752,
+   "loaded_at": "2026-11-02 07:12:52",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057753,
+   "loaded_at": "2026-11-02 07:15:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057755,
+   "loaded_at": "2026-11-02 07:18:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057757,
+   "loaded_at": "2026-11-02 07:21:56",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057761,
+   "loaded_at": "2026-11-02 07:24:54",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 144,
+   "issues": []
+  },
+  {
+   "event_id": 2057762,
+   "loaded_at": "2026-11-02 07:28:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2057768,
+   "loaded_at": "2026-11-02 07:33:52",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058633,
+   "loaded_at": "2026-11-02 19:43:59",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7190,
+   "block_chars": 1004335,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1438,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2058633,
+   "loaded_at": "2026-11-02 19:43:59",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 11,
+   "block_chars": 1083,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 11,
+     "named": 11,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2058633,
+   "loaded_at": "2026-11-02 19:43:59",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 22,
+   "issues": []
+  },
+  {
+   "event_id": 2058633,
+   "loaded_at": "2026-11-02 19:43:59",
+   "feed": "Taxonomies",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 0,
+   "block_chars": 128,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Code: CA-N for Type: Group has already been used in an earlier line",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2058638,
+   "loaded_at": "2026-11-02 19:50:16",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058653,
+   "loaded_at": "2026-11-02 20:03:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058666,
+   "loaded_at": "2026-11-02 20:10:01",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058673,
+   "loaded_at": "2026-11-02 20:14:08",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058680,
+   "loaded_at": "2026-11-02 20:20:23",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058689,
+   "loaded_at": "2026-11-02 20:30:15",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058703,
+   "loaded_at": "2026-11-02 20:38:45",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058708,
+   "loaded_at": "2026-11-02 20:41:40",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058714,
+   "loaded_at": "2026-11-02 20:46:45",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058724,
+   "loaded_at": "2026-11-02 20:52:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058733,
+   "loaded_at": "2026-11-02 20:58:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 225,
+   "issues": []
+  },
+  {
+   "event_id": 2058738,
+   "loaded_at": "2026-11-02 21:01:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058754,
+   "loaded_at": "2026-11-02 21:07:18",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058764,
+   "loaded_at": "2026-11-02 21:10:12",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058772,
+   "loaded_at": "2026-11-02 21:17:14",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058777,
+   "loaded_at": "2026-11-02 21:19:51",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058780,
+   "loaded_at": "2026-11-02 21:22:38",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058785,
+   "loaded_at": "2026-11-02 21:25:22",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058788,
+   "loaded_at": "2026-11-02 21:28:26",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058793,
+   "loaded_at": "2026-11-02 21:32:25",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058797,
+   "loaded_at": "2026-11-02 21:34:59",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058806,
+   "loaded_at": "2026-11-02 21:40:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058812,
+   "loaded_at": "2026-11-02 21:46:58",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058814,
+   "loaded_at": "2026-11-02 21:49:13",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058820,
+   "loaded_at": "2026-11-02 21:55:40",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058824,
+   "loaded_at": "2026-11-02 21:58:31",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058826,
+   "loaded_at": "2026-11-02 22:01:09",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2058837,
+   "loaded_at": "2026-11-02 22:04:37",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058846,
+   "loaded_at": "2026-11-02 22:08:13",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 166,
+   "issues": []
+  },
+  {
+   "event_id": 2058857,
+   "loaded_at": "2026-11-02 22:13:32",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058862,
+   "loaded_at": "2026-11-02 22:17:03",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058872,
+   "loaded_at": "2026-11-02 22:25:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058875,
+   "loaded_at": "2026-11-02 22:28:32",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058879,
+   "loaded_at": "2026-11-02 22:31:50",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058883,
+   "loaded_at": "2026-11-02 22:34:03",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058888,
+   "loaded_at": "2026-11-02 22:37:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058892,
+   "loaded_at": "2026-11-02 22:40:31",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058894,
+   "loaded_at": "2026-11-02 22:43:04",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058897,
+   "loaded_at": "2026-11-02 22:46:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058898,
+   "loaded_at": "2026-11-02 22:49:33",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058900,
+   "loaded_at": "2026-11-02 22:52:34",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058903,
+   "loaded_at": "2026-11-02 22:55:05",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058905,
+   "loaded_at": "2026-11-02 22:58:16",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058906,
+   "loaded_at": "2026-11-02 23:01:36",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058913,
+   "loaded_at": "2026-11-02 23:04:34",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058921,
+   "loaded_at": "2026-11-02 23:07:06",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058928,
+   "loaded_at": "2026-11-02 23:10:41",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058932,
+   "loaded_at": "2026-11-02 23:13:35",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058940,
+   "loaded_at": "2026-11-02 23:16:43",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2058945,
+   "loaded_at": "2026-11-02 23:20:27",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059020,
+   "loaded_at": "2026-11-03 00:20:40",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 568,
+   "warnings": 0,
+   "block_chars": 63756,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "error=Validation failed: Buyer email is invalid: Customer # = C0001",
+     "rows": 547,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "error=Validation failed: Default price code can't be blank: Customer # = C0001",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "error=Validation failed: Buyer email is invalid, Default price code can't be blank: Customer # = C0001",
+     "rows": 3,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2059026,
+   "loaded_at": "2026-11-03 00:24:26",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7189,
+   "block_chars": 1004216,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1442,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2059026,
+   "loaded_at": "2026-11-03 00:24:26",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 11,
+   "block_chars": 1083,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 11,
+     "named": 11,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2059026,
+   "loaded_at": "2026-11-03 00:24:26",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 22,
+   "issues": []
+  },
+  {
+   "event_id": 2059026,
+   "loaded_at": "2026-11-03 00:24:26",
+   "feed": "Taxonomies",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 0,
+   "block_chars": 128,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Code: CA-N for Type: Group has already been used in an earlier line",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2059106,
+   "loaded_at": "2026-11-03 01:29:25",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059111,
+   "loaded_at": "2026-11-03 01:34:52",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059127,
+   "loaded_at": "2026-11-03 01:48:05",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059132,
+   "loaded_at": "2026-11-03 01:51:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059141,
+   "loaded_at": "2026-11-03 01:59:23",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059145,
+   "loaded_at": "2026-11-03 02:01:45",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059157,
+   "loaded_at": "2026-11-03 02:07:52",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059169,
+   "loaded_at": "2026-11-03 02:13:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059178,
+   "loaded_at": "2026-11-03 02:19:21",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059185,
+   "loaded_at": "2026-11-03 02:23:54",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059189,
+   "loaded_at": "2026-11-03 02:27:01",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2059198,
+   "loaded_at": "2026-11-03 02:34:33",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059211,
+   "loaded_at": "2026-11-03 02:43:09",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059219,
+   "loaded_at": "2026-11-03 02:50:00",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059228,
+   "loaded_at": "2026-11-03 02:59:56",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059235,
+   "loaded_at": "2026-11-03 03:05:22",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059242,
+   "loaded_at": "2026-11-03 03:07:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059254,
+   "loaded_at": "2026-11-03 03:13:52",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 95,
+   "issues": []
+  },
+  {
+   "event_id": 2059263,
+   "loaded_at": "2026-11-03 03:22:22",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059272,
+   "loaded_at": "2026-11-03 03:27:59",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2059277,
+   "loaded_at": "2026-11-03 03:32:32",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059283,
+   "loaded_at": "2026-11-03 03:38:03",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059287,
+   "loaded_at": "2026-11-03 03:40:46",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059290,
+   "loaded_at": "2026-11-03 03:43:08",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059293,
+   "loaded_at": "2026-11-03 03:46:35",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059294,
+   "loaded_at": "2026-11-03 03:49:36",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 94,
+   "issues": []
+  },
+  {
+   "event_id": 2059298,
+   "loaded_at": "2026-11-03 03:52:11",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059301,
+   "loaded_at": "2026-11-03 03:56:08",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059304,
+   "loaded_at": "2026-11-03 03:59:11",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059307,
+   "loaded_at": "2026-11-03 04:04:09",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7189,
+   "block_chars": 1004216,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1442,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2059307,
+   "loaded_at": "2026-11-03 04:04:09",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 11,
+   "block_chars": 1083,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 11,
+     "named": 11,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2059307,
+   "loaded_at": "2026-11-03 04:04:09",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 22,
+   "issues": []
+  },
+  {
+   "event_id": 2059307,
+   "loaded_at": "2026-11-03 04:04:09",
+   "feed": "Taxonomies",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 0,
+   "block_chars": 128,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Code: CA-N for Type: Group has already been used in an earlier line",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2059308,
+   "loaded_at": "2026-11-03 04:04:12",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059330,
+   "loaded_at": "2026-11-03 04:10:45",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059334,
+   "loaded_at": "2026-11-03 04:13:06",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059337,
+   "loaded_at": "2026-11-03 04:16:36",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059341,
+   "loaded_at": "2026-11-03 04:19:06",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059344,
+   "loaded_at": "2026-11-03 04:25:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059347,
+   "loaded_at": "2026-11-03 04:31:05",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059354,
+   "loaded_at": "2026-11-03 04:37:25",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059359,
+   "loaded_at": "2026-11-03 04:43:13",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059360,
+   "loaded_at": "2026-11-03 04:46:31",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059362,
+   "loaded_at": "2026-11-03 04:49:34",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059363,
+   "loaded_at": "2026-11-03 04:52:05",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059367,
+   "loaded_at": "2026-11-03 04:55:39",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059369,
+   "loaded_at": "2026-11-03 04:58:33",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059370,
+   "loaded_at": "2026-11-03 05:01:02",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059373,
+   "loaded_at": "2026-11-03 05:04:23",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059386,
+   "loaded_at": "2026-11-03 05:10:31",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059388,
+   "loaded_at": "2026-11-03 05:13:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059390,
+   "loaded_at": "2026-11-03 05:16:44",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059393,
+   "loaded_at": "2026-11-03 05:19:42",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059396,
+   "loaded_at": "2026-11-03 05:22:18",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059399,
+   "loaded_at": "2026-11-03 05:25:34",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059401,
+   "loaded_at": "2026-11-03 05:28:37",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059402,
+   "loaded_at": "2026-11-03 05:31:11",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059405,
+   "loaded_at": "2026-11-03 05:34:31",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059406,
+   "loaded_at": "2026-11-03 05:37:40",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2059409,
+   "loaded_at": "2026-11-03 05:40:01",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059410,
+   "loaded_at": "2026-11-03 05:43:17",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059412,
+   "loaded_at": "2026-11-03 05:49:33",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059415,
+   "loaded_at": "2026-11-03 05:52:05",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059418,
+   "loaded_at": "2026-11-03 05:55:32",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059420,
+   "loaded_at": "2026-11-03 05:58:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059425,
+   "loaded_at": "2026-11-03 06:01:34",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059432,
+   "loaded_at": "2026-11-03 06:05:12",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059441,
+   "loaded_at": "2026-11-03 06:07:41",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059444,
+   "loaded_at": "2026-11-03 06:10:01",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059452,
+   "loaded_at": "2026-11-03 06:16:54",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059455,
+   "loaded_at": "2026-11-03 06:19:33",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059457,
+   "loaded_at": "2026-11-03 06:22:08",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059462,
+   "loaded_at": "2026-11-03 06:29:17",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059464,
+   "loaded_at": "2026-11-03 06:31:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059470,
+   "loaded_at": "2026-11-03 06:34:33",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059478,
+   "loaded_at": "2026-11-03 06:41:05",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059484,
+   "loaded_at": "2026-11-03 06:49:37",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059490,
+   "loaded_at": "2026-11-03 06:55:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059494,
+   "loaded_at": "2026-11-03 06:58:35",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059495,
+   "loaded_at": "2026-11-03 07:00:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059503,
+   "loaded_at": "2026-11-03 07:04:21",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059507,
+   "loaded_at": "2026-11-03 07:07:34",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059510,
+   "loaded_at": "2026-11-03 07:10:34",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059514,
+   "loaded_at": "2026-11-03 07:15:01",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059516,
+   "loaded_at": "2026-11-03 07:17:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059521,
+   "loaded_at": "2026-11-03 07:20:12",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059527,
+   "loaded_at": "2026-11-03 07:25:11",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059530,
+   "loaded_at": "2026-11-03 07:28:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059532,
+   "loaded_at": "2026-11-03 07:31:25",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059537,
+   "loaded_at": "2026-11-03 07:34:22",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059541,
+   "loaded_at": "2026-11-03 07:37:18",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059545,
+   "loaded_at": "2026-11-03 07:40:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059546,
+   "loaded_at": "2026-11-03 07:42:58",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059547,
+   "loaded_at": "2026-11-03 07:45:56",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059548,
+   "loaded_at": "2026-11-03 07:48:51",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059549,
+   "loaded_at": "2026-11-03 07:51:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059551,
+   "loaded_at": "2026-11-03 07:54:56",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059552,
+   "loaded_at": "2026-11-03 07:57:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059553,
+   "loaded_at": "2026-11-03 08:00:51",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059560,
+   "loaded_at": "2026-11-03 08:04:19",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059565,
+   "loaded_at": "2026-11-03 08:06:54",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059568,
+   "loaded_at": "2026-11-03 08:10:00",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059571,
+   "loaded_at": "2026-11-03 08:12:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059573,
+   "loaded_at": "2026-11-03 08:16:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2059579,
+   "loaded_at": "2026-11-03 08:19:37",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061021,
+   "loaded_at": "2026-11-04 04:04:08",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7188,
+   "block_chars": 1004120,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1441,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2061021,
+   "loaded_at": "2026-11-04 04:04:08",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 11,
+   "block_chars": 1083,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 11,
+     "named": 11,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2061021,
+   "loaded_at": "2026-11-04 04:04:08",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 22,
+   "issues": []
+  },
+  {
+   "event_id": 2061021,
+   "loaded_at": "2026-11-04 04:04:08",
+   "feed": "Taxonomies",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 0,
+   "block_chars": 128,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Code: CA-N for Type: Group has already been used in an earlier line",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2061041,
+   "loaded_at": "2026-11-04 04:13:01",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061046,
+   "loaded_at": "2026-11-04 04:16:26",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 482,
+   "issues": []
+  },
+  {
+   "event_id": 2061049,
+   "loaded_at": "2026-11-04 04:19:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061052,
+   "loaded_at": "2026-11-04 04:23:19",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061056,
+   "loaded_at": "2026-11-04 04:26:10",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061057,
+   "loaded_at": "2026-11-04 04:28:53",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061060,
+   "loaded_at": "2026-11-04 04:31:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 119,
+   "issues": []
+  },
+  {
+   "event_id": 2061068,
+   "loaded_at": "2026-11-04 04:34:36",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061069,
+   "loaded_at": "2026-11-04 04:37:15",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061072,
+   "loaded_at": "2026-11-04 04:40:09",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061074,
+   "loaded_at": "2026-11-04 04:43:33",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061076,
+   "loaded_at": "2026-11-04 04:46:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061077,
+   "loaded_at": "2026-11-04 04:48:53",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061079,
+   "loaded_at": "2026-11-04 04:52:17",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061082,
+   "loaded_at": "2026-11-04 04:55:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061084,
+   "loaded_at": "2026-11-04 04:58:31",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061085,
+   "loaded_at": "2026-11-04 05:01:06",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061090,
+   "loaded_at": "2026-11-04 05:04:36",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061098,
+   "loaded_at": "2026-11-04 05:07:32",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061102,
+   "loaded_at": "2026-11-04 05:10:08",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 165,
+   "issues": []
+  },
+  {
+   "event_id": 2061107,
+   "loaded_at": "2026-11-04 05:14:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 144,
+   "issues": []
+  },
+  {
+   "event_id": 2061108,
+   "loaded_at": "2026-11-04 05:16:48",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061113,
+   "loaded_at": "2026-11-04 05:19:23",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061121,
+   "loaded_at": "2026-11-04 05:26:16",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 175,
+   "issues": []
+  },
+  {
+   "event_id": 2061123,
+   "loaded_at": "2026-11-04 05:29:02",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 120,
+   "issues": []
+  },
+  {
+   "event_id": 2061125,
+   "loaded_at": "2026-11-04 05:31:38",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 96,
+   "issues": []
+  },
+  {
+   "event_id": 2061128,
+   "loaded_at": "2026-11-04 05:34:10",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061132,
+   "loaded_at": "2026-11-04 05:38:04",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 97,
+   "issues": []
+  },
+  {
+   "event_id": 2061136,
+   "loaded_at": "2026-11-04 05:44:09",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061140,
+   "loaded_at": "2026-11-04 05:49:15",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061148,
+   "loaded_at": "2026-11-04 05:58:49",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061151,
+   "loaded_at": "2026-11-04 06:01:28",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061169,
+   "loaded_at": "2026-11-04 06:10:24",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061175,
+   "loaded_at": "2026-11-04 06:13:50",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061177,
+   "loaded_at": "2026-11-04 06:16:20",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 165,
+   "issues": []
+  },
+  {
+   "event_id": 2061181,
+   "loaded_at": "2026-11-04 06:19:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061182,
+   "loaded_at": "2026-11-04 06:23:12",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061188,
+   "loaded_at": "2026-11-04 06:27:13",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061191,
+   "loaded_at": "2026-11-04 06:33:04",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061204,
+   "loaded_at": "2026-11-04 06:43:16",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061207,
+   "loaded_at": "2026-11-04 06:46:50",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061211,
+   "loaded_at": "2026-11-04 06:50:12",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 96,
+   "issues": []
+  },
+  {
+   "event_id": 2061213,
+   "loaded_at": "2026-11-04 06:53:22",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 152,
+   "issues": []
+  },
+  {
+   "event_id": 2061217,
+   "loaded_at": "2026-11-04 06:55:47",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061221,
+   "loaded_at": "2026-11-04 06:58:37",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 97,
+   "issues": []
+  },
+  {
+   "event_id": 2061230,
+   "loaded_at": "2026-11-04 07:04:33",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 120,
+   "issues": []
+  },
+  {
+   "event_id": 2061234,
+   "loaded_at": "2026-11-04 07:07:28",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061238,
+   "loaded_at": "2026-11-04 07:10:19",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061240,
+   "loaded_at": "2026-11-04 07:13:08",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061245,
+   "loaded_at": "2026-11-04 07:19:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061250,
+   "loaded_at": "2026-11-04 07:25:03",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061252,
+   "loaded_at": "2026-11-04 07:28:00",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061256,
+   "loaded_at": "2026-11-04 07:31:03",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 94,
+   "issues": []
+  },
+  {
+   "event_id": 2061261,
+   "loaded_at": "2026-11-04 07:34:19",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061264,
+   "loaded_at": "2026-11-04 07:37:05",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2061267,
+   "loaded_at": "2026-11-04 07:40:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062685,
+   "loaded_at": "2026-11-05 04:04:22",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 339,
+   "warnings": 6800,
+   "block_chars": 987541,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1442,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=N: Invalid collectioncodes code: Q",
+     "rows": 196,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 160,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2062685,
+   "loaded_at": "2026-11-05 04:04:22",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 12,
+   "block_chars": 1177,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 12,
+     "named": 12,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2062685,
+   "loaded_at": "2026-11-05 04:04:22",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 108,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored, BaseItemCode=X",
+     "rows": 1,
+     "named": 1,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2062685,
+   "loaded_at": "2026-11-05 04:04:22",
+   "feed": "Taxonomies",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 0,
+   "block_chars": 128,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Code: CA-N for Type: Group has already been used in an earlier line",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2062696,
+   "loaded_at": "2026-11-05 04:12:18",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 94,
+   "issues": []
+  },
+  {
+   "event_id": 2062717,
+   "loaded_at": "2026-11-05 04:26:46",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 199,
+   "issues": []
+  },
+  {
+   "event_id": 2062721,
+   "loaded_at": "2026-11-05 04:30:27",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062730,
+   "loaded_at": "2026-11-05 04:36:42",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062737,
+   "loaded_at": "2026-11-05 04:42:16",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062749,
+   "loaded_at": "2026-11-05 04:54:43",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062758,
+   "loaded_at": "2026-11-05 05:01:26",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062763,
+   "loaded_at": "2026-11-05 05:04:20",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062775,
+   "loaded_at": "2026-11-05 05:08:10",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062780,
+   "loaded_at": "2026-11-05 05:11:48",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 830,
+   "issues": []
+  },
+  {
+   "event_id": 2062784,
+   "loaded_at": "2026-11-05 05:14:04",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 415,
+   "issues": []
+  },
+  {
+   "event_id": 2062787,
+   "loaded_at": "2026-11-05 05:16:23",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062794,
+   "loaded_at": "2026-11-05 05:21:58",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062802,
+   "loaded_at": "2026-11-05 05:27:46",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 97,
+   "issues": []
+  },
+  {
+   "event_id": 2062810,
+   "loaded_at": "2026-11-05 05:33:40",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 96,
+   "issues": []
+  },
+  {
+   "event_id": 2062818,
+   "loaded_at": "2026-11-05 05:39:59",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062824,
+   "loaded_at": "2026-11-05 05:45:44",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062831,
+   "loaded_at": "2026-11-05 05:51:44",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062838,
+   "loaded_at": "2026-11-05 05:57:50",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062846,
+   "loaded_at": "2026-11-05 06:03:17",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062858,
+   "loaded_at": "2026-11-05 06:08:06",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062862,
+   "loaded_at": "2026-11-05 06:10:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062868,
+   "loaded_at": "2026-11-05 06:13:46",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062874,
+   "loaded_at": "2026-11-05 06:19:32",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062877,
+   "loaded_at": "2026-11-05 06:22:09",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062881,
+   "loaded_at": "2026-11-05 06:26:11",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 382,
+   "issues": []
+  },
+  {
+   "event_id": 2062884,
+   "loaded_at": "2026-11-05 06:28:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062890,
+   "loaded_at": "2026-11-05 06:33:24",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062900,
+   "loaded_at": "2026-11-05 06:41:13",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 97,
+   "issues": []
+  },
+  {
+   "event_id": 2062908,
+   "loaded_at": "2026-11-05 06:50:11",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 96,
+   "issues": []
+  },
+  {
+   "event_id": 2062915,
+   "loaded_at": "2026-11-05 06:54:44",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062925,
+   "loaded_at": "2026-11-05 07:02:13",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062933,
+   "loaded_at": "2026-11-05 07:05:48",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062943,
+   "loaded_at": "2026-11-05 07:10:42",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 94,
+   "issues": []
+  },
+  {
+   "event_id": 2062949,
+   "loaded_at": "2026-11-05 07:16:43",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062953,
+   "loaded_at": "2026-11-05 07:20:50",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062960,
+   "loaded_at": "2026-11-05 07:25:27",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062964,
+   "loaded_at": "2026-11-05 07:29:50",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062971,
+   "loaded_at": "2026-11-05 07:34:28",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062976,
+   "loaded_at": "2026-11-05 07:38:47",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062984,
+   "loaded_at": "2026-11-05 07:44:21",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 215,
+   "issues": []
+  },
+  {
+   "event_id": 2062988,
+   "loaded_at": "2026-11-05 07:47:40",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2062993,
+   "loaded_at": "2026-11-05 07:51:05",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064369,
+   "loaded_at": "2026-11-06 04:04:16",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 5,
+   "warnings": 6806,
+   "block_chars": 954779,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1446,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 160,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2064369,
+   "loaded_at": "2026-11-06 04:04:16",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 16,
+   "block_chars": 1550,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 16,
+     "named": 16,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2064369,
+   "loaded_at": "2026-11-06 04:04:16",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 5,
+   "block_chars": 480,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored, BaseItemCode=X",
+     "rows": 5,
+     "named": 5,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2064369,
+   "loaded_at": "2026-11-06 04:04:16",
+   "feed": "Taxonomies",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 0,
+   "block_chars": 128,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Code: CA-N for Type: Group has already been used in an earlier line",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2064390,
+   "loaded_at": "2026-11-06 04:14:49",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064398,
+   "loaded_at": "2026-11-06 04:20:39",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064402,
+   "loaded_at": "2026-11-06 04:23:38",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064410,
+   "loaded_at": "2026-11-06 04:31:21",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064419,
+   "loaded_at": "2026-11-06 04:37:50",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 167,
+   "issues": []
+  },
+  {
+   "event_id": 2064426,
+   "loaded_at": "2026-11-06 04:41:59",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 179,
+   "issues": []
+  },
+  {
+   "event_id": 2064429,
+   "loaded_at": "2026-11-06 04:46:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 92,
+   "issues": []
+  },
+  {
+   "event_id": 2064434,
+   "loaded_at": "2026-11-06 04:49:59",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 98,
+   "issues": []
+  },
+  {
+   "event_id": 2064438,
+   "loaded_at": "2026-11-06 04:52:39",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064442,
+   "loaded_at": "2026-11-06 04:57:25",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064447,
+   "loaded_at": "2026-11-06 05:01:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064454,
+   "loaded_at": "2026-11-06 05:04:52",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064460,
+   "loaded_at": "2026-11-06 05:07:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064464,
+   "loaded_at": "2026-11-06 05:10:13",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 149,
+   "issues": []
+  },
+  {
+   "event_id": 2064471,
+   "loaded_at": "2026-11-06 05:13:48",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064475,
+   "loaded_at": "2026-11-06 05:16:42",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064481,
+   "loaded_at": "2026-11-06 05:21:56",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064488,
+   "loaded_at": "2026-11-06 05:25:55",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064494,
+   "loaded_at": "2026-11-06 05:29:36",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064497,
+   "loaded_at": "2026-11-06 05:33:16",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 121,
+   "issues": []
+  },
+  {
+   "event_id": 2064503,
+   "loaded_at": "2026-11-06 05:38:51",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064508,
+   "loaded_at": "2026-11-06 05:44:07",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064511,
+   "loaded_at": "2026-11-06 05:46:53",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064513,
+   "loaded_at": "2026-11-06 05:49:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064518,
+   "loaded_at": "2026-11-06 05:52:14",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 113,
+   "issues": []
+  },
+  {
+   "event_id": 2064521,
+   "loaded_at": "2026-11-06 05:58:58",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 98,
+   "issues": []
+  },
+  {
+   "event_id": 2064525,
+   "loaded_at": "2026-11-06 06:01:12",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064532,
+   "loaded_at": "2026-11-06 06:04:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064540,
+   "loaded_at": "2026-11-06 06:07:41",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064545,
+   "loaded_at": "2026-11-06 06:09:57",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064549,
+   "loaded_at": "2026-11-06 06:13:19",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064552,
+   "loaded_at": "2026-11-06 06:16:30",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064555,
+   "loaded_at": "2026-11-06 06:19:41",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064557,
+   "loaded_at": "2026-11-06 06:22:10",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 116,
+   "issues": []
+  },
+  {
+   "event_id": 2064559,
+   "loaded_at": "2026-11-06 06:25:32",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064562,
+   "loaded_at": "2026-11-06 06:29:15",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064566,
+   "loaded_at": "2026-11-06 06:33:26",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064574,
+   "loaded_at": "2026-11-06 06:38:23",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064578,
+   "loaded_at": "2026-11-06 06:43:26",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064582,
+   "loaded_at": "2026-11-06 06:46:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 121,
+   "issues": []
+  },
+  {
+   "event_id": 2064587,
+   "loaded_at": "2026-11-06 06:53:18",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064593,
+   "loaded_at": "2026-11-06 06:56:14",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064594,
+   "loaded_at": "2026-11-06 06:58:54",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064602,
+   "loaded_at": "2026-11-06 07:04:17",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064612,
+   "loaded_at": "2026-11-06 07:08:21",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064615,
+   "loaded_at": "2026-11-06 07:11:19",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064619,
+   "loaded_at": "2026-11-06 07:14:02",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064621,
+   "loaded_at": "2026-11-06 07:16:35",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064624,
+   "loaded_at": "2026-11-06 07:19:10",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064630,
+   "loaded_at": "2026-11-06 07:23:22",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064632,
+   "loaded_at": "2026-11-06 07:26:16",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064634,
+   "loaded_at": "2026-11-06 07:28:51",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064644,
+   "loaded_at": "2026-11-06 07:36:08",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064651,
+   "loaded_at": "2026-11-06 07:43:15",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064655,
+   "loaded_at": "2026-11-06 07:46:24",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  },
+  {
+   "event_id": 2064658,
+   "loaded_at": "2026-11-06 07:49:29",
+   "feed": "Images",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 14,
+   "issues": []
+  }
+ ],
+ "frozen": "live run 2026-11-06, client L2, check RV1; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; import-log rows keep their 40 largest issue patterns"
+}

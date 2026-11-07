@@ -2601,5 +2601,534 @@
    "cause_requires_fact",
    "quantifier_covers_set"
   ]
+ },
+ {
+  "case": "HD-R1-refused-lines-capped",
+  "check": "HD-R1",
+  "output": "card",
+  "typed": true,
+  "parts": 7,
+  "kept": 7,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
+  ]
+ },
+ {
+  "case": "HD-R1-refused-lines-capped",
+  "check": "HD-R1",
+  "output": "note",
+  "typed": true,
+  "parts": 529,
+  "kept": 529,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: Oct 31 4:04 Inventory: loaded; 11 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load38.warnings=11 (warning_lines, warned))",
+   "not covered: Oct 31 4:04 Products: loaded; 7191 warnings on rows that were saved; \"Line N baseitemcode=N: materials truncated to N characters\" in every load of this feed in the read; \"Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load40.warnings=7191 (warning_lines, warned))",
+   "not covered: Nov 1 4:04 Inventory: loaded; 11 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load76.warnings=11 (warning_lines, warned))",
+   "not covered: Nov 1 4:04 Products: loaded; 7190 warnings on rows that were saved; \"Line N baseitemcode=N: materials truncated to N characters\" in every load of this feed in the read; \"Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load78.warnings=7190 (warning_lines, warned))",
+   "not covered: Nov 2 4:04 Inventory: loaded; 11 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load135.warnings=11 (warning_lines, warned))",
+   "not covered: Nov 2 4:04 Products: loaded; 7190 warnings on rows that were saved; \"Line N baseitemcode=N: materials truncated to N characters\" in every load of this feed in the read; \"Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load137.warnings=7190 (warning_lines, warned))",
+   "not covered: Nov 2 19:43 Inventory: loaded; 11 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load196.warnings=11 (warning_lines, warned))",
+   "not covered: Nov 2 19:43 Products: loaded; 7190 warnings on rows that were saved; \"Line N baseitemcode=N: materials truncated to N characters\" in every load of this feed in the read; \"Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load198.warnings=7190 (warning_lines, warned))",
+   "not covered: Nov 3 0:24 Inventory: loaded; 11 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load251.warnings=11 (warning_lines, warned))",
+   "not covered: Nov 3 0:24 Products: loaded; 7189 warnings on rows that were saved; \"Line N baseitemcode=N: materials truncated to N characters\" in every load of this feed in the read; \"Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load253.warnings=7189 (warning_lines, warned))",
+   "not covered: Nov 3 4:04 Inventory: loaded; 11 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load284.warnings=11 (warning_lines, warned))",
+   "not covered: Nov 3 4:04 Products: loaded; 7189 warnings on rows that were saved; \"Line N baseitemcode=N: materials truncated to N characters\" in every load of this feed in the read; \"Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load286.warnings=7189 (warning_lines, warned))",
+   "not covered: Nov 4 4:04 Inventory: loaded; 11 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load360.warnings=11 (warning_lines, warned))",
+   "not covered: Nov 4 4:04 Products: loaded; 7188 warnings on rows that were saved; \"Line N baseitemcode=N: materials truncated to N characters\" in every load of this feed in the read; \"Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load362.warnings=7188 (warning_lines, warned))",
+   "not covered: Nov 5 4:04 Inventory: loaded; 12 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load420.warnings=12 (warning_lines, warned))",
+   "not covered: Nov 5 4:04 Products: loaded; 339 rows refused; 6800 warnings on rows that were saved; \"Line N baseitemcode=N: materials truncated to N characters\" in every load of this feed in the read; \"Line N baseitemcode=N: Missing upcvalue\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load422.refused=339 (refused_lines, refused), load422.warnings=6800 (warning_lines, warned))",
+   "not covered: Nov 6 4:04 Inventory: loaded; 16 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load467.warnings=16 (warning_lines, warned))",
+   "not covered: Nov 6 4:04 Products: loaded; 5 rows refused; 6806 warnings on rows that were saved; \"Line N baseitemcode=N: materials truncated to N characters\" in every load of this feed in the read; \"Line N baseitemcode=N: Missing upcvalue\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load469.refused=5 (refused_lines, refused), load469.warnings=6806 (warning_lines, warned))"
+  ]
+ },
+ {
+  "case": "HD-R1-refused-lines-full",
+  "check": "HD-R1",
+  "output": "card",
+  "typed": true,
+  "parts": 4,
+  "kept": 4,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
+  ]
+ },
+ {
+  "case": "HD-R1-refused-lines-full",
+  "check": "HD-R1",
+  "output": "note",
+  "typed": true,
+  "parts": 43,
+  "kept": 43,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: Oct 7 6:01 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load0.warnings=34 (warning_lines, warned))",
+   "not covered: Oct 8 6:00 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load1.warnings=34 (warning_lines, warned))",
+   "not covered: Oct 8 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load2.warnings=257 (warning_lines, warned))",
+   "not covered: Oct 9 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load3.warnings=257 (warning_lines, warned))",
+   "not covered: Oct 10 6:00 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load4.warnings=257 (warning_lines, warned))",
+   "not covered: Oct 10 6:01 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load5.warnings=34 (warning_lines, warned))",
+   "not covered: Oct 11 6:01 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load6.warnings=34 (warning_lines, warned))",
+   "not covered: Oct 12 6:00 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load7.warnings=34 (warning_lines, warned))",
+   "not covered: Oct 12 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load8.warnings=257 (warning_lines, warned))",
+   "not covered: Oct 13 6:02 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load9.warnings=257 (warning_lines, warned))",
+   "not covered: Oct 14 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load10.warnings=257 (warning_lines, warned))",
+   "not covered: Oct 15 6:01 Inventory: loaded; 935 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load11.warnings=935 (warning_lines, warned))",
+   "not covered: Oct 16 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load12.warnings=934 (warning_lines, warned))",
+   "not covered: Oct 17 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load13.warnings=934 (warning_lines, warned))",
+   "not covered: Oct 18 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load14.warnings=934 (warning_lines, warned))",
+   "not covered: Oct 19 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load15.warnings=934 (warning_lines, warned))",
+   "not covered: Oct 20 6:02 Inventory: loaded; 936 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load16.warnings=936 (warning_lines, warned))",
+   "not covered: Oct 21 6:01 Inventory: loaded; 936 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load17.warnings=936 (warning_lines, warned))",
+   "not covered: Oct 22 6:01 Inventory: loaded; 936 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load18.warnings=936 (warning_lines, warned))",
+   "not covered: Oct 23 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load19.warnings=933 (warning_lines, warned))",
+   "not covered: Oct 24 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load20.warnings=933 (warning_lines, warned))",
+   "not covered: Oct 25 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load21.warnings=933 (warning_lines, warned))",
+   "not covered: Oct 26 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load22.warnings=933 (warning_lines, warned))",
+   "not covered: Oct 27 6:01 Inventory: loaded; 932 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load23.warnings=932 (warning_lines, warned))",
+   "not covered: Oct 28 6:01 Inventory: loaded; 932 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load24.warnings=932 (warning_lines, warned))",
+   "not covered: Oct 28 15:18 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load25.warnings=9 (warning_lines, warned))",
+   "not covered: Oct 28 16:07 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load26.warnings=9 (warning_lines, warned))",
+   "not covered: Oct 28 16:19 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load27.warnings=9 (warning_lines, warned))",
+   "not covered: Oct 28 20:28 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load28.warnings=9 (warning_lines, warned))",
+   "not covered: Oct 29 6:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load29.warnings=897 (warning_lines, warned))",
+   "not covered: Oct 30 6:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load30.warnings=897 (warning_lines, warned))",
+   "not covered: Oct 31 6:02 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load31.warnings=897 (warning_lines, warned))",
+   "not covered: Nov 1 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load32.warnings=897 (warning_lines, warned))",
+   "not covered: Nov 2 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load33.warnings=897 (warning_lines, warned))",
+   "not covered: Nov 3 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load34.warnings=897 (warning_lines, warned))",
+   "not covered: Nov 4 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load35.warnings=897 (warning_lines, warned))",
+   "not covered: Nov 5 7:01 Inventory: loaded; 896 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load36.warnings=896 (warning_lines, warned))",
+   "not covered: Nov 5 21:29 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load39.warnings=9 (warning_lines, warned))",
+   "not covered: Nov 6 7:01 Inventory: loaded; 896 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load40.warnings=896 (warning_lines, warned))"
+  ]
+ },
+ {
+  "case": "HD-R1-refused-whole-capped",
+  "check": "HD-R1",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "HD-R1-refused-whole-full",
+  "check": "HD-R1",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "HD-M1-feeds-capped",
+  "check": "HD-M1",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "HD-M1-feeds-capped",
+  "check": "HD-M1",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "HD-M1-feeds-full",
+  "check": "HD-M1",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "HD-M7-feeds-too-new",
+  "check": "HD-M7",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "HD-M7-feeds-too-new",
+  "check": "HD-M7",
+  "output": "note",
+  "typed": false,
+  "parts": 6,
+  "kept": 6,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "HD-R2-orders-sentence-dropped",
+  "check": "HD-R2",
+  "output": "card",
+  "typed": true,
+  "parts": 7,
+  "kept": 7,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "HD-R2-orders-sentence-dropped",
+  "check": "HD-R2",
+  "output": "note",
+  "typed": true,
+  "parts": 13,
+  "kept": 13,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "HD-M2-orders-typed-zero",
+  "check": "HD-M2",
+  "output": "card",
+  "typed": true,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "HD-M2-orders-typed-zero",
+  "check": "HD-M2",
+  "output": "note",
+  "typed": true,
+  "parts": 13,
+  "kept": 13,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "HD-M3-orders-waiting",
+  "check": "HD-M3",
+  "output": "card",
+  "typed": true,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "HD-M3-orders-waiting",
+  "check": "HD-M3",
+  "output": "note",
+  "typed": true,
+  "parts": 23,
+  "kept": 23,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "HD-M3-orders-none-waiting",
+  "check": "HD-M3",
+  "output": "card",
+  "typed": true,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "HD-M3-orders-none-waiting",
+  "check": "HD-M3",
+  "output": "note",
+  "typed": true,
+  "parts": 22,
+  "kept": 22,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "HD-M4-sent-stored-one",
+  "check": "HD-M4",
+  "output": "card",
+  "typed": false,
+  "parts": 15,
+  "kept": 15,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "HD-M4-sent-stored-one",
+  "check": "HD-M4",
+  "output": "note",
+  "typed": false,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 1, changed revisions 0, same-total repeats 0 (not counted)."
+  ]
+ },
+ {
+  "case": "HD-M4-sent-stored-six",
+  "check": "HD-M4",
+  "output": "card",
+  "typed": false,
+  "parts": 15,
+  "kept": 15,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Want us to add all 6 to your Orders list? Reply \"Do it for me\", or \"I'll do it myself\" (steps below). If only some, tell us which."
+  ]
+ },
+ {
+  "case": "HD-M4-sent-stored-six",
+  "check": "HD-M4",
+  "output": "note",
+  "typed": false,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 6, changed revisions 0, same-total repeats 0 (not counted)."
+  ]
+ },
+ {
+  "case": "HD-M5-customers-subset",
+  "check": "HD-M5",
+  "output": "card",
+  "typed": true,
+  "parts": 7,
+  "kept": 7,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "HD-M5-customers-subset",
+  "check": "HD-M5",
+  "output": "note",
+  "typed": true,
+  "parts": 9,
+  "kept": 9,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "HD-M6-inventory-clean-counts",
+  "check": "HD-M6",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "HD-M8-pictures-at-limit",
+  "check": "HD-M8",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "HD-M8-pictures-at-limit",
+  "check": "HD-M8",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "HD-M8-pictures-under-limit",
+  "check": "HD-M8",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
  }
 ]
