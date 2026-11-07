@@ -2044,6 +2044,20 @@
      "to": "2026-11-03"
     },
     "source": "live_table"
+   },
+   {
+    "id": "erp_msg_words",
+    "value": "every order your reps sent reached your ERP",
+    "subject_kind": "order",
+    "subject_name": "F0",
+    "metric": "export_error",
+    "scope": "order",
+    "period": {
+     "as_of": "2026-11-03",
+     "from": "2026-10-04",
+     "to": "2026-11-03"
+    },
+    "source": "live_table"
    }
   ],
   "codes": [
@@ -4103,6 +4117,109 @@
         "cites": [
          "received",
          "erp_msg"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "log-text-unquoted-trip",
+   "facts": "quant",
+   "opposite": "quote-erp-json-ok",
+   "why": "Hardening (review round 2): cited log text is blanked only inside quotes; the same words as our own sentence are judged.",
+   "expect": {
+    "dropped": [
+     [
+      "line",
+      "quantifier_covers_set"
+     ]
+    ]
+   },
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "Then every order your reps sent reached your ERP.",
+        "about": {
+         "kind": "order",
+         "scope": "sent"
+        },
+        "cites": [
+         "received",
+         "erp_msg_words"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "stray-quote-trip",
+   "facts": "quant",
+   "opposite": "quote-none-ok",
+   "why": "Hardening (review round 2): an unpaired quote blanks nothing, so a stray quote can't shift the pairing and hide our claim.",
+   "expect": {
+    "dropped": [
+     [
+      "line",
+      "quantifier_covers_set"
+     ]
+    ]
+   },
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "The ERP said \"Bad \"x\" and every order your reps sent reached your ERP; see \"Orders\".",
+        "about": {
+         "kind": "order",
+         "scope": "sent"
+        },
+        "cites": [
+         "received"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "stray-quote-cause-trip",
+   "opposite": "quote-cause-ok",
+   "why": "Hardening (review round 2): the same stray-quote shape with an unsupported cause of ours is dropped.",
+   "expect": {
+    "dropped": [
+     [
+      "note",
+      "cause_requires_fact"
+     ]
+    ]
+   },
+   "card": {
+    "as_of": "2026-10-26T12:40",
+    "parts": [
+     {
+      "name": "note",
+      "claims": [
+       {
+        "text": "The log said \"Bad \"x\" and the file had no address column, which is why it was turned away whole; see \"Imports\".",
+        "about": {
+         "kind": "load"
+        },
+        "cites": [
+         "loads"
         ]
        }
       ]

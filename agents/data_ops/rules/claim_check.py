@@ -305,13 +305,17 @@ LOG_METRICS = ("export_error", "refusal_line", "issue_pattern")
 
 
 def unquoted(claim: "Claim", reg) -> str:
-    """The claim's own words: the log text it cites (LOG_METRICS facts) blanked, then each quoted span on its own."""
+    """The claim's own words. Review rounds 1 and 2: cited log text (LOG_METRICS facts) is blanked only where it sits
+    in quotes ("<value>"), never elsewhere in the sentence; then each quoted span on its own. If a quote is left
+    unpaired, nothing more is blanked: the whole sentence is judged."""
     text = claim.text
     for fid in claim.cites:
         f = reg[fid] if reg is not None else None
         if f and f.metric in LOG_METRICS and isinstance(f.value, str) and f.value.strip():
             for v in (f.value, re.sub(r" {2,}", " ", f.value).strip()):  # common.fill collapses runs of spaces
-                text = text.replace(v, " ")
+                text = text.replace(f'"{v}"', " ")
+    if text.count('"') % 2:
+        return text
     return QUOTED.sub(" ", text)
 
 
@@ -327,7 +331,8 @@ def quantifiers_in(text: str) -> list[tuple[str, str]]:
     if STATES_A_LIMIT.search(text):
         return []
     body = FREQUENCY.sub(" ", re.sub(r"^\[[^\]]*\]\s*", "", text.strip()))
-    body = QUOTED.sub(" ", body)  # hardening, mistake 2: a log's own words in quotes are not our claim about a set
+    if body.count('"') % 2 == 0:  # hardening: a log's quoted words are not our claim; an unpaired quote blanks nothing
+        body = QUOTED.sub(" ", body)
     out = []
     for m in list(UNIVERSAL.finditer(body)) + list(ZERO.finditer(body)):
         if m.group(0).lower() == "only" and (re.search(r"\b(?:the|an?|its|their|your)\s+$", body[:m.start()], re.I)
