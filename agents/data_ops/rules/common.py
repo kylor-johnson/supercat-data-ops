@@ -331,8 +331,10 @@ def quantifier_record(result: "Result") -> dict:
     never passed."""
     import claim_check
 
-    if result.cards:
-        return {"rule": "run on the typed cards", "sentences": []}
+    if result.cards:  # review round 2: a check that doesn't enforce the rule keeps these sentences; the record lists them
+        kept = [q for rec in (result.claims or {}).values() for q in rec.get("quantifiers_not_checked", [])]
+        return {"rule": "run on the typed cards" + ("; not enforced for this check, so these are kept, not passed"
+                                                    if kept else ""), "sentences": kept}
     text = "\n".join(x for x in (result.answer, result.note) if x)
     said = [ln.lstrip("- ").strip() for ln in text.split("\n") if claim_check.quantifiers_in(ln.lstrip("- "))]
     return {"rule": "NOT CHECKED (untyped output)", "sentences": said}

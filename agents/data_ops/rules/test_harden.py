@@ -108,7 +108,27 @@ def test_tie_order() -> None:
     expect(-1 < a < b < c, f"order: Products (9) first, then the tie by name (Product Stories, Taxonomies): {out[:400]}")
 
 
-TESTS = [test_code_version, test_lookup_shape, test_tie_order]
+def test_kept_quantifiers_recorded() -> None:
+    """Review round 2: a typed check that doesn't enforce the every/only/none rule keeps those sentences, and its run
+    record lists them (L2's refused-lines note: the 'in every load of this feed in the read' lines). Opposite: a check
+    that enforces the rule (orders to the ERP, L3) lists none, since it drops instead of keeping."""
+    import rv1_accepted_with_issues as rv1
+    import a1_push_not_resent as a1
+
+    fx = common.load_fixture(HERE.parent / "evals" / "fixtures" / "HD-L2-RV1.json")
+    res = common.finish(rv1.evaluate(fx), "RV1")
+    q = common.run_record(res, contract="RV1", org="L2", inputs={}, facts_used=[], facts={}, release_id="r")["quantifiers"]
+    every = [x for x in q["sentences"] if "in every load of this feed in the read" in x and x.startswith("not covered")]
+    expect(len(every) >= 18 and "kept, not passed" in q["rule"],
+           f"review round 2: the kept 'every load' lines aren't on the run record ({len(every)} listed; {q['rule']})")
+    fx = common.load_fixture(HERE.parent / "evals" / "fixtures" / "HD-L1-A1.json")
+    res = common.finish(a1.evaluate(fx), "BC-DO-01-L5")
+    q = common.run_record(res, contract="BC-DO-01-L5", org="L1", inputs={}, facts_used=[], facts={},
+                          release_id="r")["quantifiers"]
+    expect(q["sentences"] == [], f"opposite: an enforcing check lists kept sentences: {q['sentences'][:2]}")
+
+
+TESTS = [test_code_version, test_lookup_shape, test_tie_order, test_kept_quantifiers_recorded]
 
 
 def main() -> int:
