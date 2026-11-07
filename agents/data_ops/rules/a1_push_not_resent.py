@@ -283,7 +283,29 @@ def evaluate_rows(fx: dict) -> Result:
 
     notes = _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted)
     b.as_of = b.card_as_of
-    return _typed_result(b, parts, layout, outcome, audience, notes, submitted, base, rows)
+    res = _typed_result(b, parts, layout, outcome, audience, notes, submitted, base, rows)
+    res.record_extra = not_reached_lines(cust, erp, other, skipped, waiting, submitted, exported)
+    return res
+
+
+def not_reached_lines(cust, erp, other, skipped, waiting, submitted: int, exported: int) -> list[str]:
+    """Hardening rule 2 (round 1 review): the run-record line and the support note carry every class of order that
+    hasn't reached the ERP, each with its count and dollars, and how many of the orders reached it. Written when more
+    than one class is in play, or when an order is left out by type or waits with no failure recorded (a single
+    class is already its headline, with its count and dollars)."""
+    classes = [(cust, "waiting for a customer number", ""), (erp, "failed on an error from your ERP's server", ""),
+               (other, "failed on other errors from your ERP", ""),
+               (skipped, "of an order type your ERP took none of in this period", ", not counted"),
+               (waiting, "waiting more than a day with no failure recorded", "")]
+    live = [(rs, what, tail) for rs, what, tail in classes if rs]
+    if not live or (len(live) == 1 and not skipped and not waiting):
+        return []
+    total = lambda rs: sum(float(r.get("total") or 0) for r in rs)  # noqa: E731
+    n = sum(len(rs) for rs, _w, _t in live)
+    each = "; ".join(f"{len(rs)} {what} ({_money(total(rs))}{tail})" for rs, what, tail in live)
+    return [f"Not in your ERP: {n} {plural(n, 'order', 'orders')} ({_money(sum(total(rs) for rs, _w, _t in live))}): "
+            f"{each}. {exported:,} of the {submitted:,} orders that reached SuperCat from your reps in this period "
+            "reached your ERP."]
 
 
 def _tries(r: dict) -> list[str]:
