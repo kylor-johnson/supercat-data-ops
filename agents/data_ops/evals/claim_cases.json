@@ -3908,6 +3908,96 @@
      }
     ]
    }
+  },
+  {
+   "id": "quote-cause-ok",
+   "opposite": "cause-trip",
+   "why": "Hardening (mistake 2's class): the import log's own words in quotes are not our causal claim (L2's 'This may lead to unexpected results' dropped seven note lines).",
+   "expect": {
+    "dropped": []
+   },
+   "card": {
+    "as_of": "2026-10-26T12:40",
+    "parts": [
+     {
+      "name": "note",
+      "claims": [
+       {
+        "text": "The log names \"Collection code is missing. This may lead to unexpected results\" on these loads.",
+        "about": {
+         "kind": "load"
+        },
+        "cites": [
+         "loads"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quote-none-ok",
+   "facts": "quant",
+   "opposite": "quote-none-trip",
+   "why": "Hardening (mistake 2): the ERP's own words in quotes ('No Order Created') are not our claim about a set.",
+   "expect": {
+    "dropped": []
+   },
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "The ERP answered \"No Order Created\" on that try.",
+        "about": {
+         "kind": "order"
+        },
+        "cites": [
+         "received"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quote-none-trip",
+   "facts": "quant",
+   "opposite": "quote-none-ok",
+   "why": "Hardening, opposite: the same words as our own sentence, outside quotes, still need a 0 count.",
+   "expect": {
+    "dropped": [
+     [
+      "line",
+      "quantifier_covers_set"
+     ]
+    ]
+   },
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "No order reached your ERP on that try.",
+        "about": {
+         "kind": "order"
+        },
+        "cites": [
+         "received"
+        ]
+       }
+      ]
+     }
+    ]
+   }
   }
  ]
 }

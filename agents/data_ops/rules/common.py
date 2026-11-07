@@ -508,7 +508,7 @@ def cover_line(cov: dict) -> str:
     what = cov.get("read", "import-log")
     unit = cov.get("unit", "loads")
     days = f", not {cov['days']} days" if cov.get("days") else ""
-    return (f"This read covers {first} to {last}{days}: the {what} read stopped at its limit of {int(cov['limit']):,} "
+    return (f"This read covers {first} to {last}{days}: the {what} read returns at most {int(cov['limit']):,} "
             f"{unit}, so what came before {first} is NOT CHECKED.")
 
 

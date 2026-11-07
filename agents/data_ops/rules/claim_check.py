@@ -255,7 +255,7 @@ DENIAL = [re.compile(p, re.I) for p in (
 
 
 def cause_requires_fact(claim: Claim, reg: Registry, card: Card) -> str | None:
-    text = claim.text
+    text = QUOTED.sub(" ", claim.text)  # the log's own words in quotes ("This may lead to ...") aren't our cause
     if any(p.search(text) for p in DENIAL) or not any(p.search(text) for p in CAUSAL):
         return None
     hay = text.lower()
