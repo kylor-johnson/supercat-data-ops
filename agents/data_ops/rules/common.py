@@ -199,6 +199,10 @@ def internal_note(contract: str, lines: list[str]) -> str:
 
 
 def template_version(contract: str) -> str:
+    """The template contract a run's sentences came from. Two checks (RV1, DO-06) write sentences, not templates: their
+    record says so (moved here from rules/run_live.py at the hardening, so every runner writes the same)."""
+    if contract not in _TEMPLATES:
+        return f"templates v{_TEMPLATES['version']}, {contract}: no template (sentence check)"
     return f"templates v{_TEMPLATES['version']}, {contract} contract v{_TEMPLATES[contract]['contract_version']}"
 
 
@@ -248,14 +252,50 @@ def plural(n: int, one: str, many: str) -> str:
     return one if n == 1 else many
 
 
+_CODE: dict = {}
+
+
+def code_version(repo: Path | None = None) -> dict:
+    """The code a run ran on (hardening rule 3, Felix: evidence from one commit isn't proof for another): the commit
+    and whether the working tree had changes, read from git once per process and repo. A tree git can't read says so
+    ("unknown"), never a guessed commit."""
+    import subprocess
+
+    repo = Path(repo or HERE)
+    key = str(repo.resolve())
+    if key not in _CODE:
+        try:
+            top = subprocess.run(["git", "-C", key, "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+                                 check=True).stdout.strip()
+            sha = subprocess.run(["git", "-C", top, "rev-parse", "HEAD"], capture_output=True, text=True,
+                                 check=True).stdout.strip()
+            dirty = subprocess.run(["git", "-C", top, "status", "--porcelain", "--untracked-files=no"],
+                                   capture_output=True, text=True, check=True).stdout.strip()
+            _CODE[key] = {"commit": sha, "tree_changed": bool(dirty)}
+        except (OSError, subprocess.CalledProcessError):
+            _CODE[key] = {"commit": "unknown", "tree_changed": None}
+    return dict(_CODE[key])
+
+
+def code_words(code: dict) -> str:
+    """The code version in words, for a page or a run-record header: 'commit 1a2b3c4d5e6f, tree changed: no'."""
+    changed = {True: "yes", False: "no"}.get(code.get("tree_changed"), "unknown")
+    return f"commit {str(code.get('commit'))[:12]}, tree changed: {changed}"
+
+
 def run_record(result: "Result", *, contract: str, org: str, inputs: dict, facts_used: list[str],
-               facts: dict, release_id: str, read_status: str = "ok", gaps: list[str] | None = None) -> dict:
-    """HC-DO-01 obligation 1: one record per run. Written by the caller to the private folder only."""
+               facts: dict, release_id: str, read_status: str = "ok", gaps: list[str] | None = None,
+               reads: list[dict] | None = None) -> dict:
+    """HC-DO-01 obligation 1: one record per run. Written by the caller to the private folder only. Every record names
+    its code version beside the release id (hardening rule 3) and, when the caller has them, the reads it rested on:
+    rows returned against each read's LIMIT and the dates covered (hardening rule 1)."""
     return {
         "run_id": "-".join(str(x) for x in (contract, org, (inputs.get("window") or {}).get("from", ""),
                                               (inputs.get("window") or {}).get("to", ""), inputs.get("as_of", "na"))
                            if x).replace(":", "").replace(" ", "_"),
         "release_id": release_id,
+        "code": code_version(),
+        "reads": reads or [],
         "contract": contract,
         "contract_version": template_version(contract),
         "rule": f"{result.rule_id} v{result.rule_version}",

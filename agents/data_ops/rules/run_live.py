@@ -42,11 +42,7 @@ from typed import CardFailed  # noqa: E402
 import common  # noqa: E402
 from common import NOT_CHECKED, RECORD_TITLES, Result, finish, run_record  # noqa: E402
 
-# Two of the nine checks (RV1, DO-06) write sentences, not templates: their contract has no templates.json entry, and
-# common.template_version() would raise. The run record says so instead (this runner only; common.py is unchanged).
-_template_version = common.template_version
-common.template_version = lambda c: (_template_version(c) if c in common._TEMPLATES
-                                     else f"templates v{common._TEMPLATES['version']}, {c}: no template (sentence check)")
+# Two of the nine checks (RV1, DO-06) write sentences, not templates: common.template_version() says so.
 
 AS_OF = "2026-11-06"
 RUN = f"live_{AS_OF}"
@@ -343,7 +339,7 @@ def run_client(raw: Path, org: int, code: str) -> dict:
     checks = [run_check(k, r) for _skill, keys in SKILLS for k in keys]
     ran = [c for c in checks if c["outcome"] not in ("not applicable", "NOT CHECKED", NOT_CHECKED)]
     return {"run_id": f"live-run-{code}-{AS_OF}", "org": code, "as_of": AS_OF, "release_id": RELEASE,
-            "checks_run": f"{len(ran)} of {len(checks)} checks ran",
+            "code": common.code_version(), "checks_run": f"{len(ran)} of {len(checks)} checks ran",
             "skills": [{"skill": s, "checks": [c for c in checks if c["key"] in keys]} for s, keys in SKILLS]}
 
 
