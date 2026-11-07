@@ -274,23 +274,30 @@ def evaluate_rows(fx: dict) -> Result:
         if erp:
             head, happened = "headline_erp_only", "happened_erp_only"
         else:  # neither a customer number nor the ERP's server: quote the exporter's own message, never a cause
-            # review round 3: one line per message (a log message's line breaks are folded, so a quote always closes
-            # on the same line); with several messages, the most common by orders is named, never the first by
-            # alphabet, and the sentence says how many different messages there are
+            # review rounds 3 and 4: single messages, not an order's joined try history; an order counts once per
+            # distinct message it got. A message's line breaks are folded, so a quote closes on its line. With several
+            # messages the top one is named with the number of orders it was returned for; a tie at the top says so.
             by_msg: dict[str, int] = {}
             for r in grp:
-                m = " ".join((r.get("error_text") or "").strip(' []"').split())
-                by_msg[m] = by_msg.get(m, 0) + 1
+                for m in dict.fromkeys(" ".join(t.strip(' []"').split()) for t in (_tries(r) or [""])):
+                    by_msg[m] = by_msg.get(m, 0) + 1
             msgs = sorted(by_msg, key=lambda m: (-by_msg[m], m))
             b.put("erp.first_error", msgs[0], kind="order", metric="export_error", scope="other", source="live_table")
             if len(msgs) == 1:
                 b.word("erp.error", b.say("{erp.first_error}"))
                 head, happened = "headline_other", "happened_other"
             else:
+                top = by_msg[msgs[0]]
+                tied = sum(1 for m in msgs if by_msg[m] == top)
                 b.put("erp.messages", len(msgs), kind="order", metric="count", scope="other_messages", **W)
-                b.put("erp.top", by_msg[msgs[0]], kind="order", metric="count", scope="top_message", **W)
-                b.word("erp.top_noun", plural(by_msg[msgs[0]], "order", "orders"))
-                head, happened = "headline_other_many", "happened_other_many"
+                b.put("erp.top", top, kind="order", metric="count", scope="top_message", **W)
+                b.word("erp.top_noun", plural(top, "order", "orders"))
+                if tied > 1:
+                    b.put("erp.tied", tied, kind="order", metric="count", scope="tied_messages", **W)
+                    head = "headline_other_tied"
+                else:
+                    head = "headline_other_many"
+                happened = "happened_other_many"
         parts = {"headline": F(head), "happened": F(happened), "found": found, "checked": checked}
         outcome, layout = ALERT, "card2"
     else:
@@ -392,7 +399,8 @@ def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted) ->
             for i, r in enumerate(other):
                 b.put("li.number", r["number"], fid=f"no{i}.number", kind="order", metric="code", scope="order",
                       source="live_table")
-                b.put("li.error", " ".join((r.get("error_text") or "").split())[:60], fid=f"no{i}.error", kind="order",
+                # review round 4: each order's full reason, folded to one line (the 60-character cut lost it)
+                b.put("li.error", " ".join((r.get("error_text") or "").split()), fid=f"no{i}.error", kind="order",
                       metric="export_error", scope="order", source="live_table")
                 items.append(b.say("{li.number} ({li.error})"))
             b.word("note.other_list", _and_said(items))

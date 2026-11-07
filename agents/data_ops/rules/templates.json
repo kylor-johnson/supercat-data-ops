@@ -194,8 +194,9 @@
     "head_kept": "A finding whose card failed the claim check: the support note names the sentence dropped",
     "happened_kept": "The card isn't shown; what the check found stays below and in the support note.",
     "else_count": "{orders.exported} of the {orders.submitted} orders that reached SuperCat from your reps in this period reached your ERP.",
-    "headline_other_many": "{erp.count} {erp.noun} ({erp.total}) couldn't be sent to the ERP, with {erp.messages} different messages; the most common, on {erp.top} {erp.top_noun}, is \"{erp.first_error}\"",
-    "happened_other_many": "Sent {erp.when}; each failed {erp.tries}. Each order's own message is in the support note."
+    "headline_other_many": "{erp.count} {erp.noun} ({erp.total}) couldn't be sent to the ERP, with {erp.messages} different messages; the most common, returned for {erp.top} of them, is \"{erp.first_error}\"",
+    "happened_other_many": "Sent {erp.when}; each failed {erp.tries}. Each order's full messages are in the support note.",
+    "headline_other_tied": "{erp.count} {erp.noun} ({erp.total}) couldn't be sent to the ERP, with {erp.messages} different messages; {erp.tied} of them tie as the most common, each returned for {erp.top} of the orders"
   },
   "BC-DO-09": {
     "contract_version": "0.1",

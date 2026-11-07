@@ -305,15 +305,15 @@ LOG_METRICS = ("export_error", "refusal_line", "issue_pattern")
 
 
 def unquoted(claim: "Claim", reg) -> str:
-    """The claim's own words. Review rounds 1 and 2: cited log text (LOG_METRICS facts) is blanked only where it sits
-    in quotes ("<value>"), never elsewhere in the sentence; then each quoted span on its own. If a quote is left
+    """The claim's own words. Review rounds 1, 2 and 4: cited log text (LOG_METRICS facts) is blanked only where it
+    sits whole in quotes ("<value>") or parentheses ("(<value>)"), never elsewhere in the sentence; then each quoted span on its own. If a quote is left
     unpaired, nothing more is blanked: the whole sentence is judged."""
     text = claim.text
     for fid in claim.cites:
         f = reg[fid] if reg is not None else None
         if f and f.metric in LOG_METRICS and isinstance(f.value, str) and f.value.strip():
             for v in (f.value, re.sub(r" {2,}", " ", f.value).strip()):  # common.fill collapses runs of spaces
-                text = text.replace(f'"{v}"', " ")
+                text = text.replace(f'"{v}"', " ").replace(f"({v})", " ")  # quoted, or a parenthetical
     if text.count('"') % 2:
         return text
     return QUOTED.sub(" ", text)
