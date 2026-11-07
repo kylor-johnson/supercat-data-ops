@@ -15,12 +15,12 @@ record; a run-record line is never cut inside a quoted log message, and several 
 "that message": each single message counts once per order, and a tie at the top is said); every run record names
 its commit
 and whether the tree had changed, untracked .py included (`common.code_version`). The eight mistakes are fixed, each a golden case with its
-opposite (golden set v0.32, 28 new HD-* cases, `evals/extract/harden_build.py`; no existing expectation changed).
+opposite (golden set v0.32, 29 new HD-* cases, `evals/extract/harden_build.py`; no existing expectation changed).
 Review items: RV1's tie sort is stable; the org-id lookup's shape is `read_guard.ORG_ID_LOOKUP_SQL` (shortname, LIMIT 2).
 Evidence record: `evals/EVIDENCE_2026-11-06_HARDEN.md`. Private page: `reports/harden_2026-11-06.html` (each client's
 run record before and after, from the saved reads; no new reads).
 
-**Suites:** rule output 85/85 (27 soft misses, unchanged); golden set 247/247 plain and --strict; claim check 0
+**Suites:** rule output 86/86 (27 soft misses, unchanged); golden set 248/248 plain and --strict; claim check 0
 dropped; 66 claim cases; charter lint 0 hits; read guard, foundation, live run, harden, outputs, path gate PASS.
 
 **Deferred, written down (review rounds 3 and 4):** two quote escapes remain in the claim check: two stray quotes

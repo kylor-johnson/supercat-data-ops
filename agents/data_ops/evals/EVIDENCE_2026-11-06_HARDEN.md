@@ -50,7 +50,7 @@ Branch / merge: do/harden, not merged
      6 no rule); golden set 219/219 plain and --strict; claim check 138 outputs, 879 parts, 0 dropped, 0 cards
      failed; 57 claim cases; charter lint 0 hits; read guard PASS (21 reads); foundation, live run, outputs, path gate
      PASS.
-   - Suites after: rule output 85/85 (same 7 soft, same baseline); golden set 247/247 plain and --strict; claim check
+   - Suites after: rule output 86/86 (same 7 soft, same baseline); golden set 248/248 plain and --strict; claim check
      167 outputs, 1,640 parts, 0 dropped, 0 cards failed; 66 claim cases; charter lint 0 hits; read guard PASS;
      foundation (66 claim cases), live run, harden (6 tests, among them every run-record line whole and the
      record line's own open-quote guard), outputs, path

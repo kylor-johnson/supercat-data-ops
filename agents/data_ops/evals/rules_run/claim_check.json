@@ -2899,6 +2899,30 @@
   "not_checked": []
  },
  {
+  "case": "HD-M2-orders-tied-messages",
+  "check": "HD-M2",
+  "output": "card",
+  "typed": true,
+  "parts": 4,
+  "kept": 4,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "HD-M2-orders-tied-messages",
+  "check": "HD-M2",
+  "output": "note",
+  "typed": true,
+  "parts": 12,
+  "kept": 12,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
   "case": "HD-M3-orders-waiting",
   "check": "HD-M3",
   "output": "card",
