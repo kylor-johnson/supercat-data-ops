@@ -21,8 +21,8 @@ sources:
   git_blob_sha: e8f0764bbca8ba8354eb4d4e2c6537b84350e6fc
   sha256: 0d12cad7fafc836f48f501444814c57183be9e22dc9044debdcf33435d06bdcf
 - path: agents/data_ops/CHARTER.md
-  git_blob_sha: ee4ed9c210e564eb4b25043ae414dfc4e5e7d59c
-  sha256: 286211c9b3469452fc11aa01e56aa1d02c46979399acd44636e2b752fe5fb338
+  git_blob_sha: a290275ac5a4134daa67433c924a213b3ba3c410
+  sha256: fa86b488c37fdeb5d9ff06a241c4c9ee264481cdb5c8343b1b456e9c0cebb20b
 - path: agents/data_ops/IMPORT_BEHAVIOR.md
   git_blob_sha: 021cf38faf66862f2889bd96891ee65fe2bc76c7
   sha256: 7000d9f1e3b902b18b7cb76f86b99736e9a402bfbbb654959bf62a47a9bed02e
@@ -99,11 +99,11 @@ sources:
   git_blob_sha: b137e8d5e2f8db0c23a0628309c85c7fa57bdd77
   sha256: f62e432b4bde58d8fe229b81749f915a0593c429154e577f151d1f8a7c6b6544
 - path: agents/data_ops/rules/run_rules.py
-  git_blob_sha: 1c190ce06eb51b222319a9a1026a02314a432476
-  sha256: b0236b7fecfbb90123cee50bb003d2b37f437f1203ac76d63fe408ce4ce67c20
+  git_blob_sha: a00d03607829af8d4361a9eedaca1854deca9e1c
+  sha256: d4869a23b92a48b175a6ba2347bdc3cc5927babd41d5a1dc6fa880a57cda05d0
 - path: agents/data_ops/rules/run_live.py
-  git_blob_sha: 86b4118b051ae7efd78c9bb9a08b9671f824f457
-  sha256: 321307899e7da9db8f5f277d7e8fe3784e88321ccbd1b3b96e3b14fe3864cbd9
+  git_blob_sha: e7e62a8ffbbe14e9db39d132b63701ed0fa40e7b
+  sha256: c8bb1ec5402a37dbd3747b5668183bcc15de679e37cd33a397f91e1812c1823a
 - path: agents/data_ops/rules/run_order_truth.py
   git_blob_sha: 837f34f85b193c58a9272c4116dfcd8696481869
   sha256: 78c4c82f18dca0ab24f6004b7a8853b6dbb5eebfefe2f8e16566b9e895fa6f31
@@ -443,6 +443,9 @@ sources:
 - path: agents/data_ops/evals/extract/l4_build.py
   git_blob_sha: 744d45ce70dfb194931cbd06a47836c7e60d81be
   sha256: ea0d7afee88fb609042284dec757de7e36a389bd66e3315c2e0b07da677875d3
+- path: agents/data_ops/evals/extract/live_run_freeze.py
+  git_blob_sha: 9785746a87e1f04f760b759d1a7038358016afab
+  sha256: a40217fee80199ec6d70e0841425dce38e064e6b37a7efda9b6ff54054def446
 - path: agents/data_ops/evals/extract/measure_build.py
   git_blob_sha: 17986309fe448d0a18693b365dee29ec966fcca4
   sha256: f6fb19077a0c50e0903844c4aed6f19d8c3f71a613dd8a8e7f65a112f04d378a
@@ -639,11 +642,11 @@ runtime_layers:
     version:
     sources:
     - path: agents/data_ops/rules/run_rules.py
-      git_blob_sha: 1c190ce06eb51b222319a9a1026a02314a432476
-      sha256: b0236b7fecfbb90123cee50bb003d2b37f437f1203ac76d63fe408ce4ce67c20
+      git_blob_sha: a00d03607829af8d4361a9eedaca1854deca9e1c
+      sha256: d4869a23b92a48b175a6ba2347bdc3cc5927babd41d5a1dc6fa880a57cda05d0
     - path: agents/data_ops/rules/run_live.py
-      git_blob_sha: 86b4118b051ae7efd78c9bb9a08b9671f824f457
-      sha256: 321307899e7da9db8f5f277d7e8fe3784e88321ccbd1b3b96e3b14fe3864cbd9
+      git_blob_sha: e7e62a8ffbbe14e9db39d132b63701ed0fa40e7b
+      sha256: c8bb1ec5402a37dbd3747b5668183bcc15de679e37cd33a397f91e1812c1823a
     - path: agents/data_ops/rules/run_order_truth.py
       git_blob_sha: 837f34f85b193c58a9272c4116dfcd8696481869
       sha256: 78c4c82f18dca0ab24f6004b7a8853b6dbb5eebfefe2f8e16566b9e895fa6f31
@@ -738,8 +741,8 @@ runtime_layers:
       git_blob_sha: e8f0764bbca8ba8354eb4d4e2c6537b84350e6fc
       sha256: 0d12cad7fafc836f48f501444814c57183be9e22dc9044debdcf33435d06bdcf
     - path: agents/data_ops/CHARTER.md
-      git_blob_sha: ee4ed9c210e564eb4b25043ae414dfc4e5e7d59c
-      sha256: 286211c9b3469452fc11aa01e56aa1d02c46979399acd44636e2b752fe5fb338
+      git_blob_sha: a290275ac5a4134daa67433c924a213b3ba3c410
+      sha256: fa86b488c37fdeb5d9ff06a241c4c9ee264481cdb5c8343b1b456e9c0cebb20b
     - path: agents/data_ops/IMPORT_BEHAVIOR.md
       git_blob_sha: 021cf38faf66862f2889bd96891ee65fe2bc76c7
       sha256: 7000d9f1e3b902b18b7cb76f86b99736e9a402bfbbb654959bf62a47a9bed02e
@@ -811,6 +814,9 @@ controls:
     - path: agents/data_ops/evals/extract/l4_build.py
       git_blob_sha: 744d45ce70dfb194931cbd06a47836c7e60d81be
       sha256: ea0d7afee88fb609042284dec757de7e36a389bd66e3315c2e0b07da677875d3
+    - path: agents/data_ops/evals/extract/live_run_freeze.py
+      git_blob_sha: 9785746a87e1f04f760b759d1a7038358016afab
+      sha256: a40217fee80199ec6d70e0841425dce38e064e6b37a7efda9b6ff54054def446
     - path: agents/data_ops/evals/extract/measure_build.py
       git_blob_sha: 17986309fe448d0a18693b365dee29ec966fcca4
       sha256: f6fb19077a0c50e0903844c4aed6f19d8c3f71a613dd8a8e7f65a112f04d378a
@@ -851,11 +857,11 @@ controls:
       git_blob_sha: 8c626eaeb26a33d905a0079a1489ea42585e9145
       sha256: bbf2f17b2902d51058da374b8bff86309593c2864b1d021dc9ebcba0e514fe77
     - path: agents/data_ops/rules/run_rules.py
-      git_blob_sha: 1c190ce06eb51b222319a9a1026a02314a432476
-      sha256: b0236b7fecfbb90123cee50bb003d2b37f437f1203ac76d63fe408ce4ce67c20
+      git_blob_sha: a00d03607829af8d4361a9eedaca1854deca9e1c
+      sha256: d4869a23b92a48b175a6ba2347bdc3cc5927babd41d5a1dc6fa880a57cda05d0
     - path: agents/data_ops/rules/run_live.py
-      git_blob_sha: 86b4118b051ae7efd78c9bb9a08b9671f824f457
-      sha256: 321307899e7da9db8f5f277d7e8fe3784e88321ccbd1b3b96e3b14fe3864cbd9
+      git_blob_sha: e7e62a8ffbbe14e9db39d132b63701ed0fa40e7b
+      sha256: c8bb1ec5402a37dbd3747b5668183bcc15de679e37cd33a397f91e1812c1823a
     - path: agents/data_ops/rules/run_order_truth.py
       git_blob_sha: 837f34f85b193c58a9272c4116dfcd8696481869
       sha256: 78c4c82f18dca0ab24f6004b7a8853b6dbb5eebfefe2f8e16566b9e895fa6f31
