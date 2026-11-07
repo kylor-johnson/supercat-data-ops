@@ -29,7 +29,7 @@ evidence record (`~/scratch/dataops/private/reports/live_run_2026-11-06.html`).
 ## 1. Three shared rules (one commit each, in `rules/common.py` or the claim check, so every check inherits them)
 
 1. **A capped read says so.** Every read records the rows it returned against its LIMIT and the dates it covered. When
-   a read hits its LIMIT, the check's run-record line names the dates it actually covered ("covers October 31 to
+   a read hits its LIMIT, the check's run-record line names the dates it actually covered ("covers October 30 to
    November 6, not 30 days"). A check that needs the whole window says NOT CHECKED with those dates. The feed check
    never calls a feed "irregular" on a capped import log, and the pictures check itself, not only the runner, refuses
    a read at its LIMIT. Felix's lesson: a size limit must never silently strip the evidence.
