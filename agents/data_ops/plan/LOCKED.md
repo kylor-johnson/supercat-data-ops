@@ -131,3 +131,15 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     as edit class **J**: a finding dated before the context record's go-live date becomes a run-record line saying
     so, logged. Orders of a type the client's rules don't send (F22: Quotes, and Hold for Confirmation as a sales
     order) are never "stuck".
+
+## Added 2026-11-10 (Kylor, closing the hardening reviews' two open questions before the move to the Mac mini)
+
+27. **An order the ERP rejected gets a client card design** (Kylor: "if an order was rejected, we should be calling
+    that out to the client"). An order your ERP refused on the client's own data (for example L2's ship-to rejection,
+    $31,219.00) is something the client expected and can act on, so it gets a card design that Kylor reads, plus its
+    support note. Still bound by the charter: the card is a design only Kylor reads and nothing goes to a client;
+    item 26 still applies (a rejection before the integration's go-live is a run-record line, not a card). A rejection
+    on SuperCat's own side (our check, our export) stays support-only.
+28. **The four order tests' saved expected answers are updated** (Kylor: "sure, if that is the elite path"): drop
+    "Everything else is fine" from F48; add the "Not in your ERP" line to the F44 failed-order case, F48 and MS-S4b.
+    Approved edit, logged in `evals/REGROUND_CHANGES.md` the same way as items 17 to 22.
