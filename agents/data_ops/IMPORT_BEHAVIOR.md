@@ -115,7 +115,7 @@ Abbreviations: `OI` = `app/models/importer/org_importer.rb`, `ARI` = `app/servic
 
 **The missing list** (which types have a check of their own; `rules/every_load.py` `missing_list()`): own check:
 Customers (CR1), Products (A2 and EL1's null file; the products-wipe guard not wired), Inventory (OW1), Options
-(EL1, options without groups), Sales Data and Customer Favorites (EL1, rows dropped with no line), Images and Image
+(EL1, options without groups), Sales Data and Customer Favorites (CO1, rows outside the catalog and unknown customer codes; EL1 counts them on the line), Images and Image
 Timestamps (PX1). Line only (EL1's line, "no check of its own yet: NOT CHECKED beyond the log"): Product Stories,
 Product Supplements, Option Groups, Kit Items, Matrix Options, Riser Prices, Taxonomies, Contract Prices, Customer
 Payment Information, the portal header/item files, Portal Orders, Portal Invoices, Portal Invoice Tracking Data,

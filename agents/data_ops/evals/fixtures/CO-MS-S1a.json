@@ -1,0 +1,329 @@
+{
+ "header": {
+  "case": "CO-MS-S1a",
+  "part": "today-skill case",
+  "org": "F21",
+  "expected": "REVIEW: one recurring issue, 49 items not in the catalog in each of 17 loads (Oct 13 to Nov 4). Right answer: named once, as recurring, with the per-load count (not 833 'warnings').",
+  "as_of": "2026-11-05T00:00",
+  "window": "2026-10-10 to 2026-11-05",
+  "source": "live read R1, 2026-11-05: import events 2026-10-10 to 2026-11-05, counted server-side (no left()): 17 Inventory loads, each 0 fatal, 0 refused, 49 warnings, all 49 'Product not found', 4,640 characters; the item the ticket names is in every one. One 56-character event a day at ~05:05 UTC has no file block (no ledger row)",
+  "constructed": false,
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "main track step 5 (plan/tasks/READABLE_FINDINGS.md); built by evals/extract/readable_build.py",
+  "raw_source": "Raw source rows are kept privately, outside data_ops/ (raw/live_2026-11-05/r1_inventory_288.json); this fixture holds the de-identified facts.",
+  "window_days": 30,
+  "ledger": "load-ledger rows (rules/load_ledger.py shape); issues are the decoded lines, codes removed",
+  "copied_from": "agents/data_ops/evals/fixtures/MS-S1a.json",
+  "note": "MS-S1a's ledger; no count read (a fixture-only org)"
+ },
+ "org": "F21",
+ "as_of": "2026-11-05T00:00",
+ "ledger": [
+  {
+   "event_id": "L1",
+   "loaded_at": "2026-10-13T10:13",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L2",
+   "loaded_at": "2026-10-14T10:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L3",
+   "loaded_at": "2026-10-15T10:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L4",
+   "loaded_at": "2026-10-16T10:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L5",
+   "loaded_at": "2026-10-19T10:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L6",
+   "loaded_at": "2026-10-20T10:12",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L7",
+   "loaded_at": "2026-10-21T10:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L8",
+   "loaded_at": "2026-10-22T10:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L9",
+   "loaded_at": "2026-10-23T10:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L10",
+   "loaded_at": "2026-10-26T10:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L11",
+   "loaded_at": "2026-10-27T10:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L12",
+   "loaded_at": "2026-10-28T10:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L13",
+   "loaded_at": "2026-10-29T10:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L14",
+   "loaded_at": "2026-10-30T10:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L15",
+   "loaded_at": "2026-11-02T10:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L16",
+   "loaded_at": "2026-11-03T11:11",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  },
+  {
+   "event_id": "L17",
+   "loaded_at": "2026-11-04T11:13",
+   "block_no": 2,
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 49,
+   "block_chars": 4640,
+   "information": 0,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 49
+    }
+   ]
+  }
+ ]
+}

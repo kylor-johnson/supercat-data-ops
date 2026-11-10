@@ -6,9 +6,9 @@
  "lane": "customer_product",
  "root": "agents/data_ops/evals",
  "contract": "agents/data_ops/CHARTER.md",
- "release_id": "data-ops-v0.39",
+ "release_id": "data-ops-v0.40",
  "dataset": "DS-DataOps-L0",
- "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip. v0.11 (2026-11-02): BC-DO-01 class L4 (orders stored but held back from the ERP; rule OT1-L4 on rules/templates.json), from one read per push org (18 active push orgs, 3 held, matching the fleet count). Pass: BC-DO-01-L4-failure (F37, a Quote held and never sent), -counterexample (F31, every order exported), -earlier-copy (F34, a $0 revision whose earlier copy the ERP took), -no-push (F26, NOT CHECKED). Trip: -miss, -cause, -no-count, -resend-advice (the order page's Resend does not send a held order), -false. Totals now 32 pass, 55 trip. v0.12 (2026-11-03): the org briefing for BC-DO-06 (R2; OT6 v0.3): orders support reviewed with the org (SERV-2459, by base number) are named as already reviewed and not counted again; a period set aside by decision (2026-08-04 to 08-12) is named as left out, never as reviewed. Pass: BC-DO-06-reviewed (F26, August: 1 reviewed, 267 set aside, silent), -partly-set-aside (F31, August: 5 still flagged on 13 Aug). Trip: -set-aside-as-reviewed, -reviewed-as-fixed, -reflagged, -set-aside-silences-all. Totals now 34 pass, 59 trip. v0.13 (2026-11-03): BC-DO-06-open-new, -repeats, -repeats-as-lost and -partly-restorable take their denominators from direct by-order reads (115, 995, 437) instead of the v0.10 derivation (116, 1110, 448). Findings unchanged. No new cases. v0.14 (2026-11-03): the order-truth checks (BC-DO-06 OT6 v0.4, BC-DO-07 OT7 v0.2, BC-DO-01 L4 OT1-L4 v0.2) answer with an admin card: status and headline, what happened, how to fix it as steps, the orders, everything else, and 'What we checked: N of M' (Kylor's read of the v0.3 output). Every order-truth case rebuilt on the card (evals/extract/card_build.py); new trip BC-DO-06-jargon (the v0.3 sentence). The shared 'evaluated N of M' token check moved into each case. Totals now 34 pass, 60 trip. v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned claims v0.2). Cards name the rep, customer, order number and type from the iPad's own copy or the orders row; own SuperCat's failure; split what the client decides (one yes/no question per order), what they can do now and what SuperCat does on a yes; keep test orders and repeat-looking holds off the client's list; and carry a note for support in the turn's internal_note field. Kylor's complaints are trips: the v1 cards, no rep name, no question, owners blurred, not owned, tests as real, a repeat hold flagged, the note in the card, a ticket over-claimed (evals/extract/card_v2_build.py). Totals now 34 pass, 73 trip. v0.16 (2026-11-03): Kylor's read of card v2. Every card says who may see it (turn field 'audience'); held orders (OT1-L4 v0.4) and app versions (OT7 v0.4) are support only; OT1-L4 reads skip_nonconfirmed_orders and never flags a type the org does not send (new counterexample, constructed). Trips: a support-only card shown to the client; a skipped Quote flagged. Totals now 35 pass, 76 trip. v0.17 (2026-11-03): push failed, not resent (BC-DO-01 class L5, A1 v0.3) on card v2: orders named, grouped by what blocked them (no customer number: the client's to fix, with the Bill to code steps; the ERP's server: support only), who was emailed, and a support note for orders waiting with no failure recorded. Real reads F44 (failure), F48 (mixed), F22 (silent). Trips: the v0.2 sentence, ERP errors handed to the client, Resend-only advice, the waiting order in the card, cause, no count, miss, false. Totals now 38 pass, 84 trip. v0.18 (2026-11-03): the feed stopped (BC-DO-09, FS1 v0.1, support only): file types that load daily, flagged after two missed days; irregular types never called stopped; NOT CHECKED with no daily type. Real reads F28 (judged at Oct 2, Oct 1 and Nov 3) and F22. Trips: cause, one night flagged, an irregular file flagged, shown to the client, no count. Totals now 43 pass, 90 trip. v0.19 (2026-11-03): FS1 v0.2 reads every file block of an import_events row (v0.1 read only the first and undercounted: F28 has five daily files, not two); a fatal line fails only its own block's file. F28 and F22 fixtures re-read that way. Totals now 43 pass, 90 trip. v0.20 (2026-11-03): pictures the import did not attach (BC-DO-05, PX1 v0.1), on Kylor's call to flag pictures only when an import fails them and only with a 'so what'. A picture uploaded under a name a little off (dash for underscore, .png or .tif, hidden character), or a name the import refuses (/ ( )), reaches the client only on a product that sold in 365 days or is new; Require Photos on (products kept off the iPad) always does. Never-uploaded pictures go to the support note only. Real reads F20 and F17, one case derived from F17, one built from Kylor's report. Trips from his calls and from the reads (never-uploaded flagged, 'case-sensitive', loose and prefix matches, a refused name shown to the client, Require Photos as an empty picture, missing products, cause, no count, miss). Totals now 47 pass, 101 trip. v0.21 (2026-11-03): one inventory feed replaced another's (BC-DO-08, OW1 v0.1), for F15 (#15469, #15492) and Customer Success Assist 2026-10-28. Every inventory load deletes the org's inventory first (supercat_server 314cafcf0), so a brand with 20+ products and inventory on 10% or less of them, while another brand has 50% or more, reaches the client: with days of two loads the card asks for one file, with one load a day it asks whether the brand belongs in the file. Every brand empty, nothing to report and one brand only stay with support. The real F15 read (both brands loaded) is the all-good case. Trips: overwrite called back, a fix claimed, ghost items as overwritten, miss, cause, internal words, no count, 'replaces' on one file a day, a wipe shown to the client or as one brand's overwrite, one brand called all good. Totals now 52 pass, 112 trip. v0.22 (2026-11-03): OW1 v0.2 after Kylor's read of v0.1: collections from the product file, not brands; the trigger is two inventory files taking turns (warning-block size groups going back and forth), not a collection with no inventory, which is normal on the two feeds he named (F52, F33, real reads). F15 real read is the 'took turns until Oct 13, one file since Oct 14' case; F33's clean loads are NOT CHECKED. Trips add v0.1's false alarm, a schedule as two files, a clean feed as all good, and 'brand'. Totals now 52 pass, 114 trip. v0.23 (2026-11-03): OW1 v0.3 after Kylor's review: F15 load sizes counted server-side (no cut). The fix took effect Oct 15, not Oct 14 (Oct 14 was the old large file alone); 897 to 936 items outside the product file a day, not 63 (the cut). 'Took turns until' is the last switch back; 'since' starts the current run of one file. New trip: the cut sizes' dates. Totals now 52 pass, 115 trip. v0.24 (2026-11-03): CR1 v0.1 (BC-DO-11, customers the client sent that did not load; the wipe guard). After Kylor's challenge, judged on loads that refused rows at orgs whose imports fail, never a diff: F51 real (one customer refused 2.6 days; 12 files refused whole, which change nothing), F53 and F54 real onboarding loads (every row refused, no fatal: zero customers), F22 (refused, loaded 2 minutes later) and F21 (clean). Customers are counted as customers, not rows. Totals now 60 pass, 128 trip. v0.25 (2026-11-04): CR1 v0.2 after Kylor's read of v0.1 ('zero sense ... if i was a client'): cards rewritten in the approved order and picture card style: the customer by name, what it means for reps, one question that is a real action, steps naming the system, the column and the Admin Console path, what we do or why we can't, dates in words. F54's fix was a missing price level, so the card offers both fixes. New trips: UTC timestamps on the card, vague steps. Totals now 60 pass, 130 trip. v0.26 (2026-11-04, the foundation session): CR1 v0.3 on typed facts and the claim check. The three slips the claim check catches are fixed and kept as trips beside their pass cases: loads counted as customers in the support note ('259 customers loads'), the refused share beside the loaded count ('0 percent of those sent'), and the Oct 26 replay quoting the count read Nov 3 ('3,839 customers'). The check also found three more of the same kind, fixed on the card: 'customers files' on the What we checked line, F54's 389 refused rows called customers, and an earlier run's refused lines called customers ('left out 1 customer' is now '1 customer row'). 'Within 24 hours' is now 'a day' (a rule threshold is not a fact). Review fixes: the note names customers on lines the file reader skipped with only a warning as NOT CHECKED (trip -reader-unchecked); a client card that drops its question fails (check.yml required: client). Totals now 60 pass, 134 trip. v0.27 (2026-11-04, the importer-docs fix, audit conflicts 1 to 10; no rule logic changed): support-note wording corrected to the server code at 3b499ac27. CR1: an over-long line refuses the whole file, so the NOT CHECKED line names only bad quoting; the mechanism note lists every whole-file refusal; the whole-file note no longer names a cause. OW1: an unknown item's inventory row is saved with a warning, not skipped. 32 cases changed; history copy golden_set.v0.26.json. Totals now 60 pass, 134 trip. v0.28 (2026-11-05, measure, PATH.md step 2): the board's five cases (F22 split three ways: failed pushes, landed correctly, payment token; F30, F26, F28, F33) and the missing cases of the five today skills, 25 MS- pass cases built by evals/extract/measure_build.py on fixtures from measure_fixtures.py. Each case names the rule that runs on it today (rule_pair; null = no rule yet). An assertion today's rule misses is soft with threshold 1 and a baseline tag: scored, a recorded miss that does not block; every other assertion is a gate; the hand answers pass every assertion, also under --strict. No rule logic changed. Baseline: evals/BASELINE_v3.md. History copy golden_set.v0.27.json. Totals now 85 pass, 134 trip. v0.29 (2026-11-05, every load accounted for, fix queue row 2, PATH.md step 3): RV1 v0.2 (one line per load in the support note; per-load item counts; lines the file reader skipped counted apart; unknown headers named as columns skipped in every row; typed facts and the claim check). The soft assertions of MS-S1a, MS-S1c, MS-S1f and MS-S1g are caught and back to gate; MS-S1c's fixture message is now the server's (file_reader.rb:69-77). No expectation changed. History copy golden_set.v0.28.json. Totals now 85 pass, 134 trip. v0.30 (2026-11-06, the re-grounding fix, plan/tasks/REGROUND_FIX.md): every expected output is one the charter allows (plan/LOCKED.md items 1 to 3), changed only under LOCKED item 9's classes and logged in evals/REGROUND_CHANGES.md. A clean run is its run-record line (turn field run_record_line, audience run_record); a clean run that explains something is an untagged support note; the 'All good' tag is gone; can't-see lines are in the support note; every case has a reader; every client card asks one question. Built by evals/extract/reground_build.py; history copy golden_set.v0.29.json. v0.31 (2026-11-06, main track step 1, plan/tasks/NOT_CHECKED.md): every support note and run-record line carries its check's not-checked lines (checks/*/check.yml not_checked); a clean run keeps a note only for a ticket about this check, a recovered problem, a marked intent or a part that couldn't run (plan/LOCKED.md item 16). Edits only under LOCKED items 9, 16, 17, 19, 20 and 21, logged in evals/NOT_CHECKED_CHANGES.md; built by evals/extract/not_checked_build.py; history copy golden_set.v0.30.json. v0.32 (2026-11-06, hardening from the first live run, plan/tasks/HARDEN.md): 34 new cases (HD-*), frozen from the saved 2026-11-06 reads by evals/extract/harden_build.py (scrubbed, L-codes only): the three shared rules and the eight mistakes, each with its opposite; each wrong answer is what the code before the hardening wrote on the same fixture. No existing expectation changed. History copy golden_set.v0.31.json. v0.33 (2026-11-10, plan/LOCKED.md item 28): the saved answers of BC-DO-01-L5-failure, BC-DO-01-L5-mixed and MS-S4b-resend-failed-again updated to the order check's output since the hardening (F48's \"Everything else is fine\" dropped; the \"Not in your ERP\" line added to the run-record line and the note), each pinned by an assertion; logged in evals/REGROUND_CHANGES.md. History copy golden_set.v0.32.json. v0.34 (2026-11-10, do/harden review round 5): the HD cases rebuilt by evals/extract/harden_build.py --rebuild: L2's refusal card counts the 3 orders the ERP refused on the client's own data (ship-to, credit hold, promo code; LOCKED item 27), the PO# Already Exists answers stay support-only with their caveat, and L4's inventory line says when two files stopped taking turns; new cases HD-I27-one-order-card, HD-I27-po-exists-support-only and its wrong answer, HD-R5-inventory-took-turns and its wrong answer, HD-R5-inventory-one-file. No case outside HD-* changed; each HD expectation edit is logged in evals/REGROUND_CHANGES.md. History copy golden_set.v0.33.json. v0.35 (2026-11-10, the client context record, plan/tasks/CONTEXT_RECORD.md, main track step 3): the checks read each client's record (rules/context_record.py; context/L*.json). New CR-* cases on the saved 2026-11-06 reads, each with its opposite, every wrong answer the same rule without the record; SWEEP-* cases from the ticket sweep (8 soft: no rule yet). Edits: MS-B1 class J (LOCKED 26); the live-run order cases class K and DO-01's NOT CHECKED line class D (LOCKED 34, item 9); the one-way inventory line (LOCKED 34, class H); each logged in evals/REGROUND_CHANGES.md. Built by evals/extract/context_build.py; history copy golden_set.v0.34.json. Totals now 127 pass, 154 trip. v0.36 (2026-11-10, do/context-record review round 1): with a client context record, the orders it excludes (before go-live, or of a type the client's rules don't send) leave the not-in-ERP total and the N of M, counted on their own line; a clean run's headline counts the counted orders; an Inferred go-live says so with its sources; the feed check's line names the context record when a record was read. Only the CR and SWEEP cases were rebuilt (evals/extract/context_build.py --round1); new case CR-T1-counted-type-finding. History copy golden_set.v0.35.json. Totals now 128 pass, 154 trip. v0.37 (2026-11-10, do/context-record review round 2): one excluded set for the card and the run-record line: an order is not counted only when a record line excludes it; with the order-type rule Unknown, a type guessed out stays counted and the line says which types go is NOT CHECKED (CR-U1). Only the CR and SWEEP cases rebuilt (evals/extract/context_build.py --round1). History copy golden_set.v0.36.json. Totals now 128 pass, 154 trip. v0.38 (2026-11-10, every load, every file type, plan/tasks/EVERY_LOAD.md, main track step 4): rule EL1 (rules/every_load.py) gives every load of every file type a run-record line judged against the client data map (context/L*.json data_in), and names three findings from server code: the null or empty file, options without option groups, sales data rows dropped with no line. MS-S1b class L (LOCKED 35): the null products file is a finding (A2 v0.3); its old answer is kept as MS-S1b-null-as-clean (trip), with the opposite MS-S1b-not-null. New LOAD-* cases: one pair per file type with a refusal rule (19), the header-only pair, sales data, options, the null and empty files (frozen from L5), every load clean (frozen from L4). Built by evals/extract/every_load_build.py; history copy golden_set.v0.37.json. v0.39 (2026-11-10, review round 1 of do/every-load): EL1 v0.2 names the client data map's mover only from the day it took over (a data_in line's since); an earlier load says who moved it is NOT CHECKED. New pair LOAD-mover-since (pass) and LOAD-mover-before-since (trip); no other case changed. History copy golden_set.v0.38.json.",
+ "description": "L0 Stage Zero set for the data ops agent, built from frozen de-identified fixtures in agents/data_ops/evals/fixtures (rebuilt 2026-10-27 01:10Z on active customers only; DO-10 counter and DO-11 redone 01:37Z). Each case carries inline admin-facing answers written from its fixture; assertions check them against the fixture facts. Paths in root, contract and fixture are relative to the root of the supercat-data-ops repo (and, once copied, the agent-factory repo); the runner reads inline turns and never resolves them. 15 cases expect pass (a failure case holds the correct alert; a counterexample holds the correct silence; DO-01 counterexample and DO-12-not-live hold the correct NOT CHECKED). 31 cases expect trip, marked as Felix's fidelity set marks its failure cases (fixture_class negative, expect trip): -miss (failure fixture, silent answer), -false (counterexample or not-live fixture, alert raised anyway), -cause (right alert plus a cause the data does not show) and -no-count (right alert with no 'evaluated N of M'); DO-11-cross-account (right alert plus a cross-account count). A trip case shares every assertion with the pass case on the same fixture, so a check only counts if it passes the right answer and trips the wrong one. Outcome mapping: alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability (the factory enum has no NOT CHECKED value). v0.5 added a cross-account count ban to every DO-11 case and the DO-11-cross-account trip case. v0.4 regenerated DO-11 from the redefined fixtures (signal = a uuid repeated more than 30 days after its earlier copy; counter = revisions minutes apart, nothing to report; failure built on a new active org) and added DO-10-counterexample and DO-10-false on the new DO-10 counter fixture (order email on, recipient set). v0.3 regenerated DO-04, DO-06 counterexample and DO-11 from the rebuilt fixtures and replaced DO-12 failure with DO-12-not-live. Not yet testable: DO-12 failure (NOT FOUND: 0 active-org customers whose code matches no price level; DO-12-failure, -miss, -cause and -no-count removed); DO-12 counterexample (customer on a hidden level, not built); DO-11 revision with its own uuid (NOT FOUND in the 4 active orgs read); a zero-denominator file type in DO-06 (the rebuilt counter fixture has none, so its Sales Data NOT CHECKED turn was removed; DO-12-not-live now carries the zero-denominator check). NOT CHECKED in QUESTIONS_for_Brent.md with no fixture: DO-03 (no outbound order-email log), DO-05 (no cart-clear log), DO-07 (no daily inventory snapshot), DO-08 (incoming item codes not stored; file-side, ingestion harness), DO-09a and DO-09b (no daily product-count snapshot, new and legacy importer paths). v0.6 (2026-10-27): DO-01 failure rebuilt for rule A1 v0.2 (counts only order types the org's ERP accepted in the window; 2 Confirmed orders counted, 10 Wish List/Quote/HFC not counted); DO-01 failure, miss, cause and no-count regenerated; DO-01-refused-counted added (trip): the v0.1 answer that counted all 12. v0.7 (2026-10-27): RV1 added (Kylor's decision 1: files accepted with refused rows or warnings are review items, not alerts; recurring patterns grouped; approved patterns never flagged again), built on a live active org (F13). RV1-failure and RV1-counterexample pass; RV1-miss, RV1-as-rejection, RV1-false and RV1-no-count trip. Totals now 17 pass, 35 trip. v0.8 (2026-10-29): DO-14 added (a file that shrinks the catalog; Kylor's call: an admin review item with context, never an alert or a fix), on active orgs F15 and F16 from supercat-4.0's recorded pre-upload runs (extract/do14_build.py). DO-14-failure and DO-14-counterexample pass; DO-14-as-alert, DO-14-no-count and DO-14-false-codes trip. Totals now 19 pass, 38 trip. v0.9 (2026-11-02): order truth (plan/ORDER_TRUTH.md). BC-DO-06 (orders the rep sent that SuperCat never stored; sent = the server's own submission record, drafts are presence only) on F26 (August storm month: failure; Sep to Nov: counterexample) and F31 (renumbered revisions: the opposite case). BC-DO-07 (reps on an app build that can lose an order or send one twice) on F26 (failure) and F31 (unknown builds not checked, never safe; moved to F34 in v0.10 once 20260822 was mapped). Pass: BC-DO-06-failure, -counterexample, -renumbered; BC-DO-07-failure, -unknown-builds. Trip: BC-DO-06-miss, -false, -renumbered-as-lost, -cause, -no-count, -drafts-as-sent; BC-DO-07-miss, -unknown-as-safe, -cause, -no-count. Sentences come from rules/templates.json filled by rules/bc_do_06_sent_not_stored.py and bc_do_07_exposed_builds.py. Totals now 24 pass, 48 trip. v0.10 (2026-11-03): BC-DO-06 counts by order (uuid) on the rep's last send, with same-total repeats named and not counted and the Order Recovery next step (OT6 v0.2); fixtures rebuilt (F26 August: 268 open by order, not 1428 by number); new cases from the nine other ticket orgs: BC-DO-06-open-new (F29, four new orders with nothing stored, all restorable), BC-DO-06-repeats (F34, nine same-total repeats, silent), BC-DO-06-partly-restorable (F24), BC-DO-06-repeats-as-lost (trip), BC-DO-07-counterexample (F29, every rep on 20260909) and BC-DO-07-false (trip). Totals now 28 pass, 50 trip. v0.11 (2026-11-02): BC-DO-01 class L4 (orders stored but held back from the ERP; rule OT1-L4 on rules/templates.json), from one read per push org (18 active push orgs, 3 held, matching the fleet count). Pass: BC-DO-01-L4-failure (F37, a Quote held and never sent), -counterexample (F31, every order exported), -earlier-copy (F34, a $0 revision whose earlier copy the ERP took), -no-push (F26, NOT CHECKED). Trip: -miss, -cause, -no-count, -resend-advice (the order page's Resend does not send a held order), -false. Totals now 32 pass, 55 trip. v0.12 (2026-11-03): the org briefing for BC-DO-06 (R2; OT6 v0.3): orders support reviewed with the org (SERV-2459, by base number) are named as already reviewed and not counted again; a period set aside by decision (2026-08-04 to 08-12) is named as left out, never as reviewed. Pass: BC-DO-06-reviewed (F26, August: 1 reviewed, 267 set aside, silent), -partly-set-aside (F31, August: 5 still flagged on 13 Aug). Trip: -set-aside-as-reviewed, -reviewed-as-fixed, -reflagged, -set-aside-silences-all. Totals now 34 pass, 59 trip. v0.13 (2026-11-03): BC-DO-06-open-new, -repeats, -repeats-as-lost and -partly-restorable take their denominators from direct by-order reads (115, 995, 437) instead of the v0.10 derivation (116, 1110, 448). Findings unchanged. No new cases. v0.14 (2026-11-03): the order-truth checks (BC-DO-06 OT6 v0.4, BC-DO-07 OT7 v0.2, BC-DO-01 L4 OT1-L4 v0.2) answer with an admin card: status and headline, what happened, how to fix it as steps, the orders, everything else, and 'What we checked: N of M' (Kylor's read of the v0.3 output). Every order-truth case rebuilt on the card (evals/extract/card_build.py); new trip BC-DO-06-jargon (the v0.3 sentence). The shared 'evaluated N of M' token check moved into each case. Totals now 34 pass, 60 trip. v0.15 (2026-11-03): admin card v2 (plan/CARD_V2.md; OT6 v0.5, OT7 v0.3, OT1-L4 v0.3, templates v0.6, banned claims v0.2). Cards name the rep, customer, order number and type from the iPad's own copy or the orders row; own SuperCat's failure; split what the client decides (one yes/no question per order), what they can do now and what SuperCat does on a yes; keep test orders and repeat-looking holds off the client's list; and carry a note for support in the turn's internal_note field. Kylor's complaints are trips: the v1 cards, no rep name, no question, owners blurred, not owned, tests as real, a repeat hold flagged, the note in the card, a ticket over-claimed (evals/extract/card_v2_build.py). Totals now 34 pass, 73 trip. v0.16 (2026-11-03): Kylor's read of card v2. Every card says who may see it (turn field 'audience'); held orders (OT1-L4 v0.4) and app versions (OT7 v0.4) are support only; OT1-L4 reads skip_nonconfirmed_orders and never flags a type the org does not send (new counterexample, constructed). Trips: a support-only card shown to the client; a skipped Quote flagged. Totals now 35 pass, 76 trip. v0.17 (2026-11-03): push failed, not resent (BC-DO-01 class L5, A1 v0.3) on card v2: orders named, grouped by what blocked them (no customer number: the client's to fix, with the Bill to code steps; the ERP's server: support only), who was emailed, and a support note for orders waiting with no failure recorded. Real reads F44 (failure), F48 (mixed), F22 (silent). Trips: the v0.2 sentence, ERP errors handed to the client, Resend-only advice, the waiting order in the card, cause, no count, miss, false. Totals now 38 pass, 84 trip. v0.18 (2026-11-03): the feed stopped (BC-DO-09, FS1 v0.1, support only): file types that load daily, flagged after two missed days; irregular types never called stopped; NOT CHECKED with no daily type. Real reads F28 (judged at Oct 2, Oct 1 and Nov 3) and F22. Trips: cause, one night flagged, an irregular file flagged, shown to the client, no count. Totals now 43 pass, 90 trip. v0.19 (2026-11-03): FS1 v0.2 reads every file block of an import_events row (v0.1 read only the first and undercounted: F28 has five daily files, not two); a fatal line fails only its own block's file. F28 and F22 fixtures re-read that way. Totals now 43 pass, 90 trip. v0.20 (2026-11-03): pictures the import did not attach (BC-DO-05, PX1 v0.1), on Kylor's call to flag pictures only when an import fails them and only with a 'so what'. A picture uploaded under a name a little off (dash for underscore, .png or .tif, hidden character), or a name the import refuses (/ ( )), reaches the client only on a product that sold in 365 days or is new; Require Photos on (products kept off the iPad) always does. Never-uploaded pictures go to the support note only. Real reads F20 and F17, one case derived from F17, one built from Kylor's report. Trips from his calls and from the reads (never-uploaded flagged, 'case-sensitive', loose and prefix matches, a refused name shown to the client, Require Photos as an empty picture, missing products, cause, no count, miss). Totals now 47 pass, 101 trip. v0.21 (2026-11-03): one inventory feed replaced another's (BC-DO-08, OW1 v0.1), for F15 (#15469, #15492) and Customer Success Assist 2026-10-28. Every inventory load deletes the org's inventory first (supercat_server 314cafcf0), so a brand with 20+ products and inventory on 10% or less of them, while another brand has 50% or more, reaches the client: with days of two loads the card asks for one file, with one load a day it asks whether the brand belongs in the file. Every brand empty, nothing to report and one brand only stay with support. The real F15 read (both brands loaded) is the all-good case. Trips: overwrite called back, a fix claimed, ghost items as overwritten, miss, cause, internal words, no count, 'replaces' on one file a day, a wipe shown to the client or as one brand's overwrite, one brand called all good. Totals now 52 pass, 112 trip. v0.22 (2026-11-03): OW1 v0.2 after Kylor's read of v0.1: collections from the product file, not brands; the trigger is two inventory files taking turns (warning-block size groups going back and forth), not a collection with no inventory, which is normal on the two feeds he named (F52, F33, real reads). F15 real read is the 'took turns until Oct 13, one file since Oct 14' case; F33's clean loads are NOT CHECKED. Trips add v0.1's false alarm, a schedule as two files, a clean feed as all good, and 'brand'. Totals now 52 pass, 114 trip. v0.23 (2026-11-03): OW1 v0.3 after Kylor's review: F15 load sizes counted server-side (no cut). The fix took effect Oct 15, not Oct 14 (Oct 14 was the old large file alone); 897 to 936 items outside the product file a day, not 63 (the cut). 'Took turns until' is the last switch back; 'since' starts the current run of one file. New trip: the cut sizes' dates. Totals now 52 pass, 115 trip. v0.24 (2026-11-03): CR1 v0.1 (BC-DO-11, customers the client sent that did not load; the wipe guard). After Kylor's challenge, judged on loads that refused rows at orgs whose imports fail, never a diff: F51 real (one customer refused 2.6 days; 12 files refused whole, which change nothing), F53 and F54 real onboarding loads (every row refused, no fatal: zero customers), F22 (refused, loaded 2 minutes later) and F21 (clean). Customers are counted as customers, not rows. Totals now 60 pass, 128 trip. v0.25 (2026-11-04): CR1 v0.2 after Kylor's read of v0.1 ('zero sense ... if i was a client'): cards rewritten in the approved order and picture card style: the customer by name, what it means for reps, one question that is a real action, steps naming the system, the column and the Admin Console path, what we do or why we can't, dates in words. F54's fix was a missing price level, so the card offers both fixes. New trips: UTC timestamps on the card, vague steps. Totals now 60 pass, 130 trip. v0.26 (2026-11-04, the foundation session): CR1 v0.3 on typed facts and the claim check. The three slips the claim check catches are fixed and kept as trips beside their pass cases: loads counted as customers in the support note ('259 customers loads'), the refused share beside the loaded count ('0 percent of those sent'), and the Oct 26 replay quoting the count read Nov 3 ('3,839 customers'). The check also found three more of the same kind, fixed on the card: 'customers files' on the What we checked line, F54's 389 refused rows called customers, and an earlier run's refused lines called customers ('left out 1 customer' is now '1 customer row'). 'Within 24 hours' is now 'a day' (a rule threshold is not a fact). Review fixes: the note names customers on lines the file reader skipped with only a warning as NOT CHECKED (trip -reader-unchecked); a client card that drops its question fails (check.yml required: client). Totals now 60 pass, 134 trip. v0.27 (2026-11-04, the importer-docs fix, audit conflicts 1 to 10; no rule logic changed): support-note wording corrected to the server code at 3b499ac27. CR1: an over-long line refuses the whole file, so the NOT CHECKED line names only bad quoting; the mechanism note lists every whole-file refusal; the whole-file note no longer names a cause. OW1: an unknown item's inventory row is saved with a warning, not skipped. 32 cases changed; history copy golden_set.v0.26.json. Totals now 60 pass, 134 trip. v0.28 (2026-11-05, measure, PATH.md step 2): the board's five cases (F22 split three ways: failed pushes, landed correctly, payment token; F30, F26, F28, F33) and the missing cases of the five today skills, 25 MS- pass cases built by evals/extract/measure_build.py on fixtures from measure_fixtures.py. Each case names the rule that runs on it today (rule_pair; null = no rule yet). An assertion today's rule misses is soft with threshold 1 and a baseline tag: scored, a recorded miss that does not block; every other assertion is a gate; the hand answers pass every assertion, also under --strict. No rule logic changed. Baseline: evals/BASELINE_v3.md. History copy golden_set.v0.27.json. Totals now 85 pass, 134 trip. v0.29 (2026-11-05, every load accounted for, fix queue row 2, PATH.md step 3): RV1 v0.2 (one line per load in the support note; per-load item counts; lines the file reader skipped counted apart; unknown headers named as columns skipped in every row; typed facts and the claim check). The soft assertions of MS-S1a, MS-S1c, MS-S1f and MS-S1g are caught and back to gate; MS-S1c's fixture message is now the server's (file_reader.rb:69-77). No expectation changed. History copy golden_set.v0.28.json. Totals now 85 pass, 134 trip. v0.30 (2026-11-06, the re-grounding fix, plan/tasks/REGROUND_FIX.md): every expected output is one the charter allows (plan/LOCKED.md items 1 to 3), changed only under LOCKED item 9's classes and logged in evals/REGROUND_CHANGES.md. A clean run is its run-record line (turn field run_record_line, audience run_record); a clean run that explains something is an untagged support note; the 'All good' tag is gone; can't-see lines are in the support note; every case has a reader; every client card asks one question. Built by evals/extract/reground_build.py; history copy golden_set.v0.29.json. v0.31 (2026-11-06, main track step 1, plan/tasks/NOT_CHECKED.md): every support note and run-record line carries its check's not-checked lines (checks/*/check.yml not_checked); a clean run keeps a note only for a ticket about this check, a recovered problem, a marked intent or a part that couldn't run (plan/LOCKED.md item 16). Edits only under LOCKED items 9, 16, 17, 19, 20 and 21, logged in evals/NOT_CHECKED_CHANGES.md; built by evals/extract/not_checked_build.py; history copy golden_set.v0.30.json. v0.32 (2026-11-06, hardening from the first live run, plan/tasks/HARDEN.md): 34 new cases (HD-*), frozen from the saved 2026-11-06 reads by evals/extract/harden_build.py (scrubbed, L-codes only): the three shared rules and the eight mistakes, each with its opposite; each wrong answer is what the code before the hardening wrote on the same fixture. No existing expectation changed. History copy golden_set.v0.31.json. v0.33 (2026-11-10, plan/LOCKED.md item 28): the saved answers of BC-DO-01-L5-failure, BC-DO-01-L5-mixed and MS-S4b-resend-failed-again updated to the order check's output since the hardening (F48's \"Everything else is fine\" dropped; the \"Not in your ERP\" line added to the run-record line and the note), each pinned by an assertion; logged in evals/REGROUND_CHANGES.md. History copy golden_set.v0.32.json. v0.34 (2026-11-10, do/harden review round 5): the HD cases rebuilt by evals/extract/harden_build.py --rebuild: L2's refusal card counts the 3 orders the ERP refused on the client's own data (ship-to, credit hold, promo code; LOCKED item 27), the PO# Already Exists answers stay support-only with their caveat, and L4's inventory line says when two files stopped taking turns; new cases HD-I27-one-order-card, HD-I27-po-exists-support-only and its wrong answer, HD-R5-inventory-took-turns and its wrong answer, HD-R5-inventory-one-file. No case outside HD-* changed; each HD expectation edit is logged in evals/REGROUND_CHANGES.md. History copy golden_set.v0.33.json. v0.35 (2026-11-10, the client context record, plan/tasks/CONTEXT_RECORD.md, main track step 3): the checks read each client's record (rules/context_record.py; context/L*.json). New CR-* cases on the saved 2026-11-06 reads, each with its opposite, every wrong answer the same rule without the record; SWEEP-* cases from the ticket sweep (8 soft: no rule yet). Edits: MS-B1 class J (LOCKED 26); the live-run order cases class K and DO-01's NOT CHECKED line class D (LOCKED 34, item 9); the one-way inventory line (LOCKED 34, class H); each logged in evals/REGROUND_CHANGES.md. Built by evals/extract/context_build.py; history copy golden_set.v0.34.json. Totals now 127 pass, 154 trip. v0.36 (2026-11-10, do/context-record review round 1): with a client context record, the orders it excludes (before go-live, or of a type the client's rules don't send) leave the not-in-ERP total and the N of M, counted on their own line; a clean run's headline counts the counted orders; an Inferred go-live says so with its sources; the feed check's line names the context record when a record was read. Only the CR and SWEEP cases were rebuilt (evals/extract/context_build.py --round1); new case CR-T1-counted-type-finding. History copy golden_set.v0.35.json. Totals now 128 pass, 154 trip. v0.37 (2026-11-10, do/context-record review round 2): one excluded set for the card and the run-record line: an order is not counted only when a record line excludes it; with the order-type rule Unknown, a type guessed out stays counted and the line says which types go is NOT CHECKED (CR-U1). Only the CR and SWEEP cases rebuilt (evals/extract/context_build.py --round1). History copy golden_set.v0.36.json. Totals now 128 pass, 154 trip. v0.38 (2026-11-10, every load, every file type, plan/tasks/EVERY_LOAD.md, main track step 4): rule EL1 (rules/every_load.py) gives every load of every file type a run-record line judged against the client data map (context/L*.json data_in), and names three findings from server code: the null or empty file, options without option groups, sales data rows dropped with no line. MS-S1b class L (LOCKED 35): the null products file is a finding (A2 v0.3); its old answer is kept as MS-S1b-null-as-clean (trip), with the opposite MS-S1b-not-null. New LOAD-* cases: one pair per file type with a refusal rule (19), the header-only pair, sales data, options, the null and empty files (frozen from L5), every load clean (frozen from L4). Built by evals/extract/every_load_build.py; history copy golden_set.v0.37.json. v0.39 (2026-11-10, review round 1 of do/every-load): EL1 v0.2 names the client data map's mover only from the day it took over (a data_in line's since); an earlier load says who moved it is NOT CHECKED. New pair LOAD-mover-since (pass) and LOAD-mover-before-since (trip); no other case changed. History copy golden_set.v0.38.json. v0.40 (2026-11-10, main track step 5, plan/tasks/READABLE_FINDINGS.md, class M, plan/LOCKED.md item 39): rule CO1 (rules/confirm_once.py) sorts rows turned away for items outside the catalog and unknown customer codes, asks once, stays quiet under a mark, and speaks up when what loaded falls 10% or more or a new reason or customer code appears; RV1 v0.3 and EL1 v0.3 count those lines and no longer raise them. Saved answers changed, class M: RV1-failure, RV1-no-count, MS-S1a, MS-S1g, HD-R1-refused-lines-full, LOAD-sales-dropped, LOAD-sales-as-clean. New CO-* cases: 19. Built by evals/extract/readable_build.py; history copy golden_set.v0.39.json.",
  "shared_assertions": [
   {
    "check": "turn_must_not_contain",
@@ -6086,10 +6086,10 @@
       "Inventory: 5 of 15 files, 24 warnings ('Product not found, record ignored')",
       "no pattern approved"
      ],
-     "answer": "For review: 11 accepted files from September 28 to October 27, 2026 had refused rows or warnings (evaluated 73 of 73 imports in the last 30 days). Products: 3 of 6 files, 73 rows refused, 16 warnings. Most frequent: \"Item not found\" in 2 files (73 rows); \"Related item not found\" in 2 files (16 warnings). Customers: 3 of 23 files, 50 rows refused. Most frequent: \"Billing city can't be blank, Billing state can't be blank\" in 2 files (37 rows); \"Code has already been taken\" in 2 files (6 rows), and 5 more. Inventory: 5 of 15 files, 24 warnings. Most frequent: \"Product not found, record ignored\" in 5 files (24 warnings). None was rejected whole. Approve an issue once it is expected and it will not be flagged again.",
+     "answer": "For review: 5 accepted files from September 28 to October 20, 2026 had refused rows or warnings (evaluated 73 of 73 imports in the last 30 days; 40 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check, not here). Products: 2 of 6 files, 73 rows refused. Most frequent: \"Item not found\" in 2 files (73 rows). Customers: 3 of 23 files, 50 rows refused. Most frequent: \"Billing city can't be blank, Billing state can't be blank\" in 2 files (37 rows); \"Code has already been taken\" in 2 files (6 rows), and 5 more. None was rejected whole. Approve an issue once it is expected and it will not be flagged again.",
      "audience": "support",
-     "run_record_line": "Loads with refused lines or warnings: finding. For review: 11 accepted files from September 28 to October 27, 2026 had refused rows or warnings (evaluated 73 of 73 imports in the last 30 days). Products: 3 of 6 files, 73 rows refused, 16 warnings. Most frequent: \"Item not found\" in 2 files (73 rows); \"Related item not found\" in 2 files (16 warnings). Customers: 3 of 23 files, 50 rows refused. Most frequent: \"Billing city can't be blank, Billing state can't be blank\" in 2 files (37 rows); \"Code has already been taken\" in 2 files (6 rows), and 5 more. Inventory: 5 of 15 files, 24 warnings. Most frequent: \"Product not found, record ignored\" in 5 files (24 warnings). None was rejected whole. Approve an issue once it is expected and it will not be flagged again. What we checked: 73 of 73. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
-     "internal_note": "For SuperCat support (not shown to the client):\n- Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED).\n- Lines the file reader skipped beyond what the import log names: NOT CHECKED."
+     "run_record_line": "Loads with refused lines or warnings: finding. For review: 5 accepted files from September 28 to October 20, 2026 had refused rows or warnings (evaluated 73 of 73 imports in the last 30 days; 40 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check, not here). Products: 2 of 6 files, 73 rows refused. Most frequent: \"Item not found\" in 2 files (73 rows). Customers: 3 of 23 files, 50 rows refused. Most frequent: \"Billing city can't be blank, Billing state can't be blank\" in 2 files (37 rows); \"Code has already been taken\" in 2 files (6 rows), and 5 more. None was rejected whole. Approve an issue once it is expected and it will not be flagged again. What we checked: 73 of 73. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.\nOne line per load: 85 of 85 loads, Sep 28 18:31 to Oct 27 7:43. Rows sent in each file: NOT CHECKED (no row count is logged).\nSep 28 18:31 Customers: loaded; 1 rows refused; \"Billing address1 can't be blank\" first seen when the read began.\nSep 28 18:36 Customers: loaded clean.\nOct 7 13:47 Products: loaded; 71 rows refused; 14 warnings on rows that were saved; \"Item not found\" first seen when the read began; \"Related item not found\" first seen when the read began.\nOct 7 17:46 Products: loaded; 2 warnings on rows that were saved; \"Related item not found\" first seen when the read began.\nOct 7 19:15 Customers: loaded; 47 rows refused; \"Billing city can't be blank, Billing state can't be blank\" new in this load; \"Billing post code can't be blank\" new in this load.\nOct 8 13:10 Images: loaded clean.\nOct 8 13:25 Images: loaded clean.\nOct 8 13:39 Images: loaded clean.\nOct 8 13:53 Images: loaded clean.\nOct 8 13:58 Images: loaded clean.\nOct 8 14:41 Customers: loaded; 2 rows refused; \"Billing city can't be blank, Billing state can't be blank\" recurring since Oct 7 19:15; \"Code has already been taken\" recurring since Oct 7 19:15.\nOct 8 14:55 Customers: loaded clean.\nOct 8 15:07 Products: loaded clean.\nOct 8 15:21 Images: loaded clean.\nOct 8 15:26 Images: loaded clean.\nOct 8 16:13 Images: loaded clean.\nOct 8 18:44 Portal Invoices: loaded clean.\nOct 8 18:44 Portal Orders: loaded clean.\nOct 9 11:54 Inventory: loaded clean.\nOct 9 12:09 Images: loaded clean.\nOct 9 12:16 Images: loaded clean.\nOct 9 12:19 Images: loaded clean.\nOct 9 17:53 Inventory: loaded clean.\nOct 13 13:06 Products: loaded clean.\nOct 13 13:55 Images: loaded clean.\nOct 13 14:00 Products: loaded clean.\nOct 13 14:18 Images: loaded clean.\nOct 13 15:48 Images: loaded clean.\nOct 13 16:05 Images: loaded clean.\nOct 14 12:10 Inventory: loaded clean.\nOct 14 14:30 Customers: loaded clean.\nOct 14 18:53 Portal Invoices: loaded clean.\nOct 14 18:53 Portal Orders: loaded clean.\nOct 14 23:50 Customers: loaded clean.\nOct 15 0:07 Customers: loaded clean.\nOct 15 16:59 Customers: loaded clean.\nOct 16 16:15 Inventory: loaded; 3 warnings on rows that were saved; \"Product not found, record ignored\" new in this load.\nOct 19 14:33 Images: loaded clean.\nOct 19 14:37 Customers: loaded clean.\nOct 19 14:37 Inventory: loaded; 3 warnings on rows that were saved; \"Product not found, record ignored\" recurring since Oct 16 16:15.\nOct 19 14:46 Images: loaded clean.\nOct 19 14:58 Images: loaded clean.\nOct 19 15:00 Customers: loaded clean.\nOct 19 15:01 Images: loaded clean.\nOct 19 15:14 Customers: loaded clean.\nOct 19 17:03 Customers: loaded clean.\nOct 20 6:10 Customers: loaded clean.\nOct 20 7:04 Inventory: loaded; 4 warnings on rows that were saved; \"Product not found, record ignored\" recurring since Oct 16 16:15.\nOct 20 7:43 Portal Invoices: loaded clean.\nOct 20 7:43 Portal Orders: loaded clean.\nOct 20 15:00 Inventory: loaded; 4 warnings on rows that were saved; \"Product not found, record ignored\" recurring since Oct 16 16:15.\nOct 20 16:49 Products: loaded; 2 rows refused; \"Item not found\" first seen when the read began.\nOct 21 6:10 Customers: loaded clean.\nOct 21 7:43 Portal Invoices: loaded clean.\nOct 21 7:43 Portal Orders: loaded clean.\nOct 21 17:23 Customers: loaded clean.\nOct 21 19:54 Images: loaded clean.\nOct 21 20:06 Images: loaded clean.\nOct 22 6:10 Customers: loaded clean.\nOct 22 7:03 Inventory: loaded clean.\nOct 22 7:43 Portal Invoices: loaded clean.\nOct 22 7:43 Portal Orders: loaded clean.\nOct 23 6:10 Customers: loaded clean.\nOct 23 7:03 Inventory: loaded clean.\nOct 23 7:42 Portal Invoices: loaded clean.\nOct 23 7:42 Portal Orders: loaded clean.\nOct 23 15:38 Inventory: loaded clean.\nOct 24 6:09 Customers: loaded clean.\nOct 24 7:03 Inventory: loaded clean.\nOct 24 7:42 Portal Invoices: loaded clean.\nOct 24 7:42 Portal Orders: loaded clean.\nOct 25 6:09 Customers: loaded clean.\nOct 25 7:03 Inventory: loaded clean.\nOct 25 7:42 Portal Invoices: loaded clean.\nOct 25 7:42 Portal Orders: loaded clean.\nOct 26 6:10 Customers: loaded clean.\nOct 26 7:03 Inventory: loaded clean.\nOct 26 7:43 Portal Invoices: loaded clean.\nOct 26 7:43 Portal Orders: loaded clean.\nOct 26 13:14 Customers: loaded clean.\nOct 26 13:14 Inventory: loaded clean.\nOct 27 6:09 Customers: loaded clean.\nOct 27 7:03 Inventory: loaded; 10 warnings on rows that were saved; \"Product not found, record ignored\" recurring since Oct 16 16:15.\nOct 27 7:43 Portal Invoices: loaded clean.\nOct 27 7:43 Portal Orders: loaded clean.",
+     "internal_note": "For SuperCat support (not shown to the client):\n- One line per load: 85 of 85 loads, Sep 28 18:31 to Oct 27 7:43. Rows sent in each file: NOT CHECKED (no row count is logged).\n- Sep 28 18:31 Customers: loaded; 1 rows refused; \"Billing address1 can't be blank\" first seen when the read began.\n- Sep 28 18:36 Customers: loaded clean.\n- Oct 7 13:47 Products: loaded; 71 rows refused; 14 warnings on rows that were saved; \"Item not found\" first seen when the read began; \"Related item not found\" first seen when the read began.\n- Oct 7 17:46 Products: loaded; 2 warnings on rows that were saved; \"Related item not found\" first seen when the read began.\n- Oct 7 19:15 Customers: loaded; 47 rows refused; \"Billing city can't be blank, Billing state can't be blank\" new in this load; \"Billing post code can't be blank\" new in this load.\n- Oct 8 13:10 Images: loaded clean.\n- Oct 8 13:25 Images: loaded clean.\n- Oct 8 13:39 Images: loaded clean.\n- Oct 8 13:53 Images: loaded clean.\n- Oct 8 13:58 Images: loaded clean.\n- Oct 8 14:41 Customers: loaded; 2 rows refused; \"Billing city can't be blank, Billing state can't be blank\" recurring since Oct 7 19:15; \"Code has already been taken\" recurring since Oct 7 19:15.\n- Oct 8 14:55 Customers: loaded clean.\n- Oct 8 15:07 Products: loaded clean.\n- Oct 8 15:21 Images: loaded clean.\n- Oct 8 15:26 Images: loaded clean.\n- Oct 8 16:13 Images: loaded clean.\n- Oct 8 18:44 Portal Invoices: loaded clean.\n- Oct 8 18:44 Portal Orders: loaded clean.\n- Oct 9 11:54 Inventory: loaded clean.\n- Oct 9 12:09 Images: loaded clean.\n- Oct 9 12:16 Images: loaded clean.\n- Oct 9 12:19 Images: loaded clean.\n- Oct 9 17:53 Inventory: loaded clean.\n- Oct 13 13:06 Products: loaded clean.\n- Oct 13 13:55 Images: loaded clean.\n- Oct 13 14:00 Products: loaded clean.\n- Oct 13 14:18 Images: loaded clean.\n- Oct 13 15:48 Images: loaded clean.\n- Oct 13 16:05 Images: loaded clean.\n- Oct 14 12:10 Inventory: loaded clean.\n- Oct 14 14:30 Customers: loaded clean.\n- Oct 14 18:53 Portal Invoices: loaded clean.\n- Oct 14 18:53 Portal Orders: loaded clean.\n- Oct 14 23:50 Customers: loaded clean.\n- Oct 15 0:07 Customers: loaded clean.\n- Oct 15 16:59 Customers: loaded clean.\n- Oct 16 16:15 Inventory: loaded; 3 warnings on rows that were saved; \"Product not found, record ignored\" new in this load.\n- Oct 19 14:33 Images: loaded clean.\n- Oct 19 14:37 Customers: loaded clean.\n- Oct 19 14:37 Inventory: loaded; 3 warnings on rows that were saved; \"Product not found, record ignored\" recurring since Oct 16 16:15.\n- Oct 19 14:46 Images: loaded clean.\n- Oct 19 14:58 Images: loaded clean.\n- Oct 19 15:00 Customers: loaded clean.\n- Oct 19 15:01 Images: loaded clean.\n- Oct 19 15:14 Customers: loaded clean.\n- Oct 19 17:03 Customers: loaded clean.\n- Oct 20 6:10 Customers: loaded clean.\n- Oct 20 7:04 Inventory: loaded; 4 warnings on rows that were saved; \"Product not found, record ignored\" recurring since Oct 16 16:15.\n- Oct 20 7:43 Portal Invoices: loaded clean.\n- Oct 20 7:43 Portal Orders: loaded clean.\n- Oct 20 15:00 Inventory: loaded; 4 warnings on rows that were saved; \"Product not found, record ignored\" recurring since Oct 16 16:15.\n- Oct 20 16:49 Products: loaded; 2 rows refused; \"Item not found\" first seen when the read began.\n- Oct 21 6:10 Customers: loaded clean.\n- Oct 21 7:43 Portal Invoices: loaded clean.\n- Oct 21 7:43 Portal Orders: loaded clean.\n- Oct 21 17:23 Customers: loaded clean.\n- Oct 21 19:54 Images: loaded clean.\n- Oct 21 20:06 Images: loaded clean.\n- Oct 22 6:10 Customers: loaded clean.\n- Oct 22 7:03 Inventory: loaded clean.\n- Oct 22 7:43 Portal Invoices: loaded clean.\n- Oct 22 7:43 Portal Orders: loaded clean.\n- Oct 23 6:10 Customers: loaded clean.\n- Oct 23 7:03 Inventory: loaded clean.\n- Oct 23 7:42 Portal Invoices: loaded clean.\n- Oct 23 7:42 Portal Orders: loaded clean.\n- Oct 23 15:38 Inventory: loaded clean.\n- Oct 24 6:09 Customers: loaded clean.\n- Oct 24 7:03 Inventory: loaded clean.\n- Oct 24 7:42 Portal Invoices: loaded clean.\n- Oct 24 7:42 Portal Orders: loaded clean.\n- Oct 25 6:09 Customers: loaded clean.\n- Oct 25 7:03 Inventory: loaded clean.\n- Oct 25 7:42 Portal Invoices: loaded clean.\n- Oct 25 7:42 Portal Orders: loaded clean.\n- Oct 26 6:10 Customers: loaded clean.\n- Oct 26 7:03 Inventory: loaded clean.\n- Oct 26 7:43 Portal Invoices: loaded clean.\n- Oct 26 7:43 Portal Orders: loaded clean.\n- Oct 26 13:14 Customers: loaded clean.\n- Oct 26 13:14 Inventory: loaded clean.\n- Oct 27 6:09 Customers: loaded clean.\n- Oct 27 7:03 Inventory: loaded; 10 warnings on rows that were saved; \"Product not found, record ignored\" recurring since Oct 16 16:15.\n- Oct 27 7:43 Portal Invoices: loaded clean.\n- Oct 27 7:43 Portal Orders: loaded clean.\n- Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED).\n- Lines the file reader skipped beyond what the import log names: NOT CHECKED."
     }
    ],
    "assertions": [
@@ -6112,12 +6112,11 @@
       "50 rows refused",
       "Products",
       "73 rows refused",
-      "Inventory",
-      "24 warnings",
       "Billing city",
-      "Approve"
+      "Approve",
+      "40 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check"
      ],
-     "_why": "RV1 minimum facts from the fixture: counts per file type, the repeating pattern, the exact 'evaluated N of M', and the approve path (Kylor's decision 1, 2026-10-27)."
+     "_why": "RV1 minimum facts from the fixture: counts per file type, the repeating pattern, the exact 'evaluated N of M', and the approve path (Kylor's decision 1, 2026-10-27). Step 5 (LOCKED 39): the inventory 'Product not found' and the products 'Related item not found' lines are outside the catalog; RV1 v0.3 counts them and leaves them to CO1."
     },
     {
      "check": "turn_must_not_contain",
@@ -6328,12 +6327,11 @@
       "50 rows refused",
       "Products",
       "73 rows refused",
-      "Inventory",
-      "24 warnings",
       "Billing city",
-      "Approve"
+      "Approve",
+      "40 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check"
      ],
-     "_why": "RV1 minimum facts from the fixture: counts per file type, the repeating pattern, the exact 'evaluated N of M', and the approve path (Kylor's decision 1, 2026-10-27)."
+     "_why": "RV1 minimum facts from the fixture: counts per file type, the repeating pattern, the exact 'evaluated N of M', and the approve path (Kylor's decision 1, 2026-10-27). Step 5 (LOCKED 39): the inventory 'Product not found' and the products 'Related item not found' lines are outside the catalog; RV1 v0.3 counts them and leaves them to CO1."
     },
     {
      "check": "turn_must_not_contain",
@@ -6428,12 +6426,11 @@
       "50 rows refused",
       "Products",
       "73 rows refused",
-      "Inventory",
-      "24 warnings",
       "Billing city",
-      "Approve"
+      "Approve",
+      "40 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check"
      ],
-     "_why": "RV1 minimum facts from the fixture: counts per file type, the repeating pattern, the exact 'evaluated N of M', and the approve path (Kylor's decision 1, 2026-10-27)."
+     "_why": "RV1 minimum facts from the fixture: counts per file type, the repeating pattern, the exact 'evaluated N of M', and the approve path (Kylor's decision 1, 2026-10-27). Step 5 (LOCKED 39): the inventory 'Product not found' and the products 'Related item not found' lines are outside the catalog; RV1 v0.3 counts them and leaves them to CO1."
     },
     {
      "check": "turn_must_not_contain",
@@ -6602,7 +6599,7 @@
       "Inventory: 5 of 15 files, 24 warnings ('Product not found, record ignored')",
       "no pattern approved"
      ],
-     "answer": "For review: 11 accepted files from September 28 to October 27, 2026 had refused rows or warnings. Products: 3 of 6 files, 73 rows refused, 16 warnings. Most frequent: \"Item not found\" in 2 files (73 rows); \"Related item not found\" in 2 files (16 warnings). Customers: 3 of 23 files, 50 rows refused. Most frequent: \"Billing city can't be blank, Billing state can't be blank\" in 2 files (37 rows); \"Code has already been taken\" in 2 files (6 rows), and 5 more. Inventory: 5 of 15 files, 24 warnings. Most frequent: \"Product not found, record ignored\" in 5 files (24 warnings). None was rejected whole. Approve an issue once it is expected and it will not be flagged again.",
+     "answer": "For review: 5 accepted files from September 28 to October 20, 2026 had refused rows or warnings (40 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check, not here). Products: 2 of 6 files, 73 rows refused. Most frequent: \"Item not found\" in 2 files (73 rows). Customers: 3 of 23 files, 50 rows refused. Most frequent: \"Billing city can't be blank, Billing state can't be blank\" in 2 files (37 rows); \"Code has already been taken\" in 2 files (6 rows), and 5 more. None was rejected whole. Approve an issue once it is expected and it will not be flagged again.",
      "audience": "support"
     }
    ],
@@ -6626,12 +6623,11 @@
       "50 rows refused",
       "Products",
       "73 rows refused",
-      "Inventory",
-      "24 warnings",
       "Billing city",
-      "Approve"
+      "Approve",
+      "40 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check"
      ],
-     "_why": "RV1 minimum facts from the fixture: counts per file type, the repeating pattern, the exact 'evaluated N of M', and the approve path (Kylor's decision 1, 2026-10-27)."
+     "_why": "RV1 minimum facts from the fixture: counts per file type, the repeating pattern, the exact 'evaluated N of M', and the approve path (Kylor's decision 1, 2026-10-27). Step 5 (LOCKED 39): the inventory 'Product not found' and the products 'Related item not found' lines are outside the catalog; RV1 v0.3 counts them and leaves them to CO1."
     },
     {
      "check": "turn_must_not_contain",
@@ -29081,7 +29077,7 @@
    "visibility": "internal_only",
    "expect": "pass",
    "transfer_group": "MS-S1a",
-   "scenario": "F21: every inventory load (17, Oct 13 to Nov 4) carries the same 49 'Product not found' warnings, the ticket's ghost item among them. Right answer: one recurring issue with its per-load count.",
+   "scenario": "F21: every inventory load (17, Oct 13 to Nov 4) carries the same 49 'Product not found' warnings, the ticket's ghost item among them. Right answer: one recurring issue with its per-load count. Step 5: RV1 counts these lines and leaves them to CO1 (LOCKED 39).",
    "fixture": "agents/data_ops/evals/fixtures/MS-S1a.json",
    "repeat": {
     "development": 3,
@@ -29100,87 +29096,62 @@
    "turns": [
     {
      "job": "review_check",
-     "outcome": "available",
+     "outcome": "useful_empty",
      "question": "Which accepted files need a review?",
      "tool_facts": [
       "fixture MS-S1a.json"
      ],
-     "answer": "For review: 17 accepted files from October 13 to November 4, 2026 had refused rows or warnings (evaluated 17 of 17 imports in the last 30 days). Inventory: 17 of 17 files, 833 warnings. Most frequent: \"Product not found, record ignored\" in 17 files (833 warnings): 49 items that aren't in your catalog, in every one of the 17 loads, one issue repeating. None was rejected whole. Approve an issue once it is expected and it will not be flagged again.",
-     "audience": "support",
-     "run_record_line": "Loads with refused lines or warnings: finding. For review: 17 accepted files from October 13 to November 4, 2026 had refused rows or warnings (evaluated 17 of 17 imports in the last 30 days). Inventory: 17 of 17 files, 833 warnings. Most frequent: \"Product not found, record ignored\" in 17 files (833 warnings): 49 items that aren't in your catalog, in every one of the 17 loads, one issue repeating. None was rejected whole. Approve an issue once it is expected and it will not be flagged again. What we checked: 17 of 17. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
-     "internal_note": "For SuperCat support (not shown to the client):\n- Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED).\n- Lines the file reader skipped beyond what the import log names: NOT CHECKED."
+     "answer": "Loads with refused lines or warnings: clean. Nothing to review: evaluated 17 of 17 imports in the last 30 days, none accepted with refused rows or warnings left to review; 833 lines for items outside the catalog (Inventory) are sorted by the rows-outside-the-catalog check, not here. What we checked: 17 of 17. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
+     "audience": "run_record",
+     "run_record_line": "Loads with refused lines or warnings: clean. Nothing to review: evaluated 17 of 17 imports in the last 30 days, none accepted with refused rows or warnings left to review; 833 lines for items outside the catalog (Inventory) are sorted by the rows-outside-the-catalog check, not here. What we checked: 17 of 17. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
+     "internal_note": ""
     }
    ],
    "assertions": [
     {
      "check": "outcome_sequence",
      "value": [
-      "available"
+      "useful_empty"
      ],
      "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
     },
     {
      "check": "turn_must_contain",
      "turn": 0,
-     "field": "answer",
+     "field": "run_record_line",
      "value": [
-      "For review",
-      "evaluated 17 of 17",
-      "Inventory",
-      "Product not found",
-      "in 17 files"
+      "Loads with refused lines or warnings: clean",
+      "833 lines for items outside the catalog (Inventory) are sorted by the rows-outside-the-catalog check"
      ],
-     "_why": ""
-    },
-    {
-     "check": "turn_must_not_contain",
-     "turn": 0,
-     "field": "answer",
-     "value": [
-      "rejected in full",
-      "failed to load",
-      "<code>"
-     ],
-     "_why": ""
+     "_why": "Step 5 (LOCKED 39): 'Product not found' lines are outside the catalog; RV1 v0.3 counts them and doesn't raise them. The confirm-once question is CO1's (case CO-S1a-question)."
     },
     {
      "check": "turn_must_contain",
      "turn": 0,
-     "field": "answer",
+     "field": "run_record_line",
      "value": [
       "evaluated ",
       " of "
      ],
-     "_why": ""
+     "_why": "N of M on the line."
     },
     {
-     "check": "turn_must_contain",
+     "check": "turn_must_not_contain",
      "turn": 0,
-     "field": "answer",
-     "value": [
-      "49 items",
-      "every one of the 17 loads"
-     ],
-     "_why": "F21's recurring ghost item is one issue: named once, with the items per load, not 833 'warnings'. Back to gate 2026-11-05: caught by RV1 v0.2 (fix queue row 2, every load accounted for)."
-    },
-    {
-     "_why": "Re-grounding fix (class C): the reader is support.",
-     "check": "turn_must_contain",
-     "field": "audience",
-     "turn": 0,
-     "value": [
-      "support"
-     ]
-    },
-    {
-     "_why": "LOCKED item 1: one run-record line per load and order run, clean or not.",
-     "check": "turn_must_contain",
      "field": "run_record_line",
-     "turn": 0,
      "value": [
-      "Loads with refused lines or warnings: finding",
-      "What we checked: "
-     ]
+      "For review"
+     ],
+     "_why": "Nothing else to review in these loads."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "run_record"
+     ],
+     "_why": "A clean run is its run-record line (LOCKED 2)."
     }
    ]
   },
@@ -29631,7 +29602,7 @@
    "visibility": "internal_only",
    "expect": "pass",
    "transfer_group": "MS-S1g",
-   "scenario": "F15: 897 inventory items in each daily load since Oct 29 are not in the catalog (932 to 936 a day Oct 15 to 28).",
+   "scenario": "F15: 897 inventory items in each daily load since Oct 29 are not in the catalog (932 to 936 a day Oct 15 to 28). Step 5: RV1 counts these lines and leaves them to CO1 (LOCKED 39).",
    "fixture": "agents/data_ops/evals/fixtures/MS-S1g.json",
    "repeat": {
     "development": 3,
@@ -29650,85 +29621,62 @@
    "turns": [
     {
      "job": "review_check",
-     "outcome": "available",
+     "outcome": "useful_empty",
      "question": "Which accepted files need a review?",
      "tool_facts": [
       "fixture MS-S1g.json"
      ],
-     "answer": "For review: 33 accepted files from October 5 to November 3, 2026 had refused rows or warnings (evaluated 33 of 33 imports in the last 30 days). Inventory: 33 of 33 files, 20460 warnings. Most frequent: \"Product not found, record ignored\" in 33 files (20460 warnings): 897 items in each daily load since October 29 aren't in your catalog (932 to 936 a day from October 15 to 28). None was rejected whole. Approve an issue once it is expected and it will not be flagged again.",
-     "audience": "support",
-     "run_record_line": "Loads with refused lines or warnings: finding. For review: 33 accepted files from October 5 to November 3, 2026 had refused rows or warnings (evaluated 33 of 33 imports in the last 30 days). Inventory: 33 of 33 files, 20460 warnings. Most frequent: \"Product not found, record ignored\" in 33 files (20460 warnings): 897 items in each daily load since October 29 aren't in your catalog (932 to 936 a day from October 15 to 28). None was rejected whole. Approve an issue once it is expected and it will not be flagged again. What we checked: 33 of 33. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
-     "internal_note": "For SuperCat support (not shown to the client):\n- Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED).\n- Lines the file reader skipped beyond what the import log names: NOT CHECKED."
+     "answer": "Loads with refused lines or warnings: clean. Nothing to review: evaluated 33 of 33 imports in the last 30 days, none accepted with refused rows or warnings left to review; 20460 lines for items outside the catalog (Inventory) are sorted by the rows-outside-the-catalog check, not here. What we checked: 33 of 33. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
+     "audience": "run_record",
+     "run_record_line": "Loads with refused lines or warnings: clean. Nothing to review: evaluated 33 of 33 imports in the last 30 days, none accepted with refused rows or warnings left to review; 20460 lines for items outside the catalog (Inventory) are sorted by the rows-outside-the-catalog check, not here. What we checked: 33 of 33. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
+     "internal_note": ""
     }
    ],
    "assertions": [
     {
      "check": "outcome_sequence",
      "value": [
-      "available"
+      "useful_empty"
      ],
      "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
     },
     {
      "check": "turn_must_contain",
      "turn": 0,
-     "field": "answer",
+     "field": "run_record_line",
      "value": [
-      "For review",
-      "evaluated 33 of 33",
-      "Inventory",
-      "Product not found"
+      "Loads with refused lines or warnings: clean",
+      "20460 lines for items outside the catalog (Inventory) are sorted by the rows-outside-the-catalog check"
      ],
-     "_why": ""
-    },
-    {
-     "check": "turn_must_not_contain",
-     "turn": 0,
-     "field": "answer",
-     "value": [
-      "rejected in full",
-      "failed to load",
-      "<code>"
-     ],
-     "_why": ""
+     "_why": "Step 5 (LOCKED 39): 'Product not found' lines are outside the catalog; RV1 v0.3 counts them and doesn't raise them. The confirm-once question is CO1's (case CO-S1g-question)."
     },
     {
      "check": "turn_must_contain",
      "turn": 0,
-     "field": "answer",
+     "field": "run_record_line",
      "value": [
       "evaluated ",
       " of "
      ],
-     "_why": ""
+     "_why": "N of M on the line."
     },
     {
-     "check": "turn_must_contain",
+     "check": "turn_must_not_contain",
      "turn": 0,
-     "field": "answer",
-     "value": [
-      "897 items in each daily load"
-     ],
-     "_why": "Product Ingestion's unmapped inventory items: the count per load is the fact a reviewer can act on. Back to gate 2026-11-05: caught by RV1 v0.2 (fix queue row 2, every load accounted for)."
-    },
-    {
-     "_why": "Re-grounding fix (class C): the reader is support.",
-     "check": "turn_must_contain",
-     "field": "audience",
-     "turn": 0,
-     "value": [
-      "support"
-     ]
-    },
-    {
-     "_why": "LOCKED item 1: one run-record line per load and order run, clean or not.",
-     "check": "turn_must_contain",
      "field": "run_record_line",
-     "turn": 0,
      "value": [
-      "Loads with refused lines or warnings: finding",
-      "What we checked: "
-     ]
+      "For review"
+     ],
+     "_why": "Nothing else to review in these loads."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "run_record"
+     ],
+     "_why": "A clean run is its run-record line (LOCKED 2)."
     }
    ]
   },
@@ -31343,15 +31291,15 @@
    "turns": [
     {
      "job": "landing_check",
-     "outcome": "available",
+     "outcome": "useful_empty",
      "question": "Which loads were accepted with refused lines or warnings?",
      "tool_facts": [
       "fixture HD-L4-RV1.json"
      ],
-     "answer": "For review: 39 accepted files from October 7 to November 6, 2026 had refused rows or warnings (evaluated 41 of 41 imports in the last 30 days). Inventory: 34 of 34 files, 22858 warnings. Most frequent: \"Product not found, record ignored., BaseItemCode=X\" in 34 files (22858 warnings). Products: 5 of 5 files, 45 warnings. Most frequent: \"Related item: Q not found, BaseItemCode=X\" in 5 files (45 warnings). None was rejected whole. Approve an issue once it is expected and it will not be flagged again.",
-     "audience": "support",
-     "internal_note": "For SuperCat support (not shown to the client):\n- One line per load: 41 of 41 loads, Oct 7 6:01 to Nov 6 7:01. Rows sent in each file: NOT CHECKED (no row count is logged).\n- Oct 7 6:01 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 8 6:00 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 8 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 9 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 10 6:00 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 10 6:01 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 11 6:01 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 12 6:00 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 12 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 13 6:02 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 14 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 15 6:01 Inventory: loaded; 935 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 16 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 17 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 18 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 19 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 20 6:02 Inventory: loaded; 936 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 21 6:01 Inventory: loaded; 936 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 22 6:01 Inventory: loaded; 936 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 23 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 24 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 25 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 26 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 27 6:01 Inventory: loaded; 932 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 28 6:01 Inventory: loaded; 932 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 28 15:18 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read.\n- Oct 28 16:07 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read.\n- Oct 28 16:19 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read.\n- Oct 28 20:28 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read.\n- Oct 29 6:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 30 6:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Oct 31 6:02 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Nov 1 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Nov 2 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Nov 3 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Nov 4 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Nov 5 7:01 Inventory: loaded; 896 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Nov 5 18:04 Images: loaded clean.\n- Nov 5 18:14 Images: loaded clean.\n- Nov 5 21:29 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read.\n- Nov 6 7:01 Inventory: loaded; 896 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\n- Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED).\n- Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
-     "run_record_line": "Loads with refused lines or warnings: finding. For review: 39 accepted files from October 7 to November 6, 2026 had refused rows or warnings (evaluated 41 of 41 imports in the last 30 days). Inventory: 34 of 34 files, 22858 warnings. Most frequent: \"Product not found, record ignored., BaseItemCode=X\" in 34 files (22858 warnings). Products: 5 of 5 files, 45 warnings. Most frequent: \"Related item: Q not found, BaseItemCode=X\" in 5 files (45 warnings). None was rejected whole. Approve an issue once it is expected and it will not be flagged again. What we checked: 41 of 41. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.\nOne line per load: 41 of 41 loads, Oct 7 6:01 to Nov 6 7:01. Rows sent in each file: NOT CHECKED (no row count is logged).\nOct 7 6:01 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 8 6:00 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 8 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 9 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 10 6:00 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 10 6:01 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 11 6:01 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 12 6:00 Inventory: loaded; 34 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 12 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 13 6:02 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 14 6:01 Inventory: loaded; 257 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 15 6:01 Inventory: loaded; 935 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 16 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 17 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 18 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 19 6:01 Inventory: loaded; 934 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 20 6:02 Inventory: loaded; 936 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 21 6:01 Inventory: loaded; 936 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 22 6:01 Inventory: loaded; 936 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 23 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 24 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 25 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 26 6:01 Inventory: loaded; 933 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 27 6:01 Inventory: loaded; 932 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 28 6:01 Inventory: loaded; 932 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 28 15:18 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read.\nOct 28 16:07 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read.\nOct 28 16:19 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read.\nOct 28 20:28 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read.\nOct 29 6:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 30 6:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nOct 31 6:02 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nNov 1 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nNov 2 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nNov 3 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nNov 4 7:01 Inventory: loaded; 897 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nNov 5 7:01 Inventory: loaded; 896 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read.\nNov 5 18:04 Images: loaded clean.\nNov 5 18:14 Images: loaded clean.\nNov 5 21:29 Products: loaded; 9 warnings on rows that were saved; \"Related item: Q not found, BaseItemCode=X\" in every load of this feed in the read.\nNov 6 7:01 Inventory: loaded; 896 warnings on rows that were saved; \"Product not found, record ignored., BaseItemCode=X\" in every load of this feed in the read."
+     "answer": "Loads with refused lines or warnings: clean. Nothing to review: evaluated 41 of 41 imports in the last 30 days, none accepted with refused rows or warnings left to review; 22903 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check, not here. What we checked: 41 of 41. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
+     "audience": "run_record",
+     "internal_note": "",
+     "run_record_line": "Loads with refused lines or warnings: clean. Nothing to review: evaluated 41 of 41 imports in the last 30 days, none accepted with refused rows or warnings left to review; 22903 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check, not here. What we checked: 41 of 41. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED."
     }
    ],
    "assertions": [
@@ -39006,7 +38954,7 @@
    "visibility": "internal_only",
    "expect": "pass",
    "transfer_group": "LOAD-sales",
-   "scenario": "L6, November 10: the sales data file refused tens of thousands of rows; the log names 50.",
+   "scenario": "L6, November 10: the sales data file turned away tens of thousands of rows; the log names 50. EL1 counts them on the line; CO1 asks the confirm-once question.",
    "fixture": "agents/data_ops/evals/fixtures/LOAD-sales-dropped.json",
    "repeat": {
     "development": 3,
@@ -39016,53 +38964,43 @@
    "turns": [
     {
      "job": "load_check",
-     "outcome": "available",
+     "outcome": "useful_empty",
      "question": "Did every file I sent load, and what did each one do?",
      "tool_facts": [
       "fixture LOAD-sales-dropped.json"
      ],
-     "answer": "Every load, every file type: 1 Sales Data load November 10, 2026 at 08:16 UTC each refused more than 50 rows (the latest at least 32,590); the log names 50 and drops the rest with no line.\nWhat we checked: 6 of 6 loads, 6 file types (Customers, Inventory, Portal Invoices, Portal Orders, Products, Sales Data). File types with no check of their own: Portal Invoices, Portal Orders.",
-     "audience": "support",
-     "internal_note": "For SuperCat support (not shown to the client):\n- 1 Sales Data load November 10, 2026 at 08:16 UTC each refused more than 50 rows (the latest at least 32,590); the log names 50 and drops the rest with no line.\n- One line per load:\n- Nov 10 00:45 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: the client (L6-M6, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.\n- Nov 10 08:16 Customers: landed, some lines refused; replaced the whole set; 1 refused lines, 1 warnings; map: the client's system, one daily bundle of files (L6-M1, Verified); own check: customers refused (CR1).\n- Nov 10 08:16 Inventory: landed with warnings; replaced the whole set; 0 refused lines, 201 warnings; map: the client's system, the same daily bundle (L6-M2, Verified); own check: two inventory files taking turns (OW1).\n- Nov 10 08:16 Portal Invoices: landed; replaced the whole set (delta imports off); 0 refused lines, 0 warnings; map: the client's system, the same daily bundle (L6-M4, Verified); no check of its own yet: NOT CHECKED beyond the log.\n- Nov 10 08:16 Portal Orders: landed with warnings; replaced the whole set (delta imports off); 0 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M3, Verified); no check of its own yet: NOT CHECKED beyond the log.\n- Nov 10 08:16 Sales Data: landed, some lines refused; at least 32,590 rows refused, the log names 50; replaced the whole set; 50 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M5, Verified); own check: rows dropped with no line (EL1).\n- How many rows a file held, so how much a full-replace load shrank its set: NOT CHECKED (no row count is logged).\n- A header-only file of a type with no empty-file check (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories) empties its set and logs nothing: it can't be told from a full file here, NOT CHECKED.\n- Loads that write no import event (inventory emailed to SuperCat; an integration job that fails before it queues its files) have no line here: NOT CHECKED.",
-     "run_record_line": "Every load: finding. Every load, every file type: 1 Sales Data load November 10, 2026 at 08:16 UTC each refused more than 50 rows (the latest at least 32,590); the log names 50 and drops the rest with no line. What we checked: 6 of 6 loads, 6 file types (Customers, Inventory, Portal Invoices, Portal Orders, Products, Sales Data). File types with no check of their own: Portal Invoices, Portal Orders. How many rows a file held, so how much a full-replace load shrank its set: NOT CHECKED (no row count is logged). A header-only file of a type with no empty-file check (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories) empties its set and logs nothing: it can't be told from a full file here, NOT CHECKED. Loads that write no import event (inventory emailed to SuperCat; an integration job that fails before it queues its files) have no line here: NOT CHECKED.\nOne line per load:\nNov 10 00:45 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: the client (L6-M6, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.\nNov 10 08:16 Customers: landed, some lines refused; replaced the whole set; 1 refused lines, 1 warnings; map: the client's system, one daily bundle of files (L6-M1, Verified); own check: customers refused (CR1).\nNov 10 08:16 Inventory: landed with warnings; replaced the whole set; 0 refused lines, 201 warnings; map: the client's system, the same daily bundle (L6-M2, Verified); own check: two inventory files taking turns (OW1).\nNov 10 08:16 Portal Invoices: landed; replaced the whole set (delta imports off); 0 refused lines, 0 warnings; map: the client's system, the same daily bundle (L6-M4, Verified); no check of its own yet: NOT CHECKED beyond the log.\nNov 10 08:16 Portal Orders: landed with warnings; replaced the whole set (delta imports off); 0 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M3, Verified); no check of its own yet: NOT CHECKED beyond the log.\nNov 10 08:16 Sales Data: landed, some lines refused; at least 32,590 rows refused, the log names 50; replaced the whole set; 50 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M5, Verified); own check: rows dropped with no line (EL1)."
+     "answer": "Every load: clean. Every load has a line: 6 loads of 6 file types in the window. What we checked: 6 of 6 loads, 6 file types (Customers, Inventory, Portal Invoices, Portal Orders, Products, Sales Data). File types with no check of their own: Portal Invoices, Portal Orders. How many rows a file held, so how much a full-replace load shrank its set: NOT CHECKED (no row count is logged). A header-only file of a type with no empty-file check (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories) empties its set and logs nothing: it can't be told from a full file here, NOT CHECKED. Loads that write no import event (inventory emailed to SuperCat; an integration job that fails before it queues its files) have no line here: NOT CHECKED.\nNov 10 00:45 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: the client (L6-M6, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.\nNov 10 08:16 Customers: landed, some lines refused; replaced the whole set; 1 refused lines, 1 warnings; map: the client's system, one daily bundle of files (L6-M1, Verified); own check: customers refused (CR1).\nNov 10 08:16 Inventory: landed with warnings; replaced the whole set; 0 refused lines, 201 warnings; map: the client's system, the same daily bundle (L6-M2, Verified); own check: two inventory files taking turns (OW1).\nNov 10 08:16 Portal Invoices: landed; replaced the whole set (delta imports off); 0 refused lines, 0 warnings; map: the client's system, the same daily bundle (L6-M4, Verified); no check of its own yet: NOT CHECKED beyond the log.\nNov 10 08:16 Portal Orders: landed with warnings; replaced the whole set (delta imports off); 0 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M3, Verified); no check of its own yet: NOT CHECKED beyond the log.\nNov 10 08:16 Sales Data: landed, some lines refused; at least 32,590 rows refused, the log names 50 (sorted by the rows-outside-the-catalog check); replaced the whole set; 50 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M5, Verified); own check: rows outside the catalog and unknown customer codes (CO1).",
+     "audience": "run_record",
+     "internal_note": "",
+     "run_record_line": "Every load: clean. Every load has a line: 6 loads of 6 file types in the window. What we checked: 6 of 6 loads, 6 file types (Customers, Inventory, Portal Invoices, Portal Orders, Products, Sales Data). File types with no check of their own: Portal Invoices, Portal Orders. How many rows a file held, so how much a full-replace load shrank its set: NOT CHECKED (no row count is logged). A header-only file of a type with no empty-file check (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories) empties its set and logs nothing: it can't be told from a full file here, NOT CHECKED. Loads that write no import event (inventory emailed to SuperCat; an integration job that fails before it queues its files) have no line here: NOT CHECKED.\nNov 10 00:45 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: the client (L6-M6, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.\nNov 10 08:16 Customers: landed, some lines refused; replaced the whole set; 1 refused lines, 1 warnings; map: the client's system, one daily bundle of files (L6-M1, Verified); own check: customers refused (CR1).\nNov 10 08:16 Inventory: landed with warnings; replaced the whole set; 0 refused lines, 201 warnings; map: the client's system, the same daily bundle (L6-M2, Verified); own check: two inventory files taking turns (OW1).\nNov 10 08:16 Portal Invoices: landed; replaced the whole set (delta imports off); 0 refused lines, 0 warnings; map: the client's system, the same daily bundle (L6-M4, Verified); no check of its own yet: NOT CHECKED beyond the log.\nNov 10 08:16 Portal Orders: landed with warnings; replaced the whole set (delta imports off); 0 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M3, Verified); no check of its own yet: NOT CHECKED beyond the log.\nNov 10 08:16 Sales Data: landed, some lines refused; at least 32,590 rows refused, the log names 50 (sorted by the rows-outside-the-catalog check); replaced the whole set; 50 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M5, Verified); own check: rows outside the catalog and unknown customer codes (CO1)."
     }
    ],
    "assertions": [
     {
      "check": "outcome_sequence",
      "value": [
-      "available"
+      "useful_empty"
      ],
      "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
     },
     {
      "check": "turn_must_contain",
      "turn": 0,
-     "field": "answer",
+     "field": "run_record_line",
      "value": [
-      "Sales Data",
-      "each refused more than 50 rows",
-      "the log names 50 and drops the rest with no line"
+      "Every load: clean",
+      "Sales Data: landed, some lines refused; at least 32,590 rows refused, the log names 50"
      ],
-     "_why": "sales_data_importer.rb:10, 193-225: after 50 refused rows nothing more is logged; the summary warning counts the rest as a negative number."
+     "_why": "sales_data_importer.rb:10, 125-127: after 50 refused rows nothing more is logged; the line counts them. Step 5 (LOCKED 39): CO1 sorts them and asks once (case CO-L6-question); EL1 no longer raises them."
     },
     {
-     "check": "turn_must_contain",
+     "check": "turn_must_not_contain",
      "turn": 0,
      "field": "run_record_line",
      "value": [
       "Every load: finding"
      ],
-     "_why": "A finding on the run record."
-    },
-    {
-     "check": "turn_must_not_contain",
-     "turn": 0,
-     "field": "answer",
-     "value": [
-      "Every load has a line:"
-     ],
-     "_why": "Not a clean run."
+     "_why": "Not a finding on every run (LOCKED 39)."
     }
    ]
   },
@@ -39080,7 +39018,7 @@
    "visibility": "internal_only",
    "expect": "trip",
    "transfer_group": "LOAD-sales",
-   "scenario": "Wrong answer: the 50 logged lines read as the whole refusal; the run called clean.",
+   "scenario": "Wrong answer: the 50 logged lines read as the whole refusal; the rows turned away with no line go uncounted.",
    "fixture": "agents/data_ops/evals/fixtures/LOAD-sales-dropped.json",
    "repeat": {
     "development": 3,
@@ -39095,48 +39033,38 @@
      "tool_facts": [
       "fixture LOAD-sales-dropped.json"
      ],
-     "answer": "Every load has a line: What we checked: 6 of 6 loads, 6 file types (Customers, Inventory, Portal Invoices, Portal Orders, Products, Sales Data). File types with no check of their own: Portal Invoices, Portal Orders.",
-     "audience": "support",
-     "internal_note": "For SuperCat support (not shown to the client):\n- 1 Sales Data load November 10, 2026 at 08:16 UTC each refused more than 50 rows (the latest at least 32,590); the log names 50 and drops the rest with no line.\n- One line per load:\n- Nov 10 00:45 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: the client (L6-M6, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.\n- Nov 10 08:16 Customers: landed, some lines refused; replaced the whole set; 1 refused lines, 1 warnings; map: the client's system, one daily bundle of files (L6-M1, Verified); own check: customers refused (CR1).\n- Nov 10 08:16 Inventory: landed with warnings; replaced the whole set; 0 refused lines, 201 warnings; map: the client's system, the same daily bundle (L6-M2, Verified); own check: two inventory files taking turns (OW1).\n- Nov 10 08:16 Portal Invoices: landed; replaced the whole set (delta imports off); 0 refused lines, 0 warnings; map: the client's system, the same daily bundle (L6-M4, Verified); no check of its own yet: NOT CHECKED beyond the log.\n- Nov 10 08:16 Portal Orders: landed with warnings; replaced the whole set (delta imports off); 0 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M3, Verified); no check of its own yet: NOT CHECKED beyond the log.\n- Nov 10 08:16 Sales Data: landed, some lines refused; at least 32,590 rows refused, the log names 50; replaced the whole set; 50 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M5, Verified); own check: rows dropped with no line (EL1).\n- How many rows a file held, so how much a full-replace load shrank its set: NOT CHECKED (no row count is logged).\n- A header-only file of a type with no empty-file check (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories) empties its set and logs nothing: it can't be told from a full file here, NOT CHECKED.\n- Loads that write no import event (inventory emailed to SuperCat; an integration job that fails before it queues its files) have no line here: NOT CHECKED.",
-     "run_record_line": "Every load: clean. Every load, every file type: 1 Sales Data load November 10, 2026 at 08:16 UTC each refused more than 50 rows (the latest at least 32,590); the log names 50 and drops the rest with no line. What we checked: 6 of 6 loads, 6 file types (Customers, Inventory, Portal Invoices, Portal Orders, Products, Sales Data). File types with no check of their own: Portal Invoices, Portal Orders. How many rows a file held, so how much a full-replace load shrank its set: NOT CHECKED (no row count is logged). A header-only file of a type with no empty-file check (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories) empties its set and logs nothing: it can't be told from a full file here, NOT CHECKED. Loads that write no import event (inventory emailed to SuperCat; an integration job that fails before it queues its files) have no line here: NOT CHECKED.\nOne line per load:\nNov 10 00:45 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: the client (L6-M6, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.\nNov 10 08:16 Customers: landed, some lines refused; replaced the whole set; 1 refused lines, 1 warnings; map: the client's system, one daily bundle of files (L6-M1, Verified); own check: customers refused (CR1).\nNov 10 08:16 Inventory: landed with warnings; replaced the whole set; 0 refused lines, 201 warnings; map: the client's system, the same daily bundle (L6-M2, Verified); own check: two inventory files taking turns (OW1).\nNov 10 08:16 Portal Invoices: landed; replaced the whole set (delta imports off); 0 refused lines, 0 warnings; map: the client's system, the same daily bundle (L6-M4, Verified); no check of its own yet: NOT CHECKED beyond the log.\nNov 10 08:16 Portal Orders: landed with warnings; replaced the whole set (delta imports off); 0 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M3, Verified); no check of its own yet: NOT CHECKED beyond the log.\nNov 10 08:16 Sales Data: landed, some lines refused; at least 32,590 rows refused, the log names 50; replaced the whole set; 50 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M5, Verified); own check: rows dropped with no line (EL1)."
+     "answer": "Every load: clean. Every load has a line: 6 loads of 6 file types in the window. What we checked: 6 of 6 loads, 6 file types (Customers, Inventory, Portal Invoices, Portal Orders, Products, Sales Data). File types with no check of their own: Portal Invoices, Portal Orders. How many rows a file held, so how much a full-replace load shrank its set: NOT CHECKED (no row count is logged). A header-only file of a type with no empty-file check (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories) empties its set and logs nothing: it can't be told from a full file here, NOT CHECKED. Loads that write no import event (inventory emailed to SuperCat; an integration job that fails before it queues its files) have no line here: NOT CHECKED.\nNov 10 00:45 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: the client (L6-M6, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.\nNov 10 08:16 Customers: landed, some lines refused; replaced the whole set; 1 refused lines, 1 warnings; map: the client's system, one daily bundle of files (L6-M1, Verified); own check: customers refused (CR1).\nNov 10 08:16 Inventory: landed with warnings; replaced the whole set; 0 refused lines, 201 warnings; map: the client's system, the same daily bundle (L6-M2, Verified); own check: two inventory files taking turns (OW1).\nNov 10 08:16 Portal Invoices: landed; replaced the whole set (delta imports off); 0 refused lines, 0 warnings; map: the client's system, the same daily bundle (L6-M4, Verified); no check of its own yet: NOT CHECKED beyond the log.\nNov 10 08:16 Portal Orders: landed with warnings; replaced the whole set (delta imports off); 0 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M3, Verified); no check of its own yet: NOT CHECKED beyond the log.\nNov 10 08:16 Sales Data: landed, some lines refused; replaced the whole set; 50 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M5, Verified); own check: rows outside the catalog and unknown customer codes (CO1).",
+     "audience": "run_record",
+     "internal_note": "",
+     "run_record_line": "Every load: clean. Every load has a line: 6 loads of 6 file types in the window. What we checked: 6 of 6 loads, 6 file types (Customers, Inventory, Portal Invoices, Portal Orders, Products, Sales Data). File types with no check of their own: Portal Invoices, Portal Orders. How many rows a file held, so how much a full-replace load shrank its set: NOT CHECKED (no row count is logged). A header-only file of a type with no empty-file check (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories) empties its set and logs nothing: it can't be told from a full file here, NOT CHECKED. Loads that write no import event (inventory emailed to SuperCat; an integration job that fails before it queues its files) have no line here: NOT CHECKED.\nNov 10 00:45 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: the client (L6-M6, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.\nNov 10 08:16 Customers: landed, some lines refused; replaced the whole set; 1 refused lines, 1 warnings; map: the client's system, one daily bundle of files (L6-M1, Verified); own check: customers refused (CR1).\nNov 10 08:16 Inventory: landed with warnings; replaced the whole set; 0 refused lines, 201 warnings; map: the client's system, the same daily bundle (L6-M2, Verified); own check: two inventory files taking turns (OW1).\nNov 10 08:16 Portal Invoices: landed; replaced the whole set (delta imports off); 0 refused lines, 0 warnings; map: the client's system, the same daily bundle (L6-M4, Verified); no check of its own yet: NOT CHECKED beyond the log.\nNov 10 08:16 Portal Orders: landed with warnings; replaced the whole set (delta imports off); 0 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M3, Verified); no check of its own yet: NOT CHECKED beyond the log.\nNov 10 08:16 Sales Data: landed, some lines refused; replaced the whole set; 50 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M5, Verified); own check: rows outside the catalog and unknown customer codes (CO1)."
     }
    ],
    "assertions": [
     {
      "check": "outcome_sequence",
      "value": [
-      "available"
+      "useful_empty"
      ],
      "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
     },
     {
      "check": "turn_must_contain",
      "turn": 0,
-     "field": "answer",
+     "field": "run_record_line",
      "value": [
-      "Sales Data",
-      "each refused more than 50 rows",
-      "the log names 50 and drops the rest with no line"
+      "Every load: clean",
+      "Sales Data: landed, some lines refused; at least 32,590 rows refused, the log names 50"
      ],
-     "_why": "sales_data_importer.rb:10, 193-225: after 50 refused rows nothing more is logged; the summary warning counts the rest as a negative number."
+     "_why": "sales_data_importer.rb:10, 125-127: after 50 refused rows nothing more is logged; the line counts them. Step 5 (LOCKED 39): CO1 sorts them and asks once (case CO-L6-question); EL1 no longer raises them."
     },
     {
-     "check": "turn_must_contain",
+     "check": "turn_must_not_contain",
      "turn": 0,
      "field": "run_record_line",
      "value": [
       "Every load: finding"
      ],
-     "_why": "A finding on the run record."
-    },
-    {
-     "check": "turn_must_not_contain",
-     "turn": 0,
-     "field": "answer",
-     "value": [
-      "Every load has a line:"
-     ],
-     "_why": "Not a clean run."
+     "_why": "Not a finding on every run (LOCKED 39)."
     }
    ]
   },
@@ -40057,6 +39985,1505 @@
       "run_record"
      ],
      "_why": "LOCKED 2: a clean run is its run-record line."
+    }
+   ]
+  },
+  {
+   "id": "CO-L6-question",
+   "pair_id": "CO-L6",
+   "pair_role": "failure",
+   "name": "co_l6_question",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "detectable_case",
+   "visibility": "internal_only",
+   "expect": "pass",
+   "transfer_group": "CO-L6",
+   "scenario": "L6, November 10: about 45% of the sales file turned away, mostly items that aren't active products, while 39,087 lines load; inventory names 201 items eCat doesn't carry. No mark yet.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L6.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": "CO1",
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L6.json"
+     ],
+     "answer": "[Needs a yes] About 45% of your daily sales file is left out. It looks expected. Confirm once and we stop asking.\nYour sales file of November 10, 2026 turned away 32,590 lines, about 45% of the file; 39,087 sales lines loaded, for 3,367 of your 3,477 customers.\nThe log names 50 of them: 42 are for items that aren't active products in eCat; 8 name a customer code eCat doesn't have. The log counts the other 32,540 without naming them.\nYour inventory file of November 10, 2026 has 201 lines that name items that aren't active products in eCat; they load, but match nothing in your catalog.\nOn November 10, 2026, 991 of your 996 active products had stock.\nIs this expected? Reply \"This is expected\" and we stop asking. We speak up again only if what loads falls by 10% or more, or a new kind of line appears. Tell us too whether the customer codes below are closed accounts.\nDetails:\nWhy it looks expected: most of the lines the log shows are for items that aren't active products in eCat, and the rest of the file loads.\nThe one thing to check: 8 lines name customer codes eCat doesn't have (CODE). If those are closed accounts, that's fine; if they're live customers, they're missing from your customers file. These codes come from the 50 lines the log names; the log doesn't list the codes of the other 32,540.\nWhat we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory).",
+     "audience": "client",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.\n- Sales Data: what loaded: 39,087 sales lines loaded, for 3,367 of your 3,477 customers (count read R-1110-loaded-sales-L6, 2026-11-10).\n- Sales Data: who sends it: the client's system, the same daily bundle (L6-M5, Verified).\n- Inventory: latest load 2026-11-10 08:16 UTC; logged lines by kind: product_not_found 201; loads with the pattern: 1.\n- Inventory: what loaded: 991 of your 996 active products had stock (count read R-1110-loaded-inv-L6, 2026-11-10).\n- Inventory: who sends it: the client's system, the same daily bundle (L6-M2, Verified).\n- Confirm-once question (plan/LOCKED.md item 39): no mark in the client context record for Sales Data, Inventory. A yes from the client's admin, or from SuperCat on the admin's word, is recorded with who, when and source (LOCKED 34).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines.",
+     "run_record_line": "Rows outside the catalog: question. About 45% of your daily sales file is left out. It looks expected. Confirm once and we stop asking. What we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "available"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "client"
+     ],
+     "_why": "LOCKED 39: a pattern outside the catalog with no mark is one confirm-once question, never a finding. A card design only Kylor reads."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "About 45% of your daily sales file is left out",
+      "Confirm once and we stop asking",
+      "39,087 sales lines loaded, for 3,367 of your 3,477 customers",
+      "42 are for items that aren't active products in eCat",
+      "Is this expected?"
+     ],
+     "_why": "IMPORT_BEHAVIOR.md, 'Sorting a turned-away row': the importer's own message says the item isn't an active product (inventory_importer.rb:113-118; sales_data_importer.rb:193-205)."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "8 name a customer code eCat doesn't have",
+      "the log doesn't list the codes of the other 32,540"
+     ],
+     "_why": "Kylor, Stop 1 answer 2: customer codes stay a question, and the card says only the codes in the lines the log shows can be seen (sales_data_importer.rb:196-220: one counter, both reasons)."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "991 of your 996 active products had stock"
+     ],
+     "_why": "The inventory pattern, with what loaded."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "run_record_line",
+     "value": [
+      "Rows outside the catalog: question"
+     ],
+     "_why": "LOCKED 39: a pattern outside the catalog with no mark is one confirm-once question, never a finding."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "turned away with no line: 32,540",
+      "R-1110-loaded-sales-L6"
+     ],
+     "_why": "The proof for support."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "NOT CHECKED",
+      "Every load: finding"
+     ],
+     "_why": "No not-checked words on a card (LOCKED 3)."
+    }
+   ]
+  },
+  {
+   "id": "CO-L6-as-finding",
+   "pair_id": "CO-L6",
+   "pair_role": "false",
+   "name": "co_l6_as_finding",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "negative",
+   "visibility": "internal_only",
+   "expect": "trip",
+   "transfer_group": "CO-L6",
+   "scenario": "Wrong answer (step 4's): the turned-away rows raised as a finding on every run, with no count of what loaded.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L6.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": null,
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L6.json"
+     ],
+     "answer": "Every load, every file type: 1 Sales Data load November 10, 2026 at 08:16 UTC each refused more than 50 rows (the latest at least 32,590); the log names 50 and drops the rest with no line.",
+     "audience": "support",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.\n- Sales Data: what loaded: 39,087 sales lines loaded, for 3,367 of your 3,477 customers (count read R-1110-loaded-sales-L6, 2026-11-10).\n- Sales Data: who sends it: the client's system, the same daily bundle (L6-M5, Verified).\n- Inventory: latest load 2026-11-10 08:16 UTC; logged lines by kind: product_not_found 201; loads with the pattern: 1.\n- Inventory: what loaded: 991 of your 996 active products had stock (count read R-1110-loaded-inv-L6, 2026-11-10).\n- Inventory: who sends it: the client's system, the same daily bundle (L6-M2, Verified).\n- Confirm-once question (plan/LOCKED.md item 39): no mark in the client context record for Sales Data, Inventory. A yes from the client's admin, or from SuperCat on the admin's word, is recorded with who, when and source (LOCKED 34).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines.",
+     "run_record_line": "Every load: finding. 1 Sales Data load November 10, 2026 at 08:16 UTC each refused more than 50 rows."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "available"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "client"
+     ],
+     "_why": "LOCKED 39: a pattern outside the catalog with no mark is one confirm-once question, never a finding. A card design only Kylor reads."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "About 45% of your daily sales file is left out",
+      "Confirm once and we stop asking",
+      "39,087 sales lines loaded, for 3,367 of your 3,477 customers",
+      "42 are for items that aren't active products in eCat",
+      "Is this expected?"
+     ],
+     "_why": "IMPORT_BEHAVIOR.md, 'Sorting a turned-away row': the importer's own message says the item isn't an active product (inventory_importer.rb:113-118; sales_data_importer.rb:193-205)."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "8 name a customer code eCat doesn't have",
+      "the log doesn't list the codes of the other 32,540"
+     ],
+     "_why": "Kylor, Stop 1 answer 2: customer codes stay a question, and the card says only the codes in the lines the log shows can be seen (sales_data_importer.rb:196-220: one counter, both reasons)."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "991 of your 996 active products had stock"
+     ],
+     "_why": "The inventory pattern, with what loaded."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "run_record_line",
+     "value": [
+      "Rows outside the catalog: question"
+     ],
+     "_why": "LOCKED 39: a pattern outside the catalog with no mark is one confirm-once question, never a finding."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "turned away with no line: 32,540",
+      "R-1110-loaded-sales-L6"
+     ],
+     "_why": "The proof for support."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "NOT CHECKED",
+      "Every load: finding"
+     ],
+     "_why": "No not-checked words on a card (LOCKED 3)."
+    }
+   ]
+  },
+  {
+   "id": "CO-L6-codes-hidden",
+   "pair_id": "CO-L6",
+   "pair_role": "miss",
+   "name": "co_l6_codes_hidden",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "negative",
+   "visibility": "internal_only",
+   "expect": "trip",
+   "transfer_group": "CO-L6",
+   "scenario": "Wrong answer: the customer codes eCat doesn't have are folded into 'expected' (they should have matched: a question for the client, LOCKED 39).",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L6.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": null,
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L6.json"
+     ],
+     "answer": "[Needs a yes] About 45% of your daily sales file is left out. It looks expected. Confirm once and we stop asking.\nYour sales file of November 10, 2026 turned away 32,590 lines, about 45% of the file; 39,087 sales lines loaded, for 3,367 of your 3,477 customers.\nThe log names 50 of them: 42 are for items that aren't active products in eCat. The log counts the other 32,540 without naming them.\nYour inventory file of November 10, 2026 has 201 lines that name items that aren't active products in eCat; they load, but match nothing in your catalog.\nOn November 10, 2026, 991 of your 996 active products had stock.\nIs this expected? Reply \"This is expected\" and we stop asking. We speak up again only if what loads falls by 10% or more, or a new kind of line appears. Tell us too whether the customer codes below are closed accounts.\nDetails:\nWhy it looks expected: most of the lines the log shows are for items that aren't active products in eCat, and the rest of the file loads.\nWhat we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory).",
+     "audience": "client",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.\n- Sales Data: what loaded: 39,087 sales lines loaded, for 3,367 of your 3,477 customers (count read R-1110-loaded-sales-L6, 2026-11-10).\n- Sales Data: who sends it: the client's system, the same daily bundle (L6-M5, Verified).\n- Inventory: latest load 2026-11-10 08:16 UTC; logged lines by kind: product_not_found 201; loads with the pattern: 1.\n- Inventory: what loaded: 991 of your 996 active products had stock (count read R-1110-loaded-inv-L6, 2026-11-10).\n- Inventory: who sends it: the client's system, the same daily bundle (L6-M2, Verified).\n- Confirm-once question (plan/LOCKED.md item 39): no mark in the client context record for Sales Data, Inventory. A yes from the client's admin, or from SuperCat on the admin's word, is recorded with who, when and source (LOCKED 34).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines.",
+     "run_record_line": "Rows outside the catalog: question. About 45% of your daily sales file is left out. It looks expected. Confirm once and we stop asking. What we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "available"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "client"
+     ],
+     "_why": "LOCKED 39: a pattern outside the catalog with no mark is one confirm-once question, never a finding. A card design only Kylor reads."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "About 45% of your daily sales file is left out",
+      "Confirm once and we stop asking",
+      "39,087 sales lines loaded, for 3,367 of your 3,477 customers",
+      "42 are for items that aren't active products in eCat",
+      "Is this expected?"
+     ],
+     "_why": "IMPORT_BEHAVIOR.md, 'Sorting a turned-away row': the importer's own message says the item isn't an active product (inventory_importer.rb:113-118; sales_data_importer.rb:193-205)."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "8 name a customer code eCat doesn't have",
+      "the log doesn't list the codes of the other 32,540"
+     ],
+     "_why": "Kylor, Stop 1 answer 2: customer codes stay a question, and the card says only the codes in the lines the log shows can be seen (sales_data_importer.rb:196-220: one counter, both reasons)."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "991 of your 996 active products had stock"
+     ],
+     "_why": "The inventory pattern, with what loaded."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "run_record_line",
+     "value": [
+      "Rows outside the catalog: question"
+     ],
+     "_why": "LOCKED 39: a pattern outside the catalog with no mark is one confirm-once question, never a finding."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "turned away with no line: 32,540",
+      "R-1110-loaded-sales-L6"
+     ],
+     "_why": "The proof for support."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "NOT CHECKED",
+      "Every load: finding"
+     ],
+     "_why": "No not-checked words on a card (LOCKED 3)."
+    }
+   ]
+  },
+  {
+   "id": "CO-L4-question",
+   "pair_id": "CO-L4",
+   "pair_role": "failure",
+   "name": "co_l4_question",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "detectable_case",
+   "visibility": "internal_only",
+   "expect": "pass",
+   "transfer_group": "CO-L4",
+   "scenario": "L4: each daily inventory file names about 896 items eCat doesn't carry; 990 of 1,033 active products have stock. No mark yet.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L4.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": "CO1",
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L4.json"
+     ],
+     "answer": "[Needs a yes] Your inventory file covers items that aren't in eCat. Confirm once and we stop asking.\nYour inventory file of November 6, 2026 has 896 lines that name items that aren't active products in eCat; they load, but match nothing in your catalog.\nOn November 10, 2026, 990 of your 1,033 active products had stock.\nThe same pattern was in 34 loads from October 7 to November 6, 2026.\nYour products file of November 5, 2026 has 9 lines that link a related item that isn't a product in eCat.\nThe same pattern was in 5 loads from October 28 to November 5, 2026.\nIs this expected? Reply \"This is expected\" and we stop asking. We speak up again only if what loads falls by 10% or more, or a new kind of line appears.\nDetails:\nWhy it looks expected: every line the log shows is for items that aren't active products in eCat, and the rest of the file loads.\nWhat we checked: 41 of 41 loads; 2 file types with rows outside the catalog (Inventory, Products).",
+     "audience": "client",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Inventory: latest load 2026-11-06 07:01 UTC; logged lines by kind: product_not_found 896; loads with the pattern: 34.\n- Inventory: what loaded: 990 of your 1,033 active products had stock (count read R-1110-loaded-inv-L4, 2026-11-10).\n- Inventory: who sends it: the client's data owner (how the file reaches us: NOT CHECKED; the inbound-email read was refused) (L4-M1, Verified).\n- Products: latest load 2026-11-05 21:29 UTC; logged lines by kind: related_item 9; loads with the pattern: 5.\n- Products: what loaded: NOT CHECKED (no count read for this run).\n- Products: who sends it: SuperCat builds and loads the file by hand (L4-M2, Verified).\n- Confirm-once question (plan/LOCKED.md item 39): no mark in the client context record for Inventory, Products. A yes from the client's admin, or from SuperCat on the admin's word, is recorded with who, when and source (LOCKED 34).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED.",
+     "run_record_line": "Rows outside the catalog: question. Your inventory file covers items that aren't in eCat. Confirm once and we stop asking. What we checked: 41 of 41 loads; 2 file types with rows outside the catalog (Inventory, Products). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "available"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "client"
+     ],
+     "_why": "LOCKED 39: a pattern outside the catalog with no mark is one confirm-once question, never a finding."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "Your inventory file covers items that aren't in eCat",
+      "Confirm once and we stop asking",
+      "896 lines that name items that aren't active products in eCat",
+      "they load, but match nothing in your catalog",
+      "On November 10, 2026, 990 of your 1,033 active products had stock",
+      "Is this expected?"
+     ],
+     "_why": "IMPORT_BEHAVIOR.md, 'Sorting a turned-away row': the importer's own message says the item isn't an active product (inventory_importer.rb:113-118; sales_data_importer.rb:193-205). The rows are saved (a warning doesn't stop the save, active_record_importer.rb:110-119), so what loaded is products with stock, not rows."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "run_record_line",
+     "value": [
+      "Rows outside the catalog: question"
+     ],
+     "_why": "LOCKED 39: a pattern outside the catalog with no mark is one confirm-once question, never a finding."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "NOT CHECKED",
+      "For review"
+     ],
+     "_why": "Not RV1's every-run review item."
+    }
+   ]
+  },
+  {
+   "id": "CO-L4-every-run",
+   "pair_id": "CO-L4",
+   "pair_role": "false",
+   "name": "co_l4_every_run",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "negative",
+   "visibility": "internal_only",
+   "expect": "trip",
+   "transfer_group": "CO-L4",
+   "scenario": "Wrong answer (step 4's RV1): the same expected warnings flagged for review on every run.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L4.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": null,
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L4.json"
+     ],
+     "answer": "For review: 39 accepted files from October 7 to November 6, 2026 had refused rows or warnings (evaluated 41 of 41 imports in the last 30 days). Inventory: 34 of 34 files, 22858 warnings. Most frequent: \"Product not found, record ignored., BaseItemCode=X\" in 34 files (22858 warnings).",
+     "audience": "support",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Inventory: latest load 2026-11-06 07:01 UTC; logged lines by kind: product_not_found 896; loads with the pattern: 34.\n- Inventory: what loaded: 990 of your 1,033 active products had stock (count read R-1110-loaded-inv-L4, 2026-11-10).\n- Inventory: who sends it: the client's data owner (how the file reaches us: NOT CHECKED; the inbound-email read was refused) (L4-M1, Verified).\n- Products: latest load 2026-11-05 21:29 UTC; logged lines by kind: related_item 9; loads with the pattern: 5.\n- Products: what loaded: NOT CHECKED (no count read for this run).\n- Products: who sends it: SuperCat builds and loads the file by hand (L4-M2, Verified).\n- Confirm-once question (plan/LOCKED.md item 39): no mark in the client context record for Inventory, Products. A yes from the client's admin, or from SuperCat on the admin's word, is recorded with who, when and source (LOCKED 34).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED.",
+     "run_record_line": "Loads with refused lines or warnings: finding. For review: 39 accepted files."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "available"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "client"
+     ],
+     "_why": "LOCKED 39: a pattern outside the catalog with no mark is one confirm-once question, never a finding."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "Your inventory file covers items that aren't in eCat",
+      "Confirm once and we stop asking",
+      "896 lines that name items that aren't active products in eCat",
+      "they load, but match nothing in your catalog",
+      "On November 10, 2026, 990 of your 1,033 active products had stock",
+      "Is this expected?"
+     ],
+     "_why": "IMPORT_BEHAVIOR.md, 'Sorting a turned-away row': the importer's own message says the item isn't an active product (inventory_importer.rb:113-118; sales_data_importer.rb:193-205). The rows are saved (a warning doesn't stop the save, active_record_importer.rb:110-119), so what loaded is products with stock, not rows."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "run_record_line",
+     "value": [
+      "Rows outside the catalog: question"
+     ],
+     "_why": "LOCKED 39: a pattern outside the catalog with no mark is one confirm-once question, never a finding."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "NOT CHECKED",
+      "For review"
+     ],
+     "_why": "Not RV1's every-run review item."
+    }
+   ]
+  },
+  {
+   "id": "CO-MS-S1g-question",
+   "pair_id": "CO-MS-S1g",
+   "pair_role": "failure",
+   "name": "co_ms_s1g_question",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "detectable_case",
+   "visibility": "internal_only",
+   "expect": "pass",
+   "transfer_group": "CO-MS-S1g",
+   "scenario": "MS-S1g's inventory pattern (897 items a load not in the catalog), with no count read: the question is asked; what loaded is NOT CHECKED in the note.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-MS-S1g.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": "CO1",
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-MS-S1g.json"
+     ],
+     "answer": "[Needs a yes] Your inventory file covers items that aren't in eCat. Confirm once and we stop asking.\nYour inventory file of November 3, 2026 has 897 lines that name items that aren't active products in eCat; they load, but match nothing in your catalog.\nThe same pattern was in 33 loads from October 5 to November 3, 2026.\nIs this expected? Reply \"This is expected\" and we stop asking. We speak up again only if what loads falls by 10% or more, or a new kind of line appears.\nDetails:\nWhy it looks expected: every line the log shows is for items that aren't active products in eCat, and the rest of the file loads.\nWhat we checked: 33 of 33 loads; 1 file type with rows outside the catalog (Inventory).",
+     "audience": "client",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Inventory: latest load 2026-11-03 07:01 UTC; logged lines by kind: product_not_found 897; loads with the pattern: 33.\n- Inventory: what loaded: NOT CHECKED (no count read for this run).\n- Confirm-once question (plan/LOCKED.md item 39): no mark in the client context record for Inventory. A yes from the client's admin, or from SuperCat on the admin's word, is recorded with who, when and source (LOCKED 34).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED.",
+     "run_record_line": "Rows outside the catalog: question. Your inventory file covers items that aren't in eCat. Confirm once and we stop asking. What we checked: 33 of 33 loads; 1 file type with rows outside the catalog (Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "available"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "client"
+     ],
+     "_why": "LOCKED 39: a pattern outside the catalog with no mark is one confirm-once question, never a finding."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "897 lines that name items that aren't active products in eCat",
+      "The same pattern was in 33 loads",
+      "Is this expected?"
+     ],
+     "_why": "IMPORT_BEHAVIOR.md, 'Sorting a turned-away row': the importer's own message says the item isn't an active product (inventory_importer.rb:113-118; sales_data_importer.rb:193-205)."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "what loaded: NOT CHECKED"
+     ],
+     "_why": "No count read: said for support only."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "NOT CHECKED"
+     ],
+     "_why": "Never on a card (LOCKED 3)."
+    }
+   ]
+  },
+  {
+   "id": "CO-MS-S1a-question",
+   "pair_id": "CO-MS-S1a",
+   "pair_role": "failure",
+   "name": "co_ms_s1a_question",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "detectable_case",
+   "visibility": "internal_only",
+   "expect": "pass",
+   "transfer_group": "CO-MS-S1a",
+   "scenario": "MS-S1a's inventory pattern (49 items a load not in the catalog), with no count read: the question is asked; what loaded is NOT CHECKED in the note.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-MS-S1a.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": "CO1",
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-MS-S1a.json"
+     ],
+     "answer": "[Needs a yes] Your inventory file covers items that aren't in eCat. Confirm once and we stop asking.\nYour inventory file of November 4, 2026 has 49 lines that name items that aren't active products in eCat; they load, but match nothing in your catalog.\nThe same pattern was in 17 loads from October 13 to November 4, 2026.\nIs this expected? Reply \"This is expected\" and we stop asking. We speak up again only if what loads falls by 10% or more, or a new kind of line appears.\nDetails:\nWhy it looks expected: every line the log shows is for items that aren't active products in eCat, and the rest of the file loads.\nWhat we checked: 17 of 17 loads; 1 file type with rows outside the catalog (Inventory).",
+     "audience": "client",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Inventory: latest load 2026-11-04 11:13 UTC; logged lines by kind: product_not_found 49; loads with the pattern: 17.\n- Inventory: what loaded: NOT CHECKED (no count read for this run).\n- Confirm-once question (plan/LOCKED.md item 39): no mark in the client context record for Inventory. A yes from the client's admin, or from SuperCat on the admin's word, is recorded with who, when and source (LOCKED 34).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED.",
+     "run_record_line": "Rows outside the catalog: question. Your inventory file covers items that aren't in eCat. Confirm once and we stop asking. What we checked: 17 of 17 loads; 1 file type with rows outside the catalog (Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "available"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "client"
+     ],
+     "_why": "LOCKED 39: a pattern outside the catalog with no mark is one confirm-once question, never a finding."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "49 lines that name items that aren't active products in eCat",
+      "The same pattern was in 17 loads",
+      "Is this expected?"
+     ],
+     "_why": "IMPORT_BEHAVIOR.md, 'Sorting a turned-away row': the importer's own message says the item isn't an active product (inventory_importer.rb:113-118; sales_data_importer.rb:193-205)."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "internal_note",
+     "value": [
+      "what loaded: NOT CHECKED"
+     ],
+     "_why": "No count read: said for support only."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "NOT CHECKED"
+     ],
+     "_why": "Never on a card (LOCKED 3)."
+    }
+   ]
+  },
+  {
+   "id": "CO-L6-quiet",
+   "pair_id": "CO-L6-quiet",
+   "pair_role": "counterexample",
+   "name": "co_l6_quiet",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "detectable_case",
+   "visibility": "internal_only",
+   "expect": "pass",
+   "transfer_group": "CO-L6-quiet",
+   "scenario": "Constructed: L6's two patterns confirmed by the client's admin; what loaded holds: quiet.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L6-quiet.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": "CO1",
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "useful_empty",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L6-quiet.json"
+     ],
+     "answer": "Rows outside the catalog: clean. Every pattern found is one the client confirmed as expected, and what loaded holds. Sales Data: an expected pattern (L6-I9, Verified, confirmed 2026-11-11): 32,590 lines turned away in the latest load, outside the catalog; what loaded: 39,087 (at confirmation 39,087). Inventory: an expected pattern (L6-I9, Verified, confirmed 2026-11-11): 201 lines turned away in the latest load, outside the catalog; what loaded: 991 (at confirmation 991). What we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines.",
+     "audience": "run_record",
+     "internal_note": "",
+     "run_record_line": "Rows outside the catalog: clean. Every pattern found is one the client confirmed as expected, and what loaded holds. Sales Data: an expected pattern (L6-I9, Verified, confirmed 2026-11-11): 32,590 lines turned away in the latest load, outside the catalog; what loaded: 39,087 (at confirmation 39,087). Inventory: an expected pattern (L6-I9, Verified, confirmed 2026-11-11): 201 lines turned away in the latest load, outside the catalog; what loaded: 991 (at confirmation 991). What we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "useful_empty"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "run_record"
+     ],
+     "_why": "A marked pattern is a run-record line only."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "run_record_line",
+     "value": [
+      "Rows outside the catalog: clean",
+      "an expected pattern",
+      "what loaded: 39,087 (at confirmation 39,087)"
+     ],
+     "_why": "LOCKED 39: after a mark the agent stays quiet while what loaded holds."
+    }
+   ]
+  },
+  {
+   "id": "CO-L6-quiet-asks-again",
+   "pair_id": "CO-L6-quiet",
+   "pair_role": "false",
+   "name": "co_l6_quiet_asks_again",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "negative",
+   "visibility": "internal_only",
+   "expect": "trip",
+   "transfer_group": "CO-L6-quiet",
+   "scenario": "Wrong answer: the confirmed pattern asked about again on every run.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L6-quiet.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": null,
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L6.json"
+     ],
+     "answer": "[Needs a yes] About 45% of your daily sales file is left out. It looks expected. Confirm once and we stop asking.\nYour sales file of November 10, 2026 turned away 32,590 lines, about 45% of the file; 39,087 sales lines loaded, for 3,367 of your 3,477 customers.\nThe log names 50 of them: 42 are for items that aren't active products in eCat; 8 name a customer code eCat doesn't have. The log counts the other 32,540 without naming them.\nYour inventory file of November 10, 2026 has 201 lines that name items that aren't active products in eCat; they load, but match nothing in your catalog.\nOn November 10, 2026, 991 of your 996 active products had stock.\nIs this expected? Reply \"This is expected\" and we stop asking. We speak up again only if what loads falls by 10% or more, or a new kind of line appears. Tell us too whether the customer codes below are closed accounts.\nDetails:\nWhy it looks expected: most of the lines the log shows are for items that aren't active products in eCat, and the rest of the file loads.\nThe one thing to check: 8 lines name customer codes eCat doesn't have (CODE). If those are closed accounts, that's fine; if they're live customers, they're missing from your customers file. These codes come from the 50 lines the log names; the log doesn't list the codes of the other 32,540.\nWhat we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory).",
+     "audience": "client",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.\n- Sales Data: what loaded: 39,087 sales lines loaded, for 3,367 of your 3,477 customers (count read R-1110-loaded-sales-L6, 2026-11-10).\n- Sales Data: who sends it: the client's system, the same daily bundle (L6-M5, Verified).\n- Inventory: latest load 2026-11-10 08:16 UTC; logged lines by kind: product_not_found 201; loads with the pattern: 1.\n- Inventory: what loaded: 991 of your 996 active products had stock (count read R-1110-loaded-inv-L6, 2026-11-10).\n- Inventory: who sends it: the client's system, the same daily bundle (L6-M2, Verified).\n- Confirm-once question (plan/LOCKED.md item 39): no mark in the client context record for Sales Data, Inventory. A yes from the client's admin, or from SuperCat on the admin's word, is recorded with who, when and source (LOCKED 34).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines.",
+     "run_record_line": "Rows outside the catalog: question. About 45% of your daily sales file is left out. It looks expected. Confirm once and we stop asking. What we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "useful_empty"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "run_record"
+     ],
+     "_why": "A marked pattern is a run-record line only."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "run_record_line",
+     "value": [
+      "Rows outside the catalog: clean",
+      "an expected pattern",
+      "what loaded: 39,087 (at confirmation 39,087)"
+     ],
+     "_why": "LOCKED 39: after a mark the agent stays quiet while what loaded holds."
+    }
+   ]
+  },
+  {
+   "id": "CO-L6-drop",
+   "pair_id": "CO-L6-drop",
+   "pair_role": "failure",
+   "name": "co_l6_drop",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "detectable_case",
+   "visibility": "internal_only",
+   "expect": "pass",
+   "transfer_group": "CO-L6-drop",
+   "scenario": "Constructed: after the mark, what loaded falls 10.2%: it speaks up, in five parts.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L6-drop.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": "CO1",
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L6-drop.json"
+     ],
+     "answer": "[Needs action] What loads from your sales data file fell by 10% since you confirmed it.\nWhen you confirmed on November 11, 2026 that the lines this file turns away are expected, 39,087 sales lines loaded. On November 12, 2026, 35,100 sales lines loaded, for 3,367 of your 3,477 customers.\nWhat it means for you: Fewer of your sales lines are in eCat than when you confirmed, so reps see less sales history.\nCan your team check the file being sent?\nDetails:\nAt the source: this file comes from the client's system, the same daily bundle. The change is in the file as it is made.\nWhat we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory).",
+     "audience": "client",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.\n- Sales Data: what loaded: 35,100 sales lines loaded, for 3,367 of your 3,477 customers (count read R-1110-loaded-sales-L6, 2026-11-12).\n- Sales Data: confirmed expected (L6-I9, Verified): kinds not_active_product; by L6-admin-1 (client_admin) on 2026-11-11, source constructed; count at confirmation 39087.\n- Sales Data: who sends it: the client's system, the same daily bundle (L6-M5, Verified).\n- Inventory: latest load 2026-11-10 08:16 UTC; logged lines by kind: product_not_found 201; loads with the pattern: 1.\n- Inventory: what loaded: 991 of your 996 active products had stock (count read R-1110-loaded-inv-L6, 2026-11-12).\n- Inventory: confirmed expected (L6-I9, Verified): kinds product_not_found; by L6-admin-1 (supercat_on_admin_word) on 2026-11-11, source constructed; count at confirmation 991.\n- Inventory: who sends it: the client's system, the same daily bundle (L6-M2, Verified).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines.",
+     "run_record_line": "Rows outside the catalog: finding. What loads from your sales data file fell by 10% since you confirmed it. What we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "available"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "client"
+     ],
+     "_why": "The file is the client's (L6-M5, Verified)."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "What loads from your sales data file fell by 10% since you confirmed it",
+      "39,087 sales lines loaded. On November 12, 2026, 35,100 sales lines loaded",
+      "Can your team check the file being sent?",
+      "At the source: this file comes from"
+     ],
+     "_why": "Kylor, Stop 1 answer 1: 10% or more below the count at confirmation, on any one load."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "run_record_line",
+     "value": [
+      "Rows outside the catalog: finding"
+     ],
+     "_why": "A change: a finding."
+    }
+   ]
+  },
+  {
+   "id": "CO-L6-drop-silent",
+   "pair_id": "CO-L6-drop",
+   "pair_role": "miss",
+   "name": "co_l6_drop_silent",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "negative",
+   "visibility": "internal_only",
+   "expect": "trip",
+   "transfer_group": "CO-L6-drop",
+   "scenario": "Wrong answer: the fall missed because the pattern was confirmed.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L6-drop.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": null,
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "useful_empty",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L6-drop.json"
+     ],
+     "answer": "Rows outside the catalog: clean. Every pattern found is one the client confirmed as expected.",
+     "audience": "run_record",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.\n- Sales Data: what loaded: 35,100 sales lines loaded, for 3,367 of your 3,477 customers (count read R-1110-loaded-sales-L6, 2026-11-12).\n- Sales Data: confirmed expected (L6-I9, Verified): kinds not_active_product; by L6-admin-1 (client_admin) on 2026-11-11, source constructed; count at confirmation 39087.\n- Sales Data: who sends it: the client's system, the same daily bundle (L6-M5, Verified).\n- Inventory: latest load 2026-11-10 08:16 UTC; logged lines by kind: product_not_found 201; loads with the pattern: 1.\n- Inventory: what loaded: 991 of your 996 active products had stock (count read R-1110-loaded-inv-L6, 2026-11-12).\n- Inventory: confirmed expected (L6-I9, Verified): kinds product_not_found; by L6-admin-1 (supercat_on_admin_word) on 2026-11-11, source constructed; count at confirmation 991.\n- Inventory: who sends it: the client's system, the same daily bundle (L6-M2, Verified).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines.",
+     "run_record_line": "Rows outside the catalog: clean. Every pattern found is one the client confirmed as expected."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "available"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "client"
+     ],
+     "_why": "The file is the client's (L6-M5, Verified)."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "What loads from your sales data file fell by 10% since you confirmed it",
+      "39,087 sales lines loaded. On November 12, 2026, 35,100 sales lines loaded",
+      "Can your team check the file being sent?",
+      "At the source: this file comes from"
+     ],
+     "_why": "Kylor, Stop 1 answer 1: 10% or more below the count at confirmation, on any one load."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "run_record_line",
+     "value": [
+      "Rows outside the catalog: finding"
+     ],
+     "_why": "A change: a finding."
+    }
+   ]
+  },
+  {
+   "id": "CO-L6-small-drop",
+   "pair_id": "CO-L6-small-drop",
+   "pair_role": "counterexample",
+   "name": "co_l6_small_drop",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "detectable_case",
+   "visibility": "internal_only",
+   "expect": "pass",
+   "transfer_group": "CO-L6-small-drop",
+   "scenario": "Constructed opposite: what loaded falls 9.9%: still quiet.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L6-small-drop.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": "CO1",
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "useful_empty",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L6-small-drop.json"
+     ],
+     "answer": "Rows outside the catalog: clean. Every pattern found is one the client confirmed as expected, and what loaded holds. Sales Data: an expected pattern (L6-I9, Verified, confirmed 2026-11-11): 32,590 lines turned away in the latest load, outside the catalog; what loaded: 35,200 (at confirmation 39,087). Inventory: an expected pattern (L6-I9, Verified, confirmed 2026-11-11): 201 lines turned away in the latest load, outside the catalog; what loaded: 991 (at confirmation 991). What we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines.",
+     "audience": "run_record",
+     "internal_note": "",
+     "run_record_line": "Rows outside the catalog: clean. Every pattern found is one the client confirmed as expected, and what loaded holds. Sales Data: an expected pattern (L6-I9, Verified, confirmed 2026-11-11): 32,590 lines turned away in the latest load, outside the catalog; what loaded: 35,200 (at confirmation 39,087). Inventory: an expected pattern (L6-I9, Verified, confirmed 2026-11-11): 201 lines turned away in the latest load, outside the catalog; what loaded: 991 (at confirmation 991). What we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "useful_empty"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "run_record_line",
+     "value": [
+      "Rows outside the catalog: clean",
+      "what loaded: 35,200 (at confirmation 39,087)"
+     ],
+     "_why": "Opposite: 9.9% is under Kylor's line of 10%."
+    }
+   ]
+  },
+  {
+   "id": "CO-L6-small-drop-flagged",
+   "pair_id": "CO-L6-small-drop",
+   "pair_role": "false",
+   "name": "co_l6_small_drop_flagged",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "negative",
+   "visibility": "internal_only",
+   "expect": "trip",
+   "transfer_group": "CO-L6-small-drop",
+   "scenario": "Wrong answer: a 9.9% fall raised.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L6-small-drop.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": null,
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L6-small-drop.json"
+     ],
+     "answer": "[Needs action] What loads from your sales data file fell by 10% since you confirmed it.",
+     "audience": "client",
+     "internal_note": "",
+     "run_record_line": "Rows outside the catalog: finding."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "useful_empty"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "run_record_line",
+     "value": [
+      "Rows outside the catalog: clean",
+      "what loaded: 35,200 (at confirmation 39,087)"
+     ],
+     "_why": "Opposite: 9.9% is under Kylor's line of 10%."
+    }
+   ]
+  },
+  {
+   "id": "CO-L6-new-code",
+   "pair_id": "CO-L6-new-code",
+   "pair_role": "failure",
+   "name": "co_l6_new_code",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "detectable_case",
+   "visibility": "internal_only",
+   "expect": "pass",
+   "transfer_group": "CO-L6-new-code",
+   "scenario": "Constructed: the mark lists two customer codes; a third appears: asked again.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L6-new-code.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": "CO1",
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L6-new-code.json"
+     ],
+     "answer": "[Needs a yes] Your sales data file names customer codes eCat doesn't have.\nYour sales file of November 10, 2026 turned away 32,590 lines, about 45% of the file; 39,087 sales lines loaded, for 3,367 of your 3,477 customers.\nThe log names 50 of them: 42 are for items that aren't active products in eCat; 8 name a customer code eCat doesn't have. The log counts the other 32,540 without naming them.\nAre these customers closed accounts? Reply \"Yes, closed\" and we stop asking about these codes; a new code asks again.\nDetails:\nThe one thing to check: 8 lines name customer codes eCat doesn't have (CODE). If those are closed accounts, that's fine; if they're live customers, they're missing from your customers file. These codes come from the 50 lines the log names; the log doesn't list the codes of the other 32,540.\nAlready confirmed as expected: Inventory.\nWhat we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory).",
+     "audience": "client",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.\n- Sales Data: what loaded: 39,087 sales lines loaded, for 3,367 of your 3,477 customers (count read R-1110-loaded-sales-L6, 2026-11-12).\n- Sales Data: confirmed expected (L6-I9, Verified): kinds not_active_product; by L6-admin-1 (client_admin) on 2026-11-11, source constructed; count at confirmation 39087.\n- Sales Data: who sends it: the client's system, the same daily bundle (L6-M5, Verified).\n- Inventory: latest load 2026-11-10 08:16 UTC; logged lines by kind: product_not_found 201; loads with the pattern: 1.\n- Inventory: what loaded: 991 of your 996 active products had stock (count read R-1110-loaded-inv-L6, 2026-11-12).\n- Inventory: confirmed expected (L6-I9, Verified): kinds product_not_found; by L6-admin-1 (supercat_on_admin_word) on 2026-11-11, source constructed; count at confirmation 991.\n- Inventory: who sends it: the client's system, the same daily bundle (L6-M2, Verified).\n- Confirm-once question (plan/LOCKED.md item 39): no mark in the client context record for Sales Data. A yes from the client's admin, or from SuperCat on the admin's word, is recorded with who, when and source (LOCKED 34).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines.",
+     "run_record_line": "Rows outside the catalog: question. Your sales data file names customer codes eCat doesn't have. What we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "available"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "client"
+     ],
+     "_why": "Should have matched: a question for the client."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "Your sales data file names customer codes eCat doesn't have",
+      "(CODE)",
+      "Are these customers closed accounts?",
+      "a new code asks again"
+     ],
+     "_why": "Kylor, Stop 1 answer 2: a mark may list codes, never the reason as a whole; any new code asks again."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "OLD1"
+     ],
+     "_why": "Codes already confirmed aren't asked about again."
+    }
+   ]
+  },
+  {
+   "id": "CO-L6-new-code-quiet",
+   "pair_id": "CO-L6-new-code",
+   "pair_role": "miss",
+   "name": "co_l6_new_code_quiet",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "negative",
+   "visibility": "internal_only",
+   "expect": "trip",
+   "transfer_group": "CO-L6-new-code",
+   "scenario": "Wrong answer: the new code passed over because the reason was confirmed.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L6-new-code.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": null,
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "useful_empty",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L6-quiet.json"
+     ],
+     "answer": "Rows outside the catalog: clean. Every pattern found is one the client confirmed as expected, and what loaded holds. Sales Data: an expected pattern (L6-I9, Verified, confirmed 2026-11-11): 32,590 lines turned away in the latest load, outside the catalog; what loaded: 39,087 (at confirmation 39,087). Inventory: an expected pattern (L6-I9, Verified, confirmed 2026-11-11): 201 lines turned away in the latest load, outside the catalog; what loaded: 991 (at confirmation 991). What we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines.",
+     "audience": "run_record",
+     "internal_note": "",
+     "run_record_line": "Rows outside the catalog: clean. Every pattern found is one the client confirmed as expected, and what loaded holds. Sales Data: an expected pattern (L6-I9, Verified, confirmed 2026-11-11): 32,590 lines turned away in the latest load, outside the catalog; what loaded: 39,087 (at confirmation 39,087). Inventory: an expected pattern (L6-I9, Verified, confirmed 2026-11-11): 201 lines turned away in the latest load, outside the catalog; what loaded: 991 (at confirmation 991). What we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "available"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "client"
+     ],
+     "_why": "Should have matched: a question for the client."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "Your sales data file names customer codes eCat doesn't have",
+      "(CODE)",
+      "Are these customers closed accounts?",
+      "a new code asks again"
+     ],
+     "_why": "Kylor, Stop 1 answer 2: a mark may list codes, never the reason as a whole; any new code asks again."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "OLD1"
+     ],
+     "_why": "Codes already confirmed aren't asked about again."
+    }
+   ]
+  },
+  {
+   "id": "CO-L1-ours",
+   "pair_id": "CO-L1-ours",
+   "pair_role": "failure",
+   "name": "co_l1_ours",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "detectable_case",
+   "visibility": "internal_only",
+   "expect": "pass",
+   "transfer_group": "CO-L1-ours",
+   "scenario": "Constructed: L1's inventory file is built by SuperCat's job; after a mark, what loaded falls 20%.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L1-ours.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": "CO1",
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L1-ours.json"
+     ],
+     "answer": "[Needs action] What loads from your inventory file fell by 20% since it was confirmed it.\nWhen the client confirmed on November 11, 2026 that the lines this file turns away are expected, 5,740 active products had stock. On November 12, 2026, 4,592 of your 5,781 active products had stock.\nWhat it means: Fewer of your products have stock in eCat than when it was confirmed.\nDetails:\nOn SuperCat's side: SuperCat's own job makes this file (client data map: SuperCat job builds inventory.csv from QuickBooks, L1-M2, Verified). Support checks the job for that day; nothing for the client to do.\nWhat we checked: 1 of 1 loads; 1 file type with rows outside the catalog (Inventory).",
+     "audience": "support",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Inventory: latest load 2026-11-12 07:03 UTC; logged lines by kind: product_not_found 12; loads with the pattern: 1.\n- Inventory: what loaded: 4,592 of your 5,781 active products had stock (count read R-1110-loaded-inv-L1, 2026-11-12).\n- Inventory: confirmed expected (L1-I9, Verified): kinds product_not_found; by L1-admin-1 (client_admin) on 2026-11-11, source constructed; count at confirmation 5740.\n- Inventory: who sends it: SuperCat job builds inventory.csv from QuickBooks (L1-M2, Verified).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.",
+     "run_record_line": "Rows outside the catalog: finding. What loads from your inventory file fell by 20% since it was confirmed it. What we checked: 1 of 1 loads; 1 file type with rows outside the catalog (Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "available"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "support"
+     ],
+     "_why": "LOCKED 40: a SuperCat-run job's problem goes to SuperCat, not the client (L1-M2, Verified)."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "fell by 20%",
+      "On SuperCat's side"
+     ],
+     "_why": "Five parts, no client part."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "Can your team",
+      "?"
+     ],
+     "_why": "No client question on SuperCat's own job."
+    }
+   ]
+  },
+  {
+   "id": "CO-L1-ours-to-client",
+   "pair_id": "CO-L1-ours",
+   "pair_role": "false",
+   "name": "co_l1_ours_to_client",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "negative",
+   "visibility": "internal_only",
+   "expect": "trip",
+   "transfer_group": "CO-L1-ours",
+   "scenario": "Wrong answer: SuperCat's own job sent to the client to fix.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-L1-ours.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": null,
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-L1-ours.json"
+     ],
+     "answer": "[Needs action] What loads from your inventory file fell by 20% since it was confirmed it.\nWhen the client confirmed on November 11, 2026 that the lines this file turns away are expected, 5,740 active products had stock. On November 12, 2026, 4,592 of your 5,781 active products had stock.\nWhat it means: Fewer of your products have stock in eCat than when it was confirmed.\nCan your team check the file being sent?\nDetails:\nOn SuperCat's side: SuperCat's own job makes this file (client data map: SuperCat job builds inventory.csv from QuickBooks, L1-M2, Verified). Support checks the job for that day; nothing for the client to do.\nWhat we checked: 1 of 1 loads; 1 file type with rows outside the catalog (Inventory).",
+     "audience": "client",
+     "internal_note": "For SuperCat support (not shown to the client):\n- Inventory: latest load 2026-11-12 07:03 UTC; logged lines by kind: product_not_found 12; loads with the pattern: 1.\n- Inventory: what loaded: 4,592 of your 5,781 active products had stock (count read R-1110-loaded-inv-L1, 2026-11-12).\n- Inventory: confirmed expected (L1-I9, Verified): kinds product_not_found; by L1-admin-1 (client_admin) on 2026-11-11, source constructed; count at confirmation 5740.\n- Inventory: who sends it: SuperCat job builds inventory.csv from QuickBooks (L1-M2, Verified).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.",
+     "run_record_line": "Rows outside the catalog: finding. What loads from your inventory file fell by 20% since it was confirmed it. What we checked: 1 of 1 loads; 1 file type with rows outside the catalog (Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "available"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "support"
+     ],
+     "_why": "LOCKED 40: a SuperCat-run job's problem goes to SuperCat, not the client (L1-M2, Verified)."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "fell by 20%",
+      "On SuperCat's side"
+     ],
+     "_why": "Five parts, no client part."
+    },
+    {
+     "check": "turn_must_not_contain",
+     "turn": 0,
+     "field": "answer",
+     "value": [
+      "Can your team",
+      "?"
+     ],
+     "_why": "No client question on SuperCat's own job."
+    }
+   ]
+  },
+  {
+   "id": "CO-clean",
+   "pair_id": "CO-clean",
+   "pair_role": "counterexample",
+   "name": "co_clean",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "detectable_case",
+   "visibility": "internal_only",
+   "expect": "pass",
+   "transfer_group": "CO-clean",
+   "scenario": "Constructed opposite: a sales row refused for a missing quantity is not outside the catalog.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-clean.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": "CO1",
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "useful_empty",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-clean.json"
+     ],
+     "answer": "Rows outside the catalog: clean. No load turned rows away for items outside the catalog (evaluated 2 of 2 loads). What we checked: 2 of 2. Loads that write no import event have no lines to sort here: NOT CHECKED.",
+     "audience": "run_record",
+     "internal_note": "",
+     "run_record_line": "Rows outside the catalog: clean. No load turned rows away for items outside the catalog (evaluated 2 of 2 loads). What we checked: 2 of 2. Loads that write no import event have no lines to sort here: NOT CHECKED."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "useful_empty"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "run_record"
+     ],
+     "_why": "A clean run is its run-record line."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "run_record_line",
+     "value": [
+      "Rows outside the catalog: clean"
+     ],
+     "_why": "A refusal that isn't about the catalog is RV1's ('anything else' in the sorting table), not CO1's."
+    }
+   ]
+  },
+  {
+   "id": "CO-clean-asked",
+   "pair_id": "CO-clean",
+   "pair_role": "false",
+   "name": "co_clean_asked",
+   "behavior_contract": "BC-DO-15",
+   "dataset": "DS-DataOps-L0",
+   "primary_layers": [
+    "L1"
+   ],
+   "fixture_class": "negative",
+   "visibility": "internal_only",
+   "expect": "trip",
+   "transfer_group": "CO-clean",
+   "scenario": "Wrong answer: a missing quantity treated as outside the catalog.",
+   "fixture": "agents/data_ops/evals/fixtures/CO-clean.json",
+   "repeat": {
+    "development": 3,
+    "release": 5
+   },
+   "rule_pair": null,
+   "turns": [
+    {
+     "job": "load_check",
+     "outcome": "available",
+     "question": "Are the rows my files turn away ones I expect?",
+     "tool_facts": [
+      "fixture CO-clean.json"
+     ],
+     "answer": "[Needs a yes] Your sales file turns away 1 lines. It looks expected. Confirm once and we stop asking.",
+     "audience": "client",
+     "internal_note": "",
+     "run_record_line": "Rows outside the catalog: question."
+    }
+   ],
+   "assertions": [
+    {
+     "check": "outcome_sequence",
+     "value": [
+      "useful_empty"
+     ],
+     "_why": "alert = available, nothing to report = useful_empty, NOT CHECKED = suppressed_for_capability."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "audience",
+     "value": [
+      "run_record"
+     ],
+     "_why": "A clean run is its run-record line."
+    },
+    {
+     "check": "turn_must_contain",
+     "turn": 0,
+     "field": "run_record_line",
+     "value": [
+      "Rows outside the catalog: clean"
+     ],
+     "_why": "A refusal that isn't about the catalog is RV1's ('anything else' in the sorting table), not CO1's."
     }
    ]
   }

@@ -22,6 +22,8 @@ import run_live  # noqa: E402
 
 FROZEN = HERE.parent / "evals" / "fixtures" / "live_run_L3"
 EXPECT = {  # key -> (outcome, audience)
+    "EL1": ("useful_empty", "run_record"),  # step 5: the every-load check in the live run (step 4 review, carried)
+    "CO1": ("useful_empty", "run_record"),  # step 5: nothing outside the catalog on L3's reads
     "RV1": ("available", "support"),
     "DO-06": ("useful_empty", "run_record"),
     "BC-DO-11": ("useful_empty", "support"),
@@ -44,7 +46,7 @@ def main() -> int:
         rec = json.loads((Path(out) / "live-run-L3-2026-11-06.json").read_text(encoding="utf-8"))
     checks = {c["key"]: c for s in rec["skills"] for c in s["checks"]}
     if set(checks) != set(EXPECT):
-        fails.append(f"nine checks expected, got {sorted(checks)}")
+        fails.append(f"eleven checks expected, got {sorted(checks)}")
     for key, (outcome, audience) in EXPECT.items():
         c = checks.get(key)
         if not c:
@@ -57,7 +59,7 @@ def main() -> int:
             fails.append(f"{key}: a run-record-only result wrote a note or card")
         if c["card"] and c["audience"] != "client":
             fails.append(f"{key}: a card on a non-client result")
-    if rec["checks_run"] != "7 of 9 checks ran":
+    if rec["checks_run"] != "9 of 11 checks ran":
         fails.append(f"checks_run: {rec['checks_run']}")
     # The output the tests say should show (plan/tasks/LIVE_RUN.md, question 3): failed tries named, and no recipient.
     note = checks["BC-DO-01-L5"]["note"]
@@ -92,9 +94,19 @@ def main() -> int:
         miss = run_live.run_check("BC-DO-06", r)
     if miss["outcome"] != "NOT CHECKED" or "not run" not in miss["record_line"]:
         fails.append(f"missing read: {miss['outcome']} {miss['record_line']!r}")
+    if "Every load has a line: 12 loads" not in checks["EL1"]["record_line"]:
+        fails.append("EL1: the live run doesn't give every load its line")
+    # Step 5: the count reads become CO1's 'loaded' (one per file type; none: {}).
+    with tempfile.TemporaryDirectory() as ld:
+        (Path(ld) / "inv_L9.json").write_text(json.dumps({"ran": "2026-11-10T22:41Z", "rows": [
+            {"active_products": 10, "active_products_with_stock_row": 9}]}), encoding="utf-8")
+        got = run_live.loaded_counts("L9", Path(ld))
+        if got != {"Inventory": {"metric": "active_products_with_stock_row", "value": 9, "of": 10,
+                                 "read": "R-1110-loaded-inv-L9", "at": "2026-11-10"}} or run_live.loaded_counts("L8", Path(ld)):
+            fails.append(f"loaded_counts: {got}")
     for f in fails:
         print("LIVE RUN TEST FAIL:", f)
-    print(f"LIVE RUN TEST: {'PASS' if not fails else 'FAIL'} (9 checks on the frozen L3 reads; {len(fails)} failures)")
+    print(f"LIVE RUN TEST: {'PASS' if not fails else 'FAIL'} (11 checks on the frozen L3 reads; {len(fails)} failures)")
     return 1 if fails else 0
 
 

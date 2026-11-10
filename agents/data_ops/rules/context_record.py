@@ -130,6 +130,9 @@ def _check_value(where: str, ln: dict) -> None:
     if sec == "data_out":
         if not isinstance(val, dict) or not val.get("what") or not val.get("how"):
             raise RecordError(f"{where}: a data_out line names what goes out and how")
+    if sec == "intent" and field == "expected_patterns":
+        _check_expected(where, val)
+        return
     if sec == "intent":
         if not isinstance(val, list):
             raise RecordError(f"{where}: intent is a list of marks")
@@ -141,6 +144,37 @@ def _check_value(where: str, ln: dict) -> None:
                 raise RecordError(f"{where}: who_role must be one of {ROLES} (LOCKED 34)")
             if not DATE.match(str(m["when"])):
                 raise RecordError(f"{where}: an intent mark's when is YYYY-MM-DD")
+
+
+# The reasons a confirm-once mark may name: only outside-the-catalog reasons (LOCKED 39; rules/confirm_once.py REASONS).
+# Customer codes are marked one by one, never the reason as a whole (Kylor, step 5 Stop 1 answer 2).
+MARK_REASONS = ("product_not_found", "not_active_product", "related_item", "supplement_not_found")
+CODE_REASONS = ("bill_to_unknown",)
+LOADED_METRICS = ("active_products_with_stock_row", "sales_rows")
+
+
+def _check_expected(where: str, val) -> None:
+    if not isinstance(val, list):
+        raise RecordError(f"{where}: expected_patterns is a list of marks")
+    for m in val:
+        missing = [k for k in ("what", "feed", "reasons", "who", "who_role", "when", "source") if not m.get(k)]
+        if missing:
+            raise RecordError(f"{where}: a confirm-once mark without {', '.join(missing)} is refused")
+        if m["who_role"] not in ROLES:
+            raise RecordError(f"{where}: who_role must be one of {ROLES} (LOCKED 34)")
+        if not DATE.match(str(m["when"])):
+            raise RecordError(f"{where}: a mark's when is YYYY-MM-DD")
+        bad = [r for r in m["reasons"] if r not in MARK_REASONS]
+        if bad:
+            raise RecordError(f"{where}: {bad} can't be marked as a whole: only outside-the-catalog reasons "
+                              f"{MARK_REASONS}; customer codes are listed one by one under codes (LOCKED 39)")
+        for r, codes in (m.get("codes") or {}).items():
+            if r not in CODE_REASONS or not isinstance(codes, list) or not codes:
+                raise RecordError(f"{where}: codes lists named customer codes under {CODE_REASONS}")
+        ld = m.get("loaded")
+        if ld is not None and (ld.get("metric") not in LOADED_METRICS or not isinstance(ld.get("value"), int)
+                               or not ld.get("read") or not DATE.match(str(ld.get("at", "")))):
+            raise RecordError(f"{where}: loaded names a metric {LOADED_METRICS}, an integer value, its read and date")
 
 
 def load(code: str, folder: Path | None = None) -> dict | None:
@@ -222,6 +256,15 @@ def data_map_context(rec: dict) -> dict:
     return {"code": rec["org"], "data_in": out}
 
 
+def expected(rec: dict) -> list:
+    """The confirm-once marks (LOCKED 39): each with the line id it came from."""
+    out = []
+    for ln in rec["lines"]:
+        if ln["section"] == "intent" and ln.get("field") == "expected_patterns" and ln["label"] != "Unknown":
+            out += [{**m, "line": f"{ln['id']}, {ln['label']}"} for m in (ln.get("value") or [])]
+    return out
+
+
 def intended(rec: dict) -> list:
     out = []
     for ln in rec["lines"]:
@@ -250,6 +293,8 @@ def apply_record(fx: dict, key: str, rec: dict) -> dict:
         fx["context"] = feed_context(rec)
     elif key == "EL1":
         fx["context"] = data_map_context(rec)
+    elif key == "CO1":  # step 5 (LOCKED 39): the confirm-once marks, and who sends each file (the data map)
+        fx["context"] = {**data_map_context(rec), "expected": expected(rec)}
     else:
         fx["context"] = {"code": rec["org"], "intended": intended(rec)}
     return fx

@@ -1,0 +1,65 @@
+# BC-DO-15 · Rows outside the catalog: confirm once, then watch what loaded. Shape: Felix's skills/prep.yml (supercat_server felix/local bc649401d). Read by rules/checks.py.
+check: BC-DO-15
+title: Rows a load turns away for items outside the catalog are asked about once, then watched by what loaded
+rules:
+- CO1 v0.1 (rules/confirm_once.py): sorts each load's turned-away and warned lines by the importer's own message (IMPORT_BEHAVIOR.md, Sorting a turned-away row; server code at 9a42cee9c); with no mark, one confirm-once question; with a mark (context record, intent, expected_patterns), a run-record line, speaking up when what loaded falls 10% or more below the count at confirmation or a new reason or customer code appears (plan/LOCKED.md item 39; Kylor, step 5 Stop 1)
+audience: client (the question and a change in the client's own file, as card designs only Kylor reads); support (a SuperCat-run file); run record (a marked pattern that holds)
+typed: false
+fact_ids: []
+card_parts:
+- name: sentence
+  required: true
+- name: question
+  required: client
+- name: note
+  required: support
+run_record: one line per run; a marked pattern that holds is the line and nothing else; a question says question, never finding
+claim_rules:
+- status_words
+- banned_claims
+owns_cases:
+- CO-L6-question
+- CO-L6-as-finding
+- CO-L6-codes-hidden
+- CO-L4-question
+- CO-L4-every-run
+- CO-MS-S1g-question
+- CO-MS-S1a-question
+- CO-L6-quiet
+- CO-L6-quiet-asks-again
+- CO-L6-drop
+- CO-L6-drop-silent
+- CO-L6-small-drop
+- CO-L6-small-drop-flagged
+- CO-L6-new-code
+- CO-L6-new-code-quiet
+- CO-L1-ours
+- CO-L1-ours-to-client
+- CO-clean
+- CO-clean-asked
+server_commit: 9a42cee9c (IMPORT_BEHAVIOR.md, Sorting a turned-away row)
+needs:
+- need: load_ledger
+  mark: blocking
+  state: built
+  why: rules/load_ledger.py, with the block text where it was read; the logged lines are what can be sorted
+- need: loaded_counts
+  mark: blocking
+  state: built
+  why: rules/loaded_count_reads.py, one guarded read per file type with a pattern (step 5, four reads); without it what loaded is NOT CHECKED and a marked pattern's fall can't be judged
+- need: confirm_once_marks
+  mark: blocking
+  state: built
+  why: context/L*.json intent expected_patterns, loaded by rules/context_record.py with LOCKED 34's who, role, when and source; no real mark exists yet
+- need: schedule_and_service_identity
+  mark: blocking
+  state: not_built
+  why: R4: no scheduler or service identity; every run is by hand
+not_checked:
+- line: "Loads that write no import event have no lines to sort here: NOT CHECKED."
+- line: "Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it."
+  when: found
+- line: "Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines."
+  when: sales
+- line: "What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED."
+  when: no_count

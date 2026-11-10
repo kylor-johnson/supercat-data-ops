@@ -138,7 +138,8 @@
   "status": {
     "alert": "Needs action",
     "nothing": "All good",
-    "not_checked": "Not checked"
+    "not_checked": "Not checked",
+    "question": "Needs a yes"
   },
   "BC-DO-01-L5": {
     "contract_version": "0.4",

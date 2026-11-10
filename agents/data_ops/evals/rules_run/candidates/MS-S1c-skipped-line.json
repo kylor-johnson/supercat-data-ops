@@ -5,7 +5,7 @@
    "outcome": "available",
    "question": "Which accepted files need a review?",
    "tool_facts": [
-    "rule RV1 v0.2",
+    "rule RV1 v0.3",
     "evaluated 1 of 1",
     "2 review items, 0 repeating"
    ],

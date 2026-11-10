@@ -20,6 +20,10 @@ v0.2 (fix queue row 2, every load accounted for; plan/history/tasks/EVERY_LOAD.m
   transformer.rb:262-270 sets nothing for it); the importer's own column is named only where the server names it;
 - grouped by the onboarding agents' mask (load_ledger.mask); on typed facts with the claim check (rules/facts.py,
   rules/claim_check.py); support only (Skill 1's open question, its recommendation).
+
+v0.3 (main track step 5, plan/LOCKED.md item 39): the messages CO1 sorts (rules/confirm_once.py REASONS: items
+outside the catalog, and a sales line's unknown customer code) are counted here but no longer raised; CO1 asks the
+confirm-once question or stays quiet under a mark.
 """
 
 from __future__ import annotations
@@ -27,12 +31,13 @@ from __future__ import annotations
 import re
 
 import claim_check
+import confirm_once
 import load_ledger
 from common import ALERT, NOT_CHECKED, NOTHING, Result, day, day_range, internal_note, parse_ts
 from facts import Registry
 
 RULE_ID = "RV1"
-VERSION = "0.2"
+VERSION = "0.3"
 CONTRACT = "BC-DO-03"
 AUDIENCE = "support"  # Skill 1: a recurring unknown item is support only; nothing reaches a client (no alert channel)
 QUESTION = "Which accepted files need a review?"
@@ -242,6 +247,7 @@ def _evaluate(fx: dict, led, days: int) -> Result:
     files_of_type: dict[str, int] = {}
     loads_of_type: dict[str, list] = {}
     groups: dict[tuple, dict] = {}
+    owned_rows, owned_types = 0, set()
     for e in events:
         ts = parse_ts(e["created_at"])
         for sec in e.get("sections", []):
@@ -252,6 +258,10 @@ def _evaluate(fx: dict, led, days: int) -> Result:
                 continue  # A2's alert, not a review item
             for issue in sec.get("issues", []):
                 if issue["severity"] not in SEVERITIES:
+                    continue
+                if confirm_once.owns(ft, issue["pattern"]):  # v0.3: CO1 sorts these (LOCKED 39); counted, not raised
+                    owned_rows += issue["rows"]
+                    owned_types.add(ft)
                     continue
                 key = (ft, issue["severity"], load_ledger.mask(issue["pattern"]))
                 g = groups.setdefault(key, {"files": 0, "rows": 0, "first": ts, "last": ts, "pattern": issue["pattern"],
@@ -276,11 +286,18 @@ def _evaluate(fx: dict, led, days: int) -> Result:
 
     note = _note(lines, typed)
     t_appr = typed.fact("rows.approved", approved_rows, metric="refused_lines", scope="approved")
+    t_owned = typed.fact("rows.outside_catalog", owned_rows, metric="refused_lines", scope="outside_catalog")
+
+    def owned_clause(x: _S) -> None:
+        if owned_rows:
+            x.w("; ").cite(t_owned).w(f"{owned_rows} lines for items outside the catalog ({', '.join(sorted(owned_types))}) "
+                                      "are sorted by the rows-outside-the-catalog check, not here")
     if not items:
         s = _S(typed).w("Nothing to review: evaluated ").cite(t_total).w(f"{total} of ").w(f"{total}")
         _span_words(s, led, days, t_days).w(", none accepted with refused rows or warnings left to review")
         if approved_rows:
             s.cite(t_appr).w(f"; {approved_rows} rows matched issues approved earlier and are not flagged")
+        owned_clause(s)
         s.w(".")
         res = Result(RULE_ID, VERSION, NOTHING, total, total, s.text)
         return _finish(res, typed, [("sentence", [s.claim()])], note)
@@ -353,6 +370,7 @@ def _evaluate(fx: dict, led, days: int) -> Result:
     _span_words(h, led, days, t_days)
     if approved_rows:
         h.cite(t_appr).w(f"; {approved_rows} rows matched issues approved earlier and are not flagged")
+    owned_clause(h)
     h.w(").")
     close = _S(typed).w("None was rejected whole. Approve an issue once it is expected and it will not be flagged again.")
     all_parts = [("headline", [h.claim()]), *parts, ("close", [close.claim()])]
@@ -453,6 +471,6 @@ def _files_flagged(events: list[dict], file_type: str, approved: set) -> int:
             if s["file_type"] != file_type or s.get("rejected_whole"):
                 continue
             if any(i["severity"] in SEVERITIES and (file_type, i["pattern"]) not in approved
-                   for i in s.get("issues", [])):
+                   and not confirm_once.owns(file_type, i["pattern"]) for i in s.get("issues", [])):
                 n += 1
     return n

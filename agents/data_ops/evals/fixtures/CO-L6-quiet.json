@@ -1,0 +1,428 @@
+{
+ "header": {
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "main track step 5 (plan/tasks/READABLE_FINDINGS.md); built by evals/extract/readable_build.py",
+  "case": "CO-L6-quiet",
+  "constructed": true,
+  "org": "L6",
+  "source": "live read 2026-11-10 (LOCKED 37 reads; private receipt): load_ledger.sql(L6, 2026-10-11, 2026-11-11, with_text=True); the loads of November 10; messages masked to their shape",
+  "copied_from": "agents/data_ops/evals/fixtures/LOAD-sales-dropped.json",
+  "note": "both patterns marked; what loaded holds"
+ },
+ "ledger": [
+  {
+   "event_id": "L1",
+   "loaded_at": "2026-11-10T00:45:29",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "issues": [],
+   "reader_skipped": 0,
+   "block_no": 2
+  },
+  {
+   "event_id": "L1",
+   "loaded_at": "2026-11-10T08:16:53",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 201,
+   "block_chars": 17758,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 44: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 295: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 296: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 297: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 298: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 299: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 300: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 301: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 302: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 303: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 304: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 305: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 306: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 307: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 308: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 309: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 310: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 311: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 312: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 313: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 314: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 315: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 316: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 317: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 318: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 319: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 320: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 321: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 322: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 323: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 324: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 325: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 326: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 327: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 328: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 329: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 330: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 331: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 332: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 333: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 334: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 335: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 336: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 337: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 338: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 339: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 340: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 341: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 342: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 343: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 344: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 345: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 346: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 347: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 348: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 349: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 350: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 351: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 352: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 353: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 354: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 355: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 356: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 357: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 358: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 359: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 360: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 361: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 362: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 363: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 364: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 365: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 366: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 367: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 368: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 369: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 370: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 371: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 372: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 373: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 377: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 378: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 379: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 380: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 381: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 382: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 383: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 384: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 385: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 386: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 387: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 390: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 391: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 392: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 517: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 518: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 654: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 655: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 656: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 657: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 882: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 938: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 939: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 940: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 941: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 942: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 943: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 944: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 945: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 946: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 947: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 968: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 969: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 970: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 971: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 972: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 973: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 977: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 978: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 979: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 980: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 981: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 982: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 983: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 984: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 985: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 986: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 987: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 988: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 989: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 990: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 991: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 992: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 993: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 994: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 995: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 996: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 997: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 998: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 999: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1000: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1001: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1002: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1003: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1004: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1005: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1006: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1007: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1008: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1131: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1132: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1137: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1144: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1145: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1146: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1147: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1148: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1149: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1150: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1151: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1152: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1153: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1154: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1155: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1156: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1157: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1158: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1159: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1160: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1161: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1162: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1163: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1164: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1165: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1166: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1167: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1168: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1169: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1170: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1171: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1172: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1173: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1174: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1175: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1176: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1177: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1178: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1179: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1180: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1181: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1182: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1183: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1184: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1185: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1186: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1187: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1188: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1189: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1191: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1192: Product not found, record ignored., BaseItemCode=X'\n    - - :warning\n      - 'Line 1193: Product not found, record ignored., BaseItemCode=X'\n",
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 201,
+     "named": 1,
+     "skips_line": false
+    }
+   ],
+   "reader_skipped": 0,
+   "block_no": 2
+  },
+  {
+   "event_id": "L1",
+   "loaded_at": "2026-11-10T08:16:53",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 1,
+   "block_chars": 122,
+   "block_text": "Customers\n  - - - :warning\n      - 'Line 1: Field name Territory2 is unknown.'\n    - - :error\n      - 'Line 130: error=X'\n",
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Field name Territory2 is unknown.",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "error=X",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ],
+   "reader_skipped": 0,
+   "block_no": 3
+  },
+  {
+   "event_id": "L1",
+   "loaded_at": "2026-11-10T08:16:53",
+   "feed": "Sales Data",
+   "fatal": 0,
+   "refused_lines": 50,
+   "warnings": 1,
+   "block_chars": 4258,
+   "block_text": "Sales Data\n  - - - :error\n      - 'Line 2: BillToCode (CODE) is invalid.'\n    - - :error\n      - 'Line 3: BillToCode (CODE) is invalid.'\n    - - :error\n      - 'Line 4: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 13: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 14: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 17: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 38: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 42: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 45: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 46: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 48: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 50: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 54: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 67: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 68: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 72: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 77: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 78: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 79: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 80: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 81: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 83: BillToCode (CODE) is invalid.'\n    - - :error\n      - 'Line 84: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 87: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 88: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 89: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 92: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 93: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 94: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 97: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 98: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 99: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 101: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 103: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 104: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 105: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 108: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 111: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 112: BillToCode (CODE) is invalid.'\n    - - :error\n      - 'Line 115: BillToCode (CODE) is invalid.'\n    - - :error\n      - 'Line 116: BillToCode (CODE) is invalid.'\n    - - :error\n      - 'Line 117: BillToCode (CODE) is invalid.'\n    - - :error\n      - 'Line 119: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 120: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 121: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 122: BillToCode (CODE) is invalid.'\n    - - :error\n      - 'Line 123: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 126: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 128: Base item code ITEM does not match an active product'\n    - - :error\n      - 'Line 129: Base item code ITEM does not match an active product'\n    - - :warning\n      - '-32540 more rows with invalid products'\n",
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "BillToCode (CODE) is invalid.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code ITEM does not match an active product",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "-N more rows with invalid products",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ],
+   "reader_skipped": 0,
+   "block_no": 4
+  },
+  {
+   "event_id": "L1",
+   "loaded_at": "2026-11-10T08:16:53",
+   "feed": "Portal Orders",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 106,
+   "block_text": "Portal Orders\n  - - - :warning\n      - 'Line 2: Column complete is required for the sales portal to work'\n",
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Column complete is required for the sales portal to work",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ],
+   "reader_skipped": 0,
+   "block_no": 5
+  },
+  {
+   "event_id": "L1",
+   "loaded_at": "2026-11-10T08:16:53",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23,
+   "block_text": "Portal Invoices\n  - []\n",
+   "issues": [],
+   "reader_skipped": 0,
+   "block_no": 6
+  }
+ ],
+ "loaded": {
+  "Sales Data": {
+   "metric": "sales_rows",
+   "value": 39087,
+   "customers_with_sales": 3367,
+   "customers": 3477,
+   "read": "R-1110-loaded-sales-L6",
+   "at": "2026-11-12"
+  },
+  "Inventory": {
+   "metric": "active_products_with_stock_row",
+   "value": 991,
+   "of": 996,
+   "read": "R-1110-loaded-inv-L6",
+   "at": "2026-11-12"
+  }
+ },
+ "context_inline": {
+  "org": "L6",
+  "same_org_as": [
+   "F24"
+  ],
+  "as_of": "2026-11-10",
+  "note": "No 2026-11-06 reads exist for this org: every judgment that needs a read is NOT CHECKED until step 5",
+  "lines": [
+   {
+    "id": "L6-P1",
+    "section": "order_push",
+    "field": "erp",
+    "value": "no push: not on the list of orgs with a push export type",
+    "label": "Inferred",
+    "source": [
+     "R-1103-push_orgs"
+    ],
+    "note": "Inferred from absence on a list that named every active push org on 2026-11-03"
+   },
+   {
+    "id": "L6-P2",
+    "section": "order_push",
+    "field": "how_orders_reach_the_erp",
+    "value": null,
+    "label": "Unknown"
+   },
+   {
+    "id": "L6-O1",
+    "section": "open_ticket",
+    "field": "orders_never_reached",
+    "value": "two orders a rep emailed (Nov 5 and Nov 6) never reached SuperCat; the last order received from that rep was Nov 4",
+    "label": "Verified",
+    "source": [
+     "HS-15595"
+    ],
+    "note": "open; the order notes cite it (LOCKED 16: a ticket about this very check)"
+   },
+   {
+    "id": "L6-D1",
+    "section": "feed",
+    "field": "all feeds",
+    "value": null,
+    "label": "Unknown",
+    "note": "no saved import-log read for this org"
+   },
+   {
+    "id": "L6-I1",
+    "section": "intent",
+    "field": "marked_intended",
+    "value": [],
+    "label": "Verified",
+    "source": [
+     "K-1110"
+    ]
+   },
+   {
+    "id": "L6-M1",
+    "section": "data_in",
+    "field": "Customers",
+    "value": {
+     "source": "the client's ERP",
+     "mover": "the client's system, one daily bundle of files",
+     "schedule": "daily, about 07:10 UTC (184 of 184 days)",
+     "effect": "replace"
+    },
+    "label": "Verified",
+    "source": [
+     "HS-15326",
+     "HS-15591",
+     "R-1110-census"
+    ]
+   },
+   {
+    "id": "L6-M2",
+    "section": "data_in",
+    "field": "Inventory",
+    "value": {
+     "source": "the client's ERP",
+     "mover": "the client's system, the same daily bundle",
+     "schedule": "daily, about 07:10 UTC",
+     "effect": "replace"
+    },
+    "label": "Verified",
+    "source": [
+     "HS-14067",
+     "R-1110-census"
+    ]
+   },
+   {
+    "id": "L6-M3",
+    "section": "data_in",
+    "field": "Portal Orders",
+    "value": {
+     "source": "the client's ERP",
+     "mover": "the client's system, the same daily bundle",
+     "schedule": "daily, about 07:10 UTC",
+     "effect": "replace_unless_delta"
+    },
+    "label": "Verified",
+    "source": [
+     "R-1110-settings",
+     "R-1110-census"
+    ]
+   },
+   {
+    "id": "L6-M4",
+    "section": "data_in",
+    "field": "Portal Invoices",
+    "value": {
+     "source": "the client's ERP",
+     "mover": "the client's system, the same daily bundle",
+     "schedule": "daily, about 07:10 UTC",
+     "effect": "replace_unless_delta"
+    },
+    "label": "Verified",
+    "source": [
+     "R-1110-settings",
+     "R-1110-census"
+    ]
+   },
+   {
+    "id": "L6-M5",
+    "section": "data_in",
+    "field": "Sales Data",
+    "value": {
+     "source": "the client's ERP",
+     "mover": "the client's system, the same daily bundle",
+     "schedule": "daily, about 07:10 UTC",
+     "effect": "replace"
+    },
+    "label": "Verified",
+    "source": [
+     "R-1110-census",
+     "R-1110-ledger"
+    ]
+   },
+   {
+    "id": "L6-M6",
+    "section": "data_in",
+    "field": "Products",
+    "value": {
+     "source": "the client's products file",
+     "mover": "the client",
+     "schedule": "225 loads on 88 days in six months",
+     "effect": "delta_if_clean"
+    },
+    "label": "Verified",
+    "source": [
+     "HS-14067",
+     "R-1110-settings",
+     "R-1110-census"
+    ]
+   },
+   {
+    "id": "L6-M7",
+    "section": "data_in",
+    "field": "Product Stories",
+    "value": {
+     "source": "stories file",
+     "mover": "the client",
+     "schedule": "irregular",
+     "effect": "replace"
+    },
+    "label": "Inferred",
+    "source": [
+     "R-1110-census"
+    ]
+   },
+   {
+    "id": "L6-M8",
+    "section": "data_in",
+    "field": "Images",
+    "value": {
+     "source": "pictures",
+     "mover": "a picture in the FTP images folder; who puts it there: NOT CHECKED",
+     "schedule": "picked up every 3 minutes by the image import (the KB says within 15)",
+     "effect": "add"
+    },
+    "label": "Inferred",
+    "source": [
+     "KB-FTP",
+     "R-1110-census"
+    ]
+   },
+   {
+    "id": "L6-T1",
+    "section": "data_out",
+    "field": "orders",
+    "value": {
+     "what": "no order export of any kind (export type blank: neither push nor pull)",
+     "how": "orders reach the client only as order emails (Inferred from the setting)"
+    },
+    "label": "Verified",
+    "source": [
+     "R-1110-settings",
+     "HS-15595"
+    ]
+   },
+   {
+    "id": "L6-T2",
+    "section": "data_out",
+    "field": "error emails",
+    "value": {
+     "what": "import errors",
+     "how": "to 4 recipients"
+    },
+    "label": "Verified",
+    "source": [
+     "R-1110-settings",
+     "CODE-ERRMAIL",
+     "HS-14067"
+    ]
+   },
+   {
+    "id": "L6-I9",
+    "section": "intent",
+    "field": "expected_patterns",
+    "value": [
+     {
+      "what": "sales lines for items that aren't active products are turned away",
+      "feed": "Sales Data",
+      "reasons": [
+       "not_active_product"
+      ],
+      "codes": {
+       "bill_to_unknown": [
+        "CODE"
+       ]
+      },
+      "loaded": {
+       "metric": "sales_rows",
+       "value": 39087,
+       "read": "R-1110-loaded-sales-L6",
+       "at": "2026-11-10"
+      },
+      "who": "L6-admin-1",
+      "who_role": "client_admin",
+      "when": "2026-11-11",
+      "source": "constructed"
+     },
+     {
+      "what": "inventory lines for items eCat doesn't carry",
+      "feed": "Inventory",
+      "reasons": [
+       "product_not_found"
+      ],
+      "loaded": {
+       "metric": "active_products_with_stock_row",
+       "value": 991,
+       "read": "R-1110-loaded-inv-L6",
+       "at": "2026-11-10"
+      },
+      "who": "L6-admin-1",
+      "who_role": "supercat_on_admin_word",
+      "when": "2026-11-11",
+      "source": "constructed"
+     }
+    ],
+    "label": "Verified",
+    "source": [
+     "R-1110-loaded-sales-L6"
+    ],
+    "note": "constructed test mark (evals/extract/readable_build.py); no real mark exists"
+   }
+  ]
+ }
+}

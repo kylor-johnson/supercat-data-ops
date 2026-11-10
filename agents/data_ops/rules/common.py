@@ -374,7 +374,7 @@ RECORD_TITLES = {  # the run record's name for each check, by rule key (run_rule
     "DO-02": "ERP refusals", "DO-04": "Drafts submitted with no order", "DO-06": "Files refused whole",
     "BC-DO-12": "Order email recipients", "BC-DO-10": "Order replays past the window", "DO-12": "Customer price codes",
     "DO-13": "Prices on visible levels", "DO-14": "Products file against the live catalog",
-    "RV1": "Loads with refused lines or warnings", "EL1": "Every load", "BC-DO-05": "Pictures an import failed",
+    "RV1": "Loads with refused lines or warnings", "EL1": "Every load", "CO1": "Rows outside the catalog", "BC-DO-05": "Pictures an import failed",
     "BC-DO-06": "Orders sent and stored", "BC-DO-07": "Reps' app builds", "BC-DO-08": "Inventory files",
     "BC-DO-09": "Feeds still arriving", "BC-DO-11": "Customers loaded", "MS-B7": "ERP account status",
     "MS-S1d": "Shared load failures", "MS-S2a": "Products file from the right org", "MS-S2b": "Stock removals",
@@ -420,6 +420,8 @@ def record_line(key: str, outcome: str, answer: str, evaluated: int = 0, in_scop
     """The run record's line: '<check>: <clean | clean, see the support note | finding | NOT CHECKED>. <what the
     answer says, one line, no tag; a finding gives its headline only>. What we checked: <N of M ...>.' A load check adds one line per load from its note."""
     status = STATUS_LINE.get(outcome, outcome)
+    if outcome == ALERT and answer.startswith("[Needs a yes]"):  # LOCKED 39: a confirm-once question, never a finding
+        status = "question"
     if outcome == NOTHING and explained:
         status = "clean, see the support note"
     body = []

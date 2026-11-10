@@ -36,6 +36,7 @@ import bc_do_07_exposed_builds  # noqa: E402
 import bc_do_08_inventory_overwrite  # noqa: E402
 import bc_do_09_feed_stopped  # noqa: E402
 import bc_do_11_customers_refused  # noqa: E402
+import confirm_once  # noqa: E402
 import context_record  # noqa: E402
 import every_load  # noqa: E402
 import rv1_accepted_with_issues  # noqa: E402
@@ -55,6 +56,7 @@ RULES = {
     "BC-DO-08": bc_do_08_inventory_overwrite,
     "BC-DO-11": bc_do_11_customers_refused,
     "EL1": every_load,
+    "CO1": confirm_once,
 }
 
 DATA_OPS = HERE.parent
