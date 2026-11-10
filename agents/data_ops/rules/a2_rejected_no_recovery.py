@@ -27,7 +27,14 @@ LIVE_SQL = load_ledger.LEDGER_SQL  # load_ledger.sql(org_id, now-30d, now, with_
 
 
 def evaluate(fx: dict) -> Result:
-    events = sorted(load_ledger.as_events(load_ledger.from_fixture(fx)), key=lambda e: e["created_at"])
+    led = load_ledger.from_fixture(fx)
+    res = _evaluate(fx, led)
+    res.cover = load_ledger.coverage(led, LIVE_SQL_WINDOW_DAYS)  # hardening rule 1: a capped read names its dates
+    return res
+
+
+def _evaluate(fx: dict, led) -> Result:
+    events = sorted(load_ledger.as_events(led), key=lambda e: e["created_at"])
     as_of = parse_ts(fx["header"]["as_of"].split(" ")[0].rstrip("Z"))
     total = len(events)
     if total == 0:

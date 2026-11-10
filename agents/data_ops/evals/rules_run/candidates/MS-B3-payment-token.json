@@ -5,9 +5,9 @@
    "outcome": "useful_empty",
    "question": "Did my submitted orders reach my ERP?",
    "tool_facts": [
-    "rule A1 v0.4",
+    "rule A1 v0.6",
     "evaluated 31 of 31",
-    "submitted 31; reached the ERP 31; not reached: no customer number 0, ERP server error 0, other 0, type not taken 0; waiting with no failure 0"
+    "submitted 31; reached the ERP 31; not reached: no customer number 0, refused on the client's data 0 (before go-live 0), ERP server error 0, other 0, type not taken 0; waiting with no failure 0"
    ],
    "answer": "Orders to the ERP: clean. Every order that reached SuperCat from your reps in this period reached your ERP. What we checked: 31 of 31 orders that reached SuperCat from your reps between October 4 and November 3, 2026, each checked for whether it reached your ERP. We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check. We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check. Whether each order landed correctly in your ERP (order type, freight, customer and PO number): NOT CHECKED. We can't see inside your ERP yet. The payment token your ERP gets with each order: NOT CHECKED. We can't see it from our side. Whether the error emails reached anyone: NOT CHECKED (no mail log is read). Why an order waits with no failure recorded: NOT CHECKED (the job queue is not read).",
    "audience": "run_record",

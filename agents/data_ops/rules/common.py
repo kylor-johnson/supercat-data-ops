@@ -35,6 +35,8 @@ class Result:
     claims: dict = field(default_factory=dict)  # the claim check's record per output (dropped parts, failed)
     record_line: str = ""  # the run record's line for this run, clean or not (plan/LOCKED.md items 1 and 2; finish())
     conditions: set = field(default_factory=set)  # what holds for this org, for check.yml's not_checked `when:` (finish())
+    cover: dict | None = None  # hardening rule 1: a read that hit its LIMIT (load_ledger.coverage); finish() says so
+    record_extra: list = field(default_factory=list)  # lines a check adds to its run-record line and support note
 
     def candidate(self, question: str) -> dict:
         """The runner's conversation candidate: one turn, as a hand answer would be."""
@@ -199,6 +201,10 @@ def internal_note(contract: str, lines: list[str]) -> str:
 
 
 def template_version(contract: str) -> str:
+    """The template contract a run's sentences came from. Two checks (RV1, DO-06) write sentences, not templates: their
+    record says so (moved here from rules/run_live.py at the hardening, so every runner writes the same)."""
+    if contract not in _TEMPLATES:
+        return f"templates v{_TEMPLATES['version']}, {contract}: no template (sentence check)"
     return f"templates v{_TEMPLATES['version']}, {contract} contract v{_TEMPLATES[contract]['contract_version']}"
 
 
@@ -248,14 +254,53 @@ def plural(n: int, one: str, many: str) -> str:
     return one if n == 1 else many
 
 
+_CODE: dict = {}
+
+
+def code_version(repo: Path | None = None) -> dict:
+    """The code a run ran on (hardening rule 3, Felix: evidence from one commit isn't proof for another): the commit
+    and whether the working tree had changes, read from git once per process and repo. A tree git can't read says so
+    ("unknown"), never a guessed commit."""
+    import subprocess
+
+    repo = Path(repo or HERE)
+    key = str(repo.resolve())
+    if key not in _CODE:
+        try:
+            top = subprocess.run(["git", "-C", key, "rev-parse", "--show-toplevel"], capture_output=True, text=True,
+                                 check=True).stdout.strip()
+            sha = subprocess.run(["git", "-C", top, "rev-parse", "HEAD"], capture_output=True, text=True,
+                                 check=True).stdout.strip()
+            status = subprocess.run(["git", "-C", top, "status", "--porcelain", "--untracked-files=all"],
+                                    capture_output=True, text=True, check=True).stdout.splitlines()
+            # a tracked file changed, or an untracked .py (code a run could import) anywhere in the tree (review
+            # round 1: an untracked module next to the rules ran unrecorded)
+            dirty = [x for x in status if not x.startswith("??") or x.rstrip().endswith(".py")]
+            _CODE[key] = {"commit": sha, "tree_changed": bool(dirty)}
+        except (OSError, subprocess.CalledProcessError):
+            _CODE[key] = {"commit": "unknown", "tree_changed": None}
+    return dict(_CODE[key])
+
+
+def code_words(code: dict) -> str:
+    """The code version in words, for a page or a run-record header: 'commit 1a2b3c4d5e6f, tree changed: no'."""
+    changed = {True: "yes", False: "no"}.get(code.get("tree_changed"), "unknown")
+    return f"commit {str(code.get('commit'))[:12]}, tree changed: {changed}"
+
+
 def run_record(result: "Result", *, contract: str, org: str, inputs: dict, facts_used: list[str],
-               facts: dict, release_id: str, read_status: str = "ok", gaps: list[str] | None = None) -> dict:
-    """HC-DO-01 obligation 1: one record per run. Written by the caller to the private folder only."""
+               facts: dict, release_id: str, read_status: str = "ok", gaps: list[str] | None = None,
+               reads: list[dict] | None = None) -> dict:
+    """HC-DO-01 obligation 1: one record per run. Written by the caller to the private folder only. Every record names
+    its code version beside the release id (hardening rule 3) and, when the caller has them, the reads it rested on:
+    rows returned against each read's LIMIT and the dates covered (hardening rule 1)."""
     return {
         "run_id": "-".join(str(x) for x in (contract, org, (inputs.get("window") or {}).get("from", ""),
                                               (inputs.get("window") or {}).get("to", ""), inputs.get("as_of", "na"))
                            if x).replace(":", "").replace(" ", "_"),
         "release_id": release_id,
+        "code": code_version(),
+        "reads": reads or [],
         "contract": contract,
         "contract_version": template_version(contract),
         "rule": f"{result.rule_id} v{result.rule_version}",
@@ -286,8 +331,10 @@ def quantifier_record(result: "Result") -> dict:
     never passed."""
     import claim_check
 
-    if result.cards:
-        return {"rule": "run on the typed cards", "sentences": []}
+    if result.cards:  # review round 2: a check that doesn't enforce the rule keeps these sentences; the record lists them
+        kept = [q for rec in (result.claims or {}).values() for q in rec.get("quantifiers_not_checked", [])]
+        return {"rule": "run on the typed cards" + ("; not enforced for this check, so these are kept, not passed"
+                                                    if kept else ""), "sentences": kept}
     text = "\n".join(x for x in (result.answer, result.note) if x)
     said = [ln.lstrip("- ").strip() for ln in text.split("\n") if claim_check.quantifiers_in(ln.lstrip("- "))]
     return {"rule": "NOT CHECKED (untyped output)", "sentences": said}
@@ -375,7 +422,10 @@ def record_line(key: str, outcome: str, answer: str, evaluated: int = 0, in_scop
     body = []
     lines = answer.split("\n")
     if outcome != NOTHING:  # a finding or a check that couldn't run: its headline; the card or note holds the rest
-        lines = [re.sub(r"^\[[A-Za-z ]+\] ", "", lines[0])]
+        head, k = lines[0], 1
+        while head.count('"') % 2 and k < len(lines):  # review round 3: never cut a headline inside an open quote
+            head, k = f"{head} {lines[k]}", k + 1
+        lines = [re.sub(r"^\[[A-Za-z ]+\] ", "", " ".join(head.split()))]
     for ln in lines:
         ln = _TAG.sub("", ln.strip())
         if not ln or ln in _DROP_LINES or ln.startswith("What we checked"):
@@ -459,6 +509,47 @@ def add_not_checked(out: dict, lines: list[str]) -> dict:
     return out
 
 
+def cover_line(cov: dict) -> str:
+    """Hardening rule 1: the dates a capped read actually covered, said on the run-record line and in the note. A
+    check that needs the whole window says NOT CHECKED for the rest; it never speaks for days it didn't read."""
+    first, last = day_range(parse_ts(str(cov["from"])), parse_ts(str(cov["to"])))
+    what = cov.get("read", "import-log")
+    unit = cov.get("unit", "loads")
+    days = f", not {cov['days']} days" if cov.get("days") else ""
+    return (f"This read covers {first} to {last}{days}: the {what} read returns at most {int(cov['limit']):,} "
+            f"{unit}, so what came before {first} is NOT CHECKED.")
+
+
+def dropped_lines(result: "Result") -> list[str]:
+    """Hardening rule 2: each sentence the claim check dropped, with the rule that dropped it. The finding stays; only
+    the sentence goes, and support sees which and why."""
+    out = []
+    for name, rec in (result.claims or {}).items():
+        for d in rec.get("dropped") or []:
+            where = "client card" if name == "card" and result.audience == "client" else name
+            said_ = re.sub(r"\s+", " ", str(d["claim"])).strip()  # one line: the run record splits on newlines
+            out.append(f"Dropped from the {where} by the claim check ({d['rule']}: {d['detail']}): \"{said_}\"")
+    return out
+
+
+def add_extra(out: dict, lines: list[str]) -> dict:
+    """Lines every output that carries them must show (a capped read's dates, a dropped sentence): on the run-record
+    line, and in the support note whenever the run writes one (never on a client card)."""
+    lines = [x for x in lines if x]
+    if not lines:
+        return out
+    head, *loads = out["record_line"].split("\n")
+    head = " ".join([head, *[x for x in lines if x not in head]])
+    out["record_line"] = "\n".join([head, *loads])
+    if out["audience"] == "run_record":
+        out["answer"] = out["record_line"]
+        return out
+    note = out.get("note") or NOTE_HEAD
+    new = [x for x in lines if x not in note]
+    out["note"] = "\n".join([note.rstrip("\n"), *[f"- {x}" for x in new]]) if new else note
+    return out
+
+
 def finish(result: "Result", key: str) -> "Result":
     """Apply the charter's outputs to a rule's Result, in place. A typed card that is no longer an output is dropped
     from result.cards, so the claim check checks what is written and nothing else. The check's not-checked lines are
@@ -468,6 +559,7 @@ def finish(result: "Result", key: str) -> "Result":
                          evaluated=result.evaluated, in_scope=result.in_scope)
     lines = lines_for(key, result.conditions) if CHARTER_OUTPUTS else []
     add_not_checked(out, lines)
+    add_extra(out, [cover_line(result.cover) if result.cover else "", *result.record_extra, *dropped_lines(result)])
     if not CHARTER_OUTPUTS:  # item 2 of the fix: the line only; item 3 turns the outputs on with the golden set
         result.record_line = out["record_line"]
         return result

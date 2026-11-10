@@ -1,0 +1,145 @@
+{
+ "header": {
+  "org": "L3",
+  "as_of": "2026-11-06"
+ },
+ "files_read": {
+  "rows": 362,
+  "limit": 40000
+ },
+ "org": {
+  "requires_photo": false
+ },
+ "active": 154,
+ "shown": 154,
+ "missing": [],
+ "no_name": [],
+ "candidate_files": [],
+ "refused_names": [],
+ "ledger": [
+  {
+   "event_id": 2003097,
+   "loaded_at": "2026-09-29 02:45:12",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "issues": []
+  },
+  {
+   "event_id": 2003136,
+   "loaded_at": "2026-09-29 03:42:13",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "issues": []
+  },
+  {
+   "event_id": 2003734,
+   "loaded_at": "2026-09-29 15:21:12",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "issues": []
+  },
+  {
+   "event_id": 2007103,
+   "loaded_at": "2026-10-01 19:19:11",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "issues": []
+  },
+  {
+   "event_id": 2016356,
+   "loaded_at": "2026-10-07 16:58:13",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "issues": []
+  },
+  {
+   "event_id": 2016425,
+   "loaded_at": "2026-10-07 17:42:13",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "issues": []
+  },
+  {
+   "event_id": 2016637,
+   "loaded_at": "2026-10-07 20:32:12",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "issues": []
+  },
+  {
+   "event_id": 2016688,
+   "loaded_at": "2026-10-07 21:05:13",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "issues": []
+  },
+  {
+   "event_id": 2019885,
+   "loaded_at": "2026-10-09 17:49:14",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 77,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2024517,
+   "loaded_at": "2026-10-12 14:52:11",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "issues": []
+  },
+  {
+   "event_id": 2025186,
+   "loaded_at": "2026-10-12 23:45:11",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "issues": []
+  }
+ ],
+ "ledger_summary": {
+  "feed": "Products",
+  "loads": 11,
+  "days": 5
+ },
+ "frozen": "live run 2026-11-06, client L3, check BC-DO-05; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx"
+}

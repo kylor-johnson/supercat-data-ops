@@ -5,9 +5,9 @@
    "outcome": "available",
    "question": "Did my submitted orders reach my ERP?",
    "tool_facts": [
-    "rule A1 v0.4",
+    "rule A1 v0.6",
     "evaluated 28 of 28",
-    "submitted 28; reached the ERP 27; not reached: no customer number 0, ERP server error 0, other 1, type not taken 0; waiting with no failure 0"
+    "submitted 28; reached the ERP 27; not reached: no customer number 0, refused on the client's data 0 (before go-live 0), ERP server error 0, other 1, type not taken 0; waiting with no failure 0"
    ],
    "answer": "[Needs action] 1 order ($495.00) couldn't be sent to the ERP: \"Warehouse custom field is required\".\nSent on October 19, 2026; each failed once with that message from the order export.\nWhat we found:\n- Order 151-101926-10, sent October 19: Harbor Home Co, Confirmed, $495.00, from Jordan Lee\nWhat we checked: 28 of 28 orders that reached SuperCat from your reps between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
    "audience": "support",

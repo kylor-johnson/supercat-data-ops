@@ -159,7 +159,8 @@ def _list(xs: list[str]) -> str:
 # ------------------------------------------------------------------------- typed facts (foundation item 8, v0.3)
 # Every value a card or note states is a typed fact (rules/facts.py); every part is a list of claims citing them, and
 # the claim check (rules/claim_check.py) runs over both before anything is returned. A dropped optional part is left
-# out and counted; a dropped required part (checks/BC-DO-11/check.yml) fails the card (CardFailed), never a pass.
+# out and counted; a dropped required part (checks/BC-DO-11/check.yml) means no card: the finding goes to support
+# with the dropped sentence named (hardening rule 2), never a pass.
 COMMIT = "3b499ac27"  # supercat_server origin/master where the customers import was re-read (IMPORT_BEHAVIOR.md)
 NAME_LIMIT, COUNTRY_LETTERS = 25, 2  # customer.rb length limit (short and last name); ISO-3166 2-letter code
 # Template entries whose own words carry a number, and the server-code fact behind it.
@@ -185,17 +186,24 @@ def required_parts(reader: str) -> set:
 
 
 def checked_card(audience: str, as_of: str, parts: list[tuple], reg: Registry, reader: str = "support"):
-    """Run the claim check over named parts [(name, [claims])]; drop failing parts; fail on a required one."""
+    """Run the claim check over named parts [(name, [claims])]; drop failing parts. A dropped required part no longer
+    fails the run (hardening rule 2): the returned card holds the kept parts and the caller writes for support."""
     req = required_parts(reader)
     card = claim_check.Card(CONTRACT, audience, as_of, [claim_check.Part(n, c, n in req) for n, c in parts if c])
     out = claim_check.check(card, reg)
-    if out.failed:
-        raise CardFailed(f"{CONTRACT} {audience}: required part dropped: {out.dropped}")
+    if out.failed:  # hardening rule 2: no raise; the caller writes the finding for support, finish() names the sentence
+        card = out.kept_card(card)
     kept = {p.name: [c.text for c in p.claims] for p in out.kept}
     return card, out, kept
 
 
 def evaluate(fx: dict) -> Result:
+    res = _evaluate(fx)
+    res.cover = load_ledger.coverage(load_ledger.from_fixture(fx), WINDOW_DAYS)  # hardening rule 1
+    return res
+
+
+def _evaluate(fx: dict) -> Result:
     c = classify(fx)
     loads, last, refused, now = c["loads"], c["last"], c["refused"], c["now"]
     T = lambda name: template(CONTRACT, name)  # noqa: E731
@@ -343,12 +351,19 @@ def evaluate(fx: dict) -> Result:
     def result(outcome, n_eval, answer_parts, kind, layout, audience, extra):
         card, out, kept = checked_card("client", as_of, answer_parts, b.reg, reader=audience)
         g = lambda n: kept.get(n, [])  # noqa: E731
-        head = g("headline")[0].split("] ", 1)[1].rstrip(".")
-        if layout == "card3":
+        if out.failed:  # hardening rule 2: the card isn't shown; the finding goes to support with its N of M
+            audience = "support"
+            head = g("headline")[0].split("] ", 1)[1].rstrip(".") if g("headline") else T("head_kept")
+            checked = g("checked")[0].split(": ", 1)[1] if g("checked") else f"{n_eval:,} of {len(loads):,} customer files."
+            answer = card2(kind, head, happened=(g("line") + g("happened")) or [T("happened_kept")],
+                           found=g("found") or None, checked=checked)
+        elif layout == "card3":
+            head = g("headline")[0].split("] ", 1)[1].rstrip(".")
             answer = card3(kind, head, g("line")[0], (g("question") or [""])[0], found_title=T("found_title"),
                            found=g("found"), self_serve=g("self_serve"), we_do=g("we_do") or None,
                            tail=g("tail") or None, checked=g("checked")[0].split(": ", 1)[1])
         else:
+            head = g("headline")[0].split("] ", 1)[1].rstrip(".")
             answer = card2(kind, head, happened=g("happened"), found=g("found") or None,
                            checked=g("checked")[0].split(": ", 1)[1])
         hits = check_banned(answer, CONTRACT)
@@ -391,7 +406,9 @@ def evaluate(fx: dict) -> Result:
                 b.put("n", n_, fid=f"n.{k[0]}", kind="customer" if named else "load",
                       metric="count" if named else "refused_lines", scope="refused", source="import_log", frm=frm)
                 b.word("why", why(*k))
-                out.append(F("row_all") if named else F("row_all_rows"))
+                # mistake 5 (hardening): "All" only when this one reason covers every refused customer (or line)
+                whole = n_ >= (lost if named else refused)
+                out.append(F(("row_all" if whole else "row_some") if named else ("row_all_rows" if whole else "row_some_rows")))
                 continue
             seen = list(dict.fromkeys(ns))
             for n in seen[:cap]:

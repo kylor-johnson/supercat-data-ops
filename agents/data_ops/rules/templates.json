@@ -65,7 +65,7 @@
     "note_changed": "Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record.",
     "ask_restore_unlisted": "Do you want the {fix.restorable} {fix.order_noun} on your Order Recovery page restored to your Orders list? Yes or no.",
     "v3_head_one_rep": "{open.count_word} of {rep.name}'s orders {open.arent} in your Orders list",
-    "v3_head_reps": "{open.count_word} orders your reps sent {open.arent} in your Orders list",
+    "v3_head_reps": "{open.count_word} {open.orders_word} your reps sent {open.arent} in your Orders list",
     "v3_head_changed": "{open.count} changes your reps made to orders {open.arent} in your Orders list",
     "v3_head_mixed": "{open.count} orders and changes your reps sent aren't in your Orders list",
     "v3_line_new": "{rep.ipad_cap} {open.shows} {open.them} as sent ({open.span}, {open.total}). {open.they_cap} reached SuperCat, but we didn't save {open.them}. That's on us.",
@@ -190,7 +190,25 @@
     "note_failed_again": "{tr.number} ({tr.date}, {tr.total}) failed {tr.times} times and is still not in the ERP; the log's messages, in order: {tr.msgs}.",
     "note_email_tries": "Error email: the NetSuite exporter emails the error recipients each time a try fails ({code.netsuite}; on master since {code.netsuite_since}, {code.netsuite_first}, re-added after a one-day revert; every failed try here falls after it); whether that code is what ran for each of these tries (deploy dates) and who was set then: NOT CHECKED (the setting keeps no history).",
     "note_recipients_now": "Error-email recipients set as of {note.recipients_on}: {note.recipients}; so today a failed try emails nobody set on the account. Who was set when these tries failed: NOT CHECKED (the setting keeps no history).",
-    "note_recipients_some": "Error-email recipients set as of {note.recipients_on}: {note.recipients}."
+    "note_recipients_some": "Error-email recipients set as of {note.recipients_on}: {note.recipients}.",
+    "head_kept": "A finding whose card failed the claim check: the support note names the sentence dropped",
+    "happened_kept": "The card isn't shown; what the check found stays below and in the support note.",
+    "else_count": "{orders.exported} of the {orders.submitted} orders that reached SuperCat from your reps in this period reached your ERP.",
+    "headline_other_many": "{erp.count} {erp.noun} ({erp.total}) couldn't be sent to the ERP, with {erp.messages} different messages; the most common, returned for {erp.top} of them, is \"{erp.first_error}\"",
+    "happened_other_many": "Sent {erp.when}; each failed {erp.tries}. Each order's full messages are in the support note.",
+    "headline_other_tied": "{erp.count} {erp.noun} ({erp.total}) couldn't be sent to the ERP, with {erp.messages} different messages; {erp.tied} of them tie as the most common, each returned for {erp.top} of the orders",
+    "rej_head": "Your ERP refused {rej.count} {rej.noun} ({rej.total}) from your reps",
+    "rej_line_one": "{rej.who_cap} sent it from the iPad {rej.when}, and your ERP answered: \"{rej.said}\"",
+    "rej_line_many": "{rej.who_cap} sent them from the iPad {rej.when}, and your ERP refused each one; its answer for each is under Details.",
+    "rej_q": "Can you correct what your ERP names in {rej.answer}, in your ERP or on the order, and then click Resend on {rej.it_them}?",
+    "rej_row": "{row.number}, {row.date}: {row.customer}, {row.type}, {row.total}, from {row.rep}; your ERP answered: \"{row.said}\"",
+    "refused_line": "{rej.count} more {rej.noun} ({rej.total}) {rej.was} refused by your ERP and {rej.is} not listed here.",
+    "note_class_refused": "Class L5 (push failed, not resent), by the error text: no customer number {note.cust} ({note.cust_total}); refused by the ERP on the client's own data {note.refused} ({note.refused_total}); ERP server error {note.erp} ({note.erp_total}); other {note.other}.",
+    "note_refused": "Refused by the ERP on the client's own data (its answer on the latest try names the client's own data: a record it doesn't have, a credit hold, or a code on the order it doesn't accept; the client's to correct, so a client card design): {note.refused_list}.",
+    "note_early": "Refused by the ERP before the order push went live on {note.live_since} (during the build, not counted): {note.early_list}.",
+    "note_dup": "Refused by the ERP as a PO number it already has (support-only: the ERP may already hold these orders; whether it does is NOT CHECKED, no ERP read): {note.dup_list}.",
+    "headline_early": "{early.count} {early.noun} ({early.total}) refused by your ERP before the order push went live on {early.live}: during the build, not counted",
+    "happened_early": "A refusal dated before the go-live is not counted."
   },
   "BC-DO-09": {
     "contract_version": "0.1",
@@ -209,7 +227,10 @@
     "note_check": "Not checked: the import host's crontab, the connector's snitch, Rollbar for the connector's import error, the FTP folder.",
     "note_running": "Other file types loaded in the gap ({stop.running}): the import itself ran (Inferred: the files never arrived).",
     "happened_late": "{late.names} {late.is} a day late (last loaded {late.last}). We flag a daily file after two missed days, so nothing to do yet.",
-    "headline_late": "No daily file has stopped yet"
+    "headline_late": "No daily file has stopped yet",
+    "headline_capped": "The import log we read covers only {cover.from} to {cover.to}, so no feed's rhythm was judged",
+    "happened_capped": "A feed is judged on its loads over {cover.days} days; this read returns at most {cover.limit} loads, so whether each feed still arrives on its rhythm is NOT CHECKED.",
+    "checked_capped": "0 of {feeds.total} file types judged."
   },
   "BC-DO-05": {
     "contract_version": "0.1",
@@ -267,7 +288,10 @@
     "note_standing": "Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.",
     "note_cats": "Named but never uploaded, by category code: {note.cats}.",
     "note_case": "Picture names match ignoring letter case (UpdatesProductImageAttributes). A reply saying names are case-sensitive is wrong.",
-    "note_not_checked": "Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures."
+    "note_not_checked": "Not checked: a picture lost in a load (needs the previous run), picture links that failed to download, option pictures, extra (non-main) pictures.",
+    "headline_capped": "The picture check didn't run: the product read came back full, so part of the catalog is missing from it",
+    "happened_capped": "The read of products and their pictures returned {read.rows} rows, the most it returns ({read.limit}), so products after the cut aren't in it. Judging pictures on part of the catalog would call pictures that show missing, so every product's picture is NOT CHECKED.",
+    "checked_capped": "0 of {read.rows} rows read were judged."
   },
   "BC-DO-08": {
     "contract_version": "0.3",
@@ -302,6 +326,7 @@
     "note_not_in_file": "The last inventory load saved {not_in_file} rows with the warning 'Product not found, record ignored' (items in the inventory file but not in the product file; the row is kept despite the message). Some orgs send their whole inventory on purpose; not a problem in itself, not on the card.",
     "note_alternating": "Two file shapes are still taking turns: the overwrite of #15469. Which collections each file carries is not in the import log (Inferred from the pattern).",
     "note_stopped": "Two file shapes took turns until {until} (last switch back); one shape every load since {since}.",
+    "note_turns_ended": "File shapes took turns until {until}, with {returns} switches back between shapes on {min_days}+ days (under the {returns_min} that make it alternating); one shape every load since {since}; same-day different files on {same_day} days ({same_days}).",
     "note_clean": "No load had a warning, so the log cannot tell one file from another. The health record (each run's counts per collection) will.",
     "note_empty": "Every collection empty: the wipe guard's case (POV order of work, item 1). No client card from this check.",
     "note_empty_colls": "{empty.n} collections of 5+ products have no inventory with one file loading: normal when the file covers stocked items only; not flagged.",
@@ -436,6 +461,10 @@
     "s_all_whole_unread": "None of them changed the customer list.",
     "share_part": ", {share_words} of those sent",
     "note_now_inferred": "{now} customers at this as-of (Inferred from the import code, not read).",
-    "note_not_checked_reader": "Not checked: customers on lines skipped with a warning for bad quoting; a full replace deletes them too."
+    "note_not_checked_reader": "Not checked: customers on lines skipped with a warning for bad quoting; a full replace deletes them too.",
+    "head_kept": "A finding whose card failed the claim check: the support note names the sentence dropped",
+    "happened_kept": "The card isn't shown; what the check found stays below and in the support note.",
+    "row_some": "{n} customers: {why}",
+    "row_some_rows": "{n} rows: {why}"
   }
 }

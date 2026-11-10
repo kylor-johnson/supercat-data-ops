@@ -2030,6 +2030,34 @@
      "to": "2026-11-03"
     },
     "source": "import_log"
+   },
+   {
+    "id": "erp_msg",
+    "value": "400 Bad Request {\"Message\":\"Error: Following Hard Error(s) Found - No Order Created|\"}",
+    "subject_kind": "order",
+    "subject_name": "F0",
+    "metric": "export_error",
+    "scope": "order",
+    "period": {
+     "as_of": "2026-11-03",
+     "from": "2026-10-04",
+     "to": "2026-11-03"
+    },
+    "source": "live_table"
+   },
+   {
+    "id": "erp_msg_words",
+    "value": "every order your reps sent reached your ERP",
+    "subject_kind": "order",
+    "subject_name": "F0",
+    "metric": "export_error",
+    "scope": "order",
+    "period": {
+     "as_of": "2026-11-03",
+     "from": "2026-10-04",
+     "to": "2026-11-03"
+    },
+    "source": "live_table"
    }
   ],
   "codes": [
@@ -3902,6 +3930,296 @@
         "cites": [
          "counted",
          "failed_first"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quote-cause-ok",
+   "opposite": "cause-trip",
+   "why": "Hardening (mistake 2's class): the import log's own words in quotes are not our causal claim (L2's 'This may lead to unexpected results' dropped seven note lines).",
+   "expect": {
+    "dropped": []
+   },
+   "card": {
+    "as_of": "2026-10-26T12:40",
+    "parts": [
+     {
+      "name": "note",
+      "claims": [
+       {
+        "text": "The log names \"Collection code is missing. This may lead to unexpected results\" on these loads.",
+        "about": {
+         "kind": "load"
+        },
+        "cites": [
+         "loads"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quote-none-ok",
+   "facts": "quant",
+   "opposite": "quote-none-trip",
+   "why": "Hardening (mistake 2): the ERP's own words in quotes ('No Order Created') are not our claim about a set.",
+   "expect": {
+    "dropped": []
+   },
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "The ERP answered \"No Order Created\" on that try.",
+        "about": {
+         "kind": "order"
+        },
+        "cites": [
+         "received"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quote-none-trip",
+   "facts": "quant",
+   "opposite": "quote-none-ok",
+   "why": "Hardening, opposite: the same words as our own sentence, outside quotes, still need a 0 count.",
+   "expect": {
+    "dropped": [
+     [
+      "line",
+      "quantifier_covers_set"
+     ]
+    ]
+   },
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "No order reached your ERP on that try.",
+        "about": {
+         "kind": "order"
+        },
+        "cites": [
+         "received"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quote-between-trip",
+   "facts": "quant",
+   "opposite": "quote-none-ok",
+   "why": "Hardening (review round 1, fix 2): our own claim between two quoted spans is still judged; a first-to-last quote strip let it through.",
+   "expect": {
+    "dropped": [
+     [
+      "line",
+      "quantifier_covers_set"
+     ]
+    ]
+   },
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "Open \"Orders\": every order your reps sent reached your ERP. Put the number in \"Bill to code\".",
+        "about": {
+         "kind": "order",
+         "scope": "sent"
+        },
+        "cites": [
+         "received"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quote-between-cause-trip",
+   "opposite": "quote-cause-ok",
+   "why": "Hardening (review round 1, fix 2): an unsupported cause of ours between two quoted spans is still dropped.",
+   "expect": {
+    "dropped": [
+     [
+      "note",
+      "cause_requires_fact"
+     ]
+    ]
+   },
+   "card": {
+    "as_of": "2026-10-26T12:40",
+    "parts": [
+     {
+      "name": "note",
+      "claims": [
+       {
+        "text": "Open \"Imports\": the file had no address column, which is why it was turned away whole; then fill \"Bill to code\".",
+        "about": {
+         "kind": "load"
+        },
+        "cites": [
+         "loads"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "quote-erp-json-ok",
+   "facts": "quant",
+   "opposite": "quote-between-trip",
+   "why": "Hardening (review round 1, fix 2): an ERP message with quotes of its own, cited as the log's words (metric export_error), is blanked whole and not judged as our claim.",
+   "expect": {
+    "dropped": []
+   },
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "The ERP answered \"400 Bad Request {\"Message\":\"Error: Following Hard Error(s) Found - No Order Created|\"}\" on that try.",
+        "about": {
+         "kind": "order"
+        },
+        "cites": [
+         "received",
+         "erp_msg"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "log-text-unquoted-trip",
+   "facts": "quant",
+   "opposite": "quote-erp-json-ok",
+   "why": "Hardening (review round 2): cited log text is blanked only inside quotes; the same words as our own sentence are judged.",
+   "expect": {
+    "dropped": [
+     [
+      "line",
+      "quantifier_covers_set"
+     ]
+    ]
+   },
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "Then every order your reps sent reached your ERP.",
+        "about": {
+         "kind": "order",
+         "scope": "sent"
+        },
+        "cites": [
+         "received",
+         "erp_msg_words"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "stray-quote-trip",
+   "facts": "quant",
+   "opposite": "quote-none-ok",
+   "why": "Hardening (review round 2): an unpaired quote blanks nothing, so a stray quote can't shift the pairing and hide our claim.",
+   "expect": {
+    "dropped": [
+     [
+      "line",
+      "quantifier_covers_set"
+     ]
+    ]
+   },
+   "card": {
+    "check": "BC-DO-01",
+    "as_of": "2026-11-04",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "The ERP said \"Bad \"x\" and every order your reps sent reached your ERP; see \"Orders\".",
+        "about": {
+         "kind": "order",
+         "scope": "sent"
+        },
+        "cites": [
+         "received"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "stray-quote-cause-trip",
+   "opposite": "quote-cause-ok",
+   "why": "Hardening (review round 2): the same stray-quote shape with an unsupported cause of ours is dropped.",
+   "expect": {
+    "dropped": [
+     [
+      "note",
+      "cause_requires_fact"
+     ]
+    ]
+   },
+   "card": {
+    "as_of": "2026-10-26T12:40",
+    "parts": [
+     {
+      "name": "note",
+      "claims": [
+       {
+        "text": "The log said \"Bad \"x\" and the file had no address column, which is why it was turned away whole; see \"Imports\".",
+        "about": {
+         "kind": "load"
+        },
+        "cites": [
+         "loads"
         ]
        }
       ]

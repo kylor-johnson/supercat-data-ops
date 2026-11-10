@@ -23,6 +23,11 @@ stopped: nothing to report, with the dates (until = the last switch back; since 
 current unbroken run of one shape). v0.3 (Kylor's review): sizes are measured on the full event text server-side;
 a read that cuts the text makes every load the same size and hides a change of file. Loads with no warnings cannot be told apart: NOT CHECKED. Collection
 coverage is context on the card, never the trigger. Every collection empty is the wipe guard's case (support).
+v0.4 (review round 5): "the same file each time" only when no load went back to an earlier shape. L4's 34 loads had
+two files taking turns October 7 to 14 (2 returns, under RETURNS_MIN) and one shape since October 15; the line said
+"the same file each time". Any return before the current run, too few to call it alternating, now says when the turns
+ended (happened_stopped, with the current run's start). A one-way change of shape with no return stays "the same file":
+one file whose warnings grew looks the same (MS-S2c-drift, BC-DO-08-normal), and the log can't tell them apart.
 """
 
 from __future__ import annotations
@@ -33,7 +38,7 @@ import load_ledger
 from common import ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, fill, internal_note, plural, template
 
 RULE_ID = "OW1"
-VERSION = "0.3"
+VERSION = "0.4"
 CONTRACT = "BC-DO-08"
 QUESTION = "Is one of our inventory files replacing another?"
 SIZE_RATIO = 2.0
@@ -127,8 +132,19 @@ def classify(fx: dict) -> dict:
         if sh != (seq[-1][1] if seq else None):
             break
         run_start = at
+    # Review round 5: before the current run, over every shape (not only recurring ones), did a load go back to a
+    # shape seen before? The last load before the current run is when the earlier files stopped.
+    before = [(at, sh) for at, sh in seq if run_start is None or at < run_start]
+    any_return, seen_all, prev_all = False, set(), None
+    for _at, sh in before:
+        if prev_all is not None and sh != prev_all and sh in seen_all:
+            any_return = True
+        seen_all.add(sh)
+        prev_all = sh
     return {"loads": loads, "seq": seq, "returns": returns, "same_day": same_day, "alternating": alternating,
-            "recent": recent, "warned": len(seq), "judged": judged, "empty": empty, "run_start": run_start}
+            "recent": recent, "warned": len(seq), "judged": judged, "empty": empty, "run_start": run_start,
+            "before_end": before[-1][0] if before else None,
+            "turns_before": any_return}
 
 
 def _name(x: dict) -> str:
@@ -194,9 +210,20 @@ def evaluate(fx: dict) -> Result:
     elif c["warned"] == 0:
         answer = card2("not_checked", T("headline_clean"), happened=[F("happened_clean")], found=rows, checked=checked)
         outcome, audience, extra = NOT_CHECKED, "support", [T("note_clean")]
+    elif c["turns_before"]:  # review round 5: files took turns, with too few returns to call it alternating
+        facts["since"] = c["run_start"][:10]
+        facts["until"] = c["before_end"][:10]
+        facts["empty"] = {"n": len(empty)}
+        facts["returns_min"], facts["min_days"] = RETURNS_MIN, SHAPE_DAYS
+        answer = card2("nothing", T("headline_nothing"), happened=[F("happened_stopped")], found=rows if empty else None,
+                       checked=checked)
+        outcome, audience, extra = NOTHING, "support", [F("note_turns_ended")] + ([F("note_empty_colls")] if empty else [])
     else:
         facts["empty"] = {"n": len(empty)}
-        answer = card2("nothing", T("headline_nothing"), happened=[F("happened_one_shape")], found=rows, checked=checked)
+        # mistake 6 (hardening): a clean run-record line carries counts only; the collection rows stay only when some
+        # collection has no stock to speak of (a finding keeps its rows in the note)
+        answer = card2("nothing", T("headline_nothing"), happened=[F("happened_one_shape")], found=rows if empty else None,
+                       checked=checked)
         outcome, audience, extra = NOTHING, "support", ([F("note_empty_colls")] if empty else [])
 
     hits = check_banned(answer, CONTRACT)

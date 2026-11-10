@@ -21,8 +21,8 @@ from datetime import datetime, timedelta
 from statistics import median
 
 import load_ledger
-from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, day, fill, internal_note, parse_ts, plural,
-                    template)
+from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, day, day_range, fill, internal_note,
+                    parse_ts, plural, template)
 
 RULE_ID = "FS1"
 VERSION = "0.2"
@@ -44,6 +44,64 @@ LIVE_SQL = load_ledger.LEDGER_SQL
 
 def _and(items: list[str]) -> str:
     return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+READ_DAYS = 90  # the import-log read's window (rules/run_live.py, as_of minus 90 days)
+
+
+def _capped(led, cov: dict) -> Result:
+    """The read hit its LIMIT: no feed is judged, none is called irregular; the dates read are named."""
+    first, last = day_range(parse_ts(cov["from"]), parse_ts(cov["to"]))
+    n = len(led.feeds())
+    facts = {"cover": {"from": first, "to": last, "limit": f"{int(cov['limit']):,}", "days": READ_DAYS},
+             "feeds": {"total": n}}
+    T = lambda name: template(CONTRACT, name)  # noqa: E731
+    F = lambda name: fill(T(name), facts)[0]  # noqa: E731
+    answer = card2("not_checked", F("headline_capped"), happened=[F("happened_capped")], checked=F("checked_capped"))
+    base = [f"read capped at {cov['limit']} loads: {cov['from']} to {cov['to']}; judged 0 of {n} file types"]
+    return Result(RULE_ID, VERSION, NOT_CHECKED, 0, n, answer, base, audience="support")
+
+
+NEW_DAILY_MIN = 7  # mistake 7 (hardening): a run of daily loads this long, too short for the 24-of-28 rhythm
+
+
+def _days_words(ds: list) -> str:
+    """'November 2, 3 and 5'; the month is named again when it changes."""
+    out, month = [], None
+    for d0 in ds:
+        out.append(f"{d0:%B} {d0.day}" if d0.month != month else str(d0.day))
+        month = d0.month
+    return _and(out)
+
+
+def too_new(firsts: list[str], as_of: datetime) -> dict | None:
+    """Mistake 7 (hardening): a feed the rhythm rule can't watch yet (fewer than RHYTHM_MIN days of 28) that started
+    loading every day within the last RHYTHM_DAYS, kept it up for at least NEW_DAILY_MIN days, and then missed a day. Until the client context record gives each feed's
+    rhythm, the support note names it as NOT CHECKED with its missed days and last load: never silence."""
+    days = sorted({parse_ts(x).date() for x in firsts if parse_ts(x) <= as_of})
+    if not days:
+        return None
+    runs, start = [], days[0]
+    for a, b in zip(days, days[1:] + [None]):
+        if b is None or (b - a).days != 1:
+            runs.append((start, a))
+            start = b
+    have = set(days)
+    recent = (as_of - timedelta(days=RHYTHM_DAYS)).date()
+    for first, last in reversed(runs):
+        if (last - first).days + 1 < NEW_DAILY_MIN:
+            continue
+        if first < recent:  # an old daily stretch is not a new feed: the rhythm rule had its chance at it
+            return None
+        missed, d0 = [], last + timedelta(days=1)
+        while d0 < as_of.date():
+            if d0 not in have:
+                missed.append(d0)
+            d0 += timedelta(days=1)
+        if missed:
+            return {"from": first, "to": last, "missed": missed, "last": days[-1]}
+        return None
+    return None
 
 
 def judge(firsts: list[str], as_of: datetime) -> dict:
@@ -70,24 +128,40 @@ def judge(firsts: list[str], as_of: datetime) -> dict:
 
 def evaluate(fx: dict) -> Result:
     as_of = parse_ts(fx["as_of"])
-    feeds = load_ledger.first_ok_per_day(load_ledger.from_fixture(fx))
+    led = load_ledger.from_fixture(fx)
+    cov = load_ledger.coverage(led, READ_DAYS)
+    if cov:  # hardening rule 1: a rhythm needs the whole window; a capped read judges no feed, and calls none irregular
+        return _capped(led, cov)
+    feeds = load_ledger.first_ok_per_day(led)
     judged = {k: judge(v, as_of) for k, v in feeds.items()}
     watched = {k: j for k, j in judged.items() if j["watched"]}
     stopped = {k: j for k, j in watched.items() if j["missed"] >= MISSED_TO_FLAG}
     others = sorted(k for k in judged if k not in watched)
+    extra, new_feeds = [], set()
+    for k in others:
+        t = too_new(feeds[k], as_of)
+        if t:
+            new_feeds.add(k)
+            first, last = day_range(datetime.combine(t["from"], datetime.min.time()),
+                                    datetime.combine(t["to"], datetime.min.time()))
+            extra.append(f"{k}: NOT CHECKED: too new to watch (loaded daily {first} to {last}, then missed "
+                         f"{_days_words(t['missed'])}), last load {day(datetime.combine(t['last'], datetime.min.time()))}.")
     facts: dict = {"feeds": {"watched": len(watched), "total": len(judged), "names": _and(sorted(watched)) if watched else "",
                              "others_note": ""}}
     T = lambda name: template(CONTRACT, name)  # noqa: E731
     F = lambda name: fill(T(name), facts)[0]  # noqa: E731
-    if others:
-        facts["feeds"].update({"others": len(others), "others_names": _and(others),
-                               "others_is": plural(len(others), "loads", "load"),
-                               "others_watch": plural(len(others), "isn't watched", "aren't watched")})
+    irregular = [k for k in others if k not in new_feeds]  # a too-new daily feed is named apart, never as irregular
+    if irregular:
+        facts["feeds"].update({"others": len(irregular), "others_names": _and(irregular),
+                               "others_is": plural(len(irregular), "loads", "load"),
+                               "others_watch": plural(len(irregular), "isn't watched", "aren't watched")})
         facts["feeds"]["others_note"] = " " + F("others_note")
     base = [f"watched {len(watched)} of {len(judged)} file types; stopped {len(stopped)}"]
     if not watched:
         answer = card2("not_checked", T("headline_none"), happened=[T("happened_none")], checked=F("checked_none"))
-        return Result(RULE_ID, VERSION, NOT_CHECKED, 0, len(judged), answer, base, audience="support")
+        res = Result(RULE_ID, VERSION, NOT_CHECKED, 0, len(judged), answer, base, audience="support")
+        res.record_extra = extra
+        return res
     checked = F("checked")
     if not stopped:
         late = {k: j for k, j in watched.items() if j["missed"] == 1}
@@ -97,7 +171,9 @@ def evaluate(fx: dict) -> Result:
         answer = card2("nothing", T("headline_late" if late else "headline_nothing"),
                        happened=[F("happened_late") if late else F("happened_nothing")],
                        checked=checked)
-        return Result(RULE_ID, VERSION, NOTHING, len(watched), len(judged), answer, base, audience="support")
+        res = Result(RULE_ID, VERSION, NOTHING, len(watched), len(judged), answer, base, audience="support")
+        res.record_extra = extra
+        return res
 
     found, lines = [], []
     for k, j in sorted(stopped.items()):
@@ -122,4 +198,6 @@ def evaluate(fx: dict) -> Result:
     hits = check_banned(answer, CONTRACT)
     if hits:
         raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
-    return Result(RULE_ID, VERSION, ALERT, len(watched), len(judged), answer, base, [], note, "support")
+    res = Result(RULE_ID, VERSION, ALERT, len(watched), len(judged), answer, base, [], note, "support")
+    res.record_extra = extra
+    return res

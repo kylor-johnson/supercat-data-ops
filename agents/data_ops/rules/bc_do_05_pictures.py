@@ -150,7 +150,19 @@ def _px1_loads(fx: dict) -> dict:
     return {"products": s.get("loads", 0), "days": s.get("days", 0)} if s else {}
 
 
+FILES_LIMIT = 40000  # the picture-files read's LIMIT (LIVE_SQL above)
+
+
 def evaluate(fx: dict) -> Result:
+    read = fx.get("files_read") or {}
+    if read.get("limit") and int(read.get("rows") or 0) >= int(read["limit"]):
+        # hardening rule 1, the check itself: a picture-files read at its LIMIT is missing products after the cut, so
+        # judging it would call shown pictures missing. NOT CHECKED, whoever calls the check (not only the runner).
+        facts = {"read": {"rows": f"{int(read['rows']):,}", "limit": f"{int(read['limit']):,}"}}
+        F = lambda name: fill(template(CONTRACT, name), facts)[0]  # noqa: E731
+        answer = card2("not_checked", F("headline_capped"), happened=[F("happened_capped")], checked=F("checked_capped"))
+        return Result(RULE_ID, VERSION, NOT_CHECKED, 0, int(read["rows"]), answer,
+                      [f"picture-files read at its LIMIT: {read['rows']} of {read['limit']} rows"], audience="support")
     org = fx["org"]
     active = int(fx["active"])
     shown = int(fx["shown"])

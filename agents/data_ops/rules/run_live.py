@@ -21,6 +21,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 from datetime import datetime, timedelta
 from pathlib import Path
@@ -42,18 +43,14 @@ from typed import CardFailed  # noqa: E402
 import common  # noqa: E402
 from common import NOT_CHECKED, RECORD_TITLES, Result, finish, run_record  # noqa: E402
 
-# Two of the nine checks (RV1, DO-06) write sentences, not templates: their contract has no templates.json entry, and
-# common.template_version() would raise. The run record says so instead (this runner only; common.py is unchanged).
-_template_version = common.template_version
-common.template_version = lambda c: (_template_version(c) if c in common._TEMPLATES
-                                     else f"templates v{common._TEMPLATES['version']}, {c}: no template (sentence check)")
+# Two of the nine checks (RV1, DO-06) write sentences, not templates: common.template_version() says so.
 
 AS_OF = "2026-11-06"
 RUN = f"live_{AS_OF}"
 PRIVATE = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser()
 RAW = PRIVATE / RUN / "live_run"
 RUNS = PRIVATE.parent / "runs"
-RELEASE = "data-ops-v0.30"
+RELEASE = json.loads((HERE.parent / "evals" / "golden_set.json").read_text(encoding="utf-8"))["release_id"]  # the set it ran against
 # Org id -> live code. The key to names is private (fixture_orgs.md). 227 kept its Oct 27 code (L1); 287 is L2.
 CODES = {302: "L3", 287: "L2", 273: "L4", 227: "L1"}
 
@@ -83,9 +80,28 @@ def since(days: int) -> str:
     return (datetime.fromisoformat(AS_OF) - timedelta(days=days)).strftime("%Y-%m-%d")
 
 
+_LIMIT = re.compile(r"\bLIMIT\s+(\d+)", re.I)
+_STAMPS = ("loaded_at", "created_at", "submit_date", "created")
+
+
+def read_summary(name: str, d: dict) -> dict:
+    """Hardening rule 1: what a saved read returned against its LIMIT and the dates it covered. The import-log reads
+    count events (their LIMIT is on events; a row is one file block); every other read counts rows."""
+    rows = d.get("rows") or []
+    limits = [int(x) for x in _LIMIT.findall(d.get("sql") or "")]
+    ledger = name.startswith("ledger_")
+    limit = (limits[0] if ledger else limits[-1]) if limits else d.get("limit")
+    got = len({r.get("event_id") for r in rows}) if ledger else len(rows)
+    stamps = sorted(str(r[k])[:19] for r in rows for k in _STAMPS if isinstance(r, dict) and r.get(k))
+    return {"read": name, "rows": got, "unit": "events" if ledger else "rows", "limit": limit,
+            "at_limit": bool(limit) and got >= int(limit), "from": stamps[0] if stamps else None,
+            "to": stamps[-1] if stamps else None}
+
+
 class Reads:
     def __init__(self, raw: Path, org: int):
         self.raw, self.org = raw, org
+        self.used: dict[str, dict] = {}
 
     def get(self, name: str, *, required: bool = True):
         p = self.raw / f"{name}_{self.org}.json"
@@ -93,7 +109,9 @@ class Reads:
             if required:
                 raise Skip("NOT CHECKED", f"the {name.replace('_', ' ')} read was not run for this client")
             return None
-        return json.loads(p.read_text(encoding="utf-8"))
+        d = json.loads(p.read_text(encoding="utf-8"))
+        self.used[name] = read_summary(name, d)
+        return d
 
     def rows(self, name: str, *, required: bool = True):
         d = self.get(name, required=required)
@@ -171,6 +189,8 @@ def fx_a1(r: Reads) -> tuple[dict, list[str]]:
           "window": {"from": WINDOWS["BC-DO-01-L5"][0], "to": AS_OF, "days": a1.LOOKBACK_DAYS}, "read_status": "ok",
           "orders": {"submitted": submitted, "exported": exported},
           "types_taken": sorted(t["order_type"] for t in types if int(t["exported"] or 0) and t["order_type"]),
+          "type_counts": [{"type": t["order_type"], "submitted": int(t["submitted"] or 0), "exported": int(t["exported"] or 0)}
+                          for t in types if t["order_type"]],
           "stuck": [order(o) for o in waiting if int(o["num_failures"] or 0) >= 1],
           "waiting_no_failure": [order(o) for o in waiting if not int(o["num_failures"] or 0)],
           "failed_then_exported": [order(o) for o in failed if o.get("is_exported")]}
@@ -265,9 +285,10 @@ def fx_px1(r: Reads) -> tuple[dict, list[str]]:
     files_d = r.get("px1_files")
     ctx = r.rows("px1_context")
     full = files_d["rows"]
-    if len(full) >= 40000:
-        raise Skip("NOT CHECKED", f"the picture-files read hit its LIMIT of 40,000 rows, so products after the cut are "
-                                  "missing from it; judging pictures on part of the catalog would call shown pictures missing")
+    # hardening rule 1: the check itself refuses a read at its LIMIT (bc_do_05_pictures.evaluate), so the runner
+    # passes the read's size and limit and no longer decides for it
+    summary = r.used["px1_files"]
+    files_read = {"rows": len(full), "limit": summary["limit"] or px1.FILES_LIMIT}
     files = {x["v"] for x in full if x["kind"] == "file" and x["v"]}
     imgs = {x["item"]: (json.loads(x["v"]) if x["v"] else []) for x in full if x["kind"] == "prod"}
     sold = set()
@@ -302,7 +323,8 @@ def fx_px1(r: Reads) -> tuple[dict, list[str]]:
                 refused.add(m.group(1))
     prods = [x for x in text if x["feed"] == "Products"]
     gaps = _gaps(r.rows("ledger_text", required=False) or [], "import-log text read")
-    return {"header": {"org": r.code, "as_of": AS_OF}, "org": {"requires_photo": requires}, "active": len(imgs),
+    return {"header": {"org": r.code, "as_of": AS_OF}, "files_read": files_read, "org": {"requires_photo": requires},
+            "active": len(imgs),
             "shown": shown, "missing": missing, "no_name": no_name, "candidate_files": cand,
             "refused_names": sorted(refused), "ledger": _ledger(prods, since(45)),
             "ledger_summary": {"feed": "Products", "loads": len(prods),
@@ -315,6 +337,7 @@ BUILD = {"RV1": fx_rv1, "DO-06": fx_a2, "BC-DO-11": fx_cr1, "BC-DO-08": fx_ow1, 
 
 def run_check(key: str, r: Reads) -> dict:
     title = RECORD_TITLES.get(key, key)
+    r.used = {}
     try:
         fx, gaps = BUILD[key](r)
     except Skip as s:
@@ -331,7 +354,7 @@ def run_check(key: str, r: Reads) -> dict:
     win = WINDOWS[key]
     frm = win[0] or since(win[1])
     rec = run_record(res, contract=key, org=r.code, inputs={"as_of": AS_OF, "window": {"from": frm, "to": AS_OF}},
-                     facts_used=[], facts={}, release_id=RELEASE, gaps=gaps)
+                     facts_used=[], facts={}, release_id=RELEASE, gaps=gaps, reads=list(r.used.values()))
     return {"key": key, "title": title, "outcome": res.outcome, "record_line": res.record_line, "note": res.note or "",
             "card": res.answer if res.audience == "client" else "", "audience": res.audience,
             "evaluated": res.evaluated, "in_scope": res.in_scope, "gaps": gaps, "record": rec}
@@ -343,7 +366,7 @@ def run_client(raw: Path, org: int, code: str) -> dict:
     checks = [run_check(k, r) for _skill, keys in SKILLS for k in keys]
     ran = [c for c in checks if c["outcome"] not in ("not applicable", "NOT CHECKED", NOT_CHECKED)]
     return {"run_id": f"live-run-{code}-{AS_OF}", "org": code, "as_of": AS_OF, "release_id": RELEASE,
-            "checks_run": f"{len(ran)} of {len(checks)} checks ran",
+            "code": common.code_version(), "checks_run": f"{len(ran)} of {len(checks)} checks ran",
             "skills": [{"skill": s, "checks": [c for c in checks if c["key"] in keys]} for s, keys in SKILLS]}
 
 

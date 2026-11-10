@@ -1,0 +1,2646 @@
+{
+ "header": {
+  "org": "L2",
+  "as_of": "2026-11-06"
+ },
+ "files_read": {
+  "rows": 40000,
+  "limit": 40000
+ },
+ "org": {
+  "requires_photo": false
+ },
+ "active": 0,
+ "shown": 0,
+ "missing": [],
+ "no_name": [],
+ "candidate_files": [],
+ "refused_names": [],
+ "ledger": [
+  {
+   "event_id": 2054483,
+   "loaded_at": "2026-10-31 04:04:27",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7191,
+   "block_chars": 1004281,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1439,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2055953,
+   "loaded_at": "2026-11-01 04:04:30",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7190,
+   "block_chars": 1004185,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1438,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2057537,
+   "loaded_at": "2026-11-02 04:04:12",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7190,
+   "block_chars": 1004335,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1438,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2058633,
+   "loaded_at": "2026-11-02 19:43:59",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7190,
+   "block_chars": 1004335,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1438,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2059026,
+   "loaded_at": "2026-11-03 00:24:26",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7189,
+   "block_chars": 1004216,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1442,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2059307,
+   "loaded_at": "2026-11-03 04:04:09",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7189,
+   "block_chars": 1004216,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1442,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2061021,
+   "loaded_at": "2026-11-04 04:04:08",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 7188,
+   "block_chars": 1004120,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1441,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 382,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2062685,
+   "loaded_at": "2026-11-05 04:04:22",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 339,
+   "warnings": 6800,
+   "block_chars": 987541,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1442,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=N: Invalid collectioncodes code: Q",
+     "rows": 196,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 160,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": 2064369,
+   "loaded_at": "2026-11-06 04:04:16",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 5,
+   "warnings": 6806,
+   "block_chars": 954779,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: materials truncated to N characters.",
+     "rows": 1446,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Missing upcvalue.",
+     "rows": 373,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: materials truncated to N characters.",
+     "rows": 166,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: materials truncated to N characters.",
+     "rows": 161,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N: Collection code is missing. This may lead to unexpected results.",
+     "rows": 160,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: materials truncated to N characters.",
+     "rows": 62,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: materials truncated to N characters.",
+     "rows": 42,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: materials truncated to N characters.",
+     "rows": 41,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, and N-S2_15x900.jpg] not imported.",
+     "rows": 36,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, and N-S3_15x900.jpg] not imported.",
+     "rows": 29,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg] not imported.",
+     "rows": 28,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Missing upcvalue.",
+     "rows": 21,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Custom field Q is missing.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, and N-S3_18x900.jpg] not imported.",
+     "rows": 18,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Missing upcvalue.",
+     "rows": 17,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg] not imported.",
+     "rows": 16,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg, N-S5_14x900.jpg, and N-S5_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg, N-S7_14x900.jpg, and N-S7_15x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5: N image limit exceeded. imagefilename [N-S5_13x900.jpg and N-S5_14x900.jpg] not imported.",
+     "rows": 14,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg and N-S2_14x900.jpg] not imported.",
+     "rows": 13,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg and N-S3_14x900.jpg] not imported.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETA: materials truncated to N characters.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: N image limit exceeded. imagefilename [N-S2_13x900.jpg, N-S2_14x900.jpg, N-S2_15x900.jpg, and N-S2_16x900.jpg] not imported.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S2: Collection code is missing. This may lead to unexpected results.",
+     "rows": 10,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5A: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SETB: materials truncated to N characters.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: Collection code is missing. This may lead to unexpected results.",
+     "rows": 9,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S9: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S5B: materials truncated to N characters.",
+     "rows": 8,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg and N-S7_14x900.jpg] not imported.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7A: materials truncated to N characters.",
+     "rows": 7,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7: N image limit exceeded. imagefilename [N-S7_13x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S7B: materials truncated to N characters.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, and N-S3_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, N-SET_15x900.jpg, N-SET_16x900.jpg, and N-SET_17x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S3: N image limit exceeded. imagefilename [N-S3_13x900.jpg, N-S3_14x900.jpg, N-S3_15x900.jpg, N-S3_16x900.jpg, N-S3_17x900.jpg, N-S3_18x900.jpg, and N-S3_19x900.jpg] not imported.",
+     "rows": 6,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-S6: materials truncated to N characters.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Line N baseitemcode=N-SET: N image limit exceeded. imagefilename [N-SET_13x900.jpg, N-SET_14x900.jpg, and N-SET_15x900.jpg] not imported.",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  }
+ ],
+ "ledger_summary": {
+  "feed": "Products",
+  "loads": 9,
+  "days": 7
+ },
+ "frozen": "live run 2026-11-06, client L2, check BC-DO-05; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; import-log rows keep their 40 largest issue patterns"
+}

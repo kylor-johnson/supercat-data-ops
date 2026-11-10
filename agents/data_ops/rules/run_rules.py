@@ -72,6 +72,10 @@ def main() -> int:
 
     if test_live_run.main():
         return 1
+    import test_harden  # hardening from the first live run (main track step 2): the three shared rules, the review items
+
+    if test_harden.main():
+        return 1
     manifest = json.loads((DATA_OPS / "evals" / "golden_set.json").read_text(encoding="utf-8"))
     passes = [c for c in manifest["cases"] if c["expect"] == "pass"]
     no_rule = [c for c in passes if "rule_pair" in c and c["rule_pair"] is None]

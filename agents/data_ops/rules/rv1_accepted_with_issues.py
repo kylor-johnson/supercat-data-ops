@@ -209,10 +209,26 @@ def _per_load_clause(s: _S, ft: str, key: str, verb: str, series: list[tuple]) -
 
 def evaluate(fx: dict) -> Result:
     led = load_ledger.from_fixture(fx)
+    days = fx["header"].get("window_days", LOOKBACK_DAYS)
+    res = _evaluate(fx, led, days)
+    res.cover = load_ledger.coverage(led, days)  # hardening rule 1: a capped read says which dates it covered
+    return res
+
+
+def _span_words(s: "_S", led, days: int, t_days: str) -> "_S":
+    """'in the last 30 days', or, when the read hit its LIMIT, the dates it actually covered (hardening rule 1)."""
+    cov = load_ledger.coverage(led, days)
+    if not cov:
+        return s.w(" imports in the last ").cite(t_days).w(f"{days} days")
+    a, b = parse_ts(cov["from"]), parse_ts(cov["to"])
+    first, last = day_range(a, b)
+    return s.w(" imports, which cover ").date(first, a).w(" to ").date(last, b).w(f", not {days} days")
+
+
+def _evaluate(fx: dict, led, days: int) -> Result:
     events = sorted(load_ledger.as_events(led), key=lambda e: e["created_at"])
     lines = load_ledger.per_load(led)
     total = len(events)
-    days = fx["header"].get("window_days", LOOKBACK_DAYS)
     typed = _Typed(_as_of(fx))
     t_total = typed.fact("imports.evaluated", total)
     t_days = typed.fact("window.days", days, metric="window_days")
@@ -261,8 +277,8 @@ def evaluate(fx: dict) -> Result:
     note = _note(lines, typed)
     t_appr = typed.fact("rows.approved", approved_rows, metric="refused_lines", scope="approved")
     if not items:
-        s = _S(typed).w("Nothing to review: evaluated ").cite(t_total).w(f"{total} of ").w(f"{total} imports in the last ")
-        s.cite(t_days).w(f"{days} days, none accepted with refused rows or warnings left to review")
+        s = _S(typed).w("Nothing to review: evaluated ").cite(t_total).w(f"{total} of ").w(f"{total}")
+        _span_words(s, led, days, t_days).w(", none accepted with refused rows or warnings left to review")
         if approved_rows:
             s.cite(t_appr).w(f"; {approved_rows} rows matched issues approved earlier and are not flagged")
         s.w(".")
@@ -270,7 +286,8 @@ def evaluate(fx: dict) -> Result:
         return _finish(res, typed, [("sentence", [s.claim()])], note)
 
     parts = []
-    by_type = sorted({i["file_type"] for i in items}, key=lambda ft: -sum(i["rows"] for i in items if i["file_type"] == ft))
+    # review item from the live run (round 1): tied types sort by name, so a rerun prints the same order every time
+    by_type = sorted({i["file_type"] for i in items}, key=lambda ft: (-sum(i["rows"] for i in items if i["file_type"] == ft), ft))
     for ft in by_type:
         mine = sorted((i for i in items if i["file_type"] == ft), key=lambda i: (-i["files"], -i["rows"]))
         for i in mine:  # counted per load (items each load names), so its line total stays out of the answer
@@ -332,8 +349,8 @@ def evaluate(fx: dict) -> Result:
     first, last = day_range(first_ts, last_ts)
     n_files = sum(_files_flagged(events, ft, approved) for ft in {i["file_type"] for i in items})
     h = _S(typed).w("For review: ").n("files.flagged", n_files).w(" accepted files from ").date(first, first_ts)
-    h.w(" to ").date(last, last_ts).w(" had refused rows or warnings (evaluated ").cite(t_total).w(f"{total} of {total} imports in the last ")
-    h.cite(t_days).w(f"{days} days")
+    h.w(" to ").date(last, last_ts).w(" had refused rows or warnings (evaluated ").cite(t_total).w(f"{total} of {total}")
+    _span_words(h, led, days, t_days)
     if approved_rows:
         h.cite(t_appr).w(f"; {approved_rows} rows matched issues approved earlier and are not flagged")
     h.w(").")

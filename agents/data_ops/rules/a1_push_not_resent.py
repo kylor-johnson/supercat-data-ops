@@ -2,15 +2,17 @@
 
 from __future__ import annotations
 
+import re
+
 import checks
 import claim_check
 from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, day, day_range, internal_note,
                     parse_ts, plural, template, window_days)
 from facts import latest_read, read_as_of
-from typed import Book, CardFailed, join
+from typed import Book, join
 
 RULE_ID = "A1"
-VERSION = "0.4"
+VERSION = "0.6"
 CONTRACT = "BC-DO-01-L5"
 QUESTION = "Did my submitted orders reach my ERP?"
 LOOKBACK_DAYS = 180
@@ -86,9 +88,78 @@ ORDER BY o.created_at LIMIT 200
 """
 
 
+# The exporter's own words for an order whose customer has no customer number. Review round 2: matching any
+# "customer number" called an ERP's ship-to complaint ("Customer number: C0002. No records found for the specified
+# ShipTo = 1.") a missing customer number; the ERP named a number there.
+MISSING_CUSTOMER_NUMBER = re.compile(r"customer number is (?:blank|required|missing)|\bno customer number\b|customer_num|"
+                                     r"ipad-created customer")
+
+
+# LOCKED item 27 (Kylor, 2026-11-10: "if an order was rejected, we should be calling that out to the client"): an order
+# the client's ERP refused on the client's own data is something they expected and can act on, so it gets a client card
+# design (Kylor only) plus its support note. Only the ERP's own answer counts: an HTTP 4xx the exporter passed on with
+# the ERP's body (the X1 exporter rescues RestClient::RequestFailed as "#{e.message}\n#{e.http_body}", supercat_server
+# 438ddbbd3 send_order), on the order's latest try, whose message names the client's own data (CLIENT_DATA):
+#   - a record the ERP doesn't have (L2: "No records found for the specified ShipTo = 1."; the ShipTo sent is the
+#     order's own ship_to_code, same file);
+#   - the customer's own state in the ERP (L2: "Header Create Failed - Customer On Credit Hold");
+#   - a code the order carries that the ERP doesn't accept (L2: "-Invalid Promo Code"; the exporter sends
+#     'PromoCode' => order.get_additional_field('promocode'), the order's own field, next to 'ShipTo').
+# Review round 5: the first matcher took only the first kind, so L2's card said 1 refused order where 3 were.
+# Not refused on the client's data, so support-only:
+#   - "already exists" (L2: "Customer PO# Already Exists"): the ERP may already hold the order (the charter's "flag what
+#     may not be a problem"), so it is its own class on the run record and in the note, with that caveat (ALREADY_EXISTS);
+#   - SuperCat's own checks before sending (the X1 exporter's validate_order: "Warehouse custom field is required");
+#   - a 4xx that names none of the above: from our side we can't tell whether our export or their data is at fault.
+# A refusal dated before the order push went live (org "push_live_since", from the client context record) is build
+# noise (LOCKED item 26): a run-record line, no card.
+ERP_REFUSAL = re.compile(r"^4\d\d [A-Za-z ]+\s*\{")
+CLIENT_DATA = re.compile(r"(?i)\bno records? found for the specified\b|\b(?:on|under) credit hold\b|"
+                         r"\binvalid (?:promo(?:tion)?|discount|coupon) code\b")
+ALREADY_EXISTS = re.compile(r"(?i)\balready exists?\b")
+ERP_MESSAGE = re.compile(r'"Message"\s*:\s*"((?:[^"\\]|\\.)*)"')
+# The ERP's own list inside a relayed body (L2: "...Hard Error(s) Found - No Order Created|-Invalid Promo Code|"): the
+# items between the bars, up to the escaped quote that closes the inner message
+ERP_ITEMS = re.compile(r"No Order Created\|([^\\\"]*)")
+
+
+def _latest_erp_answer(r: dict) -> str:
+    """The order's latest try when it is the ERP's own 4xx answer, else ''."""
+    tries = _tries(r)
+    last = tries[-1].strip() if tries else ""
+    return last if ERP_REFUSAL.match(last) else ""
+
+
+def _erp_words(last: str) -> str:
+    """What the ERP said, in its words: the items of its error list when it sent one, else its message."""
+    m = ERP_ITEMS.search(last)
+    if m:
+        items = [x.strip().lstrip("-").strip() for x in m.group(1).split("|")]
+        items = [x for x in items if x]
+        if items:
+            return " | ".join(items)
+    m = ERP_MESSAGE.search(last)
+    return " ".join((m.group(1) if m else last).split())
+
+
+def refused_on_client_data(r: dict) -> str:
+    """The ERP's own words when its answer to the order's latest try refused it on the client's data, else ''."""
+    last = _latest_erp_answer(r)
+    if not last or ALREADY_EXISTS.search(last) or not CLIENT_DATA.search(last):
+        return ""
+    return _erp_words(last)
+
+
+def already_exists(r: dict) -> bool:
+    """The ERP's answer to the order's latest try says it already has the order's PO number (support-only: the ERP may
+    already hold the order)."""
+    last = _latest_erp_answer(r)
+    return bool(last and ALREADY_EXISTS.search(last))
+
+
 def classify(error: str) -> str:
     t = (error or "").lower()
-    if "customer number" in t or "customer_num" in t or "ipad-created customer" in t:
+    if MISSING_CUSTOMER_NUMBER.search(t):
         return "customer"
     if "http" in t or "status code" in t or "timeout" in t or "timed out" in t or "connection" in t or " 50" in t:
         return "erp"
@@ -152,19 +223,36 @@ def evaluate_rows(fx: dict) -> Result:
         if (taken and typ not in taken) or (skip_nc and typ != "Confirmed"):
             skipped.append(r)
         else:
-            rows.append({**r, "cls": classify(r.get("error_text", ""))})
+            cls = classify(r.get("error_text", ""))
+            said = refused_on_client_data(r) if cls in ("other", "erp") else ""
+            rows.append({**r, "cls": "refused" if said else cls, "erp_said": said})
     if skipped:
         n = len(skipped)
         b.put("skipped.count", n, kind="order", metric="count", scope="type_not_taken", **W)
         for k, v in (("is", plural(n, "is", "are")), ("it", plural(n, "it", "they")), ("isnt", plural(n, "isn't", "aren't"))):
             b.word(f"skipped.{k}", v)
-        b.word("skipped.note", join([" ", F("skipped_note")]))
+        # mistake 2 (hardening): "took none of" cites the 0 the order-type read counted for each skipped type. With no
+        # per-type count in the read, the sentence has nothing behind it, and the claim check drops it (rule 2).
+        counts = {t.get("type"): t for t in fx.get("type_counts") or []}
+        zeros = []
+        for i, typ in enumerate(sorted({str(r.get("type")) for r in skipped})):
+            tc = counts.get(typ)
+            if tc is not None and int(tc.get("exported") or 0) == 0:
+                b.put(f"types.t{i}.exported", 0, fid=f"type.{typ}.exported", kind="order", metric="count",
+                      scope="type_exported", **W)
+                zeros.append(f"type.{typ}.exported")
+        b.word("skipped.note", join([" ", F("skipped_note", tuple(zeros))]))
     cust = [r for r in rows if r["cls"] == "customer"]
     erp = [r for r in rows if r["cls"] == "erp"]
     other = [r for r in rows if r["cls"] == "other"]
+    live_since = str(org.get("push_live_since") or "")[:10]
+    refused = [r for r in rows if r["cls"] == "refused" and not (live_since and r["created"][:10] < live_since)]
+    early = [r for r in rows if r["cls"] == "refused" and r not in refused]
+    dup = [r for r in other if already_exists(r)]  # review round 5: support-only, the ERP may already hold them
     waiting = fx.get("waiting_no_failure") or []
     checked = F("checked")
     base = [f"submitted {submitted}; reached the ERP {orders.get('exported')}; not reached: no customer number {len(cust)}, "
+            f"refused on the client's data {len(refused)} (before go-live {len(early)}), "
             f"ERP server error {len(erp)}, other {len(other)}, type not taken {len(skipped)}; waiting with no failure {len(waiting)}"]
 
     def row_facts(r, i: str):
@@ -182,6 +270,15 @@ def evaluate_rows(fx: dict) -> Result:
     def money_fact(path: str, rs: list, scope: str):
         b.put(path, _money(sum(float(r.get("total") or 0) for r in rs)), fid=f"{path}", kind="order", metric="money",
               scope=scope, **W)
+
+    def refused_facts():
+        n = len(refused)
+        b.put("rej.count", n, kind="order", metric="count", scope="refused", **W)
+        money_fact("rej.total", refused, "refused")
+        for k, v in (("noun", plural(n, "order", "orders")), ("was", plural(n, "was", "were")),
+                     ("is", plural(n, "is", "are")), ("it_them", plural(n, "it", "each")),
+                     ("answer", plural(n, "its answer", "each answer"))):
+            b.word(f"rej.{k}", v)
 
     parts: dict = {}
     audience = "client"
@@ -226,9 +323,46 @@ def evaluate_rows(fx: dict) -> Result:
             b.word("erp.noun", plural(len(erp), "order", "orders"))
             b.word("erp.is", plural(len(erp), "is", "are"))
             tail.append(F("erp_line"))
-        tail.append(F("else_fine"))
+        if refused:  # LOCKED item 27: the customer-number card leads; the refused orders are counted, not listed
+            refused_facts()
+            tail.append(F("refused_line"))
+        # mistake 3 (hardening): no "Everything else is fine" while other orders wait with no failure recorded or
+        # failed on an error the card doesn't show; the count stays, without calling the rest fine
+        tail.append(F("else_count") if waiting or other or refused or early else F("else_fine"))
         parts = {"headline": F("v3_head"), "happened": F("v3_line"), "ask": F("v3_q"), "found": found3,
                  "self_serve": list(T("steps")), "we_do": [F("v3_we_do")], "tail": tail, "checked": checked,
+                 "found_title": T("v3_found_title_one" if n == 1 else "v3_found_title")}
+        outcome, layout = ALERT, "card3"
+    elif refused:  # LOCKED item 27: refused by the client's ERP on the client's own data: a card design, Kylor only
+        refused_facts()
+        n = len(refused)
+        dates = sorted(r["created"][:10] for r in refused)
+        f2, l2 = day_range(parse_ts(dates[0]), parse_ts(dates[-1]))
+        b.put("rej.first", f2, raw=dates[0], kind="order", metric="date", scope="refused", source="live_table")
+        b.put("rej.last", l2, raw=dates[-1], kind="order", metric="date", scope="refused", source="live_table")
+        b.put("rej.only", day(parse_ts(dates[0])), raw=dates[0], fid="rej.only_day", kind="order", metric="date",
+              scope="refused", source="live_table")
+        b.word("rej.when", b.say("on {rej.only}") if dates[0] == dates[-1] else b.say("between {rej.first} and {rej.last}"))
+        reps = {(r.get("rep_name") or "").strip() for r in refused}
+        b.word("rej.who_cap", next(iter(reps)) if len(reps) == 1 and "" not in reps else "Your reps")
+        found = []
+        for i, r in enumerate(refused):
+            row_facts(r, f"r{i}")
+            b.put("row.said", r["erp_said"], fid=f"r{i}.said", kind="order", metric="export_error", scope="order",
+                  source="live_table")
+            found.append(F("v3_row" if n == 1 else "rej_row"))
+        if n == 1:
+            b.word("rej.said", b.say("{row.said}"))
+        tail = []
+        if erp:
+            b.put("erp.count", len(erp), kind="order", metric="count", scope="erp", **W)
+            money_fact("erp.total", erp, "erp")
+            b.word("erp.noun", plural(len(erp), "order", "orders"))
+            b.word("erp.is", plural(len(erp), "is", "are"))
+            tail = [F("erp_line")]
+        tail.append(F("else_count") if waiting or other or early else F("else_fine"))
+        parts = {"headline": F("rej_head"), "happened": F("rej_line_one" if n == 1 else "rej_line_many"),
+                 "ask": F("rej_q"), "found": found, "tail": tail, "checked": checked,
                  "found_title": T("v3_found_title_one" if n == 1 else "v3_found_title")}
         outcome, layout = ALERT, "card3"
     elif erp or other:
@@ -253,25 +387,95 @@ def evaluate_rows(fx: dict) -> Result:
         if erp:
             head, happened = "headline_erp_only", "happened_erp_only"
         else:  # neither a customer number nor the ERP's server: quote the exporter's own message, never a cause
-            msgs = sorted({(r.get("error_text") or "").strip(' []"') for r in grp})
+            # review rounds 3 and 4: single messages, not an order's joined try history; an order counts once per
+            # distinct message it got. A message's line breaks are folded, so a quote closes on its line. With several
+            # messages the top one is named with the number of orders it was returned for; a tie at the top says so.
+            by_msg: dict[str, int] = {}
+            for r in grp:
+                for m in dict.fromkeys(" ".join(t.strip(' []"').split()) for t in (_tries(r) or [""])):
+                    by_msg[m] = by_msg.get(m, 0) + 1
+            msgs = sorted(by_msg, key=lambda m: (-by_msg[m], m))
             b.put("erp.first_error", msgs[0], kind="order", metric="export_error", scope="other", source="live_table")
             if len(msgs) == 1:
                 b.word("erp.error", b.say("{erp.first_error}"))
+                head, happened = "headline_other", "happened_other"
             else:
-                b.put("erp.more", len(msgs) - 1, kind="order", metric="count", scope="other_messages", **W)
-                b.word("erp.more_word", plural(len(msgs) - 1, "message", "messages"))
-                b.word("erp.error", b.say("{erp.first_error}\" and {erp.more} other {erp.more_word}"))
-            head, happened = "headline_other", "happened_other"
+                top = by_msg[msgs[0]]
+                tied = sum(1 for m in msgs if by_msg[m] == top)
+                b.put("erp.messages", len(msgs), kind="order", metric="count", scope="other_messages", **W)
+                b.put("erp.top", top, kind="order", metric="count", scope="top_message", **W)
+                b.word("erp.top_noun", plural(top, "order", "orders"))
+                if tied > 1:
+                    b.put("erp.tied", tied, kind="order", metric="count", scope="tied_messages", **W)
+                    head = "headline_other_tied"
+                else:
+                    head = "headline_other_many"
+                happened = "happened_other_many"
         parts = {"headline": F(head), "happened": F(happened), "found": found, "checked": checked}
         outcome, layout = ALERT, "card2"
+    elif early:  # LOCKED item 26: refusals only from before the push went live: build noise, a run-record line
+        b.put("early.count", len(early), kind="order", metric="count", scope="refused_before_live", **W)
+        money_fact("early.total", early, "refused_before_live")
+        b.put("early.live", day(parse_ts(live_since)), raw=live_since, kind="org", metric="date", scope="push_live_since",
+              source="context_record")
+        b.word("early.noun", plural(len(early), "order", "orders"))
+        parts = {"headline": F("headline_early"), "happened": T("happened_early"), "checked": checked}
+        outcome, layout = NOTHING, "card2"
     else:
         parts = {"headline": F("headline_nothing", ("orders.submitted", "orders.exported")),
                  "happened": T("happened_nothing"), "checked": checked}
         outcome, layout = NOTHING, "card2"
 
-    notes = _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted)
+    notes = _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted, refused, early, live_since, dup)
     b.as_of = b.card_as_of
-    return _typed_result(b, parts, layout, outcome, audience, notes, submitted, base, rows)
+    res = _typed_result(b, parts, layout, outcome, audience, notes, submitted, base, rows, received_head=not early)
+    res.record_extra = not_reached_lines(cust, erp, other, skipped, waiting, submitted, exported, refused, early,
+                                         live_since, dup)
+    res.conditions_extra = {"refused"} if (refused or early) and not live_since else set()
+    return res
+
+
+def not_reached_lines(cust, erp, other, skipped, waiting, submitted: int, exported: int, refused=(), early=(),
+                      live_since: str = "", dup=()) -> list[str]:
+    """Hardening rule 2 (review rounds 1 and 2): the run-record line and the support note account for every order that
+    hasn't reached the ERP, each class with its count and dollars, and how many of the orders reached it. The listed
+    orders are checked against submitted minus exported from the order-type read: any the waiting read doesn't list
+    (its window and filters differ) get their own count, dollars NOT CHECKED, so the line never closes on luck.
+    Written when more than one class is in play, an order is left out by type, one waits with no failure, or the two
+    reads disagree (a single class that closes is already its headline, with its count and dollars). Review round 5:
+    an order the ERP refused as a PO number it already has is its own class, saying the ERP may already hold it."""
+    went_live = day(parse_ts(live_since)) if live_since else ""
+    classes = [(cust, "waiting for a customer number", ""), (refused, "refused by your ERP on your own data", ""),
+               (early, f"refused by your ERP before the order push went live on {went_live}", ", during the build, not counted"),
+               (erp, "failed on an error from your ERP's server", ""),
+               (dup, "refused by your ERP as a PO number it already has",
+                f", so your ERP may already hold {plural(len(dup), 'it', 'them')}"),
+               ([r for r in other if r not in dup],
+                "failed on other errors, from your ERP or from SuperCat's own checks before sending", ""),
+               (skipped, "of an order type your ERP took none of in this period", ", not counted"),
+               (waiting, "waiting more than a day with no failure recorded", "")]
+    live = [(rs, what, tail) for rs, what, tail in classes if rs]
+    listed = sum(len(rs) for rs, _w, _t in live)
+    gap = (submitted - exported) - listed
+    if not live and not gap:
+        return []
+    if not gap and len(live) == 1 and not skipped and not waiting and not early:
+        return []
+    total = lambda rs: sum(float(r.get("total") or 0) for r in rs)  # noqa: E731
+    money = _money(sum(total(rs) for rs, _w, _t in live))
+    each = [f"{len(rs)} {what} ({_money(total(rs))}{tail})" for rs, what, tail in live]
+    if gap > 0:
+        n = submitted - exported
+        head = f"{n} {plural(n, 'order', 'orders')} ({money} for the {listed} listed)"
+        each.append(f"{gap} more the waiting-orders read doesn't list (dollars NOT CHECKED: the reads' windows differ)")
+    elif gap < 0:
+        head = f"{listed} {plural(listed, 'order', 'orders')} ({money})"
+        each.append(f"the waiting-orders read lists {-gap} more than the order counts show not reached (NOT CHECKED "
+                    "which: the reads' windows differ)")
+    else:
+        head = f"{listed} {plural(listed, 'order', 'orders')} ({money})"
+    return [f"Not in your ERP: {head}: {'; '.join(each)}. {exported:,} of the {submitted:,} orders that reached SuperCat "
+            "from your reps in this period reached your ERP."]
 
 
 def _tries(r: dict) -> list[str]:
@@ -281,7 +485,8 @@ def _tries(r: dict) -> list[str]:
     return [x.strip() for x in str(r.get("error_text") or "").split(" | ") if x.strip()]
 
 
-def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted) -> list:
+def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted, refused=(), early=(), live_since="",
+                dup=()) -> list:
     """The support note's lines, each a Said with its cites (named, so a dropped one is counted by name)."""
     lines: list[tuple[str, object]] = []
     erp_name = _erp_name(org)
@@ -295,7 +500,12 @@ def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted) ->
         b.put("note.cust_total", _money(sum(float(r["total"]) for r in cust)), kind="order", metric="money",
               scope="customer", **W)
         b.put("note.erp_total", _money(sum(float(r["total"]) for r in erp)), kind="order", metric="money", scope="erp", **W)
-        if rows:
+        if refused or early:  # LOCKED item 27: the refused class is counted only when it is in play (older notes unchanged)
+            b.put("note.refused", len(refused), kind="order", metric="count", scope="refused", **W)
+            b.put("note.refused_total", _money(sum(float(r["total"]) for r in refused)), kind="order", metric="money",
+                  scope="refused", **W)
+            lines.append(("note_class", F("note_class_refused", ("code.class",))))
+        elif rows:
             lines.append(("note_class", F("note_class", ("code.class",))))
         if cust:
             lines.append(("note_backfill", T("note_no_backfill")))
@@ -321,12 +531,30 @@ def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted) ->
                 items.append(b.say("{li.number} ({li.total})"))
             b.word("note.erp_list", _and_said(items))
             lines.append(("note_erp", F("note_erp")))
-        if other:
+        for key, group, fid in (("refused", refused, "nr"), ("early", early, "nb"), ("dup", dup, "nd")):
+            if not group:
+                continue
             items = []
-            for i, r in enumerate(other):
+            for i, r in enumerate(group):
+                b.put("li.number", r["number"], fid=f"{fid}{i}.number", kind="order", metric="code", scope="order",
+                      source="live_table")
+                said = r["erp_said"] or _erp_words(_latest_erp_answer(r))
+                b.put("li.error", said, fid=f"{fid}{i}.said", kind="order", metric="export_error", scope="order",
+                      source="live_table")
+                items.append(b.say("{li.number} (\"{li.error}\")"))
+            b.word(f"note.{key}_list", _and_said(items))
+            if key == "early":
+                b.put("note.live_since", day(parse_ts(live_since)), raw=live_since, kind="org", metric="date",
+                      scope="push_live_since", source="context_record")
+            lines.append((f"note_{key}", F(f"note_{key}")))
+        rest = [r for r in other if r not in dup]
+        if rest:
+            items = []
+            for i, r in enumerate(rest):
                 b.put("li.number", r["number"], fid=f"no{i}.number", kind="order", metric="code", scope="order",
                       source="live_table")
-                b.put("li.error", (r.get("error_text") or "")[:60], fid=f"no{i}.error", kind="order",
+                # review round 4: each order's full reason, folded to one line (the 60-character cut lost it)
+                b.put("li.error", " ".join((r.get("error_text") or "").split()), fid=f"no{i}.error", kind="order",
                       metric="export_error", scope="order", source="live_table")
                 items.append(b.say("{li.number} ({li.error})"))
             b.word("note.other_list", _and_said(items))
@@ -421,14 +649,16 @@ def _and_said(items: list):
     return join([join(items[:-1], ", "), " and ", items[-1]])
 
 
-def _typed_result(b, parts: dict, layout: str, outcome: str, audience: str, notes: list, submitted: int, base, rows):
+def _typed_result(b, parts: dict, layout: str, outcome: str, audience: str, notes: list, submitted: int, base, rows,
+                  received_head: bool = True):
     """The claim check over the card and the note (enforced: BC-DO-01 lists quantifier_covers_set); a dropped part is
-    left out of what is shown and counted; a dropped required part fails the card (CardFailed)."""
+    left out of what is shown and counted. A dropped required part no longer fails the run (hardening rule 2): the card
+    isn't shown, the finding is written for support with its counts, and common.finish names the dropped sentence."""
     req = checks.required_parts(checks.load(checks.CHECKS / "BC-DO-01" / "check.yml"), audience)
     order = ["headline", "happened", "found", "ask", "self_serve", "we_do", "tail", "checked"]
     # the clean headline speaks for every order that reached SuperCat (scope received: LOCKED item 17); a finding's
-    # headline counts its own orders
-    about = {"kind": "order", "scope": "received"} if outcome == NOTHING else {"kind": "order"}
+    # headline counts its own orders; so does a clean run's headline about refusals before go-live (LOCKED item 26)
+    about = {"kind": "order", "scope": "received"} if outcome == NOTHING and received_head else {"kind": "order"}
     cparts = []
     for name in order:
         if name not in parts:
@@ -439,11 +669,16 @@ def _typed_result(b, parts: dict, layout: str, outcome: str, audience: str, note
                                        name in req))
     card = claim_check.Card(CONTRACT, "client" if audience == "client" else "internal", b.as_of, cparts)
     out = claim_check.check(card, b.reg)
-    if out.failed:
-        raise CardFailed(f"{CONTRACT}: required part dropped: {out.dropped}")
     gone = {d["part"] for d in out.dropped}
     keep = {k: v for k, v in parts.items() if k not in gone}
-    if layout == "card3":
+    if out.failed:  # hardening rule 2: a failed sentence drops only itself; the finding goes to support, never lost
+        audience = "support"
+        head = keep.get("headline") or template(CONTRACT, "head_kept")
+        happened = [keep["happened"]] if keep.get("happened") else [template(CONTRACT, "happened_kept")]
+        answer = card2("alert" if outcome == ALERT else "nothing", head, happened=happened, found=keep.get("found"),
+                       tail=keep.get("tail"), checked=keep.get("checked") or f"{submitted:,} of {submitted:,} orders.")
+        card = out.kept_card(card)
+    elif layout == "card3":
         answer = card3("alert", keep["headline"], keep["happened"], keep["ask"], found_title=keep["found_title"],
                        found=keep.get("found"), self_serve=keep.get("self_serve"), we_do=keep.get("we_do"),
                        tail=keep.get("tail"), checked=keep["checked"])
@@ -478,7 +713,7 @@ def conditions(fx: dict) -> set:
 
 def evaluate(fx: dict) -> Result:
     res = evaluate_rows(fx) if "stuck" in fx else _evaluate_v02(fx)
-    res.conditions = conditions(fx)
+    res.conditions = conditions(fx) | getattr(res, "conditions_extra", set())
     return res
 
 
