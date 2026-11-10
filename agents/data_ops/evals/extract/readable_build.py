@@ -113,10 +113,10 @@ def outcome(o):
 
 def log_fields(log, cls, before: dict, after: dict, fields=("outcome", "answer", "audience", "internal_note",
                                                             "run_record_line")):
-    tb, ta = before["turns"][0], after["turns"][0]
+    old_turn, new_turn = before["turns"][0], after["turns"][0]
     for f in fields:
-        if tb.get(f, "") != ta.get(f, ""):
-            log.append((after["id"], cls, f, tb.get(f, ""), ta.get(f, "")))
+        if old_turn.get(f, "") != new_turn.get(f, ""):
+            log.append((after["id"], cls, f, old_turn.get(f, ""), new_turn.get(f, "")))
     if before["assertions"] != after["assertions"]:
         log.append((after["id"], cls, "assertions", json.dumps(before["assertions"], ensure_ascii=False),
                     json.dumps(after["assertions"], ensure_ascii=False)))
