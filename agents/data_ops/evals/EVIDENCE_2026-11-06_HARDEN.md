@@ -40,8 +40,20 @@ Branch / merge: do/harden, not merged
    - Review items: RV1 sorts tied file types by count, then name; read_guard.ORG_ID_LOOKUP_SQL writes down the one
      approved lookup shape (shortname, LIMIT 2), still refused by the guard; a correction file sits beside the private
      receipt.
+   - LOCKED 27 (2026-11-10): A1 v0.5. An order the client's ERP refused on the client's own data (the ERP's own
+     answer on the order's latest try: an HTTP 4xx passed on with the ERP's body, naming a record it doesn't have;
+     L2's "No records found for the specified ShipTo = 1.") is a client card design that only Kylor reads (headline,
+     one line in the ERP's words, one question, no offer to change an org) plus a support note line; the run-record
+     line counts it as its own class. SuperCat's own check before sending ("Warehouse custom field is required", the
+     exporter's validate_order, Verified at supercat_server 438ddbbd3) and a 4xx naming no missing record stay
+     support-only. A refusal before the push's go-live (org push_live_since, from the context record) is a
+     run-record line, no card (item 26); with no go-live date the line and note say it is NOT CHECKED (a new
+     declared line, when: refused).
+   - LOCKED 28 (2026-11-10): F44's failed-order case, F48 and MS-S4b carry the "Not in your ERP" line in their saved
+     run-record line and note; F48's card drops "Everything else is fine". Golden set v0.33
+     (evals/extract/locked28_build.py; logged in evals/REGROUND_CHANGES.md; history copy v0.32).
    - Tests: rules/test_harden.py (code version, clean and changed tree; lookup shape; tie order under six hash seeds),
-     three claim cases, 28 golden cases HD-* (evals/extract/harden_build.py; fixtures frozen by
+     three claim cases, 34 golden cases HD-* (5 of them HD-I27, item 27) (evals/extract/harden_build.py; fixtures frozen by
      live_run_freeze.freeze_fx, which now scrubs rep and customer names, custom export types, customer numbers and
      ERP document ids).
 
@@ -50,13 +62,14 @@ Branch / merge: do/harden, not merged
      6 no rule); golden set 219/219 plain and --strict; claim check 138 outputs, 879 parts, 0 dropped, 0 cards
      failed; 57 claim cases; charter lint 0 hits; read guard PASS (21 reads); foundation, live run, outputs, path gate
      PASS.
-   - Suites after: rule output 86/86 (same 7 soft, same baseline); golden set 248/248 plain and --strict; claim check
-     167 outputs, 1,640 parts, 0 dropped, 0 cards failed; 66 claim cases; charter lint 0 hits; read guard PASS;
+   - Suites after (with LOCKED 27 and 28, 2026-11-10): rule output 90/90 (same 7 soft, same baseline); golden set
+     253/253 plain and --strict; claim check 177 outputs, 1,726 parts, 0 dropped, 0 cards failed; 66 claim cases; charter lint 0 hits; read guard PASS;
      foundation (66 claim cases), live run, harden (6 tests, among them every run-record line whole and the
      record line's own open-quote guard), outputs, path
      gate PASS. The name scan also flags real customer numbers from the saved order and import-log reads (rounds 3 and 4).
    - Lines that turned ok and went back to gate: none (the 27 soft misses are unchanged).
-   - Wrong answers that still trip: all 134 earlier ones, plus the 11 new ones (each is what the code before the
+   - Wrong answers that still trip: all 134 earlier ones, plus the 12 new ones (HD-I27-ship-to-support-only is what
+     the branch wrote before item 27, at 90890a8; it trips on the client reader, the card's text and the 400 text) (each is what the code before the
      hardening wrote on the same fixture). Checked by hand: HD-M3-orders-else-fine trips only on "Everything else is
      fine"; HD-M8-pictures-judged (the old check said "There are no active products here" on the cut read) trips on
      the missing "came back full" and on that sentence.
@@ -87,13 +100,16 @@ Branch / merge: do/harden, not merged
      on real output: 867 typed claims across the four live runs (round 3's count). The proper fix is to mark the log's
      words where each note is built (a typed log-text part), instead of guessing from quote marks; it touches every
      check that quotes a log, so it waits for its own item.
-   - Three existing cases' rule output gains the "Not in your ERP" line on its run-record line and note (F44
-     failure, F48 mixed, MS-S4b); every assertion still passes; their hand answers are left as they are (outside
-     LOCKED item 9's classes).
-   - One existing hand answer is now behind the rule: BC-DO-01-L5-mixed (F48) still says "Everything else is fine"
-     while one order waits with no failure; the rule's output drops those four words and keeps "174 of the 176".
-     Every assertion still passes. Rewording the hand answer is outside LOCKED item 9's classes, so it waits on
-     Kylor's yes.
+   - Done under LOCKED 28 (Kylor's yes, 2026-11-10): the three cases' hand answers now carry the "Not in your ERP"
+     line, and F48's drops "Everything else is fine"; one assertion pins each edit. F44's and MS-S4b's notes still
+     differ from the rule's in one older line (order 484-102126-27's tries: the hand answer paraphrases, the rule
+     quotes the log), outside item 28, left as it is.
+   - LOCKED 27's match is narrow on purpose: only an ERP answer that names a record it doesn't have. L2's other ERP
+     400s (PO# already exists, credit hold, promo code) stay support-only: "PO# already exists" can follow an order
+     the ERP already holds, so it may not be a problem. Whether they deserve the card is Kylor's call. The ShipTo the
+     ERP refused is the order's own ship_to_code (Verified, the X1 exporter at 438ddbbd3). L2's push took orders from
+     May, so its August 7 refusal is after go-live in fact, but no go-live date is recorded yet, so the line says
+     NOT CHECKED. The two go-live cases use a made-up date (derived fixtures, said so).
    - BC-DO-08-normal and MS-S2c-drift (clean runs whose collections have no stock) keep their collection rows: an
      existing assertion pins one ('C02: 0 of 230'), and a collection with no stock is worth a line.
    - Mistake 7 names a feed only until the client context record gives each feed's rhythm (step 3); it says nothing
@@ -101,8 +117,8 @@ Branch / merge: do/harden, not merged
    - Rule 2 on L2 showed the live run's NOT CHECKED order check hid 10 orders not in the ERP ($113,205.23): 9 on
      errors from the ERP or SuperCat's own checks ($96,264.23; 5 different messages, the PO# 400 on 5 of them) and 1 Quote left out by type
      ($16,941.00); 107 of the
-     117 reached. None is a missing customer number (the $31,219.00 order's ERP message is a ship-to complaint), so
-     L2's order finding is support-only: no card. L1: 24 not in the ERP: 23 listed ($119,795.69; 1 for a customer
+     117 reached. None is a missing customer number (the $31,219.00 order's ERP message is a ship-to complaint).
+     Since LOCKED 27 that ship-to refusal is L2's client card design; the other 8 ($65,045.23) stay in the note. L1: 24 not in the ERP: 23 listed ($119,795.69; 1 for a customer
      number, $8,800.00, a card design; 22 waiting with no failure recorded, $110,995.69) and 1 the waiting read
      doesn't list, dollars NOT CHECKED; 881 of the 905 reached.
    - MS-B1 and L3's "10 of the 32 orders failed" line are untouched (step 3, class J).
