@@ -89,7 +89,7 @@ Not blocking:
    - **Saved reads** (orders and waiting, all four clients): 28 distinct messages. Before, 2 matched: "Customer number
      is required" (L1, L3) and L2's ship-to 400. After, 1 matches: "Customer number is required". "Warehouse custom
      field is required" and "NetSuite country is required" were other errors before and still are.
-   - **The exporter's own wording** (`supercat_server` HEAD, `git grep` only): `abaline.rb:133` 'customer_num is
+   - **The exporter's own wording** (`supercat_server` HEAD, `git grep` only): `<another client's exporter>.rb:133` 'customer_num is
      required' and `bluelink.rb:27` "Customer number is blank. … iPad-created customer." Both still match.
    - **Golden fixtures and cases:** of 22,839 strings, the only message fed to the rule that changed class is HD-L2's
      scrubbed ship-to. The other strings that changed are prose. One of them is DO-02's description, "ERP says the

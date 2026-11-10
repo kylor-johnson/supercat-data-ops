@@ -50,7 +50,7 @@ wrong answer's empty note is now scored, and an untracked `.py` marks the tree a
 2. **"8 failed on other errors from your ERP" includes one order the ERP never answered** (check 3). Order
    151856-101926-56 ($495.00, October 19) has one message only: "Warehouse custom field is required". That message
    is SuperCat's own exporter check, not the ERP's reply
-   (`supercat_server` HEAD `app/services/coaster/order_exporter.rb:67`, `errors << 'Warehouse custom field is
+   (`supercat_server` HEAD `app/services/<L2 exporter>/order_exporter.rb:67`, `errors << 'Warehouse custom field is
    required' if warehouse.blank?`, read with `git grep` only). The other seven each have an ERP "400 Bad Request"
    among their messages. **Fix:** word the class so it's true of all eight (for example "8 failed on other errors,
    from your ERP or from SuperCat's own checks before sending"), or split it. Update HD-R2 and HD-M2's asserted text
