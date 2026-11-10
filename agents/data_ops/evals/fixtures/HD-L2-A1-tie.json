@@ -109,17 +109,6 @@
    "has_customer_number": false
   },
   {
-   "number": "100001-080726-2",
-   "type": "Confirmed",
-   "total": 31219.0,
-   "created": "2026-08-07",
-   "num_failures": 1,
-   "error_text": "400 Bad Request\n{\"Message\":\"Customer number: C0002. No records found for the specified ShipTo = 1.\"}",
-   "customer": "Customer Harbor",
-   "rep_name": "Rep Fern",
-   "has_customer_number": false
-  },
-  {
    "number": "100001-101926-56",
    "type": "Confirmed",
    "total": 495.0,
@@ -189,5 +178,5 @@
    "has_customer_number": false
   }
  ],
- "frozen": "live run 2026-11-06, client L2, check BC-DO-01-L5; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; custom export type replaced by an X-code; derived from HD-L2-A1.json: the two orders whose only message is the PO# 400 removed, so two messages tie at the top (derived; the opposite for the tie wording, review round 4)"
+ "frozen": "live run 2026-11-06, client L2, check BC-DO-01-L5; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; custom export type replaced by an X-code; derived from HD-L2-A1.json: the two orders whose only message is the PO# 400 removed, so two messages tie at the top (derived; the opposite for the tie wording, review round 4); the ship-to refusal removed too (LOCKED item 27)"
 }
