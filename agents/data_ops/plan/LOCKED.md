@@ -267,3 +267,10 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     and we fix it" is wording only and item 15 holds for anything beyond wording (2.0 stays behind Kylor's decision on
     writes). Changing a saved card or note into this shape is **edit class N**, logged before and after. His page:
     private `reports/wireframe_today_2026-11-10.html`.
+41. **Confirm-once: Kylor's three Stop 1 answers** (2026-11-10, on the builder's Stop 1 questions,
+    `plan/stops/readable-findings_stop1.md` section 7). (a) A confirmed pattern speaks up when what loaded falls 10%
+    or more below the count at confirmation, on any one load. (b) A confirmation may list specific customer codes,
+    never the reason as a whole, and any new code asks again; the card says that only the codes in the lines the log
+    shows can be seen. That one sentence is allowed on a confirm-once card as a plain fact, as a named exception to
+    item 8's rule against can't-see wording on a card. (c) Yes to the four declared count reads (inventory for L4, L6
+    and L1; sales data for L6), through the read guard, one org each, saved privately with receipts.
