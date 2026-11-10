@@ -45,11 +45,22 @@ is pasted below. Kylor Johnson is the only stakeholder; he reads your verdict.
    not merged by the author.
 9. **Reads.** Count live reads against what Kylor approved; SELECT only, one org each, through the read guard.
 
+## Sort every finding three ways (`plan/LOCKED.md` item 29)
+
+- **Fix now** (blocks the stamp): a wrong number, date, name or cause on an output; a charter or LOCKED breach; a
+  failing suite or gate; a real name in the repo; an expectation edit outside item 9's classes without Kylor's yes.
+  Nothing else.
+- **Fix in the next step** (doesn't block): named for the next task note.
+- **Defer** (doesn't block): a known limit. Add it to `plan/KNOWN_LIMITS.md` with its evidence in your review commit.
+
+Wording that isn't wrong is never "fix now". The verdict is STAMP when "fix now" is empty.
+
 ## Reply in this shape (short)
 
 - **Verdict:** STAMP, or FIX FIRST.
 - **What's right** (two lines at most).
-- **Fix first:** numbered; each concrete, with its evidence (file:line or the read), and who fixes it.
+- **Fix now:** numbered; each concrete, with its evidence (file:line or the read), and who fixes it.
+- **Fix in the next step** and **Defer:** one line each, with evidence.
 - **Path:** step N. Moved: … Not touched: …
 
 Write your reply, with the suite numbers you saw, to `agents/data_ops/plan/reviews/<branch>_round<N>.md` and commit it
