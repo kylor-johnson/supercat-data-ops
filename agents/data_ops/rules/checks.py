@@ -29,7 +29,8 @@ STATES = ("built", "not_built")
 # The check folder for each rule key (run_rules.RULES) or pair id: whose not_checked lines a run writes.
 CHECK_OF_KEY = {"DO-01": "BC-DO-01", "BC-DO-01-L5": "BC-DO-01", "BC-DO-01-L4": "BC-DO-01", "DO-06": "BC-DO-02",
                 "RV1": "BC-DO-03", "BC-DO-12": "BC-DO-12", "BC-DO-05": "BC-DO-05", "BC-DO-06": "BC-DO-06",
-                "BC-DO-07": "BC-DO-07", "BC-DO-08": "BC-DO-08", "BC-DO-09": "BC-DO-09", "BC-DO-11": "BC-DO-11"}
+                "BC-DO-07": "BC-DO-07", "BC-DO-08": "BC-DO-08", "BC-DO-09": "BC-DO-09", "BC-DO-11": "BC-DO-11",
+                "EL1": "BC-DO-13"}
 SAYS_NOT_CHECKED = re.compile(r"NOT CHECKED|\bcan't see\b")
 
 

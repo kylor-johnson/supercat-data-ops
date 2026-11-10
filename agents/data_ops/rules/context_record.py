@@ -5,7 +5,8 @@ context/SOURCES.json, which names every source id and its kind. Each file is a l
 
     {"id", "section", "field", "value", "label", "source": [ids], "note"?}
 
-- section: order_push | order_rule | feed | intent | error_email | known_pattern | open_ticket
+- section: order_push | order_rule | feed | intent | error_email | known_pattern | open_ticket | data_in |
+  data_out
 - label: Verified | Inferred | Unknown. A Verified line needs at least one source whose kind can back it (kylor, read,
   code, doc, transcript, ticket); a summary or the board backs Inferred only. An Unknown line has no value.
 - order_push live_since: "YYYY-MM-DD" (a date a check may use) or "before YYYY-MM-DD" (Inferred: every order in the
@@ -32,7 +33,14 @@ from pathlib import Path
 DATA_OPS = Path(__file__).resolve().parent.parent
 CONTEXT = DATA_OPS / "context"
 LABELS = ("Verified", "Inferred", "Unknown")
-SECTIONS = ("order_push", "order_rule", "feed", "intent", "error_email", "known_pattern", "open_ticket")
+SECTIONS = ("order_push", "order_rule", "feed", "intent", "error_email", "known_pattern", "open_ticket", "data_in",
+            "data_out")
+# The client data map (main track step 4, LOCKED 37 and 38): every file type in, with who moves it, when and what a
+# load of it does; everything out. A data_in line's field is the import log's label (or a named input outside the log,
+# such as an org setting file); its value names source, mover, schedule and effect (rules/every_load.py EFFECT_WORDS).
+DATA_IN_KEYS = ("source", "mover", "schedule", "effect")
+EFFECTS = ("replace", "delta", "delta_if_clean", "replace_unless_delta", "delta_numbers", "add", "update_only",
+           "joined", "rides_products", "not_a_feed")
 VERIFIES = ("kylor", "read", "code", "doc", "transcript", "ticket")
 KINDS = VERIFIES + ("summary", "board")
 RHYTHMS = ("nightly", "daily", "hourly", "every_2_hours", "every_15_minutes", "by_hand", "irregular", "none")
@@ -109,6 +117,17 @@ def _check_value(where: str, ln: dict) -> None:
             raise RecordError(f"{where}: a feed's rhythm is one of {RHYTHMS}")
         if val.get("watch_from") is not None and not DATE.match(str(val["watch_from"])):
             raise RecordError(f"{where}: watch_from is YYYY-MM-DD")
+    if sec == "data_in":
+        if not isinstance(val, dict):
+            raise RecordError(f"{where}: a data_in line's value is an object")
+        missing = [k for k in DATA_IN_KEYS if not val.get(k)]
+        if missing:
+            raise RecordError(f"{where}: a data_in line without {', '.join(missing)} is refused")
+        if val["effect"] not in EFFECTS:
+            raise RecordError(f"{where}: effect must be one of {EFFECTS}")
+    if sec == "data_out":
+        if not isinstance(val, dict) or not val.get("what") or not val.get("how"):
+            raise RecordError(f"{where}: a data_out line names what goes out and how")
     if sec == "intent":
         if not isinstance(val, list):
             raise RecordError(f"{where}: intent is a list of marks")
@@ -186,6 +205,19 @@ def feed_context(rec: dict) -> dict:
     return {"code": rec["org"], "feeds": feeds}
 
 
+def data_map_context(rec: dict) -> dict:
+    """What the every-load check reads: per import-log label, who moves the file and what a load of it does, with the
+    line it came from. An Unknown line gives nothing; an Inferred line is cited as Inferred."""
+    out = {}
+    for ln in rec["lines"]:
+        if ln["section"] != "data_in" or ln["label"] == "Unknown" or not isinstance(ln.get("value"), dict):
+            continue
+        v = ln["value"]
+        out[ln["field"]] = {"mover": v["mover"], "effect": v["effect"], "schedule": v["schedule"],
+                            "line": f"{ln['id']}, {ln['label']}"}
+    return {"code": rec["org"], "data_in": out}
+
+
 def intended(rec: dict) -> list:
     out = []
     for ln in rec["lines"]:
@@ -212,6 +244,8 @@ def apply_record(fx: dict, key: str, rec: dict) -> dict:
             fx.setdefault("org", {})["push_live_since"] = ctx["live_since"]
     elif key == "BC-DO-09":
         fx["context"] = feed_context(rec)
+    elif key == "EL1":
+        fx["context"] = data_map_context(rec)
     else:
         fx["context"] = {"code": rec["org"], "intended": intended(rec)}
     return fx

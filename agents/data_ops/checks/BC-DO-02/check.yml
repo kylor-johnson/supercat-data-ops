@@ -2,7 +2,7 @@
 check: BC-DO-02
 title: A file was rejected whole
 rules:
-- A2 v0.2 (rules/a2_rejected_no_recovery.py)
+- A2 v0.3 (rules/a2_rejected_no_recovery.py): v0.3 names a file whose only field was null as a finding even when a good file followed (LOCKED 35)
 audience: client (sentence; not yet on card3)
 typed: false
 fact_ids: []
@@ -22,6 +22,9 @@ owns_cases:
 - DO-06-false
 - DO-06-cause
 - DO-06-no-count
+- MS-S1b-not-null
+- MS-S1b-not-null-flagged
+- MS-S1b-null-as-clean
 server_commit: 3b499ac27 (IMPORT_BEHAVIOR.md: what refuses a whole file)
 needs:
 - need: schedule_and_service_identity

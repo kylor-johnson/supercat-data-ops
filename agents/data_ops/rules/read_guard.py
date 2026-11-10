@@ -58,6 +58,9 @@ TABLES: dict[str, str | None] = {
     "login_events": "organization_id",
     "org_users": "organization_id",
     "shared_order_drafts": "organization_id",
+    "org_setting_values": "organization_id",  # step 4 (LOCKED 37): integration settings, by key whitelist only
+    "org_setting_definitions": "organization_id",
+    "inbound_emails": "organization_id",  # step 4: counts by status and dates only; never bodies or senders
     "audit_log_entries": None,
     "users": None,
 }

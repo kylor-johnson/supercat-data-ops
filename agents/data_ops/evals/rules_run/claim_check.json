@@ -2102,6 +2102,25 @@
   ]
  },
  {
+  "case": "MS-S1b-refused-then-clean",
+  "check": "MS-S1b",
+  "output": "note",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
   "case": "MS-S1c-skipped-line",
   "check": "MS-S1c",
   "output": "card",
@@ -3879,6 +3898,775 @@
   ],
   "quantifiers_not_checked": [
    "Orders that never reached SuperCat: clean. What we checked: 2 of 2."
+  ]
+ },
+ {
+  "case": "MS-S1b-not-null",
+  "check": "MS-S1b-not-null",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-customers-refused",
+  "check": "LOAD-customers",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-products-refused",
+  "check": "LOAD-products",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-inventory-refused",
+  "check": "LOAD-inventory",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-product-stories-refused",
+  "check": "LOAD-product-stories",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-product-supplements-refused",
+  "check": "LOAD-product-supplements",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-options-refused",
+  "check": "LOAD-options",
+  "output": "card",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Every load, every file type: 2 Options loads from November 9, 2026 at 06:00 UTC to November 10, 2026 at 06:00 UTC came without an option groups file in the same run: loading options empties every option group's option list until an option groups file loads."
+  ]
+ },
+ {
+  "case": "LOAD-options-refused",
+  "check": "LOAD-options",
+  "output": "note",
+  "typed": false,
+  "parts": 7,
+  "kept": 7,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "2 Options loads from November 9, 2026 at 06:00 UTC to November 10, 2026 at 06:00 UTC came without an option groups file in the same run: loading options empties every option group's option list until an option groups file loads."
+  ]
+ },
+ {
+  "case": "LOAD-option-groups-refused",
+  "check": "LOAD-option-groups",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-kit-items-refused",
+  "check": "LOAD-kit-items",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-matrix-options-refused",
+  "check": "LOAD-matrix-options",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-riser-prices-refused",
+  "check": "LOAD-riser-prices",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-taxonomies-refused",
+  "check": "LOAD-taxonomies",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-contract-prices-refused",
+  "check": "LOAD-contract-prices",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-sales-data-refused",
+  "check": "LOAD-sales-data",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-customer-payment-information-refused",
+  "check": "LOAD-customer-payment-information",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-portal-orders-refused",
+  "check": "LOAD-portal-orders",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-portal-invoices-refused",
+  "check": "LOAD-portal-invoices",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-portal-invoice-tracking-data-refused",
+  "check": "LOAD-portal-invoice-tracking-data",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-territories-refused",
+  "check": "LOAD-territories",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-sales-quotas-refused",
+  "check": "LOAD-sales-quotas",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-header-only-gi",
+  "check": "LOAD-header-only",
+  "output": "card",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-header-only-refused",
+  "check": "LOAD-header-only-ari",
+  "output": "card",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-sales-dropped",
+  "check": "LOAD-sales",
+  "output": "card",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Every load, every file type: 1 Sales Data load November 10, 2026 at 08:16 UTC each refused more than 50 rows (the latest at least 32,590); the log names 50 and drops the rest with no line."
+  ]
+ },
+ {
+  "case": "LOAD-sales-dropped",
+  "check": "LOAD-sales",
+  "output": "note",
+  "typed": false,
+  "parts": 11,
+  "kept": 11,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "1 Sales Data load November 10, 2026 at 08:16 UTC each refused more than 50 rows (the latest at least 32,590); the log names 50 and drops the rest with no line.",
+   "Nov 10 00:45 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: the client (L6-M6, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 10 08:16 Sales Data: landed, some lines refused; at least 32,590 rows refused, the log names 50; replaced the whole set; 50 refused lines, 1 warnings; map: the client's system, the same daily bundle (L6-M5, Verified); own check: rows dropped with no line (EL1)."
+  ]
+ },
+ {
+  "case": "LOAD-sales-few",
+  "check": "LOAD-sales-few",
+  "output": "card",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-options-apart",
+  "check": "LOAD-options",
+  "output": "card",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Every load, every file type: 1 Options load November 10, 2026 at 14:00 UTC came without an option groups file in the same run: loading options empties every option group's option list until an option groups file loads."
+  ]
+ },
+ {
+  "case": "LOAD-options-apart",
+  "check": "LOAD-options",
+  "output": "note",
+  "typed": false,
+  "parts": 7,
+  "kept": 7,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "1 Options load November 10, 2026 at 14:00 UTC came without an option groups file in the same run: loading options empties every option group's option list until an option groups file loads."
+  ]
+ },
+ {
+  "case": "LOAD-options-together",
+  "check": "LOAD-options-together",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-null-empty",
+  "check": "LOAD-null",
+  "output": "card",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Every load, every file type: 5 Products files were refused whole from November 7, 2026 at 05:37 UTC to November 8, 2026 at 00:40 UTC: each one's only field was 'null', so nothing in it loaded; 2 Customers files were refused whole from November 7, 2026 at 20:32 UTC to November 8, 2026 at 04:32 UTC: the file cleaner reached the end of the file at once (an empty file), so nothing in it loaded."
+  ]
+ },
+ {
+  "case": "LOAD-null-empty",
+  "check": "LOAD-null",
+  "output": "note",
+  "typed": false,
+  "parts": 166,
+  "kept": 166,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "5 Products files were refused whole from November 7, 2026 at 05:37 UTC to November 8, 2026 at 00:40 UTC: each one's only field was 'null', so nothing in it loaded.",
+   "Nov 7 00:41 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 00:57 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 01:12 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 01:24 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 01:44 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 01:58 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 02:12 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 02:23 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 02:40 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 02:53 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 03:08 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 03:23 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 03:39 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 03:53 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 04:08 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 04:23 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 04:38 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 04:54 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 05:09 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 05:23 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 05:55 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 06:09 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 06:24 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 06:39 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 06:54 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 07:09 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 07:23 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 07:39 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 07:52 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 08:08 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 08:23 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 08:38 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 08:53 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 09:08 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 09:23 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 09:39 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 09:54 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 10:07 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 10:24 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 10:38 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 10:53 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 11:10 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 11:24 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 11:39 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 11:55 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 12:13 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 12:27 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 12:39 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 12:54 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 13:09 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 13:26 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 13:40 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 13:55 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 14:08 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 14:24 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 14:37 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 14:54 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 15:08 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 15:24 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 15:39 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 15:53 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 16:11 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 16:24 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 16:40 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 16:55 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 17:25 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 17:41 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 17:55 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 18:09 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 18:26 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 18:39 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 18:58 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 19:14 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 19:25 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 19:53 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 20:12 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 20:24 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 20:38 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 20:53 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 21:11 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 21:25 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 21:38 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 21:54 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 22:10 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 22:24 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 22:39 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 22:55 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 23:09 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 23:24 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 23:39 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 7 23:53 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 00:24 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 00:54 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 01:10 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 01:23 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 01:39 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 01:59 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 02:12 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 02:26 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 02:38 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 02:55 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 03:11 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 03:25 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 03:39 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 03:53 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 04:10 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 04:25 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 04:38 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 04:54 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 05:08 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 05:24 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 05:37 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
+   "Nov 8 05:52 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet."
+  ]
+ },
+ {
+  "case": "LOAD-refused-not-null",
+  "check": "LOAD-refused-not-null",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "LOAD-every-load-clean",
+  "check": "LOAD-every-load",
+  "output": "card",
+  "typed": false,
+  "parts": 10,
+  "kept": 10,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Nov 5 21:29 Products: landed with warnings; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 9 warnings; map: SuperCat builds and loads the file by hand (L4-M2, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet."
   ]
  }
 ]

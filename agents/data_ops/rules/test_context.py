@@ -30,6 +30,11 @@ GOOD = {"org": "L9", "lines": [
     {"id": "L9-I1", "section": "intent", "field": "marked_intended", "label": "Verified", "source": ["S-KYLOR"],
      "value": [{"what": "two discontinued items removed", "who": "the client's admin", "who_role": "client_admin",
                 "when": "2026-09-21", "source": "S-KYLOR"}]},
+    {"id": "L9-M1", "section": "data_in", "field": "Inventory", "label": "Verified", "source": ["S-READ"],
+     "value": {"source": "the client's ERP", "mover": "a SuperCat pull job", "schedule": "daily 07:00 UTC",
+               "effect": "replace"}},
+    {"id": "L9-T1", "section": "data_out", "field": "orders", "label": "Verified", "source": ["S-READ"],
+     "value": {"what": "each order", "how": "pushed on submit"}},
 ]}
 SOURCES = {"sources": {"S-READ": {"kind": "read", "what": "a saved read"}, "S-KYLOR": {"kind": "kylor", "what": "Kylor"},
                        "S-BOARD": {"kind": "board", "what": "the board"}}}
@@ -79,6 +84,22 @@ def main() -> int:
     _refused(lambda r: r["lines"][3]["value"][0].pop("source"), "an intent mark with no source", fails)
     _refused(lambda r: r.__setitem__("org", "Acme"), "a record named by anything but a live code", fails)
     _refused(lambda r: r["lines"].append(dict(lines[0])), "a repeated line id", fails)
+    # the client data map (step 4): a data_in line names source, mover, schedule and a known effect; data_out names
+    # what goes out and how
+    _refused(lambda r: r["lines"][4]["value"].pop("mover"), "a data_in line with no mover", fails)
+    _refused(lambda r: r["lines"][4]["value"].__setitem__("effect", "overwrites"), "a data_in effect not in the list",
+             fails)
+    _refused(lambda r: r["lines"][4].__setitem__("value", "nightly"), "a data_in value that isn't an object", fails)
+    _refused(lambda r: r["lines"][5]["value"].pop("how"), "a data_out line with no how", fails)
+    dm = cr.data_map_context(cr.load("L9", d))
+    if dm["data_in"].get("Inventory", {}).get("line") != "L9-M1, Verified" or \
+            dm["data_in"]["Inventory"]["effect"] != "replace":
+        fails.append(f"data_map_context() for the every-load check: {dm}")
+    if cr.apply(fx := {"ledger": []}, "EL1", "L9", d).get("context", {}).get("data_in") is None:
+        fails.append("apply() for EL1 gave no data map")
+    for code, rec in real.items():
+        if not [x for x in rec["lines"] if x["section"] == "data_in"]:
+            fails.append(f"{code} has no data map (step 4: every rerun client is mapped)")
     # apply(): no record leaves the fixture unchanged; a record adds the go-live with its line
     fx = {"org": {"push": True}, "stuck": []}
     if cr.apply(fx, "BC-DO-01-L5", "L0", d) != fx:
@@ -105,8 +126,8 @@ def main() -> int:
     shutil.rmtree(d)
     for f in fails:
         print("CONTEXT RECORD TEST FAIL:", f)
-    print(f"CONTEXT RECORD TEST: {'PASS' if not fails else 'FAIL'} (6 records loaded; 12 refusals; apply and the feed "
-          f"check; {len(fails)} failures)")
+    print(f"CONTEXT RECORD TEST: {'PASS' if not fails else 'FAIL'} (6 records loaded; 16 refusals; apply, the feed "
+          f"check and the data map; {len(fails)} failures)")
     return 1 if fails else 0
 
 

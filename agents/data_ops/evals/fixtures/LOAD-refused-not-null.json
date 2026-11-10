@@ -1,0 +1,53 @@
+{
+ "header": {
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "main track step 4 (plan/tasks/EVERY_LOAD.md); built by evals/extract/every_load_build.py",
+  "case": "LOAD-refused-not-null",
+  "constructed": true,
+  "org": "F0",
+  "what": "a products file refused whole for a missing column (its header was real), then a good one"
+ },
+ "ledger": [
+  {
+   "event_id": "E1",
+   "loaded_at": "2026-11-10T08:07:00",
+   "feed": "Products",
+   "fatal": 1,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 142,
+   "block_text": "Products\n  - - - :warning\n      - 'Line 1: Field name basitemcode is unknown.'\n    - - :fatal\n      - 'Line 1: BaseItemCode field is missing'\n",
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Field name basitemcode is unknown.",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "fatal",
+     "pattern": "BaseItemCode field is missing",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ],
+   "reader_skipped": 0,
+   "block_no": 2
+  },
+  {
+   "event_id": "E2",
+   "loaded_at": "2026-11-10T08:22:00",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "issues": [],
+   "reader_skipped": 0,
+   "block_no": 2
+  }
+ ]
+}

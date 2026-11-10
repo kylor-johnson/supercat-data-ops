@@ -52,6 +52,12 @@ READS: dict[str, object] = {
     "bc_do_11_customers_refused.LIVE_SQL_LATEST": LEDGER,
     "bc_do_11_customers_refused.LIVE_SQL_COUNT": (None, {}),
     "rv1_accepted_with_issues.LIVE_SQL": LEDGER,
+    "every_load.LIVE_SQL": LEDGER,
+    # step 4, the client data map (LOCKED 37)
+    "data_map_reads.SETTINGS_SQL": (None, {}),
+    "data_map_reads.CENSUS_SQL": (("import_events", "created_at"), {"from": FROM, "to": TO}),
+    "data_map_reads.INT_SETTINGS_SQL": (None, {"keys": ["key_a", "key_b"]}),
+    "data_map_reads.INBOUND_SQL": (("inbound_emails", "created_at"), {"from": FROM}),
 }
 # load_ledger.sql(ORG, FROM, TO) as it was before the guard (main 664e70c); the guard must not change a byte.
 LEDGER_SHA = {False: "e9d8c3c6f278b7d82ebcf47167826d743b1bb6239bd6b741ac2fa96c4b6e96ff",
@@ -116,6 +122,20 @@ REFUSE: list[tuple[str, int, str, dict, tuple | None]] = [
     ("an unfilled :from", 7, f"SELECT id FROM orders WHERE {O} AND created_at >= :from LIMIT 10", {}, None),
     ("a bad :from", 7, f"SELECT id FROM orders WHERE {O} AND created_at >= :from LIMIT 10", {"from": "now()"}, None),
     ("a quote in a list bind", 7, f"SELECT id FROM orders WHERE {O} AND order_number = ANY(:n) LIMIT 10", {"n": ["a'b"]}, None),
+    # step 4 (data map reads): the three tables added to TABLES are held to the same rules
+    ("setting values, no org filter", 3, "SELECT v.raw_value FROM org_setting_values v WHERE v.id = 5 LIMIT 10", {}, None),
+    ("setting definitions joined unfiltered", 3,
+     "SELECT d.key FROM org_setting_values v JOIN org_setting_definitions d ON d.id = v.org_setting_definition_id "
+     "WHERE v.organization_id = :org_id LIMIT 10", {}, None),
+    ("setting values of another org", 4,
+     "SELECT d.key FROM org_setting_values v JOIN org_setting_definitions d ON d.id = v.org_setting_definition_id "
+     "WHERE v.organization_id = :org_id AND d.organization_id = 77 LIMIT 10", {}, None),
+    ("inbound emails, fleet read", 3, "SELECT status, count(*) FROM inbound_emails GROUP BY status LIMIT 20", {}, None),
+    ("inbound emails, two orgs", 4,
+     "SELECT status FROM inbound_emails WHERE organization_id = :org_id OR organization_id = 77 LIMIT 20", {}, None),
+    ("inbound emails, no LIMIT", 5, "SELECT i.status FROM inbound_emails i WHERE i.organization_id = :org_id", {}, None),
+    ("inbound emails, declared window missing", 6,
+     "SELECT i.status FROM inbound_emails i WHERE i.organization_id = :org_id LIMIT 20", {}, ("inbound_emails", "created_at")),
 ]
 
 
@@ -208,6 +228,10 @@ def run() -> list[str]:
         ("a filter in AND-only parentheses", f"SELECT count(*) FROM orders o WHERE (o.{O} AND o.is_submitted)"),
         ("NOT on another condition", f"SELECT count(*) FROM orders o WHERE NOT o.is_exported AND o.{O}"),
         ("a LIMIT of exactly 50,000", f"SELECT id FROM products WHERE {O} LIMIT 50000"),
+        ("setting values with both tables filtered",
+         "SELECT d.key FROM org_setting_values v JOIN org_setting_definitions d ON d.id = v.org_setting_definition_id "
+         f"WHERE v.{O} AND d.{O} LIMIT 10"),
+        ("inbound emails, one org, counted", f"SELECT i.status, count(*) FROM inbound_emails i WHERE i.{O} GROUP BY 1 LIMIT 20"),
     ):
         try:
             G.bind(sql, ORG)
@@ -226,7 +250,7 @@ def main() -> int:
     for b in bad:
         print("FAIL", b)
     n = len(READS)
-    print(f"READ GUARD: {'FAIL' if bad else 'PASS'} ({n} reads declared; {len(REFUSE) + 7} refusals, 5 opposites; ledger and CR1 unchanged)")
+    print(f"READ GUARD: {'FAIL' if bad else 'PASS'} ({n} reads declared; {len(REFUSE) + 7} refusals, 7 opposites; ledger and CR1 unchanged)")
     return 1 if bad else 0
 
 

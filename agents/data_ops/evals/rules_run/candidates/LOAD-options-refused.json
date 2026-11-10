@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Did every file I sent load, and what did each one do?",
+   "tool_facts": [
+    "rule EL1 v0.1",
+    "evaluated 2 of 2"
+   ],
+   "answer": "Every load, every file type: 2 Options loads from November 9, 2026 at 06:00 UTC to November 10, 2026 at 06:00 UTC came without an option groups file in the same run: loading options empties every option group's option list until an option groups file loads.\nWhat we checked: 2 of 2 loads, 1 file types (Options).",
+   "audience": "support",
+   "internal_note": "For SuperCat support (not shown to the client):\n- 2 Options loads from November 9, 2026 at 06:00 UTC to November 10, 2026 at 06:00 UTC came without an option groups file in the same run: loading options empties every option group's option list until an option groups file loads.\n- One line per load:\n- Nov 9 06:00 Options: landed, some lines refused; replaced the whole set; 2 refused lines, 0 warnings; who moved it: NOT CHECKED (the log can't say, and the client data map has no line for it); own check: options without option groups (EL1).\n- Nov 10 06:00 Options: refused whole (Line 1: Column code is missing and is required); nothing changed (a refused file rolls back); 0 refused lines, 0 warnings; who moved it: NOT CHECKED (the log can't say, and the client data map has no line for it); own check: options without option groups (EL1).\n- How many rows a file held, so how much a full-replace load shrank its set: NOT CHECKED (no row count is logged).\n- A header-only file of a type with no empty-file check (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories) empties its set and logs nothing: it can't be told from a full file here, NOT CHECKED.\n- Loads that write no import event (inventory emailed to SuperCat; an integration job that fails before it queues its files) have no line here: NOT CHECKED.",
+   "run_record_line": "Every load: finding. Every load, every file type: 2 Options loads from November 9, 2026 at 06:00 UTC to November 10, 2026 at 06:00 UTC came without an option groups file in the same run: loading options empties every option group's option list until an option groups file loads. What we checked: 2 of 2 loads, 1 file types (Options). How many rows a file held, so how much a full-replace load shrank its set: NOT CHECKED (no row count is logged). A header-only file of a type with no empty-file check (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories) empties its set and logs nothing: it can't be told from a full file here, NOT CHECKED. Loads that write no import event (inventory emailed to SuperCat; an integration job that fails before it queues its files) have no line here: NOT CHECKED.\nOne line per load:\nNov 9 06:00 Options: landed, some lines refused; replaced the whole set; 2 refused lines, 0 warnings; who moved it: NOT CHECKED (the log can't say, and the client data map has no line for it); own check: options without option groups (EL1).\nNov 10 06:00 Options: refused whole (Line 1: Column code is missing and is required); nothing changed (a refused file rolls back); 0 refused lines, 0 warnings; who moved it: NOT CHECKED (the log can't say, and the client data map has no line for it); own check: options without option groups (EL1)."
+  }
+ ]
+}

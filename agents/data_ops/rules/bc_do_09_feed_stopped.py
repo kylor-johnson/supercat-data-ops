@@ -225,6 +225,8 @@ def evaluate(fx: dict) -> Result:
     line its saved cases carry ('no_context')."""
     res = _evaluate(fx)
     res.conditions = set(res.conditions) | {"context" if fx.get("context") else "no_context"}
+    if res.outcome == ALERT:  # step 4 (FUNDAMENTALS.md section 7, Skill 3): causes that leave no log row
+        res.conditions.add("missed")
     return res
 
 

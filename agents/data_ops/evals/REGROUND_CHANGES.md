@@ -733,3 +733,14 @@ Only this step's own new cases (CR-*, SWEEP-*) were rebuilt; no case from before
 | CR-U1-types-unknown | round 2 (new case) | internal_note | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." |
 | CR-U1-types-unknown | round 2 (new case) | run_record_line | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." |
 | CR-U1-types-unknown | round 2 (new case) | assertions | 2 | 5 |
+
+## Step 4 (every load), 2026-11-10: class L (plan/LOCKED.md item 35)
+
+| Case | Class | Field | Before | After |
+|---|---|---|---|---|
+| MS-S1b-refused-then-clean | L | outcome | "useful_empty" | "available" |
+| MS-S1b-refused-then-clean | L | answer | " held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it)." | "ed whole on November 4, 2026 at 08:07 UTC: its only field was 'null'. The next Products file loaded at 08:22 UTC. What we checked: 23 of 30." |
+| MS-S1b-refused-then-clean | L | audience | "run_record" | "support" |
+| MS-S1b-refused-then-clean | L | internal_note | "" | "eld: NOT CHECKED (no row count is logged).\n- A file that never arrived isn't in this check: we can't see it here (the feed check covers it)." |
+| MS-S1b-refused-then-clean | L | run_record_line | " held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it)." | " held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it)." |
+| MS-S1b-refused-then-clean | L | assertions | "outcome useful_empty; 'Nothing to report', 'Files refused whole: clean'" | "outcome available; 'refused whole on November 4 ... 08:07 UTC', 'only field was 'null'', 'Files refused whole: finding'" |

@@ -1,0 +1,102 @@
+# BC-DO-13 · Every load, every file type. Shape: Felix's skills/prep.yml (supercat_server felix/local bc649401d). Read by rules/checks.py.
+check: BC-DO-13
+title: Every load of every file type has its line, judged against the client data map
+rules:
+- EL1 v0.1 (rules/every_load.py): one run-record line per load for every file type the importer writes (server code at 9a42cee9c); findings: the null or empty file, options without option groups, sales data rows dropped with no line
+audience: support (the run record and the support note; no client card)
+typed: false
+fact_ids: []
+card_parts:
+- name: sentence
+  required: true
+- name: note
+  required: support
+run_record: one line per load of every file type, clean or not; a clean run writes only these lines (plan/LOCKED.md items 1 and 2; rules/common.py PER_LOAD_ALWAYS)
+claim_rules:
+- status_words
+- banned_claims
+owns_cases:
+- LOAD-customers-refused
+- LOAD-customers-as-landed
+- LOAD-products-refused
+- LOAD-products-as-landed
+- LOAD-inventory-refused
+- LOAD-inventory-as-landed
+- LOAD-product-stories-refused
+- LOAD-product-stories-as-landed
+- LOAD-product-supplements-refused
+- LOAD-product-supplements-as-landed
+- LOAD-options-refused
+- LOAD-options-as-landed
+- LOAD-option-groups-refused
+- LOAD-option-groups-as-landed
+- LOAD-kit-items-refused
+- LOAD-kit-items-as-landed
+- LOAD-matrix-options-refused
+- LOAD-matrix-options-as-landed
+- LOAD-riser-prices-refused
+- LOAD-riser-prices-as-landed
+- LOAD-taxonomies-refused
+- LOAD-taxonomies-as-landed
+- LOAD-contract-prices-refused
+- LOAD-contract-prices-as-landed
+- LOAD-sales-data-refused
+- LOAD-sales-data-as-landed
+- LOAD-customer-payment-information-refused
+- LOAD-customer-payment-information-as-landed
+- LOAD-portal-orders-refused
+- LOAD-portal-orders-as-landed
+- LOAD-portal-invoices-refused
+- LOAD-portal-invoices-as-landed
+- LOAD-portal-invoice-tracking-data-refused
+- LOAD-portal-invoice-tracking-data-as-landed
+- LOAD-territories-refused
+- LOAD-territories-as-landed
+- LOAD-sales-quotas-refused
+- LOAD-sales-quotas-as-landed
+- LOAD-header-only-gi
+- LOAD-header-only-as-emptied
+- LOAD-header-only-refused
+- LOAD-header-only-refused-as-landed
+- LOAD-sales-dropped
+- LOAD-sales-as-clean
+- LOAD-sales-few
+- LOAD-sales-few-flagged
+- LOAD-options-apart
+- LOAD-options-apart-as-clean
+- LOAD-options-together
+- LOAD-options-together-flagged
+- LOAD-null-empty
+- LOAD-null-as-clean
+- LOAD-refused-not-null
+- LOAD-refused-as-null
+- LOAD-every-load-clean
+- LOAD-load-missing
+server_commit: 9a42cee9c (IMPORT_BEHAVIOR.md; FUNDAMENTALS.md section 2)
+needs:
+- need: load_ledger
+  mark: blocking
+  state: built
+  why: rules/load_ledger.py, with the block text (with_text=True); without text the null and empty files and the dropped sales rows can't be seen
+- need: client_data_map
+  mark: blocking
+  state: built
+  why: context/L*.json data_in lines (main track step 4); who moved a file is not in the log
+- need: row_counts
+  mark: boost
+  state: not_built
+  why: no row count is logged (import_strategy.rb:70, 80), so how much a full-replace load shrank a set needs a count read before and after
+- need: drop_listing
+  mark: boost
+  state: not_built
+  why: files that leave no log row (misnamed, no sentinel, file loading off) and the never-purged .failed files are only visible in the drop
+- need: schedule_and_service_identity
+  mark: blocking
+  state: not_built
+  why: R4: no scheduler or service identity; every run is by hand
+not_checked:
+- line: How many rows a file held, so how much a full-replace load shrank its set: NOT CHECKED (no row count is logged).
+- line: "A header-only file of a type with no empty-file check (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories) empties its set and logs nothing: it can't be told from a full file here, NOT CHECKED."
+- line: "Loads that write no import event (inventory emailed to SuperCat; an integration job that fails before it queues its files) have no line here: NOT CHECKED."
+- line: Without the log's text, the null or empty file and sales data rows dropped with no line can't be seen: NOT CHECKED.
+  when: no_text

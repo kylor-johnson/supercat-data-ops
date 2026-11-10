@@ -101,7 +101,7 @@ Replace = the load deletes the org's set first (or marks it deleted). Refusals: 
 
 | File | KB spec | Required (code) | Replace or add | Refuses a row | Refuses the file | Trap | Proof |
 |---|---|---|---|---|---|---|---|
-| products | import-product-file | BaseItemCode; TradeNameCode, CollectionCodes, CategoryCodes columns under strict validation (default on) | Delta, then products left out are soft-deleted (default path), **even when the load had errors** | Unknown category/collection/trade name/suite group/discount level; bad UPC check digit | Required column missing; no rows; >1000 errors | Short file shrinks the catalog; Price_ column for an unknown level dropped silently; KB's other "required" fields and lengths are stale (B6, B7) | `app/services/importer/product_importer.rb:15, 102-113`; `PIL/validators.rb:10-25, 81-132, 229-279`; `PIL/builders.rb:19-27` |
+| products | import-product-file | BaseItemCode; TradeNameCode, CollectionCodes, CategoryCodes columns under strict validation (default on) | Delta, then products left out are soft-deleted (default path), **even when the load had errors**; on the original path (`enable_new_product_importer` off) only when the load had no error (`product_importer_orig.rb:101-102`; corrected in step 4) | Unknown category/collection/trade name/suite group/discount level; bad UPC check digit | Required column missing; no rows; >1000 errors | Short file shrinks the catalog; Price_ column for an unknown level dropped silently; KB's other "required" fields and lengths are stale (B6, B7) | `app/services/importer/product_importer.rb:15, 102-113`; `PIL/validators.rb:10-25, 81-132, 229-279`; `PIL/builders.rb:19-27` |
 | products_N + sentinel | multi-file-product-update | as products | as products | as products | as products | Without a sentinel nothing loads and nothing is logged | `OI:1374-1409`; `ORG:1212, 1278` |
 | productsupplement | import-product-supplement | BaseItemCode | Updates the products named | as products | as products | FTP only | `ORG:553-555`; `OI:1734` |
 | stories | import-product-stories | BaseItemCode, ProductStory | **Replace**: stories of products not in the file are cleared | Bad line | Missing header; exception | KB's "errors keep old records" is stale (B5) | `IMP:222-255`; `OI:1223-1242` |
@@ -134,7 +134,7 @@ rows" (inventory, products, options, contract prices, quotas do: `ARI:73`).
 | Error email recipients | Who gets import emails (any warning or worse) and order export failure emails | `ORG:173`; `IMP:279-285`; `OE:124-128` |
 | `enable_ftp_import` (SuperCat) | Off: no data file loads, no log row | `OI:106`; `ORG:914` |
 | Multi-file (SuperCat) | products.csv waits for `sentinel.csv` | `OI:1374-1392` |
-| `enable_new_product_importer` (default on) | Default: products left out are soft-deleted even with errors | `ORG:962`; `product_importer.rb:98-113` |
+| `enable_new_product_importer` (default on) | On: products left out are soft-deleted even with errors. Off (the original path; four of the six rerun clients, step 4 read): only when the load had no `:error` or `:fatal` | `ORG:962`; `product_importer.rb:98-113`; `product_importer_orig.rb:101-102`; `importer.rb:171-173` |
 | `enable_strict_tcgc_import_validation` (default on) | TradeName/Collection/Category columns required | `ORG:961`; `PIL/validators.rb:10-25` |
 | Import method Auto-Create | Codes created from names; unused ones deleted after each load | `PIL/validators.rb:27-39`; `PIL/helpers.rb:72-76` |
 | `disable_upc_validation` | Off: a blank UPC warns on every row | `PIL/validators.rb:249-255` |
@@ -196,7 +196,7 @@ rows" (inventory, products, options, contract prices, quotas do: `ARI:73`).
 
 | KB claim | Slug | What the code does |
 |---|---|---|
-| A file with errors doesn't remove records left out (products) | import-status-report, import-product-file | Soft-delete runs anyway on the default path |
+| A file with errors doesn't remove records left out (products) | import-status-report, import-product-file | Soft-delete runs anyway on the default path; the claim still holds on the original path (`product_importer_orig.rb:101-102`) |
 | Same, customers | import-customers | Deleted and reloaded on every non-fatal load |
 | Same, inventory | import-inventory-file | Deleted at the start of every non-fatal load |
 | Same, stories | import-product-stories | Stories of products not in the file are cleared |
@@ -229,7 +229,7 @@ rows" (inventory, products, options, contract prices, quotas do: `ARI:73`).
 | 1 | A `.json` drop shows as an "Import File Processing" block; a conversion failure is an error there, not under the type | `OI:398-426` |
 | 1 | Who moved a file (FTP, Admin, a SuperCat pull job, email) is **not in the log**: the line says NOT CHECKED unless the context record names the mover | A12; `ftp_dropbox_uploader.rb` |
 | 2 Took data away | Full-replace lines for options (and the emptied option groups), option groups, matrix, risers, kits, taxonomies, territories, quotas, tracking, sales data and stories, besides customers, inventory, contract prices and portal files | Section 2 |
-| 2 | Products left out are soft-deleted **even when the load had errors**: the wipe guard must not treat an error as protection | B2 |
+| 2 | Products left out are soft-deleted **even when the load had errors** on the new importer: the wipe guard must not treat an error as protection there; on the original importer an error does keep them (read the org's setting) | B2; `product_importer_orig.rb:101-102` |
 | 2 | A taxonomies load that drops codes: name the trade names, collections, groups, categories gone | B44 |
 | 3 Every feed arriving | `enable_ftp_import` off, a multi-file products.csv without a sentinel, and a misnamed file all mean "no load and no log row": a stopped feed whose cause is invisible in the log; the support note names these three as candidates, NOT CHECKED | A5, A24, B18 |
 | 3 | No job's schedule is in code: rhythms come only from load history and the context record | A7, A14 |
@@ -255,7 +255,12 @@ rows" (inventory, products, options, contract prices, quotas do: `ARI:73`).
 - **DM out:** export type; for push, the URL is set and failures email the error recipients; for pull, the client's
   cadence is visible only through `mark_orders_sent` audit entries; `orders.json` reads leave no mark.
 
-## 8. Proposed changes to `IMPORT_BEHAVIOR.md` (not made)
+## 8. Proposed changes to `IMPORT_BEHAVIOR.md` (taken in step 4, 2026-11-10)
+
+Step 4 checked two things before relying on this page: `admin_reporting.rb`'s "interactive" jobs are the import job
+queues (`IMPORT_QUEUES`, line 15; lines 31-37), not Admin uploads, and `tools_controller.rb:432-462` writes an
+upload to the drop with no record of who sent it, so "the log can't say who moved a file" stands. The one correction
+is the products row above: the original importer still guards on errors.
 
 Proposals for step 4 to take into `IMPORT_BEHAVIOR.md`, re-proved at the commit it cites:
 

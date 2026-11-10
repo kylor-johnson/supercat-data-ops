@@ -13,7 +13,7 @@ import load_ledger
 from common import ALERT, NOT_CHECKED, NOTHING, Result, day, day_range, parse_ts, times
 
 RULE_ID = "A2"
-VERSION = "0.2"
+VERSION = "0.3"
 QUESTION = "Did the data files I sent load?"
 RECOVERY = timedelta(hours=24)
 
@@ -31,6 +31,20 @@ def evaluate(fx: dict) -> Result:
     res = _evaluate(fx, led)
     res.cover = load_ledger.coverage(led, LIVE_SQL_WINDOW_DAYS)  # hardening rule 1: a capped read names its dates
     return res
+
+
+def _null_files(led) -> list[tuple]:
+    """(file type, when, the next clean load of that type or None) for each load refused whole whose header was the word
+    'null' ("Field name null is unknown", the log's own words; LOCKED 35). Needs the block text: without it, none."""
+    rows = sorted(led.rows, key=lambda r: str(r["loaded_at"]))
+    out = []
+    for r in rows:
+        if int(r.get("fatal") or 0) and "Field name null is unknown" in (r.get("block_text") or ""):
+            ts = parse_ts(str(r["loaded_at"])[:19])
+            nxt = next((parse_ts(str(x["loaded_at"])[:19]) for x in rows if x["feed"] == r["feed"]
+                        and str(x["loaded_at"]) > str(r["loaded_at"]) and not int(x.get("fatal") or 0)), None)
+            out.append((r["feed"], ts, nxt))
+    return out
 
 
 def _evaluate(fx: dict, led) -> Result:
@@ -64,7 +78,8 @@ def _evaluate(fx: dict, led) -> Result:
         dates = [t for t, _ in rows]
         (alerts if unrecovered else quiet).append((file_type, n, unrecovered, min(dates), max(dates)))
 
-    if alerts:
+    nulls = _null_files(led)
+    if alerts or nulls:
         sentences = []
         for file_type, n, unrecovered, d1, d2 in alerts:
             first, last = day_range(min(unrecovered), max(unrecovered))
@@ -74,6 +89,21 @@ def _evaluate(fx: dict, led) -> Result:
                 f"clean {file_type} file arrived within 24 hours of any of them (evaluated {n} of "
                 f"{total} imports, the {file_type} ones, from {day(d1, year=False)} to {day(d2, year=False)})."
             )
+        for file_type, ts, nxt in nulls:  # LOCKED 35 (class L): a file holding only 'null' is a finding, never clean
+            after = (f" The next {file_type} file loaded at {nxt.strftime('%H:%M')} UTC." if nxt and nxt.date() == ts.date()
+                     else f" The next {file_type} file loaded on {day(nxt)} at {nxt.strftime('%H:%M')} UTC." if nxt
+                     else f" No {file_type} file has loaded since.")
+            sentences.append(f"1 {file_type} file was refused whole on {day(ts)} at {ts.strftime('%H:%M')} UTC: its "
+                             f"only field was 'null'.{after}")
+        if not alerts:
+            n_eval = len({t for ft, _, _ in nulls for t, _ in by_type.get(ft, [])})
+            res = Result(RULE_ID, VERSION, ALERT, n_eval, total,
+                         " ".join(sentences) + f" What we checked: {n_eval} of {total}.", audience="support")
+            res.note = "\n".join(["For SuperCat support (not shown to the client):",
+                                  *[f"- A {ft} file whose only field was 'null' was refused whole on {day(ts)} at "
+                                    f"{ts.strftime('%H:%M')} UTC; nothing in it loaded. Why the file held 'null': NOT "
+                                    "CHECKED (it is built on the sender's side)." for ft, ts, _ in nulls]])
+            return res
         n_eval = sum(a[1] for a in alerts)
         return Result(RULE_ID, VERSION, ALERT, n_eval, total, " ".join(sentences))
 
