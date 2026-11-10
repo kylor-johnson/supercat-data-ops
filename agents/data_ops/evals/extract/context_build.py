@@ -307,7 +307,9 @@ def new_cases() -> list[dict]:
            A("turn_must_contain", "run_record_line", ["Order push go-live: before May 10, 2026 (client context record "
                                                       "L2-P2, Inferred; sources", "judged against a go-live date the "
                                                       "client context record only infers"],
-             "Review round 1, fix 4: the go-live used is Inferred, and the line says so with its sources.")]
+             "Review round 1, fix 4: the go-live used is Inferred, and the line says so with its sources."),
+           A("turn_must_contain", "run_record_line", ["107 of the 117 counted orders"],
+             "Review round 2: the run-record line's count agrees with the card's.")]
     out.append(case("CR-Q1-quote-follows-setting", "CR-Q1", "pass",
                     "L2: the server holds back non-Confirmed orders only when skip non-confirmed orders is on; the "
                     "saved read shows it off. The Quote the ERP refused on its customer number is counted.",
@@ -322,6 +324,12 @@ def new_cases() -> list[dict]:
              "A judgment that needs an Unknown line is NOT CHECKED, said so."),
            A("turn_must_not_contain", "answer", ["NOT CHECKED (the client context record"],
              "Never on a client card (LOCKED 3).")]
+    asr += [A("turn_must_contain", "run_record_line", ["107 of the 117 counted orders",
+                                                       "counted: which order types go is NOT CHECKED"],
+              "Review round 2: with the rule Unknown, the guessed-out Quote stays counted; the line agrees with the card."),
+            A("turn_must_not_contain", "run_record_line", ["Not counted (client context record)"],
+              "Review round 2: the record excludes nothing it doesn't state."),
+            A("turn_must_contain", "answer", ["107 of the 117 orders"], "Review round 2: the card's count.")]
     out.append(case("CR-U1-types-unknown", "CR-U1", "pass",
                     "Constructed record: the order-type line is Unknown, so the check keeps today's guess and says the "
                     "rule is NOT CHECKED. Opposite: CR-Q1-quote-follows-setting (the rule known).",
@@ -503,13 +511,24 @@ def edit_cases(cases: list[dict], rows: list[str]) -> None:
                         log(c["id"], "H (LOCKED 34)", f, "(no line)", f'"{ONE_WAY}"')
 
 
+ROUND_NOTES = {"data-ops-v0.37": (
+    " v0.37 (2026-11-10, do/context-record review round 2): one excluded set for the card and the run-record line: an "
+    "order is not counted only when a record line excludes it; with the order-type rule Unknown, a type guessed out "
+    "stays counted and the line says which types go is NOT CHECKED (CR-U1). Only the CR and SWEEP cases rebuilt "
+    "(evals/extract/context_build.py --round1). History copy golden_set.v0.{cur}.json. Totals now {npass} pass, "
+    "{ntrip} trip.")}
+
+
 def round1() -> int:
     """Review round 1 (2026-11-10): the CR and SWEEP cases rebuilt from this tree's rules (they are this step's own
     new cases, so no item 9 class applies); every other case is left as it is and compared. History copy first."""
     g = json.loads(GOLDEN.read_text(encoding="utf-8"))
-    if g["release_id"] != NEW_RELEASE:
-        raise SystemExit(f"golden set is {g['release_id']}, expected {NEW_RELEASE}")
-    shutil.copy(GOLDEN, HISTORY / "golden_set.v0.35.json")
+    cur = g["release_id"]
+    minor = int(cur.rsplit(".", 1)[1])
+    if minor < 35:
+        raise SystemExit(f"golden set is {cur}: run the build first")
+    nxt = f"data-ops-v0.{minor + 1}"
+    shutil.copy(GOLDEN, HISTORY / f"golden_set.v0.{minor}.json")
     old = {c["id"]: c for c in g["cases"] if c["id"].startswith(("CR-", "SWEEP-"))}
     keep = [c for c in g["cases"] if c["id"] not in old]
     new = new_cases()
@@ -522,16 +541,18 @@ def round1() -> int:
         for f in ("answer", "internal_note", "run_record_line", "audience", "outcome"):
             x, y = before["turns"][0].get(f), c["turns"][0].get(f)
             if x != y:
-                rows.append(f"| {c['id']} | round 1 (new case) | {f} | {json.dumps((x or '')[-140:])} | "
+                rows.append(f"| {c['id']} | round {minor - 34} (new case) | {f} | {json.dumps((x or '')[-140:])} | "
                             f"{json.dumps((y or '')[-140:])} |")
         if before["assertions"] != c["assertions"]:
-            rows.append(f"| {c['id']} | round 1 (new case) | assertions | {len(before['assertions'])} | "
+            rows.append(f"| {c['id']} | round {minor - 34} (new case) | assertions | {len(before['assertions'])} | "
                         f"{len(c['assertions'])} |")
     g["cases"] = keep + new
-    g["release_id"] = "data-ops-v0.36"
+    g["release_id"] = nxt
     npass = sum(1 for c in g["cases"] if c["expect"] == "pass")
     ntrip = sum(1 for c in g["cases"] if c["expect"] == "trip")
-    g["description"] += (f" v0.36 (2026-11-10, do/context-record review round 1): with a client context record, the "
+    g["description"] += ROUND_NOTES.get(nxt, "").format(npass=npass, ntrip=ntrip, cur=minor) if nxt != "data-ops-v0.36" \
+        else ""
+    g["description"] += "" if nxt != "data-ops-v0.36" else (f" v0.36 (2026-11-10, do/context-record review round 1): with a client context record, the "
                          f"orders it excludes (before go-live, or of a type the client's rules don't send) leave the "
                          f"not-in-ERP total and the N of M, counted on their own line; a clean run's headline counts "
                          f"the counted orders; an Inferred go-live says so with its sources; the feed check's line "
@@ -540,12 +561,12 @@ def round1() -> int:
                          f"copy golden_set.v0.35.json. Totals now {npass} pass, {ntrip} trip.")
     GOLDEN.write_text(json.dumps(g, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
     with LOG.open("a", encoding="utf-8") as fh:
-        fh.write("\n## Review round 1 (v0.35 to v0.36, 2026-11-10, do/context-record)\n\nOnly this step's own new "
+        fh.write(f"\n## Review round {minor - 34} (v0.{minor} to {nxt.split('-')[-1]}, 2026-11-10, do/context-record)\n\nOnly this step's own new "
                  "cases (CR-*, SWEEP-*) were rebuilt; no case from before step 3 changed. Built by "
                  "evals/extract/context_build.py --round1.\n\n| Case | Class | Where | Before | After |\n"
                  "|---|---|---|---|---|\n")
         fh.write("\n".join(rows) + "\n")
-    print(f"{len(rows)} log rows; {len(new)} cases rebuilt; data-ops-v0.36; {npass} pass, {ntrip} trip")
+    print(f"{len(rows)} log rows; {len(new)} cases rebuilt; {nxt}; {npass} pass, {ntrip} trip")
     bad = []
     for c in new:
         t = c["turns"][0]

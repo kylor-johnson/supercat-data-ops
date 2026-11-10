@@ -30,8 +30,8 @@ sources:
   git_blob_sha: c2fbce3b8034a73211a71a0e1ccc25833ca6899c
   sha256: c8e1afd3b57d97fc89b478a32fa06d4967520f53aa4a3dda4981840953859834
 - path: agents/data_ops/rules/a1_push_not_resent.py
-  git_blob_sha: ff5446bb5785f83796f644c8ba84ca51862bb56a
-  sha256: 998642deac1e0177696e884b23ff5d66bbe544bfee487579d86c77b6eecb9139
+  git_blob_sha: cacb45a3d3f5c970f130d54eb9b74e553eea3142
+  sha256: c55011a875f795e69fcbb16f9f2faa7d14c298464f7bb32a53279c913a9590ce
 - path: agents/data_ops/rules/a2_rejected_no_recovery.py
   git_blob_sha: 6a2a809138f7a822bf51210d476aae450c549ecc
   sha256: 92c1e496efb1b2f19857118d6f9c3cb747bdca6f0ac12637f87e8781a06a6507
@@ -132,8 +132,8 @@ sources:
   git_blob_sha: 2459f6cc67d490950fc9ccf3cf4bada485644ef8
   sha256: d2fee1f112646f699d82f1cce03e952d4f0a652f957b8cccecded437ed6705ca
 - path: agents/data_ops/evals/golden_set.json
-  git_blob_sha: 3ec7e8368e4c8b9994bae4a6a97ec595a1a07ef5
-  sha256: e75f0dfa43968de9fc929ca54650436178d37c78a88ff94aeb59bba8bc66895d
+  git_blob_sha: aebc56a201c6fb1471b21112227dd39f1b93255d
+  sha256: 97ea297d607102b6e9b5f484dcbf4b0399f1f9375d1b38625918e149744949e6
 - path: agents/data_ops/evals/rules_run/golden_set.rules.json
   git_blob_sha: 4e34f34ba603aa3444846b14466b26bd62634d5e
   sha256: 71f65738d3acdbe0b6974ba541492b06497bae8e344072ad73da1632e0fabd4e
@@ -156,8 +156,8 @@ sources:
   git_blob_sha: eb77399dc1b3dd2632ed70d2c01ab954ef4b5266
   sha256: c98becdd20854bd99007280675e63daee04f0aa3d7c153901da1261b0b1fb387
 - path: agents/data_ops/evals/REGROUND_CHANGES.md
-  git_blob_sha: e61fce6c537e0851913b2afbab775d3d7321b7ae
-  sha256: 46e0d7c4530147de380d0ddf4504067bb4f5c7c24045e0cf8238fbd69c35d22f
+  git_blob_sha: 1d446218296c2d9b827a621b725de973e74368ec
+  sha256: e5f22262d919d5c1c4162de468eda5ed2b92f58effca034c1a28a9b469e6a64b
 - path: agents/data_ops/evals/fixtures/BC-DO-01-L4-counter.json
   git_blob_sha: 28586b6a55617524f47d4befd432cc9c7108fb38
   sha256: 29d7e8862af66d2544ff90953c63cfb7bdc0642c4b66eca51d4694a6e1525cec
@@ -534,8 +534,8 @@ sources:
   git_blob_sha: 9729abe0cdf5be09c1e4de1265333b53bf1d974d
   sha256: 3c34af4b27e16772c37b73db521f72a6eaaa323d77372ef32ae0173c8d6959ed
 - path: agents/data_ops/evals/extract/context_build.py
-  git_blob_sha: 00c5ccadc896386221f404b15429abca1dfbd35d
-  sha256: 4f60314cdf020f2bf177bd4a65f86ecff3b4ee0194a54b834a346e78c1f84f33
+  git_blob_sha: bd14ff63a4ed250117b15098b6897c7f485b550a
+  sha256: cabede824a234b0161762f41565d0ede0ce5fb3625f551240d38403bed2ccca9
 - path: agents/data_ops/evals/extract/cr1_build.py
   git_blob_sha: 5348473c75b9e914f6e2583f05afacfdaddce6b2
   sha256: 2ef30548db6413e3916ebeca0cfda5f3635030dd8ab7a80cbe67c7e5686f8780
@@ -692,8 +692,8 @@ runtime_layers:
     version: rules A1 v0.7, A2 v0.2, A3 v0.1, RV1 v0.1, OT6 v0.5, OT7 v0.4, OT1-L4 v0.4, FS1 v0.3, PX1 v0.1, OW1 v0.5, CR1 v0.3; load ledger v0.1
     sources:
     - path: agents/data_ops/rules/a1_push_not_resent.py
-      git_blob_sha: ff5446bb5785f83796f644c8ba84ca51862bb56a
-      sha256: 998642deac1e0177696e884b23ff5d66bbe544bfee487579d86c77b6eecb9139
+      git_blob_sha: cacb45a3d3f5c970f130d54eb9b74e553eea3142
+      sha256: c55011a875f795e69fcbb16f9f2faa7d14c298464f7bb32a53279c913a9590ce
     - path: agents/data_ops/rules/a2_rejected_no_recovery.py
       git_blob_sha: 6a2a809138f7a822bf51210d476aae450c549ecc
       sha256: 92c1e496efb1b2f19857118d6f9c3cb747bdca6f0ac12637f87e8781a06a6507
@@ -847,8 +847,8 @@ runtime_layers:
     version: claim check v0.1; banned claims v0.5
     sources:
     - path: agents/data_ops/rules/a1_push_not_resent.py
-      git_blob_sha: ff5446bb5785f83796f644c8ba84ca51862bb56a
-      sha256: 998642deac1e0177696e884b23ff5d66bbe544bfee487579d86c77b6eecb9139
+      git_blob_sha: cacb45a3d3f5c970f130d54eb9b74e553eea3142
+      sha256: c55011a875f795e69fcbb16f9f2faa7d14c298464f7bb32a53279c913a9590ce
     - path: agents/data_ops/rules/a2_rejected_no_recovery.py
       git_blob_sha: 6a2a809138f7a822bf51210d476aae450c549ecc
       sha256: 92c1e496efb1b2f19857118d6f9c3cb747bdca6f0ac12637f87e8781a06a6507
@@ -958,8 +958,8 @@ controls:
       git_blob_sha: 9729abe0cdf5be09c1e4de1265333b53bf1d974d
       sha256: 3c34af4b27e16772c37b73db521f72a6eaaa323d77372ef32ae0173c8d6959ed
     - path: agents/data_ops/evals/extract/context_build.py
-      git_blob_sha: 00c5ccadc896386221f404b15429abca1dfbd35d
-      sha256: 4f60314cdf020f2bf177bd4a65f86ecff3b4ee0194a54b834a346e78c1f84f33
+      git_blob_sha: bd14ff63a4ed250117b15098b6897c7f485b550a
+      sha256: cabede824a234b0161762f41565d0ede0ce5fb3625f551240d38403bed2ccca9
     - path: agents/data_ops/evals/extract/cr1_build.py
       git_blob_sha: 5348473c75b9e914f6e2583f05afacfdaddce6b2
       sha256: 2ef30548db6413e3916ebeca0cfda5f3635030dd8ab7a80cbe67c7e5686f8780
@@ -1064,11 +1064,11 @@ controls:
     - 'common.run_record(): one JSON per run with contract and template version, rule version, inputs, N of M, the sentence, the support note, the facts it used, banned hits for both and gaps; written by run_order_truth.py to the private folder only (44 current records on 2026-11-03: 26 order-truth, 18 L4; two August records superseded by the briefing runs). Fixture provenance stays in each fixture header.'
   C2:
     status: implemented
-    version: golden set v0.36; baseline v4; charter lint
+    version: golden set v0.37; baseline v4; charter lint
     sources:
     - path: agents/data_ops/evals/golden_set.json
-      git_blob_sha: 3ec7e8368e4c8b9994bae4a6a97ec595a1a07ef5
-      sha256: e75f0dfa43968de9fc929ca54650436178d37c78a88ff94aeb59bba8bc66895d
+      git_blob_sha: aebc56a201c6fb1471b21112227dd39f1b93255d
+      sha256: 97ea297d607102b6e9b5f484dcbf4b0399f1f9375d1b38625918e149744949e6
     - path: agents/data_ops/evals/rules_run/golden_set.rules.json
       git_blob_sha: 4e34f34ba603aa3444846b14466b26bd62634d5e
       sha256: 71f65738d3acdbe0b6974ba541492b06497bae8e344072ad73da1632e0fabd4e
@@ -1091,8 +1091,8 @@ controls:
       git_blob_sha: eb77399dc1b3dd2632ed70d2c01ab954ef4b5266
       sha256: c98becdd20854bd99007280675e63daee04f0aa3d7c153901da1261b0b1fb387
     - path: agents/data_ops/evals/REGROUND_CHANGES.md
-      git_blob_sha: e61fce6c537e0851913b2afbab775d3d7321b7ae
-      sha256: 46e0d7c4530147de380d0ddf4504067bb4f5c7c24045e0cf8238fbd69c35d22f
+      git_blob_sha: 1d446218296c2d9b827a621b725de973e74368ec
+      sha256: e5f22262d919d5c1c4162de468eda5ed2b92f58effca034c1a28a9b469e6a64b
     - path: agents/data_ops/evals/fixtures/BC-DO-01-L4-counter.json
       git_blob_sha: 28586b6a55617524f47d4befd432cc9c7108fb38
       sha256: 29d7e8862af66d2544ff90953c63cfb7bdc0642c4b66eca51d4694a6e1525cec
@@ -1457,6 +1457,7 @@ controls:
       git_blob_sha: a24d79f7863bd7e1cb7b78237cd632120aeb58ed
       sha256: 5734df23b9f73be5462717eb03b966d28da6fedd099290525b2e9b4bd83dabbe
     evidence:
+    - '2026-11-10 (do/context-record review round 2): golden set v0.37; one excluded set for the card and the run-record line (an order is not counted only when a record line excludes it; with the order-type rule Unknown it stays counted, NOT CHECKED said). Only CR and SWEEP cases rebuilt; 282/282 plain and --strict; rule output 103/103.'
     - '2026-11-10 (do/context-record review round 1): golden set v0.36; with a client context record, the orders it excludes leave the not-in-ERP total and the N of M; a clean run counts the counted orders; an Inferred go-live says so with its sources; the feed check names the context record. Only CR and SWEEP cases rebuilt, one added; 282/282 plain and --strict; rule output 103/103.'
     - '2026-11-10 (the client context record, do/context-record): golden set v0.35, 22 new cases (CR-* on the saved 2026-11-06 reads, each with its opposite, each wrong answer the same rule without the record; SWEEP-* from the ticket sweep: 8 soft with no rule yet, and the null-file case soft on DO-06); MS-B1 edited under class J, the live-run order cases under class K, DO-01''s NOT CHECKED line under class D, the one-way inventory line under class H (evals/REGROUND_CHANGES.md); 281/281 plain and --strict; rule output 102/102 with 29 soft misses recorded.'
     - '2026-11-10 (review round 5, do/harden): golden set v0.34. A1 v0.6 counts the ERP''s credit-hold and promo-code refusals as the client''s own data with the ship-to one (L2: 3 orders, $66,596.00), and keeps ''PO# already exists'' support-only with its caveat; OW1 v0.4 says when two files stopped taking turns instead of ''the same file each time'' (L4). The HD cases rebuilt (evals/extract/harden_build.py --rebuild), 6 new, 40 in all; 259/259 plain and --strict; rule output 93/93. The name scan is case-insensitive and catches names inside paths.'

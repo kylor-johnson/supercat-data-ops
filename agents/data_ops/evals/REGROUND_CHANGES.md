@@ -721,3 +721,15 @@ Only this step's own new cases (CR-*, SWEEP-*) were rebuilt; no case from before
 | CR-N1-too-new | round 1 (new case) | assertions | 7 | 9 |
 | CR-N1-daily-arriving | round 1 (new case) | answer | " NOT CHECKED until the health record is built. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)." | " daily aren't watched for misses: NOT CHECKED. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)." |
 | CR-N1-daily-arriving | round 1 (new case) | run_record_line | " NOT CHECKED until the health record is built. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)." | " daily aren't watched for misses: NOT CHECKED. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)." |
+
+## Review round 2 (v0.36 to v0.37, 2026-11-10, do/context-record)
+
+Only this step's own new cases (CR-*, SWEEP-*) were rebuilt; no case from before step 3 changed. Built by evals/extract/context_build.py --round1.
+
+| Case | Class | Where | Before | After |
+|---|---|---|---|---|
+| CR-Q1-quote-follows-setting | round 2 (new case) | assertions | 4 | 5 |
+| CR-Q1-quote-guessed-out | round 2 (new case) | assertions | 4 | 5 |
+| CR-U1-types-unknown | round 2 (new case) | internal_note | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." |
+| CR-U1-types-unknown | round 2 (new case) | run_record_line | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." |
+| CR-U1-types-unknown | round 2 (new case) | assertions | 2 | 5 |

@@ -483,7 +483,8 @@ def evaluate_rows(fx: dict) -> Result:
     res = _typed_result(b, parts, layout, outcome, audience, notes, submitted, base, rows,
                         received_head=not early or bool(out_rows))
     res.record_extra = not_reached_lines(cust, erp, other, skipped, waiting, submitted, exported, refused, early,
-                                         live_since, dup, built, waiting_built, rule is not None, apart=bool(ctx))
+                                         live_since, dup, built, waiting_built, rule is not None, apart=bool(ctx),
+                                         excluded=out_rows)
     res.record_extra += build_tries_line(fx, live_since if ctx.get("live_since") else "")
     res.conditions_extra = {"refused"} if (refused or early) and not live_since else set()
     before = str(ctx.get("live_before") or "")  # review round 1, item 4: an Inferred go-live is used, and says so
@@ -498,7 +499,7 @@ def evaluate_rows(fx: dict) -> Result:
 
 def not_reached_lines(cust, erp, other, skipped, waiting, submitted: int, exported: int, refused=(), early=(),
                       live_since: str = "", dup=(), built=(), waiting_built=(), by_rule: bool = False,
-                      apart: bool = False) -> list[str]:
+                      apart: bool = False, excluded=()) -> list[str]:
     """Hardening rule 2 (review rounds 1 and 2): the run-record line and the support note account for every order that
     hasn't reached the ERP, each class with its count and dollars, and how many of the orders reached it. The listed
     orders are checked against submitted minus exported from the order-type read: any the waiting read doesn't list
@@ -516,7 +517,8 @@ def not_reached_lines(cust, erp, other, skipped, waiting, submitted: int, export
                 "failed on other errors, from your ERP or from SuperCat's own checks before sending", ""),
                (built, f"failed before the order push went live on {went_live}", ", during the build, not counted"),
                (skipped, "of an order type the client's rules don't send to the ERP" if by_rule
-                else "of an order type your ERP took none of in this period", ", not counted"),
+                else "of an order type your ERP took none of in this period",
+                ", counted: which order types go is NOT CHECKED" if apart and not by_rule else ", not counted"),
                (waiting, "waiting more than a day with no failure recorded", ""),
                (waiting_built, f"waiting with no try since before the order push went live on {went_live}",
                 ", before go-live, not counted")]
@@ -524,7 +526,7 @@ def not_reached_lines(cust, erp, other, skipped, waiting, submitted: int, export
     listed = sum(len(rs) for rs, _w, _t in live)
     gap = (submitted - exported) - listed
     if apart:  # with a client context record: what it excludes leaves the totals, counted on its own
-        return _apart_lines(live, early, built, skipped, waiting_built, submitted, exported, listed, gap)
+        return _apart_lines(live, excluded, submitted, exported, gap)
     if not live and not gap:
         return []
     if not gap and len(live) == 1 and not skipped and not waiting and not early and not built and not waiting_built:
@@ -546,10 +548,12 @@ def not_reached_lines(cust, erp, other, skipped, waiting, submitted: int, export
             "from your reps in this period reached your ERP."]
 
 
-def _apart_lines(live, early, built, skipped, waiting_built, submitted, exported, listed, gap) -> list[str]:
+def _apart_lines(live, excluded, submitted, exported, gap) -> list[str]:
     """Review round 1, items 1 and 2: with a client context record, orders before go-live and orders of a type the
     client's rules never send are never in the not-in-ERP total or the N of M; they are named on their own line."""
-    excluded_ids = {id(r) for rs in (early, built, skipped, waiting_built) for r in rs}
+    # review round 2: one excluded set, the one the card counts with: an order leaves the count only when a record
+    # line excludes it (a stated order-type rule, or a stated go-live); a type guessed out stays counted
+    excluded_ids = {id(r) for r in excluded}
     out = [(rs, w, t) for rs, w, t in live if rs and all(id(r) in excluded_ids for r in rs)]
     kept = [(rs, w, t) for rs, w, t in live if (rs, w, t) not in out]
     n_out = sum(len(rs) for rs, _w, _t in out)

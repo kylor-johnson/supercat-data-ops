@@ -36,7 +36,7 @@ Branch / merge: do/context-record (commit in the Stop 2 report); not merged
 
 2. Hard gates (tests)
    - Suites (after review round 1): rule output 103/103, 29 soft misses recorded, 0 now caught; golden set 282/282
-     plain and 282/282 --strict (v0.36); claim check 214 outputs, 0 dropped, 0 cards failed; charter lint PASS (0 hits); read guard PASS;
+     plain and 282/282 --strict (v0.37); claim check 214 outputs, 0 dropped, 0 cards failed; charter lint PASS (0 hits); read guard PASS;
      foundation PASS; output tests PASS; live-run test PASS; context record test PASS; path gate PASS; name scan
      --all clean (451 files).
    - Wrong answers that still trip: 5 new trip cases, each the same rule on the same fixture without the record.
@@ -88,6 +88,14 @@ Branch / merge: do/context-record (commit in the Stop 2 report); not merged
      health-record line (KNOWN_LIMITS row 6).
    - Fix 4: L2's go-live is Inferred and the run-record line says so with its sources (L2-P2; PR-2420,
      R-1106-a1_failed), plus a declared NOT CHECKED line for a confirmed date.
+
+5c. Review round 2 (2026-11-10)
+   - One excluded set for the card and the run-record line: an order leaves the count only when a record line
+     excludes it. With the order-type rule Unknown (CR-U1), the guessed-out Quote stays counted: card and line both
+     read "107 of the 117", and the line says which order types go is NOT CHECKED. CR-Q1 and CR-W1 pin the same
+     count on card and line. Golden set v0.37 (only CR and SWEEP cases rebuilt; 5 log rows).
+   - OW1's note "collection counts in earlier loads (the health record will keep each run's)" is left: 20 saved
+     cases from before step 3 carry it (KNOWN_LIMITS row 7).
 
 6. State after this increment
    - Built: yes (record, loader, A1 and FS1 reading it).   Validated on real output: no.   Accepted: no.
