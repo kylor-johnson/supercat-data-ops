@@ -3,15 +3,22 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-10, the hardening with LOCKED 27 and 28 folded in, branch `do/harden`, not merged)
+## Current state (2026-11-10, review round 5's fixes, branch `do/harden`, not merged)
 
-**LOCKED 27 and 28 (2026-11-10).** An order the client's ERP refused on the client's own data (the ERP's answer names
-a record it doesn't have, like L2's $31,219.00 ship-to refusal) is now a client card design that only Kylor reads,
-plus its support note (A1 v0.5); SuperCat's own check before sending and a refusal before go-live are not (go-live is
-NOT CHECKED until the context record gives the date). Five HD-I27 cases, one with its wrong answer. The three order
-cases' saved answers (F44 failed, F48, MS-S4b) carry the "Not in your ERP" line, and F48's drops "Everything else is
-fine" (golden set v0.33, `evals/REGROUND_CHANGES.md`, class "item 28"). The two items "Open for Kylor" below are
-closed by them.
+**Review round 5's fixes (2026-11-10).** L2's refusal card counts every order the ERP refused on the client's own data
+on its latest try: ship-to not on file, customer on credit hold, invalid promo code: 3 orders, $66,596.00, each ERP
+answer under Details (A1 v0.6). The 5 "PO# Already Exists" orders ($29,173.23) stay support-only, and the run record
+and note say the ERP may already hold them. L4's clean inventory line says two files took turns until October 14 and
+one file has loaded since October 15, not "the same file each time" (OW1 v0.4). The name scan is case-insensitive,
+catches names inside paths, scans every tracked file with `--all`, and has its own test. Golden set v0.34 (HD cases
+rebuilt, 40 in all; edits in `evals/REGROUND_CHANGES.md`); the release record names A1 v0.6.
+
+**LOCKED 27 and 28 (2026-11-10).** An order the client's ERP refused on the client's own data is a client card design
+that only Kylor reads, plus its support note; SuperCat's own check before sending and a refusal before go-live are not
+(go-live is NOT CHECKED until the context record gives the date). The three order cases' saved answers (F44 failed,
+F48, MS-S4b) carry the "Not in your ERP" line, and F48's drops "Everything else is fine" (golden set v0.33, class
+"item 28"). They closed the two questions raised at Stop 2 (BC-DO-01-L5-mixed's hand answer, and the three cases' rule
+output gaining the "Not in your ERP" line); nothing is open for Kylor from this step.
 
 **Hardening from the first live run (main track step 2), built.** Three shared rules: a capped read names the dates it
 covered (`load_ledger.coverage`, `common.cover_line`; FS1 and the pictures check say NOT CHECKED on a capped read); a
@@ -28,21 +35,17 @@ Review items: RV1's tie sort is stable; the org-id lookup's shape is `read_guard
 Evidence record: `evals/EVIDENCE_2026-11-06_HARDEN.md`. Private page: `reports/harden_2026-11-06.html` (each client's
 run record before and after, from the saved reads; no new reads).
 
-**Suites:** rule output 90/90 (27 soft misses, unchanged); golden set 253/253 plain and --strict (34 HD-* cases);
-claim check 177 outputs, 0 dropped; 66 claim cases; charter lint 0 hits; read guard, foundation, live run, harden, outputs, path gate PASS.
+**Suites:** rule output 93/93 (27 soft misses, unchanged); golden set 259/259 plain and --strict (40 HD-* cases);
+claim check 183 outputs, 0 dropped; 66 claim cases; charter lint 0 hits; read guard, foundation, live run, harden,
+outputs, path gate, name scan test PASS. Name scan over every tracked file: 1 hit, in an orchestrator review file on
+main (reported to the orchestrator).
 
 **Deferred, written down (review rounds 3 and 4):** two quote escapes remain in the claim check: two stray quotes
 that pair up hide our words between them, and a claim written entirely inside quotes passes. Neither occurred on real
 output (867 typed claims in the four live runs). The proper fix is to mark the log's words where each note is built
 instead of guessing from quote marks; it waits for its own item.
 
-**Open for Kylor (raised at Stop 2):** BC-DO-01-L5-mixed's hand answer still says "Everything else is fine" while one
-order waits; the rule no longer writes it. Rewording the hand answer is outside LOCKED item 9's classes.
-
-Three existing order cases' rule output (F44, F48, MS-S4b) gains the "Not in your ERP" line; their hand answers are
-left as they are.
-
-**Next:** review round 5; then step 3, the client context record (`plan/tasks/CONTEXT_RECORD.md`).
+**Next:** review round 6; then step 3, the client context record (`plan/tasks/CONTEXT_RECORD.md`).
 
 ## Earlier state (2026-11-06, the live run at Stop 2, branch `do/live-run`, not merged)
 
