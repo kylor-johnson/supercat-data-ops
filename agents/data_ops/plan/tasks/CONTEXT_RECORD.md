@@ -1,6 +1,7 @@
 # Task note: the client context record, then the graded rerun (main track step 3)
 
-Written 2026-11-06 by the orchestrator, on Kylor's yes (`plan/LOCKED.md` items 25 and 26). Not started: it begins
+Written 2026-11-06 by the orchestrator, on Kylor's yes (`plan/LOCKED.md` items 25 and 26); revised 2026-11-10 for
+items 29 to 33 (six clients, the ticket sweep's cases, the rerun moved to its own step). Not started: it begins
 after `do/harden` is stamped and merged. The orchestrator re-checks this note against PATH before the paste.
 
 Why: the first live run counted F22's 10 failed NetSuite tries as a catch, but all 10 fell during the integration's
@@ -14,11 +15,12 @@ Branch `do/context-record`, in a worktree. Read `CHARTER.md`, `plan/LOCKED.md`, 
 `~/scratch/dataops/private/integration_timelines_2026-11-06.md` (real names; codes only in the repo).
 
 **Serves** (`PATH.md` section 4)
-- Path step: main track step 3, the client context record (replaces the intent record and the health record), then the graded rerun.
+- Path step: LOCKED item 30 step 3, the client context record (replaces the intent record and the health record) and the ticket sweep's cases. The rerun is step 5, after step 4 widens "every load" to all of a client's data (item 31).
+- CEO frame (item 33): 1.0, naming what broke, for whom and why. Context is what lets a check say "why" and "intended".
 - Skill or job: Skills 1 to 5 now; every later skill reads it (J1, J23, J39; J9 and J44 later).
 - Harness gap: context (Felix R2): integration go-live dates and rules, who builds each feed, intent, each feed's rhythm; the board's "intent record" and "health record" rows.
 - Wedge: 08 order integrity; 01 product ingestion; 05 change propagation.
-- Board case or account: F22 (NetSuite build, Oct 17 to 30); L1 = F32 (QuickBooks, the Nov 2 stop); F28; F15.
+- Board case or account: F22 (NetSuite build, Oct 17 to 30); L1 = F32 (QuickBooks, the Nov 2 stop); F28; F15; L5 = F51 (Business Central) and L6 = F24 (item 32), each with tickets in the sweep.
 
 **Who reads it** (`plan/LOCKED.md` item 8)
 | Output this task changes | Reader | Charter line |
@@ -48,16 +50,33 @@ GitHub); call transcripts (Fathom; transcript, not summary, for anything a check
 - The feed check takes each feed's rhythm from the record: L1's nightly feed missing three nights is a finding.
 - New cases, each with its opposite, frozen from the saved 2026-11-06 reads.
 
-## 3. The rerun, for grading
+## 3. The ticket sweep's cases (private source: `reports/ticket_sweep/TICKET_SWEEP_2026-11-10.md`)
 
-Rerun the four clients on fresh reads after it's built. List the reads at Stop 1 of this step; Kylor approves that
-budget there. Show the private page with the rubric under every note. Kylor grades a handful: this is the run the
-handoff package cites as real output.
+Each as a fixture-form pair (right answer and the wrong one it catches), pseudonyms only. Where no rule exists yet,
+the case is a soft case so the missing list is test-backed; it never fails the suite for a check not built.
+- A products file that holds only the text "null" (4 bytes): the load is a finding, never clean.
+- One day's portal invoice imports failing on many orgs at once: one platform line for Kylor and engineering, no
+  card per client (charter step 3). Soft until the cross-org view exists.
+- Two paired files (options and option groups) loaded in separate runs: the link between them broke. Soft.
+- Customer numbers losing leading zeros on a load, unlinking users from customers. Soft.
+- A rep's order emailed but never reached SuperCat (six tickets): soft here; built in step 6 once the server code
+  confirms the read (a gap in a rep's order sequence, or a synced draft never submitted).
+
+## 3b. Carried from the round 5 review ("fix in the next step")
+- The order checks say "between May 10 and November 6" but count only orders submitted at least 24 hours before
+  the run: say the real window.
+- A1's NOT CHECKED line says "configured for your account": reword.
+- The private run records and private page name an old commit: regenerate them when the rerun runs.
+- Round 6's next-step items, if any, are added here by the orchestrator.
 
 ## 4. Stops and bounds
 
-- **Stop 1:** the record's shape, the four clients' records drafted with sources, the cases planned and the rerun's
-  read list.
-- **Stop 2:** built and pushed, not merged; the rerun page; the evidence record; then a fresh reviewer.
+- **Stop 1:** the record's shape; the six clients' records drafted with sources (L5 and L6 start from the ticket
+  sweep and Kylor's answers); every unknown named as a question for Kylor, in one list; the cases planned.
+- **Stop 2:** built and pushed, not merged; the six records applied to the saved 2026-11-06 reads (L5 and L6 have
+  none, so their lines are NOT CHECKED until step 5); the evidence record; then a fresh reviewer.
+- **Done when:** on the saved reads, the record clears the known false alarms (F22's build-time tries, L1's June
+  orders, L1's nightly feed) and adds none; every line has a source; suites pass; the reviewer stamps.
+- No database reads in this step (Kylor's yes is needed for any; the rerun's reads are listed at step 5).
 - Read-only; no client contact; no alert channel; never touch the company repos; real names private; name-scan
   every commit; never edit orchestrator files. End reports with "Path: step 3. Moved: … Not touched: …".
