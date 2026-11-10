@@ -3,7 +3,20 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-10, step 3 merged at `5611595`)
+## Current state (2026-11-10, late: step 4 at Stop 2, not reviewed)
+
+**Step 4 is built and pushed, not reviewed or merged:** branch `do/every-load` (`be80b12b1`, with the knowledge-base
+fundamentals merged in at `9de810d78`). The orchestrator re-ran the suites on a local merge with main: golden set
+341/341 plain and `--strict`, rule output 132/132 (27 soft missed), claim check 248 / 0 dropped, read guard 26 reads
+declared, path gate and charter lint pass, name scan 563 files and the branch's commit messages clean. Live reads
+for step 4: 26 of the 30 Kylor allowed (LOCKED 37); three inbound-email reads were refused by the database
+("permission denied"). New: every client's data map (both ways, schedules from the deploy repos), EL1 one line per
+load of every file type, `FUNDAMENTALS.md` and `evals/KB_CLAIMS.md` (138 knowledge-base claims checked against code),
+IMPORT_BEHAVIOR for every type, the null file as a finding (LOCKED 35). **Next:** a fresh orchestrator audits the
+whole day's work, then sends a fresh reviewer from `plan/REVIEW_PROMPT.md` on `do/every-load`. Private addendum:
+`ORCHESTRATOR_ADDENDUM_2026-11-10b.md`.
+
+## Earlier state (2026-11-10, step 3 merged at `5611595`)
 
 **Step 3, the client context record, is done.** Stamped in review round 3 and merged `--no-ff` at `5611595` (rounds in
 `plan/reviews/do-context-record_round1..3.md`). Six records (L1 to L6), 62 sourced lines, loader `rules/context_record.py`;
