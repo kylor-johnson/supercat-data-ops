@@ -2,6 +2,7 @@
 """Name scan: fail if any changed file names an active customer (full name or shortname).
 
     python3 -I agents/data_ops/evals/extract/name_scan.py [paths...]      # default: git-changed files
+    python3 -I agents/data_ops/evals/extract/name_scan.py --all          # every tracked file
 
 The customer list never enters this repo: it is read from $DATAOPS_ACTIVE_ORGS (default
 ~/repos/supercat-4.0/ttfv/active_orgs.csv, columns id,name,shortname). Custom export_type values are
@@ -9,6 +10,14 @@ also client names (SESSION_HANDOFF.md, Traps), so they are read from $DATAOPS_EX
 ~/scratch/dataops/private/export_types.txt, one per line; skipped if absent). Shortnames match only as
 a whole word; names match case-insensitively as substrings. ALLOWED_CONTEXTS lists the few phrases
 where a shortname is an ordinary word (the GitHub CLI); they are blanked before the scan.
+
+Review round 5: a client's export type sat in lower case inside a server-code path in a review file, and the scan
+matched export types case-sensitively, so it said 0 hits. Every name now matches case-insensitively, and a name of
+several words (or a CamelCase export type) matches with any separator or none between its words, so it is caught
+inside paths and identifiers too ("Acme Home" also as "acme_home", "acme-home", "AcmeHome", "acme/home"). A shortname
+of 4 or more characters is a whole word between any non-letters, "_" included (inside a snake_case path); a shorter one
+keeps the stricter boundary, since 2- and 3-letter shortnames are ordinary words inside identifiers. Hits print the
+file, the line and the kind of name, never the name. Its test: evals/extract/test_name_scan.py.
 """
 
 from __future__ import annotations
@@ -31,6 +40,32 @@ def changed_files() -> list[Path]:
     return sorted({Path(p) for p in out.split() if p})
 
 
+SEP = r"[\s_\-./]?"  # between a name's words in a path or identifier: one separator, or none
+MIN_WORD = 3  # a name with a shorter word ("The M T ...") matches only as written, or "them t" would hit
+
+
+def words(name: str, camel: bool = False) -> list[str]:
+    """A name's words: split on anything not a letter or digit (and, for an export type, at a CamelCase step)."""
+    split = r"[\W_]+|(?<=[a-z0-9])(?=[A-Z])" if camel else r"[\W_]+"
+    return [w for w in re.split(split, name) if w]
+
+
+def name_patterns(name: str, camel: bool = False) -> list[re.Pattern]:
+    """A name matched case-insensitively as written, and, when every word has MIN_WORD letters or more, with one
+    separator or none between its words ("Acme Home" as "acme_home", "acme-home", "AcmeHome", "acme/home")."""
+    pats = [re.compile(re.escape(name), re.I)]
+    ws = words(name, camel)
+    if len(ws) > 1 and all(len(w) >= MIN_WORD for w in ws):
+        pats.append(re.compile(SEP.join(re.escape(w) for w in ws), re.I))
+    return pats
+
+
+def shortname_pattern(short: str) -> re.Pattern:
+    edge = (r"(?<![A-Za-z0-9])", r"(?![A-Za-z0-9])") if len(short) >= 4 else \
+        (r"(?<![A-Za-z0-9_])", r"(?![A-Za-z0-9_])")
+    return re.compile(edge[0] + re.escape(short) + edge[1], re.I)
+
+
 def load_names() -> list[tuple[str, re.Pattern]]:
     path = Path(os.environ.get("DATAOPS_ACTIVE_ORGS", "~/repos/supercat-4.0/ttfv/active_orgs.csv")).expanduser()
     pats: list[tuple[str, re.Pattern]] = []
@@ -40,14 +75,13 @@ def load_names() -> list[tuple[str, re.Pattern]]:
             short = row["shortname"].strip()
             core = re.sub(r"[,.]?\s*(inc|llc|ltd|co|company|corp)\.?$", "", name, flags=re.I).strip()
             if len(core) >= 4:
-                pats.append((name, re.compile(re.escape(core), re.I)))
+                pats += [("an active customer's name", x) for x in name_patterns(core)]
             if short:
-                flags = re.I
-                pats.append((f"shortname {short}", re.compile(r"(?<![A-Za-z0-9_])" + re.escape(short) + r"(?![A-Za-z0-9_])", flags)))
+                pats.append(("an active customer's shortname", shortname_pattern(short)))
     xt = Path(os.environ.get("DATAOPS_EXPORT_TYPES", "~/scratch/dataops/private/export_types.txt")).expanduser()
     if xt.is_file():
         for x in xt.read_text(encoding="utf-8").split():
-            pats.append(("export type (private list)", re.compile(re.escape(x))))
+            pats += [("export type (private list)", y) for y in name_patterns(x, camel=True)]
     pats += customer_numbers()
     return pats
 
@@ -80,8 +114,13 @@ def customer_numbers() -> list[tuple[str, re.Pattern]]:
             for n in sorted(found) if len(n) >= 5]
 
 
+def tracked_files() -> list[Path]:
+    out = subprocess.run(["git", "ls-files"], capture_output=True, text=True).stdout
+    return sorted(Path(p) for p in out.splitlines() if p)
+
+
 def main(argv: list[str]) -> int:
-    files = [Path(a) for a in argv] or changed_files()
+    files = tracked_files() if argv == ["--all"] else [Path(a) for a in argv] or changed_files()
     pats = load_names()
     hits = 0
     for f in files:
