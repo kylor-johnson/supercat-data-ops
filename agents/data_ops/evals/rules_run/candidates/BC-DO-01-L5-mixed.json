@@ -5,9 +5,9 @@
    "outcome": "available",
    "question": "Did my submitted orders reach my ERP?",
    "tool_facts": [
-    "rule A1 v0.4",
+    "rule A1 v0.5",
     "evaluated 176 of 176",
-    "submitted 176; reached the ERP 174; not reached: no customer number 1, ERP server error 0, other 0, type not taken 0; waiting with no failure 1"
+    "submitted 176; reached the ERP 174; not reached: no customer number 1, refused on the client's data 0 (before go-live 0), ERP server error 0, other 0, type not taken 0; waiting with no failure 1"
    ],
    "answer": "[Needs action] 1 order ($8,800.00) can't go to your ERP until its customer has a customer number.\nJordan Lee sent it from the iPad on October 27, 2026, but its customer has no customer number from your ERP, so it can't be sent. Nobody was notified about it.\nWant us to send this order to your ERP once its customer has a customer number? Reply \"Do it for me\" with the customer's number, or \"I'll do it myself\" (steps below).\nDetails:\nThe order:\n- 121-102726-10, October 27: Harbor Home Co, Confirmed, $8,800.00, from Jordan Lee\nTo do it yourself:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.\n3. Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in.\nIf you reply \"Do it for me\":\n- We put the customer's number on the order, send it to your ERP, and tell you when your ERP has it.\n174 of the 176 orders that reached SuperCat from your reps in this period reached your ERP.\nWhat we checked: 176 of 176 orders that reached SuperCat from your reps between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
    "audience": "client",

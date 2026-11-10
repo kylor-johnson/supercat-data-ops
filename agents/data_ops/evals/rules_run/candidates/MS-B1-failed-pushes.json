@@ -5,9 +5,9 @@
    "outcome": "useful_empty",
    "question": "Did my submitted orders reach my ERP?",
    "tool_facts": [
-    "rule A1 v0.4",
+    "rule A1 v0.5",
     "evaluated 31 of 31",
-    "submitted 31; reached the ERP 31; not reached: no customer number 0, ERP server error 0, other 0, type not taken 0; waiting with no failure 0"
+    "submitted 31; reached the ERP 31; not reached: no customer number 0, refused on the client's data 0 (before go-live 0), ERP server error 0, other 0, type not taken 0; waiting with no failure 0"
    ],
    "answer": "Every order that reached SuperCat from your reps in this period reached your ERP.\nWhat we checked: 31 of 31 orders that reached SuperCat from your reps between October 4 and November 3, 2026, each checked for whether it reached your ERP.",
    "audience": "support",
