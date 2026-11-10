@@ -21,9 +21,10 @@ finding dated before the first ticket about the same thing? We can answer that w
 
 ## Now and next
 
-- **NOW: hardening from the first live run** (`plan/tasks/HARDEN.md`): the run's eight mistakes as tests and fixes,
-  and three shared rules. **Next:** the client context record (go-live dates, order-type rules, intent, rhythm), then
-  rerun the four clients for grading, then the handoff package (`plan/LOCKED.md` items 25 and 26).
+- **NOW: the client context record** (`plan/tasks/CONTEXT_RECORD.md`), step 3 of the eight gated steps in
+  `plan/LOCKED.md` item 30. Hardening is merged (`818cd04`); the ticket sweep is done (private). **Next:** every load
+  across all of a client's data (item 31), the graded rerun on six clients, the orders skill to accepted, adopting
+  the mapper and config audit, then the CEO package. Theme: the CEO's 1.0 (identify) frame, item 33.
 
 ## Bounds
 

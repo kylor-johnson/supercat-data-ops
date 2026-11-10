@@ -3,7 +3,18 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-10, review round 5's fixes, branch `do/harden`, not merged)
+## Current state (2026-11-10, hardening merged at `818cd04`)
+
+**Hardening is done.** Stamped in review round 7 and merged `--no-ff` at `818cd04` after seven rounds (rounds 5 to 7
+under the three-way review, LOCKED 29). On main: golden set 259/259 plain and `--strict`, rule output 93/93 (27 soft
+missed, 0 caught, 6 no rule), claim check 183 outputs / 0 dropped, charter lint 0 hits, name scan `--all` 0 hits. The
+live run (`do/live-run`) was merged earlier (`40f4223`). Known limits: `plan/KNOWN_LIMITS.md`. With Kylor's yes, one
+commit subject on the branch was rewritten before the merge to drop a client name (old tip `db2bad9`, new `c1738b0`,
+trees identical). The ticket sweep (step 2) is done, private. **NOW:** step 3, `plan/tasks/CONTEXT_RECORD.md`, under
+LOCKED 30 to 33. A fresh orchestrator picks up from the private addendum `ORCHESTRATOR_ADDENDUM_2026-11-10.md`.
+
+## Earlier state (2026-11-10, before the merge)
+ (2026-11-10, review round 5's fixes, branch `do/harden`, not merged)
 
 **Review round 5's fixes (2026-11-10).** L2's refusal card counts every order the ERP refused on the client's own data
 on its latest try: ship-to not on file, customer on credit hold, invalid promo code: 3 orders, $66,596.00, each ERP

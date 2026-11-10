@@ -1,5 +1,7 @@
 # Task note: hardening from the first live run (main track step 2)
 
+**Done:** stamped in review round 7 and merged at `818cd04` (2026-11-10). Kept as the record of what this step asked.
+
 Written 2026-11-06 by the orchestrator, on Kylor's yes (`plan/LOCKED.md` items 25 and 26). The first live run
 (`plan/tasks/LIVE_RUN.md`, branch `do/live-run`) found eight mistakes in the agent's own output, and Felix's newest
 review (private copy `~/scratch/dataops/review/felix/felix_v1_execution_working_doc_2026-11-06b.md`, from line 4174)

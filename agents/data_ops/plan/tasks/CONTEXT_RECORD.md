@@ -1,8 +1,8 @@
 # Task note: the client context record, then the graded rerun (main track step 3)
 
 Written 2026-11-06 by the orchestrator, on Kylor's yes (`plan/LOCKED.md` items 25 and 26); revised 2026-11-10 for
-items 29 to 33 (six clients, the ticket sweep's cases, the rerun moved to its own step). Not started: it begins
-after `do/harden` is stamped and merged. The orchestrator re-checks this note against PATH before the paste.
+items 29 to 33 (six clients, the ticket sweep's cases, the rerun moved to its own step). Not started. `do/harden` is merged
+(`818cd04`), so it can begin. The orchestrator re-checks this note against PATH before the paste.
 
 Why: the first live run counted F22's 10 failed NetSuite tries as a catch, but all 10 fell during the integration's
 build, before go-live (Kylor: "any errors flagged before that integration was wrapped up are null"). It listed L1's
@@ -67,7 +67,9 @@ the case is a soft case so the missing list is test-backed; it never fails the s
   the run: say the real window.
 - A1's NOT CHECKED line says "configured for your account": reword.
 - The private run records and private page name an old commit: regenerate them when the rerun runs.
-- Round 6's next-step items, if any, are added here by the orchestrator.
+- From round 6: whether the one-way case (a file's warnings grew once, never went back) should say the log can't
+  tell a grown file from a new one. Ask Kylor at Stop 1; no output today falls in that case.
+- From round 6: an older commit body on main names a repo whose name matches a client. Left in history; Kylor's call.
 
 ## 4. Stops and bounds
 
