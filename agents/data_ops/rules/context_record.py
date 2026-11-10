@@ -237,7 +237,7 @@ def feed_context(rec: dict) -> dict:
             continue
         v = ln["value"]
         feeds[ln["field"]] = {"rhythm": v["rhythm"], "watch_from": v.get("watch_from"), "label": ln["label"],
-                              "line": cite(ln)}
+                              "line": cite(ln), "how": v.get("how")}
     return {"code": rec["org"], "feeds": feeds}
 
 

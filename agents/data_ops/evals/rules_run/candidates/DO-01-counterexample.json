@@ -5,7 +5,7 @@
    "outcome": "suppressed_for_capability",
    "question": "Did my submitted orders reach my ERP?",
    "tool_facts": [
-    "rule A1 v0.7",
+    "rule A1 v0.8",
     "evaluated 0 of 317",
     "export type is blank or Pull: push not configured"
    ],

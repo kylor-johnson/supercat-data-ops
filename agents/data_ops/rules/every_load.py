@@ -26,7 +26,7 @@ from __future__ import annotations
 import re
 
 import load_ledger
-from common import ALERT, NOT_CHECKED, NOTHING, Result, day, parse_ts
+from common import ALERT, NOT_CHECKED, NOTHING, Result, card5, day, parse_ts
 
 RULE_ID = "EL1"
 VERSION = "0.3"
@@ -262,6 +262,42 @@ def _when(at: str) -> str:
     return f"{day(t)} at {at[11:16]} UTC"
 
 
+MEANS = {"null": "Nothing in {what} loaded. A file refused whole changes nothing, so what eCat had stayed as it was, but those loads "
+                 "updated nothing.",
+         "empty": "Nothing in {what} loaded. A file refused whole changes nothing, so what eCat had stayed as it was, but those loads "
+                  "updated nothing.",
+         "options_apart": "Loading options empties every option group's option list (option_importer.rb:48-51), so "
+                          "until an option groups file loads, the option groups list no options."}
+HEADER_ONLY = {"Customers": "One thing to know: a customers file with only its header row isn't refused; it deletes "
+                            "every customer and loads none (customer_importer.rb:169-175)."}
+
+
+def five_parts(findings: list[dict], ctx: dict) -> tuple[list[str], list[str], bool]:
+    """What it means, and whose side each file is on (the client data map; a SuperCat job is SuperCat's side)."""
+    means, source, ours_all = [], [], True
+    by_kind: dict = {}
+    for f in findings:
+        by_kind.setdefault(f["kind"], set()).add(f["feed"])
+    for kind, feeds in sorted(by_kind.items()):
+        what = " and ".join(f"the {x.lower()} files" for x in sorted(feeds))
+        means.append(MEANS[kind].format(what=what))
+    for feed in sorted({f["feed"] for f in findings}):
+        d = (ctx.get("data_in") or {}).get(feed)
+        if not d:
+            ours_all = False
+            source.append(f"{feed}: who sends it: NOT CHECKED (the client data map has no line for it).")
+            continue
+        ours = bool(re.match(r"(?i)supercat", d["mover"]))
+        ours_all = ours_all and ours
+        if ours:
+            source.append(f"{feed}: SuperCat's own job sends it ({d['mover']}; {d['line']}). Support checks the job "
+                          "for the runs that sent nothing.")
+        else:
+            source.append(f"{feed}: it comes from {d['mover']} ({d['line']}). Ask them not to send the file when the "
+                          "export comes back empty." + (" " + HEADER_ONLY[feed] if feed in HEADER_ONLY else ""))
+    return means, source, ours_all
+
+
 def summarize(findings: list[dict]) -> list[str]:
     """One sentence per kind of finding and file type: how many, the first and the latest (support reads every load's
     line below it)."""
@@ -314,6 +350,15 @@ def evaluate(fx: dict) -> Result:
     if findings:
         said = summarize(findings)
         head = "Every load, every file type: " + "; ".join(said) + "."
+        # v0.3 (step 5, LOCKED 40): five parts under the same headline (the run-record line doesn't change); whose
+        # side each file is on comes from the client data map; support only (no client card from this check)
+        means, source, ours = five_parts(findings, ctx)
+        tail = (f"What we checked: {n} of {n} loads, {len(feeds)} file types ({', '.join(feeds)})."
+                + (f" File types with no check of their own: {', '.join(no_own)}." if no_own else ""))
+        body = card5("alert", head.rstrip("."), "", "", means=means, source=source, ours=True,
+                      source_ours=ours, checked="x").split("\n")
+        body = [x for x in body[1:] if not x.startswith("What we checked")]
+        head = "\n".join([head, *body])
         note = "\n".join(["For SuperCat support (not shown to the client):",
                           *[f"- {x}." for x in said],
                           "- One line per load:", *lines])

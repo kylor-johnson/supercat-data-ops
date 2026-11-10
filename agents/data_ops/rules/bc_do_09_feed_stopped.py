@@ -17,15 +17,17 @@ SuperCat's to chase. Never a cause: the card says what did not arrive and since 
 
 from __future__ import annotations
 
+import re
+
 from datetime import datetime, timedelta
 from statistics import median
 
 import load_ledger
-from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, day, day_range, fill, internal_note,
+from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card5, check_banned, day, day_range, fill, internal_note,
                     parse_ts, plural, template)
 
 RULE_ID = "FS1"
-VERSION = "0.3"
+VERSION = "0.4"
 CONTRACT = "BC-DO-09"
 QUESTION = "Are the files that load every day still arriving?"
 RHYTHM_DAYS, RHYTHM_MIN = 28, 24
@@ -208,8 +210,15 @@ def with_context(ctx: dict, feeds: dict, as_of: datetime) -> Result | None:
                          "due": sum(j["due"] for k, j in judged.items() if k in hit),
                          "load": plural(len(hit), "loads", "load"),
                          "last": day(min(j["last"] for j in hit.values())) if reopened else ""})
-    answer = card2("alert", F("headline_ctx"), happened=[F("happened_ctx" if reopened else "happened_ctx_open")],
-                   found=found, checked=checked)
+    # v0.4 (step 5, LOCKED 40): five parts. Whose side comes from the record's "how" (a SuperCat job, or the client's
+    # file); support only either way (no client card for a feed today). No cause: the log says only that no file came.
+    hows = {k: (sched[k].get("how") or "") for k in hit}
+    ours = bool(hows) and all(re.match(r"(?i)supercat", h) for h in hows.values())
+    facts["ctx"]["hows"] = "; ".join(f"{k}: {h or 'who sends it: NOT CHECKED'} ({sched[k]['line']})" for k, h in sorted(hows.items()))
+    facts["ctx"]["names_lower"] = _and(sorted(x.lower() for x in hit))
+    answer = card5("alert", F("headline_ctx"), F("happened_ctx" if reopened else "happened_ctx_open"), "",
+                   happened=found, means=[F("means_ctx")], source=[F("ours_ctx" if ours else "source_ctx")],
+                   ours=True, source_ours=ours, checked=checked)
     note = internal_note(CONTRACT, found + [T("note_trace"), T("note_ctx_cause"), T("note_check")])
     hits = check_banned(answer, CONTRACT)
     if hits:
@@ -299,8 +308,11 @@ def _evaluate(fx: dict) -> Result:
     if still or later:
         facts["stop"]["running"] = _and(still + later)
         happened.append(F("happened_running"))
-    answer = card2("alert", F("headline"), happened=happened, found=found, checked=checked)
-    lines = [T("note_trace"), T("note_check")]
+    # v0.4: five parts; with no client context record, whose file it is isn't known, so that part is left out
+    facts["stop"]["names_lower"] = _and(sorted(x.lower() for x in stopped))
+    answer = card5("alert", F("headline"), " ".join(happened), "", happened=found, means=[F("means_stop")], ours=True,
+                   checked=checked)
+    lines = [T("note_trace"), T("note_check"), T("note_whose")]
     if still or later:
         lines.append(F("note_running"))
     note = internal_note(CONTRACT, lines)

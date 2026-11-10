@@ -7,13 +7,13 @@ from datetime import timedelta
 
 import checks
 import claim_check
-from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, day, day_range, internal_note,
+from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, card5, check_banned, day, day_range, internal_note,
                     parse_ts, plural, template, window_days)
 from facts import latest_read, read_as_of
 from typed import Book, join
 
 RULE_ID = "A1"
-VERSION = "0.7"
+VERSION = "0.8"
 CONTRACT = "BC-DO-01-L5"
 QUESTION = "Did my submitted orders reach my ERP?"
 LOOKBACK_DAYS = 180
@@ -326,7 +326,8 @@ def evaluate_rows(fx: dict) -> Result:
         money_fact("rej.total", refused, "refused")
         for k, v in (("noun", plural(n, "order", "orders")), ("was", plural(n, "was", "were")),
                      ("is", plural(n, "is", "are")), ("it_them", plural(n, "it", "each")),
-                     ("answer", plural(n, "its answer", "each answer"))):
+                     ("answer", plural(n, "its answer", "each answer")),
+                     ("the_orders_cap", plural(n, "The order", "These orders")), ("each", plural(n, "it", "each one"))):
             b.word(f"rej.{k}", v)
 
     parts: dict = {}
@@ -355,6 +356,7 @@ def evaluate_rows(fx: dict) -> Result:
                      ("they_orders", plural(n, "it", "the orders")), ("the_orders", plural(n, "the order", "the orders")),
                      ("about", plural(n, "it", "these")), ("some", " If only some, tell us which." if n > 1 else ""),
                      ("each_number", plural(nc, "the customer's number", "each customer's number")),
+                     ("the_orders_cap", plural(n, "The order", "These orders")), ("is_are", plural(n, "is", "are")),
                      ("number_word", plural(nc, "the customer's number", "each customer's number"))):
             b.word(f"cust.{k}", v)
         b.word("cust.when", when)
@@ -379,10 +381,13 @@ def evaluate_rows(fx: dict) -> Result:
         # failed on an error the card doesn't show; the count stays, without calling the rest fine
         tail.append(F(ELSE_COUNT) if waiting or other or refused or early or built or waiting_built
                     else F(ELSE_FINE))
+        # v0.8 (step 5, LOCKED 40): five parts; the count of the rest says what it means, the source part is the KB's
+        means = [F("means_cust"), tail.pop()]
         parts = {"headline": F("v3_head"), "happened": F("v3_line"), "ask": F("v3_q"), "found": found3,
-                 "self_serve": list(T("steps")), "we_do": [F("v3_we_do")], "tail": tail, "checked": checked,
+                 "means": means, "self_serve": list(T("steps")), "we_do": [F("v3_we_do")],
+                 "source": [T("source_cust")], "tail": tail, "checked": checked,
                  "found_title": T("v3_found_title_one" if n == 1 else "v3_found_title")}
-        outcome, layout = ALERT, "card3"
+        outcome, layout = ALERT, "card5"
     elif refused:  # LOCKED item 27: refused by the client's ERP on the client's own data: a card design, Kylor only
         refused_facts()
         n = len(refused)
@@ -410,11 +415,13 @@ def evaluate_rows(fx: dict) -> Result:
             b.word("erp.noun", plural(len(erp), "order", "orders"))
             b.word("erp.is", plural(len(erp), "is", "are"))
             tail = [F("erp_line")]
-        tail.append(F(ELSE_COUNT) if waiting or other or early or built or waiting_built else F(ELSE_FINE))
+        means = [F("means_rej"), F(ELSE_COUNT) if waiting or other or early or built or waiting_built else F(ELSE_FINE)]
         parts = {"headline": F("rej_head"), "happened": F("rej_line_one" if n == 1 else "rej_line_many"),
-                 "ask": F("rej_q"), "found": found, "tail": tail, "checked": checked,
+                 # no "approve and we fix it": a Resend changes the org, and no new card offers that (LOCKED 15)
+                 "ask": F("rej_q"), "found": found, "means": means, "self_serve": list(T("rej_steps")),
+                 "source": [T("source_rej")], "tail": tail, "checked": checked,
                  "found_title": T("v3_found_title_one" if n == 1 else "v3_found_title")}
-        outcome, layout = ALERT, "card3"
+        outcome, layout = ALERT, "card5"
     elif erp or other:
         audience = "support"
         grp = erp or other
@@ -848,7 +855,7 @@ def _typed_result(b, parts: dict, layout: str, outcome: str, audience: str, note
     left out of what is shown and counted. A dropped required part no longer fails the run (hardening rule 2): the card
     isn't shown, the finding is written for support with its counts, and common.finish names the dropped sentence."""
     req = checks.required_parts(checks.load(checks.CHECKS / "BC-DO-01" / "check.yml"), audience)
-    order = ["headline", "happened", "found", "ask", "self_serve", "we_do", "tail", "checked"]
+    order = ["headline", "happened", "found", "ask", "means", "self_serve", "we_do", "source", "tail", "checked"]
     # the clean headline speaks for every order that reached SuperCat (scope received: LOCKED item 17); a finding's
     # headline counts its own orders; so does a clean run's headline about refusals before go-live (LOCKED item 26)
     about = {"kind": "order", "scope": "received"} if outcome == NOTHING and received_head else {"kind": "order"}
@@ -871,10 +878,10 @@ def _typed_result(b, parts: dict, layout: str, outcome: str, audience: str, note
         answer = card2("alert" if outcome == ALERT else "nothing", head, happened=happened, found=keep.get("found"),
                        tail=keep.get("tail"), checked=keep.get("checked") or f"{submitted:,} of {submitted:,} orders.")
         card = out.kept_card(card)
-    elif layout == "card3":
-        answer = card3("alert", keep["headline"], keep["happened"], keep["ask"], found_title=keep["found_title"],
-                       found=keep.get("found"), self_serve=keep.get("self_serve"), we_do=keep.get("we_do"),
-                       tail=keep.get("tail"), checked=keep["checked"])
+    elif layout == "card5":
+        answer = card5("alert", keep["headline"], keep["happened"], keep["ask"], happened=keep.get("found"),
+                       means=keep.get("means"), self_serve=keep.get("self_serve"), we_do=keep.get("we_do"),
+                       source=keep.get("source"), tail=keep.get("tail"), checked=keep["checked"])
     else:
         answer = card2("alert" if outcome == ALERT else "nothing", keep["headline"], happened=[keep["happened"]],
                        found=keep.get("found"), checked=keep["checked"])

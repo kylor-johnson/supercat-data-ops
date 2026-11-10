@@ -37,7 +37,7 @@ from common import ALERT, NOT_CHECKED, NOTHING, Result, day, day_range, internal
 from facts import Registry
 
 RULE_ID = "RV1"
-VERSION = "0.3"
+VERSION = "0.4"
 CONTRACT = "BC-DO-03"
 AUDIENCE = "support"  # Skill 1: a recurring unknown item is support only; nothing reaches a client (no alert channel)
 QUESTION = "Which accepted files need a review?"
@@ -373,7 +373,14 @@ def _evaluate(fx: dict, led, days: int) -> Result:
     owned_clause(h)
     h.w(").")
     close = _S(typed).w("None was rejected whole. Approve an issue once it is expected and it will not be flagged again.")
-    all_parts = [("headline", [h.claim()]), *parts, ("close", [close.claim()])]
+    # v0.4 (step 5, LOCKED 40): what it means and what to change at the source, from server code; support only
+    means = _S(typed).w("Each refused row didn't load and the rest of each file did; a warning is on a row that was "
+                        "saved (server code: a refused row is skipped, the others are saved).")
+    source = _S(typed).w("Each refused row is corrected in the file where it is made, then the file is sent again. A "
+                         "file that replaces the whole set (customers, inventory) leaves the same rows out again "
+                         "until then.")
+    all_parts = [("headline", [h.claim()]), *parts, ("close", [close.claim()]), ("means", [means.claim()]),
+                 ("source", [source.claim()])]
     res = Result(RULE_ID, VERSION, ALERT, total, total, "",
                  [f"{len(items)} review items, {sum(i['repeating'] for i in items)} repeating"],
                  [{k: v for k, v in i.items() if k != "series"} for i in items])
@@ -450,7 +457,13 @@ def _finish(res: Result, typed: _Typed, parts: list[tuple], note: list[tuple]) -
     card = claim_check.Card(CONTRACT, "internal", typed.as_of,
                             [claim_check.Part(n, c, n in ("headline", "sentence")) for n, c in parts])
     out = claim_check.check(card, typed.reg)
-    res.answer = " ".join(c.text for p in out.kept for c in p.claims)
+    body = " ".join(c.text for p in out.kept if p.name not in ("means", "source") for c in p.claims)
+    extra = {p.name: " ".join(c.text for c in p.claims) for p in out.kept if p.name in ("means", "source")}
+    if extra:  # five parts (LOCKED 40): under Details, so the run-record line keeps the finding's own sentence
+        body = "\n".join([body, "Details:", *[f"{t}\n- {extra[k]}" for k, t in
+                                              (("means", "What it means for the client:"), ("source", "At the source:"))
+                                              if k in extra]])
+    res.answer = body
     res.audience = AUDIENCE
     res.cards = {"card": (card, typed.reg)}
     res.claims = {"card": out.record()}
