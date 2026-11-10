@@ -21,9 +21,10 @@ finding dated before the first ticket about the same thing? We can answer that w
 
 ## Now and next
 
-- **NOW: every load, every file type** (`plan/tasks/EVERY_LOAD.md`), step 4 of the eight gated steps in
-  `plan/LOCKED.md` item 30, covering all 17 file types (items 31, 35, 36). The context record is merged (`5611595`).
-  **Next:** the graded rerun on six clients, the orders skill to accepted, adopting
+- **NOW: findings a person can read, and confirm-once** (`plan/tasks/READABLE_FINDINGS.md`), the first part of
+  step 5 of the eight gated steps in `plan/LOCKED.md` item 30 (items 39 and 40). It starts at its Stop 1. Step 4,
+  every load of every file type, is merged (`046a38c79`).
+  **Next:** the graded rerun's reads on six clients (on Kylor's yes), the orders skill to accepted, adopting
   the mapper and config audit, then the CEO package. Theme: the CEO's 1.0 (identify) frame, item 33.
 
 ## Bounds
