@@ -7,6 +7,9 @@ say. Kylor, 2026-11-04: "this can't keep happening", meaning sessions working on
 
 ## 1. Why: one slice of SuperCat's truth layer
 
+- **The frame leads:** the CEO's four stages, as in `CHARTER.md` "Why this matters". Every step on this path is
+  judged against 1.0 first. Data readiness (Skills 6 and 10) is the next product bet once 1.0 is graded, not a side
+  track; its build slot stays step 7.
 - **The strategy** (truth-layer thesis, `/projects/agentic-commercial-truth-layer-strategy`): SuperCat becomes the
   commercial truth layer for home furnishings. Product truth is the root wedge. "Read first, write later." "The moat
   is not the connector layer; it is the canonical commercial schema, the rule layer, the review loop, and the

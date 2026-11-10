@@ -1,13 +1,34 @@
 # Data ops agent: charter
 
 Approved by Kylor on 2026-11-04 (audit, Stop 1, five rounds); two lines added on 2026-11-06 with his yes (the CEO's
-frame, and data readiness and admin work in "Next"). Every check answers to this page. It replaces the
+frame, and data readiness and admin work in "Next"); re-led on 2026-11-10 with his yes by the CEO's four stages and a
+fourth, unproven result. Every check answers to this page. It replaces the
 bottom-up charter of the foundation session (git history). Sources follow `CONTEXT.md`'s order of authority: Kylor's
 calls first, then live reads and server code, then engineering's Confluence pages. The CEO System pages only name the
 accounts that matter; the blueprint sets direction only. Internally this agent is the Data Health Monitor; that name
 never reaches a client. Orgs are pseudonyms (key private). Inferred lines say so.
 
 ## Why this matters
+
+**What it's for** (Kjael, 2026-11-06, through Kylor): agentic help for client admins and SuperCat's data team with
+operational data work, starting from "this error" and "this thing isn't working". Four stages, in his order:
+
+1. **1.0 Identify.** Name what broke in a client's data, for whom and why: a load, an order that didn't reach the ERP,
+   a feed that stopped, pictures or fields a load left broken, a setting that's wrong. Skills 1 to 5. Two ways in, same
+   skills: the scheduled run notices it, or someone brings the error and the support note answers it without a new
+   query. **This charter is 1.0, read-only.**
+2. **2.0 Resolve.** Name the fix, ask the owner, make it only on their yes (Skill 8). Much later, one kind of fix at a
+   time with no one in the loop, only after a long clean record for that kind. Behind Kylor's decision on writes.
+3. **Data readiness, the growth bet.** A new client's data not being ready stalls deals; checking a file before it
+   loads and mapping a client's export into eCat files (Skills 6 and 10) remove that. A bet, not a result (the fourth
+   result below).
+4. **The team a client doesn't staff.** Routine catalog work on the owner's yes, then the agent runs the client's
+   integration itself (Skill 11, the north star).
+
+Operations is not a committed release in the company plan (blueprint, Oct 29). The CEO's frame and the committed plan
+are different facts, and both stand.
+
+### Where it sits
 
 - **It is the root of SuperCat's strategy.** The truth-layer strategy puts product truth and catalog operations first
   ("the root wedge"), says "read first, write later", and "the moat is not the connector layer; it is the canonical
@@ -23,9 +44,6 @@ never reaches a client. Orgs are pseudonyms (key private). Inferred lines say so
   definition includes "flags conflicting multi-file feeds that overwrite each other, missing-but-expected columns,
   unmapped items". "Next" and "later" grow toward both; Product Ingestion is where the north star lives. (Agent
   Research, Oct 30; the growth direction is Inferred.)
-- **The CEO's frame** (2026-11-06, through Kylor): an agentic tool for SuperCat Operations that helps admins and
-  data/ops teams fix issues, streamline data work and, in time, act for them. Its value: less friction in onboarding
-  and data readiness, so operational blockers stop slowing deals. This charter is the read-first start of that tool.
 
 ## The job
 
@@ -44,23 +62,24 @@ Today it is read-only and reports to Kylor and support. **Every client card goes
 client.** (Kylor's calls: "every import event, not just silent deletions"; topology "scheduled synthesis report,
 internal lane first"; "do not tell clients about existing issues"; "no fixes on live orgs".)
 
-## Three results, and one sign each is working
+## Four results: three that make 1.0 good, one unproven bet
 
 | Result | Sign it is working | Proof that it is a result |
 |---|---|---|
 | **Every load accounted for:** what landed, what didn't and why, and whether a change looks intended | Every load in the period has a line on the run, explained or NOT CHECKED; none is blank | Server code (`IMPORT_BEHAVIOR.md`, `3b499ac27`): customers, inventory and contract prices replace everything with no row-count floor; an all-refused customers file leaves zero customers and no fatal; bad lines are skipped with only a warning; a price column naming an unknown level is dropped with no line. Confluence: "Nothing in the importer refuses a short or empty file." Reads: F44's 20 orders never reached the ERP; F51 and three onboarding loads refused customers. Calls (F22, Oct 22 to 30): orders reached NetSuite but landed wrong (a Hold for Confirmation order became a Sales Order, freight missing, duplicate customers, the PO field held our order number); none of that is visible from our side |
 | **The client hears before their reps notice** | The agent's finding is dated before the first ticket about the same thing | Kylor's card bar: a card reaches the client only if "something they expected didn't happen" and there is a thing to do. F15's two inventory files taking turns were found by Kylor by hand (his Oct 12 email). An onboarding-agent check did flag it on Sep 4 (supercat-4.0 acceptance README, B4), but it ran by hand and alerted nobody. **A check without a schedule and an alert channel is no check** (bar conditions 5 and 6) |
 | **Support doesn't have to dig** | Support answers a data ticket from the note without a new query | Confluence: today's only monitoring is a missed-run alarm and an error log; neither says what a load lost. Kylor: every finding carries a support note |
+| **A new client's data is ready to load sooner** (unproven: the growth bet) | For one new client: the date its data wasn't ready to load, the date it was, and whether that beat doing it by hand | None yet. Until that pair of dates exists, nothing we write says the agent speeds up new business |
 
 No baseline exists yet for any sign. The signs are Inferred (the simplest test for each result).
 
 ## Where this is going
 
-- **Today:** watch and explain every load. Read-only.
-- **Next:** diagnose, and propose the fix to whoever owns it. Help with data readiness (map a client's export into
+- **Today (1.0 Identify):** watch and explain every load. Read-only.
+- **Next (data readiness, and the start of 2.0):** diagnose, and propose the fix to whoever owns it. Help with data readiness (map a client's export into
   eCat files, check a file before it loads) and with the repetitive admin work around the pipe (updating product
   details, marking items discontinued), each change made only on the owner's yes.
-- **Later (Kylor's north star):** the agent runs the client's integration itself: reads the ERP, maps to eCat's format,
+- **Later (2.0 Resolve, then the team a client doesn't staff; Kylor's north star):** the agent runs the client's integration itself: reads the ERP, maps to eCat's format,
   loads. That replaces hand-built pipelines and third-party integrators. Examples (Kylor): F22's NetSuite work and the
   exporter engineering built; F14's third-party integrator; the ERP pulls SuperCat runs for F21, F32, F55 and F56;
   clients who build and maintain their own pipelines. Prior work: supercat-4.0's onboarding mapper, one shared mapper
