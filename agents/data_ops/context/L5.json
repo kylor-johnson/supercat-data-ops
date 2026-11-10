@@ -1,0 +1,18 @@
+{
+  "org": "L5",
+  "same_org_as": ["F51"],
+  "as_of": "2026-11-10",
+  "note": "No 2026-11-06 reads exist for this org: every judgment that needs a read is NOT CHECKED until step 5",
+  "lines": [
+    {"id": "L5-P1", "section": "order_push", "field": "erp", "value": "Business Central; an order the ERP refuses stays stuck whole", "label": "Verified", "source": ["HS-15293", "HS-15210", "HS-15166"]},
+    {"id": "L5-P2", "section": "order_push", "field": "live_since", "value": "before 2026-05-10", "label": "Inferred", "source": ["PR-1288", "PR-1313"], "note": "connector work from 2022"},
+    {"id": "L5-P3", "section": "order_push", "field": "owner_role", "value": "the client's Business Central partner on the ERP side; SuperCat on the export side", "label": "Verified", "source": ["HS-15293", "HS-15226"]},
+    {"id": "L5-R1", "section": "order_rule", "field": "needs", "value": "every option's variant code must exist in Business Central for that item", "label": "Verified", "source": ["HS-15293"]},
+    {"id": "L5-R2", "section": "order_rule", "field": "types", "value": null, "label": "Unknown", "note": "no saved read of the skip non-confirmed setting for this org; read at step 5"},
+    {"id": "L5-D1", "section": "feed", "field": "Products", "value": {"how": "unknown", "rhythm": "every_15_minutes"}, "label": "Inferred", "source": ["HS-15294", "R-1104-ledger"], "note": "the ticket reply says the file was pushed to SFTP from the client's ERP side; who runs it is Unknown (Stop 1 answer 12); rhythm from one morning of 30 loads"},
+    {"id": "L5-D2", "section": "feed", "field": "Inventory", "value": {"how": "unknown", "rhythm": "hourly"}, "label": "Inferred", "source": ["R-1104-ledger"]},
+    {"id": "L5-D3", "section": "feed", "field": "Customers", "value": {"how": "unknown", "rhythm": "every_2_hours"}, "label": "Inferred", "source": ["R-1104-ledger"]},
+    {"id": "L5-K1", "section": "known_pattern", "field": "Products", "value": "a products file holding only the text null, refused whole, the next file clean minutes later: 2026-09-14 15:10 UTC and 2026-11-04 08:07 UTC", "label": "Verified", "source": ["HS-15294", "R-1104-ledger"]},
+    {"id": "L5-I1", "section": "intent", "field": "marked_intended", "value": [], "label": "Verified", "source": ["K-1110"]}
+  ]
+}

@@ -25,7 +25,7 @@ from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, check_banned, da
                     parse_ts, plural, template)
 
 RULE_ID = "FS1"
-VERSION = "0.2"
+VERSION = "0.3"
 CONTRACT = "BC-DO-09"
 QUESTION = "Are the files that load every day still arriving?"
 RHYTHM_DAYS, RHYTHM_MIN = 28, 24
@@ -126,13 +126,120 @@ def judge(firsts: list[str], as_of: datetime) -> dict:
             "missed": missed}
 
 
+RHYTHM_WORDS = {"nightly": "loads nightly", "daily": "loads daily", "hourly": "loads about hourly",
+                "every_2_hours": "loads about every two hours", "every_15_minutes": "loads about every 15 minutes",
+                "by_hand": "loads by hand", "irregular": "loads irregularly", "none": "no live feed"}
+
+
+def scheduled_misses(firsts: list[str], watch_from: str, usual: str | None, as_of: datetime) -> dict:
+    """A feed the client context record says loads every day (Verified), judged day by day from the day the record
+    says the schedule started: each day with no accepted load, once its usual time plus SLACK_HOURS has passed."""
+    runs = sorted(parse_ts(x) for x in firsts if parse_ts(x) <= as_of)
+    have = {r.date() for r in runs}
+    if usual:
+        hh, mm = (int(x) for x in usual.split(":"))
+        minutes = hh * 60 + mm
+    else:
+        firsts_after = [r for r in runs if r.date() >= parse_ts(watch_from).date()]
+        minutes = median(r.hour * 60 + r.minute for r in firsts_after) if firsts_after else 0
+    d0, missed, due_days = parse_ts(watch_from).date(), [], 0
+    while True:
+        due = datetime(d0.year, d0.month, d0.day) + timedelta(minutes=minutes, hours=SLACK_HOURS)
+        if due > as_of:
+            break
+        due_days += 1
+        if d0 not in have:
+            missed.append(d0)
+        d0 += timedelta(days=1)
+    return {"missed": missed, "due": due_days, "last": runs[-1] if runs else None,
+            "usual": f"{int(minutes) // 60:02d}:{int(minutes) % 60:02d}"}
+
+
+def with_context(ctx: dict, feeds: dict, as_of: datetime) -> Result | None:
+    """FS1 with the client context record: a feed the record confirms (Verified) as nightly or daily, with the day its
+    schedule started, is judged on every scheduled day, so a missed night is named even when the feed loaded again
+    since (L1's customers, November 2, 3 and 5). A feed the record says loads by hand, irregularly or not at all is
+    never called stopped; an Inferred rhythm is not judged (NOT CHECKED). With no such feed in the record, None:
+    today's rhythm rule runs. Support only; never a cause."""
+    sched = {k: c for k, c in ctx.items() if c["label"] == "Verified" and c["rhythm"] in ("nightly", "daily")
+             and c.get("watch_from") and k in feeds}
+    if not sched:
+        return None
+    judged = {k: scheduled_misses(feeds[k], c["watch_from"], c.get("usual_time_utc"), as_of) for k, c in sched.items()}
+    hit = {k: j for k, j in judged.items() if j["missed"]}
+    others, inferred = [], False
+    for k in sorted(set(feeds) | {k for k, c in ctx.items() if c["rhythm"] == "none"}):
+        if k in sched:
+            continue
+        c = ctx.get(k)
+        if c is None:
+            others.append(f"{k} (not in the client context record)")
+        elif c["label"] != "Verified" and c["rhythm"] in ("nightly", "daily"):
+            inferred = True
+            others.append(f"{k} ({RHYTHM_WORDS[c['rhythm']]} by the record, {c['label']}: NOT CHECKED)")
+        else:
+            others.append(f"{k} ({RHYTHM_WORDS[c['rhythm']]}, {c['line']})")
+    start = min(parse_ts(c["watch_from"]) for c in sched.values())
+    facts: dict = {"ctx": {"watched": len(sched), "total": len(set(feeds) | set(sched)), "from": day(start),
+                           "others_note": "", "others": _and(others) if others else ""}}
+    T = lambda name: template(CONTRACT, name)  # noqa: E731
+    F = lambda name: fill(T(name), facts)[0]  # noqa: E731
+    if others:
+        facts["ctx"]["others_note"] = " " + F("others_ctx").strip()
+    checked = F("checked_ctx")
+    base = [f"scheduled by the record {len(sched)}; with missed days {len(hit)}; "
+            f"missed {sum(len(j['missed']) for j in judged.values())} of {sum(j['due'] for j in judged.values())}"]
+    if not hit:
+        facts["ctx"]["names"] = _and(sorted(sched))
+        answer = card2("nothing", T("headline_ctx_nothing"), happened=[F("happened_ctx_nothing")], checked=checked)
+        res = Result(RULE_ID, VERSION, NOTHING, len(sched), facts["ctx"]["total"], answer, base, audience="support")
+        res.conditions = {"rhythm_inferred"} if inferred else set()
+        return res
+    found = []
+    for k, j in sorted(hit.items()):
+        c = sched[k]
+        days = [datetime.combine(d0, datetime.min.time()) for d0 in j["missed"]]
+        facts["feed"] = {"name": k, "rhythm": RHYTHM_WORDS[c["rhythm"]], "line": c["line"],
+                         "missed_days": _days_words([d.date() for d in days]), "last": day(j["last"]) if j["last"]
+                         else "none in the read", "usual": j["usual"]}
+        found.append(F("found_ctx"))
+    reopened = all(j["last"] and j["last"].date() > j["missed"][-1] for j in hit.values())
+    facts["ctx"].update({"names": _and(sorted(hit)), "nights": sum(len(j["missed"]) for j in hit.values()),
+                         "due": sum(j["due"] for k, j in judged.items() if k in hit),
+                         "load": plural(len(hit), "loads", "load"),
+                         "last": day(min(j["last"] for j in hit.values())) if reopened else ""})
+    answer = card2("alert", F("headline_ctx"), happened=[F("happened_ctx" if reopened else "happened_ctx_open")],
+                   found=found, checked=checked)
+    note = internal_note(CONTRACT, found + [T("note_trace"), T("note_ctx_cause"), T("note_check")])
+    hits = check_banned(answer, CONTRACT)
+    if hits:
+        raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
+    res = Result(RULE_ID, VERSION, ALERT, len(sched), facts["ctx"]["total"], answer, base, [], note, "support")
+    res.conditions = {"rhythm_inferred"} if inferred else set()
+    return res
+
+
 def evaluate(fx: dict) -> Result:
+    """Review round 1, item 3: LOCKED 25 replaced the health record with the client context record. A run that read
+    a record carries the condition 'context' (its not-checked line names the record); a run without one keeps the
+    line its saved cases carry ('no_context')."""
+    res = _evaluate(fx)
+    res.conditions = set(res.conditions) | {"context" if fx.get("context") else "no_context"}
+    return res
+
+
+def _evaluate(fx: dict) -> Result:
     as_of = parse_ts(fx["as_of"])
     led = load_ledger.from_fixture(fx)
     cov = load_ledger.coverage(led, READ_DAYS)
     if cov:  # hardening rule 1: a rhythm needs the whole window; a capped read judges no feed, and calls none irregular
         return _capped(led, cov)
     feeds = load_ledger.first_ok_per_day(led)
+    ctx = (fx.get("context") or {}).get("feeds")
+    if ctx:  # the client context record gives each feed's rhythm (main track step 3)
+        res = with_context(ctx, feeds, as_of)
+        if res is not None:
+            return res
     judged = {k: judge(v, as_of) for k, v in feeds.items()}
     watched = {k: j for k, j in judged.items() if j["watched"]}
     stopped = {k: j for k, j in watched.items() if j["missed"] >= MISSED_TO_FLAG}

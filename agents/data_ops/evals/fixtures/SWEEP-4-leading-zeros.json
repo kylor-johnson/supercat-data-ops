@@ -1,0 +1,12 @@
+{
+ "header": {
+  "case": "SWEEP-4",
+  "constructed": true,
+  "org": "F0",
+  "what": "customer numbers lost their leading zeros on a load; users linked by the old numbers no longer match",
+  "source": "private ticket sweep 2026-11-10 (saved excerpts); no read in this step",
+  "fixture_run": "This is a frozen fixture, never a customer alert."
+ },
+ "before": "00123",
+ "after": "123"
+}

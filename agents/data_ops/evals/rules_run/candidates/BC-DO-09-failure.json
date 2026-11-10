@@ -5,7 +5,7 @@
    "outcome": "available",
    "question": "Are the files that load every day still arriving?",
    "tool_facts": [
-    "rule FS1 v0.2",
+    "rule FS1 v0.3",
     "evaluated 5 of 7",
     "watched 5 of 7 file types; stopped 5"
    ],

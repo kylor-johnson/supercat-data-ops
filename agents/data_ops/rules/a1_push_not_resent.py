@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from datetime import timedelta
 
 import checks
 import claim_check
@@ -12,7 +13,7 @@ from facts import latest_read, read_as_of
 from typed import Book, join
 
 RULE_ID = "A1"
-VERSION = "0.6"
+VERSION = "0.7"
 CONTRACT = "BC-DO-01-L5"
 QUESTION = "Did my submitted orders reach my ERP?"
 LOOKBACK_DAYS = 180
@@ -201,7 +202,15 @@ def evaluate_rows(fx: dict) -> Result:
     b.as_of = read_as_of(fx, "orders", as_of)  # each section's facts carry their own read's date
     W = dict(source="live_table", frm=win["from"][:10])
     b.put("window.from", first, raw=win["from"][:10], kind="org", metric="date", scope="window", source="live_table")
-    b.put("window.to", last, raw=win["to"][:10], kind="org", metric="date", scope="window", source="live_table")
+    grace = int(win.get("grace_hours") or 0)  # LOCKED 34, class K: the read counts orders submitted a day or more ago
+    if grace:
+        cut = parse_ts(win["to"]) - timedelta(hours=grace)
+        last = day_range(parse_ts(win["from"]), cut)[1]
+        b.put("window.to", last, raw=cut.date().isoformat(), kind="org", metric="date", scope="window", source="live_table")
+        b.word("window.cut", " (submitted at least a day before this run)")
+    else:
+        b.put("window.to", last, raw=win["to"][:10], kind="org", metric="date", scope="window", source="live_table")
+        b.word("window.cut", "")
     b.put("orders.submitted", f"{submitted:,}", raw=submitted, kind="order", metric="total", scope="received", **W)
     b.put("orders.exported", f"{exported:,}", raw=exported, kind="order", metric="count", scope="received", **W)
     b.word("skipped.note", "")
@@ -216,17 +225,33 @@ def evaluate_rows(fx: dict) -> Result:
 
     taken = set(fx.get("types_taken") or [])
     skip_nc = bool(org.get("skip_nonconfirmed"))
+    ctx = fx.get("context") or {}
+    rule = ctx.get("types")  # the client context record's order-type rule (Verified only), else today's guess
+    never = set(rule.get("never_sent") or []) | set(rule.get("never_as_sales_order") or []) if rule else set()
     rows, skipped = [], []
     b.as_of = read_as_of(fx, "stuck", as_of)
     for r in fx.get("stuck") or []:
         typ = r.get("type")
-        if (taken and typ not in taken) or (skip_nc and typ != "Confirmed"):
+        if rule is not None:
+            out = typ in never or (skip_nc and typ != "Confirmed")
+        else:
+            out = (taken and typ not in taken) or (skip_nc and typ != "Confirmed")
+        if out:
             skipped.append(r)
         else:
             cls = classify(r.get("error_text", ""))
             said = refused_on_client_data(r) if cls in ("other", "erp") else ""
             rows.append({**r, "cls": "refused" if said else cls, "erp_said": said})
-    if skipped:
+    if rule is not None:  # waiting orders of a type the client's rules never send are never waiting either
+        skipped += [w for w in fx.get("waiting_no_failure") or []
+                    if w.get("type") in never or (skip_nc and w.get("type") != "Confirmed")]
+    if skipped and rule is not None:  # the client's own rules say these types never go to the ERP
+        n = len(skipped)
+        b.put("skipped.count", n, kind="order", metric="count", scope="type_not_sent", **W)
+        for k, v in (("is", plural(n, "is", "are")), ("it", plural(n, "it", "they")), ("isnt", plural(n, "isn't", "aren't"))):
+            b.word(f"skipped.{k}", v)
+        b.word("skipped.note", join([" ", F("skipped_rule_note")]))
+    elif skipped:
         n = len(skipped)
         b.put("skipped.count", n, kind="order", metric="count", scope="type_not_taken", **W)
         for k, v in (("is", plural(n, "is", "are")), ("it", plural(n, "it", "they")), ("isnt", plural(n, "isn't", "aren't"))):
@@ -248,8 +273,32 @@ def evaluate_rows(fx: dict) -> Result:
     live_since = str(org.get("push_live_since") or "")[:10]
     refused = [r for r in rows if r["cls"] == "refused" and not (live_since and r["created"][:10] < live_since)]
     early = [r for r in rows if r["cls"] == "refused" and r not in refused]
+    # With a client context record, an order dated before the push went live is build noise in every class, not only
+    # a refusal (LOCKED 26; judged by the order's date, the only date the reads keep: Stop 1 answer 5). Without one,
+    # only refusals are (the hardening rule, unchanged).
+    built = []
+    if ctx.get("live_since") and live_since:
+        built = [r for r in rows if r["cls"] != "refused" and r["created"][:10] < live_since]
+        rows = [r for r in rows if r not in built]
+        cust = [r for r in cust if r not in built]
+        erp = [r for r in erp if r not in built]
+        other = [r for r in other if r not in built]
     dup = [r for r in other if already_exists(r)]  # review round 5: support-only, the ERP may already hold them
-    waiting = fx.get("waiting_no_failure") or []
+    waiting = [w for w in fx.get("waiting_no_failure") or [] if w not in skipped]
+    waiting_built = []
+    if ctx.get("live_since") and live_since:
+        waiting_built = [w for w in waiting if w["created"][:10] < live_since]
+        waiting = [w for w in waiting if w not in waiting_built]
+    out_rows = []
+    if ctx:
+        out_rows = (list(skipped) if rule is not None else []) + \
+            (list(early) + built + waiting_built if ctx.get("live_since") else [])
+    counted = submitted - len(out_rows)
+    if out_rows:
+        b.put("orders.counted", f"{counted:,}", raw=counted, kind="order", metric="total", scope="received", **W)
+        b.put("orders.out", len(out_rows), kind="order", metric="count", scope="not_counted", **W)
+    ELSE_COUNT = "else_count_ctx" if out_rows else "else_count"
+    ELSE_FINE = "else_fine_ctx" if out_rows else "else_fine"
     checked = F("checked")
     base = [f"submitted {submitted}; reached the ERP {orders.get('exported')}; not reached: no customer number {len(cust)}, "
             f"refused on the client's data {len(refused)} (before go-live {len(early)}), "
@@ -328,7 +377,8 @@ def evaluate_rows(fx: dict) -> Result:
             tail.append(F("refused_line"))
         # mistake 3 (hardening): no "Everything else is fine" while other orders wait with no failure recorded or
         # failed on an error the card doesn't show; the count stays, without calling the rest fine
-        tail.append(F("else_count") if waiting or other or refused or early else F("else_fine"))
+        tail.append(F(ELSE_COUNT) if waiting or other or refused or early or built or waiting_built
+                    else F(ELSE_FINE))
         parts = {"headline": F("v3_head"), "happened": F("v3_line"), "ask": F("v3_q"), "found": found3,
                  "self_serve": list(T("steps")), "we_do": [F("v3_we_do")], "tail": tail, "checked": checked,
                  "found_title": T("v3_found_title_one" if n == 1 else "v3_found_title")}
@@ -360,7 +410,7 @@ def evaluate_rows(fx: dict) -> Result:
             b.word("erp.noun", plural(len(erp), "order", "orders"))
             b.word("erp.is", plural(len(erp), "is", "are"))
             tail = [F("erp_line")]
-        tail.append(F("else_count") if waiting or other or early else F("else_fine"))
+        tail.append(F(ELSE_COUNT) if waiting or other or early or built or waiting_built else F(ELSE_FINE))
         parts = {"headline": F("rej_head"), "happened": F("rej_line_one" if n == 1 else "rej_line_many"),
                  "ask": F("rej_q"), "found": found, "tail": tail, "checked": checked,
                  "found_title": T("v3_found_title_one" if n == 1 else "v3_found_title")}
@@ -422,21 +472,34 @@ def evaluate_rows(fx: dict) -> Result:
         parts = {"headline": F("headline_early"), "happened": T("happened_early"), "checked": checked}
         outcome, layout = NOTHING, "card2"
     else:
-        parts = {"headline": F("headline_nothing", ("orders.submitted", "orders.exported")),
+        parts = {"headline": F("headline_nothing_ctx", ("orders.counted", "orders.exported")) if out_rows
+                 else F("headline_nothing", ("orders.submitted", "orders.exported")),
                  "happened": T("happened_nothing"), "checked": checked}
         outcome, layout = NOTHING, "card2"
 
     notes = _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted, refused, early, live_since, dup)
+    notes += _context_lines(b, F, fx, org, ctx, built, waiting_built, live_since, W)
     b.as_of = b.card_as_of
-    res = _typed_result(b, parts, layout, outcome, audience, notes, submitted, base, rows, received_head=not early)
+    res = _typed_result(b, parts, layout, outcome, audience, notes, submitted, base, rows,
+                        received_head=not early or bool(out_rows))
     res.record_extra = not_reached_lines(cust, erp, other, skipped, waiting, submitted, exported, refused, early,
-                                         live_since, dup)
+                                         live_since, dup, built, waiting_built, rule is not None, apart=bool(ctx),
+                                         excluded=out_rows)
+    res.record_extra += build_tries_line(fx, live_since if ctx.get("live_since") else "")
     res.conditions_extra = {"refused"} if (refused or early) and not live_since else set()
+    before = str(ctx.get("live_before") or "")  # review round 1, item 4: an Inferred go-live is used, and says so
+    if before and refused and all(r["created"][:10] >= before for r in refused):
+        res.conditions_extra.discard("refused")
+        res.conditions_extra.add("refused_live_inferred")
+        res.record_extra.append(f"Order push go-live: before {day(parse_ts(before))} ({ctx.get('live_line', '')}; "
+                                f"sources {ctx.get('live_sources', '')}); every refused order is dated after it.")
+    res.conditions_extra |= set(ctx.get("unknown") or [])
     return res
 
 
 def not_reached_lines(cust, erp, other, skipped, waiting, submitted: int, exported: int, refused=(), early=(),
-                      live_since: str = "", dup=()) -> list[str]:
+                      live_since: str = "", dup=(), built=(), waiting_built=(), by_rule: bool = False,
+                      apart: bool = False, excluded=()) -> list[str]:
     """Hardening rule 2 (review rounds 1 and 2): the run-record line and the support note account for every order that
     hasn't reached the ERP, each class with its count and dollars, and how many of the orders reached it. The listed
     orders are checked against submitted minus exported from the order-type read: any the waiting read doesn't list
@@ -452,14 +515,21 @@ def not_reached_lines(cust, erp, other, skipped, waiting, submitted: int, export
                 f", so your ERP may already hold {plural(len(dup), 'it', 'them')}"),
                ([r for r in other if r not in dup],
                 "failed on other errors, from your ERP or from SuperCat's own checks before sending", ""),
-               (skipped, "of an order type your ERP took none of in this period", ", not counted"),
-               (waiting, "waiting more than a day with no failure recorded", "")]
+               (built, f"failed before the order push went live on {went_live}", ", during the build, not counted"),
+               (skipped, "of an order type the client's rules don't send to the ERP" if by_rule
+                else "of an order type your ERP took none of in this period",
+                ", counted: which order types go is NOT CHECKED" if apart and not by_rule else ", not counted"),
+               (waiting, "waiting more than a day with no failure recorded", ""),
+               (waiting_built, f"waiting with no try since before the order push went live on {went_live}",
+                ", before go-live, not counted")]
     live = [(rs, what, tail) for rs, what, tail in classes if rs]
     listed = sum(len(rs) for rs, _w, _t in live)
     gap = (submitted - exported) - listed
+    if apart:  # with a client context record: what it excludes leaves the totals, counted on its own
+        return _apart_lines(live, excluded, submitted, exported, gap)
     if not live and not gap:
         return []
-    if not gap and len(live) == 1 and not skipped and not waiting and not early:
+    if not gap and len(live) == 1 and not skipped and not waiting and not early and not built and not waiting_built:
         return []
     total = lambda rs: sum(float(r.get("total") or 0) for r in rs)  # noqa: E731
     money = _money(sum(total(rs) for rs, _w, _t in live))
@@ -476,6 +546,123 @@ def not_reached_lines(cust, erp, other, skipped, waiting, submitted: int, export
         head = f"{listed} {plural(listed, 'order', 'orders')} ({money})"
     return [f"Not in your ERP: {head}: {'; '.join(each)}. {exported:,} of the {submitted:,} orders that reached SuperCat "
             "from your reps in this period reached your ERP."]
+
+
+def _apart_lines(live, excluded, submitted, exported, gap) -> list[str]:
+    """Review round 1, items 1 and 2: with a client context record, orders before go-live and orders of a type the
+    client's rules never send are never in the not-in-ERP total or the N of M; they are named on their own line."""
+    # review round 2: one excluded set, the one the card counts with: an order leaves the count only when a record
+    # line excludes it (a stated order-type rule, or a stated go-live); a type guessed out stays counted
+    excluded_ids = {id(r) for r in excluded}
+    out = [(rs, w, t) for rs, w, t in live if rs and all(id(r) in excluded_ids for r in rs)]
+    kept = [(rs, w, t) for rs, w, t in live if (rs, w, t) not in out]
+    n_out = sum(len(rs) for rs, _w, _t in out)
+    counted = submitted - n_out
+    total = lambda rs: sum(float(r.get("total") or 0) for r in rs)  # noqa: E731
+    lines = []
+    n_not = len([r for rs, _w, _t in kept for r in rs]) + max(gap, 0)
+    if kept or gap:
+        each = [f"{len(rs)} {w} ({_money(total(rs))}{t})" for rs, w, t in kept]
+        money = _money(sum(total(rs) for rs, _w, _t in kept))
+        listed_kept = sum(len(rs) for rs, _w, _t in kept)
+        if gap > 0:
+            head = f"{n_not} {plural(n_not, 'order', 'orders')} ({money} for the {listed_kept} listed)"
+            each.append(f"{gap} more the waiting-orders read doesn't list (dollars NOT CHECKED: the reads' windows "
+                        "differ)")
+        elif gap < 0:
+            head = f"{listed_kept} {plural(listed_kept, 'order', 'orders')} ({money})"
+            each.append(f"the waiting-orders read lists {-gap} more than the order counts show not reached (NOT "
+                        "CHECKED which: the reads' windows differ)")
+        else:
+            head = f"{listed_kept} {plural(listed_kept, 'order', 'orders')} ({money})"
+        lines.append(f"Not in your ERP: {head}: {'; '.join(each)}.")
+    if out:
+        lines.append("Not counted (client context record): " +
+                     "; ".join(f"{len(rs)} {w} ({_money(total(rs))})" for rs, w, _t in out) + ".")
+    if lines:
+        lines.append(f"{exported:,} of the {counted:,} counted orders that reached SuperCat from your reps in this "
+                     f"period reached your ERP" + (f"; {n_out} not counted." if n_out else "."))
+    return [" ".join(lines)] if lines else []
+
+
+def build_tries_line(fx: dict, live_since: str) -> list[str]:
+    """LOCKED 26, class J (MS-B1): orders that failed a try before the push went live and reached the ERP later are
+    build noise: one run-record line saying so, never counted as a catch."""
+    if not live_since:
+        return []
+    later = [r for r in fx.get("failed_then_exported") or [] if r["created"][:10] < live_since]
+    if not later:
+        return []
+    dates = sorted(r["created"][:10] for r in later)
+    first, last = day_range(parse_ts(dates[0]), parse_ts(dates[-1]))
+    when = f"on {day(parse_ts(dates[0]))}" if dates[0] == dates[-1] else f"between {first} and {last}"
+    n = len(later)
+    return [f"Failed tries during the build: {n} {plural(n, 'order', 'orders')} failed a try {when}, before the order "
+            f"push went live on {day(parse_ts(live_since))}, and reached the ERP later: not counted."]
+
+
+def _context_lines(b, F, fx: dict, org: dict, ctx: dict, built, waiting_built, live_since: str, W: dict) -> list:
+    """The support note's lines that read the client context record: go-live and its line, the orders before it, and
+    order types the client's rules never send that were marked sent (Stop 1 answer 4: how they landed is NOT
+    CHECKED; never stuck, never a card)."""
+    lines: list = []
+    if not ctx:
+        return lines
+    if ctx.get("live_since") and (built or waiting_built):
+        b.put("ctx.live", day(parse_ts(ctx["live_since"])), raw=ctx["live_since"], kind="org", metric="date",
+              scope="push_live_since_ctx", source="context_record")
+        b.put("ctx.line", ctx.get("live_line", "client context record"), kind="org", metric="code", scope="context_line", source="context_record")
+        groups = (("built", built, "nbb", "note_built"), ("wbuilt", waiting_built, "nwb", "note_waiting_built"))
+        for key, group, fid, name in groups:
+            if not group:
+                continue
+            b.put(f"{key}.count", len(group), kind="order", metric="count", scope=f"{key}_before_live", **W)
+            b.put(f"{key}.total", _money(sum(float(r.get("total") or 0) for r in group)), kind="order", metric="money",
+                  scope=f"{key}_before_live", **W)
+            dates = sorted(r["created"][:10] for r in group)
+            f2, l2 = day_range(parse_ts(dates[0]), parse_ts(dates[-1]))
+            b.put(f"{key}.first", f2, raw=dates[0], kind="order", metric="date", scope=f"{key}_before_live",
+                  source="live_table")
+            b.put(f"{key}.last", l2, raw=dates[-1], kind="order", metric="date", scope=f"{key}_before_live",
+                  source="live_table")
+            b.word(f"{key}.noun", plural(len(group), "order", "orders"))
+            items = []
+            for i, r in enumerate(group):
+                b.put("li.number", r["number"], fid=f"{fid}{i}.number", kind="order", metric="code", scope="order",
+                      source="live_table")
+                items.append(b.say("{li.number}"))
+            b.word(f"{key}.list", _and_said(items))
+            lines.append((name, F(name)))
+    later = [r for r in fx.get("failed_then_exported") or []
+             if ctx.get("live_since") and live_since and r["created"][:10] < live_since]
+    if later:
+        if "ctx.live" not in b.reg:
+            b.put("ctx.live", day(parse_ts(ctx["live_since"])), raw=ctx["live_since"], kind="org", metric="date",
+                  scope="push_live_since_ctx", source="context_record")
+            b.put("ctx.line", ctx.get("live_line", "client context record"), kind="org", metric="code", scope="context_line", source="context_record")
+        b.word("ftb.erp", _erp_name(org))
+        b.put("ftb.count", len(later), kind="order", metric="count", scope="failed_before_live", **W)
+        lines.append(("note_failed_build", F("note_failed_build")))
+    rule = ctx.get("types")
+    if rule:
+        never = list(rule.get("never_sent") or []) + list(rule.get("never_as_sales_order") or [])
+        counts = {t.get("type"): t for t in fx.get("type_counts") or []}
+        taken = set(fx.get("types_taken") or [])
+        b.word("ns.erp", _erp_name(org))
+        b.put("ns.line", ctx.get("types_line", "client context record"), kind="org", metric="code", scope="context_types_line", source="context_record")
+        for i, typ in enumerate(never):
+            tc = counts.get(typ)
+            if tc is not None and int(tc.get("exported") or 0) > 0:
+                n = int(tc["exported"])
+                b.put("ns.count", n, fid=f"ns{i}.count", kind="order", metric="count", scope=f"marked_sent_{i}", **W)
+                b.word("ns.type", typ)
+                b.word("ns.noun", plural(n, "order", "orders"))
+                b.word("ns.it", plural(n, "it", "they"))
+                lines.append((f"note_never_sent{i}", F("note_never_sent_count")))
+            elif tc is None and typ in taken:
+                b.word("ns.type", typ)
+                lines.append((f"note_never_sent{i}", F("note_never_sent")))
+    return lines
 
 
 def _tries(r: dict) -> list[str]:
@@ -577,15 +764,21 @@ def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted, re
             b.word("note.waiting", _and_said(items))
             lines.append(("note_waiting", F("note_waiting", ("code.a1",))))
     later = fx.get("failed_then_exported") or []
+    ctx_live = str(((fx.get("context") or {}).get("live_since")) or "")[:10]
+    # LOCKED 26, class J: with a recorded go-live, the tries before it get their own line (_context_lines); this line
+    # counts only the ones after it. Every try is still named below for support (LOCKED 10).
+    post = [r for r in later if r["created"][:10] >= ctx_live] if ctx_live else later
     b.as_of = read_as_of(fx, "failed_then_exported", b.card_as_of)
-    if later:  # read R3: orders that failed a try and reached the ERP on a later one, named for support (MS-B1)
+    if later:
         b.word("ft.erp", erp_name)
-        b.put("ft.count", len(later), kind="order", metric="count", scope="failed_then_exported", **W)
-        dates = sorted(r["created"][:10] for r in later)
+    if post:  # read R3: orders that failed a try and reached the ERP on a later one, named for support (MS-B1)
+        b.put("ft.count", len(post), kind="order", metric="count", scope="failed_then_exported", **W)
+        dates = sorted(r["created"][:10] for r in post)
         f2, l2 = day_range(parse_ts(dates[0]), parse_ts(dates[-1]))
         b.put("ft.first", f2, raw=dates[0], kind="order", metric="date", scope="failed_then_exported", source="live_table")
         b.put("ft.last", l2, raw=dates[-1], kind="order", metric="date", scope="failed_then_exported", source="live_table")
         lines.append(("note_failed_then", F("note_failed_then", ("orders.submitted",))))
+    if later:
         if erp_name == "NetSuite":
             if "code.netsuite" not in b.reg:
                 b.put("code.netsuite", NETSUITE_EMAIL_LINES, kind="org", metric="code", scope="netsuite_email",
@@ -726,7 +919,7 @@ def _evaluate_v02(fx: dict) -> Result:
         submitted = sum(g.get("n", 0) for g in fx.get("order_groups", []))
         return Result(
             RULE_ID, VERSION, NOT_CHECKED, 0, submitted,
-            "NOT CHECKED: no order push to an ERP is configured for your account, so this "
+            "NOT CHECKED: no order push to an ERP is set up for this org, so this "
             f"check did not run (evaluated 0 of {submitted} submitted orders in the last {days} days).",
             ["export type is blank or Pull: push not configured"],
         )

@@ -1,0 +1,14 @@
+{
+  "org": "L4",
+  "same_org_as": ["F15"],
+  "as_of": "2026-11-10",
+  "lines": [
+    {"id": "L4-P1", "section": "order_push", "field": "erp", "value": "none: export type Pull (the client picks orders up)", "label": "Verified", "source": ["R-1106-a1_orders"]},
+    {"id": "L4-D1", "section": "feed", "field": "Inventory", "value": {"how": "unknown", "rhythm": "daily", "usual_time_utc": "06:00"}, "label": "Verified", "source": ["R-1106-ledger_counts"], "note": "daily on 91 of 91 days, Aug 8 to Nov 6 (saved read); a live feed, not an onboarding import; the sender is unknown (Stop 1 answer 10)"},
+    {"id": "L4-D2", "section": "feed", "field": "Products", "value": {"how": "unknown", "rhythm": "irregular"}, "label": "Inferred", "source": ["R-1106-ledger_counts"]},
+    {"id": "L4-D3", "section": "feed", "field": "Product Stories", "value": {"how": "unknown", "rhythm": "irregular"}, "label": "Inferred", "source": ["R-1106-ledger_counts"]},
+    {"id": "L4-D4", "section": "feed", "field": "Images", "value": {"how": "unknown", "rhythm": "irregular"}, "label": "Inferred", "source": ["R-1106-ledger_counts"]},
+    {"id": "L4-D5", "section": "feed", "field": "Customers", "value": {"how": "unknown", "rhythm": "irregular"}, "label": "Inferred", "source": ["R-1106-ledger_counts"]},
+    {"id": "L4-I1", "section": "intent", "field": "marked_intended", "value": [], "label": "Verified", "source": ["K-1110"], "note": "one inventory file covering both brands is not marked intended: no source names who decided it (Stop 1 answer 11); the saved read shows one file shape since Oct 15, the board says the fix was Oct 19"}
+  ]
+}

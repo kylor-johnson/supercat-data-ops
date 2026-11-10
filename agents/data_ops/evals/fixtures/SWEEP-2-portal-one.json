@@ -1,0 +1,13 @@
+{
+ "header": {
+  "case": "SWEEP-2",
+  "constructed": true,
+  "org": "F0",
+  "what": "one org's portal invoice import refused whole; no other org that day",
+  "source": "private ticket sweep 2026-11-10 (saved excerpts); no read in this step",
+  "fixture_run": "This is a frozen fixture, never a customer alert."
+ },
+ "day": "2026-09-11",
+ "orgs_refused_whole": 1,
+ "feed": "Portal Invoices"
+}

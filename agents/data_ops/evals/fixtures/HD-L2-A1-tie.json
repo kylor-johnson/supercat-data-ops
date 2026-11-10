@@ -13,7 +13,8 @@
  "window": {
   "from": "2026-05-10",
   "to": "2026-11-06",
-  "days": 180
+  "days": 180,
+  "grace_hours": 24
  },
  "read_status": "ok",
  "orders": {
@@ -156,5 +157,5 @@
    "has_customer_number": false
   }
  ],
- "frozen": "live run 2026-11-06, client L2, check BC-DO-01-L5; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; custom export type replaced by an X-code; derived from HD-L2-A1.json: the two orders whose only message is the PO# 400 removed, so two messages tie at the top (derived; the opposite for the tie wording, review round 4); the refusals on the client's own data removed too (LOCKED item 27; review round 5)"
+ "frozen": "live run 2026-11-06, client L2, check BC-DO-01-L5; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; custom export type replaced by an X-code; derived from HD-L2-A1.json: the two orders whose only message is the PO# 400 removed, so two messages tie at the top (derived; the opposite for the tie wording, review round 4); the refusals on the client's own data removed too (LOCKED item 27; review round 5); class K (LOCKED 34): the read counted orders submitted at least 24 hours before the run (a1_orders: submit_date < now() - interval '24 hours')"
 }

@@ -618,3 +618,118 @@ Counts: item 27 32; new case 6; round 5 fix 2 3
 | HD-R5-inventory-took-turns | new case | pass | (none) | "Review round 5: L4's 34 inventory loads had two files taking turns October 7 to 14 (warning blocks of 3,334 and 25,066 characters; both loaded a minute apart on October 8, 10 and 12) and one file sin ... |
 | HD-R5-inventory-same-file | new case | trip | (none) | "Wrong (do/harden at 18f387b, review round 5): 'the same file each time' over 34 loads while two files took turns October 7 to 14." |
 | HD-R5-inventory-one-file | new case | pass | (none) | "Review round 5, opposite: L4's loads from October 15 only (derived), one file shape every time: 'the same file each time' stays, a clean run-record line." |
+
+## The client context record (v0.34 to v0.35, 2026-11-10, main track step 3)
+
+Classes: D ("configured for your account" reworded), J (LOCKED 26: a finding before go-live becomes a run-record line), K (LOCKED 34: the order checks state the real window), H (LOCKED 34: the one-way inventory line added where the check's declared line applies). Built by evals/extract/context_build.py.
+
+| Case | Class | Where | Before | After |
+|---|---|---|---|---|
+| DO-01-counterexample | D | answer | "configured for your account" | "set up for this org" |
+| DO-01-counterexample | D | run_record_line | "configured for your account" | "set up for this org" |
+| DO-01-counterexample | D | turn_must_contain answer | ["NOT CHECKED", "push", "configured", "evaluated 0 of 317"] | ["NOT CHECKED", "push", "set up for this org", "evaluated 0 of 317"] |
+| DO-01-false | D | turn_must_contain answer | ["NOT CHECKED", "push", "configured", "evaluated 0 of 317"] | ["NOT CHECKED", "push", "set up for this org", "evaluated 0 of 317"] |
+| BC-DO-08-normal | H (LOCKED 34) | run_record_line | (no line) | "Whether the file grew or a different file took its place: NOT CHECKED (the import log keeps no row count or file name)." |
+| BC-DO-08-normal | H (LOCKED 34) | answer | (no line) | "Whether the file grew or a different file took its place: NOT CHECKED (the import log keeps no row count or file name)." |
+| MS-B1-failed-pushes | J | internal_note | "For SuperCat support (not shown to the client):\n- 10 of the 31 orders failed on a try to NetSuite and reached it on a la" | "For SuperCat support (not shown to the client):\n- Error email: the NetSuite exporter emails the error recipients each ti" (the rule's output with L3's record) |
+| MS-B1-failed-pushes | J | run_record_line | "Orders to the ERP: clean, see the support note. Every order that reached SuperCat from your reps in this period reached " | "Orders to the ERP: clean, see the support note. Every order that reached SuperCat from your reps in this period reached " (the rule's output with L3's record) |
+| MS-B1-failed-pushes | J | turn_must_contain run_record_line | (none) | ["Failed tries during the build: 10 orders failed a try between October 17 and October 28, 2026, before the order push went live on October 30, 2026"] |
+| MS-B1-failed-pushes | J | turn_must_contain internal_note | (none) | ["before the order push went live on October 30, 2026 (client context record L3-P3, Verified)"] |
+| MS-S2c-drift | H (LOCKED 34) | run_record_line | (no line) | "Whether the file grew or a different file took its place: NOT CHECKED (the import log keeps no row count or file name)." |
+| MS-S2c-drift | H (LOCKED 34) | answer | (no line) | "Whether the file grew or a different file took its place: NOT CHECKED (the import log keeps no row count or file name)." |
+| HD-R2-orders-sentence-dropped | K | internal_note | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-R2-orders-sentence-dropped | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-R2-orders-not-checked | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-R2-orders-not-checked | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-M2-orders-typed-zero | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-M2-orders-typed-zero | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-M2-orders-not-checked | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-M2-orders-not-checked | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-M2-orders-tied-messages | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-M2-orders-tied-messages | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-ship-to-card | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-ship-to-card | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-ship-to-support-only | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-ship-to-support-only | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-one-order-card | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-one-order-card | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-ours-support-only | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-ours-support-only | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-po-exists-support-only | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-po-exists-support-only | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-po-exists-card | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-po-exists-card | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-before-live | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-before-live | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-before-live-only | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-I27-before-live-only | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-M3-orders-waiting | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-M3-orders-waiting | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-M3-orders-else-fine | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-M3-orders-else-fine | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-M3-orders-none-waiting | K | answer | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| HD-M3-orders-none-waiting | K | run_record_line | "between May 10 and November 6, 2026" | "between May 10 and November 5, 2026 (submitted at least a day before this run)" |
+| CR-W1-before-go-live | new case | pass | (none) | "L1: the order push went live 2026-10-13 (the export type was switched from Pull on the go-live call). The 22 orders from June 17 to October 8 ($110,99" |
+| CR-W1-listed-as-waiting | new case | trip | (none) | "Wrong (the run without the record): the 22 orders from before go-live listed as waiting." |
+| CR-T1-type-never-sent | new case | pass | (none) | "L3 (constructed order): a Hold for Confirmation order that failed a try after go-live. The client's rules never send HFC as a sales order, so it is no" |
+| CR-T1-type-as-stuck | new case | trip | (none) | "Wrong (without the record): the HFC order counted as a failed order." |
+| CR-B2-build-tries-l3 | new case | pass | (none) | "L3 on the saved November 6 reads: 10 orders failed a try October 17 to 28 and reached NetSuite later; go-live October 30 (Kylor; LOCKED 26)." |
+| CR-B2-build-tries-counted | new case | trip | (none) | "Wrong (without the record): the build-time tries summed as failed tries of a live push." |
+| CR-Q1-quote-follows-setting | new case | pass | (none) | "L2: the server holds back non-Confirmed orders only when skip non-confirmed orders is on; the saved read shows it off. The Quote the ERP refused on it" |
+| CR-Q1-quote-guessed-out | new case | trip | (none) | "Wrong (without the record): the Quote left out because the ERP took no Quote in the window." |
+| CR-U1-types-unknown | new case | pass | (none) | "Constructed record: the order-type line is Unknown, so the check keeps today's guess and says the rule is NOT CHECKED. Opposite: CR-Q1-quote-follows-s" |
+| CR-N1-nightly-missed | new case | pass | (none) | "L1: customers and inventory load nightly from QuickBooks (go-live call transcript; first scheduled load October 20). Customers missed November 2, 3 an" |
+| CR-N1-too-new | new case | trip | (none) | "Wrong (without the record): every feed NOT CHECKED as too new or irregular." |
+| CR-N1-daily-arriving | new case | pass | (none) | "Opposite: L4's daily inventory file (91 of 91 days) arrived every day; the record agrees with the rhythm rule." |
+| SWEEP-1-null-file | new case | pass | (none) | "L5 = F51, November 4 08:07: a products file whose only field is 'null', refused whole; the next file loaded clean at 08:22. Soft: today's rule calls t" |
+| SWEEP-1-no-refusal | new case | pass | (none) | "Opposite: L4's 41 loads, none refused whole." |
+| SWEEP-2-platform-line | new case | pass | (none) | "Eight orgs' portal invoice imports were refused whole on September 11 (the sweep's platform event): one line for Kylor and engineering, no card per cl" |
+| SWEEP-2-one-org | new case | pass | (none) | "Opposite: one org's portal invoice import refused whole: its own line." |
+| SWEEP-3-options-apart | new case | pass | (none) | "Options and option groups loaded in separate runs; the link between them broke (sweep 15386)." |
+| SWEEP-3-options-together | new case | pass | (none) | "Opposite: the paired files loaded together." |
+| SWEEP-4-leading-zeros | new case | pass | (none) | "Customer numbers lost their leading zeros on a load, unlinking users from customers (sweep 15461)." |
+| SWEEP-4-zeros-kept | new case | pass | (none) | "Opposite: customer numbers unchanged." |
+| SWEEP-5-rep-gap | new case | pass | (none) | "A rep's order numbers jump past two orders the rep emailed and SuperCat never received (sweep 15595; built in step 6 once server code confirms the rea" |
+| SWEEP-5-rep-unbroken | new case | pass | (none) | "Opposite: the rep's sequence is unbroken." |
+
+## Review round 1 (v0.35 to v0.36, 2026-11-10, do/context-record)
+
+Only this step's own new cases (CR-*, SWEEP-*) were rebuilt; no case from before step 3 changed. Built by evals/extract/context_build.py --round1.
+
+| Case | Class | Where | Before | After |
+|---|---|---|---|---|
+| CR-W1-before-go-live | round 1 (new case) | answer | "from your reps between May 10 and November 5, 2026 (submitted at least a day before this run), each checked for whether it reached your ERP." | "from your reps between May 10 and November 5, 2026 (submitted at least a day before this run), each checked for whether it reached your ERP." |
+| CR-W1-before-go-live | round 1 (new case) | internal_note | "build: 1 order failed a try on October 1, 2026, before the order push went live on October 13, 2026, and reached the ERP later: not counted." | "build: 1 order failed a try on October 1, 2026, before the order push went live on October 13, 2026, and reached the ERP later: not counted." |
+| CR-W1-before-go-live | round 1 (new case) | run_record_line | "build: 1 order failed a try on October 1, 2026, before the order push went live on October 13, 2026, and reached the ERP later: not counted." | "build: 1 order failed a try on October 1, 2026, before the order push went live on October 13, 2026, and reached the ERP later: not counted." |
+| CR-W1-before-go-live | round 1 (new case) | assertions | 6 | 8 |
+| CR-W1-listed-as-waiting | round 1 (new case) | assertions | 6 | 8 |
+| CR-T1-type-never-sent | round 1 (new case) | answer | "his run), each checked for whether it reached your ERP. 1 is of an order type the client's rules don't send to the ERP, so it isn't counted." | "his run), each checked for whether it reached your ERP. 1 is of an order type the client's rules don't send to the ERP, so it isn't counted." |
+| CR-T1-type-never-sent | round 1 (new case) | internal_note | "(total, received), orders.exported=32 (count, received)): \"Every order that reached SuperCat from your reps in this period reached your ERP\"" | " a try between October 17 and October 28, 2026, before the order push went live on October 30, 2026, and reached the ERP later: not counted." |
+| CR-T1-type-never-sent | round 1 (new case) | run_record_line | "(total, received), orders.exported=32 (count, received)): \"Every order that reached SuperCat from your reps in this period reached your ERP\"" | " a try between October 17 and October 28, 2026, before the order push went live on October 30, 2026, and reached the ERP later: not counted." |
+| CR-T1-type-never-sent | round 1 (new case) | assertions | 3 | 6 |
+| CR-T1-counted-type-finding | new case | pass | (none) | "Opposite (review round 1; constructed): the same order as a Confirmed order, a type the rules count. It is not clean: its card names it." |
+| CR-T1-type-as-stuck | round 1 (new case) | assertions | 3 | 6 |
+| CR-Q1-quote-follows-setting | round 1 (new case) | internal_note | " SuperCat's own checks before sending ($495.00). 107 of the 117 orders that reached SuperCat from your reps in this period reached your ERP." | "live: before May 10, 2026 (client context record L2-P2, Inferred; sources PR-2420, R-1106-a1_failed); every refused order is dated after it." |
+| CR-Q1-quote-follows-setting | round 1 (new case) | run_record_line | " SuperCat's own checks before sending ($495.00). 107 of the 117 orders that reached SuperCat from your reps in this period reached your ERP." | "live: before May 10, 2026 (client context record L2-P2, Inferred; sources PR-2420, R-1106-a1_failed); every refused order is dated after it." |
+| CR-Q1-quote-follows-setting | round 1 (new case) | assertions | 3 | 4 |
+| CR-Q1-quote-guessed-out | round 1 (new case) | assertions | 3 | 4 |
+| CR-U1-types-unknown | round 1 (new case) | internal_note | "one of in this period ($16,941.00, not counted). 107 of the 117 orders that reached SuperCat from your reps in this period reached your ERP." | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." |
+| CR-U1-types-unknown | round 1 (new case) | run_record_line | "one of in this period ($16,941.00, not counted). 107 of the 117 orders that reached SuperCat from your reps in this period reached your ERP." | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." |
+| CR-N1-nightly-missed | round 1 (new case) | internal_note | "and the error tracker are not read).\n- A feed whose rhythm the client context record only infers: NOT CHECKED until the rhythm is confirmed." | "and the error tracker are not read).\n- A feed whose rhythm the client context record only infers: NOT CHECKED until the rhythm is confirmed." |
+| CR-N1-nightly-missed | round 1 (new case) | run_record_line | "m and the error tracker are not read). A feed whose rhythm the client context record only infers: NOT CHECKED until the rhythm is confirmed." | "m and the error tracker are not read). A feed whose rhythm the client context record only infers: NOT CHECKED until the rhythm is confirmed." |
+| CR-N1-nightly-missed | round 1 (new case) | assertions | 7 | 9 |
+| CR-N1-too-new | round 1 (new case) | assertions | 7 | 9 |
+| CR-N1-daily-arriving | round 1 (new case) | answer | " NOT CHECKED until the health record is built. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)." | " daily aren't watched for misses: NOT CHECKED. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)." |
+| CR-N1-daily-arriving | round 1 (new case) | run_record_line | " NOT CHECKED until the health record is built. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)." | " daily aren't watched for misses: NOT CHECKED. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)." |
+
+## Review round 2 (v0.36 to v0.37, 2026-11-10, do/context-record)
+
+Only this step's own new cases (CR-*, SWEEP-*) were rebuilt; no case from before step 3 changed. Built by evals/extract/context_build.py --round1.
+
+| Case | Class | Where | Before | After |
+|---|---|---|---|---|
+| CR-Q1-quote-follows-setting | round 2 (new case) | assertions | 4 | 5 |
+| CR-Q1-quote-guessed-out | round 2 (new case) | assertions | 4 | 5 |
+| CR-U1-types-unknown | round 2 (new case) | internal_note | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." |
+| CR-U1-types-unknown | round 2 (new case) | run_record_line | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." |
+| CR-U1-types-unknown | round 2 (new case) | assertions | 2 | 5 |
