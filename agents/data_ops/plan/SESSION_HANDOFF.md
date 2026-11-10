@@ -3,7 +3,22 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-10, late: step 4 at Stop 2, not reviewed)
+## Current state (2026-11-10, night: step 4 merged at `046a38c79`)
+
+**Step 4, every load of every file type, is done.** Review round 1 was FIX FIRST on one finding (ten of L1's per-load
+lines credited SuperCat's pull job for loads before the job ran); the fix (EL1 v0.2, a `since` day on a data map line)
+and round 2 were made in the orchestrator's session on Kylor's word, so round 2 is not an independent review
+(`plan/reviews/do-every-load_round1.md`, `_round2.md`). On main: golden set 343/343 plain and `--strict`, rule output
+133/133 (27 soft missed, 0 caught, 14 no rule), claim check 249 outputs / 0 dropped, context test 17 refusals, charter
+lint 0, name scan clean. **NOW:** step 5. Before its reads: wire the every-load check into `rules/run_live.py`;
+regenerate the release record (its SPEC doesn't list EL1). Two calls from Kylor on 2026-11-10 need a LOCKED item each
+before anything is built: (1) a turned-away row isn't always a problem: an expected pattern is confirmed once, then the
+agent watches what loaded (L6's sales data: about 55% of each file loads, for 3,367 of 3,477 customers; L4's daily
+inventory warnings); (2) every finding written so a person can read it: what happened, what it means, fix it
+yourself, or approve and we fix it, and what to change at the source or on our side. His page for (2) is private:
+`reports/wireframe_today_2026-11-10.html`. Known limits row 13 added.
+
+## Earlier state (2026-11-10, late: step 4 at Stop 2, not reviewed)
 
 **Step 4 is built and pushed, not reviewed or merged:** branch `do/every-load` (`be80b12b1`, with the knowledge-base
 fundamentals merged in at `9de810d78`). The orchestrator re-ran the suites on a local merge with main: golden set
