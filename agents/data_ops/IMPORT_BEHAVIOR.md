@@ -121,6 +121,44 @@ Product Supplements, Option Groups, Kit Items, Matrix Options, Riser Prices, Tax
 Payment Information, the portal header/item files, Portal Orders, Portal Invoices, Portal Invoice Tracking Data,
 Territories, Sales Quotas, Option Images. Every type also has A2 (refused whole) and RV1 (refused lines, warnings).
 
+## Sorting a turned-away row (step 5, LOCKED 39; read at `9a42cee9c`, 2026-11-10)
+
+A row turned away (or warned about) for something **outside the catalog** names an item that isn't an active product
+(`deleted is not true`, `app/models/product.rb:118`). If the rest loads, that is a confirm-once question, then quiet
+while what loaded holds. A row that **should have matched** names something eCat is set up to have (a customer, a
+distribution center, a category, an option): it stays a question for the client. **Anything else** (a blank required
+value, a file-shape problem) is judged as today. Sorted by the importer's own message, never by guess. The KB has no
+line on rows for items outside the catalog (checked: sales-data-setup, customer-favorites, import-inventory-file,
+import-customers), so this table rests on code alone.
+
+| File type | The log's words | Severity, and what happens to the row | Sort | Code at `9a42cee9c` |
+|---|---|---|---|---|
+| Inventory | `Product not found, record ignored.` | `:warning`; **the row is saved anyway** (a warning doesn't stop the save) but matches no active product, so nothing shows. Counting rows can't tell it from stock that loaded: count active products with a row | outside the catalog | `services/importer/inventory_importer.rb:113-118`; ARI:110-119. One org skips the check by shortname (line 114) |
+| Inventory | `Invalid distribution center code` | `:error`, row skipped | should have matched | `inventory_importer.rb:67-81` |
+| Inventory | `Invalid option code: '<code>'` | `:error`, row skipped | should have matched | `inventory_importer.rb:120-125` |
+| Inventory | `Duplicate Line: This may break inventory display.` | `:warning`, row saved | anything else | `inventory_importer.rb:127-131` |
+| Sales Data | `Base item code <code> does not match an active product` | `:error`, row skipped | outside the catalog | `models/importer/sales_data_importer.rb:193-205` |
+| Sales Data | `BillToCode (<code>) is invalid.` | `:error`, row skipped | should have matched | `sales_data_importer.rb:207-225` |
+| Sales Data | `Either quantity invoiced or quantity on order is required` | `:error`, row skipped | anything else | `sales_data_importer.rb:185-191` |
+| Sales Data | `-<N> more rows with invalid products` (one summary line, no line number) | `:warning`; the rows it counts were skipped with no line | **can't be sorted**: one counter (`invalid_row_error_count`) counts both an item that isn't active and a customer code eCat doesn't have, and the message calls them all "invalid products". The item is checked first, so a row with both is counted as the item | `sales_data_importer.rb:10, 78-80, 125-127, 196-199, 216-220` |
+| Product Stories | `Product not found, record ignored` | `:warning`, row ignored | outside the catalog | `models/importer.rb:353-361` |
+| Product Supplements | `<ItemNumber> <code> not found` (`Item <code> not found` on the original path) | `:error`, row skipped: a supplement only updates a product already there | outside the catalog | `services/importer/product_supplement_importer.rb:17-23`; `product_importer_orig.rb:194-199` |
+| Products | `Related item: '<code>' not found` | `:warning`; the product loads, the link is dropped | outside the catalog | `services/importer/product_importer_lib/validators.rb:185`, `transforms.rb:26` |
+| Products | `Invalid <category / collection / trade name / suite group / discount level> code` | `:error`, row skipped | should have matched | `validators.rb:94, 124, 132, 233, 245` |
+| Customers | every row refusal (validation, a price level that doesn't exist, no ship-to) | `:error`, row skipped | should have matched (the row is the client's own customer) | `models/importer/customer_importer.rb:95-105, 136-141, 295-306` |
+| Contract Prices | `Invalid BillToCode code: '<code>'` | `:warning`, **row kept** | should have matched | `services/importer/contract_price_importer.rb:76-85` |
+| Contract Prices | (none) | an item that isn't a product is stored with no line: the importer doesn't check it | nothing to sort | `contract_price_importer.rb:12-17, 70-74` |
+| Matrix Options | `Option group <code> is undefined` | `:warning`, row kept | should have matched | `models/importer/matrix_options_importer.rb:173-180` |
+| Matrix Options | `Product(<code>) does not exist.` | never printed: the product test is on an object that is never empty, so an unknown product is stored with no line | nothing to sort | `matrix_options_importer.rb:216-224` |
+| Kit Items | (none) | a component that isn't a product is stored with no line | nothing to sort | `models/importer/kit_item_importer.rb:45-53` |
+| Portal Orders, Portal Invoices | `Invalid <carrier>(<code>)` | `:warning`; item numbers aren't checked against products | anything else | `models/importer/portal_invoice_importer.rb:161` |
+
+**Seen on the six rerun clients' saved reads** (re-derived 2026-11-10, private): inventory "Product not found" at L1
+(about 10 a load), L4 (896 a load since Oct 29, against 1,033 active products) and L6 (201 a load); sales data at L6
+only: the latest load (Nov 10) turned away 32,590 rows and loaded 39,087 for 3,367 of 3,477 customers; of the 50 it
+logged, 42 are items that aren't active and 8 are customer codes eCat doesn't have (across 30 loads, 1,320 and 180).
+The other 32,540 can't be sorted (the row above).
+
 ## Orders out (step 4, at `9a42cee9c`; `FUNDAMENTALS.md` section 4)
 
 - **Export type** decides: none (no export), Pull, StdJSON / StdJSONv2 push, or a custom exporter

@@ -61,6 +61,7 @@ TABLES: dict[str, str | None] = {
     "org_setting_values": "organization_id",  # step 4 (LOCKED 37): integration settings, by key whitelist only
     "org_setting_definitions": "organization_id",
     "inbound_emails": "organization_id",  # step 4: counts by status and dates only; never bodies or senders
+    "sales_data": "organization_id",  # step 5 (LOCKED 39): counts of what loaded only (loaded_count_reads.py)
     "audit_log_entries": None,
     "users": None,
 }
