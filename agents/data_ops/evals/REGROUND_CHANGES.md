@@ -744,3 +744,11 @@ Only this step's own new cases (CR-*, SWEEP-*) were rebuilt; no case from before
 | MS-S1b-refused-then-clean | L | internal_note | "" | "eld: NOT CHECKED (no row count is logged).\n- A file that never arrived isn't in this check: we can't see it here (the feed check covers it)." |
 | MS-S1b-refused-then-clean | L | run_record_line | " held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it)." | " held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it)." |
 | MS-S1b-refused-then-clean | L | assertions | "outcome useful_empty; 'Nothing to report', 'Files refused whole: clean'" | "outcome available; 'refused whole on November 4 ... 08:07 UTC', 'only field was 'null'', 'Files refused whole: finding'" |
+
+## Step 4 review round 1 fix, 2026-11-10: new cases only (no expectation changed)
+
+| Case | Class | Field | Before | After |
+|---|---|---|---|---|
+| LOAD-mover-since | new case | pass | (none) | "L1: a customers load before the day the map's mover took over says who moved it is NOT CHECKED; one after names the job." |
+| LOAD-mover-before-since | new case | trip | (none) | "Wrong answer: the earlier load credited to the later mover." |
+| SWEEP-1-null-file | soft to gate (step 4 Stop 2, logged late) | assertions | "2 soft, baseline 'no rule yet'" | "2 gate, same values (A2 v0.3 catches both)" |

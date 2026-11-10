@@ -91,6 +91,8 @@ def main() -> int:
              fails)
     _refused(lambda r: r["lines"][4].__setitem__("value", "nightly"), "a data_in value that isn't an object", fails)
     _refused(lambda r: r["lines"][5]["value"].pop("how"), "a data_out line with no how", fails)
+    _refused(lambda r: r["lines"][4]["value"].__setitem__("since", "October 20"), "a data_in since that isn't a date",
+             fails)
     dm = cr.data_map_context(cr.load("L9", d))
     if dm["data_in"].get("Inventory", {}).get("line") != "L9-M1, Verified" or \
             dm["data_in"]["Inventory"]["effect"] != "replace":
@@ -126,7 +128,7 @@ def main() -> int:
     shutil.rmtree(d)
     for f in fails:
         print("CONTEXT RECORD TEST FAIL:", f)
-    print(f"CONTEXT RECORD TEST: {'PASS' if not fails else 'FAIL'} (6 records loaded; 16 refusals; apply, the feed "
+    print(f"CONTEXT RECORD TEST: {'PASS' if not fails else 'FAIL'} (6 records loaded; 17 refusals; apply, the feed "
           f"check and the data map; {len(fails)} failures)")
     return 1 if fails else 0
 

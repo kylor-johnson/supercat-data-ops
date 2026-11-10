@@ -415,6 +415,38 @@ def null_and_clean() -> list[dict]:
     return out
 
 
+def mover_since() -> list[dict]:
+    """Review round 1: a load before the day the map's mover took over (data_in since) is not credited to it."""
+    fx = write_fixture("LOAD-mover-since", {"constructed": True, "org": "L1",
+                                           "what": "two clean customers loads, one before the day the client data "
+                                                   "map's mover took over (L1-M1 since 2026-10-20) and one after"},
+                       [row("E1", "2026-09-28T18:36:00", 2, "Customers", []),
+                        row("E2", "2026-10-21T06:10:00", 2, "Customers", [])], context_code="L1")
+    res = run(fx)
+    t = turn(res, Q, "fixture LOAD-mover-since.json")
+    before = "Sep 28 18:36 Customers: landed; replaced the whole set; 0 refused lines, 0 warnings; who moved it: NOT CHECKED (before Oct 20"
+    after = "Oct 21 06:10 Customers: landed; replaced the whole set; 0 refused lines, 0 warnings; map: SuperCat pull job"
+    asserts = [outcome("useful_empty"),
+               has("run_record_line", [before, after],
+                   "The map's mover is named only from the day it took over; an earlier load says who moved it is NOT "
+                   "CHECKED (review round 1: L1's September loads came by the client's own FTP upload)."),
+               hasnt("run_record_line", ["Sep 28 18:36 Customers: landed; replaced the whole set; 0 refused lines, 0 "
+                                         "warnings; map:"],
+                     "An earlier load is never credited to the later mover."),
+               has("audience", ["run_record"], "LOCKED 2: a clean run is its run-record line.")]
+    out = [case("LOAD-mover-since", "LOAD-mover-since", "counterexample", "pass",
+                "L1: a customers load before the QuickBooks job took over and one after; only the later one names the "
+                "job.", fx, t, asserts)]
+    wrong = copy.deepcopy(t)
+    wrong["run_record_line"] = wrong["run_record_line"].replace(
+        wrong["run_record_line"].split("Sep 28 18:36 Customers: ")[1].split("; own check")[0].split("; ", 3)[3],
+        "map: SuperCat pull job (QuickBooks customer import) (L1-M1, Verified)")
+    out.append(case("LOAD-mover-before-since", "LOAD-mover-since", "false", "trip",
+                    "Wrong answer: the September load credited to the job that started in October (the branch's "
+                    "answer before review round 1).", fx, wrong, asserts))
+    return out
+
+
 def ms_s1b(g: dict, log: list) -> list[dict]:
     """Class L (LOCKED 35): MS-S1b's saved 'clean' answer becomes the refused-whole check's finding."""
     fxp = FIX / "MS-S1b.json"
@@ -486,16 +518,33 @@ def main() -> int:
     g = json.loads(GOLDEN.read_text(encoding="utf-8"))
     g["cases"] = [c for c in g["cases"] if not (c["id"].startswith("LOAD-") or c["id"] in
                                                 ("MS-S1b-null-as-clean", "MS-S1b-not-null", "MS-S1b-not-null-flagged"))]
+    # A rebuild must keep MS-S1b's old answer as the trip: on a second run the saved answer is already the finding, so
+    # ms_s1b() would copy the right answer into the wrong-answer case (found in review round 1's fix).
+    kept = next((copy.deepcopy(c) for c in json.loads(GOLDEN.read_text(encoding="utf-8"))["cases"]
+                 if c["id"] == "MS-S1b-null-as-clean"), None)
     log: list = []
-    new = ms_s1b(g, log) + type_pairs() + header_only() + sales() + options() + null_and_clean()
+    new = ms_s1b(g, log) + type_pairs() + header_only() + sales() + options() + null_and_clean() + mover_since()
     for c in g["cases"]:  # A2 v0.3 catches SWEEP-1's two soft assertions: back to gate (BASELINE_v3.md rule)
         if c["id"] == "SWEEP-1-null-file":
             for a in c["assertions"]:
                 for k in ("severity", "threshold", "baseline"):
                     a.pop(k, None)
+    if kept:
+        new = [kept if c["id"] == "MS-S1b-null-as-clean" else c for c in new]
+        log.clear()  # nothing about MS-S1b changes on a rebuild
     g["cases"] += new
     prev = g["release_id"]
-    if prev != "data-ops-v0.38":
+    if prev == "data-ops-v0.38":  # review round 1: the mover's start day (EL1 v0.2)
+        hist = DATA_OPS / "evals" / "history" / "golden_set.v0.38.json"
+        if not hist.exists():
+            hist.write_text(GOLDEN.read_text(encoding="utf-8"), encoding="utf-8")
+        g["release_id"] = "data-ops-v0.39"
+        g["description"] += (
+            " v0.39 (2026-11-10, review round 1 of do/every-load): EL1 v0.2 names the client data map's mover only "
+            "from the day it took over (a data_in line's since); an earlier load says who moved it is NOT CHECKED. "
+            "New pair LOAD-mover-since (pass) and LOAD-mover-before-since (trip); no other case changed. History copy "
+            "golden_set.v0.38.json.")
+    elif prev not in ("data-ops-v0.38", "data-ops-v0.39"):
         hist = DATA_OPS / "evals" / "history" / f"golden_set.{prev.split('-')[-1]}.json"
         if not hist.exists():
             hist.write_text(GOLDEN.read_text(encoding="utf-8"), encoding="utf-8")

@@ -1,0 +1,39 @@
+{
+ "header": {
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "main track step 4 (plan/tasks/EVERY_LOAD.md); built by evals/extract/every_load_build.py",
+  "case": "LOAD-mover-since",
+  "constructed": true,
+  "org": "L1",
+  "what": "two clean customers loads, one before the day the client data map's mover took over (L1-M1 since 2026-10-20) and one after"
+ },
+ "context_code": "L1",
+ "ledger": [
+  {
+   "event_id": "E1",
+   "loaded_at": "2026-09-28T18:36:00",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Customers\n  - []\n",
+   "issues": [],
+   "reader_skipped": 0,
+   "block_no": 2
+  },
+  {
+   "event_id": "E2",
+   "loaded_at": "2026-10-21T06:10:00",
+   "feed": "Customers",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Customers\n  - []\n",
+   "issues": [],
+   "reader_skipped": 0,
+   "block_no": 2
+  }
+ ]
+}

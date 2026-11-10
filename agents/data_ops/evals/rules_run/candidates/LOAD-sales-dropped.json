@@ -5,7 +5,7 @@
    "outcome": "available",
    "question": "Did every file I sent load, and what did each one do?",
    "tool_facts": [
-    "rule EL1 v0.1",
+    "rule EL1 v0.2",
     "evaluated 6 of 6"
    ],
    "answer": "Every load, every file type: 1 Sales Data load November 10, 2026 at 08:16 UTC each refused more than 50 rows (the latest at least 32,590); the log names 50 and drops the rest with no line.\nWhat we checked: 6 of 6 loads, 6 file types (Customers, Inventory, Portal Invoices, Portal Orders, Products, Sales Data). File types with no check of their own: Portal Invoices, Portal Orders.",

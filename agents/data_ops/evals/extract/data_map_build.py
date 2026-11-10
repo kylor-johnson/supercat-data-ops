@@ -71,10 +71,12 @@ for t in ("12941", "13270", "13847", "13910", "13946", "13985", "14067", "14226"
     SOURCES[f"HS-{t}"] = ("ticket", f"HelpScout {t}, read 2026-11-10 through BigQuery (private excerpt)")
 
 
-def din(i, field, label, source, mover, schedule, effect, src, note=None):
+def din(i, field, label, source, mover, schedule, effect, src, note=None, since=None):
     ln = {"id": i, "section": "data_in", "field": field,
           "value": {"source": source, "mover": mover, "schedule": schedule, "effect": effect},
           "label": label, "source": src}
+    if since:  # the day this mover took over; EL1 doesn't credit it with an earlier load (review round 1)
+        ln["value"]["since"] = since
     if note:
         ln["note"] = note
     return ln
@@ -93,20 +95,30 @@ FTP = "a file in the client's FTP data folder"
 PICS = "a picture in the FTP images folder; who puts it there: NOT CHECKED"
 PICS_WHEN = "picked up every 3 minutes by the image import (the KB says within 15)"
 
+# L1's QuickBooks jobs: go-live 2026-10-13 (L1-P2); the first scheduled load in the saved read is 2026-10-20 (L1-D1 to
+# D4's watch_from). Before that day the client's own FTP upload and build-time test loads share the label.
+QB_SINCE = "2026-10-20"
+
 MAPS = {
     "L1": [
         din("L1-M1", "Customers", V, "QuickBooks Online", "SuperCat pull job (QuickBooks customer import)",
-            "daily 06:00 UTC", "replace", ["DEPLOY-HELM", "CODE-QBO-JOBS", "DOC-QBO", "R-1110-census"],
-            "before October 2026 the client uploaded this file by FTP (HS-14294)"),
+            "daily 06:00 UTC", "replace", ["DEPLOY-HELM", "CODE-QBO-JOBS", "DOC-QBO", "R-1110-census",
+                                           "R-1106-ledger_counts"],
+            "before October 2026 the client uploaded this file by FTP (HS-14294); since is the first scheduled load "
+            "in the saved read (L1-D1)", since=QB_SINCE),
         din("L1-M2", "Inventory", V, "QuickBooks on-hand quantities",
             "SuperCat job builds inventory.csv from QuickBooks", "daily 07:00 UTC", "replace",
-            ["DEPLOY-HELM", "DOC-QBO", "R-1110-census"],
-            "the run-inventory-export setting is not set on the read, yet the scheduled job calls the exporter directly"),
+            ["DEPLOY-HELM", "DOC-QBO", "R-1110-census", "R-1106-ledger_counts"],
+            "the run-inventory-export setting is not set on the read, yet the scheduled job calls the exporter "
+            "directly; since is the first scheduled load in the saved read (L1-D2)", since=QB_SINCE),
         din("L1-M3", "Portal Invoices", V, "QuickBooks invoices", "SuperCat pull job (QuickBooks sales import)",
-            "daily 07:30 UTC", "replace_unless_delta", ["DEPLOY-HELM", "DOC-QBO", "R-1110-settings", "R-1110-census"]),
+            "daily 07:30 UTC", "replace_unless_delta", ["DEPLOY-HELM", "DOC-QBO", "R-1110-settings", "R-1110-census",
+                                                        "R-1106-ledger_counts"],
+            "since is the first scheduled load in the saved read (L1-D3)", since=QB_SINCE),
         din("L1-M4", "Portal Orders", V, "QuickBooks invoices, one order made per invoice",
             "SuperCat pull job (QuickBooks sales import)", "daily 07:30 UTC", "replace_unless_delta",
-            ["DEPLOY-HELM", "DOC-QBO", "R-1110-settings"]),
+            ["DEPLOY-HELM", "DOC-QBO", "R-1110-settings", "R-1106-ledger_counts"],
+            "since is the first scheduled load in the saved read (L1-D4)", since=QB_SINCE),
         din("L1-M5", "Products", V, "the client's products file plus its sentinel file (multifile)",
             "the client by FTP; a QuickBooks catalog file goes to the reports folder for a person to move",
             "by hand (the QuickBooks catalog job runs daily 06:30 UTC; its file waits in reports)", "delta_if_clean",

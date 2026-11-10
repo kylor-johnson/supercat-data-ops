@@ -64,3 +64,26 @@ Branch / merge: do/every-load (commits in the Stop 2 report); not merged
    full-replace load (no row count is logged); the leading-zeros and many-orgs soft cases (unchanged); the paired
    option files' soft case SWEEP-3 stays soft (its fixture has no ledger) while LOAD-options-apart is the rule's case.
 ```
+
+## Review round 1 fix (2026-11-10, by the orchestrator in session, on Kylor's word "do it here")
+
+```
+Finding fixed: ten of L1's per-load lines credited SuperCat's pull job, as Verified, for loads before that job ran
+(plan/reviews/do-every-load_round1.md, fix now 1).
+Change: a data_in line may carry since, the day its mover took over (rules/context_record.py validates it and passes
+it to EL1); EL1 v0.2 (rules/every_load.py load_line) names the map's mover only for loads on or after that day and
+says "who moved it: NOT CHECKED (before <day>, when the client data map's mover took over, <line>; the log can't
+say)" for earlier ones. L1-M1 to M4 carry since 2026-10-20, the first scheduled load in the saved read (the feed
+lines' watch_from), with that read added as a source (evals/extract/data_map_build.py; only L1.json changed).
+On the saved L1 read: 136 of 136 loads still have a line; the 23 Customers, Inventory, Portal Invoices and Portal
+Orders loads before October 20 now say NOT CHECKED for the mover; the 73 from October 20 name the job. The other five
+clients' output is byte-identical to before.
+Cases: LOAD-mover-since (pass) and LOAD-mover-before-since (trip, the branch's earlier answer); golden set v0.39,
+history copy v0.38; no other case changed. One loader refusal added (a since that isn't a date).
+Builder fault found and fixed: every_load_build.py was not safe to run twice (a rebuild copied MS-S1b's new answer
+into its wrong-answer case); it now keeps the saved trip.
+Suites: golden set 343/343 plain and --strict; rule output 133/133 (27 soft missed, 0 caught, 14 no rule); claim
+check 249 outputs, 0 dropped; context test 17 refusals; read guard, foundation, outputs, harden, live-run tests, path
+gate and charter lint pass.
+Not done here: the release record (its SPEC doesn't list EL1 yet) and the round 1 "next step" items.
+```

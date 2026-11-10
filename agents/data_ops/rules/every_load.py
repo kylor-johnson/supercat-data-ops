@@ -28,7 +28,7 @@ import load_ledger
 from common import ALERT, NOT_CHECKED, NOTHING, Result, day, parse_ts
 
 RULE_ID = "EL1"
-VERSION = "0.1"
+VERSION = "0.2"
 QUESTION = "Did every file I sent load, and what did each one do?"
 LIVE_SQL = load_ledger.LEDGER_SQL  # load_ledger.sql(org_id, now-30d, now, with_text=True)
 LIVE_SQL_WINDOW_DAYS = 30
@@ -153,6 +153,11 @@ def _stamp(ts) -> str:
     return f"{t.strftime('%b')} {t.day} {t.strftime('%H:%M')}"
 
 
+def _day(iso: str) -> str:
+    t = parse_ts(f"{iso}T00:00:00")
+    return f"{t.strftime('%b')} {t.day}"
+
+
 def _first_fatal(text: str) -> str:
     for sev, ln, msg in load_ledger.decode_block(text or ""):
         if sev == "fatal":
@@ -217,8 +222,16 @@ def load_line(load: dict, row: dict, ctx: dict) -> tuple[str, list[dict]]:
     # The log can't say who moved a file: Admin uploads, the upload API, SuperCat's pull jobs and a client's FTP all
     # land in the same drop under the same name (tools_controller.rb:432-462; FUNDAMENTALS.md section 1). Only the
     # client data map can say.
-    who = (f"map: {data_in['mover']} ({data_in['line']})" if data_in and data_in.get("mover")
-           else "who moved it: NOT CHECKED (the log can't say, and the client data map has no line for it)")
+    # v0.2 (review round 1): a map line can say the day its mover took over (since). A load before that day isn't
+    # credited to the mover: the map's line starts later, and the log can't say who moved it.
+    since = (data_in or {}).get("since")
+    if data_in and data_in.get("mover") and since and at[:10] < since:
+        who = (f"who moved it: NOT CHECKED (before {_day(since)}, when the client data map's mover took over, "
+               f"{data_in['line'].split(',')[0]}; the log can't say)")
+    elif data_in and data_in.get("mover"):
+        who = f"map: {data_in['mover']} ({data_in['line']})"
+    else:
+        who = "who moved it: NOT CHECKED (the log can't say, and the client data map has no line for it)"
     own = f"own check: {m['own']}" if m["own"] else LINE_ONLY
     if m["family"] == "unknown":
         own = "a label server code doesn't name: NOT CHECKED"

@@ -125,6 +125,8 @@ def _check_value(where: str, ln: dict) -> None:
             raise RecordError(f"{where}: a data_in line without {', '.join(missing)} is refused")
         if val["effect"] not in EFFECTS:
             raise RecordError(f"{where}: effect must be one of {EFFECTS}")
+        if val.get("since") is not None and not DATE.match(str(val["since"])):
+            raise RecordError(f"{where}: since (the day this mover took over) is YYYY-MM-DD")
     if sec == "data_out":
         if not isinstance(val, dict) or not val.get("what") or not val.get("how"):
             raise RecordError(f"{where}: a data_out line names what goes out and how")
@@ -207,7 +209,7 @@ def feed_context(rec: dict) -> dict:
 
 def data_map_context(rec: dict) -> dict:
     """What the every-load check reads: per import-log label, who moves the file and what a load of it does, with the
-    line it came from. An Unknown line gives nothing; an Inferred line is cited as Inferred."""
+    line it came from and, when the mover changed, the day it took over (since). An Unknown line gives nothing; an Inferred line is cited as Inferred."""
     out = {}
     for ln in rec["lines"]:
         if ln["section"] != "data_in" or ln["label"] == "Unknown" or not isinstance(ln.get("value"), dict):
@@ -215,6 +217,8 @@ def data_map_context(rec: dict) -> dict:
         v = ln["value"]
         out[ln["field"]] = {"mover": v["mover"], "effect": v["effect"], "schedule": v["schedule"],
                             "line": f"{ln['id']}, {ln['label']}"}
+        if v.get("since"):  # the day this mover took over: an earlier load is not the map's to explain
+            out[ln["field"]]["since"] = v["since"]
     return {"code": rec["org"], "data_in": out}
 
 

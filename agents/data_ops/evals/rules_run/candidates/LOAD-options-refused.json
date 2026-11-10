@@ -5,7 +5,7 @@
    "outcome": "available",
    "question": "Did every file I sent load, and what did each one do?",
    "tool_facts": [
-    "rule EL1 v0.1",
+    "rule EL1 v0.2",
     "evaluated 2 of 2"
    ],
    "answer": "Every load, every file type: 2 Options loads from November 9, 2026 at 06:00 UTC to November 10, 2026 at 06:00 UTC came without an option groups file in the same run: loading options empties every option group's option list until an option groups file loads.\nWhat we checked: 2 of 2 loads, 1 file types (Options).",

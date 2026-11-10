@@ -4668,5 +4668,24 @@
   "quantifiers_not_checked": [
    "Nov 5 21:29 Products: landed with warnings; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 9 warnings; map: SuperCat builds and loads the file by hand (L4-M2, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet."
   ]
+ },
+ {
+  "case": "LOAD-mover-since",
+  "check": "LOAD-mover-since",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
  }
 ]

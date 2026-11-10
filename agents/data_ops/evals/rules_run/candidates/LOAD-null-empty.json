@@ -5,7 +5,7 @@
    "outcome": "available",
    "question": "Did every file I sent load, and what did each one do?",
    "tool_facts": [
-    "rule EL1 v0.1",
+    "rule EL1 v0.2",
     "evaluated 160 of 160"
    ],
    "answer": "Every load, every file type: 5 Products files were refused whole from November 7, 2026 at 05:37 UTC to November 8, 2026 at 00:40 UTC: each one's only field was 'null', so nothing in it loaded; 2 Customers files were refused whole from November 7, 2026 at 20:32 UTC to November 8, 2026 at 04:32 UTC: the file cleaner reached the end of the file at once (an empty file), so nothing in it loaded.\nWhat we checked: 160 of 160 loads, 3 file types (Customers, Inventory, Products).",
