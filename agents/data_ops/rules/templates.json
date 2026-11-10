@@ -204,8 +204,9 @@
     "rej_row": "{row.number}, {row.date}: {row.customer}, {row.type}, {row.total}, from {row.rep}; your ERP answered: \"{row.said}\"",
     "refused_line": "{rej.count} more {rej.noun} ({rej.total}) {rej.was} refused by your ERP and {rej.is} not listed here.",
     "note_class_refused": "Class L5 (push failed, not resent), by the error text: no customer number {note.cust} ({note.cust_total}); refused by the ERP on the client's own data {note.refused} ({note.refused_total}); ERP server error {note.erp} ({note.erp_total}); other {note.other}.",
-    "note_refused": "Refused by the ERP on the client's own data (its answer on the latest try names a record it doesn't have; the client's to correct, so a client card design): {note.refused_list}.",
+    "note_refused": "Refused by the ERP on the client's own data (its answer on the latest try names the client's own data: a record it doesn't have, a credit hold, or a code on the order it doesn't accept; the client's to correct, so a client card design): {note.refused_list}.",
     "note_early": "Refused by the ERP before the order push went live on {note.live_since} (during the build, not counted): {note.early_list}.",
+    "note_dup": "Refused by the ERP as a PO number it already has (support-only: the ERP may already hold these orders; whether it does is NOT CHECKED, no ERP read): {note.dup_list}.",
     "headline_early": "{early.count} {early.noun} ({early.total}) refused by your ERP before the order push went live on {early.live}: during the build, not counted",
     "happened_early": "A refusal dated before the go-live is not counted."
   },
@@ -325,6 +326,7 @@
     "note_not_in_file": "The last inventory load saved {not_in_file} rows with the warning 'Product not found, record ignored' (items in the inventory file but not in the product file; the row is kept despite the message). Some orgs send their whole inventory on purpose; not a problem in itself, not on the card.",
     "note_alternating": "Two file shapes are still taking turns: the overwrite of #15469. Which collections each file carries is not in the import log (Inferred from the pattern).",
     "note_stopped": "Two file shapes took turns until {until} (last switch back); one shape every load since {since}.",
+    "note_turns_ended": "File shapes took turns until {until}, with {returns} switches back between shapes on {min_days}+ days (under the {returns_min} that make it alternating); one shape every load since {since}; same-day different files on {same_day} days ({same_days}).",
     "note_clean": "No load had a warning, so the log cannot tell one file from another. The health record (each run's counts per collection) will.",
     "note_empty": "Every collection empty: the wipe guard's case (POV order of work, item 1). No client card from this check.",
     "note_empty_colls": "{empty.n} collections of 5+ products have no inventory with one file loading: normal when the file covers stocked items only; not flagged.",

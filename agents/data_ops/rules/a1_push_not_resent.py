@@ -12,7 +12,7 @@ from facts import latest_read, read_as_of
 from typed import Book, join
 
 RULE_ID = "A1"
-VERSION = "0.5"
+VERSION = "0.6"
 CONTRACT = "BC-DO-01-L5"
 QUESTION = "Did my submitted orders reach my ERP?"
 LOOKBACK_DAYS = 180
@@ -99,25 +99,62 @@ MISSING_CUSTOMER_NUMBER = re.compile(r"customer number is (?:blank|required|miss
 # the client's ERP refused on the client's own data is something they expected and can act on, so it gets a client card
 # design (Kylor only) plus its support note. Only the ERP's own answer counts: an HTTP 4xx the exporter passed on with
 # the ERP's body (the X1 exporter rescues RestClient::RequestFailed as "#{e.message}\n#{e.http_body}", supercat_server
-# 438ddbbd3 send_order), on the order's latest try, whose message says the ERP has no record of something the order
-# names (L2: "No records found for the specified ShipTo = 1."; the ShipTo sent is the order's own ship_to_code, same
-# file). SuperCat's own checks before sending (the X1 exporter's validate_order: "Warehouse custom field is required")
-# and a 4xx that names no missing record stay support-only: from our side we can't tell whether our export or their
-# data is at fault. A refusal dated before the order push went live (org "push_live_since", from the client context
-# record) is build noise (LOCKED item 26): a run-record line, no card.
+# 438ddbbd3 send_order), on the order's latest try, whose message names the client's own data (CLIENT_DATA):
+#   - a record the ERP doesn't have (L2: "No records found for the specified ShipTo = 1."; the ShipTo sent is the
+#     order's own ship_to_code, same file);
+#   - the customer's own state in the ERP (L2: "Header Create Failed - Customer On Credit Hold");
+#   - a code the order carries that the ERP doesn't accept (L2: "-Invalid Promo Code"; the exporter sends
+#     'PromoCode' => order.get_additional_field('promocode'), the order's own field, next to 'ShipTo').
+# Review round 5: the first matcher took only the first kind, so L2's card said 1 refused order where 3 were.
+# Not refused on the client's data, so support-only:
+#   - "already exists" (L2: "Customer PO# Already Exists"): the ERP may already hold the order (the charter's "flag what
+#     may not be a problem"), so it is its own class on the run record and in the note, with that caveat (ALREADY_EXISTS);
+#   - SuperCat's own checks before sending (the X1 exporter's validate_order: "Warehouse custom field is required");
+#   - a 4xx that names none of the above: from our side we can't tell whether our export or their data is at fault.
+# A refusal dated before the order push went live (org "push_live_since", from the client context record) is build
+# noise (LOCKED item 26): a run-record line, no card.
 ERP_REFUSAL = re.compile(r"^4\d\d [A-Za-z ]+\s*\{")
-CLIENT_RECORD_MISSING = re.compile(r"(?i)\bno records? found for the specified\b")
+CLIENT_DATA = re.compile(r"(?i)\bno records? found for the specified\b|\b(?:on|under) credit hold\b|"
+                         r"\binvalid (?:promo(?:tion)?|discount|coupon) code\b")
+ALREADY_EXISTS = re.compile(r"(?i)\balready exists?\b")
 ERP_MESSAGE = re.compile(r'"Message"\s*:\s*"((?:[^"\\]|\\.)*)"')
+# The ERP's own list inside a relayed body (L2: "...Hard Error(s) Found - No Order Created|-Invalid Promo Code|"): the
+# items between the bars, up to the escaped quote that closes the inner message
+ERP_ITEMS = re.compile(r"No Order Created\|([^\\\"]*)")
+
+
+def _latest_erp_answer(r: dict) -> str:
+    """The order's latest try when it is the ERP's own 4xx answer, else ''."""
+    tries = _tries(r)
+    last = tries[-1].strip() if tries else ""
+    return last if ERP_REFUSAL.match(last) else ""
+
+
+def _erp_words(last: str) -> str:
+    """What the ERP said, in its words: the items of its error list when it sent one, else its message."""
+    m = ERP_ITEMS.search(last)
+    if m:
+        items = [x.strip().lstrip("-").strip() for x in m.group(1).split("|")]
+        items = [x for x in items if x]
+        if items:
+            return " | ".join(items)
+    m = ERP_MESSAGE.search(last)
+    return " ".join((m.group(1) if m else last).split())
 
 
 def refused_on_client_data(r: dict) -> str:
     """The ERP's own words when its answer to the order's latest try refused it on the client's data, else ''."""
-    tries = _tries(r)
-    last = tries[-1].strip() if tries else ""
-    if not (ERP_REFUSAL.match(last) and CLIENT_RECORD_MISSING.search(last)):
+    last = _latest_erp_answer(r)
+    if not last or ALREADY_EXISTS.search(last) or not CLIENT_DATA.search(last):
         return ""
-    m = ERP_MESSAGE.search(last)
-    return " ".join((m.group(1) if m else last).split())
+    return _erp_words(last)
+
+
+def already_exists(r: dict) -> bool:
+    """The ERP's answer to the order's latest try says it already has the order's PO number (support-only: the ERP may
+    already hold the order)."""
+    last = _latest_erp_answer(r)
+    return bool(last and ALREADY_EXISTS.search(last))
 
 
 def classify(error: str) -> str:
@@ -211,6 +248,7 @@ def evaluate_rows(fx: dict) -> Result:
     live_since = str(org.get("push_live_since") or "")[:10]
     refused = [r for r in rows if r["cls"] == "refused" and not (live_since and r["created"][:10] < live_since)]
     early = [r for r in rows if r["cls"] == "refused" and r not in refused]
+    dup = [r for r in other if already_exists(r)]  # review round 5: support-only, the ERP may already hold them
     waiting = fx.get("waiting_no_failure") or []
     checked = F("checked")
     base = [f"submitted {submitted}; reached the ERP {orders.get('exported')}; not reached: no customer number {len(cust)}, "
@@ -388,28 +426,32 @@ def evaluate_rows(fx: dict) -> Result:
                  "happened": T("happened_nothing"), "checked": checked}
         outcome, layout = NOTHING, "card2"
 
-    notes = _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted, refused, early, live_since)
+    notes = _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted, refused, early, live_since, dup)
     b.as_of = b.card_as_of
     res = _typed_result(b, parts, layout, outcome, audience, notes, submitted, base, rows, received_head=not early)
     res.record_extra = not_reached_lines(cust, erp, other, skipped, waiting, submitted, exported, refused, early,
-                                         live_since)
+                                         live_since, dup)
     res.conditions_extra = {"refused"} if (refused or early) and not live_since else set()
     return res
 
 
 def not_reached_lines(cust, erp, other, skipped, waiting, submitted: int, exported: int, refused=(), early=(),
-                      live_since: str = "") -> list[str]:
+                      live_since: str = "", dup=()) -> list[str]:
     """Hardening rule 2 (review rounds 1 and 2): the run-record line and the support note account for every order that
     hasn't reached the ERP, each class with its count and dollars, and how many of the orders reached it. The listed
     orders are checked against submitted minus exported from the order-type read: any the waiting read doesn't list
     (its window and filters differ) get their own count, dollars NOT CHECKED, so the line never closes on luck.
     Written when more than one class is in play, an order is left out by type, one waits with no failure, or the two
-    reads disagree (a single class that closes is already its headline, with its count and dollars)."""
+    reads disagree (a single class that closes is already its headline, with its count and dollars). Review round 5:
+    an order the ERP refused as a PO number it already has is its own class, saying the ERP may already hold it."""
     went_live = day(parse_ts(live_since)) if live_since else ""
     classes = [(cust, "waiting for a customer number", ""), (refused, "refused by your ERP on your own data", ""),
                (early, f"refused by your ERP before the order push went live on {went_live}", ", during the build, not counted"),
                (erp, "failed on an error from your ERP's server", ""),
-               (other, "failed on other errors, from your ERP or from SuperCat's own checks before sending", ""),
+               (dup, "refused by your ERP as a PO number it already has",
+                f", so your ERP may already hold {plural(len(dup), 'it', 'them')}"),
+               ([r for r in other if r not in dup],
+                "failed on other errors, from your ERP or from SuperCat's own checks before sending", ""),
                (skipped, "of an order type your ERP took none of in this period", ", not counted"),
                (waiting, "waiting more than a day with no failure recorded", "")]
     live = [(rs, what, tail) for rs, what, tail in classes if rs]
@@ -443,7 +485,8 @@ def _tries(r: dict) -> list[str]:
     return [x.strip() for x in str(r.get("error_text") or "").split(" | ") if x.strip()]
 
 
-def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted, refused=(), early=(), live_since="") -> list:
+def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted, refused=(), early=(), live_since="",
+                dup=()) -> list:
     """The support note's lines, each a Said with its cites (named, so a dropped one is counted by name)."""
     lines: list[tuple[str, object]] = []
     erp_name = _erp_name(org)
@@ -488,14 +531,15 @@ def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted, re
                 items.append(b.say("{li.number} ({li.total})"))
             b.word("note.erp_list", _and_said(items))
             lines.append(("note_erp", F("note_erp")))
-        for key, group, fid in (("refused", refused, "nr"), ("early", early, "nb")):
+        for key, group, fid in (("refused", refused, "nr"), ("early", early, "nb"), ("dup", dup, "nd")):
             if not group:
                 continue
             items = []
             for i, r in enumerate(group):
                 b.put("li.number", r["number"], fid=f"{fid}{i}.number", kind="order", metric="code", scope="order",
                       source="live_table")
-                b.put("li.error", r["erp_said"], fid=f"{fid}{i}.said", kind="order", metric="export_error", scope="order",
+                said = r["erp_said"] or _erp_words(_latest_erp_answer(r))
+                b.put("li.error", said, fid=f"{fid}{i}.said", kind="order", metric="export_error", scope="order",
                       source="live_table")
                 items.append(b.say("{li.number} (\"{li.error}\")"))
             b.word(f"note.{key}_list", _and_said(items))
@@ -503,9 +547,10 @@ def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted, re
                 b.put("note.live_since", day(parse_ts(live_since)), raw=live_since, kind="org", metric="date",
                       scope="push_live_since", source="context_record")
             lines.append((f"note_{key}", F(f"note_{key}")))
-        if other:
+        rest = [r for r in other if r not in dup]
+        if rest:
             items = []
-            for i, r in enumerate(other):
+            for i, r in enumerate(rest):
                 b.put("li.number", r["number"], fid=f"no{i}.number", kind="order", metric="code", scope="order",
                       source="live_table")
                 # review round 4: each order's full reason, folded to one line (the 60-character cut lost it)
