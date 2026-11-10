@@ -237,3 +237,33 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     The public knowledge base (163 articles, saved privately at `~/scratch/dataops/review/kb/`, cited by URL) is a
     required source for every task note, with server code, alongside the KB's file specs, custom-field and order
     export/API articles.
+
+## Added 2026-11-10 (night; Kylor: "yes to both", after step 4's merge)
+
+39. **A turned-away row isn't always a problem: confirm once, then watch what loaded** (Kylor, 2026-11-10: "maybe
+    it's like a one-time confirmation that it's fine these 32k rows arent coming in and the core data is"; the same
+    for L4's daily inventory file, which covers every product while eCat carries two collections; "yes" to the
+    recommendation). When a file's turned-away rows or warnings are for things outside the client's catalog (an item
+    that isn't an active product, a product eCat doesn't carry) and the rest loads, the output is a **confirm-once
+    question**, never a finding on every run. Once confirmed (a mark in the client context record, by LOCKED 34's
+    rule: the client's admin, or SuperCat staff on the admin's word, with who, when and source), the agent stays quiet
+    on that pattern and speaks up only when it changes: what loaded drops, or a new reason appears. So the check
+    counts **what loaded**, not only what was turned away. Rows that should have matched (a customer code eCat doesn't
+    have) are sorted apart and stay a question for the client. Evidence (private reads, 2026-11-10): L6's sales data
+    loads 39,087 lines for 3,367 of 3,477 customers while about 32,600 are turned away each day; L4's inventory file
+    has about 896 lines a day for products eCat doesn't carry, against 1,033 products. This changes saved answers
+    (LOAD-sales-dropped and its pair; RV1's warnings findings on L4): **edit class M**, logged before and after like
+    the other classes.
+40. **Every finding is written so a person can read it, in five parts** (Kylor, 2026-11-10, on a page of run-record
+    lines and support notes: "reads like only a robot can understand ... wouldnt be sensible to a client"; he wants
+    to see "surface data issues to a client, suggest fixes, tell them how to do it, or tell us if they approve, the
+    agent fixes it, tells what to fix on their data pipeline, how we could fix it for them on the pipeline side";
+    "yes" to the recommendation). The parts: **what happened; what it means for you; how to fix it yourself; or
+    approve and we fix it; what to change at the source, or what SuperCat changes on its side.** A part with nothing
+    true to say is left out, never filled. The client data map (item 37) says whose side a problem is on: a problem
+    in a SuperCat-run job goes to SuperCat, not to the client. The proof (the per-load lines, the counts, what wasn't
+    checked) stays underneath for support. What does **not** change: every card is still a design only Kylor reads
+    and nothing reaches a client (charter; item 8's card rules stand); the agent writes nothing to an org, so "approve
+    and we fix it" is wording only and item 15 holds for anything beyond wording (2.0 stays behind Kylor's decision on
+    writes). Changing a saved card or note into this shape is **edit class N**, logged before and after. His page:
+    private `reports/wireframe_today_2026-11-10.html`.

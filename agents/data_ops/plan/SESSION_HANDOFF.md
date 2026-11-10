@@ -11,8 +11,8 @@ and round 2 were made in the orchestrator's session on Kylor's word, so round 2 
 (`plan/reviews/do-every-load_round1.md`, `_round2.md`). On main: golden set 343/343 plain and `--strict`, rule output
 133/133 (27 soft missed, 0 caught, 14 no rule), claim check 249 outputs / 0 dropped, context test 17 refusals, charter
 lint 0, name scan clean. **NOW:** step 5. Before its reads: wire the every-load check into `rules/run_live.py`;
-regenerate the release record (its SPEC doesn't list EL1). Two calls from Kylor on 2026-11-10 need a LOCKED item each
-before anything is built: (1) a turned-away row isn't always a problem: an expected pattern is confirmed once, then the
+regenerate the release record (its SPEC doesn't list EL1). Two calls from Kylor on 2026-11-10 are now LOCKED 39 and 40 ("yes to both"), with
+the task note `plan/tasks/READABLE_FINDINGS.md` written and not started: (1) a turned-away row isn't always a problem: an expected pattern is confirmed once, then the
 agent watches what loaded (L6's sales data: about 55% of each file loads, for 3,367 of 3,477 customers; L4's daily
 inventory warnings); (2) every finding written so a person can read it: what happened, what it means, fix it
 yourself, or approve and we fix it, and what to change at the source or on our side. His page for (2) is private:
