@@ -17,7 +17,7 @@
  },
  "read_status": "ok",
  "orders": {
-  "submitted": 116,
+  "submitted": 114,
   "exported": 107
  },
  "types_taken": [
@@ -27,12 +27,12 @@
  "type_counts": [
   {
    "type": "Confirmed",
-   "submitted": 105,
+   "submitted": 104,
    "exported": 98
   },
   {
    "type": "Confirmed Container",
-   "submitted": 10,
+   "submitted": 9,
    "exported": 9
   },
   {
@@ -54,17 +54,6 @@
    "has_customer_number": true
   },
   {
-   "number": "100001-062526-13",
-   "type": "Confirmed Container",
-   "total": 28392.0,
-   "created": "2026-06-25",
-   "num_failures": 1,
-   "error_text": "400 Bad Request\n{\"Message\":\"The system couldn't capture the order.  Please try again later. Status: 400 Bad RequestResponse body result message: {\\\"Message\\\":\\\"Error: Following Hard Error(s) Found - No Order Created|-Invalid Promo Code|\\\"}\"}",
-   "customer": "Customer Basalt",
-   "rep_name": "Rep Basalt",
-   "has_customer_number": true
-  },
-  {
    "number": "100001-071626-17",
    "type": "Confirmed",
    "total": 416.13,
@@ -73,17 +62,6 @@
    "error_text": "400 Bad Request\n{\"Message\":\"The system couldn't capture the order.  Please try again later. Status: 400 Bad RequestResponse body result message: {\\\"Message\\\":\\\"Error: Following Hard Error(s) Found - No Order Created|Header Create Failed - Customer PO# Already Exists (N)|\\\"}\"}",
    "customer": "Customer Cobalt",
    "rep_name": "Rep Anvil",
-   "has_customer_number": true
-  },
-  {
-   "number": "100001-072626-4",
-   "type": "Confirmed",
-   "total": 6985.0,
-   "created": "2026-07-26",
-   "num_failures": 1,
-   "error_text": "400 Bad Request\n{\"Message\":\"The system couldn't capture the order.  Please try again later. Status: 400 Bad RequestResponse body result message: {\\\"Message\\\":\\\"Error: Following Hard Error(s) Found - No Order Created|Header Create Failed - Customer On Credit Hold (N)|\\\"}\"}",
-   "customer": "Customer Dune",
-   "rep_name": "Rep Cobalt",
    "has_customer_number": true
   },
   {
@@ -200,5 +178,5 @@
    "has_customer_number": false
   }
  ],
- "frozen": "live run 2026-11-06, client L2, check BC-DO-01-L5; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; custom export type replaced by an X-code; derived from HD-L2-A1.json: the ship-to refusal removed, with the order counts it was part of (derived; LOCKED item 27's opposite: what's left is SuperCat's own check or an ERP 400 that names no missing record)"
+ "frozen": "live run 2026-11-06, client L2, check BC-DO-01-L5; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; custom export type replaced by an X-code; derived from HD-L2-A1.json: the three refusals on the client's own data removed (ship-to, credit hold, promo code), with the order counts they were part of (derived; LOCKED item 27's opposite: what's left is SuperCat's own check or the ERP's PO# Already Exists; review round 5)"
 }

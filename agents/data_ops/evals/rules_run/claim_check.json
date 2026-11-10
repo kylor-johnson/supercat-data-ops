@@ -2867,8 +2867,8 @@
   "check": "HD-R2",
   "output": "note",
   "typed": true,
-  "parts": 13,
-  "kept": 13,
+  "parts": 14,
+  "kept": 14,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2891,8 +2891,8 @@
   "check": "HD-M2",
   "output": "note",
   "typed": true,
-  "parts": 13,
-  "kept": 13,
+  "parts": 14,
+  "kept": 14,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2915,8 +2915,8 @@
   "check": "HD-M2",
   "output": "note",
   "typed": true,
-  "parts": 12,
-  "kept": 12,
+  "parts": 13,
+  "kept": 13,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2939,8 +2939,8 @@
   "check": "HD-I27",
   "output": "note",
   "typed": true,
-  "parts": 13,
-  "kept": 13,
+  "parts": 14,
+  "kept": 14,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2960,6 +2960,30 @@
  },
  {
   "case": "HD-I27-ours-support-only",
+  "check": "HD-I27",
+  "output": "note",
+  "typed": true,
+  "parts": 13,
+  "kept": 13,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "HD-I27-po-exists-support-only",
+  "check": "HD-I27",
+  "output": "card",
+  "typed": true,
+  "parts": 4,
+  "kept": 4,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "HD-I27-po-exists-support-only",
   "check": "HD-I27",
   "output": "note",
   "typed": true,
@@ -2987,8 +3011,8 @@
   "check": "HD-I27",
   "output": "note",
   "typed": true,
-  "parts": 13,
-  "kept": 13,
+  "parts": 14,
+  "kept": 14,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3178,6 +3202,98 @@
  {
   "case": "HD-M6-inventory-clean-counts",
   "check": "HD-M6",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Two different inventory files took turns until 2026-10-14. The same file has loaded every time since 2026-10-15."
+  ]
+ },
+ {
+  "case": "HD-M6-inventory-clean-counts",
+  "check": "HD-M6",
+  "output": "note",
+  "typed": false,
+  "parts": 9,
+  "kept": 9,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
+   "15 collections of 5+ products in the product file; 987 of 1,030 products have inventory; 1,886 inventory rows in all.",
+   "File shapes took turns until 2026-10-14, with 2 switches back between shapes on 3+ days (under the 4 that make it alternating); one shape every load since 2026-10-15; same-day different files on 3 days (2026-10-08, 2026-10-10, 2026-10-12)."
+  ]
+ },
+ {
+  "case": "HD-R5-inventory-took-turns",
+  "check": "HD-R5",
+  "output": "card",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Two different inventory files took turns until 2026-10-14. The same file has loaded every time since 2026-10-15."
+  ]
+ },
+ {
+  "case": "HD-R5-inventory-took-turns",
+  "check": "HD-R5",
+  "output": "note",
+  "typed": false,
+  "parts": 9,
+  "kept": 9,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
+   "15 collections of 5+ products in the product file; 987 of 1,030 products have inventory; 1,886 inventory rows in all.",
+   "File shapes took turns until 2026-10-14, with 2 switches back between shapes on 3+ days (under the 4 that make it alternating); one shape every load since 2026-10-15; same-day different files on 3 days (2026-10-08, 2026-10-10, 2026-10-12)."
+  ]
+ },
+ {
+  "case": "HD-R5-inventory-one-file",
+  "check": "HD-R5",
   "output": "card",
   "typed": false,
   "parts": 1,
