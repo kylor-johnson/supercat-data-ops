@@ -272,5 +272,5 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     or more below the count at confirmation, on any one load. (b) A confirmation may list specific customer codes,
     never the reason as a whole, and any new code asks again; the card says that only the codes in the lines the log
     shows can be seen. That one sentence is allowed on a confirm-once card as a plain fact, as a named exception to
-    item 8's rule against can't-see wording on a card. (c) Yes to the four declared count reads (inventory for L4, L6
+    item 3 (what we can't see goes in the support note and the run record, never on a client card). (c) Yes to the four declared count reads (inventory for L4, L6
     and L1; sales data for L6), through the read guard, one org each, saved privately with receipts.
