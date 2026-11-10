@@ -162,3 +162,18 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     his yes); (5) the orders skill taken to accepted first, as the template the other skills follow; (6) the onboarding
     mapper adopted read-only (data readiness), not rebuilt; (7) the handoff package in Felix's shape. Each step has a
     "done when" line and doesn't start until the one before it is done.
+31. **Scope is all of a client's data and setup, not only the iPad pipe** (Kylor, 2026-11-10: "yes all data, admin,
+    config, etc is all part of this scope, not just ipad or admin work"). Sales Portal imports (orders, invoices),
+    Admin Console configuration and every other client data load are in scope for the agent's checks, under the same
+    bounds (read-only, one org per read, nothing to a client). Evidence: the ticket sweep (private,
+    `reports/ticket_sweep/TICKET_SWEEP_2026-11-10.md`): portal invoice imports were 8 of about 45 pipe tickets in 90
+    days, from one platform event.
+32. **The rerun adds two clients** (Kylor: "yes", 2026-11-10): F51 (Business Central; nine pipe tickets across
+    orders, imports and pictures) and F24 (the open never-reached-SuperCat order ticket), as L5 and L6. Reads still
+    need his yes at step 4.
+33. **The CEO's frame sets the theme** (Kjael, Friday 2026-11-06, through Kylor): the data ops agent is the
+    Q1/next-phase opportunity, giving admins agentic help with operational work, starting from "this error" and "this
+    thing isn't working". **1.0 identifies issues; 2.0 resolves them.** Longer term, data readiness is a blocker to new
+    business that the agent removes, then routine admin ops, then agents that do data work for teams a client doesn't
+    have. Every step of item 30 is judged against 1.0 first: does it make the agent better at naming what broke, for
+    whom and why, across all of a client's data (item 31). 2.0 (fixes) stays behind Kylor's decision on writes.
