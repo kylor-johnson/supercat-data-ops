@@ -2,7 +2,7 @@
 check: BC-DO-01
 title: An order did not reach the ERP
 rules:
-- A1 v0.3 (class L5, rules/a1_push_not_resent.py)
+- A1 v0.6 (class L5, rules/a1_push_not_resent.py)
 - OT1-L4 v0.4 (class L4, rules/bc_do_01_l4_held.py)
 audience: client (L5 no customer number; L5 refused by the ERP on the client's own data, plan/LOCKED.md item 27); support (L4, ERP-server errors, SuperCat's own checks)
 typed: false
