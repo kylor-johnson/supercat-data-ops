@@ -197,3 +197,17 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
       "skip non-confirmed orders" setting is on. Where a saved read shows it off, Quotes are meant to reach the ERP and
       a refused Quote is judged like any refused order (item 27). Kylor: research a client fact in code, saved reads,
       calls and tickets before asking him.
+
+## Added 2026-11-10, later (Kylor)
+
+35. **A products file holding only "null" is a finding, never clean** (Kylor: "sure yes", 2026-11-10). MS-S1b's saved
+    "clean" answer changes to a finding; approved as edit class **L**, logged. Built in step 4 with the check that
+    gives every file type its line (KNOWN_LIMITS row 4 until then).
+36. **Every file type the importer takes is in scope, not only orders and invoices** (Kylor, 2026-11-10: "this cannot
+    just be narrowed to erp data ... needs to include all of the files we get"). The demo org's import log
+    (one read, 2026-11-10, org 143, 2024-01-01 to 2026-11-10) holds 17 file types: Images, Products, Option Images,
+    Portal Orders, Portal Invoices, Sales Quotas, Product Stories, Option Groups, Kit Items, Options, Sales Data,
+    Customer Payment Information, Inventory, Matrix Options, Territories, Customers, Customer Favorites; plus Contract
+    Prices in server code (`app/services/importer/`). Step 4 gives every one a run-record line (what landed, what was
+    refused, whether it replaced or added), writes each one's behaviour into `IMPORT_BEHAVIOR.md` from server code,
+    and names which types have their own check and which are line-only, as the missing list.
