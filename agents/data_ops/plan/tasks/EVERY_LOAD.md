@@ -1,6 +1,6 @@
 # Task note: every load, every file type (main track step 4)
 
-Written 2026-11-10 by the orchestrator, on Kylor's calls (`plan/LOCKED.md` items 31, 35 and 36). Not started: it
+Written 2026-11-10 by the orchestrator, on Kylor's calls (`plan/LOCKED.md` items 31, 35, 36 and 37). Not started: it
 begins only after step 3 (`do/context-record`) is stamped and merged. The orchestrator re-checks this note against
 PATH before the paste.
 
@@ -15,7 +15,7 @@ Branch `do/every-load`, in a worktree. Read `CHARTER.md`, `plan/LOCKED.md` (item
 `plan/KNOWN_LIMITS.md`, and this note.
 
 **Serves** (`PATH.md` section 4)
-- Path step: LOCKED item 30 step 4, every load across all of a client's data (items 31 and 36), plus the null products file (item 35).
+- Path step: LOCKED item 30 step 4: first the client data map (item 37), then every load across all of a client's data judged against it (items 31 and 36), plus the null products file (item 35).
 - CEO frame (item 33): 1.0, naming what broke, for whom and why, across every file type, not only the iPad pipe or the ERP.
 - Skill or job: Skill 1 (account for every load) for every file type; Skill 2 (a load that took data away) for every full-replace type; Skill 5 where a load leaves the catalog broken (paired option files).
 - Harness gap: the load ledger's per-type meaning: replace or add, what refuses a row or a whole file, per file type, from server code; one run-record line per load for every type.
@@ -25,11 +25,30 @@ Branch `do/every-load`, in a worktree. Read `CHARTER.md`, `plan/LOCKED.md` (item
 **Who reads it** (`plan/LOCKED.md` item 8)
 | Output this task changes | Reader | Charter line |
 |---|---|---|
+| The client data map, one per rerun client, in the context record (codes only, every line sourced) | sessions | "Weigh it against the org's own history and settings" (Steps for any finding, 2) |
 | One run-record line per load of every file type: landed, refused, replaced or added, N of M | run record (Kylor, support) | "Every load in the period has a line on the run, explained or NOT CHECKED" |
 | Support notes for a refused file, a refused-row count, a full replace that shrank the data, a null file | support | "What the data shows, the trail, the ticket, what wasn't checked" |
 | `IMPORT_BEHAVIOR.md` rows for every file type, each with its server-code proof | sessions | "A cause needs an import-log line or server code that states it" (Never) |
 | The missing list: which types have their own check and which are line-only | sessions | "Each check lists what it needs from the harness ... and that list sets the build order" (How it is built) |
 | A private before/after page on the saved Nov 6 reads | private page (Kylor) | "Private page: Kylor and the support lead" |
+
+## 0. The client data map, first (LOCKED 37)
+
+Before any load is judged, map each of the six rerun clients' data both ways, in their context records:
+- **In:** every file type SuperCat receives from them (start from each org's import log, then every type in LOCKED
+  36): its source system (QuickBooks, NetSuite, Business Central, the client's API, a spreadsheet); who moves it
+  (the client's FTP drop; a SuperCat pull job, named from supercat_server: the per-integration folders under `app/services/` (the private key maps
+  each to its client), `app/models/importer/`, `CronTask`, and each job's own `cron.rb`; an integrator; or SuperCat by hand
+  during onboarding); its schedule (from the job's code or the org's setting; the log's timing only as Inferred);
+  replace or add.
+- **Out:** the order push (type, ERP, order-type rules, already in the record) and anything else SuperCat sends or a
+  client pulls from us.
+- **Sources, in order:** Kylor's words; live reads; server code; Fathom transcripts; HelpScout tickets; saved reads.
+  Search all of them before calling a line Unknown (LOCKED 34).
+- **Reads (Kylor's yes, LOCKED 37):** Postgres SELECT only, one org per read, through `rules/read_guard.py`
+  (declare each read there), up to about 30 across the six clients: state the list and count at Stop 1 and run them
+  only after the orchestrator checks the list. HelpScout through BigQuery, read-only. Save every read privately with
+  its receipt.
 
 ## 1. Every file type, from server code (read-only `git show` on supercat_server)
 
@@ -61,13 +80,15 @@ Read `plan/reviews/do-context-record_round*.md` and take every "fix in the next 
 
 ## 5. Stops and bounds
 
-- **Stop 1:** the file-type table from code (every type, its proof or "not placed"); the line format; the cases
+- **Stop 1:** the six clients' data maps drafted from code, calls, tickets and saved reads, with the read list
+  (count, SQL, why each) for the gaps; the file-type table from code (every type, its proof or "not placed"); the line format; the cases
   planned; questions for Kylor in one list, recommendation first, only what code, saved reads, calls and tickets
   can't answer (LOCKED 34).
 - **Stop 2:** built, pushed, not merged; the evidence record; the private page; every suite; then a fresh reviewer.
-- **Done when:** on the saved reads, every load of every file type in the window has a line, explained or NOT
+- **Done when:** each rerun client has a data map with every file type in its log, each line sourced or NOT CHECKED; on the saved reads, every load of every file type in the window has a line, explained or NOT
   CHECKED; every file type has a behaviour row with its source; the missing list exists; suites pass; a reviewer
   stamps.
-- No database reads (the step 5 rerun's reads need Kylor's yes). Read-only; no client contact; no alert channel; never
+- Database reads only as LOCKED 37 allows (listed at Stop 1, run after the orchestrator's check); the step 5 rerun's reads
+  still need Kylor's yes. Read-only; no client contact; no alert channel; never
   touch the company repos; real names private; name-scan every file and commit message; never edit orchestrator
   files. End reports with "Path: step 4. Moved: … Not touched: …".

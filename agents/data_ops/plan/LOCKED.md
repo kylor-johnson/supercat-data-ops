@@ -211,3 +211,14 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     Prices in server code (`app/services/importer/`). Step 4 gives every one a run-record line (what landed, what was
     refused, whether it replaced or added), writes each one's behaviour into `IMPORT_BEHAVIOR.md` from server code,
     and names which types have their own check and which are line-only, as the missing list.
+37. **Data moves both ways, every file type, mapped per client, before any load is judged** (Kylor, 2026-11-10:
+    "we cannot miss on this fundamental context"; "we get erp data from our clients on some scheduled basis ... we also
+    send data or MOSTLY pull data from erp to update things like products or customers or inventory"). Step 4 starts
+    with a **client data map** for each rerun client: every file type SuperCat receives (products, customers,
+    inventory, stories, options, option groups, matrix options, prices and contract prices, sales data, portal orders
+    and invoices, pictures, territories, and anything else in the org's log), its source system, who moves it (the
+    client's FTP drop, a SuperCat pull job named from server code, an integrator, or SuperCat by hand), its schedule
+    (from the job's code or setting where one states it), whether a load replaces or adds; and everything that goes
+    out (the order push, and anything else). Every line sourced like the context record; unknowns NOT CHECKED. Kylor's
+    yes to reads for it: Postgres read-only, one org per read through the read guard, up to about 30 reads across the
+    six clients (stated at Stop 1 before running), plus HelpScout (BigQuery, read-only) and Fathom transcripts.
