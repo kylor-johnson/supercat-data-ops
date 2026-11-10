@@ -177,3 +177,23 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     business that the agent removes, then routine admin ops, then agents that do data work for teams a client doesn't
     have. Every step of item 30 is judged against 1.0 first: does it make the agent better at naming what broke, for
     whom and why, across all of a client's data (item 31). 2.0 (fixes) stays behind Kylor's decision on writes.
+
+## Added 2026-11-10, step 3 Stop 1 (Kylor's answers; the orchestrator settled the rest from sources)
+
+34. **Step 3's Stop 1 calls.**
+    - **Edit class K** (Kylor: "Yes to both", 2026-11-10): the order checks' "between May 10 and November 6" lines
+      state the real window they counted (orders submitted at least a day before the run). Logged before and after
+      like the other classes.
+    - **The one-way case** (same answer): when a file's warnings grew once and never went back, the support note adds
+      "whether the file grew or a different file replaced it: NOT CHECKED". Support note only, never a card.
+    - **Who may mark a change intended** (Kylor chose it, 2026-11-10): the client's admin, or SuperCat staff on the
+      admin's word. Every mark names who, when and its source, or the loader refuses it.
+    - **Onboarding inventory is not a feed** (Kylor, 2026-11-10: "that was a one-off import as they are a brand new
+      firm and dont have a live inventory feed yet"): for nearly every new client, inventory during onboarding is a
+      one-off import SuperCat makes from a raw export. Such a load has no rhythm; a gap after it is never "stopped".
+      A live inventory feed exists only where the record says so with a source.
+    - **Quotes follow the org's setting, not a guess** (orchestrator, from server code at `9a42cee9c`,
+      `OrderExporting.export_order?`): any non-Confirmed order, Quotes included, is held back only when the org's
+      "skip non-confirmed orders" setting is on. Where a saved read shows it off, Quotes are meant to reach the ERP and
+      a refused Quote is judged like any refused order (item 27). Kylor: research a client fact in code, saved reads,
+      calls and tickets before asking him.
