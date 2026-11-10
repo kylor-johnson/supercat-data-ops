@@ -227,7 +227,9 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     countless kb articles on all of this work"). Binding facts (KB "eCat FTP site", updated Jan 27, 2026, and
     `IMPORT_BEHAVIOR.md`): files go in the org's FTP `/data` folder under fixed names (products, stories, options,
     option_groups, inventory, customers, sales_data .csv), are processed within minutes, then renamed `.bak` (or
-    `.failed`, with an import status email to the org's recipients); Admin uploads become `.ibak` / `.ifailed`;
+    `.failed`, with an import status email to the org's error recipients on any warning or worse); Admin uploads land in the same folder under the
+    same name and get the same `.bak` / `.failed` (code check 2026-11-10, supercat_server `9a42cee9c`: the KB's `.ibak` /
+    `.ifailed` is stale; `.ibak` only marks products.csv after a multi-part products merge, `org_importer.rb:1848`);
     pictures go in `/images` and option pictures in `/option_images`, picked up every 15 minutes and added; `/reports`
     is where SuperCat leaves files for a client to fetch. **Every new file of a type takes the last one's place and
     is the whole set**: customers and inventory are deleted and reloaded, products missing from the file are marked
