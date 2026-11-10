@@ -343,7 +343,8 @@ def fx_px1(r: Reads) -> tuple[dict, list[str]]:
 def _text_ledger(rows: list[dict], frm: str) -> list[dict]:
     """The import-log text read as the every-load check reads it: each block's own text kept (EL1, CO1)."""
     return [{**{k: x[k] for k in ("event_id", "feed", "fatal", "refused_lines", "warnings", "block_chars",
-                                  "block_text")}, "loaded_at": _ts(x["loaded_at"])}
+                                  "block_text")}, "loaded_at": _ts(x["loaded_at"]),
+             "issues": load_ledger.issues_from_text(x["block_text"])}  # CO1 sorts the decoded lines
             for x in rows if _ts(x["loaded_at"]) >= frm]
 
 

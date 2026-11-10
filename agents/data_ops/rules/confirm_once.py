@@ -190,7 +190,21 @@ def _sales_share(lt: dict, ld: dict | None) -> int | None:
     return round(100 * _turned_away(lt) / total) if total else None
 
 
-def _describe(feed: str, f: dict, ld: dict | None) -> list[str]:
+def _ours(ctx: dict, feed: str) -> bool:
+    """The client data map says SuperCat's own job makes this file (then it isn't 'your file')."""
+    mv = _mover(ctx, feed)
+    return bool(mv and re.match(r"(?i)supercat", mv["mover"]))
+
+
+def _cap(text: str) -> str:
+    return text[:1].upper() + text[1:]
+
+
+def _file(feed: str, ours: bool) -> str:
+    return f"the {feed.lower()} SuperCat loads for you" if ours else f"your {feed.lower()} file"
+
+
+def _describe(feed: str, f: dict, ld: dict | None, ours: bool = False) -> list[str]:
     """What happened, per feed, in plain words."""
     lt = f["latest"]
     when = _when(lt["at"])
@@ -205,11 +219,12 @@ def _describe(feed: str, f: dict, ld: dict | None) -> list[str]:
                    + (f"The log counts the other {lt['unsorted']:,} without naming them." if lt["unsorted"] else ""))
     else:
         n = lt["logged"]
-        out.append(f"Your {feed.lower()} file of {when} has {n:,} {'line' if n == 1 else 'lines'} that "
+        what = (f"The {feed.lower()} SuperCat loaded for you on {when}" if ours
+                else f"Your {feed.lower()} file of {when}")
+        out.append(f"{what} has {n:,} {'line' if n == 1 else 'lines'} that "
                    + _reason_list(lt, bare=True) + "; they load, but match nothing in your catalog."
                    if feed == "Inventory" else
-                   f"Your {feed.lower()} file of {when} has {n:,} {'line' if n == 1 else 'lines'} that "
-                   + _reason_list(lt, bare=True) + ".")
+                   f"{what} has {n:,} {'line' if n == 1 else 'lines'} that " + _reason_list(lt, bare=True) + ".")
         lw = _loaded_words(ld)
         if lw:
             out.append(f"On {_when(ld['at'])}, {lw}.")
@@ -324,10 +339,11 @@ def _question(ask, quiet, feeds, judged, loaded, ctx, checked, note, n) -> Resul
     elif only_codes:
         head = f"Your {big.lower()} file names customer codes eCat doesn't have"
     else:
-        head = f"Your {big.lower()} file covers items that aren't in eCat. Confirm once and we stop asking"
+        head = (_cap(_file(big, _ours(ctx, big))) + " covers items that aren't in eCat. Confirm once and we "
+                "stop asking")
     body = []
     for ft in ask:
-        body += _describe(ft, feeds[ft], loaded.get(ft))
+        body += _describe(ft, feeds[ft], loaded.get(ft), _ours(ctx, ft))
     mixed = any(feeds[ft]["latest"]["codes"] for ft in ask)
     why = [f"Why it looks expected: {'most of the lines' if mixed else 'every line'} the log shows "
            f"{'are' if mixed else 'is'} for items that aren't active products in eCat, and the rest of the file loads."
@@ -361,13 +377,13 @@ def _speak(speak, feeds, judged, loaded, ctx, checked, note, n) -> Result:
     if j["drop"]:
         d = j["drop"]
         unit = UNITS.get((mark.get("loaded") or {}).get("metric"), "")
-        head = f"What loads from your {ft.lower()} file fell by {d['fell']}% since {'it was' if ours else 'you'} confirmed it"
+        head = f"What loads from {_file(ft, ours)} fell by {d['fell']}% since {'it was confirmed' if ours else 'you confirmed it'}"
         happened = (f"When {who} confirmed on {confirmed} that the lines this file turns away are expected, "
                     f"{d['then']:,} {unit}. On {_when(ld['at'])}, {_loaded_words(ld)}.")
         means = MEANS.get(ft, "Less of this file's data is in eCat than when it was confirmed.")
     else:
         rs = ", ".join(REASONS[r]["words"] for r in j["new_reasons"])
-        head = f"Your {ft.lower()} file has a new kind of line turned away"
+        head = _cap(_file(ft, ours)) + " has a new kind of line turned away"
         happened = (f"Since {who} confirmed this file on {confirmed}, its latest load (on {_when(lt['at'])}) has lines "
                     f"that {rs}.")
         means = "These rows didn't load, and they weren't part of what was confirmed."

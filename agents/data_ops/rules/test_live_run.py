@@ -104,6 +104,19 @@ def main() -> int:
         if got != {"Inventory": {"metric": "active_products_with_stock_row", "value": 9, "of": 10,
                                  "read": "R-1110-loaded-inv-L9", "at": "2026-11-10"}} or run_live.loaded_counts("L8", Path(ld)):
             fails.append(f"loaded_counts: {got}")
+    # Step 5 (Stop 2 fix): the runner's text ledger carries the decoded lines, so CO1 sees a real read's pattern (it
+    # found nothing on L4's live read before this; the frozen fixtures carry both, so the golden set didn't show it).
+    with tempfile.TemporaryDirectory() as raw:
+        block = ("Inventory\n  - - - :warning\n      - 'Line 2: Product not found, record ignored., BaseItemCode=A1'\n"
+                 "    - - :warning\n      - 'Line 3: Product not found, record ignored., BaseItemCode=A2'\n")
+        (Path(raw) / "ledger_text_9.json").write_text(json.dumps({"rows": [
+            {"event_id": "1", "loaded_at": "2026-11-05T07:00:00", "feed": "Inventory", "fatal": 0, "refused_lines": 0,
+             "warnings": 2, "block_chars": len(block), "block_text": block}]}), encoding="utf-8")
+        r = run_live.Reads(Path(raw), 9)
+        r.code = "L9"
+        co = run_live.run_check("CO1", r)
+        if co["outcome"] != "available" or "2 lines that name items" not in co["card"]:
+            fails.append(f"CO1 on a live-shaped read: {co['outcome']} {co['card'][:120]!r}")
     for f in fails:
         print("LIVE RUN TEST FAIL:", f)
     print(f"LIVE RUN TEST: {'PASS' if not fails else 'FAIL'} (11 checks on the frozen L3 reads; {len(fails)} failures)")
