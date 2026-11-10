@@ -131,3 +131,34 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     as edit class **J**: a finding dated before the context record's go-live date becomes a run-record line saying
     so, logged. Orders of a type the client's rules don't send (F22: Quotes, and Hold for Confirmation as a sales
     order) are never "stuck".
+
+## Added 2026-11-10 (Kylor, closing the hardening reviews' two open questions before the move to the Mac mini)
+
+27. **An order the ERP rejected gets a client card design** (Kylor: "if an order was rejected, we should be calling
+    that out to the client"). An order your ERP refused on the client's own data (for example L2's ship-to rejection,
+    $31,219.00) is something the client expected and can act on, so it gets a card design that Kylor reads, plus its
+    support note. Still bound by the charter: the card is a design only Kylor reads and nothing goes to a client;
+    item 26 still applies (a rejection before the integration's go-live is a run-record line, not a card). A rejection
+    on SuperCat's own side (our check, our export) stays support-only.
+28. **The four order tests' saved expected answers are updated** (Kylor: "sure, if that is the elite path"): drop
+    "Everything else is fine" from F48; add the "Not in your ERP" line to the F44 failed-order case, F48 and MS-S4b.
+    Approved edit, logged in `evals/REGROUND_CHANGES.md` the same way as items 17 to 22.
+
+## Added 2026-11-10, later (Kylor, after the Mac mini re-orientation)
+
+29. **Reviews sort findings three ways** (Kylor: "yes", to the three-way review, 2026-11-10; Felix's Phase A gate
+    classes "must fix / address during / defer"). **Fix now** blocks the stamp and covers only: a wrong number, date,
+    name or cause on an output; a charter or LOCKED breach (item 8 included); a failing suite or gate; a real name in
+    the repo; an expectation edit outside item 9's classes without Kylor's yes. **Fix in the next step** doesn't block;
+    it goes into the next task note by name. **Defer** doesn't block; it goes on `plan/KNOWN_LIMITS.md` with its
+    evidence, and the handoff package carries that list. The verdict is STAMP when "fix now" is empty. A reviewer may
+    not hold a stamp over wording that is not wrong.
+30. **The path to the CEO handoff, in gated steps** (Kylor: "i need the path that is the most elite and isnt skipping
+    steps ... i cannot be getting stuck in rabbit holes"; "yes" to steps 1 and 2, 2026-11-10). Replaces item 25's
+    order: (1) finish hardening under item 29; (2) a 90-day HelpScout sweep of pipe tickets (imports, feeds, orders
+    reaching the ERP, pictures), read-only through BigQuery, private, by the orchestrator: each ticket tagged covered,
+    should-have-caught (becomes a case) or not covered (missing list), and up to two more clients for the rerun;
+    (3) the client context record; (4) a fresh live rerun that Kylor grades with `plan/GRADING_RUBRIC.md` (reads need
+    his yes); (5) the orders skill taken to accepted first, as the template the other skills follow; (6) the onboarding
+    mapper adopted read-only (data readiness), not rebuilt; (7) the handoff package in Felix's shape. Each step has a
+    "done when" line and doesn't start until the one before it is done.
