@@ -136,6 +136,7 @@ Confirmation orders and Quotes go into NetSuite as Sales Orders. The path lives 
      stay in our set). Three of the six are ERP-side (Skill 7, waits on Kylor's ERP read decision); F32 is Skill 3's
      first fresh live case for the health record (step 3). The board still names a client alert channel as its gate;
      Kylor's call (built last) wins. Strategy page text identical to the saved copy. Saved: `review/research/agent-research-2026-11-06.*`.
+   - 2026-11-10 (orchestrator, step 3 start): newest board edition still Nov 6 (dashboard read); no change.
    - 2026-11-05 (fourth orchestrator): newest board edition still Oct 30; no change. Onboarding Reality claims are leads, not facts: check the org's own state for that date before a case relies on one (Kylor, 2026-11-05; its Nov 4 "36 days overdue" for F28's image feed was an irregular feed, last run Sep 29).
 
 ## 5. Sources (what wins: Kylor > live read > server code > Confluence > CEO pages > blueprint > thesis)

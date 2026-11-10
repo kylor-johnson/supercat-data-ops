@@ -1,7 +1,8 @@
-# Task note: the client context record, then the graded rerun (main track step 3)
+# Task note: the client context record (main track step 3)
 
 Written 2026-11-06 by the orchestrator, on Kylor's yes (`plan/LOCKED.md` items 25 and 26); revised 2026-11-10 for
-items 29 to 33 (six clients, the ticket sweep's cases, the rerun moved to its own step). Not started. `do/harden` is merged
+items 29 to 33 (six clients, the ticket sweep's cases, the rerun moved to its own step); sources and the private page
+tightened 2026-11-10 by the drift check (no database reads, saved sweep excerpts only). Not started. `do/harden` is merged
 (`818cd04`), so it can begin. The orchestrator re-checks this note against PATH before the paste.
 
 Why: the first live run counted F22's 10 failed NetSuite tries as a catch, but all 10 fell during the integration's
@@ -28,7 +29,7 @@ Branch `do/context-record`, in a worktree. Read `CHARTER.md`, `plan/LOCKED.md`, 
 | Run-record lines: "during the build, not counted", excluded order types, a missed nightly feed | run record (Kylor, support) | "Every load in the period has a line on the run, explained or NOT CHECKED" |
 | Support notes naming the context line and its source | support | "What the data shows, the trail, the ticket, what wasn't checked" |
 | The context record files and their loader | sessions | "Weigh it against the org's own history and settings" (Steps for any finding, 2) |
-| The rerun's private page with the rubric, for grading | private page (Kylor) | "Private page: Kylor and the support lead" |
+| A private before/after page: each client's run record on the saved Nov 6 reads, without and with the record | private page (Kylor) | "Private page: Kylor and the support lead" |
 
 ## 1. The record (one file per client, codes only, every line sourced and labelled Verified or Inferred)
 
@@ -39,8 +40,11 @@ Branch `do/context-record`, in a worktree. Read `CHARTER.md`, `plan/LOCKED.md`, 
 - **Intent:** changes marked intended: who, when, source. A line missing any of the three is refused.
 - **Unknown stays unknown.** A judgment that depends on an unknown line is NOT CHECKED, said so.
 
-Sources, in the charter's order: Kylor; live reads; the server's docs and code history (`git show`, read-only
-GitHub); call transcripts (Fathom; transcript, not summary, for anything a check relies on); HelpScout via BigQuery.
+Sources, in the charter's order: Kylor (his words in the private timelines file and addendum, and his Stop 1
+answers); the saved 2026-11-06 reads (no new live reads); the server's docs and code history (`git show`, read-only
+GitHub); call transcripts (Fathom, read-only; transcript, not summary, for anything a check relies on); HelpScout
+from the sweep's saved excerpts only (`reports/ticket_sweep/raw_threads_2026-11-10.json`). No BigQuery or Postgres
+query in this step; a line that needs one is NOT CHECKED and goes on Stop 1's question list.
 
 ## 2. Every check reads it
 
