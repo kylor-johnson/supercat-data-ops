@@ -196,7 +196,18 @@
     "else_count": "{orders.exported} of the {orders.submitted} orders that reached SuperCat from your reps in this period reached your ERP.",
     "headline_other_many": "{erp.count} {erp.noun} ({erp.total}) couldn't be sent to the ERP, with {erp.messages} different messages; the most common, returned for {erp.top} of them, is \"{erp.first_error}\"",
     "happened_other_many": "Sent {erp.when}; each failed {erp.tries}. Each order's full messages are in the support note.",
-    "headline_other_tied": "{erp.count} {erp.noun} ({erp.total}) couldn't be sent to the ERP, with {erp.messages} different messages; {erp.tied} of them tie as the most common, each returned for {erp.top} of the orders"
+    "headline_other_tied": "{erp.count} {erp.noun} ({erp.total}) couldn't be sent to the ERP, with {erp.messages} different messages; {erp.tied} of them tie as the most common, each returned for {erp.top} of the orders",
+    "rej_head": "Your ERP refused {rej.count} {rej.noun} ({rej.total}) from your reps",
+    "rej_line_one": "{rej.who_cap} sent it from the iPad {rej.when}, and your ERP answered: \"{rej.said}\"",
+    "rej_line_many": "{rej.who_cap} sent them from the iPad {rej.when}, and your ERP refused each one; its answer for each is under Details.",
+    "rej_q": "Can you correct what your ERP names in {rej.answer}, in your ERP or on the order, and then click Resend on {rej.it_them}?",
+    "rej_row": "{row.number}, {row.date}: {row.customer}, {row.type}, {row.total}, from {row.rep}; your ERP answered: \"{row.said}\"",
+    "refused_line": "{rej.count} more {rej.noun} ({rej.total}) {rej.was} refused by your ERP and {rej.is} not listed here.",
+    "note_class_refused": "Class L5 (push failed, not resent), by the error text: no customer number {note.cust} ({note.cust_total}); refused by the ERP on the client's own data {note.refused} ({note.refused_total}); ERP server error {note.erp} ({note.erp_total}); other {note.other}.",
+    "note_refused": "Refused by the ERP on the client's own data (its answer on the latest try names a record it doesn't have; the client's to correct, so a client card design): {note.refused_list}.",
+    "note_early": "Refused by the ERP before the order push went live on {note.live_since} (during the build, not counted): {note.early_list}.",
+    "headline_early": "{early.count} {early.noun} ({early.total}) refused by your ERP before the order push went live on {early.live}: during the build, not counted",
+    "happened_early": "A refusal dated before the go-live is not counted."
   },
   "BC-DO-09": {
     "contract_version": "0.1",

@@ -4,7 +4,7 @@ title: An order did not reach the ERP
 rules:
 - A1 v0.3 (class L5, rules/a1_push_not_resent.py)
 - OT1-L4 v0.4 (class L4, rules/bc_do_01_l4_held.py)
-audience: client (L5 no customer number); support (L4, ERP-server errors)
+audience: client (L5 no customer number; L5 refused by the ERP on the client's own data, plan/LOCKED.md item 27); support (L4, ERP-server errors, SuperCat's own checks)
 typed: false
 fact_ids: []
 card_parts:
@@ -109,3 +109,5 @@ not_checked:
   when: push
 - line: Why each order was held: NOT CHECKED (it is written to the error tracker, which we don't read).
   when: held
+- line: "Whether a refused order was sent before the order push went live: NOT CHECKED (no go-live date is recorded yet; the client context record will hold it)."
+  when: refused

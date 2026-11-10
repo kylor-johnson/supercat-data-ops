@@ -23,7 +23,9 @@ from datetime import datetime
 from typing import Any, Iterator
 
 SUBJECT_KINDS = ("org", "feed", "load", "customer", "item", "order")
-SOURCES = ("import_log", "live_table", "audit_log", "server_code", "ticket")
+# context_record: the client context record (main track step 3); today only an order push's go-live date, which a
+# refused order is weighed against (plan/LOCKED.md items 26 and 27)
+SOURCES = ("import_log", "live_table", "audit_log", "server_code", "ticket", "context_record")
 # A fact with one of these metrics states a cause: a refusal line from the import log, or a behaviour read in code.
 CAUSE_METRICS = ("refusal_line", "code_behavior")
 
