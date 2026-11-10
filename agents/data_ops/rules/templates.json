@@ -214,7 +214,10 @@
     "note_waiting_built": "Waiting with no try since before the order push went live on {ctx.live} ({ctx.line}): {wbuilt.count} {wbuilt.noun} ({wbuilt.total}), {wbuilt.first} to {wbuilt.last}: before go-live, not counted: {wbuilt.list}.",
     "note_failed_build": "{ftb.count} of the {orders.submitted} orders failed a try to {ftb.erp} before the order push went live on {ctx.live} ({ctx.line}) and reached it on a later try: during the build, not counted. Each of their tries is named in this note for support.",
     "note_never_sent_count": "{ns.type} orders marked sent to {ns.erp} in this period: {ns.count}. The client's rules say a {ns.type} order isn't sent as a sales order ({ns.line}); how {ns.it} landed in {ns.erp}: NOT CHECKED.",
-    "note_never_sent": "{ns.type} orders were marked sent to {ns.erp} in this period. The client's rules say a {ns.type} order isn't sent as a sales order ({ns.line}); how they landed in {ns.erp}: NOT CHECKED."
+    "note_never_sent": "{ns.type} orders were marked sent to {ns.erp} in this period. The client's rules say a {ns.type} order isn't sent as a sales order ({ns.line}); how they landed in {ns.erp}: NOT CHECKED.",
+    "headline_nothing_ctx": "Every counted order that reached SuperCat from your reps in this period reached your ERP",
+    "else_count_ctx": "{orders.exported} of the {orders.counted} counted orders that reached SuperCat from your reps in this period reached your ERP; {orders.out} not counted (from before the order push went live, or of an order type the client's rules don't send).",
+    "else_fine_ctx": "Everything else is fine: {orders.exported} of the {orders.counted} counted orders that reached SuperCat from your reps in this period reached your ERP; {orders.out} not counted (of an order type the client's rules don't send)."
   },
   "BC-DO-09": {
     "contract_version": "0.1",

@@ -35,14 +35,16 @@ Branch / merge: do/context-record (commit in the Stop 2 report); not merged
      record.
 
 2. Hard gates (tests)
-   - Suites: rule output 102/102, 29 soft misses recorded, 0 now caught; golden set 281/281 plain and 281/281
-     --strict; claim check 212 outputs, 0 dropped, 0 cards failed; charter lint PASS (0 hits); read guard PASS;
+   - Suites (after review round 1): rule output 103/103, 29 soft misses recorded, 0 now caught; golden set 282/282
+     plain and 282/282 --strict (v0.36); claim check 214 outputs, 0 dropped, 0 cards failed; charter lint PASS (0 hits); read guard PASS;
      foundation PASS; output tests PASS; live-run test PASS; context record test PASS; path gate PASS; name scan
      --all clean (451 files).
    - Wrong answers that still trip: 5 new trip cases, each the same rule on the same fixture without the record.
      Two checked by hand: CR-W1-listed-as-waiting trips on "22 waiting more than a day with no failure recorded";
      CR-N1-too-new trips on outcome (NOT CHECKED instead of a finding) and the missing per-feed night list.
-   - Expectation edits: 66 rows in evals/REGROUND_CHANGES.md (classes D, J, K, H and the new cases).
+   - Expectation edits: 66 rows in evals/REGROUND_CHANGES.md (classes D, J, K, H and the new cases); review round 1
+     rebuilt only this step's own CR and SWEEP cases (23 rows) and added CR-T1-counted-type-finding; no case from
+     before step 3 changed in round 1.
 
 3. Evidence kind (say which, never mix)
    - Fixture: CR-L3-A1 frozen from the saved 2026-11-06 reads; CR-L1-A1, CR-L2-A1, CR-L1-FS1, CR-L4-FS1 derived from
@@ -73,6 +75,19 @@ Branch / merge: do/context-record (commit in the Stop 2 report); not merged
    - Intent marks are enforced by the loader but read by no check yet (none recorded; KNOWN_LIMITS row 5).
    - L5 and L6 have no saved 2026-11-06 reads: their records load, and every judgment waits for step 5.
    - Not asked of Kylor, tracked: L3's error-email recipients (LOCKED 14).
+
+5b. Review round 1 (2026-11-10)
+   - Fix 1: a clean run whose only unsent orders are of a type the record excludes no longer falls back to "A finding
+     whose card failed the claim check": the headline and its N of M count the counted orders (CR-T1, 32 of 32), with
+     the excluded order on its own line; its opposite (the same order as a Confirmed order) is a finding.
+   - Fix 2: with a record, orders before go-live and of excluded types leave the not-in-ERP total and the N of M.
+     L1 on the saved reads: "Not in your ERP: 2 orders" (the $8,800 order and one the waiting read doesn't list),
+     "Not counted (client context record): 22 ... ($110,995.69)", card "881 of the 883 counted orders ...; 22 not
+     counted". No saved case outside CR and SWEEP changed, so no class J edit was needed.
+   - Fix 3: a run that read a record prints the context-record line; 13 saved cases with no record keep the old
+     health-record line (KNOWN_LIMITS row 6).
+   - Fix 4: L2's go-live is Inferred and the run-record line says so with its sources (L2-P2; PR-2420,
+     R-1106-a1_failed), plus a declared NOT CHECKED line for a confirmed date.
 
 6. State after this increment
    - Built: yes (record, loader, A1 and FS1 reading it).   Validated on real output: no.   Accepted: no.

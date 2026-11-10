@@ -1,0 +1,168 @@
+{
+ "header": {
+  "org": "L3",
+  "as_of": "2026-11-06",
+  "window": "orders.created_at in [2026-05-10, 2026-11-06]"
+ },
+ "org": {
+  "code": "NetSuite",
+  "push": true,
+  "skip_nonconfirmed": false,
+  "error_recipients": 0
+ },
+ "window": {
+  "from": "2026-05-10",
+  "to": "2026-11-06",
+  "days": 180,
+  "grace_hours": 24
+ },
+ "read_status": "ok",
+ "orders": {
+  "submitted": 33,
+  "exported": 32
+ },
+ "types_taken": [
+  "Confirmed",
+  "Hold for Confirmation"
+ ],
+ "type_counts": [
+  {
+   "type": "Confirmed",
+   "submitted": 32,
+   "exported": 31
+  },
+  {
+   "type": "Hold for Confirmation",
+   "submitted": 1,
+   "exported": 1
+  }
+ ],
+ "stuck": [
+  {
+   "number": "100001-110326-1",
+   "type": "Confirmed",
+   "total": 1250.0,
+   "created": "2026-11-03",
+   "num_failures": 1,
+   "error_text": "Customer number is required",
+   "customer": "Customer Constructed",
+   "rep_name": "Rep Constructed",
+   "has_customer_number": false
+  }
+ ],
+ "waiting_no_failure": [],
+ "failed_then_exported": [
+  {
+   "number": "100001-101726-2",
+   "type": "Confirmed",
+   "total": 0.0,
+   "created": "2026-10-17",
+   "num_failures": 1,
+   "error_text": "NetSuite country is required",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101826-4",
+   "type": "Confirmed",
+   "total": 350.0,
+   "created": "2026-10-18",
+   "num_failures": 1,
+   "error_text": "Net::ReadTimeout with #<TCPSocket:(closed)>",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101826-5",
+   "type": "Confirmed",
+   "total": 0.0,
+   "created": "2026-10-18",
+   "num_failures": 1,
+   "error_text": "NetSuite country is required",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101826-12",
+   "type": "Confirmed",
+   "total": 0.0,
+   "created": "2026-10-18",
+   "num_failures": 1,
+   "error_text": "Multiple NetSuite customers share buyer1@example.com",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101826-14",
+   "type": "Confirmed",
+   "total": 0.0,
+   "created": "2026-10-18",
+   "num_failures": 1,
+   "error_text": "NetSuite country is required",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101926-12",
+   "type": "Confirmed",
+   "total": 195.0,
+   "created": "2026-10-19",
+   "num_failures": 3,
+   "error_text": "Order surcharges are not mapped to NetSuite | Order surcharges are not mapped to NetSuite | NetSuite request failed (400): Error while accessing a resource. Please enter value(s) for: Location.",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-102026-16",
+   "type": "Confirmed",
+   "total": 0.0,
+   "created": "2026-10-20",
+   "num_failures": 1,
+   "error_text": "NetSuite country is required",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-102026-14",
+   "type": "Confirmed",
+   "total": 0.0,
+   "created": "2026-10-20",
+   "num_failures": 1,
+   "error_text": "Customer number is required",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-102626-17",
+   "type": "Confirmed",
+   "total": 0.0,
+   "created": "2026-10-26",
+   "num_failures": 1,
+   "error_text": "Customer number is required",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-102826-18-1",
+   "type": "Confirmed",
+   "total": 0.0,
+   "created": "2026-10-28",
+   "num_failures": 1,
+   "error_text": "NetSuite country is required",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  }
+ ],
+ "frozen": "live run 2026-11-06, client L3, check BC-DO-01-L5; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; reads the client context record L3 (context_code); CONSTRUCTED from CR-L3-A1: one Confirmed order dated November 3 added as failed and not sent (no such order in the read)",
+ "context_code": "L3"
+}

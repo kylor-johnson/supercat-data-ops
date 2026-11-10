@@ -66,6 +66,9 @@ needs:
 # sets on its Result (all must hold); a line without one always applies.
 not_checked:
 - line: Feeds that don't load daily aren't watched yet: NOT CHECKED until the health record is built.
+  when: no_context
+- line: "Feeds the client context record doesn't confirm as nightly or daily aren't watched for misses: NOT CHECKED."
+  when: context
 - line: Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read).
 - line: "A feed whose rhythm the client context record only infers: NOT CHECKED until the rhythm is confirmed."
   when: rhythm_inferred

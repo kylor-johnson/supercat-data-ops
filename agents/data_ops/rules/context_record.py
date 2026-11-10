@@ -162,6 +162,7 @@ def order_context(rec: dict) -> dict:
     elif live and live["label"] != "Unknown" and BEFORE.match(str(live["value"])):
         out["live_before"] = str(live["value"]).split()[-1]  # Inferred: every order on or after it is after go-live
         out["live_line"] = cite(live)
+        out["live_sources"] = ", ".join(live.get("source") or [])
     elif not live or live["label"] == "Unknown":
         out["unknown"].append("live_unknown")
     types = _line(rec, "order_rule", "types")

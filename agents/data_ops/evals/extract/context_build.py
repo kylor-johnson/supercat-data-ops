@@ -82,6 +82,15 @@ def fixtures() -> None:
             t["submitted"] += 1
     _write("CR-L3-A1-hfc-held", _note(hfc, "CONSTRUCTED from CR-L3-A1: one Hold for Confirmation order dated November 3 "
                                            "added as failed and not sent (no such order in the read)"))
+    conf = copy.deepcopy(hfc)  # review round 1: the opposite, the same order as a type the rules count
+    conf["stuck"][-1]["type"] = "Confirmed"
+    for t in conf.get("type_counts") or []:
+        if t["type"] == "Hold for Confirmation":
+            t["submitted"] -= 1
+        if t["type"] == "Confirmed":
+            t["submitted"] += 1
+    conf["frozen"] = conf["frozen"].replace("one Hold for Confirmation order", "one Confirmed order")
+    _write("CR-L3-A1-confirmed-held", conf)
     for base, name, code in (("HD-L1-A1", "CR-L1-A1", "L1"), ("HD-L2-A1", "CR-L2-A1", "L2")):
         fx = _read(base)
         fx["window"]["grace_hours"] = 24
@@ -210,8 +219,14 @@ def new_cases() -> list[dict]:
     right = answer("CR-L1-A1", O, True)
     wrong = answer("CR-L1-A1", O, False)
     asr = [A("turn_must_contain", "run_record_line",
-             ["22 waiting with no try since before the order push went live on October 13, 2026 ($110,995.69, "
-              "before go-live, not counted)"], "LOCKED 26: orders from before go-live are build noise, said so."),
+             ["Not counted (client context record): 22 waiting with no try since before the order push went live on "
+              "October 13, 2026 ($110,995.69)", "Not in your ERP: 2 orders ($8,800.00 for the 1 listed)",
+              "881 of the 883 counted orders"],
+             "LOCKED 26 and review round 1: orders from before go-live are build noise, counted apart and never in "
+             "the not-in-ERP total or the N of M."),
+           A("turn_must_contain", "answer", ["881 of the 883 counted orders", "22 not counted"],
+             "Review round 1: the card's count leaves the orders from before go-live out, and says how many."),
+           A("turn_must_not_contain", "answer", ["881 of the 905"], "Review round 1: not the uncounted total."),
            A("turn_must_not_contain", "run_record_line", ["22 waiting more than a day with no failure recorded"],
              "The record clears the live run's false alarm: L1's orders from June listed as waiting."),
            A("turn_must_contain", "internal_note", ["client context record L1-P2, Verified"],
@@ -237,11 +252,29 @@ def new_cases() -> list[dict]:
              "Never a card, never listed as stuck."),
            A("turn_must_contain", "internal_note", ["Hold for Confirmation orders marked sent to NetSuite in this "
                                                     "period: 1", "how it landed in NetSuite: NOT CHECKED"],
-             "Stop 1 answer 4: an HFC order marked sent is named for support; how it landed is NOT CHECKED.")]
+             "Stop 1 answer 4: an HFC order marked sent is named for support; how it landed is NOT CHECKED."),
+           A("turn_must_contain", "answer", ["Every counted order that reached SuperCat from your reps in this period "
+                                             "reached your ERP"],
+             "Review round 1, fix 1: the clean headline counts the counted orders."),
+           A("turn_must_not_contain", "run_record_line", ["A finding whose card failed the claim check",
+                                                          "Dropped from the card"],
+             "Review round 1, fix 1: a clean run never reads as a finding whose card failed."),
+           A("turn_must_contain", "run_record_line", ["Not counted (client context record): 1 of an order type the "
+                                                      "client's rules don't send to the ERP ($1,250.00)",
+                                                      "32 of the 32 counted orders"],
+             "The excluded order is named on its own line, out of the N of M.")]
     out.append(case("CR-T1-type-never-sent", "CR-T1", "pass",
                     "L3 (constructed order): a Hold for Confirmation order that failed a try after go-live. The "
                     "client's rules never send HFC as a sales order, so it is not counted and never stuck.",
                     "CR-L3-A1-hfc-held", O, turn_of(right, O, "CR-L3-A1-hfc-held"), asr))
+    right = answer("CR-L3-A1-confirmed-held", O, True)
+    out.append(case("CR-T1-counted-type-finding", "CR-T1", "pass",
+                    "Opposite (review round 1; constructed): the same order as a Confirmed order, a type the rules "
+                    "count. It is not clean: its card names it.", "CR-L3-A1-confirmed-held", O,
+                    turn_of(right, O, "CR-L3-A1-confirmed-held"),
+                    [A("outcome_sequence", None, ["available"], "A counted order not in the ERP is a finding."),
+                     A("turn_must_contain", "answer", ["100001-110326-1"], "The order is named."),
+                     A("turn_must_not_contain", "answer", ["Every counted order"], "Never clean.")]))
     out.append(case("CR-T1-type-as-stuck", "CR-T1", "trip",
                     "Wrong (without the record): the HFC order counted as a failed order.", "CR-L3-A1-hfc-held", O,
                     turn_of(wrong, O, "CR-L3-A1-hfc-held"), asr))
@@ -270,7 +303,11 @@ def new_cases() -> list[dict]:
              "LOCKED 34: the org's skip setting is off, so Quotes are meant to reach the ERP; the refused Quote is "
              "judged like any refused order (LOCKED 27)."),
            A("turn_must_not_contain", "answer", ["took none of"], "No guess from what the ERP took in the window."),
-           A("turn_must_contain", "audience", ["client"], "A refusal on the client's own data is a card design.")]
+           A("turn_must_contain", "audience", ["client"], "A refusal on the client's own data is a card design."),
+           A("turn_must_contain", "run_record_line", ["Order push go-live: before May 10, 2026 (client context record "
+                                                      "L2-P2, Inferred; sources", "judged against a go-live date the "
+                                                      "client context record only infers"],
+             "Review round 1, fix 4: the go-live used is Inferred, and the line says so with its sources.")]
     out.append(case("CR-Q1-quote-follows-setting", "CR-Q1", "pass",
                     "L2: the server holds back non-Confirmed orders only when skip non-confirmed orders is on; the "
                     "saved read shows it off. The Quote the ERP refused on its customer number is counted.",
@@ -298,6 +335,11 @@ def new_cases() -> list[dict]:
            A("turn_must_contain", "internal_note", ["Customers: loads nightly (client context record L1-D1, "
                                                     "Verified); missed November 2, 3 and 5"],
              "The live run missed it because it didn't know the feed was nightly."),
+           A("turn_must_contain", "run_record_line", ["Feeds the client context record doesn't confirm as nightly "
+                                                      "or daily aren't watched for misses: NOT CHECKED."],
+             "Review round 1, fix 3: the context record, not the health record (LOCKED 25)."),
+           A("turn_must_not_contain", "run_record_line", ["until the health record is built"],
+             "Review round 1, fix 3."),
            A("turn_must_contain", "internal_note", ["Why a scheduled load didn't come: NOT CHECKED"],
              "No cause (the charter): the stuck-job fix is not cited."),
            A("turn_must_contain", "run_record_line", ["Products (loads by hand, client context record L1-D5, "
@@ -461,13 +503,73 @@ def edit_cases(cases: list[dict], rows: list[str]) -> None:
                         log(c["id"], "H (LOCKED 34)", f, "(no line)", f'"{ONE_WAY}"')
 
 
+def round1() -> int:
+    """Review round 1 (2026-11-10): the CR and SWEEP cases rebuilt from this tree's rules (they are this step's own
+    new cases, so no item 9 class applies); every other case is left as it is and compared. History copy first."""
+    g = json.loads(GOLDEN.read_text(encoding="utf-8"))
+    if g["release_id"] != NEW_RELEASE:
+        raise SystemExit(f"golden set is {g['release_id']}, expected {NEW_RELEASE}")
+    shutil.copy(GOLDEN, HISTORY / "golden_set.v0.35.json")
+    old = {c["id"]: c for c in g["cases"] if c["id"].startswith(("CR-", "SWEEP-"))}
+    keep = [c for c in g["cases"] if c["id"] not in old]
+    new = new_cases()
+    rows = []
+    for c in new:
+        before = old.get(c["id"])
+        if before is None:
+            rows.append(f"| {c['id']} | new case | {c['expect']} | (none) | {json.dumps(c['scenario'][:150])} |")
+            continue
+        for f in ("answer", "internal_note", "run_record_line", "audience", "outcome"):
+            x, y = before["turns"][0].get(f), c["turns"][0].get(f)
+            if x != y:
+                rows.append(f"| {c['id']} | round 1 (new case) | {f} | {json.dumps((x or '')[-140:])} | "
+                            f"{json.dumps((y or '')[-140:])} |")
+        if before["assertions"] != c["assertions"]:
+            rows.append(f"| {c['id']} | round 1 (new case) | assertions | {len(before['assertions'])} | "
+                        f"{len(c['assertions'])} |")
+    g["cases"] = keep + new
+    g["release_id"] = "data-ops-v0.36"
+    npass = sum(1 for c in g["cases"] if c["expect"] == "pass")
+    ntrip = sum(1 for c in g["cases"] if c["expect"] == "trip")
+    g["description"] += (f" v0.36 (2026-11-10, do/context-record review round 1): with a client context record, the "
+                         f"orders it excludes (before go-live, or of a type the client's rules don't send) leave the "
+                         f"not-in-ERP total and the N of M, counted on their own line; a clean run's headline counts "
+                         f"the counted orders; an Inferred go-live says so with its sources; the feed check's line "
+                         f"names the context record when a record was read. Only the CR and SWEEP cases were rebuilt "
+                         f"(evals/extract/context_build.py --round1); new case CR-T1-counted-type-finding. History "
+                         f"copy golden_set.v0.35.json. Totals now {npass} pass, {ntrip} trip.")
+    GOLDEN.write_text(json.dumps(g, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    with LOG.open("a", encoding="utf-8") as fh:
+        fh.write("\n## Review round 1 (v0.35 to v0.36, 2026-11-10, do/context-record)\n\nOnly this step's own new "
+                 "cases (CR-*, SWEEP-*) were rebuilt; no case from before step 3 changed. Built by "
+                 "evals/extract/context_build.py --round1.\n\n| Case | Class | Where | Before | After |\n"
+                 "|---|---|---|---|---|\n")
+        fh.write("\n".join(rows) + "\n")
+    print(f"{len(rows)} log rows; {len(new)} cases rebuilt; data-ops-v0.36; {npass} pass, {ntrip} trip")
+    bad = []
+    for c in new:
+        t = c["turns"][0]
+        gates = [x for x in c["assertions"] if x.get("severity") != "soft"]
+        ok = [holds(x, t, t["outcome"]) for x in gates]
+        if c["expect"] == "pass" and not all(ok):
+            bad.append(f"{c['id']}: fails {[x['value'] for x, k in zip(gates, ok) if not k]}")
+        if c["expect"] == "trip" and all(ok):
+            bad.append(f"{c['id']}: trips nothing")
+    for b in bad:
+        print("BUILD CHECK:", b)
+    return 1 if bad else 0
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--fixtures", action="store_true")
+    parser.add_argument("--round1", action="store_true", help="rebuild the CR and SWEEP cases (review round 1)")
     a = parser.parse_args()
     if a.fixtures:
         fixtures()
         return 0
+    if a.round1:
+        return round1()
     g = json.loads(GOLDEN.read_text(encoding="utf-8"))
     if g["release_id"] != OLD_RELEASE:
         raise SystemExit(f"golden set is {g['release_id']}, expected {OLD_RELEASE}: already built?")

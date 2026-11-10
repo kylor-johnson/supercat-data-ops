@@ -220,6 +220,15 @@ def with_context(ctx: dict, feeds: dict, as_of: datetime) -> Result | None:
 
 
 def evaluate(fx: dict) -> Result:
+    """Review round 1, item 3: LOCKED 25 replaced the health record with the client context record. A run that read
+    a record carries the condition 'context' (its not-checked line names the record); a run without one keeps the
+    line its saved cases carry ('no_context')."""
+    res = _evaluate(fx)
+    res.conditions = set(res.conditions) | {"context" if fx.get("context") else "no_context"}
+    return res
+
+
+def _evaluate(fx: dict) -> Result:
     as_of = parse_ts(fx["as_of"])
     led = load_ledger.from_fixture(fx)
     cov = load_ledger.coverage(led, READ_DAYS)

@@ -115,3 +115,5 @@ not_checked:
   when: types_unknown
 - line: "When the order push went live: NOT CHECKED (the client context record doesn't say yet), so orders from before it are counted as usual."
   when: live_unknown
+- line: "Whether a refused order was sent before the order push went live: judged against a go-live date the client context record only infers (Inferred, its sources on the run-record line); a confirmed date is NOT CHECKED."
+  when: refused_live_inferred

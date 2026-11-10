@@ -691,3 +691,33 @@ Classes: D ("configured for your account" reworded), J (LOCKED 26: a finding bef
 | SWEEP-4-zeros-kept | new case | pass | (none) | "Opposite: customer numbers unchanged." |
 | SWEEP-5-rep-gap | new case | pass | (none) | "A rep's order numbers jump past two orders the rep emailed and SuperCat never received (sweep 15595; built in step 6 once server code confirms the rea" |
 | SWEEP-5-rep-unbroken | new case | pass | (none) | "Opposite: the rep's sequence is unbroken." |
+
+## Review round 1 (v0.35 to v0.36, 2026-11-10, do/context-record)
+
+Only this step's own new cases (CR-*, SWEEP-*) were rebuilt; no case from before step 3 changed. Built by evals/extract/context_build.py --round1.
+
+| Case | Class | Where | Before | After |
+|---|---|---|---|---|
+| CR-W1-before-go-live | round 1 (new case) | answer | "from your reps between May 10 and November 5, 2026 (submitted at least a day before this run), each checked for whether it reached your ERP." | "from your reps between May 10 and November 5, 2026 (submitted at least a day before this run), each checked for whether it reached your ERP." |
+| CR-W1-before-go-live | round 1 (new case) | internal_note | "build: 1 order failed a try on October 1, 2026, before the order push went live on October 13, 2026, and reached the ERP later: not counted." | "build: 1 order failed a try on October 1, 2026, before the order push went live on October 13, 2026, and reached the ERP later: not counted." |
+| CR-W1-before-go-live | round 1 (new case) | run_record_line | "build: 1 order failed a try on October 1, 2026, before the order push went live on October 13, 2026, and reached the ERP later: not counted." | "build: 1 order failed a try on October 1, 2026, before the order push went live on October 13, 2026, and reached the ERP later: not counted." |
+| CR-W1-before-go-live | round 1 (new case) | assertions | 6 | 8 |
+| CR-W1-listed-as-waiting | round 1 (new case) | assertions | 6 | 8 |
+| CR-T1-type-never-sent | round 1 (new case) | answer | "his run), each checked for whether it reached your ERP. 1 is of an order type the client's rules don't send to the ERP, so it isn't counted." | "his run), each checked for whether it reached your ERP. 1 is of an order type the client's rules don't send to the ERP, so it isn't counted." |
+| CR-T1-type-never-sent | round 1 (new case) | internal_note | "(total, received), orders.exported=32 (count, received)): \"Every order that reached SuperCat from your reps in this period reached your ERP\"" | " a try between October 17 and October 28, 2026, before the order push went live on October 30, 2026, and reached the ERP later: not counted." |
+| CR-T1-type-never-sent | round 1 (new case) | run_record_line | "(total, received), orders.exported=32 (count, received)): \"Every order that reached SuperCat from your reps in this period reached your ERP\"" | " a try between October 17 and October 28, 2026, before the order push went live on October 30, 2026, and reached the ERP later: not counted." |
+| CR-T1-type-never-sent | round 1 (new case) | assertions | 3 | 6 |
+| CR-T1-counted-type-finding | new case | pass | (none) | "Opposite (review round 1; constructed): the same order as a Confirmed order, a type the rules count. It is not clean: its card names it." |
+| CR-T1-type-as-stuck | round 1 (new case) | assertions | 3 | 6 |
+| CR-Q1-quote-follows-setting | round 1 (new case) | internal_note | " SuperCat's own checks before sending ($495.00). 107 of the 117 orders that reached SuperCat from your reps in this period reached your ERP." | "live: before May 10, 2026 (client context record L2-P2, Inferred; sources PR-2420, R-1106-a1_failed); every refused order is dated after it." |
+| CR-Q1-quote-follows-setting | round 1 (new case) | run_record_line | " SuperCat's own checks before sending ($495.00). 107 of the 117 orders that reached SuperCat from your reps in this period reached your ERP." | "live: before May 10, 2026 (client context record L2-P2, Inferred; sources PR-2420, R-1106-a1_failed); every refused order is dated after it." |
+| CR-Q1-quote-follows-setting | round 1 (new case) | assertions | 3 | 4 |
+| CR-Q1-quote-guessed-out | round 1 (new case) | assertions | 3 | 4 |
+| CR-U1-types-unknown | round 1 (new case) | internal_note | "one of in this period ($16,941.00, not counted). 107 of the 117 orders that reached SuperCat from your reps in this period reached your ERP." | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." |
+| CR-U1-types-unknown | round 1 (new case) | run_record_line | "one of in this period ($16,941.00, not counted). 107 of the 117 orders that reached SuperCat from your reps in this period reached your ERP." | " push go-live: before May 10, 2026 (client context record L0-P1, Inferred; sources R-1106-a1_failed); every refused order is dated after it." |
+| CR-N1-nightly-missed | round 1 (new case) | internal_note | "and the error tracker are not read).\n- A feed whose rhythm the client context record only infers: NOT CHECKED until the rhythm is confirmed." | "and the error tracker are not read).\n- A feed whose rhythm the client context record only infers: NOT CHECKED until the rhythm is confirmed." |
+| CR-N1-nightly-missed | round 1 (new case) | run_record_line | "m and the error tracker are not read). A feed whose rhythm the client context record only infers: NOT CHECKED until the rhythm is confirmed." | "m and the error tracker are not read). A feed whose rhythm the client context record only infers: NOT CHECKED until the rhythm is confirmed." |
+| CR-N1-nightly-missed | round 1 (new case) | assertions | 7 | 9 |
+| CR-N1-too-new | round 1 (new case) | assertions | 7 | 9 |
+| CR-N1-daily-arriving | round 1 (new case) | answer | " NOT CHECKED until the health record is built. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)." | " daily aren't watched for misses: NOT CHECKED. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)." |
+| CR-N1-daily-arriving | round 1 (new case) | run_record_line | " NOT CHECKED until the health record is built. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)." | " daily aren't watched for misses: NOT CHECKED. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)." |
