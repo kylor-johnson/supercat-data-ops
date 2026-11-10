@@ -21,9 +21,9 @@ finding dated before the first ticket about the same thing? We can answer that w
 
 ## Now and next
 
-- **NOW: the client context record** (`plan/tasks/CONTEXT_RECORD.md`), step 3 of the eight gated steps in
-  `plan/LOCKED.md` item 30. Hardening is merged (`818cd04`); the ticket sweep is done (private). **Next:** every load
-  across all of a client's data (item 31), the graded rerun on six clients, the orders skill to accepted, adopting
+- **NOW: every load, every file type** (`plan/tasks/EVERY_LOAD.md`), step 4 of the eight gated steps in
+  `plan/LOCKED.md` item 30, covering all 17 file types (items 31, 35, 36). The context record is merged (`5611595`).
+  **Next:** the graded rerun on six clients, the orders skill to accepted, adopting
   the mapper and config audit, then the CEO package. Theme: the CEO's 1.0 (identify) frame, item 33.
 
 ## Bounds

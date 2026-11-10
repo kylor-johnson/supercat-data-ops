@@ -3,7 +3,19 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-10, hardening merged at `818cd04`)
+## Current state (2026-11-10, step 3 merged at `5611595`)
+
+**Step 3, the client context record, is done.** Stamped in review round 3 and merged `--no-ff` at `5611595` (rounds in
+`plan/reviews/do-context-record_round1..3.md`). Six records (L1 to L6), 62 sourced lines, loader `rules/context_record.py`;
+A1 v0.7, FS1 v0.3 and OW1 v0.5 read it. On the saved Nov 6 reads it clears the three known false alarms and adds none
+(built and checked, not validated: nobody has graded). On main: golden set 282/282 plain and `--strict`, rule output
+103/103 (29 soft missed, 0 caught, 14 no rule), claim check 214 outputs / 0 dropped, charter lint 0, name scan clean.
+LOCKED 34 to 36 added today (Kylor's Stop 1 answers; the null products file; every importer file type in scope).
+Charter and PATH re-led by the CEO's four stages (`5cc9cec`). Known limits rows 4 to 7 added. **NOW:** step 4,
+`plan/tasks/EVERY_LOAD.md` (written ahead; carries every open "fix in the next step" item from the step 3 reviews by
+reference). The Notion working doc is being rebuilt from a private prompt (`notion_rebuild_prompt_2026-11-10.md`).
+
+## Earlier state (2026-11-10, hardening merged at `818cd04`)
 
 **Hardening is done.** Stamped in review round 7 and merged `--no-ff` at `818cd04` after seven rounds (rounds 5 to 7
 under the three-way review, LOCKED 29). On main: golden set 259/259 plain and `--strict`, rule output 93/93 (27 soft

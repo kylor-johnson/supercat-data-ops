@@ -891,6 +891,10 @@ None yet.
 
 ## 4. Rules every answer follows
 
+> **2026-11-10:** the intent record and the health record named in this section were replaced by one client context
+> record (`plan/LOCKED.md` item 25; built and merged `5611595`, `rules/context_record.py`). Where this section and
+> `PATH.md` section 3 disagree, PATH wins.
+
 Built once in the harness; every skill inherits them.
 
 | Rule | What the harness needs | Exists today |
@@ -908,6 +912,10 @@ Built once in the harness; every skill inherits them.
 ---
 
 ## 5. Harness backlog across all skills
+
+> **2026-11-10:** the intent record and the health record named in this section were replaced by one client context
+> record (`plan/LOCKED.md` item 25; built and merged `5611595`, `rules/context_record.py`). Where this section and
+> `PATH.md` section 3 disagree, PATH wins.
 
 Every gap the skills surfaced, ranked by how many skills it blocks. **This is the build order.** The count runs over
 the nine today-and-next skills plus the two later ones where their rows are drafted. A skill counts only where its own
@@ -988,6 +996,10 @@ record) built once make every later skill cheap. Building skills ahead of them i
 ---
 
 ## 7. Commercial-readiness ledger
+
+> **Historical (written before 2026-11-06).** Today: golden set 282 cases, every read in the repo bound to one org in
+> code (`rules/read_guard.py`), the agent's name on the banned list. Current state: `PATH.md` section 3 and
+> `plan/SESSION_HANDOFF.md`.
 
 Everything Felix needed to face customers, mapped to this agent. **Built** means in the repo and tested. **Spec'd**
 means written but not built. **Not yet** means neither. The step is the `PATH.md` step where it lands.
