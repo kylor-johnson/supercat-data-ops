@@ -374,7 +374,7 @@ RECORD_TITLES = {  # the run record's name for each check, by rule key (run_rule
     "DO-02": "ERP refusals", "DO-04": "Drafts submitted with no order", "DO-06": "Files refused whole",
     "BC-DO-12": "Order email recipients", "BC-DO-10": "Order replays past the window", "DO-12": "Customer price codes",
     "DO-13": "Prices on visible levels", "DO-14": "Products file against the live catalog",
-    "RV1": "Loads with refused lines or warnings", "BC-DO-05": "Pictures an import failed",
+    "RV1": "Loads with refused lines or warnings", "EL1": "Every load", "BC-DO-05": "Pictures an import failed",
     "BC-DO-06": "Orders sent and stored", "BC-DO-07": "Reps' app builds", "BC-DO-08": "Inventory files",
     "BC-DO-09": "Feeds still arriving", "BC-DO-11": "Customers loaded", "MS-B7": "ERP account status",
     "MS-S1d": "Shared load failures", "MS-S2a": "Products file from the right org", "MS-S2b": "Stock removals",
@@ -397,6 +397,9 @@ _EXPLAINS = re.compile(r"Earlier,|took turns until|marked as intended|already re
 # In the note: the ticket the case serves (its "Serves:" line names it, so it is about this check), or an earlier
 # problem now recovered. A ticket mentioned anywhere else in the note is not enough (item 16).
 _NOTE_EXPLAINS = re.compile(r"(?im)^- Serves:.*(?:HelpScout #|#\d{4,}|SERV-\d+)|^- Earlier,|\bon a later (?:try|one)\b")
+# Checks whose run-record line carries one line per load even on a clean run (main track step 4, EL1: every load of
+# every file type has its line; plan/LOCKED.md items 1 and 2 still hold: no card and no note for a clean run).
+PER_LOAD_ALWAYS = {"EL1"}
 _PER_LOAD = re.compile(r"^- (?:One line per load|[A-Z][a-z]{2} \d{1,2} \d{1,2}:\d{2} )")
 
 
@@ -436,7 +439,8 @@ def record_line(key: str, outcome: str, answer: str, evaluated: int = 0, in_scop
     line = f"{record_title(key)}: {status}. {text} What we checked: {_checked(answer, evaluated, in_scope)}."
     # a finding from a load check adds its note's one line per load; a clean run stays one line (its loads are
     # counted in What we checked; one line per load for every feed is Skill 1's next item, PATH.md section 3)
-    loads = [x[2:] for x in note.split("\n") if _PER_LOAD.match(x)] if outcome != NOTHING else []
+    loads = ([x[2:] for x in note.split("\n") if _PER_LOAD.match(x)]
+             if outcome != NOTHING or key in PER_LOAD_ALWAYS else [])
     return "\n".join([re.sub(r" {2,}", " ", line).replace(".. ", ". ").replace(";.", "."), *loads])
 
 

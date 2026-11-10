@@ -1,0 +1,38 @@
+{
+ "header": {
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "main track step 4 (plan/tasks/EVERY_LOAD.md); built by evals/extract/every_load_build.py",
+  "case": "LOAD-options-apart",
+  "constructed": true,
+  "org": "F0",
+  "what": "an Options load with no Option Groups load in the same run (ticket sweep 15386's shape)"
+ },
+ "ledger": [
+  {
+   "event_id": "E1",
+   "loaded_at": "2026-11-10T14:00:00",
+   "feed": "Options",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 15,
+   "block_text": "Options\n  - []\n",
+   "issues": [],
+   "reader_skipped": 0,
+   "block_no": 2
+  },
+  {
+   "event_id": "E2",
+   "loaded_at": "2026-11-10T16:00:00",
+   "feed": "Option Groups",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 21,
+   "block_text": "Option Groups\n  - []\n",
+   "issues": [],
+   "reader_skipped": 0,
+   "block_no": 2
+  }
+ ]
+}

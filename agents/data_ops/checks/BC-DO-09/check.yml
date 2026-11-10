@@ -72,3 +72,5 @@ not_checked:
 - line: Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read).
 - line: "A feed whose rhythm the client context record only infers: NOT CHECKED until the rhythm is confirmed."
   when: rhythm_inferred
+- line: "A file that leaves no log row can't be told apart here: a misnamed file, a multi-file products file with no sentinel file, or file loading switched off for the org are candidates for a quiet feed, each NOT CHECKED."
+  when: missed

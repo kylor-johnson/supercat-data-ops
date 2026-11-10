@@ -1,0 +1,33 @@
+{
+ "header": {
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "main track step 4 (plan/tasks/EVERY_LOAD.md); built by evals/extract/every_load_build.py",
+  "case": "LOAD-header-only-ari",
+  "constructed": true,
+  "org": "F0",
+  "what": "a Sales Quotas file with a header and no rows: refused whole (active_record_importer.rb:73)"
+ },
+ "ledger": [
+  {
+   "event_id": "E1",
+   "loaded_at": "2026-11-10T06:00:00",
+   "feed": "Sales Quotas",
+   "fatal": 1,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 59,
+   "block_text": "Sales Quotas\n  - - - :fatal\n      - 'No import rows found'\n",
+   "issues": [
+    {
+     "severity": "fatal",
+     "pattern": "No import rows found",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ],
+   "reader_skipped": 0,
+   "block_no": 2
+  }
+ ]
+}

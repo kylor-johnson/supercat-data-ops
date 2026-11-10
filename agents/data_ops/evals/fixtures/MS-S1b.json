@@ -12,7 +12,8 @@
   "measure": "PATH.md step 2 (plan/tasks/MEASURE.md); scored in evals/BASELINE_v3.md",
   "raw_source": "Raw source rows are kept privately, outside data_ops/ (raw/live_2026-11-04/ledger/); this fixture holds the de-identified facts.",
   "window_days": 1,
-  "ledger": "load-ledger rows (rules/load_ledger.py shape); issues are the decoded lines, codes removed"
+  "ledger": "load-ledger rows (rules/load_ledger.py shape); issues are the decoded lines, codes removed",
+  "text": "block_text added 2026-11-10 (step 4, class L) from LEDGER-F51-read.json: the same 2026-11-04 read, the same 31 rows and event ids"
  },
  "org": "F51",
  "as_of": "2026-11-04T12:00 (read time)",
@@ -25,7 +26,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L2",
@@ -35,7 +37,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 17
+   "block_chars": 17,
+   "block_text": "Customers\n  - []\n"
   },
   {
    "event_id": "L3",
@@ -45,7 +48,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L4",
@@ -55,7 +59,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L5",
@@ -65,7 +70,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 17
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n"
   },
   {
    "event_id": "L6",
@@ -75,7 +81,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L7",
@@ -85,7 +92,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L8",
@@ -95,7 +103,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L9",
@@ -105,7 +114,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L10",
@@ -115,7 +125,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 17
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n"
   },
   {
    "event_id": "L11",
@@ -125,7 +136,8 @@
    "fatal": 3,
    "refused_lines": 0,
    "warnings": 2,
-   "block_chars": 482
+   "block_chars": 482,
+   "block_text": "Products\n  - - - :warning\n      - 'Error running cleancsv: 2026/11/04 08:07:09 EOF\n\n        '\n    - - :warning\n      - 'Line 1: Field name null is unknown.'\n    - - :fatal\n      - 'Line 1: BaseItemCode field is missing'\n    - - :fatal\n      - 'Line 1: Column tradenamecode is missing and is required since your import\n        method is Auto-Create.'\n    - - :fatal\n      - 'Line 1: Column collectioncodes is missing and is required since your import\n        method is Auto-Create.'\n"
   },
   {
    "event_id": "L12",
@@ -135,7 +147,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L13",
@@ -145,7 +158,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 17
+   "block_chars": 17,
+   "block_text": "Customers\n  - []\n"
   },
   {
    "event_id": "L14",
@@ -155,7 +169,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L15",
@@ -165,7 +180,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L16",
@@ -175,7 +191,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 17
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n"
   },
   {
    "event_id": "L17",
@@ -185,7 +202,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L18",
@@ -195,7 +213,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L19",
@@ -205,7 +224,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L20",
@@ -215,7 +235,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L21",
@@ -225,7 +246,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 17
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n"
   },
   {
    "event_id": "L22",
@@ -235,7 +257,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L23",
@@ -245,7 +268,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L24",
@@ -255,7 +279,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 17
+   "block_chars": 17,
+   "block_text": "Customers\n  - []\n"
   },
   {
    "event_id": "L25",
@@ -265,7 +290,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L26",
@@ -275,7 +301,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L27",
@@ -285,7 +312,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 15
+   "block_chars": 15,
+   "block_text": "Products\n  - []"
   },
   {
    "event_id": "L27",
@@ -295,7 +323,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 17
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n"
   },
   {
    "event_id": "L28",
@@ -305,7 +334,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L29",
@@ -315,7 +345,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   },
   {
    "event_id": "L30",
@@ -325,7 +356,8 @@
    "fatal": 0,
    "refused_lines": 0,
    "warnings": 0,
-   "block_chars": 16
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n"
   }
  ]
 }

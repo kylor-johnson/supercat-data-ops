@@ -1,0 +1,54 @@
+{
+ "header": {
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "main track step 4 (plan/tasks/EVERY_LOAD.md); built by evals/extract/every_load_build.py",
+  "case": "LOAD-portal-invoices",
+  "constructed": true,
+  "org": "F0",
+  "what": "two Portal Invoices loads: one with refused lines, one refused whole (server code's wording for a missing required column)"
+ },
+ "ledger": [
+  {
+   "event_id": "E1",
+   "loaded_at": "2026-11-09T06:00:00",
+   "feed": "Portal Invoices",
+   "fatal": 0,
+   "refused_lines": 2,
+   "warnings": 0,
+   "block_chars": 160,
+   "block_text": "Portal Invoices\n  - - - :error\n      - 'Line 7: Number of fields different than header'\n    - - :error\n      - 'Line 9: Number of fields different than header'\n",
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Number of fields different than header",
+     "rows": 2,
+     "named": null,
+     "skips_line": false
+    }
+   ],
+   "reader_skipped": 0,
+   "block_no": 2
+  },
+  {
+   "event_id": "E2",
+   "loaded_at": "2026-11-10T06:00:00",
+   "feed": "Portal Invoices",
+   "fatal": 1,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 90,
+   "block_text": "Portal Invoices\n  - - - :fatal\n      - 'Line 1: InvoiceNumber is missing and is required'\n",
+   "issues": [
+    {
+     "severity": "fatal",
+     "pattern": "InvoiceNumber is missing and is required",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ],
+   "reader_skipped": 0,
+   "block_no": 2
+  }
+ ]
+}

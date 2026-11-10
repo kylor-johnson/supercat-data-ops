@@ -14,6 +14,12 @@
     {"id": "L3-D3", "section": "feed", "field": "Customers", "value": {"how": "unknown", "rhythm": "by_hand"}, "label": "Inferred", "source": ["R-1106-ledger_counts"]},
     {"id": "L3-D4", "section": "feed", "field": "Inventory", "value": {"how": "one onboarding import SuperCat made on 2026-08-12; no live inventory feed yet (a NetSuite feed is future work)", "rhythm": "none"}, "label": "Verified", "source": ["K-1110b"]},
     {"id": "L3-X1", "section": "error_email", "field": "recipients", "value": 0, "label": "Verified", "source": ["R-1106-recipients"], "note": "whether that is on purpose is Kylor's open decision (LOCKED 14): tracked, not asked"},
-    {"id": "L3-I1", "section": "intent", "field": "marked_intended", "value": [], "label": "Verified", "source": ["K-1110"]}
+    {"id": "L3-I1", "section": "intent", "field": "marked_intended", "value": [], "label": "Verified", "source": ["K-1110"]},
+    {"id": "L3-M1", "section": "data_in", "field": "Products", "value": {"source": "the client's spreadsheets", "mover": "SuperCat builds and loads the file by hand", "schedule": "by hand", "effect": "delta"}, "label": "Verified", "source": ["HS-15268", "HS-15447", "R-1110-settings", "R-1110-census"]},
+    {"id": "L3-M2", "section": "data_in", "field": "Customers", "value": {"source": "the client's customer list", "mover": "SuperCat loads it by hand", "schedule": "by hand", "effect": "replace"}, "label": "Verified", "source": ["HS-15282", "HS-15231", "R-1110-census"]},
+    {"id": "L3-M3", "section": "data_in", "field": "Images", "value": {"source": "the client's shared picture folder", "mover": "SuperCat loads them by hand", "schedule": "by hand", "effect": "add"}, "label": "Verified", "source": ["HS-15447", "R-1110-census"]},
+    {"id": "L3-M4", "section": "data_in", "field": "Inventory", "value": {"source": "one onboarding export", "mover": "SuperCat, once (2026-08-12)", "schedule": "none (no live feed)", "effect": "replace"}, "label": "Verified", "source": ["K-1110b", "HS-15468", "R-1110-census"]},
+    {"id": "L3-T1", "section": "data_out", "field": "orders", "value": {"what": "sales orders to NetSuite", "how": "pushed on submit, one try per submit or Re-send (nothing retries on its own); from the third failure each failed try emails the error recipients; held orders are not pushed; the client's order-type rules apply"}, "label": "Verified", "source": ["PR-2672", "K-1106", "CODE-ORDERS-OUT"]},
+    {"id": "L3-T2", "section": "data_out", "field": "error emails", "value": {"what": "import errors and order export errors", "how": "to nobody (0 recipients)"}, "label": "Verified", "source": ["R-1110-settings", "CODE-ERRMAIL"]}
   ]
 }
