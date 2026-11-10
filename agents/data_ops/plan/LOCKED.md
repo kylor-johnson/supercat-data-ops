@@ -222,3 +222,16 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     out (the order push, and anything else). Every line sourced like the context record; unknowns NOT CHECKED. Kylor's
     yes to reads for it: Postgres read-only, one org per read through the read guard, up to about 30 reads across the
     six clients (stated at Stop 1 before running), plus HelpScout (BigQuery, read-only) and Fathom transcripts.
+38. **The fundamentals are known; never ask Kylor what code or the knowledge base says** (Kylor, 2026-11-10: "each load
+    replaces each file it replaces ... this is absolute basics ... you need to review supercat-server ... also we have
+    countless kb articles on all of this work"). Binding facts (KB "eCat FTP site", updated Jan 27, 2026, and
+    `IMPORT_BEHAVIOR.md`): files go in the org's FTP `/data` folder under fixed names (products, stories, options,
+    option_groups, inventory, customers, sales_data .csv), are processed within minutes, then renamed `.bak` (or
+    `.failed`, with an import status email to the org's recipients); Admin uploads become `.ibak` / `.ifailed`;
+    pictures go in `/images` and option pictures in `/option_images`, picked up every 15 minutes and added; `/reports`
+    is where SuperCat leaves files for a client to fetch. **Every new file of a type takes the last one's place and
+    is the whole set**: customers and inventory are deleted and reloaded, products missing from the file are marked
+    deleted, portal orders and invoices are replaced unless delta imports are on; pictures are the one additive type.
+    The public knowledge base (163 articles, saved privately at `~/scratch/dataops/review/kb/`, cited by URL) is a
+    required source for every task note, with server code, alongside the KB's file specs, custom-field and order
+    export/API articles.
