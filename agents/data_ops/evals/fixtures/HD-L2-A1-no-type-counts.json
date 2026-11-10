@@ -13,7 +13,8 @@
  "window": {
   "from": "2026-05-10",
   "to": "2026-11-06",
-  "days": 180
+  "days": 180,
+  "grace_hours": 24
  },
  "read_status": "ok",
  "orders": {
@@ -194,5 +195,5 @@
    "has_customer_number": false
   }
  ],
- "frozen": "live run 2026-11-06, client L2, check BC-DO-01-L5; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; custom export type replaced by an X-code; derived from HD-L2-A1.json: the order-type read's per-type counts removed, as the live run's input had them"
+ "frozen": "live run 2026-11-06, client L2, check BC-DO-01-L5; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; custom export type replaced by an X-code; derived from HD-L2-A1.json: the order-type read's per-type counts removed, as the live run's input had them; class K (LOCKED 34): the read counted orders submitted at least 24 hours before the run (a1_orders: submit_date < now() - interval '24 hours')"
 }

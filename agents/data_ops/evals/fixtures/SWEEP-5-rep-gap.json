@@ -1,0 +1,15 @@
+{
+ "header": {
+  "case": "SWEEP-5",
+  "constructed": true,
+  "org": "F0",
+  "what": "a rep's order numbers jump from 157 to the emailed 158 and 159, never received",
+  "source": "private ticket sweep 2026-11-10 (saved excerpts); no read in this step",
+  "fixture_run": "This is a frozen fixture, never a customer alert."
+ },
+ "received_last": "157",
+ "emailed": [
+  "158",
+  "159"
+ ]
+}

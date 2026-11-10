@@ -1,0 +1,216 @@
+"""The client context record (main track step 3; plan/tasks/CONTEXT_RECORD.md; plan/LOCKED.md items 25, 26, 34).
+
+One JSON file per client in agents/data_ops/context/<code>.json (live codes only, never a name), plus
+context/SOURCES.json, which names every source id and its kind. Each file is a list of lines:
+
+    {"id", "section", "field", "value", "label", "source": [ids], "note"?}
+
+- section: order_push | order_rule | feed | intent | error_email | known_pattern | open_ticket
+- label: Verified | Inferred | Unknown. A Verified line needs at least one source whose kind can back it (kylor, read,
+  code, doc, transcript, ticket); a summary or the board backs Inferred only. An Unknown line has no value.
+- order_push live_since: "YYYY-MM-DD" (a date a check may use) or "before YYYY-MM-DD" (Inferred: every order in the
+  window is after it; nothing is cleared by it).
+- order_rule types: {"follows_skip_setting": bool, "skip_nonconfirmed": bool, "never_sent": [...],
+  "never_as_sales_order": [...]}.
+- feed: the field is the import log's label; the value {"how", "rhythm", "watch_from"?, "usual_time_utc"?}, rhythm one
+  of RHYTHMS. "none" means no live feed (an onboarding import is not a feed: LOCKED 34).
+- intent: a list of marks, each {"what", "who", "who_role", "when", "source"}; who_role is the client's admin or
+  SuperCat staff on the admin's word (LOCKED 34). A mark missing any of them is refused.
+
+load() refuses a file that breaks any of these, loudly. A check never reads the JSON: apply() turns the record into
+plain fields on the fixture (fx["context"], and org fields A1 already reads), each with the line id and label it came
+from, so the support note can cite it. Only a Verified line can clear or change a finding; an Inferred line can only
+make a check say less. A judgment that needs an Unknown line is NOT CHECKED (the check's declared not_checked lines).
+"""
+
+from __future__ import annotations
+
+import json
+import re
+from pathlib import Path
+
+DATA_OPS = Path(__file__).resolve().parent.parent
+CONTEXT = DATA_OPS / "context"
+LABELS = ("Verified", "Inferred", "Unknown")
+SECTIONS = ("order_push", "order_rule", "feed", "intent", "error_email", "known_pattern", "open_ticket")
+VERIFIES = ("kylor", "read", "code", "doc", "transcript", "ticket")
+KINDS = VERIFIES + ("summary", "board")
+RHYTHMS = ("nightly", "daily", "hourly", "every_2_hours", "every_15_minutes", "by_hand", "irregular", "none")
+WATCHED = ("nightly", "daily")  # the rhythms the feed check judges day by day
+ROLES = ("client_admin", "supercat_on_admin_word")
+DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+BEFORE = re.compile(r"^before \d{4}-\d{2}-\d{2}$")
+
+
+class RecordError(ValueError):
+    pass
+
+
+def load_sources(path: Path | None = None) -> dict:
+    d = json.loads((path or CONTEXT / "SOURCES.json").read_text(encoding="utf-8"))
+    for sid, s in d["sources"].items():
+        if s.get("kind") not in KINDS:
+            raise RecordError(f"source {sid}: unknown kind {s.get('kind')!r}")
+    return d["sources"]
+
+
+def validate(rec: dict, sources: dict) -> dict:
+    """The record, or RecordError naming the first line that breaks a rule."""
+    code = rec.get("org")
+    if not code or not re.fullmatch(r"L\d+", str(code)):
+        raise RecordError(f"record org must be a live code (L<n>), got {code!r}")
+    seen = set()
+    for ln in rec.get("lines") or []:
+        lid = ln.get("id")
+        where = f"{code} line {lid}"
+        if not lid or lid in seen:
+            raise RecordError(f"{where}: missing or repeated id")
+        seen.add(lid)
+        if ln.get("section") not in SECTIONS:
+            raise RecordError(f"{where}: unknown section {ln.get('section')!r}")
+        label = ln.get("label")
+        if label not in LABELS:
+            raise RecordError(f"{where}: label must be one of {LABELS}, got {label!r}")
+        src = ln.get("source") or []
+        if label == "Unknown":
+            if ln.get("value") is not None:
+                raise RecordError(f"{where}: an Unknown line has no value")
+        else:
+            if not src:
+                raise RecordError(f"{where}: a {label} line needs a source")
+            for s in src:
+                if s not in sources:
+                    raise RecordError(f"{where}: source {s!r} is not in SOURCES.json")
+            if label == "Verified" and not any(sources[s]["kind"] in VERIFIES for s in src):
+                raise RecordError(f"{where}: Verified needs a source of kind {VERIFIES}; a summary or the board backs "
+                                  "Inferred only")
+        _check_value(where, ln)
+    return rec
+
+
+def _check_value(where: str, ln: dict) -> None:
+    sec, field, val = ln["section"], ln.get("field"), ln.get("value")
+    if val is None:
+        return
+    if sec == "order_push" and field == "live_since":
+        if BEFORE.match(str(val)) and ln["label"] == "Verified":
+            raise RecordError(f"{where}: 'before' a date is never Verified")
+        if DATE.match(str(val)) or BEFORE.match(str(val)):
+            return
+        raise RecordError(f"{where}: live_since is YYYY-MM-DD or 'before YYYY-MM-DD', got {val!r}")
+    if sec == "order_rule" and field == "types":
+        if not isinstance(val, dict):
+            raise RecordError(f"{where}: types is an object")
+        for k in ("never_sent", "never_as_sales_order"):
+            if not isinstance(val.get(k, []), list):
+                raise RecordError(f"{where}: {k} is a list")
+    if sec == "feed":
+        if not isinstance(val, dict) or val.get("rhythm") not in RHYTHMS:
+            raise RecordError(f"{where}: a feed's rhythm is one of {RHYTHMS}")
+        if val.get("watch_from") is not None and not DATE.match(str(val["watch_from"])):
+            raise RecordError(f"{where}: watch_from is YYYY-MM-DD")
+    if sec == "intent":
+        if not isinstance(val, list):
+            raise RecordError(f"{where}: intent is a list of marks")
+        for m in val:
+            missing = [k for k in ("what", "who", "who_role", "when", "source") if not m.get(k)]
+            if missing:
+                raise RecordError(f"{where}: an intent mark without {', '.join(missing)} is refused")
+            if m["who_role"] not in ROLES:
+                raise RecordError(f"{where}: who_role must be one of {ROLES} (LOCKED 34)")
+            if not DATE.match(str(m["when"])):
+                raise RecordError(f"{where}: an intent mark's when is YYYY-MM-DD")
+
+
+def load(code: str, folder: Path | None = None) -> dict | None:
+    """The validated record for a live code, or None when the client has none."""
+    folder = folder or CONTEXT
+    path = folder / f"{code}.json"
+    if not path.exists():
+        return None
+    rec = json.loads(path.read_text(encoding="utf-8"))
+    if rec.get("org") != code:
+        raise RecordError(f"{path.name}: org {rec.get('org')!r} does not match the file name")
+    return validate(rec, load_sources(folder / "SOURCES.json"))
+
+
+def load_all(folder: Path | None = None) -> dict:
+    folder = folder or CONTEXT
+    return {p.stem: load(p.stem, folder) for p in sorted(folder.glob("L*.json"))}
+
+
+def _line(rec: dict, section: str, field: str) -> dict | None:
+    for ln in rec["lines"]:
+        if ln["section"] == section and ln.get("field") == field:
+            return ln
+    return None
+
+
+def cite(ln: dict) -> str:
+    """How a note names a line: 'client context record L1-P2, Verified'."""
+    return f"client context record {ln['id']}, {ln['label']}"
+
+
+def order_context(rec: dict) -> dict:
+    """What the order check reads: the push's go-live (a usable date only when Verified), the order-type rule, and
+    which of them is unknown."""
+    out: dict = {"code": rec["org"], "unknown": []}
+    live = _line(rec, "order_push", "live_since")
+    if live and live["label"] == "Verified" and DATE.match(str(live["value"])):
+        out["live_since"] = live["value"]
+        out["live_line"] = cite(live)
+    elif live and live["label"] != "Unknown" and BEFORE.match(str(live["value"])):
+        out["live_before"] = str(live["value"]).split()[-1]  # Inferred: every order on or after it is after go-live
+        out["live_line"] = cite(live)
+    elif not live or live["label"] == "Unknown":
+        out["unknown"].append("live_unknown")
+    types = _line(rec, "order_rule", "types")
+    if types and types["label"] == "Verified":
+        out["types"] = dict(types["value"])
+        out["types_line"] = cite(types)
+    else:
+        out["unknown"].append("types_unknown")
+    return out
+
+
+def feed_context(rec: dict) -> dict:
+    """What the feed check reads: each feed label's rhythm with its line, label and the day judging starts."""
+    feeds = {}
+    for ln in rec["lines"]:
+        if ln["section"] != "feed" or ln["label"] == "Unknown" or not isinstance(ln.get("value"), dict):
+            continue
+        v = ln["value"]
+        feeds[ln["field"]] = {"rhythm": v["rhythm"], "watch_from": v.get("watch_from"), "label": ln["label"],
+                              "line": cite(ln)}
+    return {"code": rec["org"], "feeds": feeds}
+
+
+def intended(rec: dict) -> list:
+    out = []
+    for ln in rec["lines"]:
+        if ln["section"] == "intent" and ln["label"] != "Unknown":
+            out += list(ln.get("value") or [])
+    return out
+
+
+def apply(fx: dict, key: str, code: str, folder: Path | None = None) -> dict:
+    """A copy of the fixture with the record's fields for the check `key` (a run_rules.RULES key). With no record the
+    fixture is returned unchanged, so every check behaves as before."""
+    rec = load(code, folder)
+    return fx if rec is None else apply_record(fx, key, rec)
+
+
+def apply_record(fx: dict, key: str, rec: dict) -> dict:
+    """apply() for a record already validated (a constructed golden case carries its own: fixture key
+    context_inline, validated against SOURCES.json by the runner)."""
+    fx = json.loads(json.dumps(fx))
+    if key in ("DO-01", "BC-DO-01-L5"):
+        ctx = order_context(rec)
+        fx["context"] = ctx
+        if ctx.get("live_since"):
+            fx.setdefault("org", {})["push_live_since"] = ctx["live_since"]
+    elif key == "BC-DO-09":
+        fx["context"] = feed_context(rec)
+    else:
+        fx["context"] = {"code": rec["org"], "intended": intended(rec)}
+    return fx

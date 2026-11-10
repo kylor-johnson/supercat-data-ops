@@ -5,7 +5,7 @@
    "outcome": "suppressed_for_capability",
    "question": "Are the files that load every day still arriving?",
    "tool_facts": [
-    "rule FS1 v0.2",
+    "rule FS1 v0.3",
     "evaluated 0 of 6",
     "read capped at 500 loads: 2026-10-30 05:24:57 to 2026-11-06 07:49:29; judged 0 of 6 file types"
    ],

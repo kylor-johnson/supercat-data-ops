@@ -5,14 +5,14 @@
    "outcome": "suppressed_for_capability",
    "question": "Did my submitted orders reach my ERP?",
    "tool_facts": [
-    "rule A1 v0.6",
+    "rule A1 v0.7",
     "evaluated 0 of 317",
     "export type is blank or Pull: push not configured"
    ],
-   "answer": "NOT CHECKED: no order push to an ERP is configured for your account, so this check did not run (evaluated 0 of 317 submitted orders in the last 30 days).",
+   "answer": "NOT CHECKED: no order push to an ERP is set up for this org, so this check did not run (evaluated 0 of 317 submitted orders in the last 30 days).",
    "audience": "support",
    "internal_note": "For SuperCat support (not shown to the client):\n- We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check.\n- We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check.",
-   "run_record_line": "Orders to the ERP: NOT CHECKED. NOT CHECKED: no order push to an ERP is configured for your account, so this check did not run (evaluated 0 of 317 submitted orders in the last 30 days). What we checked: 0 of 317. We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check. We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check."
+   "run_record_line": "Orders to the ERP: NOT CHECKED. NOT CHECKED: no order push to an ERP is set up for this org, so this check did not run (evaluated 0 of 317 submitted orders in the last 30 days). What we checked: 0 of 317. We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check. We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check."
   }
  ]
 }

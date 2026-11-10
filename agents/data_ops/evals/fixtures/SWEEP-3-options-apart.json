@@ -1,0 +1,12 @@
+{
+ "header": {
+  "case": "SWEEP-3",
+  "constructed": true,
+  "org": "F0",
+  "what": "options and option groups loaded in separate runs; options link to groups the later file no longer holds",
+  "source": "private ticket sweep 2026-11-10 (saved excerpts); no read in this step",
+  "fixture_run": "This is a frozen fixture, never a customer alert."
+ },
+ "options_run": "run A",
+ "groups_run": "run B"
+}

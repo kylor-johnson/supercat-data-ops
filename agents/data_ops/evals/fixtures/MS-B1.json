@@ -38,7 +38,8 @@
     ]
    }
   ],
-  "as_of_kind": "derived"
+  "as_of_kind": "derived",
+  "context": "class J (LOCKED 26): F22 is L3; its client context record dates the NetSuite go-live 2026-10-30"
  },
  "org": {
   "code": "NetSuite",
@@ -176,5 +177,6 @@
    ],
    "exported": true
   }
- ]
+ ],
+ "context_code": "L3"
 }

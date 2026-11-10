@@ -36,6 +36,7 @@ import bc_do_07_exposed_builds  # noqa: E402
 import bc_do_08_inventory_overwrite  # noqa: E402
 import bc_do_09_feed_stopped  # noqa: E402
 import bc_do_11_customers_refused  # noqa: E402
+import context_record  # noqa: E402
 import rv1_accepted_with_issues  # noqa: E402
 from common import finish, load_fixture  # noqa: E402
 
@@ -76,6 +77,10 @@ def main() -> int:
 
     if test_harden.main():
         return 1
+    import test_context  # the client context record's loader: every refusal, its opposite, apply() (main track step 3)
+
+    if test_context.main():
+        return 1
     manifest = json.loads((DATA_OPS / "evals" / "golden_set.json").read_text(encoding="utf-8"))
     passes = [c for c in manifest["cases"] if c["expect"] == "pass"]
     no_rule = [c for c in passes if "rule_pair" in c and c["rule_pair"] is None]
@@ -89,7 +94,8 @@ def main() -> int:
     outputs: dict[str, object] = {}
     for case in cases:
         rule = RULES[rule_key(case)]
-        result = finish(rule.evaluate(load_fixture(REPO_ROOT / case["fixture"])), rule_key(case))
+        fx = with_context(load_fixture(REPO_ROOT / case["fixture"]), rule_key(case))
+        result = finish(rule.evaluate(fx), rule_key(case))
         outputs[case["id"]] = result
         cand = result.candidate(rule.QUESTION)
         if "rule_pair" in case:
@@ -122,6 +128,17 @@ def main() -> int:
     code = proc.returncode or (1 if claims_failed or lint_failed else 0)
     print(f"exit {code}")
     return code
+
+
+def with_context(fx: dict, key: str) -> dict:
+    """The fixture with its client context record applied (main track step 3): the record its context_code names, or a
+    constructed case's own (context_inline, held to the same rules). A fixture with neither is returned unchanged."""
+    if fx.get("context_code"):
+        return context_record.apply(fx, key, fx["context_code"])
+    if fx.get("context_inline"):
+        rec = context_record.validate(fx["context_inline"], context_record.load_sources())
+        return context_record.apply_record(fx, key, rec)
+    return fx
 
 
 def charter_lint_all(manifest: dict) -> int:

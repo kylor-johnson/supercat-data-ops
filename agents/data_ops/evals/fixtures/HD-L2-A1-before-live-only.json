@@ -14,7 +14,8 @@
  "window": {
   "from": "2026-05-10",
   "to": "2026-11-06",
-  "days": 180
+  "days": 180,
+  "grace_hours": 24
  },
  "read_status": "ok",
  "orders": {
@@ -124,5 +125,5 @@
    "has_customer_number": false
   }
  ],
- "frozen": "live run 2026-11-06, client L2, check BC-DO-01-L5; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; custom export type replaced by an X-code; derived from HD-L2-A1.json: a go-live date of 2026-08-10 added (made up for the test), and every stuck order but the two ship-to refusals removed with the order counts they were part of (LOCKED items 26 and 27)"
+ "frozen": "live run 2026-11-06, client L2, check BC-DO-01-L5; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; custom export type replaced by an X-code; derived from HD-L2-A1.json: a go-live date of 2026-08-10 added (made up for the test), and every stuck order but the two ship-to refusals removed with the order counts they were part of (LOCKED items 26 and 27); class K (LOCKED 34): the read counted orders submitted at least 24 hours before the run (a1_orders: submit_date < now() - interval '24 hours')"
 }

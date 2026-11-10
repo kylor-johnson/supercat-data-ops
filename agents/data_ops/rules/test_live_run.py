@@ -61,9 +61,23 @@ def main() -> int:
         fails.append(f"checks_run: {rec['checks_run']}")
     # The output the tests say should show (plan/tasks/LIVE_RUN.md, question 3): failed tries named, and no recipient.
     note = checks["BC-DO-01-L5"]["note"]
-    for want in ("10 of the 32 orders failed on a try to NetSuite", "Error-email recipients set as of November 6, 2026: 0"):
+    # Main track step 3: with the client context record, the tries before go-live are build noise (LOCKED 26, class J),
+    # still named for support (LOCKED 10); the run-record line says so.
+    for want in ("10 of the 32 orders failed a try to NetSuite before the order push went live on October 30, 2026",
+                 "Error-email recipients set as of November 6, 2026: 0", '"NetSuite country is required" (5 orders)'):
         if want not in note:
             fails.append(f"BC-DO-01-L5 note lacks: {want!r}")
+    if "Failed tries during the build: 10 orders" not in checks["BC-DO-01-L5"]["record_line"]:
+        fails.append("BC-DO-01-L5: the run-record line doesn't say the build-time tries are not counted")
+    # Without the record (--no-context), the same reads give the line from before step 3: the record is what changed it.
+    with tempfile.TemporaryDirectory() as out2:
+        with contextlib.redirect_stdout(io.StringIO()):
+            run_live.main(["--raw", str(FROZEN), "--out", out2, "--org", "1=L3", "--no-context"])
+        rec0 = json.loads((Path(out2) / "live-run-L3-2026-11-06.json").read_text(encoding="utf-8"))
+    run_live.USE_CONTEXT = True
+    note0 = {c["key"]: c for s in rec0["skills"] for c in s["checks"]}["BC-DO-01-L5"]["note"]
+    if "10 of the 32 orders failed on a try to NetSuite" not in note0 or "went live" in note0:
+        fails.append("--no-context: the note isn't the one from before the record")
     if "not applicable: no inventory load in the 30-day window" not in checks["BC-DO-08"]["record_line"]:
         fails.append("BC-DO-08: the not-applicable line doesn't say which fact makes it so")
     if "6 orders" not in checks["BC-DO-06"]["card"]:

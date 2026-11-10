@@ -1873,8 +1873,8 @@
   "check": "MS-B1",
   "output": "note",
   "typed": true,
-  "parts": 9,
-  "kept": 9,
+  "parts": 10,
+  "kept": 10,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3365,6 +3365,496 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "CR-W1-before-go-live",
+  "check": "CR-W1",
+  "output": "card",
+  "typed": true,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "CR-W1-before-go-live",
+  "check": "CR-W1",
+  "output": "note",
+  "typed": true,
+  "parts": 24,
+  "kept": 24,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "CR-T1-type-never-sent",
+  "check": "CR-T1",
+  "output": "card",
+  "typed": true,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "CR-T1-type-never-sent",
+  "check": "CR-T1",
+  "output": "note",
+  "typed": true,
+  "parts": 10,
+  "kept": 10,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "CR-B2-build-tries-l3",
+  "check": "CR-B2",
+  "output": "card",
+  "typed": true,
+  "parts": 3,
+  "kept": 3,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "CR-B2-build-tries-l3",
+  "check": "CR-B2",
+  "output": "note",
+  "typed": true,
+  "parts": 10,
+  "kept": 10,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "CR-Q1-quote-follows-setting",
+  "check": "CR-Q1",
+  "output": "card",
+  "typed": true,
+  "parts": 6,
+  "kept": 6,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "CR-Q1-quote-follows-setting",
+  "check": "CR-Q1",
+  "output": "note",
+  "typed": true,
+  "parts": 14,
+  "kept": 14,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "CR-U1-types-unknown",
+  "check": "CR-U1",
+  "output": "card",
+  "typed": true,
+  "parts": 6,
+  "kept": 6,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "CR-U1-types-unknown",
+  "check": "CR-U1",
+  "output": "note",
+  "typed": true,
+  "parts": 14,
+  "kept": 14,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "CR-N1-nightly-missed",
+  "check": "CR-N1",
+  "output": "card",
+  "typed": false,
+  "parts": 6,
+  "kept": 6,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "CR-N1-nightly-missed",
+  "check": "CR-N1",
+  "output": "note",
+  "typed": false,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "A connector run leaves only the import_events row of each file it produces; success pings the snitch and failure goes to Rollbar (supercat_server CronTask.run_*). What stopped is not visible here."
+  ]
+ },
+ {
+  "case": "CR-N1-daily-arriving",
+  "check": "CR-N1",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-1-null-file",
+  "check": "SWEEP-1",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-1-null-file",
+  "check": "SWEEP-1",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-1-no-refusal",
+  "check": "SWEEP-1",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-2-platform-line",
+  "check": "SWEEP-2",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-2-platform-line",
+  "check": "SWEEP-2",
+  "output": "note",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-2-one-org",
+  "check": "SWEEP-2",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-2-one-org",
+  "check": "SWEEP-2",
+  "output": "note",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-3-options-apart",
+  "check": "SWEEP-3",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-3-options-apart",
+  "check": "SWEEP-3",
+  "output": "note",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-3-options-together",
+  "check": "SWEEP-3",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-4-leading-zeros",
+  "check": "SWEEP-4",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-4-leading-zeros",
+  "check": "SWEEP-4",
+  "output": "note",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-4-zeros-kept",
+  "check": "SWEEP-4",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-5-rep-gap",
+  "check": "SWEEP-5",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Two orders a rep emailed (158 and 159) never reached SuperCat; the last one received from that rep is 157."
+  ]
+ },
+ {
+  "case": "SWEEP-5-rep-gap",
+  "check": "SWEEP-5",
+  "output": "note",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "SWEEP-5-rep-unbroken",
+  "check": "SWEEP-5",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Orders that never reached SuperCat: clean. What we checked: 2 of 2."
   ]
  }
 ]

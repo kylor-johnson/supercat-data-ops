@@ -1,0 +1,13 @@
+{
+  "org": "L6",
+  "same_org_as": ["F24"],
+  "as_of": "2026-11-10",
+  "note": "No 2026-11-06 reads exist for this org: every judgment that needs a read is NOT CHECKED until step 5",
+  "lines": [
+    {"id": "L6-P1", "section": "order_push", "field": "erp", "value": "no push: not on the list of orgs with a push export type", "label": "Inferred", "source": ["R-1103-push_orgs"], "note": "Inferred from absence on a list that named every active push org on 2026-11-03"},
+    {"id": "L6-P2", "section": "order_push", "field": "how_orders_reach_the_erp", "value": null, "label": "Unknown"},
+    {"id": "L6-O1", "section": "open_ticket", "field": "orders_never_reached", "value": "two orders a rep emailed (Nov 5 and Nov 6) never reached SuperCat; the last order received from that rep was Nov 4", "label": "Verified", "source": ["HS-15595"], "note": "open; the order notes cite it (LOCKED 16: a ticket about this very check)"},
+    {"id": "L6-D1", "section": "feed", "field": "all feeds", "value": null, "label": "Unknown", "note": "no saved import-log read for this org"},
+    {"id": "L6-I1", "section": "intent", "field": "marked_intended", "value": [], "label": "Verified", "source": ["K-1110"]}
+  ]
+}

@@ -160,7 +160,7 @@
     "happened_erp_only": "Sent {erp.when}; each failed {erp.tries}. Nothing in the data says whether the ERP has since recovered.",
     "headline_nothing": "Every order that reached SuperCat from your reps in this period reached your ERP",
     "happened_nothing": "Nothing to do here.",
-    "checked": "{orders.submitted} of {orders.submitted} orders that reached SuperCat from your reps between {window.from} and {window.to}, each checked for whether it reached your ERP.{skipped.note}",
+    "checked": "{orders.submitted} of {orders.submitted} orders that reached SuperCat from your reps between {window.from} and {window.to}{window.cut}, each checked for whether it reached your ERP.{skipped.note}",
     "skipped_note": " {skipped.count} {skipped.is} of an order type your ERP took none of in that time, so {skipped.it} {skipped.isnt} counted.",
     "headline_no_push": "Your account doesn't send orders to an ERP",
     "happened_no_push": "So there was nothing to check.",
@@ -208,7 +208,13 @@
     "note_early": "Refused by the ERP before the order push went live on {note.live_since} (during the build, not counted): {note.early_list}.",
     "note_dup": "Refused by the ERP as a PO number it already has (support-only: the ERP may already hold these orders; whether it does is NOT CHECKED, no ERP read): {note.dup_list}.",
     "headline_early": "{early.count} {early.noun} ({early.total}) refused by your ERP before the order push went live on {early.live}: during the build, not counted",
-    "happened_early": "A refusal dated before the go-live is not counted."
+    "happened_early": "A refusal dated before the go-live is not counted.",
+    "skipped_rule_note": " {skipped.count} {skipped.is} of an order type the client's rules don't send to the ERP, so {skipped.it} {skipped.isnt} counted.",
+    "note_built": "Not sent before the order push went live on {ctx.live} ({ctx.line}): {built.count} {built.noun} ({built.total}), {built.first} to {built.last}: during the build, not counted: {built.list}.",
+    "note_waiting_built": "Waiting with no try since before the order push went live on {ctx.live} ({ctx.line}): {wbuilt.count} {wbuilt.noun} ({wbuilt.total}), {wbuilt.first} to {wbuilt.last}: before go-live, not counted: {wbuilt.list}.",
+    "note_failed_build": "{ftb.count} of the {orders.submitted} orders failed a try to {ftb.erp} before the order push went live on {ctx.live} ({ctx.line}) and reached it on a later try: during the build, not counted. Each of their tries is named in this note for support.",
+    "note_never_sent_count": "{ns.type} orders marked sent to {ns.erp} in this period: {ns.count}. The client's rules say a {ns.type} order isn't sent as a sales order ({ns.line}); how {ns.it} landed in {ns.erp}: NOT CHECKED.",
+    "note_never_sent": "{ns.type} orders were marked sent to {ns.erp} in this period. The client's rules say a {ns.type} order isn't sent as a sales order ({ns.line}); how they landed in {ns.erp}: NOT CHECKED."
   },
   "BC-DO-09": {
     "contract_version": "0.1",
@@ -230,7 +236,16 @@
     "headline_late": "No daily file has stopped yet",
     "headline_capped": "The import log we read covers only {cover.from} to {cover.to}, so no feed's rhythm was judged",
     "happened_capped": "A feed is judged on its loads over {cover.days} days; this read returns at most {cover.limit} loads, so whether each feed still arrives on its rhythm is NOT CHECKED.",
-    "checked_capped": "0 of {feeds.total} file types judged."
+    "checked_capped": "0 of {feeds.total} file types judged.",
+    "headline_ctx": "{ctx.names} missed {ctx.nights} of {ctx.due} scheduled loads since {ctx.from}",
+    "happened_ctx": "{ctx.names} {ctx.load} on a schedule (client context record), and each missed day is listed below. Each loaded again since: last load {ctx.last}.",
+    "happened_ctx_open": "{ctx.names} {ctx.load} on a schedule (client context record), and each missed day is listed below.",
+    "found_ctx": "{feed.name}: {feed.rhythm} ({feed.line}); missed {feed.missed_days}; last load {feed.last}, usually by {feed.usual} UTC",
+    "checked_ctx": "{ctx.watched} of {ctx.total} file types load on a schedule the client context record confirms and were checked day by day.{ctx.others_note}",
+    "others_ctx": " Not watched for misses: {ctx.others}.",
+    "headline_ctx_nothing": "Every file on a confirmed schedule arrived on each scheduled day",
+    "happened_ctx_nothing": "{ctx.names}: each loaded on every scheduled day since {ctx.from}. Nothing to do here.",
+    "note_ctx_cause": "Why a scheduled load didn't come: NOT CHECKED (the import log says only that no file arrived; no log line or code we read states a cause)."
   },
   "BC-DO-05": {
     "contract_version": "0.1",

@@ -1,0 +1,559 @@
+{
+ "header": {
+  "org": "L1",
+  "as_of": "2026-11-06",
+  "window": "orders.created_at in [2026-05-10, 2026-11-06]"
+ },
+ "org": {
+  "code": "QuickBooks",
+  "push": true,
+  "skip_nonconfirmed": false,
+  "error_recipients": 1
+ },
+ "window": {
+  "from": "2026-05-10",
+  "to": "2026-11-06",
+  "days": 180,
+  "grace_hours": 24
+ },
+ "read_status": "ok",
+ "orders": {
+  "submitted": 905,
+  "exported": 881
+ },
+ "types_taken": [
+  "Confirmed"
+ ],
+ "type_counts": [
+  {
+   "type": "Confirmed",
+   "submitted": 905,
+   "exported": 881
+  }
+ ],
+ "stuck": [
+  {
+   "number": "100001-102726-92",
+   "type": "Confirmed",
+   "total": 8800.0,
+   "created": "2026-10-27",
+   "num_failures": 1,
+   "error_text": "Customer number is required",
+   "customer": "Customer Jute",
+   "rep_name": "Rep Harbor",
+   "has_customer_number": false
+  }
+ ],
+ "waiting_no_failure": [
+  {
+   "number": "100001-061726-97",
+   "type": "Confirmed",
+   "total": 2331.31,
+   "created": "2026-06-17",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Kelp",
+   "rep_name": "Rep Indigo",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-061726-98",
+   "type": "Confirmed",
+   "total": 6363.07,
+   "created": "2026-06-17",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Lichen",
+   "rep_name": "Rep Indigo",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-071526-90",
+   "type": "Confirmed",
+   "total": 1053.06,
+   "created": "2026-07-15",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Moss",
+   "rep_name": "Rep Jute",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-061526-286",
+   "type": "Confirmed",
+   "total": 7566.9,
+   "created": "2026-07-17",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Nickel",
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-041025-165",
+   "type": "Confirmed",
+   "total": 750.0,
+   "created": "2026-07-17",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Onyx",
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-080426-303",
+   "type": "Confirmed",
+   "total": 217.5,
+   "created": "2026-08-04",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Pewter",
+   "rep_name": "Rep Kelp",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-080526-13",
+   "type": "Confirmed",
+   "total": 1057.5,
+   "created": "2026-08-05",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Quartz",
+   "rep_name": "Rep Lichen",
+   "has_customer_number": true
+  },
+  {
+   "number": "100001-080626-14",
+   "type": "Confirmed",
+   "total": 900.0,
+   "created": "2026-08-06",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Reed",
+   "rep_name": "Rep Lichen",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-080726-26",
+   "type": "Confirmed",
+   "total": 518.0,
+   "created": "2026-08-07",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Slate",
+   "rep_name": "Rep Moss",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-071126-101-1",
+   "type": "Confirmed",
+   "total": 1233.5,
+   "created": "2026-08-09",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Topaz",
+   "rep_name": "Rep Nickel",
+   "has_customer_number": true
+  },
+  {
+   "number": "100001-081226-309",
+   "type": "Confirmed",
+   "total": 8495.0,
+   "created": "2026-08-13",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Pewter",
+   "rep_name": "Rep Kelp",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-090924-28-1",
+   "type": "Confirmed",
+   "total": 342.0,
+   "created": "2026-08-14",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Umber",
+   "rep_name": "Rep Jute",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-081726-328",
+   "type": "Confirmed",
+   "total": 6484.93,
+   "created": "2026-08-18",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Vellum",
+   "rep_name": "Rep Onyx",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-082026-340",
+   "type": "Confirmed",
+   "total": 906.5,
+   "created": "2026-08-20",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Walnut",
+   "rep_name": "Rep Onyx",
+   "has_customer_number": true
+  },
+  {
+   "number": "100001-082426-205",
+   "type": "Confirmed",
+   "total": 3729.0,
+   "created": "2026-08-25",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Xenon",
+   "rep_name": "Rep Pewter",
+   "has_customer_number": true
+  },
+  {
+   "number": "100001-082426-206",
+   "type": "Confirmed",
+   "total": 3604.5,
+   "created": "2026-08-25",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Xenon",
+   "rep_name": "Rep Pewter",
+   "has_customer_number": true
+  },
+  {
+   "number": "100001-082826-194",
+   "type": "Confirmed",
+   "total": 1902.5,
+   "created": "2026-08-28",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Yarrow",
+   "rep_name": "Rep Nickel",
+   "has_customer_number": true
+  },
+  {
+   "number": "100001-09112026-1-S",
+   "type": "Confirmed",
+   "total": 62076.42,
+   "created": "2026-09-11",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Zinc",
+   "rep_name": "",
+   "has_customer_number": true
+  },
+  {
+   "number": "100001-091626-365",
+   "type": "Confirmed",
+   "total": 507.0,
+   "created": "2026-09-16",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Anvil Anvil",
+   "rep_name": "Rep Onyx",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-092826-214",
+   "type": "Confirmed",
+   "total": 604.5,
+   "created": "2026-09-28",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Anvil Basalt",
+   "rep_name": "Rep Pewter",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-092926-39",
+   "type": "Confirmed",
+   "total": 68.0,
+   "created": "2026-09-29",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Anvil Cobalt",
+   "rep_name": "Rep Lichen",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-100826-45",
+   "type": "Confirmed",
+   "total": 284.5,
+   "created": "2026-10-08",
+   "num_failures": 0,
+   "error_text": "",
+   "customer": "Customer Anvil Dune",
+   "rep_name": "Rep Lichen",
+   "has_customer_number": false
+  }
+ ],
+ "failed_then_exported": [
+  {
+   "number": "100001-10012026-1-S",
+   "type": "Confirmed",
+   "total": 2520.5,
+   "created": "2026-10-01",
+   "num_failures": 2,
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0003 | QuickBooks customer id is missing from billto_qbocustomerid for C0003",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101326-60",
+   "type": "Confirmed",
+   "total": 270.0,
+   "created": "2026-10-13",
+   "num_failures": 1,
+   "error_text": ": A business validation error has occurred while processing your request:\n\tBusiness Validation Error: Make sure all your transactions have a GST/HST rate before you save.",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-10132026-1-S",
+   "type": "Confirmed",
+   "total": 157.0,
+   "created": "2026-10-13",
+   "num_failures": 1,
+   "error_text": ": A business validation error has occurred while processing your request:\n\tBusiness Validation Error: Make sure all your transactions have a GST/HST rate before you save.",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-10142026-1-S",
+   "type": "Confirmed",
+   "total": 3570.5,
+   "created": "2026-10-14",
+   "num_failures": 3,
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0004 | QuickBooks customer id is missing from billto_qbocustomerid for C0004 | QuickBooks customer id is missing from billto_qbocustomerid for C0004",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101426-213",
+   "type": "Confirmed",
+   "total": 864.4,
+   "created": "2026-10-14",
+   "num_failures": 1,
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0005",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-10142026-1-S",
+   "type": "Confirmed",
+   "total": 894.0,
+   "created": "2026-10-14",
+   "num_failures": 1,
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0006",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101426-347",
+   "type": "Confirmed",
+   "total": 963.0,
+   "created": "2026-10-14",
+   "num_failures": 1,
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0007",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101426-348",
+   "type": "Confirmed",
+   "total": 180.0,
+   "created": "2026-10-14",
+   "num_failures": 1,
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0007",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101426-349",
+   "type": "Confirmed",
+   "total": 1005.0,
+   "created": "2026-10-14",
+   "num_failures": 1,
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0008",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101426-214",
+   "type": "Confirmed",
+   "total": 600.0,
+   "created": "2026-10-14",
+   "num_failures": 1,
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0009",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101426-215",
+   "type": "Confirmed",
+   "total": 600.0,
+   "created": "2026-10-14",
+   "num_failures": 2,
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0009 | : Duplicate Document Number Error:\n\tDuplicate Document Number Error : You must specify a different number. This number has already been used. DocNumber=D10 is assigned to TxnType=Estimate with TxnId=N",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101426-46",
+   "type": "Confirmed",
+   "total": 675.0,
+   "created": "2026-10-14",
+   "num_failures": 1,
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0010 0006",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101426-216",
+   "type": "Confirmed",
+   "total": 600.0,
+   "created": "2026-10-14",
+   "num_failures": 2,
+   "error_text": "QuickBooks customer id is missing from billto_qbocustomerid for C0010 A178 | QuickBooks customer has no default GST/HST tax code",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101426-218",
+   "type": "Confirmed",
+   "total": 570.96,
+   "created": "2026-10-15",
+   "num_failures": 1,
+   "error_text": ": Duplicate Document Number Error:\n\tDuplicate Document Number Error : You must specify a different number. This number has already been used. DocNumber=D11 is assigned to TxnType=Estimate with TxnId=N",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101526-217",
+   "type": "Confirmed",
+   "total": 4623.0,
+   "created": "2026-10-15",
+   "num_failures": 1,
+   "error_text": "QuickBooks customer has no default GST/HST tax code",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-101926-48",
+   "type": "Confirmed",
+   "total": 2647.5,
+   "created": "2026-10-19",
+   "num_failures": 1,
+   "error_text": ": A business validation error has occurred while processing your request:\n\tBusiness Validation Error: Were sorry, QuickBooks encountered an error while calculating tax. Try reselecting the tax rate or reentering the product/service item and saving the form again.",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-102026-350",
+   "type": "Confirmed",
+   "total": 1380.0,
+   "created": "2026-10-20",
+   "num_failures": 1,
+   "error_text": "QuickBooks customer has no default GST/HST tax code",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-102026-393",
+   "type": "Confirmed",
+   "total": 150.0,
+   "created": "2026-10-20",
+   "num_failures": 2,
+   "error_text": "Customer number is required | Customer number is required",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-102726-221",
+   "type": "Confirmed",
+   "total": 6443.0,
+   "created": "2026-10-27",
+   "num_failures": 1,
+   "error_text": "QuickBooks customer has no default GST/HST tax code",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-103026-407",
+   "type": "Confirmed",
+   "total": 55.0,
+   "created": "2026-10-30",
+   "num_failures": 5,
+   "error_text": "Customer number is required | QuickBooks customer id is missing from billto_qbocustomerid for C0011 | QuickBooks customer id is missing from billto_qbocustomerid for C0011 | QuickBooks customer id is missing from billto_qbocustomerid for C0011 | QuickBooks customer id is missing from billto_qbocustomerid for C0011",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-11022026-1-S",
+   "type": "Confirmed",
+   "total": 756.22,
+   "created": "2026-11-02",
+   "num_failures": 1,
+   "error_text": "QuickBooks customer has no default GST/HST tax code",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-110326-227",
+   "type": "Confirmed",
+   "total": 107.5,
+   "created": "2026-11-03",
+   "num_failures": 1,
+   "error_text": ": Duplicate Document Number Error:\n\tDuplicate Document Number Error : You must specify a different number. This number has already been used. DocNumber=D12 is assigned to TxnType=Estimate with TxnId=N",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-110426-229",
+   "type": "Confirmed",
+   "total": 1170.86,
+   "created": "2026-11-04",
+   "num_failures": 1,
+   "error_text": ": Duplicate Document Number Error:\n\tDuplicate Document Number Error : You must specify a different number. This number has already been used. DocNumber=D12 is assigned to TxnType=Estimate with TxnId=N",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  },
+  {
+   "number": "100001-110426-7",
+   "type": "Confirmed",
+   "total": 9074.0,
+   "created": "2026-11-04",
+   "num_failures": 1,
+   "error_text": "QuickBooks customer has no default GST/HST tax code",
+   "customer": null,
+   "rep_name": "",
+   "has_customer_number": false
+  }
+ ],
+ "frozen": "live run 2026-11-06, client L1, check BC-DO-01-L5; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx; class K (LOCKED 34): the read counted orders submitted at least 24 hours before the run (a1_orders: submit_date < now() - interval '24 hours'); derived from HD-L1-A1.json: reads the client context record L1 (context_code)",
+ "context_code": "L1"
+}

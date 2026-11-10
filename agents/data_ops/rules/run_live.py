@@ -37,6 +37,7 @@ import bc_do_06_sent_not_stored as ot6  # noqa: E402
 import bc_do_08_inventory_overwrite as ow1  # noqa: E402
 import bc_do_09_feed_stopped as fs1  # noqa: E402
 import bc_do_11_customers_refused as cr1  # noqa: E402
+import context_record  # noqa: E402
 import load_ledger  # noqa: E402
 import rv1_accepted_with_issues as rv1  # noqa: E402
 from typed import CardFailed  # noqa: E402
@@ -53,6 +54,7 @@ RUNS = PRIVATE.parent / "runs"
 RELEASE = json.loads((HERE.parent / "evals" / "golden_set.json").read_text(encoding="utf-8"))["release_id"]  # the set it ran against
 # Org id -> live code. The key to names is private (fixture_orgs.md). 227 kept its Oct 27 code (L1); 287 is L2.
 CODES = {302: "L3", 287: "L2", 273: "L4", 227: "L1"}
+USE_CONTEXT = True  # --no-context: the run as it was before the client context record (the private before/after page)
 
 # Each check's window, as its module declares it, ending on the run day (plan/tasks/LIVE_RUN.md section 1).
 WINDOWS = {"BC-DO-01-L5": ("2026-05-10", a1.LOOKBACK_DAYS), "BC-DO-01-L4": ("2026-08-13", None),
@@ -186,7 +188,8 @@ def fx_a1(r: Reads) -> tuple[dict, list[str]]:
     fx = {"header": {"org": r.code, "as_of": AS_OF, "window": f"orders.created_at in [{WINDOWS['BC-DO-01-L5'][0]}, {AS_OF}]"},
           "org": {"code": s["export_type"], "push": True, "skip_nonconfirmed": bool(held[0].get("skip_nonconfirmed")),
                   "error_recipients": s["recipients"]},
-          "window": {"from": WINDOWS["BC-DO-01-L5"][0], "to": AS_OF, "days": a1.LOOKBACK_DAYS}, "read_status": "ok",
+          "window": {"from": WINDOWS["BC-DO-01-L5"][0], "to": AS_OF, "days": a1.LOOKBACK_DAYS,
+                     "grace_hours": a1.GRACE_HOURS}, "read_status": "ok",
           "orders": {"submitted": submitted, "exported": exported},
           "types_taken": sorted(t["order_type"] for t in types if int(t["exported"] or 0) and t["order_type"]),
           "type_counts": [{"type": t["order_type"], "submitted": int(t["submitted"] or 0), "exported": int(t["exported"] or 0)}
@@ -344,6 +347,8 @@ def run_check(key: str, r: Reads) -> dict:
         line = f"{title}: {s.kind}: {s.why}."
         return {"key": key, "title": title, "outcome": s.kind, "record_line": line, "note": "", "card": "",
                 "audience": "run_record", "evaluated": 0, "in_scope": 0, "gaps": [], "record": None}
+    if USE_CONTEXT:  # the client context record (main track step 3), by live code; no record: the fixture unchanged
+        fx = context_record.apply(fx, key, r.code)
     try:
         res: Result = finish(MODULES[key].evaluate(fx), key)
     except CardFailed as e:  # the check's own claim guard refused its output on this data: say so, never pass
@@ -375,7 +380,10 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--raw", type=Path, default=RAW)
     parser.add_argument("--out", type=Path, default=RUNS)
     parser.add_argument("--org", action="append", default=[], help="id=code (default: the four clients of the run)")
+    parser.add_argument("--no-context", action="store_true", help="run without the client context record (before)")
     a = parser.parse_args(argv)
+    global USE_CONTEXT
+    USE_CONTEXT = not a.no_context
     codes = {int(k): v for k, v in (x.split("=", 1) for x in a.org)} or CODES
     a.out.mkdir(parents=True, exist_ok=True)
     for org, code in codes.items():

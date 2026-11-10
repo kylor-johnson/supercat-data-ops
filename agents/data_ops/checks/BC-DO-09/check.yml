@@ -2,7 +2,7 @@
 check: BC-DO-09
 title: A feed that loads every day stopped
 rules:
-- FS1 v0.2 (rules/bc_do_09_feed_stopped.py)
+- FS1 v0.3 (rules/bc_do_09_feed_stopped.py)
 audience: support
 typed: false
 fact_ids: []
@@ -55,8 +55,8 @@ needs:
   why: the check still renders untyped text; the claim check runs only status_words and banned_claims on it
 - need: health_record
   mark: blocking
-  state: not_built
-  why: POV item 5: one row per integration and feed with expected runs and counts per load
+  state: built
+  why: the client context record (rules/context_record.py, context/L*.json; main track step 3) replaces the intent and health records; this check reads each feed's rhythm and when its schedule started from it
 - need: trace_contract_fields
   mark: boost
   state: not_built
@@ -67,3 +67,5 @@ needs:
 not_checked:
 - line: Feeds that don't load daily aren't watched yet: NOT CHECKED until the health record is built.
 - line: Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read).
+- line: "A feed whose rhythm the client context record only infers: NOT CHECKED until the rhythm is confirmed."
+  when: rhythm_inferred

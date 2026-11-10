@@ -5,7 +5,7 @@
    "outcome": "available",
    "question": "Is one of our inventory files replacing another?",
    "tool_facts": [
-    "rule OW1 v0.4",
+    "rule OW1 v0.5",
     "evaluated 32 of 32",
     "inventory loads 32; with warnings 32; returns 17; alternating True; recent True; collections judged 15; empty 7"
    ],

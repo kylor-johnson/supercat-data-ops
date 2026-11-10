@@ -20,11 +20,15 @@ RULES = [f"{D}/rules/{f}" for f in ("a1_push_not_resent.py", "a2_rejected_no_rec
                                      "rv1_accepted_with_issues.py", "bc_do_06_sent_not_stored.py", "bc_do_07_exposed_builds.py",
                                      "common.py", "RULES.md", "bc_do_01_l4_held.py", "bc_do_09_feed_stopped.py", "bc_do_05_pictures.py",
                                      "bc_do_08_inventory_overwrite.py", "bc_do_11_customers_refused.py",
-                                     "facts.py", "claim_check.py", "load_ledger.py", "checks.py", "read_guard.py", "typed.py")]
+                                     "facts.py", "claim_check.py", "load_ledger.py", "checks.py", "read_guard.py", "typed.py",
+                                     "context_record.py")]
+CONTEXT = [f"{D}/context/{f}" for f in ("SOURCES.json", "L1.json", "L2.json", "L3.json", "L4.json", "L5.json",
+                                        "L6.json")]
 DATA = [f"{D}/rules/{f}" for f in ("templates.json", "banned_claims.json", "build_defect_map.json", "rubric.json")]
 RUNNERS = [f"{D}/rules/run_rules.py", f"{D}/rules/run_live.py", f"{D}/rules/run_order_truth.py",
            f"{D}/rules/test_foundation.py", f"{D}/rules/test_ledger.py", f"{D}/rules/test_read_guard.py",
-           f"{D}/rules/test_outputs.py", f"{D}/plan/check_path.py"]
+           f"{D}/rules/test_outputs.py", f"{D}/rules/test_context.py", f"{D}/rules/test_live_run.py",
+           f"{D}/plan/check_path.py"]
 EVALS = [f"{D}/evals/golden_set.json", f"{D}/evals/rules_run/golden_set.rules.json", f"{D}/evals/RESULT_v0.26.md",
          f"{D}/evals/claim_cases.json", f"{D}/evals/rules_run/claim_check.json",
          f"{D}/evals/BASELINE_v3.md", f"{D}/evals/BASELINE_v4.md", f"{D}/evals/charter_lint.py",
@@ -46,15 +50,16 @@ SPEC = {
     "application": ("SuperCatSolutionsLLC/supercat_server", "1ee67b861f04ac8c8d1d3ef434dbac0a8b2fcb9b"),
     "factory": ("SuperCatSolutionsLLC/agent-factory", "b1be64d87a828d52895637fd70588a88a8054e39"),
     "layers": {
-        "R1": ("implemented", "rules A1 v0.6, A2 v0.2, A3 v0.1, RV1 v0.1, OT6 v0.5, OT7 v0.4, OT1-L4 v0.4, FS1 v0.2, PX1 v0.1, OW1 v0.4, CR1 v0.3; load ledger v0.1", RULES + [DATA[2]], [
+        "R1": ("implemented", "rules A1 v0.7, A2 v0.2, A3 v0.1, RV1 v0.1, OT6 v0.5, OT7 v0.4, OT1-L4 v0.4, FS1 v0.3, PX1 v0.1, OW1 v0.5, CR1 v0.3; load ledger v0.1", RULES + [DATA[2]], [
             "2026-11-04: the six import-log checks (A2, RV1, PX1, OW1, FS1, CR1) read one shared ledger (rules/load_ledger.py: one SQL shape, counts server-side, block text only when asked, LIMIT hit recorded as a gap), tested against its Python mirror on a real F51 read. Every fact CR1 states is typed (rules/facts.py, Felix's Fact fields).",
             "One read-only SQL read per rule, one org per run (LIVE_SQL in each module); meaning lines and sources in agents/data_ops/rules/RULES.md.",
             "OT6 reads the server's own submission record (audit_log_entries) joined to orders and drafts; OT7 reads login_events against the build-to-defect map as data (build_defect_map.json, draft); OT1-L4 reads orders held from export in push orgs only.",
             "File-landing reads adopted, not yet wired: supercat-4.0 A1 fingerprint, B6 carry-forward diff, B7 lossy check (see upstreams).",
             "Missing: a field-meaning contract per read in one place (started: plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md, facts), and a service credential (live reads run in Kylor's session).",
         ]),
-        "R2": ("draft", None, [], [
-            "No written recipe. Inputs are implicit per rule: org id, window, as_of, the RV1 approved-pattern list, the active-org list. For order truth the window is set by code and frozen; the reviewed-period input is built for OT6 v0.3 (reviewed orders from the tickets, set-aside periods by decision; the real briefing is private).",
+        "R2": ("implemented", "client context record v0.1", CONTEXT + [f"{D}/rules/context_record.py"], [
+            "2026-11-10 (main track step 3, do/context-record): one record per client (context/L1.json to L6.json, live codes only), every line Verified, Inferred or Unknown with its source ids (context/SOURCES.json); rules/context_record.py refuses a line with no source, a Verified line on a summary or the board alone, an Unknown line with a value, and an intent mark without who, when and source (LOCKED 34). The order check (A1 v0.7) reads go-live dates and order-type rules from it; the feed check (FS1 v0.3) reads each feed's rhythm. Only a Verified line can clear or change a finding; an Unknown line is a NOT CHECKED line. No check reads intent marks yet (none recorded).",
+            "Before step 3: no written recipe. Inputs are implicit per rule: org id, window, as_of, the RV1 approved-pattern list, the active-org list. For order truth the window is set by code and frozen; the reviewed-period input is built for OT6 v0.3 (reviewed orders from the tickets, set-aside periods by decision; the real briefing is private).",
         ]),
         "R3": ("draft", "templates v0.9", DATA[:2] + [RULES[6]], [
             "No model (model: null). OT6, OT7 and OT1-L4 answer with admin cards v2 built from templates.json (common.card2(), which refuses an unfilled fact and a promise with no question): the rep, customer, order number and type; SuperCat's part owned; What we need from you (one yes/no question per order), What you can do now, What we'll do once you say yes. Each result also carries a note for support (common.internal_note()). templates.json names its facts; common.fill() fills every value from the read and refuses a missing fact. A1 to RV1 still hold their sentences in code.",
@@ -76,7 +81,8 @@ SPEC = {
             "2026-11-06 (re-grounding fix): the run record is the main output (plan/LOCKED.md items 1 and 2). common.finish() gives every run its run-record line, clean or not, and writes only that line for a clean run; run_rules.py, run_order_truth.py and run_live.py all call it; run_record() carries the line. The golden set asserts it (turn field run_record_line) on every right answer. One line per load for every feed in the run record is Skill 1's next item.",
             "common.run_record(): one JSON per run with contract and template version, rule version, inputs, N of M, the sentence, the support note, the facts it used, banned hits for both and gaps; written by run_order_truth.py to the private folder only (44 current records on 2026-11-03: 26 order-truth, 18 L4; two August records superseded by the briefing runs). Fixture provenance stays in each fixture header.",
         ]),
-        "C2": ("implemented", "golden set v0.34; baseline v4; charter lint", EVALS + FIXTURES, [
+        "C2": ("implemented", "golden set v0.35; baseline v4; charter lint", EVALS + FIXTURES, [
+            "2026-11-10 (the client context record, do/context-record): golden set v0.35, 22 new cases (CR-* on the saved 2026-11-06 reads, each with its opposite, each wrong answer the same rule without the record; SWEEP-* from the ticket sweep: 8 soft with no rule yet, and the null-file case soft on DO-06); MS-B1 edited under class J, the live-run order cases under class K, DO-01's NOT CHECKED line under class D, the one-way inventory line under class H (evals/REGROUND_CHANGES.md); 281/281 plain and --strict; rule output 102/102 with 29 soft misses recorded.",
             "2026-11-10 (review round 5, do/harden): golden set v0.34. A1 v0.6 counts the ERP's credit-hold and promo-code refusals as the client's own data with the ship-to one (L2: 3 orders, $66,596.00), and keeps 'PO# already exists' support-only with its caveat; OW1 v0.4 says when two files stopped taking turns instead of 'the same file each time' (L4). The HD cases rebuilt (evals/extract/harden_build.py --rebuild), 6 new, 40 in all; 259/259 plain and --strict; rule output 93/93. The name scan is case-insensitive and catches names inside paths.",
             "2026-11-10 (LOCKED items 27 and 28, do/harden): golden set v0.33. Item 27: an order the client's ERP refused on the client's own data is a client card design (HD-I27-*, 5 cases, one with its wrong answer); SuperCat's own check and a refusal before go-live are not. Item 28: three order cases' saved answers updated (evals/REGROUND_CHANGES.md). 253/253 plain and --strict; rule output 90/90.",
             "2026-11-06 (hardening, do/harden): golden set v0.32, 28 new cases (HD-*) frozen from the saved live-run reads by evals/extract/harden_build.py, each with its opposite; the wrong answers are what the code before the hardening wrote. No existing expectation changed; 247/247 plain and --strict; rule output 85/85.",

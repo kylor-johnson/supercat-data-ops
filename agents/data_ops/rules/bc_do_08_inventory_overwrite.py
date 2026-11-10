@@ -38,7 +38,7 @@ import load_ledger
 from common import ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, fill, internal_note, plural, template
 
 RULE_ID = "OW1"
-VERSION = "0.4"
+VERSION = "0.5"
 CONTRACT = "BC-DO-08"
 QUESTION = "Is one of our inventory files replacing another?"
 SIZE_RATIO = 2.0
@@ -144,7 +144,10 @@ def classify(fx: dict) -> dict:
     return {"loads": loads, "seq": seq, "returns": returns, "same_day": same_day, "alternating": alternating,
             "recent": recent, "warned": len(seq), "judged": judged, "empty": empty, "run_start": run_start,
             "before_end": before[-1][0] if before else None,
-            "turns_before": any_return}
+            "turns_before": any_return,
+            # LOCKED 34: the file's warnings changed shape once and never went back. The log keeps no row count or
+            # file name, so a grown file and a different file look the same: the note says that is NOT CHECKED.
+            "one_way": bool(before) and not any_return}
 
 
 def _name(x: dict) -> str:
@@ -153,6 +156,7 @@ def _name(x: dict) -> str:
 
 def evaluate(fx: dict) -> Result:
     c = classify(fx)
+    one_way = False
     loads, judged, empty, returns = c["loads"], c["judged"], c["empty"], c["returns"]
     T = lambda name: template(CONTRACT, name)  # noqa: E731
     products = sum(int(x["products"]) for x in judged)
@@ -225,9 +229,12 @@ def evaluate(fx: dict) -> Result:
         answer = card2("nothing", T("headline_nothing"), happened=[F("happened_one_shape")], found=rows if empty else None,
                        checked=checked)
         outcome, audience, extra = NOTHING, "support", ([F("note_empty_colls")] if empty else [])
+        one_way = c["one_way"]
 
     hits = check_banned(answer, CONTRACT)
     if hits:
         raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
     n_eval = c["warned"] if outcome != NOT_CHECKED else 0
-    return Result(RULE_ID, VERSION, outcome, n_eval, len(loads), answer, base, [], note(extra), audience)
+    res = Result(RULE_ID, VERSION, outcome, n_eval, len(loads), answer, base, [], note(extra), audience)
+    res.conditions = {"one_way"} if one_way else set()
+    return res

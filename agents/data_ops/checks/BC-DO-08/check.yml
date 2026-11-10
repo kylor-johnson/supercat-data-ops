@@ -2,7 +2,7 @@
 check: BC-DO-08
 title: One inventory file replaced another's
 rules:
-- OW1 v0.4 (rules/bc_do_08_inventory_overwrite.py)
+- OW1 v0.5 (rules/bc_do_08_inventory_overwrite.py)
 audience: client (while two files take turns); support otherwise
 typed: false
 fact_ids: []
@@ -85,3 +85,5 @@ needs:
 not_checked:
 - line: Whether the stock numbers match your ERP: NOT CHECKED.
 - line: Inventory before the last load: NOT CHECKED (the current state is kept, not each day's; earlier days are read from import events).
+- line: "Whether the file grew or a different file took its place: NOT CHECKED (the import log keeps no row count or file name)."
+  when: one_way

@@ -2,7 +2,7 @@
 check: BC-DO-01
 title: An order did not reach the ERP
 rules:
-- A1 v0.6 (class L5, rules/a1_push_not_resent.py)
+- A1 v0.7 (class L5, rules/a1_push_not_resent.py)
 - OT1-L4 v0.4 (class L4, rules/bc_do_01_l4_held.py)
 audience: client (L5 no customer number; L5 refused by the ERP on the client's own data, plan/LOCKED.md item 27); support (L4, ERP-server errors, SuperCat's own checks)
 typed: false
@@ -83,8 +83,8 @@ needs:
   why: built last, after hardening (Kylor, 2026-11-05; plan/LOCKED.md item 4); no channel of any kind until then
 - need: health_record
   mark: boost
-  state: not_built
-  why: POV item 5: one row per integration and feed with expected runs and counts per load
+  state: built
+  why: the client context record (rules/context_record.py, context/L*.json; main track step 3) replaces the intent and health records; this check reads go-live dates and order-type rules from it
 - need: erp_read_access
   mark: boost
   state: not_built
@@ -111,3 +111,7 @@ not_checked:
   when: held
 - line: "Whether a refused order was sent before the order push went live: NOT CHECKED (no go-live date is recorded yet; the client context record will hold it)."
   when: refused
+- line: "Which order types the client's ERP should get: NOT CHECKED (the client context record doesn't say yet)."
+  when: types_unknown
+- line: "When the order push went live: NOT CHECKED (the client context record doesn't say yet), so orders from before it are counted as usual."
+  when: live_unknown

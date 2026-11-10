@@ -1,0 +1,19 @@
+{
+  "org": "L3",
+  "same_org_as": ["F22"],
+  "as_of": "2026-11-10",
+  "lines": [
+    {"id": "L3-P1", "section": "order_push", "field": "erp", "value": "NetSuite, sales orders", "label": "Verified", "source": ["PR-2662", "PR-2663", "R-1106-a1_orders"]},
+    {"id": "L3-P2", "section": "order_push", "field": "build", "value": "2026-10-17 to 2026-10-30", "label": "Verified", "source": ["K-1106", "PR-2672", "PR-2679", "PR-2680"]},
+    {"id": "L3-P3", "section": "order_push", "field": "live_since", "value": "2026-10-30", "label": "Verified", "source": ["K-1106", "LOCKED-26"], "note": "end of the finalize call; every failed try Oct 17 to 28 is during the build"},
+    {"id": "L3-P4", "section": "order_push", "field": "owner_role", "value": "SuperCat's integration engineer", "label": "Verified", "source": ["K-1106"]},
+    {"id": "L3-R1", "section": "order_rule", "field": "types", "value": {"follows_skip_setting": false, "skip_nonconfirmed": false, "never_sent": ["Quote"], "never_as_sales_order": ["Hold for Confirmation"]}, "label": "Verified", "source": ["K-1106", "T-L3-1030", "R-1106-l4_held"], "note": "the client's rules (Kylor; transcript) win over the server setting, which is off; how such an order lands in NetSuite is the ERP side (Kylor's open decision on ERP reads)"},
+    {"id": "L3-R2", "section": "order_rule", "field": "needs", "value": "a country on the address and a customer number (the build-time error texts)", "label": "Inferred", "source": ["R-1106-a1_failed"]},
+    {"id": "L3-D1", "section": "feed", "field": "Products", "value": {"how": "unknown", "rhythm": "by_hand"}, "label": "Inferred", "source": ["R-1106-ledger_counts"]},
+    {"id": "L3-D2", "section": "feed", "field": "Images", "value": {"how": "unknown", "rhythm": "by_hand"}, "label": "Inferred", "source": ["R-1106-ledger_counts"]},
+    {"id": "L3-D3", "section": "feed", "field": "Customers", "value": {"how": "unknown", "rhythm": "by_hand"}, "label": "Inferred", "source": ["R-1106-ledger_counts"]},
+    {"id": "L3-D4", "section": "feed", "field": "Inventory", "value": {"how": "one onboarding import SuperCat made on 2026-08-12; no live inventory feed yet (a NetSuite feed is future work)", "rhythm": "none"}, "label": "Verified", "source": ["K-1110b"]},
+    {"id": "L3-X1", "section": "error_email", "field": "recipients", "value": 0, "label": "Verified", "source": ["R-1106-recipients"], "note": "whether that is on purpose is Kylor's open decision (LOCKED 14): tracked, not asked"},
+    {"id": "L3-I1", "section": "intent", "field": "marked_intended", "value": [], "label": "Verified", "source": ["K-1110"]}
+  ]
+}
