@@ -80,6 +80,9 @@ Source: the Felix Runtime Reference (staging release `felix-m1-frozen-staging-df
 
 ## The map
 
+**Historical (late October, 52 cases).** The take-and-skip list above still holds; the "has today" column below does not.
+Where each part stands today is `PATH.md` section 3 and `plan/SESSION_HANDOFF.md` "Current state" (noted 2026-11-10).
+
 | Part | Applies? | Data ops has today | Missing |
 |---|---|---|---|
 | **R1 Tools** (facts and field meaning) | **Yes, fully.** | One read per rule, one org per run (`LIVE_SQL` in `rules/a1_push_not_resent.py`, `a2_rejected_no_recovery.py`, `a3_order_email_no_recipient.py`, `rv1_accepted_with_issues.py`); meaning lines and sources in `rules/RULES.md`; server facts in `evals/QUESTIONS_for_Brent.md`; replace-or-merge by file type in `evals/incidents/FILE_LANDING_F14.md` (Code check). | A contract per read: each field and status with its meaning (`num_failures`, `is_exported`, `:error` vs `:fatal`, `.bak` vs `.failed`), in one place. File-side readers exist in supercat-4.0 (`acceptance/a1_fingerprint.py`, `acceptance/b7_lossy.py`, `ecatlib/carryforward.py`: file against org, previous file and live); not yet adopted here. A service credential (today every live read runs in Kylor's session). |

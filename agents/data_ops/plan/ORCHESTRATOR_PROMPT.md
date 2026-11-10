@@ -94,6 +94,9 @@ Answer each from the repo, not from a summary. Any "no" is a FIX FIRST, said to 
 
 ## 5. Where things stand
 
+**Current state lives in one place: `plan/SESSION_HANDOFF.md` "Current state"** (2026-11-10). The dated lines below are
+history: the live run merged at `40f4223`, hardening at `818cd04`; step 3 is NOW.
+
 - 2026-11-06 (later): first live run done (`do/live-run`, review pending). Kylor: failures before an integration's
   go-live are build noise; step 1's F22 catch withdrawn (LOCKED 26). New order (LOCKED 25): hardening (`HARDEN.md`, NOW),
   then the client context record and graded rerun (`CONTEXT_RECORD.md`), then the handoff package. Private facts:
