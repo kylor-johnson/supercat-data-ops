@@ -5,7 +5,7 @@
    "outcome": "useful_empty",
    "question": "Did my submitted orders reach my ERP?",
    "tool_facts": [
-    "rule A1 v0.7",
+    "rule A1 v0.8",
     "evaluated 109 of 109",
     "submitted 109; reached the ERP 107; not reached: no customer number 0, refused on the client's data 0 (before go-live 1), ERP server error 0, other 0, type not taken 1; waiting with no failure 0"
    ],

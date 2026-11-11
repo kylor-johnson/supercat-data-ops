@@ -35,6 +35,12 @@ GOOD = {"org": "L9", "lines": [
                "effect": "replace"}},
     {"id": "L9-T1", "section": "data_out", "field": "orders", "label": "Verified", "source": ["S-READ"],
      "value": {"what": "each order", "how": "pushed on submit"}},
+    # step 5 (LOCKED 39): a confirm-once mark
+    {"id": "L9-I2", "section": "intent", "field": "expected_patterns", "label": "Verified", "source": ["S-READ"],
+     "value": [{"what": "inventory lines for items not in the catalog", "feed": "Sales Data",
+                "reasons": ["not_active_product"], "codes": {"bill_to_unknown": ["C1"]},
+                "loaded": {"metric": "sales_rows", "value": 39087, "read": "S-READ", "at": "2026-11-10"},
+                "who": "L9-admin-1", "who_role": "client_admin", "when": "2026-11-11", "source": "S-KYLOR"}]},
 ]}
 SOURCES = {"sources": {"S-READ": {"kind": "read", "what": "a saved read"}, "S-KYLOR": {"kind": "kylor", "what": "Kylor"},
                        "S-BOARD": {"kind": "board", "what": "the board"}}}
@@ -93,6 +99,19 @@ def main() -> int:
     _refused(lambda r: r["lines"][5]["value"].pop("how"), "a data_out line with no how", fails)
     _refused(lambda r: r["lines"][4]["value"].__setitem__("since", "October 20"), "a data_in since that isn't a date",
              fails)
+    # step 5: confirm-once marks (LOCKED 34 and 39; Kylor, Stop 1 answer 2)
+    mk = lambda f: (lambda r: f(r["lines"][6]["value"][0]))  # noqa: E731
+    _refused(mk(lambda m: m.__setitem__("reasons", ["bill_to_unknown"])),
+             "a mark naming the customer-code reason as a whole (codes are listed one by one)", fails)
+    _refused(mk(lambda m: m.pop("who")), "a confirm-once mark with no who", fails)
+    _refused(mk(lambda m: m.__setitem__("who_role", "anyone")), "a confirm-once mark by an unknown role", fails)
+    _refused(mk(lambda m: m.__setitem__("codes", {"bill_to_unknown": []})), "a codes entry with no codes", fails)
+    _refused(mk(lambda m: m["loaded"].__setitem__("value", "39087")), "a count at confirmation that isn't a number",
+             fails)
+    _refused(mk(lambda m: m.__setitem__("when", "Nov 11")), "a confirm-once mark whose when isn't a date", fails)
+    co = cr.apply({"ledger": []}, "CO1", "L9", d).get("context", {})
+    if [m.get("line") for m in co.get("expected", [])] != ["L9-I2, Verified"] or "Inventory" not in co.get("data_in", {}):
+        fails.append(f"apply() for CO1 gave no marks or no data map: {co}")
     dm = cr.data_map_context(cr.load("L9", d))
     if dm["data_in"].get("Inventory", {}).get("line") != "L9-M1, Verified" or \
             dm["data_in"]["Inventory"]["effect"] != "replace":
@@ -128,7 +147,7 @@ def main() -> int:
     shutil.rmtree(d)
     for f in fails:
         print("CONTEXT RECORD TEST FAIL:", f)
-    print(f"CONTEXT RECORD TEST: {'PASS' if not fails else 'FAIL'} (6 records loaded; 17 refusals; apply, the feed "
+    print(f"CONTEXT RECORD TEST: {'PASS' if not fails else 'FAIL'} (6 records loaded; 23 refusals; apply, the feed "
           f"check and the data map; {len(fails)} failures)")
     return 1 if fails else 0
 

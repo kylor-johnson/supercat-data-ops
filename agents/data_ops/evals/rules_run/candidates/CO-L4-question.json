@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Are the rows my files turn away ones I expect?",
+   "tool_facts": [
+    "rule CO1 v0.1",
+    "evaluated 41 of 41"
+   ],
+   "answer": "[Needs a yes] Your inventory file covers items that aren't in eCat. Confirm once and we stop asking.\nYour inventory file of November 6, 2026 has 896 lines that name items that aren't active products in eCat; they load, but match nothing in your catalog.\nOn November 10, 2026, 990 of your 1,033 active products had stock.\nThe same pattern was in 34 loads from October 7 to November 6, 2026.\nThe products SuperCat loaded for you on November 5, 2026 has 9 lines that link a related item that isn't a product in eCat.\nThe same pattern was in 5 loads from October 28 to November 5, 2026.\nIs this expected? Reply \"This is expected\" and we stop asking. We speak up again only if what loads falls by 10% or more, or a new kind of line appears.\nDetails:\nWhy it looks expected: every line the log shows is for items that aren't active products in eCat, and the rest of the file loads.\nWhat we checked: 41 of 41 loads; 2 file types with rows outside the catalog (Inventory, Products).",
+   "audience": "client",
+   "internal_note": "For SuperCat support (not shown to the client):\n- Inventory: latest load 2026-11-06 07:01 UTC; logged lines by kind: product_not_found 896; loads with the pattern: 34.\n- Inventory: what loaded: 990 of your 1,033 active products had stock (count read R-1110-loaded-inv-L4, 2026-11-10).\n- Inventory: who sends it: the client's data owner (how the file reaches us: NOT CHECKED; the inbound-email read was refused) (L4-M1, Verified).\n- Products: latest load 2026-11-05 21:29 UTC; logged lines by kind: related_item 9; loads with the pattern: 5.\n- Products: what loaded: NOT CHECKED (no count read for this run).\n- Products: who sends it: SuperCat builds and loads the file by hand (L4-M2, Verified).\n- Confirm-once question (plan/LOCKED.md item 39): no mark in the client context record for Inventory, Products. A yes from the client's admin, or from SuperCat on the admin's word, is recorded with who, when and source (LOCKED 34).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED.",
+   "run_record_line": "Rows outside the catalog: question. Your inventory file covers items that aren't in eCat. Confirm once and we stop asking. What we checked: 41 of 41 loads; 2 file types with rows outside the catalog (Inventory, Products). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED."
+  }
+ ]
+}

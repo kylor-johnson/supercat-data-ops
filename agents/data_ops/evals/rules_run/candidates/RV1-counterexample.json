@@ -5,12 +5,12 @@
    "outcome": "useful_empty",
    "question": "Which accepted files need a review?",
    "tool_facts": [
-    "rule RV1 v0.2",
+    "rule RV1 v0.4",
     "evaluated 73 of 73"
    ],
-   "answer": "Loads with refused lines or warnings: clean. Nothing to review: evaluated 73 of 73 imports in the last 30 days, none accepted with refused rows or warnings left to review; 163 rows matched issues approved earlier and are not flagged. What we checked: 73 of 73. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
+   "answer": "Loads with refused lines or warnings: clean. Nothing to review: evaluated 73 of 73 imports in the last 30 days, none accepted with refused rows or warnings left to review; 123 rows matched issues approved earlier and are not flagged; 40 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check, not here. What we checked: 73 of 73. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
    "audience": "run_record",
-   "run_record_line": "Loads with refused lines or warnings: clean. Nothing to review: evaluated 73 of 73 imports in the last 30 days, none accepted with refused rows or warnings left to review; 163 rows matched issues approved earlier and are not flagged. What we checked: 73 of 73. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED."
+   "run_record_line": "Loads with refused lines or warnings: clean. Nothing to review: evaluated 73 of 73 imports in the last 30 days, none accepted with refused rows or warnings left to review; 123 rows matched issues approved earlier and are not flagged; 40 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check, not here. What we checked: 73 of 73. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED."
   }
  ]
 }

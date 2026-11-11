@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import re
 
-from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, day, day_range, fill, internal_note, parse_ts,
+from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, card5, check_banned, day, day_range, fill, internal_note, parse_ts,
                     plural, template)
 
 RULE_ID = "OT6"
-VERSION = "0.5"
+VERSION = "0.6"
 CONTRACT = "BC-DO-06"
 QUESTION = "Did every order my reps sent from the iPad get stored?"
 WINDOW_DAYS = 30
@@ -362,9 +362,11 @@ def evaluate(fx: dict) -> Result:
             found3.append(F("v3_row") + ("" if restorable_row else T("row_no_items")))
         found3 += [x for x in found if not x.startswith("Order ")]
         we_do3 = ([F("v3_we_do_restore")] if restorable else []) + ([T("v3_we_do_changed")] if changed else [])
-        answer = card3("alert", F(head3), line3, question,
-                       found_title=T("v3_found_title_one" if len(found3) == 1 else "v3_found_title"), found=found3,
-                       self_serve=self_serve, we_do=we_do3, tail=tail, checked=checked)
+        # v0.6 (step 5, LOCKED 40): five parts; the count of the rest says what it means; the failure is SuperCat's
+        means = [F("means_v5_changed" if head3 == "v3_head_changed" else "means_v5")] + [x for x in tail if x.startswith("Everything else")]
+        rest = [x for x in tail if not x.startswith("Everything else")]
+        answer = card5("alert", F(head3), line3, question, happened=found3, means=means, self_serve=self_serve,
+                       we_do=we_do3, source=[F("ours_v5")], source_ours=True, tail=rest, checked=checked)
         outcome = ALERT
 
         facts["note"] = {"nothing": nothing, "changed": f"{changed:,}", "repeats": f"{repeats:,}", "restorable": restorable}

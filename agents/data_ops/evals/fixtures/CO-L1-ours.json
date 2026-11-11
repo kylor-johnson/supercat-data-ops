@@ -1,0 +1,458 @@
+{
+ "header": {
+  "case": "CO-L1-ours",
+  "constructed": true,
+  "org": "L1",
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "note": "SuperCat's job builds L1's inventory file (L1-M2); what loaded falls 20%"
+ },
+ "context_inline": {
+  "org": "L1",
+  "same_org_as": [
+   "F32",
+   "F48"
+  ],
+  "as_of": "2026-11-10",
+  "lines": [
+   {
+    "id": "L1-P1",
+    "section": "order_push",
+    "field": "erp",
+    "value": "QuickBooks Online; each order becomes an Estimate for manual review",
+    "label": "Verified",
+    "source": [
+     "DOC-QBO",
+     "T-L1-1013"
+    ]
+   },
+   {
+    "id": "L1-P2",
+    "section": "order_push",
+    "field": "live_since",
+    "value": "2026-10-13",
+    "label": "Verified",
+    "source": [
+     "T-L1-1013"
+    ],
+    "note": "the export type was still Pull at the start of the go-live call and was switched to QuickBooks during it; the first test order had not exported by the call's end"
+   },
+   {
+    "id": "L1-P3",
+    "section": "order_push",
+    "field": "before_live",
+    "value": "Pull: orders waited for the client's own pick-up, not a push",
+    "label": "Verified",
+    "source": [
+     "T-L1-1013"
+    ]
+   },
+   {
+    "id": "L1-P4",
+    "section": "order_push",
+    "field": "status",
+    "value": "live; open work: retrying passing QuickBooks failures and reusing one connection",
+    "label": "Verified",
+    "source": [
+     "PR-2724",
+     "PR-2725"
+    ]
+   },
+   {
+    "id": "L1-P5",
+    "section": "order_push",
+    "field": "owner_role",
+    "value": "SuperCat's integration engineer builds and runs it",
+    "label": "Verified",
+    "source": [
+     "K-1106",
+     "T-L1-1013"
+    ]
+   },
+   {
+    "id": "L1-R1",
+    "section": "order_rule",
+    "field": "needs",
+    "value": "a customer number matching the QuickBooks Customer #, and the customer's QuickBooks id on the customer record",
+    "label": "Verified",
+    "source": [
+     "DOC-QBO"
+    ]
+   },
+   {
+    "id": "L1-R2",
+    "section": "order_rule",
+    "field": "types",
+    "value": {
+     "follows_skip_setting": true,
+     "skip_nonconfirmed": false
+    },
+    "label": "Verified",
+    "source": [
+     "CODE-EXPORT",
+     "R-1106-l4_held"
+    ],
+    "note": "the server holds back non-Confirmed orders only when skip non-confirmed orders is on; the saved read shows it off, so every order type is meant to go (LOCKED 34)"
+   },
+   {
+    "id": "L1-D1",
+    "section": "feed",
+    "field": "Customers",
+    "value": {
+     "how": "SuperCat pull from QuickBooks",
+     "rhythm": "nightly",
+     "watch_from": "2026-10-20",
+     "usual_time_utc": "06:10"
+    },
+    "label": "Verified",
+    "source": [
+     "T-L1-1013",
+     "DOC-QBO",
+     "R-1106-ledger_counts"
+    ],
+    "note": "nightly and automatic from go-live: transcript; watch_from is the first scheduled load in the saved read (the schedule was set up after the go-live call)"
+   },
+   {
+    "id": "L1-D2",
+    "section": "feed",
+    "field": "Inventory",
+    "value": {
+     "how": "SuperCat builds the inventory file from QuickBooks on-hand quantities",
+     "rhythm": "nightly",
+     "watch_from": "2026-10-20",
+     "usual_time_utc": "07:03"
+    },
+    "label": "Verified",
+    "source": [
+     "T-L1-1013",
+     "DOC-QBO",
+     "PR-2655",
+     "R-1106-ledger_counts"
+    ]
+   },
+   {
+    "id": "L1-D3",
+    "section": "feed",
+    "field": "Portal Invoices",
+    "value": {
+     "how": "SuperCat pull of QuickBooks invoices",
+     "rhythm": "nightly",
+     "watch_from": "2026-10-20",
+     "usual_time_utc": "07:43"
+    },
+    "label": "Inferred",
+    "source": [
+     "DOC-QBO",
+     "R-1106-ledger_counts",
+     "T-L1-1013"
+    ],
+    "note": "the call says portal data would be ingested and shown to the client's admin first; portal imports are step 4's scope"
+   },
+   {
+    "id": "L1-D4",
+    "section": "feed",
+    "field": "Portal Orders",
+    "value": {
+     "how": "made one to one from the QuickBooks invoices",
+     "rhythm": "nightly",
+     "watch_from": "2026-10-20",
+     "usual_time_utc": "07:43"
+    },
+    "label": "Inferred",
+    "source": [
+     "DOC-QBO",
+     "R-1106-ledger_counts",
+     "T-L1-1013"
+    ]
+   },
+   {
+    "id": "L1-D5",
+    "section": "feed",
+    "field": "Products",
+    "value": {
+     "how": "the client's products file plus a sentinel file; nothing loads until both are uploaded",
+     "rhythm": "by_hand"
+    },
+    "label": "Verified",
+    "source": [
+     "T-L1-1013",
+     "DOC-QBO"
+    ]
+   },
+   {
+    "id": "L1-D6",
+    "section": "feed",
+    "field": "Images",
+    "value": {
+     "how": "unknown",
+     "rhythm": "irregular"
+    },
+    "label": "Inferred",
+    "source": [
+     "R-1106-ledger_counts"
+    ]
+   },
+   {
+    "id": "L1-X1",
+    "section": "error_email",
+    "field": "recipients",
+    "value": 1,
+    "label": "Verified",
+    "source": [
+     "R-1106-recipients"
+    ]
+   },
+   {
+    "id": "L1-I1",
+    "section": "intent",
+    "field": "marked_intended",
+    "value": [],
+    "label": "Verified",
+    "source": [
+     "K-1110"
+    ],
+    "note": "none marked; an empty list means nothing is marked intended, not that nothing was"
+   },
+   {
+    "id": "L1-M1",
+    "section": "data_in",
+    "field": "Customers",
+    "value": {
+     "source": "QuickBooks Online",
+     "mover": "SuperCat pull job (QuickBooks customer import)",
+     "schedule": "daily 06:00 UTC",
+     "effect": "replace",
+     "since": "2026-10-20"
+    },
+    "label": "Verified",
+    "source": [
+     "DEPLOY-HELM",
+     "CODE-QBO-JOBS",
+     "DOC-QBO",
+     "R-1110-census",
+     "R-1106-ledger_counts"
+    ],
+    "note": "before October 2026 the client uploaded this file by FTP (HS-14294); since is the first scheduled load in the saved read (L1-D1)"
+   },
+   {
+    "id": "L1-M2",
+    "section": "data_in",
+    "field": "Inventory",
+    "value": {
+     "source": "QuickBooks on-hand quantities",
+     "mover": "SuperCat job builds inventory.csv from QuickBooks",
+     "schedule": "daily 07:00 UTC",
+     "effect": "replace",
+     "since": "2026-10-20"
+    },
+    "label": "Verified",
+    "source": [
+     "DEPLOY-HELM",
+     "DOC-QBO",
+     "R-1110-census",
+     "R-1106-ledger_counts"
+    ],
+    "note": "the run-inventory-export setting is not set on the read, yet the scheduled job calls the exporter directly; since is the first scheduled load in the saved read (L1-D2)"
+   },
+   {
+    "id": "L1-M3",
+    "section": "data_in",
+    "field": "Portal Invoices",
+    "value": {
+     "source": "QuickBooks invoices",
+     "mover": "SuperCat pull job (QuickBooks sales import)",
+     "schedule": "daily 07:30 UTC",
+     "effect": "replace_unless_delta",
+     "since": "2026-10-20"
+    },
+    "label": "Verified",
+    "source": [
+     "DEPLOY-HELM",
+     "DOC-QBO",
+     "R-1110-settings",
+     "R-1110-census",
+     "R-1106-ledger_counts"
+    ],
+    "note": "since is the first scheduled load in the saved read (L1-D3)"
+   },
+   {
+    "id": "L1-M4",
+    "section": "data_in",
+    "field": "Portal Orders",
+    "value": {
+     "source": "QuickBooks invoices, one order made per invoice",
+     "mover": "SuperCat pull job (QuickBooks sales import)",
+     "schedule": "daily 07:30 UTC",
+     "effect": "replace_unless_delta",
+     "since": "2026-10-20"
+    },
+    "label": "Verified",
+    "source": [
+     "DEPLOY-HELM",
+     "DOC-QBO",
+     "R-1110-settings",
+     "R-1106-ledger_counts"
+    ],
+    "note": "since is the first scheduled load in the saved read (L1-D4)"
+   },
+   {
+    "id": "L1-M5",
+    "section": "data_in",
+    "field": "Products",
+    "value": {
+     "source": "the client's products file plus its sentinel file (multifile)",
+     "mover": "the client by FTP; a QuickBooks catalog file goes to the reports folder for a person to move",
+     "schedule": "by hand (the QuickBooks catalog job runs daily 06:30 UTC; its file waits in reports)",
+     "effect": "delta_if_clean"
+    },
+    "label": "Verified",
+    "source": [
+     "R-1110-settings",
+     "R-1110-intsettings",
+     "DEPLOY-HELM",
+     "DOC-QBO",
+     "KB-MULTI",
+     "HS-14294"
+    ],
+    "note": "the new products importer is off, so products left out are marked deleted only on a load with no refused line"
+   },
+   {
+    "id": "L1-M6",
+    "section": "data_in",
+    "field": "Images",
+    "value": {
+     "source": "pictures",
+     "mover": "a picture in the FTP images folder; who puts it there: NOT CHECKED",
+     "schedule": "picked up every 3 minutes by the image import (the KB says within 15)",
+     "effect": "add"
+    },
+    "label": "Inferred",
+    "source": [
+     "KB-FTP",
+     "DEPLOY-ANSIBLE",
+     "R-1110-census"
+    ]
+   },
+   {
+    "id": "L1-M7",
+    "section": "data_in",
+    "field": "Product Stories",
+    "value": {
+     "source": "stories file",
+     "mover": "by hand (one load in six months)",
+     "schedule": "by hand",
+     "effect": "replace"
+    },
+    "label": "Inferred",
+    "source": [
+     "R-1110-census"
+    ]
+   },
+   {
+    "id": "L1-T1",
+    "section": "data_out",
+    "field": "orders",
+    "value": {
+     "what": "each order as a QuickBooks Estimate; document number from the customer PO",
+     "how": "pushed on submit, one try per submit or Re-send (nothing retries on its own); from the third failure each failed try emails the error recipients; held orders are not pushed"
+    },
+    "label": "Verified",
+    "source": [
+     "DOC-QBO",
+     "R-1110-intsettings",
+     "R-1110-settings",
+     "CODE-ORDERS-OUT"
+    ]
+   },
+   {
+    "id": "L1-T2",
+    "section": "data_out",
+    "field": "error emails",
+    "value": {
+     "what": "import errors and order export errors",
+     "how": "to 1 recipient"
+    },
+    "label": "Verified",
+    "source": [
+     "R-1110-settings",
+     "CODE-ERRMAIL"
+    ]
+   },
+   {
+    "id": "L1-T3",
+    "section": "data_out",
+    "field": "reports folder",
+    "value": {
+     "what": "the QuickBooks catalog file",
+     "how": "left in the client's FTP reports folder daily"
+    },
+    "label": "Verified",
+    "source": [
+     "R-1110-intsettings",
+     "DEPLOY-HELM",
+     "KB-FTP"
+    ]
+   },
+   {
+    "id": "L1-I9",
+    "section": "intent",
+    "field": "expected_patterns",
+    "label": "Verified",
+    "source": [
+     "R-1110-loaded-inv-L1"
+    ],
+    "note": "constructed test mark",
+    "value": [
+     {
+      "what": "inventory lines for items not in the catalog",
+      "feed": "Inventory",
+      "reasons": [
+       "product_not_found"
+      ],
+      "who": "L1-admin-1",
+      "who_role": "client_admin",
+      "when": "2026-11-11",
+      "source": "constructed",
+      "loaded": {
+       "metric": "active_products_with_stock_row",
+       "value": 5740,
+       "read": "R-1110-loaded-inv-L1",
+       "at": "2026-11-10"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "loaded": {
+  "Inventory": {
+   "metric": "active_products_with_stock_row",
+   "value": 4592,
+   "of": 5781,
+   "read": "R-1110-loaded-inv-L1",
+   "at": "2026-11-12"
+  }
+ },
+ "ledger": [
+  {
+   "event_id": "E1",
+   "loaded_at": "2026-11-12T07:03:00",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 12,
+   "block_chars": 854,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 2: Product not found, record ignored.'\n    - - :warning\n      - 'Line 3: Product not found, record ignored.'\n    - - :warning\n      - 'Line 4: Product not found, record ignored.'\n    - - :warning\n      - 'Line 5: Product not found, record ignored.'\n    - - :warning\n      - 'Line 6: Product not found, record ignored.'\n    - - :warning\n      - 'Line 7: Product not found, record ignored.'\n    - - :warning\n      - 'Line 8: Product not found, record ignored.'\n    - - :warning\n      - 'Line 9: Product not found, record ignored.'\n    - - :warning\n      - 'Line 10: Product not found, record ignored.'\n    - - :warning\n      - 'Line 11: Product not found, record ignored.'\n    - - :warning\n      - 'Line 12: Product not found, record ignored.'\n    - - :warning\n      - 'Line 13: Product not found, record ignored.'\n",
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored.",
+     "rows": 12,
+     "named": null,
+     "skips_line": false
+    }
+   ],
+   "reader_skipped": 0,
+   "block_no": 2
+  }
+ ]
+}

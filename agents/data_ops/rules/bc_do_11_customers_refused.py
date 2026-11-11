@@ -37,12 +37,12 @@ from datetime import datetime, timedelta
 import checks
 import claim_check
 import load_ledger
-from common import ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, fill, internal_note, plural, template
+from common import ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, card5, check_banned, fill, internal_note, plural, template
 from facts import Registry
 from typed import Book, CardFailed, Said, said  # noqa: F401 (moved to rules/typed.py, main track step 1)
 
 RULE_ID = "CR1"
-VERSION = "0.3"
+VERSION = "0.4"
 CONTRACT = "BC-DO-11"
 QUESTION = "Did every customer we sent load?"
 WINDOW_DAYS = 90
@@ -357,6 +357,12 @@ def _evaluate(fx: dict) -> Result:
             checked = g("checked")[0].split(": ", 1)[1] if g("checked") else f"{n_eval:,} of {len(loads):,} customer files."
             answer = card2(kind, head, happened=(g("line") + g("happened")) or [T("happened_kept")],
                            found=g("found") or None, checked=checked)
+        elif layout == "card5":
+            head = g("headline")[0].split("] ", 1)[1].rstrip(".")
+            answer = card5(kind, head, g("line")[0], (g("question") or [""])[0], happened=g("found"),
+                           means=g("means") or None, self_serve=g("self_serve"), we_do=g("we_do") or None,
+                           source=g("source") or None, tail=g("tail") or None,
+                           checked=g("checked")[0].split(": ", 1)[1])
         elif layout == "card3":
             head = g("headline")[0].split("] ", 1)[1].rstrip(".")
             answer = card3(kind, head, g("line")[0], (g("question") or [""])[0], found_title=T("found_title"),
@@ -442,7 +448,17 @@ def _evaluate(fx: dict) -> Result:
             start_at = c["current"]["start"]
             b.put("since_day", _day(start_at), raw=start_at, fid="run.current.start", metric="first_refused_at", scope="refused", **L)
             head = b.say(T("head_one")) if one else F("head_some")
-            line = F("line_feed") if feed else F("line_file")
+            # review round 1 (step 5): the main reason is said only for the customers it covers; when other reasons
+            # cover the rest, the line counts both and the list below gives each one
+            main_n = len(count[main])
+            if numbered and extras and main_n < lost:
+                b.put("main_n", main_n, fid="n.main_reason", kind="customer", metric="count", scope="refused",
+                      source="import_log", frm=frm)
+                b.put("rest_n", lost - main_n, fid="n.other_reasons", kind="customer", metric="count", scope="refused",
+                      source="import_log", frm=frm)
+                line = F("line_feed_split") if feed else F("line_file_split")
+            else:
+                line = F("line_feed") if feed else F("line_file")
         q, step_t, wd = T("q"), T("steps"), T("we_do")
         if feed:
             question = b.say(q["feed"])
@@ -451,7 +467,10 @@ def _evaluate(fx: dict) -> Result:
             if not one:
                 steps.insert(2, said(step_t["feed_many"], []))
             we_do = None
-            tail = [F("cant_do"), F("fine_feed") if now_readable else said(T("fine_feed_unread"), [])]
+            # v0.4 (step 5, LOCKED 40): five parts; "we can't change this one" says what to change at the source
+            means = [said(T("means"), []), F("fine_feed") if now_readable else said(T("fine_feed_unread"), [])]
+            source = [F("cant_do")]
+            tail = None
         else:
             short = [k for k in extras if k[0] == "shortname_long"]
             n_short = len({n for n, ks in per if short and short[0] in ks})
@@ -478,10 +497,14 @@ def _evaluate(fx: dict) -> Result:
                 question, we_do = b.say(q["file"]), [b.say(wd["file"])]
             steps += [said(step_t["upload"], []), said(step_t["check"], [])]
             tail = None
+            means = [said(T("means"), [])]
+            source = [said(T("source_file"), [])]
         found = rows_for([main] + extras)
         parts = [head_part("alert", head), ("line", _claims([line], "customer")),
                  ("question", _claims([question], "customer")), ("found", _claims(found, "customer")),
+                 ("means", _claims(means, "customer")),
                  ("self_serve", _claims(steps, "customer")), ("we_do", _claims(we_do or [], "customer")),
+                 ("source", _claims(source, "customer")),
                  ("tail", _claims(tail or [], "customer")), checked_part()]
         if share >= WIPE_SHARE:
             extra = [F("note_wipe")]
@@ -489,7 +512,7 @@ def _evaluate(fx: dict) -> Result:
             b.put("since", _m(c["current"]["start"]), raw=c["current"]["start"], fid="run.current.start",
                   metric="first_refused_at", scope="refused", **L)
             extra = [F("note_held")]
-        return result(ALERT, len(c["accepted"]), parts, "alert", "card3", "client", extra)
+        return result(ALERT, len(c["accepted"]), parts, "alert", "card5", "client", extra)
 
     if refused:
         r = c["current"]

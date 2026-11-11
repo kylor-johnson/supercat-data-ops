@@ -181,6 +181,41 @@ def card3(kind: str, headline: str, line: str, question: str, *, found_title: st
     return "\n".join(lines)
 
 
+def card5(kind: str, headline: str, line: str, question: str = "", *, happened: list[str] | None = None,
+          means: list[str] | None = None, self_serve: list[str] | None = None, we_do: list[str] | None = None,
+          source: list[str] | None = None, ours: bool = False, source_ours: bool | None = None,
+          tail: list[str] | None = None, checked: str) -> str:
+    """A finding in five parts (plan/LOCKED.md item 40; main track step 5): a headline, one plain line, one question
+    (a client card; none on a support-only finding about SuperCat's own job), then under Details: what happened (the
+    list), what it means for you, how to fix it yourself, or approve and we fix it (wording only: the agent writes
+    nothing, LOCKED 15), and what to change at the source, or what SuperCat changes on its side. A part with nothing
+    true to say is left out, never filled. Everything else, then What we checked: N of M."""
+    parts = [headline, line, question, *(happened or []), *(means or []), *(self_serve or []), *(we_do or []),
+             *(source or []), *(tail or []), checked]
+    left = [m.group(0) for p in parts for m in _PLACEHOLDER.finditer(p)]
+    if left:
+        raise MissingFact(f"unfilled in card: {left}")
+    if we_do and not question:
+        raise ValueError("an offer to fix it needs a question to say yes to")
+    sec = _TEMPLATES["sections"]
+    lines = [f"[{_TEMPLATES['status'][kind]}] {headline}.", line]
+    if question:
+        lines.append(question)
+    lines.append(sec["details"])
+    for title, body, numbered in ((sec["happened_v5"], happened, False),
+                                  (sec["means_ours_v5"] if ours else sec["means_v5"], means, False),
+                                  (sec["self_serve_v5"], self_serve, True), (sec["we_do_v5"], we_do, False),
+                                  (sec["ours_v5"] if (ours if source_ours is None else source_ours) else sec["source_v5"],
+                                   source, False)):
+        body = [x for x in (body or []) if x]
+        if body:
+            lines.append(title)
+            lines += [f"{i}. {x}" if numbered else f"- {x}" for i, x in enumerate(body, 1)]
+    lines += [x for x in (tail or []) if x]
+    lines.append(f"What we checked: {checked}")
+    return "\n".join(x for x in lines if x)
+
+
 _INFERRED_CUE = re.compile(r"(?i)\b(possibly|may be|might|looks like|fits)\b")
 
 
@@ -374,7 +409,7 @@ RECORD_TITLES = {  # the run record's name for each check, by rule key (run_rule
     "DO-02": "ERP refusals", "DO-04": "Drafts submitted with no order", "DO-06": "Files refused whole",
     "BC-DO-12": "Order email recipients", "BC-DO-10": "Order replays past the window", "DO-12": "Customer price codes",
     "DO-13": "Prices on visible levels", "DO-14": "Products file against the live catalog",
-    "RV1": "Loads with refused lines or warnings", "EL1": "Every load", "BC-DO-05": "Pictures an import failed",
+    "RV1": "Loads with refused lines or warnings", "EL1": "Every load", "CO1": "Rows outside the catalog", "BC-DO-05": "Pictures an import failed",
     "BC-DO-06": "Orders sent and stored", "BC-DO-07": "Reps' app builds", "BC-DO-08": "Inventory files",
     "BC-DO-09": "Feeds still arriving", "BC-DO-11": "Customers loaded", "MS-B7": "ERP account status",
     "MS-S1d": "Shared load failures", "MS-S2a": "Products file from the right org", "MS-S2b": "Stock removals",
@@ -420,6 +455,8 @@ def record_line(key: str, outcome: str, answer: str, evaluated: int = 0, in_scop
     """The run record's line: '<check>: <clean | clean, see the support note | finding | NOT CHECKED>. <what the
     answer says, one line, no tag; a finding gives its headline only>. What we checked: <N of M ...>.' A load check adds one line per load from its note."""
     status = STATUS_LINE.get(outcome, outcome)
+    if outcome == ALERT and answer.startswith("[Needs a yes]"):  # LOCKED 39: a confirm-once question, never a finding
+        status = "question"
     if outcome == NOTHING and explained:
         status = "clean, see the support note"
     body = []

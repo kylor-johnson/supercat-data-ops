@@ -13,9 +13,10 @@ Findings (support only; never a client card here):
 - options without option groups: an Options load with no Option Groups load in the same import event. Loading options
   sets every option group's option list to null (services/importer/option_importer.rb:48-51), so until an option
   groups file loads, the groups list no options;
-- sales data rows dropped with no line: after 50 refused rows the importer stops logging them, and its summary
-  warning counts the rest as a negative number ("-N more rows with invalid products";
-  models/importer/sales_data_importer.rb:10, 193-225, 128-131).
+- (v0.2 and before) sales data rows dropped with no line. v0.3 (main track step 5, plan/LOCKED.md item 39): the
+  load's line still says how many rows were turned away and that the log names 50 (sales_data_importer.rb:10,
+  125-127, 193-220), but it is no longer a finding here: rules/confirm_once.py (CO1) sorts the turned-away rows, asks
+  the confirm-once question, and watches what loaded.
 
 The SQL is the shared ledger read (rules/load_ledger.py); this module adds no read.
 """
@@ -25,10 +26,10 @@ from __future__ import annotations
 import re
 
 import load_ledger
-from common import ALERT, NOT_CHECKED, NOTHING, Result, day, parse_ts
+from common import ALERT, NOT_CHECKED, NOTHING, Result, card5, day, parse_ts
 
 RULE_ID = "EL1"
-VERSION = "0.2"
+VERSION = "0.3"
 QUESTION = "Did every file I sent load, and what did each one do?"
 LIVE_SQL = load_ledger.LEDGER_SQL  # load_ledger.sql(org_id, now-30d, now, with_text=True)
 LIVE_SQL_WINDOW_DAYS = 30
@@ -69,9 +70,9 @@ FILE_TYPES: dict[str, dict] = {
                    "kb": "import-tradenames-collections-groups-and-categories"},
     "Contract Prices": {"effect": "replace", "family": "ARI", "own": None,
                         "code": "services/importer/contract_price_importer.rb:12-14, 70-97", "kb": "import-contract-prices"},
-    "Sales Data": {"effect": "replace", "family": "sales", "own": "rows dropped with no line (EL1)",
+    "Sales Data": {"effect": "replace", "family": "sales", "own": "rows outside the catalog and unknown customer codes (CO1)",
                    "code": "models/importer/sales_data_importer.rb:10, 41-42, 110-131, 193-225", "kb": "sales-data-setup"},
-    "Customer Favorites": {"effect": "replace", "family": "sales", "own": "rows dropped with no line (EL1)",
+    "Customer Favorites": {"effect": "replace", "family": "sales", "own": "rows outside the catalog and unknown customer codes (CO1)",
                            "code": "models/importer/import_event_formatter.rb:26 (the old label of Sales Data)",
                            "kb": "customer-favorites"},
     "Customer Payment Information": {"effect": "replace", "family": "CS", "own": None,
@@ -216,9 +217,8 @@ def load_line(load: dict, row: dict, ctx: dict) -> tuple[str, list[dict]]:
         if m["effect"] == "delta_if_clean":
             effect = DELTA_IF_CLEAN[bool(load["refused_lines"])]
     drop = _dropped(row) if m["family"] == "sales" else None
-    if drop:
-        findings.append({"kind": "dropped", "feed": feed, "at": at, "rows": 50 + drop})
-        state = f"{state}; at least {50 + drop:,} rows refused, the log names 50"
+    if drop:  # v0.3: counted on the line; CO1 sorts and judges them (LOCKED 39)
+        state = f"{state}; at least {50 + drop:,} rows refused, the log names 50 (sorted by the rows-outside-the-catalog check)"
     # The log can't say who moved a file: Admin uploads, the upload API, SuperCat's pull jobs and a client's FTP all
     # land in the same drop under the same name (tools_controller.rb:432-462; FUNDAMENTALS.md section 1). Only the
     # client data map can say.
@@ -262,6 +262,42 @@ def _when(at: str) -> str:
     return f"{day(t)} at {at[11:16]} UTC"
 
 
+MEANS = {"null": "Nothing in {what} loaded. A file refused whole changes nothing, so what eCat had stayed as it was, but those loads "
+                 "updated nothing.",
+         "empty": "Nothing in {what} loaded. A file refused whole changes nothing, so what eCat had stayed as it was, but those loads "
+                  "updated nothing.",
+         "options_apart": "Loading options empties every option group's option list (option_importer.rb:48-51), so "
+                          "until an option groups file loads, the option groups list no options."}
+HEADER_ONLY = {"Customers": "One thing to know: a customers file with only its header row isn't refused; it deletes "
+                            "every customer and loads none (customer_importer.rb:169-175)."}
+
+
+def five_parts(findings: list[dict], ctx: dict) -> tuple[list[str], list[str], bool]:
+    """What it means, and whose side each file is on (the client data map; a SuperCat job is SuperCat's side)."""
+    means, source, ours_all = [], [], True
+    by_kind: dict = {}
+    for f in findings:
+        by_kind.setdefault(f["kind"], set()).add(f["feed"])
+    for kind, feeds in sorted(by_kind.items()):
+        what = " and ".join(f"the {x.lower()} files" for x in sorted(feeds))
+        means.append(MEANS[kind].format(what=what))
+    for feed in sorted({f["feed"] for f in findings}):
+        d = (ctx.get("data_in") or {}).get(feed)
+        if not d:
+            ours_all = False
+            source.append(f"{feed}: who sends it: NOT CHECKED (the client data map has no line for it).")
+            continue
+        ours = bool(re.match(r"(?i)supercat", d["mover"]))
+        ours_all = ours_all and ours
+        if ours:
+            source.append(f"{feed}: SuperCat's own job sends it ({d['mover']}; {d['line']}). Support checks the job "
+                          "for the runs that sent nothing.")
+        else:
+            source.append(f"{feed}: it comes from {d['mover']} ({d['line']}). Ask them not to send the file when the "
+                          "export comes back empty." + (" " + HEADER_ONLY[feed] if feed in HEADER_ONLY else ""))
+    return means, source, ours_all
+
+
 def summarize(findings: list[dict]) -> list[str]:
     """One sentence per kind of finding and file type: how many, the first and the latest (support reads every load's
     line below it)."""
@@ -280,9 +316,6 @@ def summarize(findings: list[dict]) -> list[str]:
         elif kind == "empty":
             out.append(f"{n} {feed} {'file was' if n == 1 else 'files were'} refused whole {span}: the file cleaner "
                        "reached the end of the file at once (an empty file), so nothing in it loaded")
-        elif kind == "dropped":
-            out.append(f"{n} {feed} {'load' if n == 1 else 'loads'} {span} each refused more than 50 rows (the "
-                       f"latest at least {fs[-1]['rows']:,}); the log names 50 and drops the rest with no line")
         elif kind == "options_apart":
             out.append(f"{n} Options {'load' if n == 1 else 'loads'} {span} came without an option groups file in "
                        "the same run: loading options empties every option group's option list until an option "
@@ -317,6 +350,15 @@ def evaluate(fx: dict) -> Result:
     if findings:
         said = summarize(findings)
         head = "Every load, every file type: " + "; ".join(said) + "."
+        # v0.3 (step 5, LOCKED 40): five parts under the same headline (the run-record line doesn't change); whose
+        # side each file is on comes from the client data map; support only (no client card from this check)
+        means, source, ours = five_parts(findings, ctx)
+        tail = (f"What we checked: {n} of {n} loads, {len(feeds)} file types ({', '.join(feeds)})."
+                + (f" File types with no check of their own: {', '.join(no_own)}." if no_own else ""))
+        body = card5("alert", head.rstrip("."), "", "", means=means, source=source, ours=True,
+                      source_ours=ours, checked="x").split("\n")
+        body = [x for x in body[1:] if not x.startswith("What we checked")]
+        head = "\n".join([head, *body])
         note = "\n".join(["For SuperCat support (not shown to the client):",
                           *[f"- {x}." for x in said],
                           "- One line per load:", *lines])

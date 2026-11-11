@@ -5,7 +5,7 @@
    "outcome": "useful_empty",
    "question": "Did every customer we sent load?",
    "tool_facts": [
-    "rule CR1 v0.3",
+    "rule CR1 v0.4",
     "evaluated 348 of 360",
     "customers loads 360; accepted 348; turned away whole 12; rows skipped in the latest accepted load 0 (0 customers); customers now 3839 (read 2026-11-03); share 0.000; held 0.0 h"
    ],

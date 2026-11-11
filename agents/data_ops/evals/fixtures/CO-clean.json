@@ -1,0 +1,44 @@
+{
+ "header": {
+  "case": "CO-clean",
+  "constructed": true,
+  "org": "F0",
+  "fixture_run": "This is a frozen fixture, never a customer alert."
+ },
+ "ledger": [
+  {
+   "event_id": "E1",
+   "loaded_at": "2026-11-12T07:03:00",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "issues": [],
+   "reader_skipped": 0,
+   "block_no": 2
+  },
+  {
+   "event_id": "E1",
+   "loaded_at": "2026-11-12T07:03:00",
+   "feed": "Sales Data",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 0,
+   "block_chars": 102,
+   "block_text": "Sales Data\n  - - - :error\n      - 'Line 4: Either quantity invoiced or quantity on order is required'\n",
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Either quantity invoiced or quantity on order is required",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ],
+   "reader_skipped": 0,
+   "block_no": 3
+  }
+ ]
+}

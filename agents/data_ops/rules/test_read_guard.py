@@ -58,6 +58,9 @@ READS: dict[str, object] = {
     "data_map_reads.CENSUS_SQL": (("import_events", "created_at"), {"from": FROM, "to": TO}),
     "data_map_reads.INT_SETTINGS_SQL": (None, {"keys": ["key_a", "key_b"]}),
     "data_map_reads.INBOUND_SQL": (("inbound_emails", "created_at"), {"from": FROM}),
+    # step 5, what loaded (LOCKED 39): declared at Stop 1, not run
+    "loaded_count_reads.INVENTORY_LOADED_SQL": (None, {}),
+    "loaded_count_reads.SALES_LOADED_SQL": (None, {}),
 }
 # load_ledger.sql(ORG, FROM, TO) as it was before the guard (main 664e70c); the guard must not change a byte.
 LEDGER_SHA = {False: "e9d8c3c6f278b7d82ebcf47167826d743b1bb6239bd6b741ac2fa96c4b6e96ff",

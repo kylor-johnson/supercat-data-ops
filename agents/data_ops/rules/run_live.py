@@ -37,7 +37,9 @@ import bc_do_06_sent_not_stored as ot6  # noqa: E402
 import bc_do_08_inventory_overwrite as ow1  # noqa: E402
 import bc_do_09_feed_stopped as fs1  # noqa: E402
 import bc_do_11_customers_refused as cr1  # noqa: E402
+import confirm_once as co1  # noqa: E402
 import context_record  # noqa: E402
+import every_load as el1  # noqa: E402
 import load_ledger  # noqa: E402
 import rv1_accepted_with_issues as rv1  # noqa: E402
 from typed import CardFailed  # noqa: E402
@@ -60,14 +62,18 @@ USE_CONTEXT = True  # --no-context: the run as it was before the client context 
 WINDOWS = {"BC-DO-01-L5": ("2026-05-10", a1.LOOKBACK_DAYS), "BC-DO-01-L4": ("2026-08-13", None),
            "BC-DO-06": ("2026-10-07", ot6.WINDOW_DAYS), "DO-06": (None, a2.LIVE_SQL_WINDOW_DAYS),
            "RV1": (None, rv1.LOOKBACK_DAYS), "BC-DO-09": (None, 90), "BC-DO-11": (None, cr1.WINDOW_DAYS),
-           "BC-DO-08": (None, ow1.WINDOW_DAYS), "BC-DO-05": (None, 45)}
-SKILLS = [("Skill 1: Account for every load", ["RV1", "DO-06"]),
+           "BC-DO-08": (None, ow1.WINDOW_DAYS), "BC-DO-05": (None, 45),
+           "EL1": (None, el1.LIVE_SQL_WINDOW_DAYS), "CO1": (None, el1.LIVE_SQL_WINDOW_DAYS)}
+SKILLS = [("Skill 1: Account for every load", ["EL1", "RV1", "CO1", "DO-06"]),
           ("Skill 2: Catch a load that took data away", ["BC-DO-11", "BC-DO-08"]),
           ("Skill 3: Is every feed still arriving?", ["BC-DO-09"]),
           ("Skill 4: Did every order reach the ERP?", ["BC-DO-01-L5", "BC-DO-01-L4", "BC-DO-06"]),
           ("Skill 5: Catch what a load left broken in the catalog", ["BC-DO-05"])]
 MODULES = {"RV1": rv1, "DO-06": a2, "BC-DO-11": cr1, "BC-DO-08": ow1, "BC-DO-09": fs1, "BC-DO-01-L5": a1,
-           "BC-DO-01-L4": l4, "BC-DO-06": ot6, "BC-DO-05": px1}
+           "BC-DO-01-L4": l4, "BC-DO-06": ot6, "BC-DO-05": px1, "EL1": el1, "CO1": co1}
+# Step 5 (LOCKED 39): the count reads behind CO1, saved privately as <read>_<live code>.json (rules/loaded_count_reads.py)
+LOADED = PRIVATE / "readable_findings_2026-11-10"
+LOADED_READS = {"inv": ("Inventory", "active_products_with_stock_row"), "sales": ("Sales Data", "sales_rows")}
 
 
 class Skip(Exception):
@@ -334,7 +340,46 @@ def fx_px1(r: Reads) -> tuple[dict, list[str]]:
                                "days": len({_ts(x["loaded_at"])[:10] for x in prods})}}, gaps
 
 
-BUILD = {"RV1": fx_rv1, "DO-06": fx_a2, "BC-DO-11": fx_cr1, "BC-DO-08": fx_ow1, "BC-DO-09": fx_fs1,
+def _text_ledger(rows: list[dict], frm: str) -> list[dict]:
+    """The import-log text read as the every-load check reads it: each block's own text kept (EL1, CO1)."""
+    return [{**{k: x[k] for k in ("event_id", "feed", "fatal", "refused_lines", "warnings", "block_chars",
+                                  "block_text")}, "loaded_at": _ts(x["loaded_at"]),
+             "issues": load_ledger.issues_from_text(x["block_text"])}  # CO1 sorts the decoded lines
+            for x in rows if _ts(x["loaded_at"]) >= frm]
+
+
+def fx_el1(r: Reads) -> tuple[dict, list[str]]:
+    rows = r.rows("ledger_text")
+    return ({"header": {"org": r.code, "as_of": AS_OF}, "ledger": _text_ledger(rows, since(el1.LIVE_SQL_WINDOW_DAYS))},
+            _gaps(rows, "import-log text read"))
+
+
+def loaded_counts(code: str, folder: Path | None = None) -> dict:
+    """What loaded, per file type, from the step 5 count reads for this live code (none: {}; CO1 says NOT CHECKED)."""
+    out = {}
+    for prefix, (feed, metric) in LOADED_READS.items():
+        p = (folder or LOADED) / f"{prefix}_{code}.json"
+        if not p.exists():
+            continue
+        d = json.loads(p.read_text(encoding="utf-8"))
+        row = d["rows"][0]
+        ld = {"metric": metric, "value": int(row[metric]), "read": f"R-1110-loaded-{prefix}-{code}",
+              "at": str(d.get("ran", ""))[:10]}
+        if metric == "active_products_with_stock_row":
+            ld["of"] = int(row["active_products"])
+        else:
+            ld.update(customers_with_sales=int(row["customers_with_sales"]), customers=int(row["customers"]))
+        out[feed] = ld
+    return out
+
+
+def fx_co1(r: Reads) -> tuple[dict, list[str]]:
+    fx, gaps = fx_el1(r)
+    fx["loaded"] = loaded_counts(r.code)
+    return fx, gaps
+
+
+BUILD = {"EL1": fx_el1, "CO1": fx_co1, "RV1": fx_rv1, "DO-06": fx_a2, "BC-DO-11": fx_cr1, "BC-DO-08": fx_ow1, "BC-DO-09": fx_fs1,
          "BC-DO-01-L5": fx_a1, "BC-DO-01-L4": fx_l4, "BC-DO-06": fx_ot6, "BC-DO-05": fx_px1}
 
 
