@@ -38,7 +38,7 @@ import load_ledger
 from common import ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, check_banned, fill, internal_note, plural, template
 
 RULE_ID = "OW1"
-VERSION = "0.5"
+VERSION = "0.6"
 CONTRACT = "BC-DO-08"
 QUESTION = "Is one of our inventory files replacing another?"
 SIZE_RATIO = 2.0

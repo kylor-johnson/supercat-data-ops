@@ -8,7 +8,7 @@ from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, card5, ch
                     plural, template)
 
 RULE_ID = "OT6"
-VERSION = "0.6"
+VERSION = "0.7"
 CONTRACT = "BC-DO-06"
 QUESTION = "Did every order my reps sent from the iPad get stored?"
 WINDOW_DAYS = 30
@@ -217,17 +217,38 @@ def evaluate(fx: dict) -> Result:
         base.append(f"briefing: already reviewed {split['reviewed']}, in a set-aside period {split['set_aside']}, counted {open_count}")
 
     tail: list[str] = []
-    if tests:
-        facts["test"] = {"count": len(tests), "noun": plural(len(tests), "order", "orders"),
-                         "customers": _and([str(r["customer"]) for r in tests]), "them": plural(len(tests), "it", "them"),
-                         "they_cap": plural(len(tests), "It", "They"), "look": plural(len(tests), "looks", "look"),
-                         "tests": plural(len(tests), "a test", "tests"), "was": plural(len(tests), "it was", "any were")}
-        tail.append(F("test_line"))
+    # LOCKED 43(b): orders that look like tests are their own confirm-once question, never a second question on the
+    # main card. A client's yes ("These are tests") is a mark in the client context record naming those customers;
+    # orders for a marked customer aren't mentioned again, an order for any other customer still is.
+    marks = (fx.get("context") or {}).get("tests") or []
+    marked = {c: m for m in marks for c in m.get("customers") or []}
+    tests_marked = [r for r in tests if str(r.get("customer")) in marked]
+    tests_open = [r for r in tests if str(r.get("customer")) not in marked]
+    test_note: list[str] = []
+    if tests_open:
+        k = len(tests_open)
+        custs = list(dict.fromkeys(str(r["customer"]) for r in tests_open))
+        facts["test"] = {"count": k, "noun": plural(k, "order", "orders"), "customers": _and(custs),
+                         "these": plural(len(custs), "this customer", "these customers"),
+                         "they": plural(k, "it looks like a test order", "they look like test orders")}
+    if tests_marked:
+        lines = "; ".join(f"order {r['number']} ({r['customer']}): {marked[str(r['customer'])].get('line', 'mark')}"
+                          for r in tests_marked)
+        test_note.append(f"Kept off the list under the client's test-order mark, not mentioned to the client: {lines}.")
 
     note_lines: list[str] = []
-    if open_count == 0:
+    if open_count == 0 and tests_open:
+        # the test-order question on its own card (LOCKED 43b)
+        rows_t = []
+        for r in tests_open:
+            rows_t.append(f"{r['number']}, {day(parse_ts(r['sent']), year=False)}: {r['customer']}"
+                          + (f", {r['type']}" if r.get("type") else "") + f", {_money(r['total'])}")
+        answer = card5("question", F("test_head"), "", F("test_q"), happened=rows_t, checked=checked)
+        outcome = ALERT
+        note_lines.append(F("test_note_ask"))
+    elif open_count == 0:
         excluded = bool(split and (split["reviewed"] or split["set_aside"]))
-        head = "headline_test_only" if tests else "headline_nothing_excluded" if excluded else "headline_nothing"
+        head = "headline_nothing_excluded" if excluded else "headline_nothing"
         answer = card2("nothing", T(head), happened=[T("happened_nothing")], tail=tail, checked=checked)
         outcome = NOTHING
     else:
@@ -342,7 +363,7 @@ def evaluate(fx: dict) -> Result:
         nr = len(resend_rows)
         facts.setdefault("fix", {}).update({
             "all_it": f"all {restorable}" if restorable > 1 else "it", "these": plural(nr, "this order", "these orders"),
-            "some": " If only some, tell us which." if restorable > 1 else "", "each_as": plural(restorable, "as", "each as"),
+            "some": " (name the ones you want, if only some)" if restorable > 1 else "", "each_as": plural(restorable, "as", "each as"),
             "done": plural(nr, "it's sent", "they're sent"), "not_real": plural(nr, "if it wasn't", "which weren't"),
             "it_them": plural(restorable or nr, "it", "them"), "they_are": plural(restorable or nr, "it is", "they are")})
         question = (F("v3_q_restore") if restorable else
@@ -382,9 +403,12 @@ def evaluate(fx: dict) -> Result:
         if changed:
             note_lines.append(T("note_changed"))
         note_lines.append(T("note_why"))
-    if tests:
-        facts.setdefault("note", {})["tests"] = _and([f"order {r['number']} ({r['customer']})" for r in tests])
+    if tests_open:
+        facts.setdefault("note", {})["tests"] = _and([f"order {r['number']} ({r['customer']})" for r in tests_open])
         note_lines.append(fill(T("note_tests"), facts)[0])
+        if open_count:  # the held state: asked on its own card once this one is answered (one question per card)
+            note_lines.append(F("test_note_held"))
+    note_lines += test_note
     for tk in ((fx.get("briefing") or {}).get("tickets") or []):
         facts["ticket"] = tk
         note_lines.append(F("note_ticket"))

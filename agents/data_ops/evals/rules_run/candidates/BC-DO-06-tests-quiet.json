@@ -1,0 +1,18 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "useful_empty",
+   "question": "Did every order my reps sent from the iPad get stored?",
+   "tool_facts": [
+    "rule OT6 v0.7",
+    "evaluated 437 of 437",
+    "open 0 (changed revisions 0, nothing stored 0); with a sent copy on the iPad 2; restorable from Order Recovery 0; repeats with the same total 4; stored 431 of 437 orders sent; test orders kept off the list 2"
+   ],
+   "answer": "Orders sent and stored: clean. Every order that reached SuperCat from your reps' iPads is in your Orders list. What we checked: 437 of 437 orders that reached SuperCat from your reps' iPads between October 1 and November 2, 2026, each matched against your Orders list. 4 were sent twice with the same total; the second copy was not saved again, which is expected. We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check. We can't see an order while it's still on the iPad: one not yet sent isn't in this check. We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check. Why the server didn't store an order: NOT CHECKED (the error tracker and server logs are not read).",
+   "audience": "run_record",
+   "run_record_line": "Orders sent and stored: clean. Every order that reached SuperCat from your reps' iPads is in your Orders list. What we checked: 437 of 437 orders that reached SuperCat from your reps' iPads between October 1 and November 2, 2026, each matched against your Orders list. 4 were sent twice with the same total; the second copy was not saved again, which is expected. We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check. We can't see an order while it's still on the iPad: one not yet sent isn't in this check. We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check. Why the server didn't store an order: NOT CHECKED (the error tracker and server logs are not read).",
+   "internal_note": ""
+  }
+ ]
+}

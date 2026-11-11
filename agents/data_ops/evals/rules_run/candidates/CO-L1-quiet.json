@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "useful_empty",
+   "question": "Are the rows my files turn away ones I expect?",
+   "tool_facts": [
+    "rule CO1 v0.2",
+    "evaluated 38 of 38"
+   ],
+   "answer": "Rows outside the catalog: clean. Every line outside the catalog is one this client's record expects, and none should have matched. Inventory: 119 lines in the latest load (November 6, 2026) name items that aren't active products in eCat: expected for this client without a mark (L1-K1, Verified); no question. Products: 16 lines for items outside the catalog in 2 loads, seen until October 7, 2026, not in the latest load. What we checked: 38 of 38 loads; 1 file type with rows outside the catalog (Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED.",
+   "audience": "run_record",
+   "run_record_line": "Rows outside the catalog: clean. Every line outside the catalog is one this client's record expects, and none should have matched. Inventory: 119 lines in the latest load (November 6, 2026) name items that aren't active products in eCat: expected for this client without a mark (L1-K1, Verified); no question. Products: 16 lines for items outside the catalog in 2 loads, seen until October 7, 2026, not in the latest load. What we checked: 38 of 38 loads; 1 file type with rows outside the catalog (Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED.",
+   "internal_note": ""
+  }
+ ]
+}

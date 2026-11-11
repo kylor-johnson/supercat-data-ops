@@ -549,8 +549,8 @@
   "check": "BC-DO-06",
   "output": "note",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -709,7 +709,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Want us to add all 4 to your Orders list? Reply \"Do it for me\", or \"I'll do it myself\" (steps below). If only some, tell us which."
+   "Want us to add all 4 to your Orders list? Reply \"Do it for me\" (name the ones you want, if only some), or \"I'll do it myself\" (steps below)."
   ]
  },
  {
@@ -717,8 +717,8 @@
   "check": "BC-DO-06",
   "output": "note",
   "typed": false,
-  "parts": 9,
-  "kept": 9,
+  "parts": 10,
+  "kept": 10,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -758,8 +758,8 @@
   "check": "BC-DO-06",
   "output": "card",
   "typed": false,
-  "parts": 20,
-  "kept": 20,
+  "parts": 19,
+  "kept": 19,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -777,8 +777,8 @@
   "check": "BC-DO-06",
   "output": "note",
   "typed": false,
-  "parts": 8,
-  "kept": 8,
+  "parts": 10,
+  "kept": 10,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -998,8 +998,8 @@
   "check": "BC-DO-06",
   "output": "note",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1274,8 +1274,8 @@
   "check": "BC-DO-05",
   "output": "note",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1319,8 +1319,8 @@
   "check": "BC-DO-05",
   "output": "note",
   "typed": false,
-  "parts": 9,
-  "kept": 9,
+  "parts": 10,
+  "kept": 10,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1414,8 +1414,8 @@
   "check": "BC-DO-05",
   "output": "note",
   "typed": false,
-  "parts": 6,
-  "kept": 6,
+  "parts": 7,
+  "kept": 7,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1451,7 +1451,7 @@
   ],
   "quantifiers_not_checked": [
    "Each inventory file replaces all the inventory before it, so only the last file's items keep their stock. Right now 7 collections (436 products) have no stock loaded.",
-   "Can your team send one inventory file with all your items in it?",
+   "Can your team send one inventory file with all your items in it? Reply \"Done\" once it's done, and we check the next load.",
    "Put every collection's items in one inventory file."
   ]
  },
@@ -1460,8 +1460,8 @@
   "check": "BC-DO-08",
   "output": "note",
   "typed": false,
-  "parts": 9,
-  "kept": 9,
+  "parts": 10,
+  "kept": 10,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2002,8 +2002,8 @@
   "check": "MS-B6",
   "output": "note",
   "typed": false,
-  "parts": 4,
-  "kept": 4,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2014,6 +2014,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 2, changed revisions 0, same-total repeats 0 (not counted)."
   ]
  },
  {
@@ -2225,6 +2228,25 @@
   "quantifiers_not_checked": [
    "[Needs action] The products file loaded on August 18 removed all 102 of your products from the iPad.",
    "None of the file's 1,020 items matches any of your products, so the file looks like it isn't yours."
+  ]
+ },
+ {
+  "case": "MS-S2a-wrong-org-products",
+  "check": "MS-S2a",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -2476,8 +2498,8 @@
   "check": "MS-S5a",
   "output": "note",
   "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "parts": 3,
+  "kept": 3,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2510,6 +2532,25 @@
   ],
   "quantifiers_not_checked": [
    "They hold Yes and No, and these filters only match Y. 1,828 values across the three."
+  ]
+ },
+ {
+  "case": "MS-S5b-dead-filter-chips",
+  "check": "MS-S5b",
+  "output": "note",
+  "typed": false,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
   ]
  },
  {
@@ -3013,8 +3054,8 @@
   "check": "HD-M4",
   "output": "note",
   "typed": false,
-  "parts": 8,
-  "kept": 8,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3049,7 +3090,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Want us to add all 6 to your Orders list? Reply \"Do it for me\", or \"I'll do it myself\" (steps below). If only some, tell us which."
+   "Want us to add all 6 to your Orders list? Reply \"Do it for me\" (name the ones you want, if only some), or \"I'll do it myself\" (steps below)."
   ]
  },
  {
@@ -3057,8 +3098,8 @@
   "check": "HD-M4",
   "output": "note",
   "typed": false,
-  "parts": 8,
-  "kept": 8,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4334,8 +4375,8 @@
   "check": "LOAD-null",
   "output": "card",
   "typed": false,
-  "parts": 9,
-  "kept": 9,
+  "parts": 13,
+  "kept": 13,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4348,8 +4389,9 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Every load, every file type: 5 Products files were refused whole from November 7, 2026 at 05:37 UTC to November 8, 2026 at 00:40 UTC: each one's only field was 'null', so nothing in it loaded; 2 Customers files were refused whole from November 7, 2026 at 20:32 UTC to November 8, 2026 at 04:32 UTC: the file cleaner reached the end of the file at once (an empty file), so nothing in it loaded.",
-   "Customers: it comes from the client's ERP partner by SFTP; SuperCat's own customer load is off (its full process is commented out of the schedule) (L5-M3, Verified). Ask them not to send the file when the export comes back empty. One thing to know: a customers file with only its header row isn't refused; it deletes every customer and loads none (customer_importer.rb:169-175)."
+   "5 products files held only the word \"null\" and 2 customers files were empty; each was turned away whole, so it changed nothing, and nothing in it loaded.",
+   "5 products files, November 7 to November 8, 2026: each held only the word \"null\"",
+   "One thing to know: if a customers export ever comes back with only its header row, that file isn't turned away: it deletes every customer and loads none."
   ]
  },
  {
@@ -4357,8 +4399,8 @@
   "check": "LOAD-null",
   "output": "note",
   "typed": false,
-  "parts": 166,
-  "kept": 166,
+  "parts": 172,
+  "kept": 172,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4372,6 +4414,8 @@
   ],
   "quantifiers_not_checked": [
    "5 Products files were refused whole from November 7, 2026 at 05:37 UTC to November 8, 2026 at 00:40 UTC: each one's only field was 'null', so nothing in it loaded.",
+   "  - Products: SuperCat's own Business Central job always writes a full header row, so it can't send a file whose only field is 'null' (server code); 2 of the 16 such files loaded at hours that job doesn't run (deploy schedule); support's reply on an earlier one said it was pushed to SFTP (HelpScout 15294); the partner is the only other sender the data map names (L5-M1).",
+   "The header-only line on the card: customer_importer.rb:169-175 (a header-only customers file deletes every customer and loads none, with no fatal).",
    "Nov 7 00:41 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
    "Nov 7 00:57 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
    "Nov 7 01:12 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
@@ -4571,8 +4615,8 @@
   "check": "CO-L6",
   "output": "note",
   "typed": false,
-  "parts": 10,
-  "kept": 10,
+  "parts": 12,
+  "kept": 12,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4585,7 +4629,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1."
+   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.",
+   "One \"This is expected\" confirms exactly: Sales Data (not_active_product); Inventory (product_not_found). Write one mark per file type with those kinds and nothing else; the customer codes are never part of it."
   ]
  },
  {
@@ -4593,8 +4638,8 @@
   "check": "CO-L4",
   "output": "card",
   "typed": false,
-  "parts": 10,
-  "kept": 10,
+  "parts": 7,
+  "kept": 7,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4605,9 +4650,6 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Why it looks expected: every line the log shows is for items that aren't active products in eCat, and the rest of the file loads."
   ]
  },
  {
@@ -4656,8 +4698,8 @@
   "check": "CO-MS-S1g",
   "output": "note",
   "typed": false,
-  "parts": 6,
-  "kept": 6,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4668,6 +4710,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "One \"This is expected\" confirms exactly: Inventory (product_not_found). Write one mark per file type with those kinds and nothing else; the customer codes are never part of it. A file with no count read can't be marked until one is read (the loader refuses a mark without a count)."
   ]
  },
  {
@@ -4697,8 +4742,8 @@
   "check": "CO-MS-S1a",
   "output": "note",
   "typed": false,
-  "parts": 6,
-  "kept": 6,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4709,6 +4754,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "One \"This is expected\" confirms exactly: Inventory (product_not_found). Write one mark per file type with those kinds and nothing else; the customer codes are never part of it. A file with no count read can't be marked until one is read (the loader refuses a mark without a count)."
   ]
  },
  {
@@ -4754,8 +4802,8 @@
   "check": "CO-L6-drop",
   "output": "note",
   "typed": false,
-  "parts": 11,
-  "kept": 11,
+  "parts": 12,
+  "kept": 12,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4814,8 +4862,8 @@
   "check": "CO-L6-new-code",
   "output": "note",
   "typed": false,
-  "parts": 12,
-  "kept": 12,
+  "parts": 13,
+  "kept": 13,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4913,8 +4961,8 @@
   "check": "CO-L6-first-yes",
   "output": "note",
   "typed": false,
-  "parts": 12,
-  "kept": 12,
+  "parts": 13,
+  "kept": 13,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4958,6 +5006,234 @@
   "check": "CO-L6-mixed",
   "output": "note",
   "typed": false,
+  "parts": 14,
+  "kept": 14,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.",
+   "One \"This is expected\" confirms exactly: Inventory (product_not_found). Write one mark per file type with those kinds and nothing else; the customer codes are never part of it."
+  ]
+ },
+ {
+  "case": "CO-L1-quiet",
+  "check": "CO-L1-quiet",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "CO-L2-support",
+  "check": "CO-L2-support",
+  "output": "card",
+  "typed": false,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "CO-L2-support",
+  "check": "CO-L2-support",
+  "output": "note",
+  "typed": false,
+  "parts": 10,
+  "kept": 10,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "CO-L6-seen-until",
+  "check": "CO-L6-seen-until",
+  "output": "card",
+  "typed": false,
+  "parts": 9,
+  "kept": 9,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "CO-L6-seen-until",
+  "check": "CO-L6-seen-until",
+  "output": "note",
+  "typed": false,
+  "parts": 15,
+  "kept": 15,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.",
+   "One \"This is expected\" confirms exactly: Sales Data (not_active_product); Inventory (product_not_found). Write one mark per file type with those kinds and nothing else; the customer codes are never part of it. A file with no count read can't be marked until one is read (the loader refuses a mark without a count)."
+  ]
+ },
+ {
+  "case": "RV1-L5-real",
+  "check": "RV1-L5-real",
+  "output": "card",
+  "typed": true,
+  "parts": 5,
+  "kept": 5,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
+  ]
+ },
+ {
+  "case": "RV1-L5-real",
+  "check": "RV1-L5-real",
+  "output": "note",
+  "typed": true,
+  "parts": 505,
+  "kept": 505,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "RV1-L6-real",
+  "check": "RV1-L6-real",
+  "output": "card",
+  "typed": true,
+  "parts": 5,
+  "kept": 5,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: Each unknown field name means the whole column was skipped in every row: Territory2. ('every' needs N of N row, above 0; cites no count of that subject)",
+   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
+  ]
+ },
+ {
+  "case": "RV1-L6-real",
+  "check": "RV1-L6-real",
+  "output": "note",
+  "typed": true,
+  "parts": 32,
+  "kept": 32,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: Oct 11 7:15 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load0.refused=1 (refused_lines, refused), load0.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 12 7:11 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load1.refused=1 (refused_lines, refused), load1.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 13 7:18 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load2.refused=1 (refused_lines, refused), load2.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 14 7:15 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load3.refused=1 (refused_lines, refused), load3.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 15 7:14 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load4.refused=1 (refused_lines, refused), load4.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 16 7:12 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load5.refused=1 (refused_lines, refused), load5.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 17 7:14 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load6.refused=1 (refused_lines, refused), load6.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 19 16:27 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load7.refused=1 (refused_lines, refused), load7.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 20 7:17 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load8.refused=1 (refused_lines, refused), load8.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 21 7:17 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load9.refused=1 (refused_lines, refused), load9.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 22 7:16 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load10.refused=1 (refused_lines, refused), load10.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 23 7:13 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load11.refused=1 (refused_lines, refused), load11.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 24 7:19 Customers: loaded; 2 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load12.refused=2 (refused_lines, refused), load12.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 25 7:11 Customers: loaded; 2 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load13.refused=2 (refused_lines, refused), load13.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 26 7:12 Customers: loaded; 2 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load14.refused=2 (refused_lines, refused), load14.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 27 7:14 Customers: loaded; 2 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load15.refused=2 (refused_lines, refused), load15.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 28 7:11 Customers: loaded; 2 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load16.refused=2 (refused_lines, refused), load16.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 29 7:14 Customers: loaded; 2 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load17.refused=2 (refused_lines, refused), load17.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 30 7:13 Customers: loaded; 2 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load18.refused=2 (refused_lines, refused), load18.warnings=1 (warning_lines, warned))",
+   "not covered: Oct 31 7:20 Customers: loaded; 2 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load19.refused=2 (refused_lines, refused), load19.warnings=1 (warning_lines, warned))",
+   "not covered: Nov 1 7:11 Customers: loaded; 2 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load20.refused=2 (refused_lines, refused), load20.warnings=1 (warning_lines, warned))",
+   "not covered: Nov 2 8:09 Customers: loaded; 2 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load21.refused=2 (refused_lines, refused), load21.warnings=1 (warning_lines, warned))",
+   "not covered: Nov 3 8:12 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load22.refused=1 (refused_lines, refused), load22.warnings=1 (warning_lines, warned))",
+   "not covered: Nov 4 8:15 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load23.refused=1 (refused_lines, refused), load23.warnings=1 (warning_lines, warned))",
+   "not covered: Nov 5 8:12 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load24.refused=1 (refused_lines, refused), load24.warnings=1 (warning_lines, warned))",
+   "not covered: Nov 6 8:14 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load25.refused=1 (refused_lines, refused), load25.warnings=1 (warning_lines, warned))",
+   "not covered: Nov 7 8:21 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load26.refused=1 (refused_lines, refused), load26.warnings=1 (warning_lines, warned))",
+   "not covered: Nov 8 8:10 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load27.refused=1 (refused_lines, refused), load27.warnings=1 (warning_lines, warned))",
+   "not covered: Nov 9 8:08 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load28.refused=1 (refused_lines, refused), load28.warnings=1 (warning_lines, warned))",
+   "not covered: Nov 10 8:16 Customers: loaded; 1 rows refused; 1 warnings on rows that were saved; \"Field name Territory2 is unknown\" in every load of this feed in the read; \"error=Validation failed: Buyer email is invalid: Customer # = C0001\" in every load of this feed in the read. ('every' needs N of N load, above 0; cites load29.refused=1 (refused_lines, refused), load29.warnings=1 (warning_lines, warned))"
+  ]
+ },
+ {
+  "case": "CO-L6-drop-held",
+  "check": "CO-L6-drop-held",
+  "output": "card",
+  "typed": false,
+  "parts": 7,
+  "kept": 7,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "CO-L6-drop-held",
+  "check": "CO-L6-drop-held",
+  "output": "note",
+  "typed": false,
   "parts": 12,
   "kept": 12,
   "dropped": [],
@@ -4973,6 +5249,134 @@
   ],
   "quantifiers_not_checked": [
    "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1."
+  ]
+ },
+ {
+  "case": "BC-DO-11-feed-split",
+  "check": "BC-DO-11-feed-split",
+  "output": "card",
+  "typed": true,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [],
+  "quantifiers_not_checked": [
+   "not covered: Everything else is fine: every other customer in each update loaded. ('every' needs N of N customer, above 0; cites no count of that subject)"
+  ]
+ },
+ {
+  "case": "BC-DO-11-feed-split",
+  "check": "BC-DO-11-feed-split",
+  "output": "note",
+  "typed": true,
+  "parts": 10,
+  "kept": 10,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "BC-DO-06-tests-ask",
+  "check": "BC-DO-06-tests",
+  "output": "card",
+  "typed": false,
+  "parts": 7,
+  "kept": 7,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "BC-DO-06-tests-ask",
+  "check": "BC-DO-06-tests",
+  "output": "note",
+  "typed": false,
+  "parts": 7,
+  "kept": 7,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "On each reply (LOCKED 43): \"These are tests\": write a test-order mark naming those customers only, with who, when and source (LOCKED 34, 43b)."
+  ]
+ },
+ {
+  "case": "BC-DO-06-tests-quiet",
+  "check": "BC-DO-06-tests-quiet",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "BC-DO-06-tests-other",
+  "check": "BC-DO-06-tests-other",
+  "output": "card",
+  "typed": false,
+  "parts": 6,
+  "kept": 6,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "BC-DO-06-tests-other",
+  "check": "BC-DO-06-tests-other",
+  "output": "note",
+  "typed": false,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "On each reply (LOCKED 43): \"These are tests\": write a test-order mark naming those customers only, with who, when and source (LOCKED 34, 43b)."
   ]
  }
 ]

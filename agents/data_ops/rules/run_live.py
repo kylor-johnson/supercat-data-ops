@@ -9,6 +9,12 @@ only. Nothing here is sent anywhere.
 
     python3 -I agents/data_ops/rules/run_live.py                  # from the repo root; the 2026-11-06 run
     python3 -I agents/data_ops/rules/run_live.py --raw DIR --out DIR --org 302=L3     # a frozen copy (the test)
+    python3 -I agents/data_ops/rules/run_live.py --saved-only --out DIR              # the six, saved reads only
+
+--saved-only (follow-ups item 8, for a reviewer): runs the six rerun clients (L1 to L4 on the 2026-11-06 reads; L5 and
+L6 on their 2026-11-10 import-log reads) from saved files alone. It opens no database connection: it refuses to start
+with a database driver or MCP client loaded, blocks every network socket while it runs, and checks again at the end.
+Its output is byte for byte what the plain runner writes from the same saved reads.
 
 The nine checks (plan/SKILLS.md section 3): Skill 1 refused lines (RV1) and file refused whole (DO-06); Skill 2
 customers refused (BC-DO-11) and inventory files taking turns (BC-DO-08); Skill 3 feed stopped (BC-DO-09); Skill 4
@@ -19,6 +25,7 @@ A check whose read is missing is NOT CHECKED with the reason; a check that doesn
 from __future__ import annotations
 
 import argparse
+import contextlib
 import json
 import os
 import re
@@ -56,6 +63,12 @@ RUNS = PRIVATE.parent / "runs"
 RELEASE = json.loads((HERE.parent / "evals" / "golden_set.json").read_text(encoding="utf-8"))["release_id"]  # the set it ran against
 # Org id -> live code. The key to names is private (fixture_orgs.md). 227 kept its Oct 27 code (L1); 287 is L2.
 CODES = {302: "L3", 287: "L2", 273: "L4", 227: "L1"}
+# L5 and L6 (LOCKED 32) have one saved read each, the step 4 import-log read of 2026-11-10 (private, every_load_2026-11-10;
+# its file name and row shape differ). Org id -> (code, as_of, saved file name per read).
+SAVED_TOO = {124: ("L5", "2026-11-10", {"ledger_text": "18_ledger_text_L5.json"}),
+             76: ("L6", "2026-11-10", {"ledger_text": "19_ledger_text_L6.json"})}
+RAW_STEP4 = PRIVATE / "every_load_2026-11-10" / "results"
+DB_MODULES = ("psycopg", "psycopg2", "pg8000", "asyncpg", "sqlalchemy", "mcp")
 USE_CONTEXT = True  # --no-context: the run as it was before the client context record (the private before/after page)
 
 # Each check's window, as its module declares it, ending on the run day (plan/tasks/LIVE_RUN.md section 1).
@@ -107,17 +120,19 @@ def read_summary(name: str, d: dict) -> dict:
 
 
 class Reads:
-    def __init__(self, raw: Path, org: int):
-        self.raw, self.org = raw, org
+    def __init__(self, raw: Path, org: int, files: dict | None = None):
+        self.raw, self.org, self.files = raw, org, files or {}
         self.used: dict[str, dict] = {}
 
     def get(self, name: str, *, required: bool = True):
-        p = self.raw / f"{name}_{self.org}.json"
+        p = self.raw / (self.files.get(name) or f"{name}_{self.org}.json")
         if not p.exists():
             if required:
                 raise Skip("NOT CHECKED", f"the {name.replace('_', ' ')} read was not run for this client")
             return None
         d = json.loads(p.read_text(encoding="utf-8"))
+        if isinstance(d, list):  # the step 4 reads were saved as a bare list of rows
+            d = {"sql": "", "rows": d}
         self.used[name] = read_summary(name, d)
         return d
 
@@ -410,8 +425,8 @@ def run_check(key: str, r: Reads) -> dict:
             "evaluated": res.evaluated, "in_scope": res.in_scope, "gaps": gaps, "record": rec}
 
 
-def run_client(raw: Path, org: int, code: str) -> dict:
-    r = Reads(raw, org)
+def run_client(raw: Path, org: int, code: str, files: dict | None = None) -> dict:
+    r = Reads(raw, org, files)
     r.code = code
     checks = [run_check(k, r) for _skill, keys in SKILLS for k in keys]
     ran = [c for c in checks if c["outcome"] not in ("not applicable", "NOT CHECKED", NOT_CHECKED)]
@@ -420,27 +435,70 @@ def run_client(raw: Path, org: int, code: str) -> dict:
             "skills": [{"skill": s, "checks": [c for c in checks if c["key"] in keys]} for s, keys in SKILLS]}
 
 
+class SavedOnly:
+    """No database connection while it holds (follow-ups item 8): no driver or MCP module may be loaded, and every
+    socket is refused. A read of a saved file needs neither."""
+
+    def __enter__(self):
+        import socket
+        self._loaded()
+        self.socket = socket
+        self._orig = (socket.socket, socket.create_connection)
+
+        def refuse(*_a, **_k):
+            raise ConnectionRefusedError("run_live --saved-only: no network or database connection")
+        socket.socket, socket.create_connection = refuse, refuse
+        return self
+
+    def __exit__(self, *exc):
+        self.socket.socket, self.socket.create_connection = self._orig
+        self._loaded()
+        return False
+
+    @staticmethod
+    def _loaded():
+        bad = sorted(m for m in sys.modules if m.split(".")[0] in DB_MODULES)
+        if bad:
+            raise RuntimeError(f"run_live --saved-only: a database driver or MCP client is loaded: {bad}")
+
+
+def write_run(rec: dict, out: Path) -> None:
+    (out / f"{rec['run_id']}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n",
+                                               encoding="utf-8")
+
+
 def main(argv: list[str]) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--raw", type=Path, default=RAW)
     parser.add_argument("--out", type=Path, default=RUNS)
-    parser.add_argument("--org", action="append", default=[], help="id=code (default: the four clients of the run)")
+    parser.add_argument("--org", action="append", default=[], help="id=code (default: the six rerun clients)")
     parser.add_argument("--no-context", action="store_true", help="run without the client context record (before)")
+    parser.add_argument("--saved-only", action="store_true",
+                        help="the six rerun clients from saved reads, with no database connection possible")
+    parser.add_argument("--raw-step4", type=Path, default=RAW_STEP4, help="where L5's and L6's saved reads are")
     a = parser.parse_args(argv)
-    global USE_CONTEXT
+    global USE_CONTEXT, AS_OF
     USE_CONTEXT = not a.no_context
-    codes = {int(k): v for k, v in (x.split("=", 1) for x in a.org)} or CODES
     a.out.mkdir(parents=True, exist_ok=True)
-    for org, code in codes.items():
-        rec = run_client(a.raw, org, code)
-        (a.out / f"{rec['run_id']}.json").write_text(json.dumps(rec, indent=1, ensure_ascii=False, default=str) + "\n",
-                                                    encoding="utf-8")
-        print(f"{code}: {rec['checks_run']}")
-        for s in rec["skills"]:
-            for c in s["checks"]:
-                print(f"  [{c['outcome']}] {c['key']} -> {c['audience']}")
+    if a.org:  # named clients from one raw folder (the frozen copy in the test)
+        jobs = [(a.raw, int(k), v, "2026-11-06", None) for k, v in (x.split("=", 1) for x in a.org)]
+    else:  # the six rerun clients (follow-ups item 8): L1 to L4 on the Nov 6 reads, L5 and L6 on their Nov 10 read
+        jobs = [(a.raw, org, code, "2026-11-06", None) for org, code in CODES.items()]
+        jobs += [(a.raw_step4, org, code, as_of, files) for org, (code, as_of, files) in SAVED_TOO.items()]
+    guard = SavedOnly() if a.saved_only else contextlib.nullcontext()
+    try:
+        with guard:
+            for raw, org, code, as_of, files in jobs:
+                AS_OF = as_of
+                rec = run_client(raw, org, code, files)
+                write_run(rec, a.out)
+                print(f"{code}: {rec['checks_run']}")
+                for s in rec["skills"]:
+                    for c in s["checks"]:
+                        print(f"  [{c['outcome']}] {c['key']} -> {c['audience']}")
+    finally:
+        AS_OF = "2026-11-06"
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main(sys.argv[1:]))

@@ -2,6 +2,7 @@
 check: BC-DO-15
 title: Rows a load turns away for items outside the catalog are asked about once, then watched by what loaded
 rules:
+- CO1 v0.2 (follow-ups, LOCKED 42a and 43): for a client whose context record says so (L1, L2, L4), inventory lines outside the catalog are counted and quiet, a line for a product the latest products load refused keeps a finding, and a SuperCat-made file's lines go to support On SuperCat's side; a pattern no longer in the latest load is named "seen until <day>"; the reply names every file it confirms; no 10% promise without a count; a finding's note names the question it holds; one reply from the fixed set
 - CO1 v0.1 (rules/confirm_once.py): sorts each load's turned-away and warned lines by the importer's own message (IMPORT_BEHAVIOR.md, Sorting a turned-away row; server code at 9a42cee9c); with no mark, one confirm-once question; with a mark (context record, intent, expected_patterns), a run-record line, speaking up when what loaded falls 10% or more below the count at confirmation or a new reason or customer code appears (plan/LOCKED.md item 39; Kylor, step 5 Stop 1)
 audience: client (the question and a change in the client's own file, as card designs only Kylor reads); support (a SuperCat-run file); run record (a marked pattern that holds)
 typed: false
@@ -42,6 +43,20 @@ owns_cases:
 - CO-L1-ours-to-client
 - CO-clean
 - CO-clean-asked
+- CO-L1-quiet
+- CO-L1-asked
+- CO-L1-seen-missing
+- CO-L2-support
+- CO-L2-asked
+- CO-L2-should-quiet
+- CO-L4-asked
+- CO-L6-seen-until
+- CO-L6-seen-products-missing
+- CO-L6-seen-stories-missing
+- CO-L6-one-file-reply
+- CO-MS-S1g-promise
+- CO-L6-drop-held
+- CO-L6-drop-held-hidden
 server_commit: 9a42cee9c (IMPORT_BEHAVIOR.md, Sorting a turned-away row)
 needs:
 - need: load_ledger

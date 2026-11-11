@@ -1,0 +1,2530 @@
+{
+ "header": {
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "main track step 5 (plan/tasks/READABLE_FOLLOWUPS.md); built by evals/extract/followups_freeze.py",
+  "case": "CO-L2",
+  "constructed": false,
+  "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified lines (codes swapped for stand-ins).",
+  "org": "L2",
+  "as_of": "2026-11-06",
+  "window_days": 30,
+  "source": "live read 2026-11-06 (ledger_text, L2), the import events of 2026-11-05 and 2026-11-06"
+ },
+ "context_code": "L2",
+ "ledger": [
+  {
+   "event_id": "L2-2062685",
+   "loaded_at": "2026-11-05 04:04:22",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 339,
+   "warnings": 6800,
+   "block_chars": 987541,
+   "block_text": "Products\n  - - - :error\n      - 'Line 3475 baseitemcode=P0001: Invalid collectioncodes code: ''CL-14705'''\n    - - :error\n      - 'Line 3476 baseitemcode=P0002: Invalid collectioncodes code: ''CL-14705'''\n    - - :error\n      - 'Line 3631 baseitemcode=P0003: Invalid collectioncodes code: ''CL-14704'''\n    - - :error\n      - 'Line 3632 baseitemcode=P0004: Invalid collectioncodes code: ''CL-14704'''\n    - - :error\n      - 'Line 3644 baseitemcode=P0005: Invalid collectioncodes code: ''CL-14690'''\n    - - :error\n      - 'Line 3657 baseitemcode=P0006: Invalid collectioncodes code: ''CL-14677'''\n    - - :error\n      - 'Line 3660 baseitemcode=P0007: Invalid collectioncodes code: ''CL-14701'''\n    - - :error\n      - 'Line 3661 baseitemcode=P0008: Invalid collectioncodes code: ''CL-14697'''\n    - - :error\n      - 'Line 3688 baseitemcode=P0009: Invalid collectioncodes code: ''CL-14737'''\n    - - :error\n      - 'Line 3689 baseitemcode=P0010: Invalid collectioncodes code: ''CL-14729'''\n    - - :error\n      - 'Line 3690 baseitemcode=P0011: Invalid collectioncodes code: ''CL-14729'''\n    - - :error\n      - 'Line 3692 baseitemcode=P0012: Invalid collectioncodes code: ''CL-14737'''\n    - - :error\n      - 'Line 3693 baseitemcode=P0013: Invalid collectioncodes code: ''CL-14741'''\n    - - :error\n      - 'Line 3694 baseitemcode=P0014: Invalid collectioncodes code: ''CL-14741'''\n    - - :error\n      - 'Line 3695 baseitemcode=P0015: Invalid collectioncodes code: ''CL-14742'''\n    - - :error\n      - 'Line 3696 baseitemcode=P0016: Invalid collectioncodes code: ''CL-14742'''\n    - - :error\n      - 'Line 3697 baseitemcode=P0017: Invalid collectioncodes code: ''CL-14744'''\n    - - :error\n      - 'Line 3698 baseitemcode=P0018: Invalid collectioncodes code: ''CL-14744'''\n    - - :error\n      - 'Line 3714 baseitemcode=P0019: Invalid collectioncodes code: ''CL-14745'''\n    - - :error\n      - 'Line 3715 baseitemcode=P0020: Invalid collectioncodes code: ''CL-14745'''\n    - - :error\n      - 'Line 3716 baseitemcode=P0021: Invalid collectioncodes code: ''CL-14745'''\n    - - :error\n      - 'Line 3717 baseitemcode=P0022: Invalid collectioncodes code: ''CL-14745'''\n    - - :error\n      - 'Line 3718 baseitemcode=P0023: Invalid collectioncodes code: ''CL-14746'''\n    - - :error\n      - 'Line 3719 baseitemcode=P0024: Invalid collectioncodes code: ''CL-14746'''\n    - - :error\n      - 'Line 3720 baseitemcode=P0025: Invalid collectioncodes code: ''CL-14746'''\n    - - :error\n      - 'Line 3721 baseitemcode=P0026: Invalid collectioncodes code: ''CL-14746'''\n    - - :error\n      - 'Line 3722 baseitemcode=P0027: Invalid collectioncodes code: ''CL-14726'''\n    - - :error\n      - 'Line 3725 baseitemcode=P0028: Invalid collectioncodes code: ''CL-14726'''\n    - - :error\n      - 'Line 3726 baseitemcode=P0029: Invalid collectioncodes code: ''CL-14719'''\n    - - :error\n      - 'Line 3727 baseitemcode=P0030: Invalid collectioncodes code: ''CL-14689'''\n    - - :error\n      - 'Line 3728 baseitemcode=P0031: Invalid collectioncodes code: ''CL-14737'''\n    - - :error\n      - 'Line 3729 baseitemcode=P0032: Invalid collectioncodes code: ''CL-14737'''\n    - - :error\n      - 'Line 3730 baseitemcode=P0033: Invalid collectioncodes code: ''CL-14737'''\n    - - :error\n      - 'Line 3731 baseitemcode=P0034: Invalid collectioncodes code: ''CL-14737'''\n    - - :error\n      - 'Line 3738 baseitemcode=P0035: Invalid collectioncodes code: ''CL-14650'''\n    - - :error\n      - 'Line 3746 baseitemcode=P0036: Invalid collectioncodes code: ''CL-14674'''\n    - - :error\n      - 'Line 3747 baseitemcode=P0037: Invalid collectioncodes code: ''CL-14674'''\n    - - :error\n      - 'Line 3770 baseitemcode=P0038: Invalid collectioncodes code: ''CL-14680'''\n    - - :error\n      - 'Line 3771 baseitemcode=P0039: Invalid collectioncodes code: ''CL-14680'''\n    - - :error\n      - 'Line 3772 baseitemcode=P0040: Invalid collectioncodes code: ''CL-14680'''\n    - - :error\n      - 'Line 3784 baseitemcode=P0041: Invalid collectioncodes code: ''CL-14724'''\n    - - :error\n      - 'Line 3785 baseitemcode=P0042: Invalid collectioncodes code: ''CL-14672'''\n    - - :error\n      - 'Line 3794 baseitemcode=P0043: Invalid collectioncodes code: ''CL-14734'''\n    - - :error\n      - 'Line 3795 baseitemcode=P0044: Invalid collectioncodes code: ''CL-14734'''\n    - - :error\n      - 'Line 3833 baseitemcode=P0045: Invalid collectioncodes code: ''CL-14747'''\n    - - :error\n      - 'Line 3834 baseitemcode=P0046: Invalid collectioncodes code: ''CL-14747'''\n    - - :error\n      - 'Line 3835 baseitemcode=P0047: Invalid collectioncodes code: ''CL-14747'''\n    - - :error\n      - 'Line 3836 baseitemcode=P0048: Invalid collectioncodes code: ''CL-14660'''\n    - - :error\n      - 'Line 3837 baseitemcode=P0049: Invalid collectioncodes code: ''CL-14660'''\n    - - :error\n      - 'Line 3838 baseitemcode=P0050: Invalid collectioncodes code: ''CL-14660'''\n    - - :error\n      - 'Line 3846 baseitemcode=P0051: Invalid collectioncodes code: ''CL-14653'''\n    - - :error\n      - 'Line 4128 baseitemcode=P0052: Invalid collectioncodes code: ''CL-14645'''\n    - - :error\n      - 'Line 4129 baseitemcode=P0053: Invalid collectioncodes code: ''CL-14645'''\n    - - :error\n      - 'Line 4130 baseitemcode=P0054: Invalid collectioncodes code: ''CL-14645'''\n    - - :error\n      - 'Line 4131 baseitemcode=P0055: Invalid collectioncodes code: ''CL-14645'''\n    - - :error\n      - 'Line 4132 baseitemcode=P0056: Invalid collectioncodes code: ''CL-14645'''\n    - - :error\n      - 'Line 4133 baseitemcode=P0057: Invalid collectioncodes code: ''CL-14645'''\n    - - :error\n      - 'Line 4134 baseitemcode=P0058: Invalid collectioncodes code: ''CL-14645'''\n    - - :error\n      - 'Line 4135 baseitemcode=P0059: Invalid collectioncodes code: ''CL-14645'''\n    - - :error\n      - 'Line 4136 baseitemcode=P0060: Invalid collectioncodes code: ''CL-14645'''\n    - - :error\n      - 'Line 4137 baseitemcode=P0061: Invalid collectioncodes code: ''CL-14645'''\n    - - :error\n      - 'Line 4138 baseitemcode=P0062: Invalid collectioncodes code: ''CL-14645'''\n    - - :error\n      - 'Line 4164 baseitemcode=P0063: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4165 baseitemcode=P0064: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4166 baseitemcode=P0065: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4167 baseitemcode=P0066: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4168 baseitemcode=P0067: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4169 baseitemcode=P0068: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4170 baseitemcode=P0069: Invalid collectioncodes code: ''CL-14664'''\n    - - :error\n      - 'Line 4171 baseitemcode=P0070: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4172 baseitemcode=P0071: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4173 baseitemcode=P0072: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4174 baseitemcode=P0073: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4175 baseitemcode=P0074: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4176 baseitemcode=P0075: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4177 baseitemcode=P0076: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4178 baseitemcode=P0077: Invalid collectioncodes code: ''CL-14658'''\n    - - :error\n      - 'Line 4193 baseitemcode=P0078: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4194 baseitemcode=P0079: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4195 baseitemcode=P0080: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4196 baseitemcode=P0081: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4197 baseitemcode=P0082: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4198 baseitemcode=P0083: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4199 baseitemcode=P0084: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4200 baseitemcode=P0085: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4201 baseitemcode=P0086: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4202 baseitemcode=P0087: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4203 baseitemcode=P0088: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4204 baseitemcode=P0089: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4205 baseitemcode=P0090: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4206 baseitemcode=P0091: Invalid collectioncodes code: ''CL-14723'''\n    - - :error\n      - 'Line 4288 baseitemcode=P0092: Invalid collectioncodes code: ''CL-14652'''\n    - - :error\n      - 'Line 4289 baseitemcode=P0093: Invalid collectioncodes code: ''CL-14652'''\n    - - :error\n      - 'Line 4290 baseitemcode=P0094: Invalid collectioncodes code: ''CL-14652'''\n    - - :error\n      - 'Line 4291 baseitemcode=P0095: Invalid collectioncodes code: ''CL-14652'''\n    - - :error\n      - 'Line 4292 baseitemcode=P0096: Invalid collectioncodes code: ''CL-14652'''\n    - - :error\n      - 'Line 4293 baseitemcode=P0097: Invalid collectioncodes code: ''CL-14652'''\n    - - :error\n      - 'Line 4294 baseitemcode=P0098: Invalid collectioncodes code: ''CL-14652'''\n    - - :error\n      - 'Line 4295 baseitemcode=P0099: Invalid collectioncodes code: ''CL-14652'''\n    - - :error\n      - 'Line 4296 baseitemcode=P0100: Invalid collectioncodes code: ''CL-14652'''\n    - - :error\n      - 'Line 4297 baseitemcode=P0101: Invalid collectioncodes code: ''CL-14652'''\n    - - :error\n      - 'Line 4298 baseitemcode=P0102: Invalid collectioncodes code: ''CL-14652'''\n    - - :error\n      - 'Line 4299 baseitemcode=P0103: Invalid collectioncodes code: ''CL-14656'''\n    - - :error\n      - 'Line 4300 baseitemcode=P0104: Invalid collectioncodes code: ''CL-14656'''\n    - - :error\n      - 'Line 4301 baseitemcode=P0105: Invalid collectioncodes code: ''CL-14656'''\n    - - :error\n      - 'Line 4302 baseitemcode=P0106: Invalid collectioncodes code: ''CL-14656'''\n    - - :error\n      - 'Line 4303 baseitemcode=P0107: Invalid collectioncodes code: ''CL-14656'''\n    - - :error\n      - 'Line 4304 baseitemcode=P0108: Invalid collectioncodes code: ''CL-14656'''\n    - - :error\n      - 'Line 4305 baseitemcode=P0109: Invalid collectioncodes code: ''CL-14656'''\n    - - :error\n      - 'Line 4306 baseitemcode=P0110: Invalid collectioncodes code: ''CL-14656'''\n    - - :error\n      - 'Line 4307 baseitemcode=P0111: Invalid collectioncodes code: ''CL-14656'''\n    - - :error\n      - 'Line 4308 baseitemcode=P0112: Invalid collectioncodes code: ''CL-14656'''\n    - - :error\n      - 'Line 4309 baseitemcode=P0113: Invalid collectioncodes code: ''CL-14656'''\n    - - :error\n      - 'Line 4310 baseitemcode=P0114: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4311 baseitemcode=P0115: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4312 baseitemcode=P0116: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4313 baseitemcode=P0117: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4314 baseitemcode=P0118: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4315 baseitemcode=P0119: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4316 baseitemcode=P0120: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4317 baseitemcode=P0121: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4318 baseitemcode=P0122: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4319 baseitemcode=P0123: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4320 baseitemcode=P0124: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4321 baseitemcode=P0125: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4322 baseitemcode=P0126: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4323 baseitemcode=P0127: Invalid collectioncodes code: ''CL-14629'''\n    - - :error\n      - 'Line 4354 baseitemcode=P0128: Invalid collectioncodes code: ''CL-14682'''\n    - - :error\n      - 'Line 4355 baseitemcode=P0129: Invalid collectioncodes code: ''CL-14682'''\n    - - :error\n      - 'Line 4356 baseitemcode=P0130: Invalid collectioncodes code: ''CL-14682'''\n    - - :error\n      - 'Line 4357 baseitemcode=P0131: Invalid collectioncodes code: ''CL-14682'''\n    - - :error\n      - 'Line 4358 baseitemcode=P0132: Invalid collectioncodes code: ''CL-14682'''\n    - - :error\n      - 'Line 4359 baseitemcode=P0133: Invalid collectioncodes code: ''CL-14682'''\n    - - :error\n      - 'Line 4390 baseitemcode=P0134: Invalid collectioncodes code: ''CL-14621'''\n    - - :error\n      - 'Line 4391 baseitemcode=P0135: Invalid collectioncodes code: ''CL-14621'''\n    - - :error\n      - 'Line 4404 baseitemcode=P0136: Invalid collectioncodes code: ''CL-14623'''\n    - - :error\n      - 'Line 4405 baseitemcode=P0137: Invalid collectioncodes code: ''CL-14623'''\n    - - :error\n      - 'Line 4406 baseitemcode=P0138: Invalid collectioncodes code: ''CL-14623'''\n    - - :error\n      - 'Line 4446 baseitemcode=P0139: Invalid collectioncodes code: ''CL-14716'''\n    - - :error\n      - 'Line 4447 baseitemcode=P0140: Invalid collectioncodes code: ''CL-14716'''\n    - - :error\n      - 'Line 4448 baseitemcode=P0141: Invalid collectioncodes code: ''CL-14716'''\n    - - :error\n      - 'Line 4480 baseitemcode=P0142: Invalid collectioncodes code: ''CL-14663'''\n    - - :error\n      - 'Line 4494 baseitemcode=P0143: Invalid collectioncodes code: ''CL-14651'''\n    - - :error\n      - 'Line 4495 baseitemcode=P0144: Invalid collectioncodes code: ''CL-14651'''\n    - - :error\n      - 'Line 4496 baseitemcode=P0145: Invalid collectioncodes code: ''CL-14654'''\n    - - :error\n      - 'Line 4497 baseitemcode=P0146: Invalid collectioncodes code: ''CL-14654'''\n    - - :error\n      - 'Line 4517 baseitemcode=P0147: Invalid collectioncodes code: ''CL-14661'''\n    - - :error\n      - 'Line 4523 baseitemcode=P0148: Invalid collectioncodes code: ''CL-14661'''\n    - - :error\n      - 'Line 4613 baseitemcode=P0149: Invalid collectioncodes code: ''CL-14720'''\n    - - :error\n      - 'Line 4614 baseitemcode=P0150: Invalid collectioncodes code: ''CL-14720'''\n    - - :error\n      - 'Line 4615 baseitemcode=P0151: Invalid collectioncodes code: ''CL-14720'''\n    - - :error\n      - 'Line 4616 baseitemcode=P0152: Invalid collectioncodes code: ''CL-14720'''\n    - - :error\n      - 'Line 4617 baseitemcode=P0153: Invalid collectioncodes code: ''CL-14720'''\n    - - :error\n      - 'Line 4618 baseitemcode=P0154: Invalid collectioncodes code: ''CL-14634'''\n    - - :error\n      - 'Line 4619 baseitemcode=P0155: Invalid collectioncodes code: ''CL-14634'''\n    - - :error\n      - 'Line 4620 baseitemcode=P0156: Invalid collectioncodes code: ''CL-14634'''\n    - - :error\n      - 'Line 4621 baseitemcode=P0157: Invalid collectioncodes code: ''CL-14634'''\n    - - :error\n      - 'Line 4622 baseitemcode=P0158: Invalid collectioncodes code: ''CL-14634'''\n    - - :error\n      - 'Line 4623 baseitemcode=P0159: Invalid collectioncodes code: ''CL-14634'''\n    - - :error\n      - 'Line 4624 baseitemcode=P0160: Invalid collectioncodes code: ''CL-14634'''\n    - - :error\n      - 'Line 4625 baseitemcode=P0161: Invalid collectioncodes code: ''CL-14634'''\n    - - :error\n      - 'Line 4626 baseitemcode=P0162: Invalid collectioncodes code: ''CL-14634'''\n    - - :error\n      - 'Line 4627 baseitemcode=P0163: Invalid collectioncodes code: ''CL-14634'''\n    - - :error\n      - 'Line 4634 baseitemcode=P0164: Invalid collectioncodes code: ''CL-14691'''\n    - - :error\n      - 'Line 4635 baseitemcode=P0165: Invalid collectioncodes code: ''CL-14691'''\n    - - :error\n      - 'Line 4636 baseitemcode=P0166: Invalid collectioncodes code: ''CL-14691'''\n    - - :error\n      - 'Line 4637 baseitemcode=P0167: Invalid collectioncodes code: ''CL-14691'''\n    - - :error\n      - 'Line 4638 baseitemcode=P0168: Invalid collectioncodes code: ''CL-14691'''\n    - - :error\n      - 'Line 4644 baseitemcode=P0169: Invalid collectioncodes code: ''CL-14688'''\n    - - :error\n      - 'Line 4645 baseitemcode=P0170: Invalid collectioncodes code: ''CL-14688'''\n    - - :error\n      - 'Line 4646 baseitemcode=P0171: Invalid collectioncodes code: ''CL-14688'''\n    - - :error\n      - 'Line 4647 baseitemcode=P0172: Invalid collectioncodes code: ''CL-14688'''\n    - - :error\n      - 'Line 4648 baseitemcode=P0173: Invalid collectioncodes code: ''CL-14688'''\n    - - :error\n      - 'Line 4731 baseitemcode=P0174: Invalid collectioncodes code: ''CL-14693'''\n    - - :error\n      - 'Line 4732 baseitemcode=P0175: Invalid collectioncodes code: ''CL-14693'''\n    - - :error\n      - 'Line 4733 baseitemcode=P0176: Invalid collectioncodes code: ''CL-14693'''\n    - - :error\n      - 'Line 4734 baseitemcode=P0177: Invalid collectioncodes code: ''CL-14693'''\n    - - :error\n      - 'Line 4735 baseitemcode=P0178: Invalid collectioncodes code: ''CL-14693'''\n    - - :error\n      - 'Line 4763 baseitemcode=P0179: Invalid collectioncodes code: ''CL-14642'''\n    - - :error\n      - 'Line 4764 baseitemcode=P0180: Invalid collectioncodes code: ''CL-14642'''\n    - - :error\n      - 'Line 4765 baseitemcode=P0181: Invalid collectioncodes code: ''CL-14642'''\n    - - :error\n      - 'Line 4766 baseitemcode=P0182: Invalid collectioncodes code: ''CL-14514'''\n    - - :error\n      - 'Line 4767 baseitemcode=P0183: Invalid collectioncodes code: ''CL-14514'''\n    - - :error\n      - 'Line 4768 baseitemcode=P0184: Invalid collectioncodes code: ''CL-14514'''\n    - - :error\n      - 'Line 4769 baseitemcode=P0185: Invalid collectioncodes code: ''CL-14514'''\n    - - :error\n      - 'Line 4770 baseitemcode=P0186: Invalid collectioncodes code: ''CL-14514'''\n    - - :error\n      - 'Line 4804 baseitemcode=P0187: Invalid collectioncodes code: ''CL-14641'''\n    - - :error\n      - 'Line 4805 baseitemcode=P0188: Invalid collectioncodes code: ''CL-14641'''\n    - - :error\n      - 'Line 4806 baseitemcode=P0189: Invalid collectioncodes code: ''CL-14626'''\n    - - :error\n      - 'Line 4807 baseitemcode=P0190: Invalid collectioncodes code: ''CL-14626'''\n    - - :error\n      - 'Line 4808 baseitemcode=P0191: Invalid collectioncodes code: ''CL-14626'''\n    - - :error\n      - 'Line 4809 baseitemcode=P0192: Invalid collectioncodes code: ''CL-14626'''\n    - - :error\n      - 'Line 4810 baseitemcode=P0193: Invalid collectioncodes code: ''CL-14626'''\n    - - :error\n      - 'Line 4811 baseitemcode=P0194: Invalid collectioncodes code: ''CL-14626'''\n    - - :error\n      - 'Line 4812 baseitemcode=P0195: Invalid collectioncodes code: ''CL-14667'''\n    - - :error\n      - 'Line 4813 baseitemcode=P0196: Invalid collectioncodes code: ''CL-14667'''\n    - - :error\n      - 'Line 4814 baseitemcode=P0197: Invalid collectioncodes code: ''CL-14667'''\n    - - :error\n      - 'Line 4815 baseitemcode=P0198: Invalid collectioncodes code: ''CL-14667'''\n    - - :error\n      - 'Line 4816 baseitemcode=P0199: Invalid collectioncodes code: ''CL-14667'''\n    - - :error\n      - 'Line 4831 baseitemcode=P0200: Invalid collectioncodes code: ''CL-14631'''\n    - - :error\n      - 'Line 4832 baseitemcode=P0201: Invalid collectioncodes code: ''CL-14631'''\n    - - :error\n      - 'Line 4833 baseitemcode=P0202: Invalid collectioncodes code: ''CL-14631'''\n    - - :error\n      - 'Line 4834 baseitemcode=P0203: Invalid collectioncodes code: ''CL-14631'''\n    - - :error\n      - 'Line 4835 baseitemcode=P0204: Invalid collectioncodes code: ''CL-14631'''\n    - - :error\n      - 'Line 4836 baseitemcode=P0205: Invalid collectioncodes code: ''CL-14631'''\n    - - :error\n      - 'Line 4837 baseitemcode=P0206: Invalid collectioncodes code: ''CL-14631'''\n    - - :error\n      - 'Line 4838 baseitemcode=P0207: Invalid collectioncodes code: ''CL-14631'''\n    - - :error\n      - 'Line 4839 baseitemcode=P0208: Invalid collectioncodes code: ''CL-14631'''\n    - - :error\n      - 'Line 4840 baseitemcode=P0209: Invalid collectioncodes code: ''CL-14631'''\n    - - :error\n      - 'Line 4878 baseitemcode=P0210: Invalid collectioncodes code: ''CL-14671'''\n    - - :error\n      - 'Line 4879 baseitemcode=P0211: Invalid collectioncodes code: ''CL-14676'''\n    - - :error\n      - 'Line 4880 baseitemcode=P0212: Invalid collectioncodes code: ''CL-14676'''\n    - - :error\n      - 'Line 4993 baseitemcode=P0213: Invalid collectioncodes code: ''CL-14630'''\n    - - :error\n      - 'Line 4994 baseitemcode=P0214: Invalid collectioncodes code: ''CL-14630'''\n    - - :error\n      - 'Line 4995 baseitemcode=P0215: Invalid collectioncodes code: ''CL-14630'''\n    - - :error\n      - 'Line 5026 baseitemcode=P0216: Invalid collectioncodes code: ''CL-14692'''\n    - - :error\n      - 'Line 5027 baseitemcode=P0217: Invalid collectioncodes code: ''CL-14692'''\n    - - :error\n      - 'Line 5028 baseitemcode=P0218: Invalid collectioncodes code: ''CL-14706'''\n    - - :error\n      - 'Line 5029 baseitemcode=P0219: Invalid collectioncodes code: ''CL-14706'''\n    - - :error\n      - 'Line 5042 baseitemcode=P0220: Invalid collectioncodes code: ''CL-14684'''\n    - - :error\n      - 'Line 5043 baseitemcode=P0221: Invalid collectioncodes code: ''CL-14684'''\n    - - :error\n      - 'Line 5046 baseitemcode=P0222: Invalid collectioncodes code: ''CL-14740'''\n    - - :error\n      - 'Line 5047 baseitemcode=P0223: Invalid collectioncodes code: ''CL-14740'''\n    - - :error\n      - 'Line 5048 baseitemcode=P0224: Invalid collectioncodes code: ''CL-14648'''\n    - - :error\n      - 'Line 5049 baseitemcode=P0225: Invalid collectioncodes code: ''CL-14648'''\n    - - :error\n      - 'Line 5051 baseitemcode=P0226: Invalid collectioncodes code: ''CL-14627'''\n    - - :error\n      - 'Line 5052 baseitemcode=P0227: Invalid collectioncodes code: ''CL-14627'''\n    - - :error\n      - 'Line 5053 baseitemcode=P0228: Invalid collectioncodes code: ''CL-14627'''\n    - - :error\n      - 'Line 5165 baseitemcode=P0229: Invalid collectioncodes code: ''CL-14714'''\n    - - :error\n      - 'Line 5181 baseitemcode=P0230: Invalid collectioncodes code: ''CL-14718'''\n    - - :error\n      - 'Line 5182 baseitemcode=P0231: Invalid collectioncodes code: ''CL-14718'''\n    - - :error\n      - 'Line 5183 baseitemcode=P0232: Invalid collectioncodes code: ''CL-14718'''\n    - - :error\n      - 'Line 5184 baseitemcode=P0233: Invalid collectioncodes code: ''CL-14646'''\n    - - :error\n      - 'Line 5185 baseitemcode=P0234: Invalid collectioncodes code: ''CL-14646'''\n    - - :error\n      - 'Line 5186 baseitemcode=P0235: Invalid collectioncodes code: ''CL-14646'''\n    - - :error\n      - 'Line 5192 baseitemcode=P0236: Invalid collectioncodes code: ''CL-14728'''\n    - - :error\n      - 'Line 5201 baseitemcode=P0237: Invalid collectioncodes code: ''CL-14731'''\n    - - :error\n      - 'Line 5202 baseitemcode=P0238: Invalid collectioncodes code: ''CL-14731'''\n    - - :error\n      - 'Line 5203 baseitemcode=P0239: Invalid collectioncodes code: ''CL-14731'''\n    - - :error\n      - 'Line 5204 baseitemcode=P0240: Invalid collectioncodes code: ''CL-14738'''\n    - - :error\n      - 'Line 5205 baseitemcode=P0241: Invalid collectioncodes code: ''CL-14738'''\n    - - :error\n      - 'Line 5206 baseitemcode=P0242: Invalid collectioncodes code: ''CL-14738'''\n    - - :error\n      - 'Line 5207 baseitemcode=P0243: Invalid collectioncodes code: ''CL-14590'''\n    - - :error\n      - 'Line 5208 baseitemcode=P0244: Invalid collectioncodes code: ''CL-14590'''\n    - - :error\n      - 'Line 5209 baseitemcode=P0245: Invalid collectioncodes code: ''CL-14590'''\n    - - :error\n      - 'Line 5274 baseitemcode=P0246: Invalid collectioncodes code: ''CL-14703'''\n    - - :error\n      - 'Line 5277 baseitemcode=P0247: Invalid collectioncodes code: ''CL-14748'''\n    - - :error\n      - 'Line 5278 baseitemcode=P0248: Invalid collectioncodes code: ''CL-14736'''\n    - - :error\n      - 'Line 5299 baseitemcode=P0249: Invalid collectioncodes code: ''CL-14679'''\n    - - :error\n      - 'Line 5300 baseitemcode=P0250: Invalid collectioncodes code: ''CL-14681'''\n    - - :error\n      - 'Line 5306 baseitemcode=P0251: Invalid collectioncodes code: ''CL-12351'''\n    - - :error\n      - 'Line 5352 baseitemcode=P0252: Invalid collectioncodes code: ''CL-14739'''\n    - - :error\n      - 'Line 5353 baseitemcode=P0253: Invalid collectioncodes code: ''CL-14739'''\n    - - :error\n      - 'Line 5354 baseitemcode=P0254: Invalid collectioncodes code: ''CL-14739'''\n    - - :error\n      - 'Line 5355 baseitemcode=P0255: Invalid collectioncodes code: ''CL-14727'''\n    - - :error\n      - 'Line 5356 baseitemcode=P0256: Invalid collectioncodes code: ''CL-14727'''\n    - - :error\n      - 'Line 5360 baseitemcode=P0257: Invalid collectioncodes code: ''CL-14640'''\n    - - :error\n      - 'Line 5361 baseitemcode=P0258: Invalid collectioncodes code: ''CL-14640'''\n    - - :error\n      - 'Line 5362 baseitemcode=P0259: Invalid collectioncodes code: ''CL-14743'''\n    - - :error\n      - 'Line 5363 baseitemcode=P0260: Invalid collectioncodes code: ''CL-14743'''\n    - - :error\n      - 'Line 5365 baseitemcode=P0261: Invalid collectioncodes code: ''CL-14722'''\n    - - :error\n      - 'Line 5369 baseitemcode=P0262: Invalid collectioncodes code: ''CL-14700'''\n    - - :error\n      - 'Line 5370 baseitemcode=P0263: Invalid collectioncodes code: ''CL-14727'''\n    - - :error\n      - 'Line 5374 baseitemcode=P0264: Invalid collectioncodes code: ''CL-14730'''\n    - - :error\n      - 'Line 5375 baseitemcode=P0265: Invalid collectioncodes code: ''CL-14730'''\n    - - :error\n      - 'Line 5377 baseitemcode=P0266: Invalid collectioncodes code: ''CL-14702'''\n    - - :error\n      - 'Line 5378 baseitemcode=P0267: Invalid collectioncodes code: ''CL-14702'''\n    - - :error\n      - 'Line 5380 baseitemcode=P0268: Invalid collectioncodes code: ''CL-14708'''\n    - - :error\n      - 'Line 5381 baseitemcode=P0269: Invalid collectioncodes code: ''CL-14708'''\n    - - :error\n      - 'Line 5382 baseitemcode=P0270: Invalid collectioncodes code: ''CL-14675'''\n    - - :error\n      - 'Line 5383 baseitemcode=P0271: Invalid collectioncodes code: ''CL-14675'''\n    - - :error\n      - 'Line 5384 baseitemcode=P0272: Invalid collectioncodes code: ''CL-14675'''\n    - - :error\n      - 'Line 5385 baseitemcode=P0273: Invalid collectioncodes code: ''CL-14633'''\n    - - :error\n      - 'Line 5386 baseitemcode=P0274: Invalid collectioncodes code: ''CL-14633'''\n    - - :error\n      - 'Line 5387 baseitemcode=P0275: Invalid collectioncodes code: ''CL-14649'''\n    - - :error\n      - 'Line 5388 baseitemcode=P0276: Invalid collectioncodes code: ''CL-14649'''\n    - - :error\n      - 'Line 5391 baseitemcode=P0277: Invalid collectioncodes code: ''CL-14668'''\n    - - :error\n      - 'Line 5392 baseitemcode=P0278: Invalid collectioncodes code: ''CL-14668'''\n    - - :error\n      - 'Line 5393 baseitemcode=P0279: Invalid collectioncodes code: ''CL-14711'''\n    - - :error\n      - 'Line 5394 baseitemcode=P0280: Invalid collectioncodes code: ''CL-14711'''\n    - - :error\n      - 'Line 5395 baseitemcode=P0281: Invalid collectioncodes code: ''CL-14711'''\n    - - :error\n      - 'Line 5396 baseitemcode=P0282: Invalid collectioncodes code: ''CL-14660'''\n    - - :error\n      - 'Line 5397 baseitemcode=P0283: Invalid collectioncodes code: ''CL-14660'''\n    - - :error\n      - 'Line 5398 baseitemcode=P0284: Invalid collectioncodes code: ''CL-14660'''\n    - - :error\n      - 'Line 5450 baseitemcode=P0285: Invalid collectioncodes code: ''CL-14687'''\n    - - :error\n      - 'Line 5454 baseitemcode=P0286: Invalid collectioncodes code: ''CL-14685'''\n    - - :error\n      - 'Line 5455 baseitemcode=P0287: Invalid collectioncodes code: ''CL-14732'''\n    - - :error\n      - 'Line 5456 baseitemcode=P0288: Invalid collectioncodes code: ''CL-14733'''\n    - - :error\n      - 'Line 5457 baseitemcode=P0289: Invalid collectioncodes code: ''CL-14733'''\n    - - :error\n      - 'Line 5458 baseitemcode=P0290: Invalid collectioncodes code: ''CL-14735'''\n    - - :error\n      - 'Line 5459 baseitemcode=P0291: Invalid collectioncodes code: ''CL-14639'''\n    - - :error\n      - 'Line 5460 baseitemcode=P0292: Invalid collectioncodes code: ''CL-14635'''\n    - - :error\n      - 'Line 5461 baseitemcode=P0293: Invalid collectioncodes code: ''CL-14643'''\n    - - :error\n      - 'Line 5462 baseitemcode=P0294: Invalid collectioncodes code: ''CL-14647'''\n    - - :error\n      - 'Line 5475 baseitemcode=P0295: Invalid collectioncodes code: ''CL-14659'''\n    - - :error\n      - 'Line 5476 baseitemcode=P0296: Invalid collectioncodes code: ''CL-14662'''\n    - - :error\n      - 'Line 5481 baseitemcode=P0297: Invalid collectioncodes code: ''CL-14657'''\n    - - :error\n      - 'Line 5482 baseitemcode=P0298: Invalid collectioncodes code: ''CL-14655'''\n    - - :error\n      - 'Line 5483 baseitemcode=P0299: Invalid collectioncodes code: ''CL-14669'''\n    - - :error\n      - 'Line 5484 baseitemcode=P0300: Invalid collectioncodes code: ''CL-14666'''\n    - - :error\n      - 'Line 5485 baseitemcode=P0301: Invalid collectioncodes code: ''CL-14673'''\n    - - :error\n      - 'Line 5486 baseitemcode=P0302: Invalid collectioncodes code: ''CL-14694'''\n    - - :error\n      - 'Line 5487 baseitemcode=P0303: Invalid collectioncodes code: ''CL-14710'''\n    - - :error\n      - 'Line 5488 baseitemcode=P0304: Invalid collectioncodes code: ''CL-14712'''\n    - - :error\n      - 'Line 5489 baseitemcode=P0305: Invalid collectioncodes code: ''CL-14713'''\n    - - :error\n      - 'Line 5490 baseitemcode=P0306: Invalid collectioncodes code: ''CL-14717'''\n    - - :error\n      - 'Line 5491 baseitemcode=P0307: Invalid collectioncodes code: ''CL-14717'''\n    - - :error\n      - 'Line 5492 baseitemcode=P0308: Invalid collectioncodes code: ''CL-14721'''\n    - - :error\n      - 'Line 5493 baseitemcode=P0309: Invalid collectioncodes code: ''CL-14721'''\n    - - :error\n      - 'Line 5494 baseitemcode=P0310: Invalid collectioncodes code: ''CL-14721'''\n    - - :error\n      - 'Line 5495 baseitemcode=P0311: Invalid collectioncodes code: ''CL-14698'''\n    - - :error\n      - 'Line 5500 baseitemcode=P0312: Invalid collectioncodes code: ''CL-14678'''\n    - - :error\n      - 'Line 5502 baseitemcode=P0313: Invalid collectioncodes code: ''CL-14696'''\n    - - :error\n      - 'Line 5503 baseitemcode=P0314: Invalid collectioncodes code: ''CL-14686'''\n    - - :error\n      - 'Line 5505 baseitemcode=P0315: Invalid collectioncodes code: ''CL-14695'''\n    - - :error\n      - 'Line 5506 baseitemcode=P0316: Invalid collectioncodes code: ''CL-14670'''\n    - - :error\n      - 'Line 5507 baseitemcode=P0317: Invalid collectioncodes code: ''CL-14665'''\n    - - :error\n      - 'Line 5563 baseitemcode=P0318: Invalid collectioncodes code: ''CL-14683'''\n    - - :error\n      - 'Line 5564 baseitemcode=P0319: Invalid collectioncodes code: ''CL-14683'''\n    - - :error\n      - 'Line 5565 baseitemcode=P0320: Invalid collectioncodes code: ''CL-14683'''\n    - - :error\n      - 'Line 5566 baseitemcode=P0321: Invalid collectioncodes code: ''CL-14683'''\n    - - :error\n      - 'Line 5567 baseitemcode=P0322: Invalid collectioncodes code: ''CL-14638'''\n    - - :error\n      - 'Line 5568 baseitemcode=P0323: Invalid collectioncodes code: ''CL-14638'''\n    - - :error\n      - 'Line 5577 baseitemcode=P0324: Invalid collectioncodes code: ''CL-14644'''\n    - - :error\n      - 'Line 5586 baseitemcode=P0325: Invalid collectioncodes code: ''CL-14699'''\n    - - :error\n      - 'Line 5587 baseitemcode=P0326: Invalid collectioncodes code: ''CL-14707'''\n    - - :error\n      - 'Line 5588 baseitemcode=P0327: Invalid collectioncodes code: ''CL-14715'''\n    - - :error\n      - 'Line 5589 baseitemcode=P0328: Invalid collectioncodes code: ''CL-14709'''\n    - - :error\n      - 'Line 5591 baseitemcode=P0329: Invalid collectioncodes code: ''CL-14519'''\n    - - :error\n      - 'Line 5593 baseitemcode=P0330: Invalid collectioncodes code: ''CL-14636'''\n    - - :error\n      - 'Line 5594 baseitemcode=P0331: Invalid collectioncodes code: ''CL-14637'''\n    - - :error\n      - 'Line 5596 baseitemcode=P0332: Invalid collectioncodes code: ''CL-14725'''\n    - - :error\n      - 'Line 5597 baseitemcode=P0333: Invalid collectioncodes code: ''CL-14628'''\n    - - :error\n      - 'Line 5598 baseitemcode=P0334: Invalid collectioncodes code: ''CL-14628'''\n    - - :error\n      - 'Line 5601 baseitemcode=P0335: Invalid collectioncodes code: ''CL-14625'''\n    - - :error\n      - 'Line 5602 baseitemcode=P0336: Invalid collectioncodes code: ''CL-14624'''\n    - - :error\n      - 'Line 5603 baseitemcode=P0337: Invalid collectioncodes code: ''CL-14624'''\n    - - :error\n      - 'Line 5605 baseitemcode=P0338: Invalid collectioncodes code: ''CL-14622'''\n    - - :error\n      - 'Line 5606 baseitemcode=P0339: Invalid collectioncodes code: ''CL-14632'''\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0001: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0002: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0003: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0004: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0005: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0006: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0007: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0008: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0009: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0010: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0011: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0012: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0013: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0014: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0015: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0016: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0017: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0018: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0019: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0020: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0021: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0022: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0023: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0024: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0025: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0026: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0027: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0028: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0029: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0030: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0031: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0032: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0033: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0034: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0035: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0036: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0037: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0038: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0039: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0040: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0041: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0042: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0043: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0044: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0045: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0046: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0047: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0048: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0049: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0050: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0051: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0052: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0053: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0054: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0055: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0056: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0057: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0058: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0059: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0060: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0061: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0062: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0063: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0064: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0065: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0066: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0067: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0068: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0069: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0070: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0071: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0072: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0073: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0074: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0075: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0076: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0077: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0078: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0079: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0080: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0081: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0082: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0083: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0084: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0085: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0086: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0087: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0088: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0089: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0090: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0091: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0092: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0093: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0094: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0095: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0096: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0097: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0098: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0099: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0100: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0101: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0102: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0103: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0104: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0105: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0106: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0107: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0108: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0109: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0110: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0111: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0112: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0113: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0114: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0115: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0116: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0117: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0118: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0119: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0120: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0121: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0122: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0123: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0124: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0125: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0126: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0127: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0128: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0129: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0130: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0131: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0132: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0133: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0134: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0135: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0136: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0137: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0138: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0139: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0140: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0141: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0142: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0143: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0144: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0145: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0146: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0147: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0148: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0149: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0150: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0151: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0152: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0153: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0154: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0155: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0156: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0157: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0158: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0159: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0160: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0161: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0162: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0163: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0164: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0165: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0166: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0167: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0168: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0169: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0170: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0171: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0172: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0173: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0174: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0175: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0176: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0177: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0178: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0179: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0180: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0181: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0182: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0183: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0184: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0185: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0186: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0187: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0188: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0189: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0190: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0191: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0192: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0193: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0194: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0195: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0196: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0197: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0198: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0199: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0200: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0201: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0202: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0203: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0204: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0205: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0206: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0207: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0208: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0209: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0210: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0211: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0212: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0213: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0214: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0215: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0216: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0217: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0218: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0219: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0220: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0221: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0222: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0223: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0224: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0225: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0226: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0227: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0228: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0229: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0230: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0231: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0232: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0233: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0234: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0235: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0236: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0237: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0238: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0239: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0240: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0241: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0242: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0243: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0244: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0245: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0246: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0247: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0248: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0249: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0250: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0251: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0252: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0253: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0254: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0255: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0256: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0257: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0258: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0259: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0260: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0261: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0262: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0263: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0264: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0265: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0266: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0267: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0268: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0269: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0270: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0271: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0272: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0273: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0274: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0275: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0276: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0277: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0278: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0279: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0280: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0281: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0282: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0283: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0284: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0285: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0286: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0287: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0288: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0289: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0290: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0291: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0292: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0293: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0294: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0295: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0296: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0297: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0298: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0299: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0300: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0301: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0302: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0303: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0304: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0305: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0306: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0307: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0308: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0309: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0310: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0311: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0312: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0313: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0314: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0315: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0316: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0317: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0318: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0319: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0320: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0321: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0322: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0323: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0324: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0325: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0326: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0327: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0328: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0329: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0330: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0331: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0332: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0333: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0334: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0335: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0336: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0337: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0338: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0339: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L2-2062685",
+   "loaded_at": "2026-11-05 04:04:22",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 12,
+   "block_chars": 1177,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 766: Product not found, record ignored., BaseItemCode=P0340'\n    - - :warning\n      - 'Line 767: Product not found, record ignored., BaseItemCode=P0341'\n    - - :warning\n      - 'Line 3905: Product not found, record ignored., BaseItemCode=P0342'\n    - - :warning\n      - 'Line 3946: Product not found, record ignored., BaseItemCode=P0343'\n    - - :warning\n      - 'Line 3951: Product not found, record ignored., BaseItemCode=P0344'\n    - - :warning\n      - 'Line 3959: Product not found, record ignored., BaseItemCode=P0345'\n    - - :warning\n      - 'Line 3964: Product not found, record ignored., BaseItemCode=P0346'\n    - - :warning\n      - 'Line 4020: Product not found, record ignored., BaseItemCode=P0347'\n    - - :warning\n      - 'Line 4021: Product not found, record ignored., BaseItemCode=P0348'\n    - - :warning\n      - 'Line 4023: Product not found, record ignored., BaseItemCode=P0349'\n    - - :warning\n      - 'Line 4024: Product not found, record ignored., BaseItemCode=P0350'\n    - - :warning\n      - 'Line 5184: Product not found, record ignored., BaseItemCode=P0251'\n",
+   "block_no": 3,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 12,
+     "named": 12,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L2-2062685",
+   "loaded_at": "2026-11-05 04:04:22",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 108,
+   "block_text": "Product Stories\n  - - - :warning\n      - 'Line 5284: Product not found, record ignored, BaseItemCode=P0251'\n",
+   "block_no": 4,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored, BaseItemCode=X",
+     "rows": 1,
+     "named": 1,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L2-2064369",
+   "loaded_at": "2026-11-06 04:04:16",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 5,
+   "warnings": 6806,
+   "block_chars": 954779,
+   "block_text": "Products\n  - - - :error\n      - 'Line 3549 baseitemcode=P0351: Invalid collectioncodes code: ''CL-11594'''\n    - - :error\n      - 'Line 3568 baseitemcode=P0352: Invalid collectioncodes code: ''CL-13807'''\n    - - :error\n      - 'Line 3663 baseitemcode=P0353: Invalid collectioncodes code: ''CL-12813'''\n    - - :error\n      - 'Line 5444 baseitemcode=P0354: Invalid collectioncodes code: ''CL-12637'''\n    - - :error\n      - 'Line 5448 baseitemcode=P0355: Invalid collectioncodes code: ''CL-14107'''\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0351: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0352: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0353: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0354: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Line N baseitemcode=P0355: Invalid collectioncodes code: Q",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L2-2064369",
+   "loaded_at": "2026-11-06 04:04:16",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 16,
+   "block_chars": 1550,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 358: Product not found, record ignored., BaseItemCode=P0351'\n    - - :warning\n      - 'Line 385: Product not found, record ignored., BaseItemCode=P0352'\n    - - :warning\n      - 'Line 598: Product not found, record ignored., BaseItemCode=P0353'\n    - - :warning\n      - 'Line 770: Product not found, record ignored., BaseItemCode=P0340'\n    - - :warning\n      - 'Line 771: Product not found, record ignored., BaseItemCode=P0341'\n    - - :warning\n      - 'Line 3909: Product not found, record ignored., BaseItemCode=P0342'\n    - - :warning\n      - 'Line 3950: Product not found, record ignored., BaseItemCode=P0343'\n    - - :warning\n      - 'Line 3955: Product not found, record ignored., BaseItemCode=P0344'\n    - - :warning\n      - 'Line 3963: Product not found, record ignored., BaseItemCode=P0345'\n    - - :warning\n      - 'Line 3968: Product not found, record ignored., BaseItemCode=P0346'\n    - - :warning\n      - 'Line 4024: Product not found, record ignored., BaseItemCode=P0347'\n    - - :warning\n      - 'Line 4025: Product not found, record ignored., BaseItemCode=P0348'\n    - - :warning\n      - 'Line 4027: Product not found, record ignored., BaseItemCode=P0349'\n    - - :warning\n      - 'Line 4028: Product not found, record ignored., BaseItemCode=P0350'\n    - - :warning\n      - 'Line 5383: Product not found, record ignored., BaseItemCode=P0354'\n    - - :warning\n      - 'Line 5387: Product not found, record ignored., BaseItemCode=P0355'\n",
+   "block_no": 3,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 16,
+     "named": 16,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L2-2064369",
+   "loaded_at": "2026-11-06 04:04:16",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 5,
+   "block_chars": 480,
+   "block_text": "Product Stories\n  - - - :warning\n      - 'Line 3549: Product not found, record ignored, BaseItemCode=P0351'\n    - - :warning\n      - 'Line 3568: Product not found, record ignored, BaseItemCode=P0352'\n    - - :warning\n      - 'Line 3663: Product not found, record ignored, BaseItemCode=P0353'\n    - - :warning\n      - 'Line 5420: Product not found, record ignored, BaseItemCode=P0354'\n    - - :warning\n      - 'Line 5424: Product not found, record ignored, BaseItemCode=P0355'\n",
+   "block_no": 4,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored, BaseItemCode=X",
+     "rows": 5,
+     "named": 5,
+     "skips_line": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,5 +1,5 @@
 {
-  "version": "0.16",
+  "version": "0.17",
   "about": "Admin cards v2 for the order-truth contracts (plan/history/CARD_V2.md; Kylor 2026-11-03: concrete names, SuperCat owns its failures, who has to do what, one yes/no question when the client must decide). A card: status and headline; what happened; What we found; What we need from you; What you can do now; What we'll do once you say yes; everything else; What we checked: N of M. Each result also carries a note for SuperCat support (never shown to the client). A template names its facts as {path}; rules/common.py fill() puts the value in and refuses a fact the read did not produce. No number or name is ever typed here. Reword here, not in rule code.",
   "sections": {
     "found": "What we found:",
@@ -49,6 +49,10 @@
     "step_changed": "Ask your reps to open each changed order on the iPad and send it again if the change is still wanted. Order Recovery doesn't list changes to orders already in your Orders list.",
     "we_do_restore": "Answer yes and SuperCat support will restore {fix.it_them} for you, {fix.each_as} the order type {rep.who} picked, and tell you when {fix.they_are} in your Orders list.",
     "we_do_changed": "Answer yes and we'll send you the list of changed orders, by rep and order number.",
+    "test_head": "We left {test.count} {test.noun} for {test.customers} off your Orders list: {test.they}",
+    "test_q": "Is that right? Reply \"These are tests\" and we won't mention orders for {test.these} again.",
+    "test_note_ask": "Test-order question (LOCKED 43b): no test-order mark in the client context record for {test.customers}. On \"These are tests\": write one test_customers mark naming exactly these customers, with who, when and source (LOCKED 34); an order for any other customer is still reported.",
+    "test_note_held": "Held (LOCKED 43b): the test-order question about {test.customers} isn't on this card (one question per card); it gets its own card once this one is answered.",
     "test_line": "We also received {test.count} {test.noun} for {test.customers} and didn't save {test.them}. {test.they_cap} {test.look} like {test.tests}, so we haven't listed {test.them} above. If {test.was} real, tell us.",
     "else_fine": "Everything else is fine: the other {sent.fine} orders that reached SuperCat from your reps in that period are in your Orders list.",
     "headline_nothing": "Every order that reached SuperCat from your reps' iPads is in your Orders list",
@@ -81,7 +85,7 @@
     "v3_line_new": "{rep.ipad_cap} {open.shows} {open.them} as sent ({open.span}, {open.total}). {open.they_cap} reached SuperCat, but we didn't save {open.them}. That's on us.",
     "v3_line_new_nototal": "{rep.ipad_cap} {open.shows} {open.them} as sent. {open.they_cap} reached SuperCat, but we didn't save {open.them}. That's on us.",
     "v3_line_changed": "Your reps sent these changes from the iPad. They reached SuperCat, but we didn't save them, so your Orders list still shows the earlier versions. That's on us.",
-    "v3_q_restore": "Want us to add {fix.all_it} to your Orders list? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).{fix.some}",
+    "v3_q_restore": "Want us to add {fix.all_it} to your Orders list? Reply \"Do it for me\"{fix.some}, or \"I'll do it myself\" (steps below).",
     "v3_q_resend": "Was {fix.these} real? If so, {rep.who} needs to send {fix.it_them} again from the iPad. Reply \"I'll do it myself\" once {fix.done}, or tell us {fix.not_real}.",
     "v3_q_changed": "Want the list of changed orders, by rep, so your reps can send again the changes still wanted? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).",
     "v3_found_title": "The orders:",
@@ -194,7 +198,7 @@
     "happened_other": "Sent {erp.when}; each failed {erp.tries} with that message from the order export.",
     "v3_head": "{cust.count} {cust.noun} ({cust.total}) can't go to your ERP until {cust.their} {cust.customers_have} a customer number",
     "v3_line": "{cust.who_cap} sent {cust.them} from the iPad {cust.when}, but {cust.their} {cust.customers_have} no customer number from your ERP, so {cust.they_orders} can't be sent. {cust.told}",
-    "v3_q": "Want us to send {cust.these} to your ERP once {cust.their} {cust.customers_have} a customer number? Reply \"Do it for me\" with {cust.each_number}, or \"I'll do it myself\" (steps below).{cust.some}",
+    "v3_q": "Want us to send {cust.these} to your ERP once {cust.their} {cust.customers_have} a customer number? Reply \"Do it for me\" with {cust.each_number}{cust.some}, or \"I'll do it myself\" (steps below).",
     "v3_found_title": "The orders:",
     "v3_row": "{row.number}, {row.date}: {row.customer}, {row.type}, {row.total}, from {row.rep}",
     "v3_we_do": "We put {cust.number_word} on {cust.the_orders}, send {cust.it_them} to your ERP, and tell you when your ERP has {cust.it_them}.",
@@ -216,7 +220,7 @@
     "rej_head": "Your ERP refused {rej.count} {rej.noun} ({rej.total}) from your reps",
     "rej_line_one": "{rej.who_cap} sent it from the iPad {rej.when}, and your ERP answered: \"{rej.said}\"",
     "rej_line_many": "{rej.who_cap} sent them from the iPad {rej.when}, and your ERP refused each one; its answer for each is under Details.",
-    "rej_q": "Can you correct what your ERP names in {rej.answer}, in your ERP or on the order, and then click Resend on {rej.it_them}?",
+    "rej_q": "Can you correct what your ERP names in {rej.answer}, in your ERP or on the order, and then click Resend on {rej.it_them}? Reply \"Done\" once it's done, and we check the order reached your ERP.",
     "rej_row": "{row.number}, {row.date}: {row.customer}, {row.type}, {row.total}, from {row.rep}; your ERP answered: \"{row.said}\"",
     "refused_line": "{rej.count} more {rej.noun} ({rej.total}) {rej.was} refused by your ERP and {rej.is} not listed here.",
     "note_class_refused": "Class L5 (push failed, not resent), by the error text: no customer number {note.cust} ({note.cust_total}); refused by the ERP on the client's own data {note.refused} ({note.refused_total}); ERP server error {note.erp} ({note.erp_total}); other {note.other}.",
@@ -337,7 +341,7 @@
     "v3_head": "Two different inventory files are replacing each other",
     "v3_line_empty": "Each inventory file replaces all the inventory before it, so only the last file's items keep their stock. Right now {empty.n} {empty.noun} ({empty.products} products) {empty.show} no stock loaded.",
     "v3_line_none_empty": "Each inventory file replaces all the inventory before it, so only the last file's items keep their stock. Right now every collection has stock, until the other file loads again.",
-    "v3_q": "Can your team send one inventory file with all your items in it?",
+    "v3_q": "Can your team send one inventory file with all your items in it? Reply \"Done\" once it's done, and we check the next load.",
     "steps": [
       "Put every collection's items in one inventory file.",
       "Send that one file each time, to the same place the current files go.",
@@ -383,8 +387,8 @@
     "head_most": "{lost} of the {sent} customers in your last customers file aren't on your reps' iPads",
     "line_feed": "Since {since_day}, every customer update from {source} has left {them} out: {why}. Until that changes, reps can't see {them} or write orders for {them}.",
     "line_file": "Your customers file of {file_day} left {them} out: {why}. Until it loads, reps can't see {them} or write orders for {them}.",
-    "line_file_split": "Your customers file of {file_day} left {them} out. For {main_n} of them, {why}; the other {rest_n} are listed below, each with what eCat couldn't accept. Until a file with them loads, reps can't see {them} or write orders for {them}.",
-    "line_feed_split": "Since {since_day}, every customer update from {source} has left {them} out. For {main_n} of them, {why}; the other {rest_n} are listed below, each with what eCat couldn't accept. Until that changes, reps can't see {them} or write orders for {them}.",
+    "line_file_split": "Your customers file of {file_day} left {them} out, with {n_causes} problems: {causes}. Until a file with them loads, reps can't see {them} or write orders for {them}.",
+    "line_feed_split": "Since {since_day}, every customer update from {source} has left {them} out, with {n_causes} problems: {causes}. Until that changes, reps can't see {them} or write orders for {them}.",
     "line_wipe": "Your customers file of {file_day} {why_all}, so none of them loaded. Until a corrected file loads, reps see no customers and can't write orders.",
     "line_most": "Your customers file of {file_day} {why_all}, so {lost} of them didn't load. Until a corrected file loads, reps can't see them or write orders for them.",
     "why": {
@@ -397,6 +401,7 @@
       "country": "the country is \"{value}\" instead of the 2-letter code (for example US)",
       "price_code": "the price code \"{value}\" isn't one of your price levels",
       "fields": "the row has a different number of columns than the header row",
+      "price_code_blank": "the default price code is blank",
       "other": "a value eCat couldn't accept (SuperCat support will check it with you)"
     },
     "why_all": {
@@ -408,7 +413,8 @@
       "feed": "Can your team change this in {source}? Reply \"Done\" once it's changed, and we'll tell you when {it_label} is back on the iPad.",
       "country": "Want us to change \"{value}\" to \"US\" in that file and load it again? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).",
       "price_code": "Want us to add a price level with the code \"{value}\" and load the file again? Reply \"Do it for me\" and tell us which price it should show, or \"I'll do it myself\" (steps below).",
-      "file": "Want us to correct these customers in that file and load it again? Reply \"Do it for me\", or \"I'll do it myself\" (steps below)."
+      "file": "Want us to correct these customers in that file and load it again? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).",
+      "file_price_blank": "Want us to correct these customers in that file and load it again? Reply \"Do it for me\" and tell us which price level the customers with a blank price code should have, or \"I'll do it myself\" (steps below)."
     },
     "found_title": "The customers",
     "row": "#{row.number} {row.name}: {row.why}",
@@ -418,7 +424,7 @@
       "feed": [
         "In {source}, open customer #{cust.number} ({cust.name}).",
         "{fix}",
-        "The next update from {source} ({schedule}) brings it in. Reply \"Done\" and we'll check it's on the iPad."
+        "The next update from {source} ({schedule}) brings it in."
       ],
       "feed_many": "Do the same for each customer listed above.",
       "country": [
@@ -439,7 +445,8 @@
       "country": "We change \"{value}\" to \"US\" in the file you sent{also}, load it, and tell you when your customers are on the iPad.",
       "also_short": " and shorten the {n} short names to 25 characters",
       "price_code": "We add a price level with the code \"{value}\" showing the price you pick, load your file again, and tell you when your customers are on the iPad.",
-      "file": "We correct the customers named above in the file you sent, load it, and tell you when they are on the iPad."
+      "file": "We correct the customers named above in the file you sent, load it, and tell you when they are on the iPad.",
+      "file_price_blank": "We correct the customers named above in the file you sent, give the customers with a blank price code the price level you pick, load it, and tell you when they are on the iPad."
     },
     "cant_do": "We can't change this one for you: each update from {source} replaces your whole customer list, so the change has to be made in {source}.",
     "fine_feed": "Everything else is fine: the other {now} customers in each update are on the iPad.",
@@ -480,6 +487,7 @@
       "country": "Set the country to its 2-letter code (for example US), and save.",
       "price_code": "Set the price code to one of your price levels, and save.",
       "fields": "Check the row for an extra comma or a missing column, and save.",
+      "price_code_blank": "Set the default price code to one of your price levels, and save.",
       "other": "Ask SuperCat support which value to change."
     },
     "row_unnamed": "#{row.number}: {row.why}",
@@ -508,6 +516,7 @@
     "head_kept": "A finding whose card failed the claim check: the support note names the sentence dropped",
     "happened_kept": "The card isn't shown; what the check found stays below and in the support note.",
     "row_some": "{n} customers: {why}",
+    "row_both": "{n} of them have both problems, so both need fixing before they load: {both_list}",
     "row_some_rows": "{n} rows: {why}"
   }
 }

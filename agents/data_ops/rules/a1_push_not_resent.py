@@ -13,7 +13,7 @@ from facts import latest_read, read_as_of
 from typed import Book, join
 
 RULE_ID = "A1"
-VERSION = "0.8"
+VERSION = "0.9"
 CONTRACT = "BC-DO-01-L5"
 QUESTION = "Did my submitted orders reach my ERP?"
 LOOKBACK_DAYS = 180
@@ -354,7 +354,7 @@ def evaluate_rows(fx: dict) -> Result:
                      ("these", plural(n, "this order", "these orders")), ("it_them", plural(n, "it", "them")),
                      ("orders_word", plural(n, "order", "orders")),
                      ("they_orders", plural(n, "it", "the orders")), ("the_orders", plural(n, "the order", "the orders")),
-                     ("about", plural(n, "it", "these")), ("some", " If only some, tell us which." if n > 1 else ""),
+                     ("about", plural(n, "it", "these")), ("some", " (name the ones you want, if only some)" if n > 1 else ""),
                      ("each_number", plural(nc, "the customer's number", "each customer's number")),
                      ("the_orders_cap", plural(n, "The order", "These orders")), ("is_are", plural(n, "is", "are")),
                      ("number_word", plural(nc, "the customer's number", "each customer's number"))):

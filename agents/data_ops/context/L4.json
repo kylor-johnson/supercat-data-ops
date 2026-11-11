@@ -1,21 +1,227 @@
 {
-  "org": "L4",
-  "same_org_as": ["F15"],
-  "as_of": "2026-11-10",
-  "lines": [
-    {"id": "L4-P1", "section": "order_push", "field": "erp", "value": "none: export type Pull (the client picks orders up)", "label": "Verified", "source": ["R-1106-a1_orders"]},
-    {"id": "L4-D1", "section": "feed", "field": "Inventory", "value": {"how": "unknown", "rhythm": "daily", "usual_time_utc": "06:00"}, "label": "Verified", "source": ["R-1106-ledger_counts"], "note": "daily on 91 of 91 days, Aug 8 to Nov 6 (saved read); a live feed, not an onboarding import; the sender is unknown (Stop 1 answer 10)"},
-    {"id": "L4-D2", "section": "feed", "field": "Products", "value": {"how": "unknown", "rhythm": "irregular"}, "label": "Inferred", "source": ["R-1106-ledger_counts"]},
-    {"id": "L4-D3", "section": "feed", "field": "Product Stories", "value": {"how": "unknown", "rhythm": "irregular"}, "label": "Inferred", "source": ["R-1106-ledger_counts"]},
-    {"id": "L4-D4", "section": "feed", "field": "Images", "value": {"how": "unknown", "rhythm": "irregular"}, "label": "Inferred", "source": ["R-1106-ledger_counts"]},
-    {"id": "L4-D5", "section": "feed", "field": "Customers", "value": {"how": "unknown", "rhythm": "irregular"}, "label": "Inferred", "source": ["R-1106-ledger_counts"]},
-    {"id": "L4-I1", "section": "intent", "field": "marked_intended", "value": [], "label": "Verified", "source": ["K-1110"], "note": "one inventory file covering both brands is not marked intended: no source names who decided it (Stop 1 answer 11); the saved read shows one file shape since Oct 15, the board says the fix was Oct 19"},
-    {"id": "L4-M1", "section": "data_in", "field": "Inventory", "value": {"source": "the client's own system", "mover": "the client's data owner (how the file reaches us: NOT CHECKED; the inbound-email read was refused)", "schedule": "daily (119 loads on 99 days since 2026-07-14)", "effect": "replace"}, "label": "Verified", "source": ["T-L4-1009", "HS-15492", "R-1110-census"]},
-    {"id": "L4-M2", "section": "data_in", "field": "Products", "value": {"source": "the client's data and price spreadsheet", "mover": "SuperCat builds and loads the file by hand", "schedule": "by hand", "effect": "delta_if_clean"}, "label": "Verified", "source": ["HS-15583", "HS-14833", "R-1110-settings", "R-1110-census"], "note": "the new products importer is off"},
-    {"id": "L4-M3", "section": "data_in", "field": "Product Stories", "value": {"source": "the client's spreadsheet", "mover": "SuperCat by hand", "schedule": "by hand", "effect": "replace"}, "label": "Inferred", "source": ["HS-14833", "R-1110-census"]},
-    {"id": "L4-M4", "section": "data_in", "field": "Customers", "value": {"source": "the client's customer list", "mover": "by hand (3 loads in six months)", "schedule": "by hand", "effect": "replace"}, "label": "Inferred", "source": ["R-1110-census"]},
-    {"id": "L4-M5", "section": "data_in", "field": "Images", "value": {"source": "the client's picture links", "mover": "SuperCat loads them by hand", "schedule": "by hand", "effect": "add"}, "label": "Verified", "source": ["HS-14833", "R-1110-census"]},
-    {"id": "L4-T1", "section": "data_out", "field": "orders", "value": {"what": "orders wait for the client's system to fetch them (Pull); reps don't place orders", "how": "the client's pull through the batch order API, if any: at most 100 unexported orders per call, oldest first, held orders included; the client marks what it took"}, "label": "Verified", "source": ["R-1110-settings", "CODE-PULL", "KB-BATCH", "T-L4-1009", "CODE-ORDERS-OUT"]},
-    {"id": "L4-T2", "section": "data_out", "field": "error emails", "value": {"what": "import errors", "how": "to nobody (0 recipients)"}, "label": "Verified", "source": ["R-1110-settings", "CODE-ERRMAIL"]}
-  ]
+ "org": "L4",
+ "same_org_as": [
+  "F15"
+ ],
+ "as_of": "2026-11-10",
+ "lines": [
+  {
+   "id": "L4-P1",
+   "section": "order_push",
+   "field": "erp",
+   "value": "none: export type Pull (the client picks orders up)",
+   "label": "Verified",
+   "source": [
+    "R-1106-a1_orders"
+   ]
+  },
+  {
+   "id": "L4-D1",
+   "section": "feed",
+   "field": "Inventory",
+   "value": {
+    "how": "unknown",
+    "rhythm": "daily",
+    "usual_time_utc": "06:00"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1106-ledger_counts"
+   ],
+   "note": "daily on 91 of 91 days, Aug 8 to Nov 6 (saved read); a live feed, not an onboarding import; the sender is unknown (Stop 1 answer 10)"
+  },
+  {
+   "id": "L4-D2",
+   "section": "feed",
+   "field": "Products",
+   "value": {
+    "how": "unknown",
+    "rhythm": "irregular"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1106-ledger_counts"
+   ]
+  },
+  {
+   "id": "L4-D3",
+   "section": "feed",
+   "field": "Product Stories",
+   "value": {
+    "how": "unknown",
+    "rhythm": "irregular"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1106-ledger_counts"
+   ]
+  },
+  {
+   "id": "L4-D4",
+   "section": "feed",
+   "field": "Images",
+   "value": {
+    "how": "unknown",
+    "rhythm": "irregular"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1106-ledger_counts"
+   ]
+  },
+  {
+   "id": "L4-D5",
+   "section": "feed",
+   "field": "Customers",
+   "value": {
+    "how": "unknown",
+    "rhythm": "irregular"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1106-ledger_counts"
+   ]
+  },
+  {
+   "id": "L4-I1",
+   "section": "intent",
+   "field": "marked_intended",
+   "value": [],
+   "label": "Verified",
+   "source": [
+    "K-1110"
+   ],
+   "note": "one inventory file covering both brands is not marked intended: no source names who decided it (Stop 1 answer 11); the saved read shows one file shape since Oct 15, the board says the fix was Oct 19"
+  },
+  {
+   "id": "L4-K1",
+   "section": "known_pattern",
+   "field": "outside_catalog",
+   "value": {
+    "quiet_feeds": [
+     "Inventory"
+    ],
+    "ours_to_support": true
+   },
+   "label": "Verified",
+   "source": [
+    "LOCKED-42"
+   ],
+   "note": "Kylor, 2026-11-11 (LOCKED 42a): inventory lines for items that aren't active products in eCat are expected without a mark; a line for a product the client's products file named and eCat refused keeps its finding; the outside-the-catalog lines of a file SuperCat makes go to support, On SuperCat's side"
+  },
+  {
+   "id": "L4-M1",
+   "section": "data_in",
+   "field": "Inventory",
+   "value": {
+    "source": "the client's own system",
+    "mover": "the client's data owner (how the file reaches us: NOT CHECKED; the inbound-email read was refused)",
+    "schedule": "daily (119 loads on 99 days since 2026-07-14)",
+    "effect": "replace"
+   },
+   "label": "Verified",
+   "source": [
+    "T-L4-1009",
+    "HS-15492",
+    "R-1110-census"
+   ]
+  },
+  {
+   "id": "L4-M2",
+   "section": "data_in",
+   "field": "Products",
+   "value": {
+    "source": "the client's data and price spreadsheet",
+    "mover": "SuperCat builds and loads the file by hand",
+    "schedule": "by hand",
+    "effect": "delta_if_clean"
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15583",
+    "HS-14833",
+    "R-1110-settings",
+    "R-1110-census"
+   ],
+   "note": "the new products importer is off"
+  },
+  {
+   "id": "L4-M3",
+   "section": "data_in",
+   "field": "Product Stories",
+   "value": {
+    "source": "the client's spreadsheet",
+    "mover": "SuperCat by hand",
+    "schedule": "by hand",
+    "effect": "replace"
+   },
+   "label": "Inferred",
+   "source": [
+    "HS-14833",
+    "R-1110-census"
+   ]
+  },
+  {
+   "id": "L4-M4",
+   "section": "data_in",
+   "field": "Customers",
+   "value": {
+    "source": "the client's customer list",
+    "mover": "by hand (3 loads in six months)",
+    "schedule": "by hand",
+    "effect": "replace"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1110-census"
+   ]
+  },
+  {
+   "id": "L4-M5",
+   "section": "data_in",
+   "field": "Images",
+   "value": {
+    "source": "the client's picture links",
+    "mover": "SuperCat loads them by hand",
+    "schedule": "by hand",
+    "effect": "add"
+   },
+   "label": "Verified",
+   "source": [
+    "HS-14833",
+    "R-1110-census"
+   ]
+  },
+  {
+   "id": "L4-T1",
+   "section": "data_out",
+   "field": "orders",
+   "value": {
+    "what": "orders wait for the client's system to fetch them (Pull); reps don't place orders",
+    "how": "the client's pull through the batch order API, if any: at most 100 unexported orders per call, oldest first, held orders included; the client marks what it took"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1110-settings",
+    "CODE-PULL",
+    "KB-BATCH",
+    "T-L4-1009",
+    "CODE-ORDERS-OUT"
+   ]
+  },
+  {
+   "id": "L4-T2",
+   "section": "data_out",
+   "field": "error emails",
+   "value": {
+    "what": "import errors",
+    "how": "to nobody (0 recipients)"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1110-settings",
+    "CODE-ERRMAIL"
+   ]
+  }
+ ]
 }

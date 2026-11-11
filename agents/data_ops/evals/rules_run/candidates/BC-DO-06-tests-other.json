@@ -1,0 +1,18 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Did every order my reps sent from the iPad get stored?",
+   "tool_facts": [
+    "rule OT6 v0.7",
+    "evaluated 437 of 437",
+    "open 0 (changed revisions 0, nothing stored 0); with a sent copy on the iPad 2; restorable from Order Recovery 0; repeats with the same total 4; stored 431 of 437 orders sent; test orders kept off the list 2"
+   ],
+   "answer": "[Needs a yes] We left 1 order for Test Store B off your Orders list: it looks like a test order.\nIs that right? Reply \"These are tests\" and we won't mention orders for this customer again.\nDetails:\nWhat happened:\n- 6200-101626-12, October 16: Test Store B, HFC, $3,538.00\nWhat we checked: 437 of 437 orders that reached SuperCat from your reps' iPads between October 1 and November 2, 2026, each matched against your Orders list. 4 were sent twice with the same total; the second copy was not saved again, which is expected.",
+   "audience": "client",
+   "internal_note": "For SuperCat support (not shown to the client):\n- Test-order question (LOCKED 43b): no test-order mark in the client context record for Test Store B. On \"These are tests\": write one test_customers mark naming exactly these customers, with who, when and source (LOCKED 34); an order for any other customer is still reported.\n- Kept off the client's list as test orders (the customer is named as a test): order 6200-101626-12 (Test Store B).\n- Kept off the list under the client's test-order mark, not mentioned to the client: order 6200-101626-11 (Test Store A): L6-T1, Verified.\n- We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check.\n- We can't see an order while it's still on the iPad: one not yet sent isn't in this check.\n- We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check.\n- Why the server didn't store an order: NOT CHECKED (the error tracker and server logs are not read).\n- On each reply (LOCKED 43): \"These are tests\": write a test-order mark naming those customers only, with who, when and source (LOCKED 34, 43b).",
+   "run_record_line": "Orders sent and stored: question. We left 1 order for Test Store B off your Orders list: it looks like a test order. What we checked: 437 of 437 orders that reached SuperCat from your reps' iPads between October 1 and November 2, 2026, each matched against your Orders list. 4 were sent twice with the same total; the second copy was not saved again, which is expected. We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check. We can't see an order while it's still on the iPad: one not yet sent isn't in this check. We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check. Why the server didn't store an order: NOT CHECKED (the error tracker and server logs are not read)."
+  }
+ ]
+}

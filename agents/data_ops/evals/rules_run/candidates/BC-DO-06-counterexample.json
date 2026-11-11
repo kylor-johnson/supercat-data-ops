@@ -5,7 +5,7 @@
    "outcome": "useful_empty",
    "question": "Did every order my reps sent from the iPad get stored?",
    "tool_facts": [
-    "rule OT6 v0.6",
+    "rule OT6 v0.7",
     "evaluated 836 of 836",
     "open 0 (changed revisions 0, nothing stored 0); with a sent copy on the iPad 0; restorable from Order Recovery 0; repeats with the same total 0; stored 836 of 836 orders sent; test orders kept off the list 0"
    ],

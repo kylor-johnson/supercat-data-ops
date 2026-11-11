@@ -117,9 +117,37 @@ def main() -> int:
         co = run_live.run_check("CO1", r)
         if co["outcome"] != "available" or "2 lines that name items" not in co["card"]:
             fails.append(f"CO1 on a live-shaped read: {co['outcome']} {co['card'][:120]!r}")
+    # follow-ups item 8: --saved-only writes the same bytes as the plain runner, and can't open a connection
+    with tempfile.TemporaryDirectory() as o1, tempfile.TemporaryDirectory() as o2:
+        with contextlib.redirect_stdout(io.StringIO()):
+            run_live.main(["--raw", str(FROZEN), "--out", o1, "--org", "1=L3"])
+            run_live.main(["--raw", str(FROZEN), "--out", o2, "--org", "1=L3", "--saved-only"])
+        a, b = (Path(o) / "live-run-L3-2026-11-06.json" for o in (o1, o2))
+        if a.read_bytes() != b.read_bytes():
+            fails.append("--saved-only output differs from the plain runner's on the same saved reads")
+    import socket
+    orig = (socket.socket, socket.create_connection)
+    try:
+        with run_live.SavedOnly():
+            socket.create_connection(("127.0.0.1", 5432), timeout=1)
+        fails.append("--saved-only let a socket open")
+    except ConnectionRefusedError as e:
+        if "--saved-only" not in str(e):
+            fails.append(f"--saved-only: the refusal didn't come from the guard: {e}")
+    if (socket.socket, socket.create_connection) != orig:
+        fails.append("--saved-only left sockets blocked after it ended")
+    sys.modules["psycopg2"] = type(sys)("psycopg2")
+    try:
+        with run_live.SavedOnly():
+            pass
+        fails.append("--saved-only started with a database driver loaded")
+    except RuntimeError:
+        pass
+    finally:
+        del sys.modules["psycopg2"]
     for f in fails:
         print("LIVE RUN TEST FAIL:", f)
-    print(f"LIVE RUN TEST: {'PASS' if not fails else 'FAIL'} (11 checks on the frozen L3 reads; {len(fails)} failures)")
+    print(f"LIVE RUN TEST: {'PASS' if not fails else 'FAIL'} (11 checks on the frozen L3 reads; --saved-only same bytes, no connection; {len(fails)} failures)")
     return 1 if fails else 0
 
 

@@ -34,7 +34,9 @@ is pasted below. Kylor Johnson is the only stakeholder; he reads your verdict.
    Re-derive at least one number yourself.
 4. **Tests mean something.** Run every suite: `run_rules.py`, the factory runner on `evals/golden_set.json` with and
    without `--strict`, `test_read_guard.py`, `test_foundation.py`, the path gate. Read the answers the cases now
-   produce, not only the totals. Each wrong answer must still trip on its own assertion: check two by hand.
+   produce, not only the totals. To see the six rerun clients' real output, run the live runner on saved reads only:
+   `python3 -I agents/data_ops/rules/run_live.py --saved-only --out <a scratch folder outside the repo>` (it can't open
+   a database connection; its output is byte for byte the plain runner's on the same saved reads). Each wrong answer must still trip on its own assertion: check two by hand.
 5. **Expectation edits.** Diff the golden set against `main`. Every changed expectation is in one of LOCKED item 9's
    classes and logged with its before and after; any other edit needs Kylor's yes, quoted.
 6. **Evidence kept apart.** Built, validated on real output and accepted are separate; fixture results are never

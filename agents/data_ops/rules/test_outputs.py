@@ -120,6 +120,31 @@ def run() -> list[str]:
     expect("lint: the opposite, a client card with a question and no can't-see line, is not flagged",
            "b" not in h["client_no_question"])
 
+    # follow-ups item 7 (KNOWN_LIMITS row 19, LOCKED 43): one question, one reply from the fixed set, every card
+    note = ("For SuperCat support (not shown to the client):\n- On each reply (LOCKED 43): \"This is expected\": "
+            "write a mark.")
+    one = ("[Needs a yes] Your sales file is left out.\nIs this expected? Reply \"This is expected\" and we stop "
+           "asking.\nDetails:\n- Codes: 167HO.")
+    expect("one-question lint: the good card passes", charter_lint.one_question(one, note) == [])
+    for why, card in (
+            ("a second question in other words",
+             one + "\nLet us know as well whether the customer codes below are closed accounts."),
+            ("a second literal question", one + "\nAre the customer codes below closed accounts?"),
+            ("a statement ask", one.replace("asking.", "asking.") + "\nTell us if any were real."),
+            ("a reply outside the fixed set", one.replace('"This is expected"', '"Yes, closed"')),
+            ("no reply instruction", one.replace(' Reply "This is expected" and we stop asking.', "")),
+            ("two reply instructions", one + '\nReply "Done" once it\'s changed.'),
+    ):
+        expect(f"one-question lint catches {why}", bool(charter_lint.one_question(card, note)))
+    expect("one-question lint: a reply whose next step the note doesn't name is caught",
+           bool(charter_lint.one_question(one, "For SuperCat support (not shown to the client):")))
+    expect("one-question lint: a quoted label with a question mark isn't a question",
+           charter_lint.one_question(one.replace("Codes: 167HO.", 'Turn off "Require Photos?" in settings.'),
+                                     note) == [])
+    expect("one-question lint: the five-part heading that restates the reply isn't a second instruction",
+           charter_lint.one_question(one.replace("Details:", 'Details:\nOr approve and we fix it (reply "Done"):'),
+                                     note + '; "Done": check.') == [])
+
     from common import Result, quantifier_record
 
     r = Result("X", "0", NOTHING, 3, 3, "Every customer in the file loaded.\nWhat we checked: 3 of 3.")

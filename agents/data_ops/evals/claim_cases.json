@@ -135,6 +135,30 @@
      "as_of": "2026-11-04"
     },
     "source": "server_code"
+   },
+   {
+    "id": "window",
+    "value": 30,
+    "subject_kind": "load",
+    "subject_name": "F0",
+    "metric": "window_days",
+    "scope": "read",
+    "period": {
+     "as_of": "2026-10-26T12:40"
+    },
+    "source": "import_log"
+   },
+   {
+    "id": "field.Territory2",
+    "value": "Territory2",
+    "subject_kind": "feed",
+    "subject_name": "Customers",
+    "metric": "code",
+    "scope": "all",
+    "period": {
+     "as_of": "2026-10-26T12:40"
+    },
+    "source": "import_log"
    }
   ],
   "cr1_f51_oct26": [
@@ -4220,6 +4244,115 @@
         },
         "cites": [
          "loads"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "window-uncited-trip",
+   "opposite": "window-cited-ok",
+   "expect": {
+    "dropped": [
+     [
+      "line",
+      "no_bare_numbers"
+     ]
+    ]
+   },
+   "_why": "follow-ups item 13: a window length no fact backs is still dropped",
+   "card": {
+    "as_of": "2026-10-26T12:40",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "Evaluated 259 of 259 loads, not 30 days.",
+        "about": {
+         "kind": "load"
+        },
+        "cites": [
+         "loads"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "window-cited-ok",
+   "expect": {},
+   "card": {
+    "as_of": "2026-10-26T12:40",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "Evaluated 259 of 259 loads, not 30 days.",
+        "about": {
+         "kind": "load"
+        },
+        "cites": [
+         "loads",
+         "window"
+        ]
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "field-uncited-trip",
+   "opposite": "field-cited-ok",
+   "expect": {
+    "dropped": [
+     [
+      "line",
+      "no_bare_numbers"
+     ]
+    ]
+   },
+   "_why": "follow-ups item 13: a field name with a digit, cited as nothing, is still dropped",
+   "card": {
+    "as_of": "2026-10-26T12:40",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "The whole column was skipped in every row: Territory2.",
+        "about": {
+         "kind": "load"
+        },
+        "cites": []
+       }
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "field-cited-ok",
+   "expect": {},
+   "card": {
+    "as_of": "2026-10-26T12:40",
+    "parts": [
+     {
+      "name": "line",
+      "claims": [
+       {
+        "text": "The whole column was skipped in every row: Territory2.",
+        "about": {
+         "kind": "load"
+        },
+        "cites": [
+         "field.Territory2"
         ]
        }
       ]

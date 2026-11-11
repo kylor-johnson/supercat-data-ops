@@ -1,89 +1,349 @@
 {
-  "rule": "Every record line cites one or more ids below. Kind decides the label a line may carry: kylor, read, code, doc, transcript and ticket may back Verified; summary and board back Inferred only. Private refs (call titles, links, real names) resolve only in the private key, never here.",
-  "sources": {
-    "K-1106": {"kind": "kylor", "what": "Kylor's words in the orchestrator's private integration timelines file, 2026-11-06"},
-    "K-1110": {"kind": "kylor", "what": "Kylor's words in the orchestrator's private addendum, 2026-11-10"},
-    "K-1110b": {"kind": "kylor", "what": "Kylor's answer at step 3 Stop 1, 2026-11-10 (plan/LOCKED.md item 34): the org's August inventory was a one-off onboarding import; no live inventory feed yet"},
-    "CODE-EXPORT": {"kind": "code", "what": "supercat_server 9a42cee9c, OrderExporting.export_order?: non-Confirmed orders are held back only when the org's skip non-confirmed orders setting is on (plan/LOCKED.md item 34)"},
-    "R-1106-l4_held": {"kind": "read", "what": "saved live-run read l4_held, 2026-11-06 (holds the org's skip non-confirmed orders setting)"},
-    "LOCKED-26": {"kind": "kylor", "what": "plan/LOCKED.md item 26"},
-    "T-L1-1013": {"kind": "transcript", "what": "L1 go-live call transcript, 2026-10-13 (read 2026-11-10; private ref)"},
-    "T-L3-1030": {"kind": "transcript", "what": "L3 finalize call transcript, 2026-10-30, 08:43 to 09:18 (read by the orchestrator; private timelines file)"},
-    "DOC-QBO": {"kind": "doc", "what": "supercat_server master docs/QUICKBOOKS_INTEGRATION.md, read at 9a42cee9c"},
-    "DOC-X1": {"kind": "doc", "what": "supercat_server master, exporter X1's integration doc, read at 9a42cee9c"},
-    "PR-1288": {"kind": "code", "what": "supercat_server PR 1288, merged 2022-04-28"},
-    "PR-1313": {"kind": "code", "what": "supercat_server PR 1313, merged 2022-05-06"},
-    "PR-2420": {"kind": "code", "what": "supercat_server PR 2420, exporter X1 first version, merged 2026-01-22"},
-    "PR-2655": {"kind": "code", "what": "supercat_server PR 2655, inventory file from on-hand quantities, merged 2026-10-08"},
-    "PR-2662": {"kind": "code", "what": "supercat_server PR 2662, merged 2026-10-14"},
-    "PR-2663": {"kind": "code", "what": "supercat_server PR 2663, merged 2026-10-15"},
-    "PR-2672": {"kind": "code", "what": "supercat_server PR 2672, merged 2026-10-28"},
-    "PR-2679": {"kind": "code", "what": "supercat_server PR 2679, merged 2026-10-28"},
-    "PR-2680": {"kind": "code", "what": "supercat_server PR 2680, merged 2026-10-28"},
-    "PR-2705": {"kind": "code", "what": "supercat_server PR 2705, merged 2026-11-04"},
-    "PR-2706": {"kind": "code", "what": "supercat_server PR 2706, import-job active count, merged 2026-11-04"},
-    "PR-2724": {"kind": "code", "what": "supercat_server PR 2724, open"},
-    "PR-2725": {"kind": "code", "what": "supercat_server PR 2725, open"},
-    "R-1106-a1_orders": {"kind": "read", "what": "saved live-run read a1_orders, 2026-11-06"},
-    "R-1106-a1_failed": {"kind": "read", "what": "saved live-run read a1_failed, 2026-11-06"},
-    "R-1106-ledger_counts": {"kind": "read", "what": "saved live-run read ledger_counts, 2026-11-06, window from 2026-08-08"},
-    "R-1106-recipients": {"kind": "read", "what": "saved live-run read recipients, 2026-11-06"},
-    "R-1104-ledger": {"kind": "read", "what": "saved load-ledger read, 2026-11-04 (evals/fixtures/LEDGER-F51-read.json)"},
-    "R-1103-push_orgs": {"kind": "read", "what": "saved push-org read, 2026-11-03"},
-    "HS-15166": {"kind": "ticket", "what": "HelpScout 15166, saved sweep excerpt"},
-    "HS-15210": {"kind": "ticket", "what": "HelpScout 15210, saved sweep excerpt"},
-    "HS-15226": {"kind": "ticket", "what": "HelpScout 15226, saved sweep excerpt"},
-    "HS-15293": {"kind": "ticket", "what": "HelpScout 15293, saved sweep excerpt"},
-    "HS-15294": {"kind": "ticket", "what": "HelpScout 15294, saved sweep excerpt"},
-    "HS-15595": {"kind": "ticket", "what": "HelpScout 15595, saved sweep excerpt (open)"},
-    "BOARD-1019": {"kind": "board", "what": "research board and Onboarding Reality: two-brand inventory fix, 2026-10-19"},
-    "CODE-SRV-0910": {"kind": "code", "what": "supercat_server origin/master 9a42cee9c (read 2026-11-10): the importer dispatcher app/models/importer/org_importer.rb:1727-1752 and each importer named in IMPORT_BEHAVIOR.md"},
-    "CODE-QBO-JOBS": {"kind": "code", "what": "supercat_server 9a42cee9c app/models/cron_task.rb:505-517 and app/services/quickbooks/ (customer, catalog and sales imports; inventory exporter)"},
-    "CODE-PULL": {"kind": "code", "what": "supercat_server 9a42cee9c app/services/order_exporting/pull.rb and app/controllers/ext_controller.rb:12-73: a Pull org's orders wait for the client's system to fetch them and mark them sent"},
-    "CODE-ERRMAIL": {"kind": "code", "what": "supercat_server 9a42cee9c app/models/importer.rb:280-286 and app/services/order_exporting.rb:124-128: import errors and order export errors go to the same error-email recipients"},
-    "CODE-CDN": {"kind": "code", "what": "supercat_server 9a42cee9c app/services/cdn_image_sync.rb:78: a picture sync writes '<Model> Downloads' to the import log; not a file type"},
-    "DEPLOY-ANSIBLE": {"kind": "code", "what": "supercat_deploy master 6dff73b config-cron.yml (read 2026-11-10, read-only): lines 13-19 data import every minute; 36-43 one client's X5 product and inventory update at minute 0 of hours 0-16, 19-21 and 23; 44-51 that client's X5 full process commented out; 52-59 one client's X1 full import at 04:00; 116-123 image import every 3 minutes (which client each entry names: private key)"},
-    "DEPLOY-HELM": {"kind": "code", "what": "infrastructure_helm main 9ef88cf applications/supercat-server/values-prod.yaml:1263-1385 (read 2026-11-10, read-only): one client's QuickBooks customer import 06:00 UTC, catalog import 06:30, inventory export 07:00, sales import 07:30, each suspend: false"},
-    "DEPLOY-SYNC": {"kind": "code", "what": "supercat_deploy 6dff73b roles/import_file_staging/templates/loop_sync_import_files.sh:29 (FTP to S3 every 10 seconds) and config-cron.yml:6-12 (file catalog every 3 minutes)"},
-    "DOC-PIPE": {"kind": "doc", "what": "supercat_server 9a42cee9c docs/IMPORT_PIPELINE_INFRASTRUCTURE.md: FTP-based and API-pull imports"},
-    "KB-FTP": {"kind": "doc", "what": "https://supercatsolutions.com/knowledgebase/ecat-ftp-site (updated Jan 27, 2026)"},
-    "KB-MULTI": {"kind": "doc", "what": "https://supercatsolutions.com/knowledgebase/multi-file-product-update"},
-    "KB-BATCH": {"kind": "doc", "what": "https://supercatsolutions.com/knowledgebase/batch-order-transfer-api (pull)"},
-    "KB-PUSH": {"kind": "doc", "what": "https://supercatsolutions.com/knowledgebase/json-order-export-push"},
-    "KB-PORTAL": {"kind": "doc", "what": "https://supercatsolutions.com/knowledgebase/sales-portal-file-specifications"},
-    "R-1110-settings": {"kind": "read", "what": "step 4 read, 2026-11-10: the org's import and export settings and error-recipient count (rules/data_map_reads.py SETTINGS_SQL; private receipts)"},
-    "R-1110-census": {"kind": "read", "what": "step 4 read, 2026-11-10: every import-log label, 2026-05-10 to 2026-11-10, with loads, days, first and last load (data_map_reads.py CENSUS_SQL)"},
-    "R-1110-intsettings": {"kind": "read", "what": "step 4 read, 2026-11-10: integration settings by key whitelist (data_map_reads.py INT_SETTINGS_SQL)"},
-    "R-1110-ledger": {"kind": "read", "what": "step 4 read, 2026-11-10: load ledger with text, last 30 days (L5: Nov 7 to 10, the 500-event limit; L6: Oct 11 to Nov 10)"},
-    "T-L4-1009": {"kind": "transcript", "what": "L4 admin training call transcript, 2026-10-09 (private ref)"},
-    "HS-12941": {"kind": "ticket", "what": "HelpScout 12941, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-13270": {"kind": "ticket", "what": "HelpScout 13270, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-13847": {"kind": "ticket", "what": "HelpScout 13847, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-13910": {"kind": "ticket", "what": "HelpScout 13910, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-13946": {"kind": "ticket", "what": "HelpScout 13946, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-13985": {"kind": "ticket", "what": "HelpScout 13985, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-14067": {"kind": "ticket", "what": "HelpScout 14067, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-14226": {"kind": "ticket", "what": "HelpScout 14226, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-14294": {"kind": "ticket", "what": "HelpScout 14294, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-14318": {"kind": "ticket", "what": "HelpScout 14318, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-14833": {"kind": "ticket", "what": "HelpScout 14833, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-14949": {"kind": "ticket", "what": "HelpScout 14949, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-15231": {"kind": "ticket", "what": "HelpScout 15231, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-15268": {"kind": "ticket", "what": "HelpScout 15268, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-15282": {"kind": "ticket", "what": "HelpScout 15282, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-15326": {"kind": "ticket", "what": "HelpScout 15326, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-15447": {"kind": "ticket", "what": "HelpScout 15447, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-15468": {"kind": "ticket", "what": "HelpScout 15468, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-15492": {"kind": "ticket", "what": "HelpScout 15492, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-15583": {"kind": "ticket", "what": "HelpScout 15583, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-15591": {"kind": "ticket", "what": "HelpScout 15591, read 2026-11-10 through BigQuery (private excerpt)"},
-    "HS-15596": {"kind": "ticket", "what": "HelpScout 15596, read 2026-11-10 through BigQuery (private excerpt)"},
-    "CODE-X1-JOB": {"kind": "code", "what": "supercat_server 9a42cee9c, exporter X1 catalog importer (its folder under app/services/ names the client: private key), lines 45-50, 102, 124-147: one job queues products, taxonomies, stories and inventory; the org's pricing file setting is merged into products"},
-    "CODE-X5-JOB": {"kind": "code", "what": "supercat_server 9a42cee9c, exporter X5 importer under app/models/importer/ (its file name: private key), lines 43-123, and cron_task.rb:433-452: the product and inventory update queues products.csv and inventory.csv; the full process also queues customers.csv"},
-    "CODE-ORDERS-OUT": {"kind": "code", "what": "supercat_server 9a42cee9c app/services/order_exporting.rb:30-52, 110-114, 124-128 (a push is one try per submit or Re-send; nothing retries on its own; from the third failure each failed try emails the error recipients; held orders are skipped), app/models/order.rb:47, 86 and app/controllers/ext_controller.rb:12-82 (a pull returns at most 100 unexported orders, oldest first, held orders included; the client marks what it took); FUNDAMENTALS.md section 4"},
-    "R-1110-loaded-inv-L1": {"kind": "read", "what": "step 5 read, 2026-11-10: active products and how many have stock (rules/loaded_count_reads.py INVENTORY_LOADED_SQL), L1; private receipt"},
-    "R-1110-loaded-inv-L4": {"kind": "read", "what": "step 5 read, 2026-11-10: active products and how many have stock (INVENTORY_LOADED_SQL), L4; private receipt"},
-    "R-1110-loaded-inv-L6": {"kind": "read", "what": "step 5 read, 2026-11-10: active products and how many have stock (INVENTORY_LOADED_SQL), L6; private receipt"},
-    "R-1110-loaded-sales-L6": {"kind": "read", "what": "step 5 read, 2026-11-10: sales lines loaded and customers covered (rules/loaded_count_reads.py SALES_LOADED_SQL), L6; private receipt"}
+ "rule": "Every record line cites one or more ids below. Kind decides the label a line may carry: kylor, read, code, doc, transcript and ticket may back Verified; summary and board back Inferred only. Private refs (call titles, links, real names) resolve only in the private key, never here.",
+ "sources": {
+  "K-1106": {
+   "kind": "kylor",
+   "what": "Kylor's words in the orchestrator's private integration timelines file, 2026-11-06"
+  },
+  "K-1110": {
+   "kind": "kylor",
+   "what": "Kylor's words in the orchestrator's private addendum, 2026-11-10"
+  },
+  "K-1110b": {
+   "kind": "kylor",
+   "what": "Kylor's answer at step 3 Stop 1, 2026-11-10 (plan/LOCKED.md item 34): the org's August inventory was a one-off onboarding import; no live inventory feed yet"
+  },
+  "CODE-EXPORT": {
+   "kind": "code",
+   "what": "supercat_server 9a42cee9c, OrderExporting.export_order?: non-Confirmed orders are held back only when the org's skip non-confirmed orders setting is on (plan/LOCKED.md item 34)"
+  },
+  "R-1106-l4_held": {
+   "kind": "read",
+   "what": "saved live-run read l4_held, 2026-11-06 (holds the org's skip non-confirmed orders setting)"
+  },
+  "LOCKED-26": {
+   "kind": "kylor",
+   "what": "plan/LOCKED.md item 26"
+  },
+  "T-L1-1013": {
+   "kind": "transcript",
+   "what": "L1 go-live call transcript, 2026-10-13 (read 2026-11-10; private ref)"
+  },
+  "T-L3-1030": {
+   "kind": "transcript",
+   "what": "L3 finalize call transcript, 2026-10-30, 08:43 to 09:18 (read by the orchestrator; private timelines file)"
+  },
+  "DOC-QBO": {
+   "kind": "doc",
+   "what": "supercat_server master docs/QUICKBOOKS_INTEGRATION.md, read at 9a42cee9c"
+  },
+  "DOC-X1": {
+   "kind": "doc",
+   "what": "supercat_server master, exporter X1's integration doc, read at 9a42cee9c"
+  },
+  "PR-1288": {
+   "kind": "code",
+   "what": "supercat_server PR 1288, merged 2022-04-28"
+  },
+  "PR-1313": {
+   "kind": "code",
+   "what": "supercat_server PR 1313, merged 2022-05-06"
+  },
+  "PR-2420": {
+   "kind": "code",
+   "what": "supercat_server PR 2420, exporter X1 first version, merged 2026-01-22"
+  },
+  "PR-2655": {
+   "kind": "code",
+   "what": "supercat_server PR 2655, inventory file from on-hand quantities, merged 2026-10-08"
+  },
+  "PR-2662": {
+   "kind": "code",
+   "what": "supercat_server PR 2662, merged 2026-10-14"
+  },
+  "PR-2663": {
+   "kind": "code",
+   "what": "supercat_server PR 2663, merged 2026-10-15"
+  },
+  "PR-2672": {
+   "kind": "code",
+   "what": "supercat_server PR 2672, merged 2026-10-28"
+  },
+  "PR-2679": {
+   "kind": "code",
+   "what": "supercat_server PR 2679, merged 2026-10-28"
+  },
+  "PR-2680": {
+   "kind": "code",
+   "what": "supercat_server PR 2680, merged 2026-10-28"
+  },
+  "PR-2705": {
+   "kind": "code",
+   "what": "supercat_server PR 2705, merged 2026-11-04"
+  },
+  "PR-2706": {
+   "kind": "code",
+   "what": "supercat_server PR 2706, import-job active count, merged 2026-11-04"
+  },
+  "PR-2724": {
+   "kind": "code",
+   "what": "supercat_server PR 2724, open"
+  },
+  "PR-2725": {
+   "kind": "code",
+   "what": "supercat_server PR 2725, open"
+  },
+  "R-1106-a1_orders": {
+   "kind": "read",
+   "what": "saved live-run read a1_orders, 2026-11-06"
+  },
+  "R-1106-a1_failed": {
+   "kind": "read",
+   "what": "saved live-run read a1_failed, 2026-11-06"
+  },
+  "R-1106-ledger_counts": {
+   "kind": "read",
+   "what": "saved live-run read ledger_counts, 2026-11-06, window from 2026-08-08"
+  },
+  "R-1106-recipients": {
+   "kind": "read",
+   "what": "saved live-run read recipients, 2026-11-06"
+  },
+  "R-1104-ledger": {
+   "kind": "read",
+   "what": "saved load-ledger read, 2026-11-04 (evals/fixtures/LEDGER-F51-read.json)"
+  },
+  "R-1103-push_orgs": {
+   "kind": "read",
+   "what": "saved push-org read, 2026-11-03"
+  },
+  "HS-15166": {
+   "kind": "ticket",
+   "what": "HelpScout 15166, saved sweep excerpt"
+  },
+  "HS-15210": {
+   "kind": "ticket",
+   "what": "HelpScout 15210, saved sweep excerpt"
+  },
+  "HS-15226": {
+   "kind": "ticket",
+   "what": "HelpScout 15226, saved sweep excerpt"
+  },
+  "HS-15293": {
+   "kind": "ticket",
+   "what": "HelpScout 15293, saved sweep excerpt"
+  },
+  "HS-15294": {
+   "kind": "ticket",
+   "what": "HelpScout 15294, saved sweep excerpt"
+  },
+  "HS-15595": {
+   "kind": "ticket",
+   "what": "HelpScout 15595, saved sweep excerpt (open)"
+  },
+  "BOARD-1019": {
+   "kind": "board",
+   "what": "research board and Onboarding Reality: two-brand inventory fix, 2026-10-19"
+  },
+  "CODE-SRV-0910": {
+   "kind": "code",
+   "what": "supercat_server origin/master 9a42cee9c (read 2026-11-10): the importer dispatcher app/models/importer/org_importer.rb:1727-1752 and each importer named in IMPORT_BEHAVIOR.md"
+  },
+  "CODE-QBO-JOBS": {
+   "kind": "code",
+   "what": "supercat_server 9a42cee9c app/models/cron_task.rb:505-517 and app/services/quickbooks/ (customer, catalog and sales imports; inventory exporter)"
+  },
+  "CODE-PULL": {
+   "kind": "code",
+   "what": "supercat_server 9a42cee9c app/services/order_exporting/pull.rb and app/controllers/ext_controller.rb:12-73: a Pull org's orders wait for the client's system to fetch them and mark them sent"
+  },
+  "CODE-ERRMAIL": {
+   "kind": "code",
+   "what": "supercat_server 9a42cee9c app/models/importer.rb:280-286 and app/services/order_exporting.rb:124-128: import errors and order export errors go to the same error-email recipients"
+  },
+  "CODE-CDN": {
+   "kind": "code",
+   "what": "supercat_server 9a42cee9c app/services/cdn_image_sync.rb:78: a picture sync writes '<Model> Downloads' to the import log; not a file type"
+  },
+  "DEPLOY-ANSIBLE": {
+   "kind": "code",
+   "what": "supercat_deploy master 6dff73b config-cron.yml (read 2026-11-10, read-only): lines 13-19 data import every minute; 36-43 one client's X5 product and inventory update at minute 0 of hours 0-16, 19-21 and 23; 44-51 that client's X5 full process commented out; 52-59 one client's X1 full import at 04:00; 116-123 image import every 3 minutes (which client each entry names: private key)"
+  },
+  "DEPLOY-HELM": {
+   "kind": "code",
+   "what": "infrastructure_helm main 9ef88cf applications/supercat-server/values-prod.yaml:1263-1385 (read 2026-11-10, read-only): one client's QuickBooks customer import 06:00 UTC, catalog import 06:30, inventory export 07:00, sales import 07:30, each suspend: false"
+  },
+  "DEPLOY-SYNC": {
+   "kind": "code",
+   "what": "supercat_deploy 6dff73b roles/import_file_staging/templates/loop_sync_import_files.sh:29 (FTP to S3 every 10 seconds) and config-cron.yml:6-12 (file catalog every 3 minutes)"
+  },
+  "DOC-PIPE": {
+   "kind": "doc",
+   "what": "supercat_server 9a42cee9c docs/IMPORT_PIPELINE_INFRASTRUCTURE.md: FTP-based and API-pull imports"
+  },
+  "KB-FTP": {
+   "kind": "doc",
+   "what": "https://supercatsolutions.com/knowledgebase/ecat-ftp-site (updated Jan 27, 2026)"
+  },
+  "KB-MULTI": {
+   "kind": "doc",
+   "what": "https://supercatsolutions.com/knowledgebase/multi-file-product-update"
+  },
+  "KB-BATCH": {
+   "kind": "doc",
+   "what": "https://supercatsolutions.com/knowledgebase/batch-order-transfer-api (pull)"
+  },
+  "KB-PUSH": {
+   "kind": "doc",
+   "what": "https://supercatsolutions.com/knowledgebase/json-order-export-push"
+  },
+  "KB-PORTAL": {
+   "kind": "doc",
+   "what": "https://supercatsolutions.com/knowledgebase/sales-portal-file-specifications"
+  },
+  "R-1110-settings": {
+   "kind": "read",
+   "what": "step 4 read, 2026-11-10: the org's import and export settings and error-recipient count (rules/data_map_reads.py SETTINGS_SQL; private receipts)"
+  },
+  "R-1110-census": {
+   "kind": "read",
+   "what": "step 4 read, 2026-11-10: every import-log label, 2026-05-10 to 2026-11-10, with loads, days, first and last load (data_map_reads.py CENSUS_SQL)"
+  },
+  "R-1110-intsettings": {
+   "kind": "read",
+   "what": "step 4 read, 2026-11-10: integration settings by key whitelist (data_map_reads.py INT_SETTINGS_SQL)"
+  },
+  "R-1110-ledger": {
+   "kind": "read",
+   "what": "step 4 read, 2026-11-10: load ledger with text, last 30 days (L5: Nov 7 to 10, the 500-event limit; L6: Oct 11 to Nov 10)"
+  },
+  "T-L4-1009": {
+   "kind": "transcript",
+   "what": "L4 admin training call transcript, 2026-10-09 (private ref)"
+  },
+  "HS-12941": {
+   "kind": "ticket",
+   "what": "HelpScout 12941, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-13270": {
+   "kind": "ticket",
+   "what": "HelpScout 13270, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-13847": {
+   "kind": "ticket",
+   "what": "HelpScout 13847, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-13910": {
+   "kind": "ticket",
+   "what": "HelpScout 13910, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-13946": {
+   "kind": "ticket",
+   "what": "HelpScout 13946, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-13985": {
+   "kind": "ticket",
+   "what": "HelpScout 13985, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-14067": {
+   "kind": "ticket",
+   "what": "HelpScout 14067, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-14226": {
+   "kind": "ticket",
+   "what": "HelpScout 14226, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-14294": {
+   "kind": "ticket",
+   "what": "HelpScout 14294, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-14318": {
+   "kind": "ticket",
+   "what": "HelpScout 14318, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-14833": {
+   "kind": "ticket",
+   "what": "HelpScout 14833, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-14949": {
+   "kind": "ticket",
+   "what": "HelpScout 14949, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-15231": {
+   "kind": "ticket",
+   "what": "HelpScout 15231, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-15268": {
+   "kind": "ticket",
+   "what": "HelpScout 15268, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-15282": {
+   "kind": "ticket",
+   "what": "HelpScout 15282, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-15326": {
+   "kind": "ticket",
+   "what": "HelpScout 15326, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-15447": {
+   "kind": "ticket",
+   "what": "HelpScout 15447, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-15468": {
+   "kind": "ticket",
+   "what": "HelpScout 15468, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-15492": {
+   "kind": "ticket",
+   "what": "HelpScout 15492, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-15583": {
+   "kind": "ticket",
+   "what": "HelpScout 15583, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-15591": {
+   "kind": "ticket",
+   "what": "HelpScout 15591, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "HS-15596": {
+   "kind": "ticket",
+   "what": "HelpScout 15596, read 2026-11-10 through BigQuery (private excerpt)"
+  },
+  "CODE-X1-JOB": {
+   "kind": "code",
+   "what": "supercat_server 9a42cee9c, exporter X1 catalog importer (its folder under app/services/ names the client: private key), lines 45-50, 102, 124-147: one job queues products, taxonomies, stories and inventory; the org's pricing file setting is merged into products"
+  },
+  "CODE-X5-JOB": {
+   "kind": "code",
+   "what": "supercat_server 9a42cee9c, exporter X5 importer under app/models/importer/ (its file name: private key), lines 43-123, and cron_task.rb:433-452: the product and inventory update queues products.csv and inventory.csv; the full process also queues customers.csv"
+  },
+  "CODE-ORDERS-OUT": {
+   "kind": "code",
+   "what": "supercat_server 9a42cee9c app/services/order_exporting.rb:30-52, 110-114, 124-128 (a push is one try per submit or Re-send; nothing retries on its own; from the third failure each failed try emails the error recipients; held orders are skipped), app/models/order.rb:47, 86 and app/controllers/ext_controller.rb:12-82 (a pull returns at most 100 unexported orders, oldest first, held orders included; the client marks what it took); FUNDAMENTALS.md section 4"
+  },
+  "R-1110-loaded-inv-L1": {
+   "kind": "read",
+   "what": "step 5 read, 2026-11-10: active products and how many have stock (rules/loaded_count_reads.py INVENTORY_LOADED_SQL), L1; private receipt"
+  },
+  "R-1110-loaded-inv-L4": {
+   "kind": "read",
+   "what": "step 5 read, 2026-11-10: active products and how many have stock (INVENTORY_LOADED_SQL), L4; private receipt"
+  },
+  "R-1110-loaded-inv-L6": {
+   "kind": "read",
+   "what": "step 5 read, 2026-11-10: active products and how many have stock (INVENTORY_LOADED_SQL), L6; private receipt"
+  },
+  "R-1110-loaded-sales-L6": {
+   "kind": "read",
+   "what": "step 5 read, 2026-11-10: sales lines loaded and customers covered (rules/loaded_count_reads.py SALES_LOADED_SQL), L6; private receipt"
+  },
+  "LOCKED-42": {
+   "kind": "kylor",
+   "what": "plan/LOCKED.md item 42 (Kylor, 2026-11-11, in chat)"
+  },
+  "CODE-X5-BUILD": {
+   "kind": "code",
+   "what": "supercat_server 9a42cee9c, exporter X5 importer under app/models/importer/ (its file name: private key): build_product_file_helper writes PRODUCT_FIELD_MAPPING.keys (line 350) as the header row before any record, into a tempfile it then copies; queue_files copies products.csv and inventory.csv into the org's import folder. It can't write a file whose only field is 'null'"
   }
+ }
 }

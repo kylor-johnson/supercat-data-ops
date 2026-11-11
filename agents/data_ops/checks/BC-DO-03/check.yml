@@ -2,6 +2,7 @@
 check: BC-DO-03
 title: A file loaded, but with refused lines or warnings
 rules:
+- RV1 v0.5 (follow-ups items 4 and 13): whose side each flagged file is on comes from the client data map (On SuperCat's side for a SuperCat-made file); the window and unknown field names cite their facts
 - RV1 v0.2 (rules/rv1_accepted_with_issues.py): one line per load in the note (load_ledger.per_load); A2 v0.2 keeps its own alert (BC-DO-02)
 audience: support (review items, Kylor's decision 1)
 typed: true
@@ -69,6 +70,11 @@ owns_cases:
 - MS-S1c-skipped-line
 - MS-S1f-unknown-header
 - MS-S1g-unmapped-items
+- RV1-L5-real
+- RV1-L5-first-dropped
+- RV1-L5-resend
+- RV1-L6-real
+- RV1-L6-first-dropped
 server_commit: 3b499ac27 (IMPORT_BEHAVIOR.md: one row vs whole file)
 needs:
 - need: schedule_and_service_identity
