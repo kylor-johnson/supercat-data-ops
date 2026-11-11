@@ -383,6 +383,8 @@
     "head_most": "{lost} of the {sent} customers in your last customers file aren't on your reps' iPads",
     "line_feed": "Since {since_day}, every customer update from {source} has left {them} out: {why}. Until that changes, reps can't see {them} or write orders for {them}.",
     "line_file": "Your customers file of {file_day} left {them} out: {why}. Until it loads, reps can't see {them} or write orders for {them}.",
+    "line_file_split": "Your customers file of {file_day} left {them} out. For {main_n} of them, {why}; the other {rest_n} are listed below, each with what eCat couldn't accept. Until a file with them loads, reps can't see {them} or write orders for {them}.",
+    "line_feed_split": "Since {since_day}, every customer update from {source} has left {them} out. For {main_n} of them, {why}; the other {rest_n} are listed below, each with what eCat couldn't accept. Until that changes, reps can't see {them} or write orders for {them}.",
     "line_wipe": "Your customers file of {file_day} {why_all}, so none of them loaded. Until a corrected file loads, reps see no customers and can't write orders.",
     "line_most": "Your customers file of {file_day} {why_all}, so {lost} of them didn't load. Until a corrected file loads, reps can't see them or write orders for them.",
     "why": {

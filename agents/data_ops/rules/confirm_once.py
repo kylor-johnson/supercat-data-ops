@@ -215,8 +215,7 @@ def _describe(feed: str, f: dict, ld: dict | None, ours: bool = False) -> list[s
                 + (f", about {share}% of the file" if share is not None else ""))
         lw = _loaded_words(ld)
         out.append(head + (f"; {lw}." if lw and share is not None else "."))
-        out.append(f"The log names {lt['logged']} of them: " + _reason_list(lt) + ". "
-                   + (f"The log counts the other {lt['unsorted']:,} without naming them." if lt["unsorted"] else ""))
+        out.append(f"The log names {lt['logged']} of them: " + _reason_list(lt) + ".")
     else:
         n = lt["logged"]
         what = (f"The {feed.lower()} SuperCat loaded for you on {when}" if ours
@@ -242,14 +241,15 @@ def _reason_list(lt: dict, bare: bool = False) -> str:
     return "; ".join(parts)
 
 
-def _codes_line(lt: dict, codes: list[str]) -> str:
+def _codes_line(lt: dict, codes: list[str], later: bool = False) -> str:
     n = sum(lt["codes"].get(c, 0) for c in codes)
     shown = ", ".join(codes[:8]) + (f" and {len(codes) - 8} more" if len(codes) > 8 else "")
     seen = (f"These codes come from the {lt['logged']} lines the log names; the log doesn't list the codes of the other "
             f"{lt['unsorted']:,}." if lt.get("unsorted") else "")
     return (f"The one thing to check: {n} {'line names' if n == 1 else 'lines name'} customer codes eCat doesn't have "
             f"({shown}). If those are closed accounts, that's fine; if they're live customers, they're missing from "
-            f"your customers file. {seen}").strip()
+            f"your customers file. {seen}"
+            + (" Once you've answered the question above, we ask about these codes on their own." if later else "")).strip()
 
 
 def _mover(ctx: dict, feed: str) -> dict | None:
@@ -348,15 +348,17 @@ def _question(ask, quiet, feeds, judged, loaded, ctx, checked, note, n) -> Resul
     why = [f"Why it looks expected: {'most of the lines' if mixed else 'every line'} the log shows "
            f"{'are' if mixed else 'is'} for items that aren't active products in eCat, and the rest of the file loads."
            if not only_codes else ""]
+    # review round 1: one question per card (LOCKED 1). On the pattern's card the customer codes are the one thing to
+    # check, not a second question; once the pattern is confirmed, the codes get their own card (state "codes").
     codes = [(_codes_line(feeds[ft]["latest"], judged[ft]["new_codes"] if judged[ft]["state"] == "codes"
-                          else judged[ft]["codes"])) for ft in ask if (judged[ft].get("new_codes") if judged[ft]["state"] == "codes" else judged[ft]["codes"])]
+                          else judged[ft]["codes"], later=not only_codes))
+             for ft in ask if (judged[ft].get("new_codes") if judged[ft]["state"] == "codes" else judged[ft]["codes"])]
     if only_codes:
         q = ("Are these customers closed accounts? Reply \"Yes, closed\" and we stop asking about these codes; a new "
              "code asks again.")
     else:
         q = ("Is this expected? Reply \"This is expected\" and we stop asking. We speak up again only if what loads "
-             "falls by 10% or more, or a new kind of line appears."
-             + (" Tell us too whether the customer codes below are closed accounts." if codes else ""))
+             "falls by 10% or more, or a new kind of line appears.")
     answer = "\n".join([f"[Needs a yes] {head}.", *body, q, "Details:", *[w for w in why if w], *codes,
                         *[f"Already confirmed as expected: {ft}." for ft in quiet],
                         f"What we checked: {checked}."])

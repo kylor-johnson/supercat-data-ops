@@ -448,7 +448,17 @@ def _evaluate(fx: dict) -> Result:
             start_at = c["current"]["start"]
             b.put("since_day", _day(start_at), raw=start_at, fid="run.current.start", metric="first_refused_at", scope="refused", **L)
             head = b.say(T("head_one")) if one else F("head_some")
-            line = F("line_feed") if feed else F("line_file")
+            # review round 1 (step 5): the main reason is said only for the customers it covers; when other reasons
+            # cover the rest, the line counts both and the list below gives each one
+            main_n = len(count[main])
+            if numbered and extras and main_n < lost:
+                b.put("main_n", main_n, fid="n.main_reason", kind="customer", metric="count", scope="refused",
+                      source="import_log", frm=frm)
+                b.put("rest_n", lost - main_n, fid="n.other_reasons", kind="customer", metric="count", scope="refused",
+                      source="import_log", frm=frm)
+                line = F("line_feed_split") if feed else F("line_file_split")
+            else:
+                line = F("line_feed") if feed else F("line_file")
         q, step_t, wd = T("q"), T("steps"), T("we_do")
         if feed:
             question = b.say(q["feed"])

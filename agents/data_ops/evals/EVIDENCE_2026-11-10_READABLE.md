@@ -77,3 +77,5 @@ records in the commit carrying this file; not merged
 7. What's next
    - A fresh reviewer; then the graded rerun's reads (step 5) on Kylor's yes.
 ```
+
+**Path:** step 5. Moved: confirm once (class M) and the five parts (class N) built and run on the six clients' saved reads; the four count reads; the every-load check in the live run and the release record; review round 1's two card fixes (one question per confirm-once card; the customers card's reason only for the customers it covers). Not touched: main, the orchestrator's files, the company repos, any org.
