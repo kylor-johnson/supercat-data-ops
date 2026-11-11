@@ -3,7 +3,28 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-11: step 5's readable findings at review round 3, branch `do/readable-findings`, not merged)
+## Current state (2026-11-11: step 5's readable findings merged at `b98cf8a78`; one follow-up fix on a branch, not reviewed)
+
+**Step 5's first part, findings a person can read and confirm-once (`plan/tasks/READABLE_FINDINGS.md`, LOCKED 39 to
+41), is merged at `b98cf8a78`** after three review rounds (`plan/reviews/do-readable-findings_round1.md` to
+`_round3.md`; round 3 STAMP). On main at the merge: golden set 365/365 plain and `--strict`, rule output 144/144,
+claim check 264 outputs / 0 dropped.
+
+**On branch `do/mixed-state-card`, pushed, not reviewed, not merged:** round 3's first "fix in the next step" item,
+made in the orchestrator's session on Kylor's word ("lets fix what the reviewer found now in this session"). When one
+confirm-once card would cover a file type the client confirmed and one they haven't, CO1 asks only about the
+unconfirmed one, lists the confirmed one as already confirmed, and holds its new customer codes for their own card
+(`rules/confirm_once.py` `_decide`, `_question`). Two new cases, CO-L6-mixed and its wrong answer
+CO-L6-mixed-asks-again (`evals/extract/readable_build_round3.py`); no saved answer changed. On the branch: golden set
+367/367 plain and `--strict`, claim check 266 outputs / 0 dropped. It needs a fresh reviewer before merge.
+
+**NOW:** a fresh reviewer for `do/mixed-state-card`; then a task note for the seven other items round 3's review
+lists (plus known limits row 19 and a saved-reads-only entry point for the live runner); Kylor's two open calls
+(whether a confirm-once question about a SuperCat-made file reaches L1, L2 and L4; whether L5's empty-files finding
+becomes a client card); then the graded rerun's reads on six clients, on Kylor's yes. Nothing is graded; nothing has
+been confirmed by a client; nothing reaches a client.
+
+## Earlier state (2026-11-11: step 5's readable findings at review round 3, not merged)
 
 **Step 5's first part, findings a person can read and confirm-once (`plan/tasks/READABLE_FINDINGS.md`, LOCKED 39 to
 41), is built on `do/readable-findings` and waits on review round 3.** Not merged. Stop 1 (`plan/stops/readable-findings_stop1.md`)
