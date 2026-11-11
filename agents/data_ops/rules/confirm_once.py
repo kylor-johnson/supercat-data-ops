@@ -313,7 +313,12 @@ def _decide(feeds, judged, loaded, ctx, n_loads) -> Result:
     if speak:
         return _speak(speak, feeds, judged, loaded, ctx, checked, note, n_loads)
     if ask:
-        return _question(ask, quiet, feeds, judged, loaded, ctx, checked, note, n_loads)
+        # review round 3: a card that would cover an unconfirmed type and a confirmed one asks only about the
+        # unconfirmed (LOCKED 39: quiet on a confirmed pattern). The confirmed type's new codes are held for their own
+        # card, which fires once this one is answered.
+        open_q = [ft for ft in ask if judged[ft]["state"] == "question"]
+        held = [ft for ft in ask if judged[ft]["state"] == "codes"] if open_q else []
+        return _question(open_q or ask, quiet, feeds, judged, loaded, ctx, checked, note, n_loads, held)
     lines = []
     for ft in quiet:
         lt, ld, mark = feeds[ft]["latest"], loaded.get(ft), _mark_for(ctx, ft)
@@ -327,7 +332,7 @@ def _decide(feeds, judged, loaded, ctx, n_loads) -> Result:
     return res
 
 
-def _question(ask, quiet, feeds, judged, loaded, ctx, checked, note, n) -> Result:
+def _question(ask, quiet, feeds, judged, loaded, ctx, checked, note, n, held=()) -> Result:
     big = ask[0]
     lt, ld = feeds[big]["latest"], loaded.get(big)
     only_codes = all(judged[ft]["state"] == "codes" or not judged[ft]["outside"] for ft in ask)
@@ -360,7 +365,7 @@ def _question(ask, quiet, feeds, judged, loaded, ctx, checked, note, n) -> Resul
         q = ("Is this expected? Reply \"This is expected\" and we stop asking. We speak up again only if what loads "
              "falls by 10% or more, or a new kind of line appears.")
     answer = "\n".join([f"[Needs a yes] {head}.", *body, q, "Details:", *[w for w in why if w], *codes,
-                        *[f"Already confirmed as expected: {ft}." for ft in quiet],
+                        *[f"Already confirmed as expected: {ft}." for ft in [*held, *quiet]],
                         f"What we checked: {checked}."])
     # review round 2: the reason for asking, by state. No mark: the confirm-once question. A mark (state "codes"): the
     # pattern was confirmed; the latest load names customer codes the mark doesn't list (Kylor, Stop 1 answer 2).
@@ -380,6 +385,13 @@ def _question(ask, quiet, feeds, judged, loaded, ctx, checked, note, n) -> Resul
                        + (f" (the mark lists {', '.join(listed)})" if listed else " (the mark lists no codes)")
                        + ". Don't ask the client to confirm the pattern again. Each code they call closed is added to "
                        "the mark, one by one (LOCKED 41(b))."]
+    for ft in held:
+        m = _mark_for(ctx, ft) or {}
+        note = note + [f"- {ft}: the pattern is already confirmed ({m.get('line', 'mark')}; by {m.get('who')}, "
+                       f"{m.get('who_role')}, on {m.get('when')}), so this card doesn't ask about it. The latest load "
+                       f"names customer codes the mark doesn't list: {', '.join(judged[ft]['new_codes'])}. They are "
+                       "held for their own card, after this one is answered (one question per card). Don't ask the "
+                       "client to confirm the pattern again."]
     return Result(RULE_ID, VERSION, ALERT, n, n, answer, note="\n".join(note), audience="client")
 
 

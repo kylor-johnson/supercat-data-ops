@@ -24,6 +24,8 @@ owns_cases:
 - CO-L6-two-questions
 - CO-L6-first-yes
 - CO-L6-first-yes-no-mark
+- CO-L6-mixed
+- CO-L6-mixed-asks-again
 - CO-L4-question
 - CO-L4-every-run
 - CO-MS-S1g-question
