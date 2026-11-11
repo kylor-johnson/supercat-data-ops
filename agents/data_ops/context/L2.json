@@ -1,31 +1,376 @@
 {
-  "org": "L2",
-  "same_org_as": ["F28"],
-  "as_of": "2026-11-10",
-  "lines": [
-    {"id": "L2-P1", "section": "order_push", "field": "erp", "value": "the client's own order API (exporter X1); orders sent on submit", "label": "Verified", "source": ["DOC-X1", "R-1106-a1_orders"]},
-    {"id": "L2-P2", "section": "order_push", "field": "live_since", "value": "before 2026-05-10", "label": "Inferred", "source": ["PR-2420", "R-1106-a1_failed"], "note": "exporter merged 2026-01-22; orders exported from the first days of the read window"},
-    {"id": "L2-P3", "section": "order_push", "field": "owner_role", "value": "SuperCat engineering built and runs it", "label": "Inferred", "source": ["DOC-X1", "PR-2420"]},
-    {"id": "L2-R1", "section": "order_rule", "field": "needs", "value": "a warehouse additional field on every order; the org's export URL set", "label": "Verified", "source": ["DOC-X1"]},
-    {"id": "L2-R2", "section": "order_rule", "field": "types", "value": {"follows_skip_setting": true, "skip_nonconfirmed": false}, "label": "Verified", "source": ["CODE-EXPORT", "R-1106-l4_held"], "note": "Quotes are meant to reach the ERP; a refused Quote is judged like any refused order (LOCKED 27, 34)"},
-    {"id": "L2-D1", "section": "feed", "field": "Products", "value": {"how": "SuperCat pull from the client's API, one scheduled job", "rhythm": "daily", "usual_time_utc": "04:04"}, "label": "Inferred", "source": ["DOC-X1", "R-1106-ledger_counts"], "note": "seen daily Oct 31 to Nov 6 only: the read hit its 500-event limit; the same job writes Product Stories, Taxonomies and Inventory"},
-    {"id": "L2-D2", "section": "feed", "field": "Product Stories", "value": {"how": "same job as Products", "rhythm": "daily", "usual_time_utc": "04:04"}, "label": "Inferred", "source": ["DOC-X1", "R-1106-ledger_counts"]},
-    {"id": "L2-D3", "section": "feed", "field": "Taxonomies", "value": {"how": "same job as Products", "rhythm": "daily", "usual_time_utc": "04:04"}, "label": "Inferred", "source": ["DOC-X1", "R-1106-ledger_counts"]},
-    {"id": "L2-D4", "section": "feed", "field": "Inventory", "value": {"how": "same job as Products", "rhythm": "daily", "usual_time_utc": "04:04"}, "label": "Inferred", "source": ["DOC-X1", "R-1106-ledger_counts"]},
-    {"id": "L2-D5", "section": "feed", "field": "Images", "value": {"how": "unknown", "rhythm": "irregular"}, "label": "Inferred", "source": ["K-1106", "R-1106-ledger_counts"], "note": "loads about every 15 minutes; not watched for misses (Stop 1 answer 8)"},
-    {"id": "L2-D6", "section": "feed", "field": "Customers", "value": {"how": "unknown", "rhythm": "irregular"}, "label": "Inferred", "source": ["R-1106-ledger_counts"]},
-    {"id": "L2-X1", "section": "error_email", "field": "recipients", "value": 1, "label": "Verified", "source": ["R-1106-recipients"]},
-    {"id": "L2-I1", "section": "intent", "field": "marked_intended", "value": [], "label": "Verified", "source": ["K-1110"]},
-    {"id": "L2-M1", "section": "data_in", "field": "Products", "value": {"source": "the client's catalog API, with the client's pricing file merged in", "mover": "SuperCat pull job (X1 catalog import, flat items on)", "schedule": "daily 04:00 on the job host's clock", "effect": "delta"}, "label": "Verified", "source": ["DEPLOY-ANSIBLE", "CODE-X1-JOB", "R-1110-intsettings", "R-1110-settings", "R-1110-census"], "note": "the log shows these loads at about 04:04 UTC every day"},
-    {"id": "L2-M2", "section": "data_in", "field": "Product Stories", "value": {"source": "the client's catalog API", "mover": "SuperCat pull job (X1 catalog import)", "schedule": "daily 04:00 on the job host's clock", "effect": "replace"}, "label": "Verified", "source": ["DEPLOY-ANSIBLE", "CODE-X1-JOB", "R-1110-census"]},
-    {"id": "L2-M3", "section": "data_in", "field": "Taxonomies", "value": {"source": "the client's catalog API", "mover": "SuperCat pull job (X1 catalog import)", "schedule": "daily 04:00 on the job host's clock", "effect": "replace"}, "label": "Verified", "source": ["DEPLOY-ANSIBLE", "CODE-X1-JOB", "R-1110-settings"]},
-    {"id": "L2-M4", "section": "data_in", "field": "Inventory", "value": {"source": "the client's catalog API", "mover": "SuperCat pull job (X1 catalog import)", "schedule": "daily 04:00 on the job host's clock", "effect": "replace"}, "label": "Verified", "source": ["DEPLOY-ANSIBLE", "CODE-X1-JOB", "R-1110-census"]},
-    {"id": "L2-M5", "section": "data_in", "field": "pricing file (org setting)", "value": {"source": "the client's price list", "mover": "uploaded by hand as an org setting (by the client's admin or SuperCat); merged into each day's products file", "schedule": "by hand (last upload 2026-11-02)", "effect": "rides_products"}, "label": "Verified", "source": ["R-1110-intsettings", "CODE-X1-JOB", "HS-13985", "HS-14226", "HS-14318"]},
-    {"id": "L2-M6", "section": "data_in", "field": "Customers", "value": {"source": "the client's customer file", "mover": "the client sends the file; it is uploaded by hand", "schedule": "by hand (18 loads in six months)", "effect": "replace"}, "label": "Verified", "source": ["HS-13910", "HS-13985", "R-1110-census"]},
-    {"id": "L2-M7", "section": "data_in", "field": "Images", "value": {"source": "pictures", "mover": "a picture in the FTP images folder; who puts it there: NOT CHECKED", "schedule": "picked up every 3 minutes by the image import (the KB says within 15)", "effect": "add"}, "label": "Inferred", "source": ["KB-FTP", "DEPLOY-ANSIBLE", "R-1110-census"]},
-    {"id": "L2-M8", "section": "data_in", "field": "Product Image Downloads", "value": {"source": "a picture sync", "mover": "SuperCat (not a file type)", "schedule": "irregular; last on 2026-09-29", "effect": "not_a_feed"}, "label": "Verified", "source": ["CODE-CDN", "R-1110-census"]},
-    {"id": "L2-T1", "section": "data_out", "field": "orders", "value": {"what": "each order to the client's order API", "how": "pushed on submit, one try per submit or Re-send (nothing retries on its own); from the third failure each failed try emails the error recipients; held orders are not pushed"}, "label": "Verified", "source": ["DOC-X1", "R-1106-a1_orders", "CODE-ORDERS-OUT"]},
-    {"id": "L2-T2", "section": "data_out", "field": "error emails", "value": {"what": "import errors and order export errors", "how": "to 1 recipient"}, "label": "Verified", "source": ["R-1110-settings", "CODE-ERRMAIL"]},
-    {"id": "L2-T3", "section": "data_out", "field": "portal history", "value": {"what": "none yet: order and invoice history was asked for on 2026-11-06", "how": "not built"}, "label": "Verified", "source": ["HS-15596", "R-1110-census"]}
-  ]
+ "org": "L2",
+ "same_org_as": [
+  "F28"
+ ],
+ "as_of": "2026-11-10",
+ "lines": [
+  {
+   "id": "L2-P1",
+   "section": "order_push",
+   "field": "erp",
+   "value": "the client's own order API (exporter X1); orders sent on submit",
+   "label": "Verified",
+   "source": [
+    "DOC-X1",
+    "R-1106-a1_orders"
+   ]
+  },
+  {
+   "id": "L2-P2",
+   "section": "order_push",
+   "field": "live_since",
+   "value": "before 2026-05-10",
+   "label": "Inferred",
+   "source": [
+    "PR-2420",
+    "R-1106-a1_failed"
+   ],
+   "note": "exporter merged 2026-01-22; orders exported from the first days of the read window"
+  },
+  {
+   "id": "L2-P3",
+   "section": "order_push",
+   "field": "owner_role",
+   "value": "SuperCat engineering built and runs it",
+   "label": "Inferred",
+   "source": [
+    "DOC-X1",
+    "PR-2420"
+   ]
+  },
+  {
+   "id": "L2-R1",
+   "section": "order_rule",
+   "field": "needs",
+   "value": "a warehouse additional field on every order; the org's export URL set",
+   "label": "Verified",
+   "source": [
+    "DOC-X1"
+   ]
+  },
+  {
+   "id": "L2-R2",
+   "section": "order_rule",
+   "field": "types",
+   "value": {
+    "follows_skip_setting": true,
+    "skip_nonconfirmed": false
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-EXPORT",
+    "R-1106-l4_held"
+   ],
+   "note": "Quotes are meant to reach the ERP; a refused Quote is judged like any refused order (LOCKED 27, 34)"
+  },
+  {
+   "id": "L2-D1",
+   "section": "feed",
+   "field": "Products",
+   "value": {
+    "how": "SuperCat pull from the client's API, one scheduled job",
+    "rhythm": "daily",
+    "usual_time_utc": "04:04"
+   },
+   "label": "Inferred",
+   "source": [
+    "DOC-X1",
+    "R-1106-ledger_counts"
+   ],
+   "note": "seen daily Oct 31 to Nov 6 only: the read hit its 500-event limit; the same job writes Product Stories, Taxonomies and Inventory"
+  },
+  {
+   "id": "L2-D2",
+   "section": "feed",
+   "field": "Product Stories",
+   "value": {
+    "how": "same job as Products",
+    "rhythm": "daily",
+    "usual_time_utc": "04:04"
+   },
+   "label": "Inferred",
+   "source": [
+    "DOC-X1",
+    "R-1106-ledger_counts"
+   ]
+  },
+  {
+   "id": "L2-D3",
+   "section": "feed",
+   "field": "Taxonomies",
+   "value": {
+    "how": "same job as Products",
+    "rhythm": "daily",
+    "usual_time_utc": "04:04"
+   },
+   "label": "Inferred",
+   "source": [
+    "DOC-X1",
+    "R-1106-ledger_counts"
+   ]
+  },
+  {
+   "id": "L2-D4",
+   "section": "feed",
+   "field": "Inventory",
+   "value": {
+    "how": "same job as Products",
+    "rhythm": "daily",
+    "usual_time_utc": "04:04"
+   },
+   "label": "Inferred",
+   "source": [
+    "DOC-X1",
+    "R-1106-ledger_counts"
+   ]
+  },
+  {
+   "id": "L2-D5",
+   "section": "feed",
+   "field": "Images",
+   "value": {
+    "how": "unknown",
+    "rhythm": "irregular"
+   },
+   "label": "Inferred",
+   "source": [
+    "K-1106",
+    "R-1106-ledger_counts"
+   ],
+   "note": "loads about every 15 minutes; not watched for misses (Stop 1 answer 8)"
+  },
+  {
+   "id": "L2-D6",
+   "section": "feed",
+   "field": "Customers",
+   "value": {
+    "how": "unknown",
+    "rhythm": "irregular"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1106-ledger_counts"
+   ]
+  },
+  {
+   "id": "L2-X1",
+   "section": "error_email",
+   "field": "recipients",
+   "value": 1,
+   "label": "Verified",
+   "source": [
+    "R-1106-recipients"
+   ]
+  },
+  {
+   "id": "L2-I1",
+   "section": "intent",
+   "field": "marked_intended",
+   "value": [],
+   "label": "Verified",
+   "source": [
+    "K-1110"
+   ]
+  },
+  {
+   "id": "L2-K1",
+   "section": "known_pattern",
+   "field": "outside_catalog",
+   "value": {
+    "quiet_feeds": [
+     "Inventory"
+    ],
+    "ours_to_support": true
+   },
+   "label": "Verified",
+   "source": [
+    "LOCKED-42"
+   ],
+   "note": "Kylor, 2026-11-11 (LOCKED 42a): inventory lines for items that aren't active products in eCat are expected without a mark; a line for a product the client's products file named and eCat refused keeps its finding; the outside-the-catalog lines of a file SuperCat makes go to support, On SuperCat's side"
+  },
+  {
+   "id": "L2-M1",
+   "section": "data_in",
+   "field": "Products",
+   "value": {
+    "source": "the client's catalog API, with the client's pricing file merged in",
+    "mover": "SuperCat pull job (X1 catalog import, flat items on)",
+    "schedule": "daily 04:00 on the job host's clock",
+    "effect": "delta"
+   },
+   "label": "Verified",
+   "source": [
+    "DEPLOY-ANSIBLE",
+    "CODE-X1-JOB",
+    "R-1110-intsettings",
+    "R-1110-settings",
+    "R-1110-census"
+   ],
+   "note": "the log shows these loads at about 04:04 UTC every day"
+  },
+  {
+   "id": "L2-M2",
+   "section": "data_in",
+   "field": "Product Stories",
+   "value": {
+    "source": "the client's catalog API",
+    "mover": "SuperCat pull job (X1 catalog import)",
+    "schedule": "daily 04:00 on the job host's clock",
+    "effect": "replace"
+   },
+   "label": "Verified",
+   "source": [
+    "DEPLOY-ANSIBLE",
+    "CODE-X1-JOB",
+    "R-1110-census"
+   ]
+  },
+  {
+   "id": "L2-M3",
+   "section": "data_in",
+   "field": "Taxonomies",
+   "value": {
+    "source": "the client's catalog API",
+    "mover": "SuperCat pull job (X1 catalog import)",
+    "schedule": "daily 04:00 on the job host's clock",
+    "effect": "replace"
+   },
+   "label": "Verified",
+   "source": [
+    "DEPLOY-ANSIBLE",
+    "CODE-X1-JOB",
+    "R-1110-settings"
+   ]
+  },
+  {
+   "id": "L2-M4",
+   "section": "data_in",
+   "field": "Inventory",
+   "value": {
+    "source": "the client's catalog API",
+    "mover": "SuperCat pull job (X1 catalog import)",
+    "schedule": "daily 04:00 on the job host's clock",
+    "effect": "replace"
+   },
+   "label": "Verified",
+   "source": [
+    "DEPLOY-ANSIBLE",
+    "CODE-X1-JOB",
+    "R-1110-census"
+   ]
+  },
+  {
+   "id": "L2-M5",
+   "section": "data_in",
+   "field": "pricing file (org setting)",
+   "value": {
+    "source": "the client's price list",
+    "mover": "uploaded by hand as an org setting (by the client's admin or SuperCat); merged into each day's products file",
+    "schedule": "by hand (last upload 2026-11-02)",
+    "effect": "rides_products"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1110-intsettings",
+    "CODE-X1-JOB",
+    "HS-13985",
+    "HS-14226",
+    "HS-14318"
+   ]
+  },
+  {
+   "id": "L2-M6",
+   "section": "data_in",
+   "field": "Customers",
+   "value": {
+    "source": "the client's customer file",
+    "mover": "the client sends the file; it is uploaded by hand",
+    "schedule": "by hand (18 loads in six months)",
+    "effect": "replace"
+   },
+   "label": "Verified",
+   "source": [
+    "HS-13910",
+    "HS-13985",
+    "R-1110-census"
+   ]
+  },
+  {
+   "id": "L2-M7",
+   "section": "data_in",
+   "field": "Images",
+   "value": {
+    "source": "pictures",
+    "mover": "a picture in the FTP images folder; who puts it there: NOT CHECKED",
+    "schedule": "picked up every 3 minutes by the image import (the KB says within 15)",
+    "effect": "add"
+   },
+   "label": "Inferred",
+   "source": [
+    "KB-FTP",
+    "DEPLOY-ANSIBLE",
+    "R-1110-census"
+   ]
+  },
+  {
+   "id": "L2-M8",
+   "section": "data_in",
+   "field": "Product Image Downloads",
+   "value": {
+    "source": "a picture sync",
+    "mover": "SuperCat (not a file type)",
+    "schedule": "irregular; last on 2026-09-29",
+    "effect": "not_a_feed"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-CDN",
+    "R-1110-census"
+   ]
+  },
+  {
+   "id": "L2-T1",
+   "section": "data_out",
+   "field": "orders",
+   "value": {
+    "what": "each order to the client's order API",
+    "how": "pushed on submit, one try per submit or Re-send (nothing retries on its own); from the third failure each failed try emails the error recipients; held orders are not pushed"
+   },
+   "label": "Verified",
+   "source": [
+    "DOC-X1",
+    "R-1106-a1_orders",
+    "CODE-ORDERS-OUT"
+   ]
+  },
+  {
+   "id": "L2-T2",
+   "section": "data_out",
+   "field": "error emails",
+   "value": {
+    "what": "import errors and order export errors",
+    "how": "to 1 recipient"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1110-settings",
+    "CODE-ERRMAIL"
+   ]
+  },
+  {
+   "id": "L2-T3",
+   "section": "data_out",
+   "field": "portal history",
+   "value": {
+    "what": "none yet: order and invoice history was asked for on 2026-11-06",
+    "how": "not built"
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15596",
+    "R-1110-census"
+   ]
+  }
+ ]
 }

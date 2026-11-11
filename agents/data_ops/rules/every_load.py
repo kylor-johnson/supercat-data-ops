@@ -29,7 +29,7 @@ import load_ledger
 from common import ALERT, NOT_CHECKED, NOTHING, Result, card5, day, parse_ts
 
 RULE_ID = "EL1"
-VERSION = "0.3"
+VERSION = "0.4"
 QUESTION = "Did every file I sent load, and what did each one do?"
 LIVE_SQL = load_ledger.LEDGER_SQL  # load_ledger.sql(org_id, now-30d, now, with_text=True)
 LIVE_SQL_WINDOW_DAYS = 30
@@ -347,7 +347,9 @@ def evaluate(fx: dict) -> Result:
     tail = (f"What we checked: {n} of {n} loads, {len(feeds)} file types ({', '.join(feeds)}). "
             + (f"File types with no check of their own: {', '.join(no_own)}. " if no_own else ""))
     conditions = set() if has_text else {"no_text"}
-    if findings:
+    if findings and _client_card(findings, ctx):
+        res = _card(findings, ctx, lines, n, feeds, no_own)
+    elif findings:
         said = summarize(findings)
         head = "Every load, every file type: " + "; ".join(said) + "."
         # v0.3 (step 5, LOCKED 40): five parts under the same headline (the run-record line doesn't change); whose
@@ -371,6 +373,75 @@ def evaluate(fx: dict) -> Result:
     res.conditions = conditions
     res.cover = load_ledger.coverage(led, LIVE_SQL_WINDOW_DAYS)
     return res
+
+
+# v0.4 (follow-ups item 2, LOCKED 42b): the null and empty files are a client card design (only Kylor reads it) when
+# the client context record names who sent them, with sources, and that sender is on the client's side. The card names
+# the sender; what wasn't checked (an upload by hand under the same name) goes to the support note only.
+def _client_card(findings: list[dict], ctx: dict) -> bool:
+    snd = ctx.get("sender") or {}
+    kinds = {f["kind"] for f in findings}
+    return (snd.get("side") == "client" and kinds <= {"null", "empty"}
+            and {f["feed"] for f in findings} <= set(snd.get("feeds") or []))
+
+
+def _card(findings: list[dict], ctx: dict, lines: list[str], n: int, feeds: list[str], no_own: list[str]) -> Result:
+    snd = ctx["sender"]
+    fs = sorted(findings, key=lambda f: f["at"])
+    first, last = parse_ts(fs[0]["at"][:19]), parse_ts(fs[-1]["at"][:19])
+    by = {}
+    for f in fs:
+        by.setdefault((f["kind"], f["feed"]), []).append(f)
+    what = []
+    for (kind, feed), xs in sorted(by.items(), key=lambda kv: kv[1][0]["at"]):
+        k = len(xs)
+        what.append(f"{k} {feed.lower()} {'file' if k == 1 else 'files'} "
+                    + ("held only the word \"null\"" if kind == "null" else "were empty" if k > 1 else "was empty"))
+    total = len(fs)
+    span = day(first) if first.date() == last.date() else f"{day(first, year=False)} to {day(last)}"
+    head = f"{total} of your files from {span} were empty, so nothing in them loaded"
+    line = (_and(what) + "; each was turned away whole, so it changed nothing, and nothing in it loaded.")
+    sender = snd["sender"]
+    question = (f"Can you ask {sender} not to send a file when the export comes back empty? Reply \"Done\" once "
+                "they've changed it, and we watch the next loads.")
+    happened = []
+    for (kind, feed), xs in sorted(by.items(), key=lambda kv: kv[1][0]["at"]):
+        a, b = parse_ts(xs[0]["at"][:19]), parse_ts(xs[-1]["at"][:19])
+        when = day(a) if a.date() == b.date() else f"{day(a, year=False)} to {day(b)}"
+        k = len(xs)
+        happened.append(f"{k} {feed.lower()} {'file' if k == 1 else 'files'}, {when}: "
+                        + ("each held only the word \"null\"" if kind == "null" else "each was empty"))
+    means = ["Nothing in those files loaded, so what eCat had stayed as it was, but those loads updated nothing."]
+    if any(f["feed"] == "Customers" for f in findings):
+        means.append("One thing to know: if a customers export ever comes back with only its header row, that "
+                     "file isn't turned away: it deletes every customer and loads none.")
+    source = [f"These files come from {sender}: they are sent to your FTP folder, not made by SuperCat's own "
+              f"Business Central job."]
+    tail = (f"{n} of {n} loads, {len(feeds)} file types ({', '.join(feeds)})")
+    answer = card5("alert", head, line, question, happened=happened, means=means, source=source, checked=tail + ".")
+    note = ["For SuperCat support (not shown to the client):", *[f"- {x}." for x in summarize(findings)],
+            f"- Who sent them ({snd['line']}; sources {', '.join(snd['sources'])}):"]
+    for feed in sorted({f["feed"] for f in findings}):
+        why = (snd.get("why") or {}).get(feed)
+        if why:
+            note.append(f"  - {feed}: {why}.")
+    note.append(f"- {_cap(snd['not_checked'])}: NOT CHECKED.")
+    if any(f["feed"] == "Customers" for f in findings):
+        note.append("- The header-only line on the card: customer_importer.rb:169-175 (a header-only customers file "
+                    "deletes every customer and loads none, with no fatal).")
+    if no_own:
+        note.append(f"- File types with no check of their own: {', '.join(no_own)}.")
+    note += ["- One line per load:", *lines]
+    res = Result(RULE_ID, VERSION, ALERT, n, n, answer, note="\n".join(note), audience="client")
+    return res
+
+
+def _and(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+
+
+def _cap(s: str) -> str:
+    return s[:1].upper() + s[1:]
 
 
 # The missing list (EVERY_LOAD.md "Who reads it"): which file types have a check of their own and which are line-only.

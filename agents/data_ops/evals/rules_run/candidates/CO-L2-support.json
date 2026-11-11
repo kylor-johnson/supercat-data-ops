@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Are the rows my files turn away ones I expect?",
+   "tool_facts": [
+    "rule CO1 v0.2",
+    "evaluated 6 of 6"
+   ],
+   "answer": "[Needs action] 5 inventory lines name products the products file turned away, so no stock shows for them.\nInventory: 5 lines in the load of November 6, 2026 name products the latest products load refused (P0351, P0352, P0353, P0354, P0355), so they should have matched; they keep a finding (LOCKED 42a).\nProduct Stories: 5 lines in the load of November 6, 2026 name items that aren't active products in eCat; SuperCat makes this file (SuperCat pull job (X1 catalog import), L2-M2, Verified), so it goes to support, not to the client (LOCKED 42a).\nWhat it means for the client: those products aren't in eCat, so reps see neither them nor their stock.\nDetails:\nOn SuperCat's side: SuperCat's own job or build makes these files (client data map: Inventory: L2-M4, Verified; Product Stories: L2-M2, Verified; Products: L2-M1, Verified). Support checks the products the products file turned away and the items the file names; nothing for the client to do.\nInventory: 11 lines in the latest load (November 6, 2026) name items that aren't active products in eCat: expected for this client without a mark (L2-K1, Verified); no question.\nWhat we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Inventory, Product Stories).",
+   "audience": "support",
+   "internal_note": "For SuperCat support (not shown to the client):\n- Inventory: latest load 2026-11-06 04:04 UTC; logged lines by kind: product_not_found 16; loads with the pattern: 2.\n- Inventory: what loaded: NOT CHECKED (no count read for this run).\n- Inventory: who sends it: SuperCat pull job (X1 catalog import) (L2-M4, Verified).\n- Product Stories: latest load 2026-11-06 04:04 UTC; logged lines by kind: product_not_found 5; loads with the pattern: 2.\n- Product Stories: what loaded: NOT CHECKED (no count read for this run).\n- Product Stories: who sends it: SuperCat pull job (X1 catalog import) (L2-M2, Verified).\n- Inventory: 11 lines in the latest load (November 6, 2026) name items that aren't active products in eCat: expected for this client without a mark (L2-K1, Verified); no question.\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED.",
+   "run_record_line": "Rows outside the catalog: finding. 5 inventory lines name products the products file turned away, so no stock shows for them. What we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Inventory, Product Stories). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED."
+  }
+ ]
+}

@@ -1,0 +1,598 @@
+{
+ "header": {
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "main track step 5 (plan/tasks/READABLE_FOLLOWUPS.md); built by evals/extract/followups_freeze.py",
+  "case": "CO-L1",
+  "constructed": false,
+  "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified lines (codes swapped for stand-ins).",
+  "org": "L1",
+  "as_of": "2026-11-06",
+  "window_days": 30,
+  "source": "live read 2026-11-06 (ledger_text, L1), loads of 2026-10-07 to 2026-11-06, Inventory and Products"
+ },
+ "context_code": "L1",
+ "ledger": [
+  {
+   "event_id": "L1-2016110",
+   "loaded_at": "2026-10-07 13:47:06",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 71,
+   "warnings": 14,
+   "block_chars": 8039,
+   "block_text": "Products\n  - - - :error\n      - 'Item not found: P0001 File: F0001 Line no: 422'\n    - - :error\n      - 'Item not found: P0002 BACKCARD L File: F0001 Line no: 2702'\n    - - :error\n      - 'Item not found: P0003 File: F0001 Line no: 2703'\n    - - :error\n      - 'Item not found: P0004 File: F0001 Line no: 2704'\n    - - :error\n      - 'Item not found: P0005 File: F0001 Line no: 2705'\n    - - :error\n      - 'Item not found: P0006 L File: F0001 Line no: 2706'\n    - - :error\n      - 'Item not found: P0006 S2 File: F0001 Line no: 2707'\n    - - :error\n      - 'Item not found: P0007 File: F0001 Line no: 2708'\n    - - :error\n      - 'Item not found: P0008 File: F0001 Line no: 2709'\n    - - :error\n      - 'Item not found: P0009 File: F0001 Line no: 2710'\n    - - :error\n      - 'Item not found: P0010 File: F0001 Line no: 2711'\n    - - :error\n      - 'Item not found: P0011 L File: F0001 Line no: 2712'\n    - - :error\n      - 'Item not found: P0011 S File: F0001 Line no: 2713'\n    - - :error\n      - 'Item not found: P0012 File: F0001 Line no: 2714'\n    - - :error\n      - 'Item not found: P0013 File: F0001 Line no: 5899'\n    - - :error\n      - 'Item not found: P0014 File: F0001 Line no: 5939'\n    - - :error\n      - 'Item not found: P0015 File: F0001 Line no: 5951'\n    - - :error\n      - 'Item not found: P0016 File: F0001 Line no: 5952'\n    - - :error\n      - 'Item not found: P0017 File: F0001 Line no: 5953'\n    - - :error\n      - 'Item not found: P0018 File: F0001 Line no: 5954'\n    - - :error\n      - 'Item not found: P0019 File: F0001 Line no: 6122'\n    - - :error\n      - 'Item not found: P0020 File: F0001 Line no: 6167'\n    - - :error\n      - 'Item not found: P0021 File: F0001 Line no: 6168'\n    - - :error\n      - 'Item not found: P0022 File: F0001 Line no: 6176'\n    - - :error\n      - 'Item not found: P0023 File: F0001 Line no: 6177'\n    - - :error\n      - 'Item not found: P0024 File: F0001 Line no: 6178'\n    - - :error\n      - 'Item not found: P0025 File: F0001 Line no: 6179'\n    - - :error\n      - 'Item not found: P0026 File: F0001 Line no: 6180'\n    - - :error\n      - 'Item not found: P0027 File: F0001 Line no: 6181'\n    - - :error\n      - 'Item not found: P0028 File: F0001 Line no: 6182'\n    - - :error\n      - 'Item not found: P0029 File: F0001 Line no: 6183'\n    - - :error\n      - 'Item not found: P0030 File: F0001 Line no: 6184'\n    - - :error\n      - 'Item not found: P0031 File: F0001 Line no: 6186'\n    - - :error\n      - 'Item not found: P0032 File: F0001 Line no: 6187'\n    - - :error\n      - 'Item not found: P0033 File: F0001 Line no: 6188'\n    - - :error\n      - 'Item not found: P0034 File: F0001 Line no: 6189'\n    - - :error\n      - 'Item not found: P0035 File: F0001 Line no: 6190'\n    - - :error\n      - 'Item not found: P0036 File: F0001 Line no: 6191'\n    - - :error\n      - 'Item not found: P0037 File: F0001 Line no: 6192'\n    - - :error\n      - 'Item not found: P0038 File: F0001 Line no: 6193'\n    - - :error\n      - 'Item not found: P0039 File: F0001 Line no: 6194'\n    - - :error\n      - 'Item not found: P0040 File: F0001 Line no: 6195'\n    - - :error\n      - 'Item not found: P0041 File: F0001 Line no: 6196'\n    - - :error\n      - 'Item not found: P0042 File: F0001 Line no: 6197'\n    - - :error\n      - 'Item not found: P0043 File: F0001 Line no: 6198'\n    - - :error\n      - 'Item not found: P0044 File: F0001 Line no: 6199'\n    - - :error\n      - 'Item not found: P0045 File: F0001 Line no: 6206'\n    - - :error\n      - 'Item not found: P0046 File: F0001 Line no: 6207'\n    - - :error\n      - 'Item not found: P0047 File: F0001 Line no: 6234'\n    - - :error\n      - 'Item not found: P0048 File: F0001 Line no: 6235'\n    - - :error\n      - 'Item not found: P0049 File: F0001 Line no: 6243'\n    - - :error\n      - 'Item not found: P0050 File: F0001 Line no: 6246'\n    - - :error\n      - 'Item not found: P0051 File: F0001 Line no: 6247'\n    - - :error\n      - 'Item not found: P0052 File: F0001 Line no: 6251'\n    - - :error\n      - 'Item not found: P0053 File: F0001 Line no: 6256'\n    - - :error\n      - 'Item not found: P0054 File: F0001 Line no: 6257'\n    - - :error\n      - 'Item not found: P0055 File: F0001 Line no: 6258'\n    - - :error\n      - 'Item not found: P0056 File: F0001 Line no: 6259'\n    - - :error\n      - 'Item not found: P0057 File: F0001 Line no: 6260'\n    - - :error\n      - 'Item not found: P0058 File: F0001 Line no: 6261'\n    - - :error\n      - 'Item not found: P0059 File: F0001 Line no: 6262'\n    - - :error\n      - 'Item not found: P0060 File: F0001 Line no: 6263'\n    - - :error\n      - 'Item not found: P0061 File: F0001 Line no: 6264'\n    - - :error\n      - 'Item not found: P0062 File: F0001 Line no: 6266'\n    - - :error\n      - 'Item not found: P0063 File: F0001 Line no: 6268'\n    - - :error\n      - 'Item not found: P0064 File: F0001 Line no: 6270'\n    - - :error\n      - 'Item not found: P0065 File: F0001 Line no: 6271'\n    - - :error\n      - 'Item not found: P0066 File: F0001 Line no: 6274'\n    - - :error\n      - 'Item not found: P0067 File: F0001 Line no: 6276'\n    - - :error\n      - 'Item not found: P0068 File: F0001 Line no: 6280'\n    - - :error\n      - 'Item not found: P0069 File: F0001 Line no: 6318'\n    - - :warning\n      - 'Line 815: Related item: ''P0071'' not found, BaseItemCode=P0070'\n    - - :warning\n      - 'Line 816: Related item: ''P0071'' not found, BaseItemCode=P0072'\n    - - :warning\n      - 'Line 817: Related item: ''P0071'' not found, BaseItemCode=P0073'\n    - - :warning\n      - 'Line 818: Related item: ''P0071'' not found, BaseItemCode=P0074'\n    - - :warning\n      - 'Line 819: Related item: ''P0071'' not found, BaseItemCode=P0075'\n    - - :warning\n      - 'Line 820: Related item: ''P0071'' not found, BaseItemCode=P0076'\n    - - :warning\n      - 'Line 821: Related item: ''P0071'' not found, BaseItemCode=P0077'\n    - - :warning\n      - 'Line 1857: Related item: ''P0079'' not found, BaseItemCode=P0078'\n    - - :warning\n      - 'Line 1858: Related item: ''P0079'' not found, BaseItemCode=P0080'\n    - - :warning\n      - 'Line 1883: Related item: ''P0082'' not found, BaseItemCode=P0081'\n    - - :warning\n      - 'Line 1884: Related item: ''P0082'' not found, BaseItemCode=P0083'\n    - - :warning\n      - 'Line 1885: Related item: ''P0082'' not found, BaseItemCode=P0084'\n    - - :warning\n      - 'Line 1886: Related item: ''P0082'' not found, BaseItemCode=P0085'\n    - - :warning\n      - 'Line 1887: Related item: ''P0082'' not found, BaseItemCode=P0086'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Item not found: ...",
+     "rows": 71,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Related item: Q not found, BaseItemCode=X",
+     "rows": 14,
+     "named": 14,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L1-2016434",
+   "loaded_at": "2026-10-07 17:46:44",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 2,
+   "block_chars": 225,
+   "block_text": "Products\n  - - - :warning\n      - 'Line 1858: Related item: ''P0079'' not found, BaseItemCode=P0078'\n    - - :warning\n      - 'Line 1859: Related item: ''P0079'' not found, BaseItemCode=P0080'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Related item: Q not found, BaseItemCode=X",
+     "rows": 2,
+     "named": 2,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L1-2017971",
+   "loaded_at": "2026-10-08 15:07:45",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2019449",
+   "loaded_at": "2026-10-09 11:54:27",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2019892",
+   "loaded_at": "2026-10-09 17:53:37",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2025863",
+   "loaded_at": "2026-10-13 13:06:37",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2025914",
+   "loaded_at": "2026-10-13 14:00:23",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2027382",
+   "loaded_at": "2026-10-14 12:10:28",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2031070",
+   "loaded_at": "2026-10-16 16:15:28",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 3,
+   "block_chars": 295,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 401: Product not found, record ignored., BaseItemCode=P0087'\n    - - :warning\n      - 'Line 402: Product not found, record ignored., BaseItemCode=P0088'\n    - - :warning\n      - 'Line 403: Product not found, record ignored., BaseItemCode=P0089'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 3,
+     "named": 3,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L1-2036047",
+   "loaded_at": "2026-10-19 14:37:37",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 3,
+   "block_chars": 294,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 401: Product not found, record ignored., BaseItemCode=P0087'\n    - - :warning\n      - 'Line 402: Product not found, record ignored., BaseItemCode=P0088'\n    - - :warning\n      - 'Line 403: Product not found, record ignored., BaseItemCode=P0089'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 3,
+     "named": 3,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L1-2037012",
+   "loaded_at": "2026-10-20 07:04:30",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 4,
+   "block_chars": 397,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 401: Product not found, record ignored., BaseItemCode=P0087'\n    - - :warning\n      - 'Line 402: Product not found, record ignored., BaseItemCode=P0088'\n    - - :warning\n      - 'Line 403: Product not found, record ignored., BaseItemCode=P0089'\n    - - :warning\n      - 'Line 6104: Product not found, record ignored., BaseItemCode=P0090'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 4,
+     "named": 4,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L1-2037530",
+   "loaded_at": "2026-10-20 15:00:36",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 4,
+   "block_chars": 397,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 401: Product not found, record ignored., BaseItemCode=P0087'\n    - - :warning\n      - 'Line 402: Product not found, record ignored., BaseItemCode=P0088'\n    - - :warning\n      - 'Line 403: Product not found, record ignored., BaseItemCode=P0089'\n    - - :warning\n      - 'Line 6104: Product not found, record ignored., BaseItemCode=P0090'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 4,
+     "named": 4,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L1-2037670",
+   "loaded_at": "2026-10-20 16:49:38",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 2,
+   "warnings": 0,
+   "block_chars": 179,
+   "block_text": "Products\n  - - - :error\n      - 'Item not found: P0091 File: F0001 Line no: 5703'\n    - - :error\n      - 'Item not found: P0092 File: F0001 Line no: 5755'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Item not found: ...",
+     "rows": 2,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L1-2040358",
+   "loaded_at": "2026-10-22 07:03:31",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2042031",
+   "loaded_at": "2026-10-23 07:03:46",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2042615",
+   "loaded_at": "2026-10-23 15:38:28",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2043713",
+   "loaded_at": "2026-10-24 07:03:31",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2045285",
+   "loaded_at": "2026-10-25 07:03:31",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2046903",
+   "loaded_at": "2026-10-26 07:03:44",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2047284",
+   "loaded_at": "2026-10-26 13:14:35",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2048543",
+   "loaded_at": "2026-10-27 07:03:29",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 10,
+   "block_chars": 985,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 496: Product not found, record ignored., BaseItemCode=P0093'\n    - - :warning\n      - 'Line 563: Product not found, record ignored., BaseItemCode=P0094'\n    - - :warning\n      - 'Line 564: Product not found, record ignored., BaseItemCode=P0095'\n    - - :warning\n      - 'Line 565: Product not found, record ignored., BaseItemCode=P0096'\n    - - :warning\n      - 'Line 2757: Product not found, record ignored., BaseItemCode=P0097'\n    - - :warning\n      - 'Line 2859: Product not found, record ignored., BaseItemCode=P0098'\n    - - :warning\n      - 'Line 2861: Product not found, record ignored., BaseItemCode=P0099'\n    - - :warning\n      - 'Line 2950: Product not found, record ignored., BaseItemCode=P0100'\n    - - :warning\n      - 'Line 2966: Product not found, record ignored., BaseItemCode=P0101'\n    - - :warning\n      - 'Line 2967: Product not found, record ignored., BaseItemCode=P0102'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 10,
+     "named": 10,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L1-2050266",
+   "loaded_at": "2026-10-28 07:04:24",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 11,
+   "block_chars": 1082,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 285: Product not found, record ignored., BaseItemCode=P0103'\n    - - :warning\n      - 'Line 497: Product not found, record ignored., BaseItemCode=P0093'\n    - - :warning\n      - 'Line 564: Product not found, record ignored., BaseItemCode=P0094'\n    - - :warning\n      - 'Line 565: Product not found, record ignored., BaseItemCode=P0095'\n    - - :warning\n      - 'Line 566: Product not found, record ignored., BaseItemCode=P0096'\n    - - :warning\n      - 'Line 2758: Product not found, record ignored., BaseItemCode=P0097'\n    - - :warning\n      - 'Line 2860: Product not found, record ignored., BaseItemCode=P0098'\n    - - :warning\n      - 'Line 2862: Product not found, record ignored., BaseItemCode=P0099'\n    - - :warning\n      - 'Line 2951: Product not found, record ignored., BaseItemCode=P0100'\n    - - :warning\n      - 'Line 2967: Product not found, record ignored., BaseItemCode=P0101'\n    - - :warning\n      - 'Line 2968: Product not found, record ignored., BaseItemCode=P0102'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 11,
+     "named": 11,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L1-2050640",
+   "loaded_at": "2026-10-28 13:07:23",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 5,
+   "warnings": 0,
+   "block_chars": 635,
+   "block_text": "Products\n  - - - :error\n      - 'Item not found: P0103 File: F0001 Line no: 285'\n    - - :error\n      - 'Item not found: P0104 File: F0001 Line no: 586'\n    - - :error\n      - 'Item not found: P0105 File: F0001 Line no: 5713'\n    - - :error\n      - 'Item not found: P0091 File: F0001 Line no: 5718'\n    - - :error\n      - 'Item not found: P0092 File: F0001 Line no: 5770'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Item not found: ...",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L1-2050718",
+   "loaded_at": "2026-10-28 14:03:16",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2050837",
+   "loaded_at": "2026-10-28 15:31:30",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2051137",
+   "loaded_at": "2026-10-28 19:15:31",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2052281",
+   "loaded_at": "2026-10-29 13:09:37",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2052287",
+   "loaded_at": "2026-10-29 13:16:10",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2052352",
+   "loaded_at": "2026-10-29 14:15:10",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2052557",
+   "loaded_at": "2026-10-29 17:14:19",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 0,
+   "block_chars": 103,
+   "block_text": "Products\n  - - - :error\n      - 'Item not found: P0106 - File: F0001 Line no: 5850'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Item not found: ...",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L1-2052612",
+   "loaded_at": "2026-10-29 18:08:28",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2053371",
+   "loaded_at": "2026-10-30 07:03:32",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2054613",
+   "loaded_at": "2026-10-31 07:03:32",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2056143",
+   "loaded_at": "2026-11-01 07:04:03",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2057738",
+   "loaded_at": "2026-11-02 07:03:52",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 17,
+   "block_text": "Inventory\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L1-2061838",
+   "loaded_at": "2026-11-04 16:08:02",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 106,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 2781: Product not found, record ignored., BaseItemCode=P0107'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 1,
+     "named": 1,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L1-2062929",
+   "loaded_at": "2026-11-05 07:03:32",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 118,
+   "block_chars": 12100,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 2781: Product not found, record ignored., BaseItemCode=P0107'\n    - - :warning\n      - 'Line 5767: Product not found, record ignored., BaseItemCode=P0108'\n    - - :warning\n      - 'Line 5768: Product not found, record ignored., BaseItemCode=P0109'\n    - - :warning\n      - 'Line 5769: Product not found, record ignored., BaseItemCode=P0110'\n    - - :warning\n      - 'Line 5770: Product not found, record ignored., BaseItemCode=P0111'\n    - - :warning\n      - 'Line 5771: Product not found, record ignored., BaseItemCode=P0112'\n    - - :warning\n      - 'Line 5772: Product not found, record ignored., BaseItemCode=P0113'\n    - - :warning\n      - 'Line 5773: Product not found, record ignored., BaseItemCode=P0114'\n    - - :warning\n      - 'Line 5774: Product not found, record ignored., BaseItemCode=P0115'\n    - - :warning\n      - 'Line 5775: Product not found, record ignored., BaseItemCode=P0116'\n    - - :warning\n      - 'Line 5776: Product not found, record ignored., BaseItemCode=P0117'\n    - - :warning\n      - 'Line 5777: Product not found, record ignored., BaseItemCode=P0118'\n    - - :warning\n      - 'Line 5778: Product not found, record ignored., BaseItemCode=P0119'\n    - - :warning\n      - 'Line 5779: Product not found, record ignored., BaseItemCode=P0120'\n    - - :warning\n      - 'Line 5780: Product not found, record ignored., BaseItemCode=P0121'\n    - - :warning\n      - 'Line 5781: Product not found, record ignored., BaseItemCode=P0122'\n    - - :warning\n      - 'Line 5782: Product not found, record ignored., BaseItemCode=P0123'\n    - - :warning\n      - 'Line 5783: Product not found, record ignored., BaseItemCode=P0124'\n    - - :warning\n      - 'Line 5785: Product not found, record ignored., BaseItemCode=P0125'\n    - - :warning\n      - 'Line 5786: Product not found, record ignored., BaseItemCode=P0126'\n    - - :warning\n      - 'Line 5804: Product not found, record ignored., BaseItemCode=P0127'\n    - - :warning\n      - 'Line 5805: Product not found, record ignored., BaseItemCode=P0128'\n    - - :warning\n      - 'Line 5806: Product not found, record ignored., BaseItemCode=P0129'\n    - - :warning\n      - 'Line 5807: Product not found, record ignored., BaseItemCode=P0130'\n    - - :warning\n      - 'Line 5808: Product not found, record ignored., BaseItemCode=P0131'\n    - - :warning\n      - 'Line 5809: Product not found, record ignored., BaseItemCode=P0132'\n    - - :warning\n      - 'Line 5811: Product not found, record ignored., BaseItemCode=P0133'\n    - - :warning\n      - 'Line 5812: Product not found, record ignored., BaseItemCode=P0134'\n    - - :warning\n      - 'Line 5813: Product not found, record ignored., BaseItemCode=P0135'\n    - - :warning\n      - 'Line 5814: Product not found, record ignored., BaseItemCode=P0136'\n    - - :warning\n      - 'Line 5849: Product not found, record ignored., BaseItemCode=P0137'\n    - - :warning\n      - 'Line 5872: Product not found, record ignored., BaseItemCode=P0138'\n    - - :warning\n      - 'Line 5873: Product not found, record ignored., BaseItemCode=P0139'\n    - - :warning\n      - 'Line 5888: Product not found, record ignored., BaseItemCode=P0140'\n    - - :warning\n      - 'Line 5914: Product not found, record ignored., BaseItemCode=P0141'\n    - - :warning\n      - 'Line 5915: Product not found, record ignored., BaseItemCode=P0142'\n    - - :warning\n      - 'Line 5916: Product not found, record ignored., BaseItemCode=P0143'\n    - - :warning\n      - 'Line 5919: Product not found, record ignored., BaseItemCode=P0144'\n    - - :warning\n      - 'Line 5920: Product not found, record ignored., BaseItemCode=P0145'\n    - - :warning\n      - 'Line 5921: Product not found, record ignored., BaseItemCode=P0146'\n    - - :warning\n      - 'Line 5973: Product not found, record ignored., BaseItemCode=P0147'\n    - - :warning\n      - 'Line 5974: Product not found, record ignored., BaseItemCode=P0148'\n    - - :warning\n      - 'Line 5975: Product not found, record ignored., BaseItemCode=P0149'\n    - - :warning\n      - 'Line 5976: Product not found, record ignored., BaseItemCode=P0150'\n    - - :warning\n      - 'Line 5977: Product not found, record ignored., BaseItemCode=P0151'\n    - - :warning\n      - 'Line 5978: Product not found, record ignored., BaseItemCode=P0152'\n    - - :warning\n      - 'Line 5979: Product not found, record ignored., BaseItemCode=P0153'\n    - - :warning\n      - 'Line 5980: Product not found, record ignored., BaseItemCode=P0154'\n    - - :warning\n      - 'Line 5981: Product not found, record ignored., BaseItemCode=P0155'\n    - - :warning\n      - 'Line 5982: Product not found, record ignored., BaseItemCode=P0156'\n    - - :warning\n      - 'Line 5983: Product not found, record ignored., BaseItemCode=P0157'\n    - - :warning\n      - 'Line 5984: Product not found, record ignored., BaseItemCode=P0158'\n    - - :warning\n      - 'Line 5993: Product not found, record ignored., BaseItemCode=P0159'\n    - - :warning\n      - 'Line 5995: Product not found, record ignored., BaseItemCode=P0160'\n    - - :warning\n      - 'Line 5996: Product not found, record ignored., BaseItemCode=P0161'\n    - - :warning\n      - 'Line 5999: Product not found, record ignored., BaseItemCode=P0162'\n    - - :warning\n      - 'Line 6000: Product not found, record ignored., BaseItemCode=P0163'\n    - - :warning\n      - 'Line 6001: Product not found, record ignored., BaseItemCode=P0164'\n    - - :warning\n      - 'Line 6002: Product not found, record ignored., BaseItemCode=P0165'\n    - - :warning\n      - 'Line 6009: Product not found, record ignored., BaseItemCode=P0166'\n    - - :warning\n      - 'Line 6010: Product not found, record ignored., BaseItemCode=P0167'\n    - - :warning\n      - 'Line 6035: Product not found, record ignored., BaseItemCode=P0168'\n    - - :warning\n      - 'Line 6050: Product not found, record ignored., BaseItemCode=P0169'\n    - - :warning\n      - 'Line 6059: Product not found, record ignored., BaseItemCode=P0170'\n    - - :warning\n      - 'Line 6060: Product not found, record ignored., BaseItemCode=P0171'\n    - - :warning\n      - 'Line 6061: Product not found, record ignored., BaseItemCode=P0172'\n    - - :warning\n      - 'Line 6062: Product not found, record ignored., BaseItemCode=P0173'\n    - - :warning\n      - 'Line 6067: Product not found, record ignored., BaseItemCode=P0174'\n    - - :warning\n      - 'Line 6068: Product not found, record ignored., BaseItemCode=P0175'\n    - - :warning\n      - 'Line 6069: Product not found, record ignored., BaseItemCode=P0176'\n    - - :warning\n      - 'Line 6070: Product not found, record ignored., BaseItemCode=P0177'\n    - - :warning\n      - 'Line 6071: Product not found, record ignored., BaseItemCode=P0178'\n    - - :warning\n      - 'Line 6072: Product not found, record ignored., BaseItemCode=P0179'\n    - - :warning\n      - 'Line 6073: Product not found, record ignored., BaseItemCode=P0180'\n    - - :warning\n      - 'Line 6107: Product not found, record ignored., BaseItemCode=P0181'\n    - - :warning\n      - 'Line 6136: Product not found, record ignored., BaseItemCode=P0182'\n    - - :warning\n      - 'Line 6137: Product not found, record ignored., BaseItemCode=P0183'\n    - - :warning\n      - 'Line 6138: Product not found, record ignored., BaseItemCode=P0184'\n    - - :warning\n      - 'Line 6139: Product not found, record ignored., BaseItemCode=P0185'\n    - - :warning\n      - 'Line 6141: Product not found, record ignored., BaseItemCode=P0186'\n    - - :warning\n      - 'Line 6143: Product not found, record ignored., BaseItemCode=P0187'\n    - - :warning\n      - 'Line 6155: Product not found, record ignored., BaseItemCode=P0188'\n    - - :warning\n      - 'Line 6156: Product not found, record ignored., BaseItemCode=P0189'\n    - - :warning\n      - 'Line 6157: Product not found, record ignored., BaseItemCode=P0190'\n    - - :warning\n      - 'Line 6158: Product not found, record ignored., BaseItemCode=P0191'\n    - - :warning\n      - 'Line 6159: Product not found, record ignored., BaseItemCode=P0192'\n    - - :warning\n      - 'Line 6182: Product not found, record ignored., BaseItemCode=P0193'\n    - - :warning\n      - 'Line 6184: Product not found, record ignored., BaseItemCode=P0194'\n    - - :warning\n      - 'Line 6186: Product not found, record ignored., BaseItemCode=P0195'\n    - - :warning\n      - 'Line 6193: Product not found, record ignored., BaseItemCode=P0196'\n    - - :warning\n      - 'Line 6210: Product not found, record ignored., BaseItemCode=P0197'\n    - - :warning\n      - 'Line 6222: Product not found, record ignored., BaseItemCode=P0198'\n    - - :warning\n      - 'Line 6234: Product not found, record ignored., BaseItemCode=P0199'\n    - - :warning\n      - 'Line 6235: Product not found, record ignored., BaseItemCode=P0200'\n    - - :warning\n      - 'Line 6236: Product not found, record ignored., BaseItemCode=P0201'\n    - - :warning\n      - 'Line 6237: Product not found, record ignored., BaseItemCode=P0202'\n    - - :warning\n      - 'Line 6238: Product not found, record ignored., BaseItemCode=P0203'\n    - - :warning\n      - 'Line 6239: Product not found, record ignored., BaseItemCode=P0204'\n    - - :warning\n      - 'Line 6240: Product not found, record ignored., BaseItemCode=P0205'\n    - - :warning\n      - 'Line 6241: Product not found, record ignored., BaseItemCode=P0206'\n    - - :warning\n      - 'Line 6242: Product not found, record ignored., BaseItemCode=P0207'\n    - - :warning\n      - 'Line 6243: Product not found, record ignored., BaseItemCode=P0208'\n    - - :warning\n      - 'Line 6244: Product not found, record ignored., BaseItemCode=P0209'\n    - - :warning\n      - 'Line 6245: Product not found, record ignored., BaseItemCode=P0210'\n    - - :warning\n      - 'Line 6246: Product not found, record ignored., BaseItemCode=P0211'\n    - - :warning\n      - 'Line 6247: Product not found, record ignored., BaseItemCode=P0212'\n    - - :warning\n      - 'Line 6248: Product not found, record ignored., BaseItemCode=P0213'\n    - - :warning\n      - 'Line 6249: Product not found, record ignored., BaseItemCode=P0214'\n    - - :warning\n      - 'Line 6250: Product not found, record ignored., BaseItemCode=P0215'\n    - - :warning\n      - 'Line 6253: Product not found, record ignored., BaseItemCode=P0216'\n    - - :warning\n      - 'Line 6254: Product not found, record ignored., BaseItemCode=P0217'\n    - - :warning\n      - 'Line 6255: Product not found, record ignored., BaseItemCode=P0218'\n    - - :warning\n      - 'Line 6257: Product not found, record ignored., BaseItemCode=P0219'\n    - - :warning\n      - 'Line 6260: Product not found, record ignored., BaseItemCode=P0220'\n    - - :warning\n      - 'Line 6262: Product not found, record ignored., BaseItemCode=P0221'\n    - - :warning\n      - 'Line 6267: Product not found, record ignored., BaseItemCode=P0222'\n    - - :warning\n      - 'Line 6268: Product not found, record ignored., BaseItemCode=P0223'\n    - - :warning\n      - 'Line 6269: Product not found, record ignored., BaseItemCode=P0224'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 118,
+     "named": 118,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L1-2064600",
+   "loaded_at": "2026-11-06 07:03:34",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 119,
+   "block_chars": 12221,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 2781: Product not found, record ignored., BaseItemCode=P0107'\n    - - :warning\n      - 'Line 5767: Product not found, record ignored., BaseItemCode=P0108'\n    - - :warning\n      - 'Line 5768: Product not found, record ignored., BaseItemCode=P0109'\n    - - :warning\n      - 'Line 5769: Product not found, record ignored., BaseItemCode=P0110'\n    - - :warning\n      - 'Line 5770: Product not found, record ignored., BaseItemCode=P0111'\n    - - :warning\n      - 'Line 5771: Product not found, record ignored., BaseItemCode=P0112'\n    - - :warning\n      - 'Line 5772: Product not found, record ignored., BaseItemCode=P0113'\n    - - :warning\n      - 'Line 5773: Product not found, record ignored., BaseItemCode=P0114'\n    - - :warning\n      - 'Line 5774: Product not found, record ignored., BaseItemCode=P0115'\n    - - :warning\n      - 'Line 5775: Product not found, record ignored., BaseItemCode=P0116'\n    - - :warning\n      - 'Line 5776: Product not found, record ignored., BaseItemCode=P0117'\n    - - :warning\n      - 'Line 5777: Product not found, record ignored., BaseItemCode=P0118'\n    - - :warning\n      - 'Line 5778: Product not found, record ignored., BaseItemCode=P0119'\n    - - :warning\n      - 'Line 5779: Product not found, record ignored., BaseItemCode=P0120'\n    - - :warning\n      - 'Line 5780: Product not found, record ignored., BaseItemCode=P0121'\n    - - :warning\n      - 'Line 5781: Product not found, record ignored., BaseItemCode=P0122'\n    - - :warning\n      - 'Line 5782: Product not found, record ignored., BaseItemCode=P0123'\n    - - :warning\n      - 'Line 5783: Product not found, record ignored., BaseItemCode=P0124'\n    - - :warning\n      - 'Line 5785: Product not found, record ignored., BaseItemCode=P0125'\n    - - :warning\n      - 'Line 5786: Product not found, record ignored., BaseItemCode=P0126'\n    - - :warning\n      - 'Line 5804: Product not found, record ignored., BaseItemCode=P0127'\n    - - :warning\n      - 'Line 5805: Product not found, record ignored., BaseItemCode=P0128'\n    - - :warning\n      - 'Line 5806: Product not found, record ignored., BaseItemCode=P0129'\n    - - :warning\n      - 'Line 5807: Product not found, record ignored., BaseItemCode=P0130'\n    - - :warning\n      - 'Line 5808: Product not found, record ignored., BaseItemCode=P0131'\n    - - :warning\n      - 'Line 5809: Product not found, record ignored., BaseItemCode=P0132'\n    - - :warning\n      - 'Line 5811: Product not found, record ignored., BaseItemCode=P0133'\n    - - :warning\n      - 'Line 5812: Product not found, record ignored., BaseItemCode=P0134'\n    - - :warning\n      - 'Line 5813: Product not found, record ignored., BaseItemCode=P0135'\n    - - :warning\n      - 'Line 5814: Product not found, record ignored., BaseItemCode=P0136'\n    - - :warning\n      - 'Line 5849: Product not found, record ignored., BaseItemCode=P0137'\n    - - :warning\n      - 'Line 5872: Product not found, record ignored., BaseItemCode=P0138'\n    - - :warning\n      - 'Line 5873: Product not found, record ignored., BaseItemCode=P0139'\n    - - :warning\n      - 'Line 5888: Product not found, record ignored., BaseItemCode=P0140'\n    - - :warning\n      - 'Line 5914: Product not found, record ignored., BaseItemCode=P0141'\n    - - :warning\n      - 'Line 5915: Product not found, record ignored., BaseItemCode=P0142'\n    - - :warning\n      - 'Line 5916: Product not found, record ignored., BaseItemCode=P0143'\n    - - :warning\n      - 'Line 5919: Product not found, record ignored., BaseItemCode=P0144'\n    - - :warning\n      - 'Line 5920: Product not found, record ignored., BaseItemCode=P0145'\n    - - :warning\n      - 'Line 5921: Product not found, record ignored., BaseItemCode=P0146'\n    - - :warning\n      - 'Line 5973: Product not found, record ignored., BaseItemCode=P0147'\n    - - :warning\n      - 'Line 5974: Product not found, record ignored., BaseItemCode=P0148 ( 21304 )'\n    - - :warning\n      - 'Line 5975: Product not found, record ignored., BaseItemCode=P0148'\n    - - :warning\n      - 'Line 5976: Product not found, record ignored., BaseItemCode=P0149'\n    - - :warning\n      - 'Line 5977: Product not found, record ignored., BaseItemCode=P0150'\n    - - :warning\n      - 'Line 5978: Product not found, record ignored., BaseItemCode=P0151'\n    - - :warning\n      - 'Line 5979: Product not found, record ignored., BaseItemCode=P0152'\n    - - :warning\n      - 'Line 5980: Product not found, record ignored., BaseItemCode=P0153'\n    - - :warning\n      - 'Line 5981: Product not found, record ignored., BaseItemCode=P0154'\n    - - :warning\n      - 'Line 5982: Product not found, record ignored., BaseItemCode=P0155'\n    - - :warning\n      - 'Line 5983: Product not found, record ignored., BaseItemCode=P0156'\n    - - :warning\n      - 'Line 5984: Product not found, record ignored., BaseItemCode=P0157'\n    - - :warning\n      - 'Line 5985: Product not found, record ignored., BaseItemCode=P0158'\n    - - :warning\n      - 'Line 5994: Product not found, record ignored., BaseItemCode=P0159'\n    - - :warning\n      - 'Line 5996: Product not found, record ignored., BaseItemCode=P0160'\n    - - :warning\n      - 'Line 5997: Product not found, record ignored., BaseItemCode=P0161'\n    - - :warning\n      - 'Line 6000: Product not found, record ignored., BaseItemCode=P0162'\n    - - :warning\n      - 'Line 6001: Product not found, record ignored., BaseItemCode=P0163'\n    - - :warning\n      - 'Line 6002: Product not found, record ignored., BaseItemCode=P0164'\n    - - :warning\n      - 'Line 6003: Product not found, record ignored., BaseItemCode=P0165'\n    - - :warning\n      - 'Line 6010: Product not found, record ignored., BaseItemCode=P0166'\n    - - :warning\n      - 'Line 6011: Product not found, record ignored., BaseItemCode=P0167'\n    - - :warning\n      - 'Line 6036: Product not found, record ignored., BaseItemCode=P0168'\n    - - :warning\n      - 'Line 6051: Product not found, record ignored., BaseItemCode=P0169'\n    - - :warning\n      - 'Line 6060: Product not found, record ignored., BaseItemCode=P0170'\n    - - :warning\n      - 'Line 6061: Product not found, record ignored., BaseItemCode=P0171'\n    - - :warning\n      - 'Line 6062: Product not found, record ignored., BaseItemCode=P0172'\n    - - :warning\n      - 'Line 6063: Product not found, record ignored., BaseItemCode=P0173'\n    - - :warning\n      - 'Line 6068: Product not found, record ignored., BaseItemCode=P0174'\n    - - :warning\n      - 'Line 6069: Product not found, record ignored., BaseItemCode=P0175'\n    - - :warning\n      - 'Line 6070: Product not found, record ignored., BaseItemCode=P0176'\n    - - :warning\n      - 'Line 6071: Product not found, record ignored., BaseItemCode=P0177'\n    - - :warning\n      - 'Line 6072: Product not found, record ignored., BaseItemCode=P0178'\n    - - :warning\n      - 'Line 6073: Product not found, record ignored., BaseItemCode=P0179'\n    - - :warning\n      - 'Line 6074: Product not found, record ignored., BaseItemCode=P0180'\n    - - :warning\n      - 'Line 6108: Product not found, record ignored., BaseItemCode=P0181'\n    - - :warning\n      - 'Line 6137: Product not found, record ignored., BaseItemCode=P0182'\n    - - :warning\n      - 'Line 6138: Product not found, record ignored., BaseItemCode=P0183'\n    - - :warning\n      - 'Line 6139: Product not found, record ignored., BaseItemCode=P0184'\n    - - :warning\n      - 'Line 6140: Product not found, record ignored., BaseItemCode=P0185'\n    - - :warning\n      - 'Line 6142: Product not found, record ignored., BaseItemCode=P0186'\n    - - :warning\n      - 'Line 6144: Product not found, record ignored., BaseItemCode=P0187'\n    - - :warning\n      - 'Line 6156: Product not found, record ignored., BaseItemCode=P0188'\n    - - :warning\n      - 'Line 6157: Product not found, record ignored., BaseItemCode=P0189'\n    - - :warning\n      - 'Line 6158: Product not found, record ignored., BaseItemCode=P0190'\n    - - :warning\n      - 'Line 6159: Product not found, record ignored., BaseItemCode=P0191'\n    - - :warning\n      - 'Line 6160: Product not found, record ignored., BaseItemCode=P0192'\n    - - :warning\n      - 'Line 6183: Product not found, record ignored., BaseItemCode=P0193'\n    - - :warning\n      - 'Line 6185: Product not found, record ignored., BaseItemCode=P0194'\n    - - :warning\n      - 'Line 6187: Product not found, record ignored., BaseItemCode=P0195'\n    - - :warning\n      - 'Line 6194: Product not found, record ignored., BaseItemCode=P0196'\n    - - :warning\n      - 'Line 6211: Product not found, record ignored., BaseItemCode=P0197'\n    - - :warning\n      - 'Line 6223: Product not found, record ignored., BaseItemCode=P0198'\n    - - :warning\n      - 'Line 6235: Product not found, record ignored., BaseItemCode=P0199'\n    - - :warning\n      - 'Line 6236: Product not found, record ignored., BaseItemCode=P0200'\n    - - :warning\n      - 'Line 6237: Product not found, record ignored., BaseItemCode=P0201'\n    - - :warning\n      - 'Line 6238: Product not found, record ignored., BaseItemCode=P0202'\n    - - :warning\n      - 'Line 6239: Product not found, record ignored., BaseItemCode=P0203'\n    - - :warning\n      - 'Line 6240: Product not found, record ignored., BaseItemCode=P0204'\n    - - :warning\n      - 'Line 6241: Product not found, record ignored., BaseItemCode=P0205'\n    - - :warning\n      - 'Line 6242: Product not found, record ignored., BaseItemCode=P0206'\n    - - :warning\n      - 'Line 6243: Product not found, record ignored., BaseItemCode=P0207'\n    - - :warning\n      - 'Line 6244: Product not found, record ignored., BaseItemCode=P0208'\n    - - :warning\n      - 'Line 6245: Product not found, record ignored., BaseItemCode=P0209'\n    - - :warning\n      - 'Line 6246: Product not found, record ignored., BaseItemCode=P0210'\n    - - :warning\n      - 'Line 6247: Product not found, record ignored., BaseItemCode=P0211'\n    - - :warning\n      - 'Line 6248: Product not found, record ignored., BaseItemCode=P0212'\n    - - :warning\n      - 'Line 6249: Product not found, record ignored., BaseItemCode=P0213'\n    - - :warning\n      - 'Line 6250: Product not found, record ignored., BaseItemCode=P0214'\n    - - :warning\n      - 'Line 6251: Product not found, record ignored., BaseItemCode=P0215'\n    - - :warning\n      - 'Line 6254: Product not found, record ignored., BaseItemCode=P0216'\n    - - :warning\n      - 'Line 6255: Product not found, record ignored., BaseItemCode=P0217'\n    - - :warning\n      - 'Line 6256: Product not found, record ignored., BaseItemCode=P0218'\n    - - :warning\n      - 'Line 6258: Product not found, record ignored., BaseItemCode=P0219'\n    - - :warning\n      - 'Line 6261: Product not found, record ignored., BaseItemCode=P0220'\n    - - :warning\n      - 'Line 6263: Product not found, record ignored., BaseItemCode=P0221'\n    - - :warning\n      - 'Line 6268: Product not found, record ignored., BaseItemCode=P0222'\n    - - :warning\n      - 'Line 6269: Product not found, record ignored., BaseItemCode=P0223'\n    - - :warning\n      - 'Line 6270: Product not found, record ignored., BaseItemCode=P0224'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 118,
+     "named": 118,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X ( N )",
+     "rows": 1,
+     "named": 1,
+     "skips_line": false
+    }
+   ]
+  }
+ ]
+}

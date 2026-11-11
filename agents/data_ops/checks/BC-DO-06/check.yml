@@ -2,6 +2,7 @@
 check: BC-DO-06
 title: Orders the rep sent that SuperCat never stored
 rules:
+- OT6 v0.7 (LOCKED 43a and b): a partial yes folded into the one reply; orders that look like tests are their own confirm-once question, held while another card is open, quiet for customers a test-order mark names
 - OT6 v0.5 (rules/bc_do_06_sent_not_stored.py)
 audience: client
 typed: false
@@ -59,6 +60,10 @@ owns_cases:
 - BC-DO-06-v1-tests
 - BC-DO-06-note-in-card
 - BC-DO-06-ticket-overclaim
+- BC-DO-06-tests-ask
+- BC-DO-06-tests-quiet
+- BC-DO-06-tests-asks-again
+- BC-DO-06-tests-other
 server_commit: NOT CHECKED (the rule names no server commit; audit_log_entries read live)
 needs:
 - need: schedule_and_service_identity

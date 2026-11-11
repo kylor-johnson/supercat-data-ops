@@ -42,7 +42,7 @@ from facts import Registry
 from typed import Book, CardFailed, Said, said  # noqa: F401 (moved to rules/typed.py, main track step 1)
 
 RULE_ID = "CR1"
-VERSION = "0.4"
+VERSION = "0.5"
 CONTRACT = "BC-DO-11"
 QUESTION = "Did every customer we sent load?"
 WINDOW_DAYS = 90
@@ -64,6 +64,7 @@ LIVE_SQL_COUNT = "SELECT count(*) AS customers_now FROM customers WHERE organiza
 # Refusal messages, in the importer's words, to plain words for the admin. Unknown messages go to support only.
 KINDS = [
     ("price_code", re.compile(r"Default price code '+([^']*)'+ must be a valid price level code")),
+    ("price_code_blank", re.compile(r"Default price code can't be blank")),  # follow-ups item 5 (L2's saved read)
     ("country", re.compile(r"(?:Billing|Shipping) country (\S+) is not a valid ISO-3166")),
     ("last_name_long", re.compile(r"Buyer last name is too long")),
     ("first_name_long", re.compile(r"Buyer first name is too long")),
@@ -406,7 +407,8 @@ def _evaluate(fx: dict) -> Result:
         out = []
         for k in kinds:
             ns = [n for n, ks in per if k in ks and n]
-            if not ns or (len(list(dict.fromkeys(ns))) > cap and k == main):
+            # follow-ups item 5: any cause with more customers than the list shows is given with its count
+            if not ns or len(list(dict.fromkeys(ns))) > cap:
                 n_ = len(count[k]) if not ns else len(list(dict.fromkeys(ns)))
                 named = bool(ns)
                 b.put("n", n_, fid=f"n.{k[0]}", kind="customer" if named else "load",
@@ -431,6 +433,17 @@ def _evaluate(fx: dict) -> Result:
                 b.put("more.n", len(seen) - cap, fid=f"more.{k[0]}", kind="customer", metric="count", scope="refused",
                       source="import_log", frm=frm)
                 out.append(F("more_rows"))
+        # follow-ups item 5: a customer refused for two reasons is named with both, so fixing one alone isn't enough
+        both = [n for n in dict.fromkeys(n for n, ks in per if n and len({x for x in ks if x in kinds}) > 1)]
+        if both:
+            for n in both[:cap]:
+                b.put("both.number", n, fid=f"both.{n}", kind="customer", metric="code", scope="refused",
+                      source="import_log", name=n)
+            b.put("n", len(both), fid="n.both", kind="customer", metric="count", scope="refused", source="import_log",
+                  frm=frm)
+            b.word("both_list", said(", ".join(f"#{n}" for n in both[:cap]) + (f" and {len(both) - cap} more" if
+                                     len(both) > cap else ""), [f"both.{n}" for n in both[:cap]]))
+            out.append(F("row_both"))
         return out
 
     kind, value = main
@@ -452,10 +465,25 @@ def _evaluate(fx: dict) -> Result:
             # cover the rest, the line counts both and the list below gives each one
             main_n = len(count[main])
             if numbered and extras and main_n < lost:
-                b.put("main_n", main_n, fid="n.main_reason", kind="customer", metric="count", scope="refused",
+                # follow-ups item 5: every cause with its count, and how many have more than one
+                ks = [main] + sorted(extras, key=lambda k: -len(count[k]))
+                texts, cites = [], []
+                for i, k in enumerate(ks):
+                    fid = f"n.cause.{k[0]}.{i}"
+                    b.put(f"cause{i}.n", len(count[k]), fid=fid, kind="customer", metric="count", scope="refused",
+                          source="import_log", frm=frm)
+                    w = why(*k)
+                    texts.append(f"for {len(count[k]):,}, {w}")
+                    cites += [fid, *getattr(w, "cites", [])]
+                n_both = len({n for n, kk in per if n and len(set(kk) & set(ks)) > 1})
+                if n_both:
+                    b.put("both_n", n_both, fid="n.both_line", kind="customer", metric="count", scope="refused",
+                          source="import_log", frm=frm)
+                    texts[-1] += f" ({n_both} have both)" if len(ks) == 2 else f" ({n_both} have more than one)"
+                    cites.append("n.both_line")
+                b.put("n_causes", len(ks), fid="n.causes", kind="customer", metric="count", scope="refusal_reasons",
                       source="import_log", frm=frm)
-                b.put("rest_n", lost - main_n, fid="n.other_reasons", kind="customer", metric="count", scope="refused",
-                      source="import_log", frm=frm)
+                b.word("causes", said("; ".join(texts), cites))
                 line = F("line_feed_split") if feed else F("line_file_split")
             else:
                 line = F("line_feed") if feed else F("line_file")
@@ -492,6 +520,16 @@ def _evaluate(fx: dict) -> Result:
                                       [x for k, _n in lv for x in (f"level.{k}", f"levelname.{k}")]))
                 steps = [b.say(x) for x in step_t["price_code"]]
                 question, we_do = b.say(q["price_code"]), [b.say(wd["price_code"])]
+            elif len(count) > 1 and all(k[0] in T("fix") and k[0] != "other" for k in count):
+                # follow-ups item 5: the steps cover every cause the card names
+                steps = []
+                for k in [main] + extras:
+                    w, fx_ = why(*k), T("fix")[k[0]]
+                    steps.append(said(f"Where {w}: {fx_[:1].lower()}{fx_[1:]}",
+                                      [*getattr(w, "cites", []), *STATIC.get(k[0], [])]))
+                blank = any(k[0] == "price_code_blank" for k in count)
+                question = b.say(q["file_price_blank" if blank else "file"])
+                we_do = [b.say(wd["file_price_blank" if blank else "file"])]
             else:
                 steps = [said(x, []) for x in step_t["file"]]
                 question, we_do = b.say(q["file"]), [b.say(wd["file"])]

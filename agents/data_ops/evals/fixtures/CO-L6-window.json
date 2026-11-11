@@ -1,0 +1,844 @@
+{
+ "header": {
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "measure": "main track step 5 (plan/tasks/READABLE_FOLLOWUPS.md); built by evals/extract/followups_freeze.py",
+  "case": "CO-L6-window",
+  "constructed": false,
+  "raw_source": "Raw source rows are kept privately, outside data_ops/; this fixture holds the de-identified lines (codes swapped for stand-ins).",
+  "org": "L6",
+  "as_of": "2026-11-10",
+  "window_days": 30,
+  "source": "live read 2026-11-10 (ledger_text, L6): every Products and Product Stories load, and the latest Sales Data and Inventory load"
+ },
+ "context_code": "L6",
+ "ledger": [
+  {
+   "event_id": "L6-2024916",
+   "loaded_at": "2026-10-12 20:00:28",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2026150",
+   "loaded_at": "2026-10-13 17:14:27",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2026199",
+   "loaded_at": "2026-10-13 17:57:31",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2028127",
+   "loaded_at": "2026-10-14 22:31:25",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2029685",
+   "loaded_at": "2026-10-15 20:22:25",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2029760",
+   "loaded_at": "2026-10-15 21:16:27",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2031240",
+   "loaded_at": "2026-10-16 18:09:27",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2031574",
+   "loaded_at": "2026-10-16 22:11:29",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2036412",
+   "loaded_at": "2026-10-19 21:07:25",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 0,
+   "block_chars": 67,
+   "block_text": "Products\n  - - - :error\n      - 'Line 1: Header field 2 is blank.'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Header field N is blank.",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L6-2036418",
+   "loaded_at": "2026-10-19 21:10:30",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2037837",
+   "loaded_at": "2026-10-20 19:01:40",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2037957",
+   "loaded_at": "2026-10-20 20:49:25",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2039725",
+   "loaded_at": "2026-10-21 22:10:31",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2041010",
+   "loaded_at": "2026-10-22 16:26:27",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 100,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2041013",
+   "loaded_at": "2026-10-22 16:29:29",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2041031",
+   "loaded_at": "2026-10-22 16:45:26",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 1,
+   "warnings": 0,
+   "block_chars": 67,
+   "block_text": "Products\n  - - - :error\n      - 'Line 1: Header field 2 is blank.'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "Header field N is blank.",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L6-2041036",
+   "loaded_at": "2026-10-22 16:50:28",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2041060",
+   "loaded_at": "2026-10-22 17:07:30",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2041411",
+   "loaded_at": "2026-10-22 21:34:28",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2041572",
+   "loaded_at": "2026-10-22 23:59:28",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2042737",
+   "loaded_at": "2026-10-23 17:10:32",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 3,
+   "block_chars": 284,
+   "block_text": "Products\n  - - - :warning\n      - 'Line 878: Related item: ''P0002'' not found, BaseItemCode=P0001'\n    - - :warning\n      - 'Line 989: Related item: ''P0002'' not found, BaseItemCode=P0003'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Related item: Q not found, BaseItemCode=X",
+     "rows": 2,
+     "named": 2,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L6-2042744",
+   "loaded_at": "2026-10-23 17:14:29",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2042769",
+   "loaded_at": "2026-10-23 17:38:29",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2042805",
+   "loaded_at": "2026-10-23 18:05:31",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2042986",
+   "loaded_at": "2026-10-23 20:18:29",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2047640",
+   "loaded_at": "2026-10-26 17:58:32",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2054105",
+   "loaded_at": "2026-10-30 19:52:09",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 4,
+   "block_chars": 400,
+   "block_text": "Product Stories\n  - - - :warning\n      - 'Line 386: Product not found, record ignored, BaseItemCode=P0004'\n    - - :warning\n      - 'Line 641: Product not found, record ignored, BaseItemCode=P0005'\n    - - :warning\n      - 'Line 643: Product not found, record ignored, BaseItemCode=P0006'\n    - - :warning\n      - 'Line 644: Product not found, record ignored, BaseItemCode=P0007'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored, BaseItemCode=X",
+     "rows": 4,
+     "named": 4,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L6-2054109",
+   "loaded_at": "2026-10-30 19:57:10",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23,
+   "block_text": "Product Stories\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2054111",
+   "loaded_at": "2026-10-30 19:58:26",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 113,
+   "block_text": "Products\n  - - - :warning\n      - 'Line 484: Related item: ''P0009'' not found, BaseItemCode=P0008'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Related item: Q not found, BaseItemCode=X",
+     "rows": 1,
+     "named": 1,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L6-2054115",
+   "loaded_at": "2026-10-30 20:03:30",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2058731",
+   "loaded_at": "2026-11-02 20:56:24",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1035,
+   "block_chars": 136664,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2058739",
+   "loaded_at": "2026-11-02 21:02:31",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 15,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2058739",
+   "loaded_at": "2026-11-02 21:02:31",
+   "feed": "Product Stories",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 23,
+   "block_text": "Product Stories\n  - []\n",
+   "block_no": 3,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2058955",
+   "loaded_at": "2026-11-02 23:29:26",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2061925",
+   "loaded_at": "2026-11-04 17:15:28",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2062486",
+   "loaded_at": "2026-11-05 01:14:29",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2063996",
+   "loaded_at": "2026-11-05 22:28:30",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2064125",
+   "loaded_at": "2026-11-06 00:21:28",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2070661",
+   "loaded_at": "2026-11-10 00:45:29",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 0,
+   "block_chars": 16,
+   "block_text": "Products\n  - []\n",
+   "block_no": 2,
+   "issues": []
+  },
+  {
+   "event_id": "L6-2071017",
+   "loaded_at": "2026-11-10 08:16:53",
+   "feed": "Inventory",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 201,
+   "block_chars": 19771,
+   "block_text": "Inventory\n  - - - :warning\n      - 'Line 44: Product not found, record ignored., BaseItemCode=P0010'\n    - - :warning\n      - 'Line 295: Product not found, record ignored., BaseItemCode=P0011'\n    - - :warning\n      - 'Line 296: Product not found, record ignored., BaseItemCode=P0012'\n    - - :warning\n      - 'Line 297: Product not found, record ignored., BaseItemCode=P0013'\n    - - :warning\n      - 'Line 298: Product not found, record ignored., BaseItemCode=P0014'\n    - - :warning\n      - 'Line 299: Product not found, record ignored., BaseItemCode=P0015'\n    - - :warning\n      - 'Line 300: Product not found, record ignored., BaseItemCode=P0016'\n    - - :warning\n      - 'Line 301: Product not found, record ignored., BaseItemCode=P0017'\n    - - :warning\n      - 'Line 302: Product not found, record ignored., BaseItemCode=P0018'\n    - - :warning\n      - 'Line 303: Product not found, record ignored., BaseItemCode=P0019'\n    - - :warning\n      - 'Line 304: Product not found, record ignored., BaseItemCode=P0020'\n    - - :warning\n      - 'Line 305: Product not found, record ignored., BaseItemCode=P0021'\n    - - :warning\n      - 'Line 306: Product not found, record ignored., BaseItemCode=P0022'\n    - - :warning\n      - 'Line 307: Product not found, record ignored., BaseItemCode=P0023'\n    - - :warning\n      - 'Line 308: Product not found, record ignored., BaseItemCode=P0024'\n    - - :warning\n      - 'Line 309: Product not found, record ignored., BaseItemCode=P0025'\n    - - :warning\n      - 'Line 310: Product not found, record ignored., BaseItemCode=P0026'\n    - - :warning\n      - 'Line 311: Product not found, record ignored., BaseItemCode=P0027'\n    - - :warning\n      - 'Line 312: Product not found, record ignored., BaseItemCode=P0028'\n    - - :warning\n      - 'Line 313: Product not found, record ignored., BaseItemCode=P0029'\n    - - :warning\n      - 'Line 314: Product not found, record ignored., BaseItemCode=P0030'\n    - - :warning\n      - 'Line 315: Product not found, record ignored., BaseItemCode=P0031'\n    - - :warning\n      - 'Line 316: Product not found, record ignored., BaseItemCode=P0032'\n    - - :warning\n      - 'Line 317: Product not found, record ignored., BaseItemCode=P0033'\n    - - :warning\n      - 'Line 318: Product not found, record ignored., BaseItemCode=P0034'\n    - - :warning\n      - 'Line 319: Product not found, record ignored., BaseItemCode=P0035'\n    - - :warning\n      - 'Line 320: Product not found, record ignored., BaseItemCode=P0036'\n    - - :warning\n      - 'Line 321: Product not found, record ignored., BaseItemCode=P0037'\n    - - :warning\n      - 'Line 322: Product not found, record ignored., BaseItemCode=P0038'\n    - - :warning\n      - 'Line 323: Product not found, record ignored., BaseItemCode=P0039'\n    - - :warning\n      - 'Line 324: Product not found, record ignored., BaseItemCode=P0040'\n    - - :warning\n      - 'Line 325: Product not found, record ignored., BaseItemCode=P0041'\n    - - :warning\n      - 'Line 326: Product not found, record ignored., BaseItemCode=P0042'\n    - - :warning\n      - 'Line 327: Product not found, record ignored., BaseItemCode=P0043'\n    - - :warning\n      - 'Line 328: Product not found, record ignored., BaseItemCode=P0044'\n    - - :warning\n      - 'Line 329: Product not found, record ignored., BaseItemCode=P0045'\n    - - :warning\n      - 'Line 330: Product not found, record ignored., BaseItemCode=P0046'\n    - - :warning\n      - 'Line 331: Product not found, record ignored., BaseItemCode=P0047'\n    - - :warning\n      - 'Line 332: Product not found, record ignored., BaseItemCode=P0048'\n    - - :warning\n      - 'Line 333: Product not found, record ignored., BaseItemCode=P0049'\n    - - :warning\n      - 'Line 334: Product not found, record ignored., BaseItemCode=P0050'\n    - - :warning\n      - 'Line 335: Product not found, record ignored., BaseItemCode=P0051'\n    - - :warning\n      - 'Line 336: Product not found, record ignored., BaseItemCode=P0052'\n    - - :warning\n      - 'Line 337: Product not found, record ignored., BaseItemCode=P0053'\n    - - :warning\n      - 'Line 338: Product not found, record ignored., BaseItemCode=P0054'\n    - - :warning\n      - 'Line 339: Product not found, record ignored., BaseItemCode=P0055'\n    - - :warning\n      - 'Line 340: Product not found, record ignored., BaseItemCode=P0056'\n    - - :warning\n      - 'Line 341: Product not found, record ignored., BaseItemCode=P0057'\n    - - :warning\n      - 'Line 342: Product not found, record ignored., BaseItemCode=P0058'\n    - - :warning\n      - 'Line 343: Product not found, record ignored., BaseItemCode=P0059'\n    - - :warning\n      - 'Line 344: Product not found, record ignored., BaseItemCode=P0060'\n    - - :warning\n      - 'Line 345: Product not found, record ignored., BaseItemCode=P0061'\n    - - :warning\n      - 'Line 346: Product not found, record ignored., BaseItemCode=P0062'\n    - - :warning\n      - 'Line 347: Product not found, record ignored., BaseItemCode=P0063'\n    - - :warning\n      - 'Line 348: Product not found, record ignored., BaseItemCode=P0064'\n    - - :warning\n      - 'Line 349: Product not found, record ignored., BaseItemCode=P0065'\n    - - :warning\n      - 'Line 350: Product not found, record ignored., BaseItemCode=P0066'\n    - - :warning\n      - 'Line 351: Product not found, record ignored., BaseItemCode=P0067'\n    - - :warning\n      - 'Line 352: Product not found, record ignored., BaseItemCode=P0068'\n    - - :warning\n      - 'Line 353: Product not found, record ignored., BaseItemCode=P0069'\n    - - :warning\n      - 'Line 354: Product not found, record ignored., BaseItemCode=P0070'\n    - - :warning\n      - 'Line 355: Product not found, record ignored., BaseItemCode=P0071'\n    - - :warning\n      - 'Line 356: Product not found, record ignored., BaseItemCode=P0072'\n    - - :warning\n      - 'Line 357: Product not found, record ignored., BaseItemCode=P0073'\n    - - :warning\n      - 'Line 358: Product not found, record ignored., BaseItemCode=P0074'\n    - - :warning\n      - 'Line 359: Product not found, record ignored., BaseItemCode=P0075'\n    - - :warning\n      - 'Line 360: Product not found, record ignored., BaseItemCode=P0076'\n    - - :warning\n      - 'Line 361: Product not found, record ignored., BaseItemCode=P0077'\n    - - :warning\n      - 'Line 362: Product not found, record ignored., BaseItemCode=P0078'\n    - - :warning\n      - 'Line 363: Product not found, record ignored., BaseItemCode=P0079'\n    - - :warning\n      - 'Line 364: Product not found, record ignored., BaseItemCode=P0080'\n    - - :warning\n      - 'Line 365: Product not found, record ignored., BaseItemCode=P0081'\n    - - :warning\n      - 'Line 366: Product not found, record ignored., BaseItemCode=P0082'\n    - - :warning\n      - 'Line 367: Product not found, record ignored., BaseItemCode=P0083'\n    - - :warning\n      - 'Line 368: Product not found, record ignored., BaseItemCode=P0084'\n    - - :warning\n      - 'Line 369: Product not found, record ignored., BaseItemCode=P0085'\n    - - :warning\n      - 'Line 370: Product not found, record ignored., BaseItemCode=P0086'\n    - - :warning\n      - 'Line 371: Product not found, record ignored., BaseItemCode=P0087'\n    - - :warning\n      - 'Line 372: Product not found, record ignored., BaseItemCode=P0088'\n    - - :warning\n      - 'Line 373: Product not found, record ignored., BaseItemCode=P0089'\n    - - :warning\n      - 'Line 377: Product not found, record ignored., BaseItemCode=P0090'\n    - - :warning\n      - 'Line 378: Product not found, record ignored., BaseItemCode=P0091'\n    - - :warning\n      - 'Line 379: Product not found, record ignored., BaseItemCode=P0092'\n    - - :warning\n      - 'Line 380: Product not found, record ignored., BaseItemCode=P0093'\n    - - :warning\n      - 'Line 381: Product not found, record ignored., BaseItemCode=P0094'\n    - - :warning\n      - 'Line 382: Product not found, record ignored., BaseItemCode=P0095'\n    - - :warning\n      - 'Line 383: Product not found, record ignored., BaseItemCode=P0096'\n    - - :warning\n      - 'Line 384: Product not found, record ignored., BaseItemCode=P0097'\n    - - :warning\n      - 'Line 385: Product not found, record ignored., BaseItemCode=P0098'\n    - - :warning\n      - 'Line 386: Product not found, record ignored., BaseItemCode=P0099'\n    - - :warning\n      - 'Line 387: Product not found, record ignored., BaseItemCode=P0100'\n    - - :warning\n      - 'Line 390: Product not found, record ignored., BaseItemCode=P0101'\n    - - :warning\n      - 'Line 391: Product not found, record ignored., BaseItemCode=P0102'\n    - - :warning\n      - 'Line 392: Product not found, record ignored., BaseItemCode=P0103'\n    - - :warning\n      - 'Line 517: Product not found, record ignored., BaseItemCode=P0104'\n    - - :warning\n      - 'Line 518: Product not found, record ignored., BaseItemCode=P0105'\n    - - :warning\n      - 'Line 654: Product not found, record ignored., BaseItemCode=P0106'\n    - - :warning\n      - 'Line 655: Product not found, record ignored., BaseItemCode=P0107'\n    - - :warning\n      - 'Line 656: Product not found, record ignored., BaseItemCode=P0108'\n    - - :warning\n      - 'Line 657: Product not found, record ignored., BaseItemCode=P0109'\n    - - :warning\n      - 'Line 882: Product not found, record ignored., BaseItemCode=P0110'\n    - - :warning\n      - 'Line 938: Product not found, record ignored., BaseItemCode=P0111'\n    - - :warning\n      - 'Line 939: Product not found, record ignored., BaseItemCode=P0112'\n    - - :warning\n      - 'Line 940: Product not found, record ignored., BaseItemCode=P0113'\n    - - :warning\n      - 'Line 941: Product not found, record ignored., BaseItemCode=P0114'\n    - - :warning\n      - 'Line 942: Product not found, record ignored., BaseItemCode=P0115'\n    - - :warning\n      - 'Line 943: Product not found, record ignored., BaseItemCode=P0116'\n    - - :warning\n      - 'Line 944: Product not found, record ignored., BaseItemCode=P0117'\n    - - :warning\n      - 'Line 945: Product not found, record ignored., BaseItemCode=P0118'\n    - - :warning\n      - 'Line 946: Product not found, record ignored., BaseItemCode=P0119'\n    - - :warning\n      - 'Line 947: Product not found, record ignored., BaseItemCode=P0120'\n    - - :warning\n      - 'Line 968: Product not found, record ignored., BaseItemCode=P0121 SHADE'\n    - - :warning\n      - 'Line 969: Product not found, record ignored., BaseItemCode=P0122'\n    - - :warning\n      - 'Line 970: Product not found, record ignored., BaseItemCode=P0123'\n    - - :warning\n      - 'Line 971: Product not found, record ignored., BaseItemCode=P0124'\n    - - :warning\n      - 'Line 972: Product not found, record ignored., BaseItemCode=P0125'\n    - - :warning\n      - 'Line 973: Product not found, record ignored., BaseItemCode=P0126'\n    - - :warning\n      - 'Line 977: Product not found, record ignored., BaseItemCode=P0127'\n    - - :warning\n      - 'Line 978: Product not found, record ignored., BaseItemCode=P0128'\n    - - :warning\n      - 'Line 979: Product not found, record ignored., BaseItemCode=P0129'\n    - - :warning\n      - 'Line 980: Product not found, record ignored., BaseItemCode=P0130'\n    - - :warning\n      - 'Line 981: Product not found, record ignored., BaseItemCode=P0131'\n    - - :warning\n      - 'Line 982: Product not found, record ignored., BaseItemCode=P0132'\n    - - :warning\n      - 'Line 983: Product not found, record ignored., BaseItemCode=P0133'\n    - - :warning\n      - 'Line 984: Product not found, record ignored., BaseItemCode=P0134'\n    - - :warning\n      - 'Line 985: Product not found, record ignored., BaseItemCode=P0135'\n    - - :warning\n      - 'Line 986: Product not found, record ignored., BaseItemCode=P0136'\n    - - :warning\n      - 'Line 987: Product not found, record ignored., BaseItemCode=P0137'\n    - - :warning\n      - 'Line 988: Product not found, record ignored., BaseItemCode=P0138'\n    - - :warning\n      - 'Line 989: Product not found, record ignored., BaseItemCode=P0139'\n    - - :warning\n      - 'Line 990: Product not found, record ignored., BaseItemCode=P0140'\n    - - :warning\n      - 'Line 991: Product not found, record ignored., BaseItemCode=P0141'\n    - - :warning\n      - 'Line 992: Product not found, record ignored., BaseItemCode=P0142'\n    - - :warning\n      - 'Line 993: Product not found, record ignored., BaseItemCode=P0143'\n    - - :warning\n      - 'Line 994: Product not found, record ignored., BaseItemCode=P0144'\n    - - :warning\n      - 'Line 995: Product not found, record ignored., BaseItemCode=P0145'\n    - - :warning\n      - 'Line 996: Product not found, record ignored., BaseItemCode=P0146'\n    - - :warning\n      - 'Line 997: Product not found, record ignored., BaseItemCode=P0147'\n    - - :warning\n      - 'Line 998: Product not found, record ignored., BaseItemCode=P0148'\n    - - :warning\n      - 'Line 999: Product not found, record ignored., BaseItemCode=P0149'\n    - - :warning\n      - 'Line 1000: Product not found, record ignored., BaseItemCode=P0150'\n    - - :warning\n      - 'Line 1001: Product not found, record ignored., BaseItemCode=P0151'\n    - - :warning\n      - 'Line 1002: Product not found, record ignored., BaseItemCode=P0152'\n    - - :warning\n      - 'Line 1003: Product not found, record ignored., BaseItemCode=P0153'\n    - - :warning\n      - 'Line 1004: Product not found, record ignored., BaseItemCode=P0154'\n    - - :warning\n      - 'Line 1005: Product not found, record ignored., BaseItemCode=P0155'\n    - - :warning\n      - 'Line 1006: Product not found, record ignored., BaseItemCode=P0156'\n    - - :warning\n      - 'Line 1007: Product not found, record ignored., BaseItemCode=P0157'\n    - - :warning\n      - 'Line 1008: Product not found, record ignored., BaseItemCode=P0158'\n    - - :warning\n      - 'Line 1131: Product not found, record ignored., BaseItemCode=P0159'\n    - - :warning\n      - 'Line 1132: Product not found, record ignored., BaseItemCode=P0160'\n    - - :warning\n      - 'Line 1137: Product not found, record ignored., BaseItemCode=P0161'\n    - - :warning\n      - 'Line 1144: Product not found, record ignored., BaseItemCode=P0162'\n    - - :warning\n      - 'Line 1145: Product not found, record ignored., BaseItemCode=P0163'\n    - - :warning\n      - 'Line 1146: Product not found, record ignored., BaseItemCode=P0164'\n    - - :warning\n      - 'Line 1147: Product not found, record ignored., BaseItemCode=P0165'\n    - - :warning\n      - 'Line 1148: Product not found, record ignored., BaseItemCode=P0166'\n    - - :warning\n      - 'Line 1149: Product not found, record ignored., BaseItemCode=P0167'\n    - - :warning\n      - 'Line 1150: Product not found, record ignored., BaseItemCode=P0168'\n    - - :warning\n      - 'Line 1151: Product not found, record ignored., BaseItemCode=P0169'\n    - - :warning\n      - 'Line 1152: Product not found, record ignored., BaseItemCode=P0170'\n    - - :warning\n      - 'Line 1153: Product not found, record ignored., BaseItemCode=P0171'\n    - - :warning\n      - 'Line 1154: Product not found, record ignored., BaseItemCode=P0172'\n    - - :warning\n      - 'Line 1155: Product not found, record ignored., BaseItemCode=P0173'\n    - - :warning\n      - 'Line 1156: Product not found, record ignored., BaseItemCode=P0174'\n    - - :warning\n      - 'Line 1157: Product not found, record ignored., BaseItemCode=P0175'\n    - - :warning\n      - 'Line 1158: Product not found, record ignored., BaseItemCode=P0176'\n    - - :warning\n      - 'Line 1159: Product not found, record ignored., BaseItemCode=P0177'\n    - - :warning\n      - 'Line 1160: Product not found, record ignored., BaseItemCode=P0178'\n    - - :warning\n      - 'Line 1161: Product not found, record ignored., BaseItemCode=P0179'\n    - - :warning\n      - 'Line 1162: Product not found, record ignored., BaseItemCode=P0180'\n    - - :warning\n      - 'Line 1163: Product not found, record ignored., BaseItemCode=P0181'\n    - - :warning\n      - 'Line 1164: Product not found, record ignored., BaseItemCode=P0182'\n    - - :warning\n      - 'Line 1165: Product not found, record ignored., BaseItemCode=P0183'\n    - - :warning\n      - 'Line 1166: Product not found, record ignored., BaseItemCode=P0184'\n    - - :warning\n      - 'Line 1167: Product not found, record ignored., BaseItemCode=P0185'\n    - - :warning\n      - 'Line 1168: Product not found, record ignored., BaseItemCode=P0186'\n    - - :warning\n      - 'Line 1169: Product not found, record ignored., BaseItemCode=P0187'\n    - - :warning\n      - 'Line 1170: Product not found, record ignored., BaseItemCode=P0188'\n    - - :warning\n      - 'Line 1171: Product not found, record ignored., BaseItemCode=P0189'\n    - - :warning\n      - 'Line 1172: Product not found, record ignored., BaseItemCode=P0190'\n    - - :warning\n      - 'Line 1173: Product not found, record ignored., BaseItemCode=P0191'\n    - - :warning\n      - 'Line 1174: Product not found, record ignored., BaseItemCode=P0192'\n    - - :warning\n      - 'Line 1175: Product not found, record ignored., BaseItemCode=P0193'\n    - - :warning\n      - 'Line 1176: Product not found, record ignored., BaseItemCode=P0194'\n    - - :warning\n      - 'Line 1177: Product not found, record ignored., BaseItemCode=P0195'\n    - - :warning\n      - 'Line 1178: Product not found, record ignored., BaseItemCode=P0196'\n    - - :warning\n      - 'Line 1179: Product not found, record ignored., BaseItemCode=P0197'\n    - - :warning\n      - 'Line 1180: Product not found, record ignored., BaseItemCode=P0198'\n    - - :warning\n      - 'Line 1181: Product not found, record ignored., BaseItemCode=P0199 BAG'\n    - - :warning\n      - 'Line 1182: Product not found, record ignored., BaseItemCode=P0200'\n    - - :warning\n      - 'Line 1183: Product not found, record ignored., BaseItemCode=P0201'\n    - - :warning\n      - 'Line 1184: Product not found, record ignored., BaseItemCode=P0202'\n    - - :warning\n      - 'Line 1185: Product not found, record ignored., BaseItemCode=P0203'\n    - - :warning\n      - 'Line 1186: Product not found, record ignored., BaseItemCode=P0204'\n    - - :warning\n      - 'Line 1187: Product not found, record ignored., BaseItemCode=P0205'\n    - - :warning\n      - 'Line 1188: Product not found, record ignored., BaseItemCode=P0206'\n    - - :warning\n      - 'Line 1189: Product not found, record ignored., BaseItemCode=P0207'\n    - - :warning\n      - 'Line 1191: Product not found, record ignored., BaseItemCode=P0208'\n    - - :warning\n      - 'Line 1192: Product not found, record ignored., BaseItemCode=P0209'\n    - - :warning\n      - 'Line 1193: Product not found, record ignored., BaseItemCode=P0210'\n",
+   "block_no": 2,
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X",
+     "rows": 199,
+     "named": 199,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X SHADE",
+     "rows": 1,
+     "named": 1,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "Product not found, record ignored., BaseItemCode=X BAG",
+     "rows": 1,
+     "named": 1,
+     "skips_line": false
+    }
+   ]
+  },
+  {
+   "event_id": "L6-2071017",
+   "loaded_at": "2026-11-10 08:16:53",
+   "feed": "Sales Data",
+   "fatal": 0,
+   "refused_lines": 50,
+   "warnings": 1,
+   "block_chars": 4519,
+   "block_text": "Sales Data\n  - - - :error\n      - 'Line 2: BillToCode (C0001) is invalid.'\n    - - :error\n      - 'Line 3: BillToCode (C0001) is invalid.'\n    - - :error\n      - 'Line 4: Base item code 20MARB-TLGM does not match an active product'\n    - - :error\n      - 'Line 13: Base item code LEFTBANKTOP does not match an active product'\n    - - :error\n      - 'Line 14: Base item code SURCHARGE does not match an active product'\n    - - :error\n      - 'Line 17: Base item code CAPSULESHADE does not match an active product'\n    - - :error\n      - 'Line 38: Base item code 7CLOU-LGBL does not match an active product'\n    - - :error\n      - 'Line 42: Base item code 7GWEN-VABL does not match an active product'\n    - - :error\n      - 'Line 45: Base item code 7MARI-LGCR does not match an active product'\n    - - :error\n      - 'Line 46: Base item code 7MARI-MDCR does not match an active product'\n    - - :error\n      - 'Line 48: Base item code 7PALE-OVBL does not match an active product'\n    - - :error\n      - 'Line 50: Base item code 7PIXI-VAWMGR does not match an active product'\n    - - :error\n      - 'Line 54: Base item code 7SEQU-SMBL does not match an active product'\n    - - :error\n      - 'Line 67: Base item code JANATL does not match an active product'\n    - - :error\n      - 'Line 68: Base item code LOOKBOOK2025 does not match an active product'\n    - - :error\n      - 'Line 72: Base item code LS9PLUMJARWH does not match an active product'\n    - - :error\n      - 'Line 77: Base item code PARTS-HARDWA does not match an active product'\n    - - :error\n      - 'Line 78: Base item code PERIGNONGLAS does not match an active product'\n    - - :error\n      - 'Line 79: Base item code REPLACEMENT does not match an active product'\n    - - :error\n      - 'Line 80: Base item code SHADE does not match an active product'\n    - - :error\n      - 'Line 81: Base item code SURCHARGE does not match an active product'\n    - - :error\n      - 'Line 83: BillToCode (C0002) is invalid.'\n    - - :error\n      - 'Line 84: Base item code 5UPSA-LVAB does not match an active product'\n    - - :error\n      - 'Line 87: Base item code 7AMOR-SMBK does not match an active product'\n    - - :error\n      - 'Line 88: Base item code 7CANY-VANA does not match an active product'\n    - - :error\n      - 'Line 89: Base item code 7DIMP-VAWH does not match an active product'\n    - - :error\n      - 'Line 92: Base item code 7HERA-VAAB does not match an active product'\n    - - :error\n      - 'Line 93: Base item code 7LUNA-SPBK does not match an active product'\n    - - :error\n      - 'Line 94: Base item code 7LUNA-SPWH does not match an active product'\n    - - :error\n      - 'Line 97: Base item code 7MOON-VABK does not match an active product'\n    - - :error\n      - 'Line 98: Base item code 7MOON-VAWH does not match an active product'\n    - - :error\n      - 'Line 99: Base item code 7OBSC-LGWH does not match an active product'\n    - - :error\n      - 'Line 101: Base item code 7RIBB-SPBK does not match an active product'\n    - - :error\n      - 'Line 103: Base item code 7TANG-OBBK does not match an active product'\n    - - :error\n      - 'Line 104: Base item code 7VAPO-MDOP does not match an active product'\n    - - :error\n      - 'Line 105: Base item code 8BOND-MULT does not match an active product'\n    - - :error\n      - 'Line 108: Base item code SURCHARGE does not match an active product'\n    - - :error\n      - 'Line 111: Base item code DROP SHIP does not match an active product'\n    - - :error\n      - 'Line 112: BillToCode (C0003) is invalid.'\n    - - :error\n      - 'Line 115: BillToCode (C0004) is invalid.'\n    - - :error\n      - 'Line 116: BillToCode (C0004) is invalid.'\n    - - :error\n      - 'Line 117: BillToCode (C0004) is invalid.'\n    - - :error\n      - 'Line 119: Base item code DROP SHIP does not match an active product'\n    - - :error\n      - 'Line 120: Base item code REPLACEMENT does not match an active product'\n    - - :error\n      - 'Line 121: Base item code SURCHARGE does not match an active product'\n    - - :error\n      - 'Line 122: BillToCode (C0005) is invalid.'\n    - - :error\n      - 'Line 123: Base item code 20MARB-TLGM does not match an active product'\n    - - :error\n      - 'Line 126: Base item code LEFTBANKTOP does not match an active product'\n    - - :error\n      - 'Line 128: Base item code REPLACEMENT does not match an active product'\n    - - :error\n      - 'Line 129: Base item code SURCHARGE does not match an active product'\n    - - :warning\n      - '-32540 more rows with invalid products'\n",
+   "block_no": 4,
+   "issues": [
+    {
+     "severity": "error",
+     "pattern": "BillToCode (C0001) is invalid.",
+     "rows": 2,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 20MARB-TLGM does not match an active product",
+     "rows": 2,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code LEFTBANKTOP does not match an active product",
+     "rows": 2,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code SURCHARGE does not match an active product",
+     "rows": 5,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code CAPSULESHADE does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7CLOU-LGBL does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7GWEN-VABL does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7MARI-LGCR does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7MARI-MDCR does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7PALE-OVBL does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7PIXI-VAWMGR does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7SEQU-SMBL does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code JANATL does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code LOOKBOOK2025 does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code LS9PLUMJARWH does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code PARTS-HARDWA does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code PERIGNONGLAS does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code REPLACEMENT does not match an active product",
+     "rows": 3,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code SHADE does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "BillToCode (C0002) is invalid.",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 5UPSA-LVAB does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7AMOR-SMBK does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7CANY-VANA does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7DIMP-VAWH does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7HERA-VAAB does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7LUNA-SPBK does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7LUNA-SPWH does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7MOON-VABK does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7MOON-VAWH does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7OBSC-LGWH does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7RIBB-SPBK does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7TANG-OBBK does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 7VAPO-MDOP does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code 8BOND-MULT does not match an active product",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "Base item code DROP SHIP does not match an active product",
+     "rows": 2,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "BillToCode (C0003) is invalid.",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "BillToCode (C0004) is invalid.",
+     "rows": 3,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "error",
+     "pattern": "BillToCode (C0005) is invalid.",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    },
+    {
+     "severity": "warning",
+     "pattern": "-N more rows with invalid products",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  }
+ ]
+}

@@ -133,6 +133,15 @@ def _check_value(where: str, ln: dict) -> None:
     if sec == "intent" and field == "expected_patterns":
         _check_expected(where, val)
         return
+    if sec == "intent" and field == "test_customers":
+        _check_tests(where, val)
+        return
+    if sec == "known_pattern" and field == "outside_catalog":
+        _check_outside(where, ln)
+        return
+    if sec == "known_pattern" and field == "empty_file_sender":
+        _check_sender(where, ln)
+        return
     if sec == "intent":
         if not isinstance(val, list):
             raise RecordError(f"{where}: intent is a list of marks")
@@ -172,9 +181,58 @@ def _check_expected(where: str, val) -> None:
             if r not in CODE_REASONS or not isinstance(codes, list) or not codes:
                 raise RecordError(f"{where}: codes lists named customer codes under {CODE_REASONS}")
         ld = m.get("loaded")
-        if ld is not None and (ld.get("metric") not in LOADED_METRICS or not isinstance(ld.get("value"), int)
-                               or not ld.get("read") or not DATE.match(str(ld.get("at", "")))):
+        # follow-ups item 10 (round 1, next step): a mark with no count can never be watched for the 10% fall
+        # (LOCKED 41a), so it is refused; a file with no count read can't be confirmed until one is read
+        if ld is None:
+            raise RecordError(f"{where}: a confirm-once mark without loaded (the count at confirmation) is refused: "
+                              "without it a fall of 10% or more can't be seen (LOCKED 41a)")
+        if (ld.get("metric") not in LOADED_METRICS or not isinstance(ld.get("value"), int)
+                or not ld.get("read") or not DATE.match(str(ld.get("at", "")))):
             raise RecordError(f"{where}: loaded names a metric {LOADED_METRICS}, an integer value, its read and date")
+
+
+def _check_tests(where: str, val) -> None:
+    """Test-order marks (LOCKED 43b): the client's yes to "These are tests", naming the customers it covers, with
+    LOCKED 34's who, role, when and source. An order for any customer not named is still reported."""
+    if not isinstance(val, list):
+        raise RecordError(f"{where}: test_customers is a list of marks")
+    for m in val:
+        missing = [k for k in ("what", "customers", "who", "who_role", "when", "source") if not m.get(k)]
+        if missing:
+            raise RecordError(f"{where}: a test-order mark without {', '.join(missing)} is refused")
+        if not isinstance(m["customers"], list) or not all(isinstance(c, str) and c for c in m["customers"]):
+            raise RecordError(f"{where}: a test-order mark names its customers one by one (LOCKED 43b)")
+        if m["who_role"] not in ROLES:
+            raise RecordError(f"{where}: who_role must be one of {ROLES} (LOCKED 34)")
+        if not DATE.match(str(m["when"])):
+            raise RecordError(f"{where}: a mark's when is YYYY-MM-DD")
+
+
+# LOCKED 42(a): for the clients it names, inventory lines for items outside the catalog are expected without a mark,
+# and the outside-the-catalog lines of a file SuperCat makes go to support. Only Inventory can be quiet this way.
+QUIET_FEEDS = ("Inventory",)
+
+
+def _check_outside(where: str, ln: dict) -> None:
+    val = ln["value"]
+    if ln["label"] != "Verified":
+        raise RecordError(f"{where}: outside_catalog is Kylor's call (LOCKED 42a): Verified only")
+    if not isinstance(val, dict) or not isinstance(val.get("quiet_feeds"), list):
+        raise RecordError(f"{where}: outside_catalog names its quiet_feeds")
+    bad = [f for f in val["quiet_feeds"] if f not in QUIET_FEEDS]
+    if bad:
+        raise RecordError(f"{where}: only {QUIET_FEEDS} can be quiet without a mark (LOCKED 42a), not {bad}")
+    if not isinstance(val.get("ours_to_support"), bool):
+        raise RecordError(f"{where}: outside_catalog says whether a SuperCat-made file's lines go to support")
+
+
+def _check_sender(where: str, ln: dict) -> None:
+    """Who sent a client's null or empty files (LOCKED 42b): a sender only from sources, with what wasn't checked."""
+    val = ln["value"]
+    if not isinstance(val, dict) or not val.get("sender") or val.get("side") not in ("client", "supercat"):
+        raise RecordError(f"{where}: empty_file_sender names the sender and its side (client or supercat)")
+    if not isinstance(val.get("feeds"), list) or not val["feeds"] or not val.get("not_checked"):
+        raise RecordError(f"{where}: empty_file_sender names its feeds and what wasn't checked")
 
 
 def load(code: str, folder: Path | None = None) -> dict | None:
@@ -265,10 +323,28 @@ def expected(rec: dict) -> list:
     return out
 
 
+def known(rec: dict, field: str) -> dict | None:
+    """A known_pattern line's value, with the line it came from (LOCKED 42: outside_catalog, empty_file_sender)."""
+    ln = _line(rec, "known_pattern", field)
+    if not ln or ln["label"] == "Unknown":
+        return None
+    return {**ln["value"], "line": f"{ln['id']}, {ln['label']}", "sources": list(ln.get("source") or [])}
+
+
+def test_marks(rec: dict) -> list:
+    """The test-order marks (LOCKED 43b): each with the line id it came from."""
+    out = []
+    for ln in rec["lines"]:
+        if ln["section"] == "intent" and ln.get("field") == "test_customers" and ln["label"] != "Unknown":
+            out += [{**m, "line": f"{ln['id']}, {ln['label']}"} for m in (ln.get("value") or [])]
+    return out
+
+
 def intended(rec: dict) -> list:
     out = []
     for ln in rec["lines"]:
-        if ln["section"] == "intent" and ln["label"] != "Unknown":
+        if (ln["section"] == "intent" and ln["label"] != "Unknown"
+                and ln.get("field") not in ("expected_patterns", "test_customers")):
             out += list(ln.get("value") or [])
     return out
 
@@ -292,9 +368,13 @@ def apply_record(fx: dict, key: str, rec: dict) -> dict:
     elif key == "BC-DO-09":
         fx["context"] = feed_context(rec)
     elif key == "EL1":
-        fx["context"] = data_map_context(rec)
+        fx["context"] = {**data_map_context(rec), "sender": known(rec, "empty_file_sender")}
     elif key == "CO1":  # step 5 (LOCKED 39): the confirm-once marks, and who sends each file (the data map)
-        fx["context"] = {**data_map_context(rec), "expected": expected(rec)}
+        fx["context"] = {**data_map_context(rec), "expected": expected(rec), "outside": known(rec, "outside_catalog")}
+    elif key == "RV1":  # follow-ups item 4 (LOCKED 40): whose side each file is on comes from the data map
+        fx["context"] = data_map_context(rec)
+    elif key == "BC-DO-06":  # LOCKED 43b: the client's yes to "These are tests", by customer
+        fx["context"] = {"code": rec["org"], "intended": intended(rec), "tests": test_marks(rec)}
     else:
         fx["context"] = {"code": rec["org"], "intended": intended(rec)}
     return fx

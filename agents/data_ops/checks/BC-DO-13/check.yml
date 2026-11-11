@@ -2,6 +2,7 @@
 check: BC-DO-13
 title: Every load of every file type has its line, judged against the client data map
 rules:
+- EL1 v0.4 (follow-ups item 2, LOCKED 42b): the null and empty files are a client card design when the context record names their sender on the client's side (empty_file_sender, with sources); what wasn't checked stays in the note
 - EL1 v0.3 (rules/every_load.py): one run-record line per load for every file type the importer writes (server code at 9a42cee9c); the map's mover is named only from the day it took over (data_in since); findings: the null or empty file, options without option groups; sales data rows turned away are counted on the line and sorted by CO1 (BC-DO-15, LOCKED 39)
 audience: support (the run record and the support note; no client card)
 typed: false
@@ -72,6 +73,7 @@ owns_cases:
 - LOAD-refused-as-null
 - LOAD-every-load-clean
 - LOAD-load-missing
+- LOAD-null-two-senders
 server_commit: 9a42cee9c (IMPORT_BEHAVIOR.md; FUNDAMENTALS.md section 2)
 needs:
 - need: load_ledger

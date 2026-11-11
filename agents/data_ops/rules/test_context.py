@@ -41,6 +41,14 @@ GOOD = {"org": "L9", "lines": [
                 "reasons": ["not_active_product"], "codes": {"bill_to_unknown": ["C1"]},
                 "loaded": {"metric": "sales_rows", "value": 39087, "read": "S-READ", "at": "2026-11-10"},
                 "who": "L9-admin-1", "who_role": "client_admin", "when": "2026-11-11", "source": "S-KYLOR"}]},
+    # follow-ups (LOCKED 42 and 43): the quiet inventory rule, who sent empty files, a test-order mark
+    {"id": "L9-K1", "section": "known_pattern", "field": "outside_catalog", "label": "Verified", "source": ["S-KYLOR"],
+     "value": {"quiet_feeds": ["Inventory"], "ours_to_support": True}},
+    {"id": "L9-K2", "section": "known_pattern", "field": "empty_file_sender", "label": "Verified", "source": ["S-READ"],
+     "value": {"feeds": ["Products"], "sender": "your partner", "side": "client", "not_checked": "an upload by hand"}},
+    {"id": "L9-T2", "section": "intent", "field": "test_customers", "label": "Verified", "source": ["S-KYLOR"],
+     "value": [{"what": "orders for these customers are tests", "customers": ["Test Store A"], "who": "L9-admin-1",
+                "who_role": "client_admin", "when": "2026-11-11", "source": "S-KYLOR"}]},
 ]}
 SOURCES = {"sources": {"S-READ": {"kind": "read", "what": "a saved read"}, "S-KYLOR": {"kind": "kylor", "what": "Kylor"},
                        "S-BOARD": {"kind": "board", "what": "the board"}}}
@@ -109,7 +117,33 @@ def main() -> int:
     _refused(mk(lambda m: m["loaded"].__setitem__("value", "39087")), "a count at confirmation that isn't a number",
              fails)
     _refused(mk(lambda m: m.__setitem__("when", "Nov 11")), "a confirm-once mark whose when isn't a date", fails)
+    # follow-ups item 10: a mark with no count at confirmation can never be watched for the 10% fall
+    _refused(mk(lambda m: m.pop("loaded")), "a confirm-once mark with no count at confirmation (item 10)", fails)
+    # LOCKED 42(a): only inventory can be quiet without a mark, and only on Kylor's Verified line
+    _refused(lambda r: r["lines"][7]["value"].__setitem__("quiet_feeds", ["Sales Data"]),
+             "a quiet file type other than Inventory (LOCKED 42a)", fails)
+    _refused(lambda r: r["lines"][7].__setitem__("label", "Inferred"), "an Inferred quiet-inventory line", fails)
+    _refused(lambda r: r["lines"][7]["value"].pop("ours_to_support"), "a quiet-inventory line that doesn't say whose "
+             "side a SuperCat-made file is on", fails)
+    # LOCKED 42(b): a sender names its side and what wasn't checked
+    _refused(lambda r: r["lines"][8]["value"].pop("not_checked"), "a sender with no not-checked line", fails)
+    _refused(lambda r: r["lines"][8]["value"].__setitem__("side", "someone"), "a sender on neither side", fails)
+    # LOCKED 43(b): a test-order mark names its customers one by one, with LOCKED 34's who, role, when and source
+    _refused(lambda r: r["lines"][9]["value"][0].__setitem__("customers", "all test stores"),
+             "a test-order mark that doesn't list its customers", fails)
+    _refused(lambda r: r["lines"][9]["value"][0].pop("who"), "a test-order mark with no who", fails)
+    _refused(lambda r: r["lines"][9]["value"][0].__setitem__("when", "today"), "a test-order mark whose when isn't a "
+             "date", fails)
+    ctx6 = cr.apply({"examples": []}, "BC-DO-06", "L9", d).get("context", {})
+    if [m["customers"] for m in ctx6.get("tests", [])] != [["Test Store A"]]:
+        fails.append(f"apply() for OT6 gave no test-order marks: {ctx6}")
+    if cr.intended(cr.load("L9", d)) != GOOD["lines"][3]["value"]:
+        fails.append("intended() reads confirm-once or test-order marks as removals marked intended")
     co = cr.apply({"ledger": []}, "CO1", "L9", d).get("context", {})
+    if (co.get("outside") or {}).get("line") != "L9-K1, Verified":
+        fails.append(f"apply() for CO1 gave no quiet-inventory line: {co.get('outside')}")
+    if (cr.apply({"ledger": []}, "EL1", "L9", d).get("context", {}).get("sender") or {}).get("side") != "client":
+        fails.append("apply() for EL1 gave no sender")
     if [m.get("line") for m in co.get("expected", [])] != ["L9-I2, Verified"] or "Inventory" not in co.get("data_in", {}):
         fails.append(f"apply() for CO1 gave no marks or no data map: {co}")
     dm = cr.data_map_context(cr.load("L9", d))
@@ -147,7 +181,7 @@ def main() -> int:
     shutil.rmtree(d)
     for f in fails:
         print("CONTEXT RECORD TEST FAIL:", f)
-    print(f"CONTEXT RECORD TEST: {'PASS' if not fails else 'FAIL'} (6 records loaded; 23 refusals; apply, the feed "
+    print(f"CONTEXT RECORD TEST: {'PASS' if not fails else 'FAIL'} (6 records loaded; 32 refusals; apply, the feed "
           f"check and the data map; {len(fails)} failures)")
     return 1 if fails else 0
 

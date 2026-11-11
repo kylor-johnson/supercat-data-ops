@@ -37,7 +37,7 @@ from common import ALERT, NOT_CHECKED, NOTHING, Result, day, day_range, internal
 from facts import Registry
 
 RULE_ID = "RV1"
-VERSION = "0.4"
+VERSION = "0.5"
 CONTRACT = "BC-DO-03"
 AUDIENCE = "support"  # Skill 1: a recurring unknown item is support only; nothing reaches a client (no alert channel)
 QUESTION = "Which accepted files need a review?"
@@ -227,7 +227,8 @@ def _span_words(s: "_S", led, days: int, t_days: str) -> "_S":
         return s.w(" imports in the last ").cite(t_days).w(f"{days} days")
     a, b = parse_ts(cov["from"]), parse_ts(cov["to"])
     first, last = day_range(a, b)
-    return s.w(" imports, which cover ").date(first, a).w(" to ").date(last, b).w(f", not {days} days")
+    # follow-ups item 13: "not 30 days" cites the window fact, so the claim check keeps the sentence
+    return s.w(" imports, which cover ").date(first, a).w(" to ").date(last, b).cite(t_days).w(f", not {days} days")
 
 
 def _evaluate(fx: dict, led, days: int) -> Result:
@@ -290,8 +291,10 @@ def _evaluate(fx: dict, led, days: int) -> Result:
 
     def owned_clause(x: _S) -> None:
         if owned_rows:
-            x.w("; ").cite(t_owned).w(f"{owned_rows} lines for items outside the catalog ({', '.join(sorted(owned_types))}) "
-                                      "are sorted by the rows-outside-the-catalog check, not here")
+            x.w("; ").cite(t_owned).w(f"{owned_rows} {'line' if owned_rows == 1 else 'lines'} for items outside the "
+                                      f"catalog ({', '.join(sorted(owned_types))}) "
+                                      f"{'is' if owned_rows == 1 else 'are'} sorted by the rows-outside-the-catalog "
+                                      "check, not here")
     if not items:
         s = _S(typed).w("Nothing to review: evaluated ").cite(t_total).w(f"{total} of ").w(f"{total}")
         _span_words(s, led, days, t_days).w(", none accepted with refused rows or warnings left to review")
@@ -352,6 +355,8 @@ def _evaluate(fx: dict, led, days: int) -> Result:
                               "transformer.rb:262-270)", kind="feed", metric="code_behavior", source="server_code"))
             shown = []
             for nm in names:
+                # follow-ups item 13: a field name is the log's own code ("Territory2"), cited as one
+                u.cite(typed.fact(f"{ft}.unknown_field.{nm}", nm, kind="feed", metric="code"))
                 col = IMPORTER_COLUMN.get(nm.strip().lower())
                 if col:
                     u.cite(typed.fact(f"code.importer_column.{col}", col, kind="feed", metric="code", source="server_code"))
@@ -376,11 +381,33 @@ def _evaluate(fx: dict, led, days: int) -> Result:
     # v0.4 (step 5, LOCKED 40): what it means and what to change at the source, from server code; support only
     means = _S(typed).w("Each refused row didn't load and the rest of each file did; a warning is on a row that was "
                         "saved (server code: a refused row is skipped, the others are saved).")
-    source = _S(typed).w("Each refused row is corrected in the file where it is made, then the file is sent again. A "
-                         "file that replaces the whole set (customers, inventory) leaves the same rows out again "
-                         "until then.")
+    # v0.5 (follow-ups item 4, LOCKED 40): whose side each flagged file is on comes from the client data map; a
+    # file SuperCat's own job or build makes is corrected on SuperCat's side, never sent again by the client
+    data_in = (fx.get("context") or {}).get("data_in") or {}
+    ours = [ft for ft in by_type if re.match(r"(?i)supercat", (data_in.get(ft) or {}).get("mover", ""))]
+    theirs = [ft for ft in by_type if ft not in ours]
+    src_parts = []
+    if theirs:
+        source = _S(typed).w(("Each" if not ours else f"{', '.join(theirs)}: each")
+                             + " refused row is corrected in the file where it is made, then the file is sent "
+                               "again. A file that replaces the whole set (customers, inventory) leaves the same rows "
+                               "out again until then.")
+        src_parts.append(("source", [source.claim()]))
+    if ours:
+        o = _S(typed)
+        for k, ft in enumerate(ours):
+            d = data_in[ft]
+            o.w("; " if k else "").w(f"{ft}: ").cite(
+                typed.fact(f"map.{ft}.mover", d["mover"], kind="feed", metric="code", source="context_record")
+            ).w(d["mover"]).w(" (client data map ").cite(
+                typed.fact(f"map.{ft}.line", d["line"], kind="feed", metric="code", source="context_record")
+            ).w(d["line"] + ")")
+        o.w(". SuperCat makes " + ("this file" if len(ours) == 1 else "these files")
+            + ", so support corrects the refused rows where SuperCat builds " + ("it" if len(ours) == 1 else "them")
+            + "; nothing for the client to send again.")
+        src_parts.append(("ours", [o.claim()]))
     all_parts = [("headline", [h.claim()]), *parts, ("close", [close.claim()]), ("means", [means.claim()]),
-                 ("source", [source.claim()])]
+                 *src_parts]
     res = Result(RULE_ID, VERSION, ALERT, total, total, "",
                  [f"{len(items)} review items, {sum(i['repeating'] for i in items)} repeating"],
                  [{k: v for k, v in i.items() if k != "series"} for i in items])
@@ -457,11 +484,12 @@ def _finish(res: Result, typed: _Typed, parts: list[tuple], note: list[tuple]) -
     card = claim_check.Card(CONTRACT, "internal", typed.as_of,
                             [claim_check.Part(n, c, n in ("headline", "sentence")) for n, c in parts])
     out = claim_check.check(card, typed.reg)
-    body = " ".join(c.text for p in out.kept if p.name not in ("means", "source") for c in p.claims)
-    extra = {p.name: " ".join(c.text for c in p.claims) for p in out.kept if p.name in ("means", "source")}
+    body = " ".join(c.text for p in out.kept if p.name not in ("means", "source", "ours") for c in p.claims)
+    extra = {p.name: " ".join(c.text for c in p.claims) for p in out.kept if p.name in ("means", "source", "ours")}
     if extra:  # five parts (LOCKED 40): under Details, so the run-record line keeps the finding's own sentence
         body = "\n".join([body, "Details:", *[f"{t}\n- {extra[k]}" for k, t in
-                                              (("means", "What it means for the client:"), ("source", "At the source:"))
+                                              (("means", "What it means for the client:"), ("source", "At the source:"),
+                                               ("ours", "On SuperCat's side:"))
                                               if k in extra]])
     res.answer = body
     res.audience = AUDIENCE

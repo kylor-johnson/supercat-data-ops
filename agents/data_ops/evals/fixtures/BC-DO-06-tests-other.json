@@ -1,0 +1,121 @@
+{
+ "header": {
+  "case": "BC-DO-06-tests-other",
+  "part": "partly-restorable",
+  "expected": "ALERT: 3 new orders from one rep on Oct 16, received and nothing stored; two have items and are on Order Recovery, one was sent with no items and cannot be restored from there. 4 same-total repeats not counted; 441 stored.",
+  "as_of": "2026-11-03T00:40Z (DB clock)",
+  "sql": "rules/bc_do_06_sent_not_stored.py LIVE_SQL v0.2 (one row per order by uuid, judged on the rep's last send; joined to orders by number, uuid and total, and to the latest submitted shared_order_drafts), org <org>, window as stated; LIMIT 20000 not hit",
+  "window": "audit_log_entries.created_at in [2026-10-01, 2026-11-02]",
+  "row_count": 1,
+  "evaluated": "evaluated 437 of 437 orders sent",
+  "org": "F24",
+  "tables_read": {
+   "audit_log_entries": [
+    "parent_type",
+    "parent_id",
+    "event",
+    "created_at",
+    "data: order_number, uuid, total"
+   ],
+   "orders": [
+    "organization_id",
+    "order_number",
+    "uuid",
+    "created_at",
+    "total"
+   ],
+   "shared_order_drafts": [
+    "organization_id",
+    "uuid",
+    "latest_draft_id",
+    "content->>'isSubmitted'",
+    "content->>'orderNumber'",
+    "content->'orderItems' (length only)"
+   ],
+   "org_users": [
+    "id",
+    "organization_id"
+   ]
+  },
+  "rule_basis": "Sent = the server's own submission record. Per order, the last send: stored; renumbered (an order with the same uuid created after it); repeat (same total as the stored copy: the server answers success without a new row, Orders::Create#is_order_resubmission?); open = a changed revision never stored, or a new order with nothing stored. Restorable = nothing stored and a submitted, numbered draft with items (the Admin's Order Recovery rule).",
+  "pseudonyms": "Org ids -> F<n>; reps (users) -> <org>-R<n>; order numbers -> <org>-O<n> with the revision suffix kept.",
+  "fixture_run": "This is a frozen fixture, never a customer alert.",
+  "raw_source": "Raw source rows are kept privately, outside data_ops/ (private raw/live_2026-11-02); this fixture holds the de-identified copy.",
+  "derivation": "Replaced 2026-11-03 by a direct by-order read in two halves, 2026-11-03: Oct 1-17 179 sent, Oct 17-Nov 3 258 sent; the whole window timed out. Open, repeat and restorable counts unchanged.",
+  "card_v2": "2026-11-03: rep, customer and order type added from the iPad's own copy of each order (the latest submitted draft: repFirstName/repLastName, billToAddressCompanyName, customerNum, orderType), one read for this org; neutral names and numbers stand in for the real ones (evals/extract/card_v2_fixtures.py). A customer named as a test keeps 'Test' in its stand-in.",
+  "constructed": true,
+  "note": "BC-DO-06-partly-restorable with only its two test orders open (constructed for LOCKED 43b)"
+ },
+ "org": "F24",
+ "window": {
+  "from": "2026-10-01",
+  "to": "2026-11-02",
+  "days": 33
+ },
+ "read_status": "ok",
+ "sent": {
+  "orders": 437
+ },
+ "stored": 431,
+ "repeats_same_total": 4,
+ "open": {
+  "changed_revisions": 0,
+  "nothing_stored": 2,
+  "with_draft": 2,
+  "restorable_from_admin": 0
+ },
+ "examples": [
+  {
+   "number": "6200-101626-11",
+   "sent": "2026-10-16",
+   "rep": "F24-R9",
+   "stored_as": null,
+   "items": 0,
+   "total": "1232.00",
+   "restorable": false,
+   "rep_name": "Jamie Rivera",
+   "customer": "Test Store A",
+   "has_customer_number": false,
+   "type": "Quote"
+  },
+  {
+   "number": "6200-101626-12",
+   "sent": "2026-10-16",
+   "rep": "F24-R9",
+   "stored_as": null,
+   "items": 5,
+   "total": "3538.00",
+   "restorable": true,
+   "rep_name": "Jamie Rivera",
+   "customer": "Test Store B",
+   "has_customer_number": true,
+   "type": "HFC"
+  }
+ ],
+ "context_inline": {
+  "org": "L6",
+  "lines": [
+   {
+    "id": "L6-T1",
+    "section": "intent",
+    "field": "test_customers",
+    "label": "Verified",
+    "source": [
+     "K-1110"
+    ],
+    "value": [
+     {
+      "what": "orders for these customers are tests",
+      "customers": [
+       "Test Store A"
+      ],
+      "who": "L6-admin-1",
+      "who_role": "client_admin",
+      "when": "2026-11-11",
+      "source": "constructed"
+     }
+    ]
+   }
+  ]
+ }
+}

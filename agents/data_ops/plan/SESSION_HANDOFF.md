@@ -3,7 +3,19 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-11: the mixed-state fix merged at `3f906beb1`; the follow-ups task note written)
+## Current state (2026-11-11: the readable follow-ups at Stop 2, branch `do/readable-followups`, not reviewed)
+
+**The follow-ups are built** on `do/readable-followups` (pushed, not merged, not reviewed): LOCKED 42 (no question about
+L1, L2, L4 inventory lines outside eCat; L5's empty files a client card naming the client's Business Central partner)
+and LOCKED 43 (one question and one reply from a fixed set on every client card, the next step for each reply in the
+note; test orders their own held question), plus the task note's items 3 to 13. Golden set 394/394 plain and
+`--strict` (v0.46), rule output 155/155, claim check 0 dropped, charter lint PASS with the one-question gate. 41 saved
+answers changed, all logged (`evals/REGROUND_CHANGES.md`); 27 new cases. Evidence: `evals/EVIDENCE_2026-11-11_FOLLOWUPS.md`.
+A reviewer can see the six clients' real output with `rules/run_live.py --saved-only` (`plan/REVIEW_PROMPT.md` check 4).
+
+**NOW:** a fresh reviewer from `plan/REVIEW_PROMPT.md`. **Then:** the rerun's task note and reads, on Kylor's yes.
+
+## Earlier state (2026-11-11: the mixed-state fix merged at `3f906beb1`; the follow-ups task note written)
 
 **Step 5's first part is merged** (`b98cf8a78`, review rounds 1 to 3), and **the mixed-state confirm-once fix** (round 3's first next-step item) is stamped and merged at `3f906beb1` (`plan/reviews/do-mixed-state-card_round1.md`); the branch is deleted. On main: golden set 367/367 plain and `--strict`, rule output 145/145, claim check 266 outputs / 0 dropped.
 

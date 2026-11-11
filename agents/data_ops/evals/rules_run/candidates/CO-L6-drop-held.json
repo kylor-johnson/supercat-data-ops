@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Are the rows my files turn away ones I expect?",
+   "tool_facts": [
+    "rule CO1 v0.2",
+    "evaluated 6 of 6"
+   ],
+   "answer": "[Needs action] What loads from your sales data file fell by 10% since you confirmed it.\nWhen you confirmed on November 11, 2026 that the lines this file turns away are expected, 39,087 sales lines loaded. On November 12, 2026, 35,000 sales lines loaded, for 3,367 of your 3,477 customers.\nWhat it means for you: Fewer of your sales lines are in eCat than when you confirmed, so reps see less sales history.\nCan your team check the file being sent? Reply \"Done\" once it's checked, and we look at the next load.\nDetails:\nAt the source: this file comes from the client's system, the same daily bundle. The change is in the file as it is made.\nWhat we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory).",
+   "audience": "client",
+   "internal_note": "For SuperCat support (not shown to the client):\n- Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.\n- Sales Data: what loaded: 35,000 sales lines loaded, for 3,367 of your 3,477 customers (count read R-1110-loaded-sales-L6, 2026-11-12).\n- Sales Data: confirmed expected (L6-I9, Verified): kinds not_active_product; by L6-admin-1 (client_admin) on 2026-11-11, source constructed; count at confirmation 39087.\n- Sales Data: who sends it: the client's system, the same daily bundle (L6-M5, Verified).\n- Inventory: latest load 2026-11-10 08:16 UTC; logged lines by kind: product_not_found 201; loads with the pattern: 1.\n- Inventory: what loaded: 991 of your 996 active products had stock (count read R-1110-loaded-inv-L6, 2026-11-12).\n- Inventory: who sends it: the client's system, the same daily bundle (L6-M2, Verified).\n- Held: Inventory's confirm-once question (no mark yet) isn't on this card (one question per card); ask it once this finding is answered.\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it.\n- Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines.\n- On each reply (LOCKED 43): \"Done\": check the data on the next run (the next load, or the order's state).",
+   "run_record_line": "Rows outside the catalog: finding. What loads from your sales data file fell by 10% since you confirmed it. What we checked: 6 of 6 loads; 2 file types with rows outside the catalog (Sales Data, Inventory). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it. Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines."
+  }
+ ]
+}

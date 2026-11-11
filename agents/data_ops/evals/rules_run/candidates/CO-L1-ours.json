@@ -5,7 +5,7 @@
    "outcome": "available",
    "question": "Are the rows my files turn away ones I expect?",
    "tool_facts": [
-    "rule CO1 v0.1",
+    "rule CO1 v0.2",
     "evaluated 1 of 1"
    ],
    "answer": "[Needs action] What loads from the inventory SuperCat loads for you fell by 20% since it was confirmed.\nWhen the client confirmed on November 11, 2026 that the lines this file turns away are expected, 5,740 active products had stock. On November 12, 2026, 4,592 of your 5,781 active products had stock.\nWhat it means: Fewer of your products have stock in eCat than when it was confirmed.\nDetails:\nOn SuperCat's side: SuperCat's own job makes this file (client data map: SuperCat job builds inventory.csv from QuickBooks, L1-M2, Verified). Support checks the job for that day; nothing for the client to do.\nWhat we checked: 1 of 1 loads; 1 file type with rows outside the catalog (Inventory).",

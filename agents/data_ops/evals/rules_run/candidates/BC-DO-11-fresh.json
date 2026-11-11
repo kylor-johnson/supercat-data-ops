@@ -5,7 +5,7 @@
    "outcome": "suppressed_for_capability",
    "question": "Did every customer we sent load?",
    "tool_facts": [
-    "rule CR1 v0.4",
+    "rule CR1 v0.5",
     "evaluated 0 of 229",
     "customers loads 229; accepted 222; turned away whole 7; rows skipped in the latest accepted load 1 (1 customers); customers now 3839 (read 2026-11-03); share 0.000; held 2.1 h"
    ],

@@ -2,6 +2,7 @@
 check: BC-DO-11
 title: Customers the client sent that did not load
 rules:
+- CR1 v0.5 (follow-ups item 5, LOCKED 43c): every cause with its count, a customer with two causes named with both, steps for each cause; the per-update step doesn't repeat the reply
 - CR1 v0.3 (rules/bc_do_11_customers_refused.py)
 audience: client (refused a day, or half or more refused); support otherwise
 typed: true
@@ -99,6 +100,9 @@ owns_cases:
 - BC-DO-11-timestamps
 - BC-DO-11-vague-steps
 - BC-DO-11-no-count
+- HD-M5-one-cause
+- BC-DO-11-feed-split
+- BC-DO-11-feed-one-cause
 server_commit: 314cafcf0 (Importer::CustomerImporter; re-read at 3b499ac27)
 needs:
 - need: schedule_and_service_identity

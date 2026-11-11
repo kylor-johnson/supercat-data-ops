@@ -591,6 +591,42 @@ def add_extra(out: dict, lines: list[str]) -> dict:
     return out
 
 
+# LOCKED 43(d): every client card carries exactly one reply instruction, drawn from this fixed set, and its support note
+# names the next step for each reply it offers (check the data, write a mark, or hand to support).
+REPLIES = {
+    "Done": "check the data on the next run (the next load, or the order's state)",
+    "This is expected": "write a confirm-once mark in the client context record, with who, when and source (LOCKED 34)",
+    "These are tests": "write a test-order mark naming those customers only, with who, when and source (LOCKED 34, 43b)",
+    "Do it for me": "hand to support: the change is made by a person, only on this yes (the agent writes nothing, "
+                    "LOCKED 15)",
+    "I'll do it myself": "check the data on the next run",
+}
+_REPLY_HEADING = re.compile(r'^(Or approve and we fix it \(reply [^)]*\):|If you reply "[^"]*":)\s*$')
+_REPLY = re.compile(r'\b[Rr]eply "')
+_SENTENCE = re.compile(r'(?<=[.?!])\s+(?=[A-Z0-9"])')
+NEXT_STEP = "On each reply (LOCKED 43): "
+
+
+def reply_sentences(answer: str) -> list[str]:
+    """The sentences of a card that give a reply instruction (a part heading that restates the reply isn't one)."""
+    lines = [x for x in answer.split("\n") if not _REPLY_HEADING.match(x.strip())]
+    return [s for x in lines for s in _SENTENCE.split(x) if _REPLY.search(s)]
+
+
+def reply_values(answer: str) -> list[str]:
+    """The quoted replies a card offers, in order: every quoted text after the word reply in its reply sentence."""
+    out = []
+    for s in reply_sentences(answer):
+        tail = s[_REPLY.search(s).start():]
+        out += [v for v in re.findall(r'"([^"]+)"', tail) if v not in out]
+    return out
+
+
+def next_step_line(answer: str) -> str:
+    vals = [v for v in reply_values(answer) if v in REPLIES]
+    return (NEXT_STEP + "; ".join(f'"{v}": {REPLIES[v]}' for v in vals) + ".") if vals else ""
+
+
 def finish(result: "Result", key: str) -> "Result":
     """Apply the charter's outputs to a rule's Result, in place. A typed card that is no longer an output is dropped
     from result.cards, so the claim check checks what is written and nothing else. The check's not-checked lines are
@@ -609,6 +645,10 @@ def finish(result: "Result", key: str) -> "Result":
         result.cards.pop("note", None)
     elif result.cards and out["note"]:
         _type_not_checked(result, [x for x in lines if x in out["note"]])
+    if out["audience"] == "client" and result.outcome == ALERT:  # LOCKED 43(d)
+        step = next_step_line(out["answer"])
+        if step and step not in (out["note"] or ""):
+            out["note"] = ((out["note"] or "For SuperCat support (not shown to the client):") + "\n- " + step)
     result.audience, result.answer, result.note, result.record_line = (out["audience"], out["answer"], out["note"],
                                                                        out["record_line"])
     return result
