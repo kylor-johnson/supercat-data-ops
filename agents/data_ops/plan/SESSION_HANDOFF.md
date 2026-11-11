@@ -3,7 +3,15 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-11: step 5's readable findings merged at `b98cf8a78`; one follow-up fix on a branch, not reviewed)
+## Current state (2026-11-11: the mixed-state fix merged at `3f906beb1`; the follow-ups task note written)
+
+**Step 5's first part is merged** (`b98cf8a78`, review rounds 1 to 3), and **the mixed-state confirm-once fix** (round 3's first next-step item) is stamped and merged at `3f906beb1` (`plan/reviews/do-mixed-state-card_round1.md`); the branch is deleted. On main: golden set 367/367 plain and `--strict`, rule output 145/145, claim check 266 outputs / 0 dropped.
+
+**Kylor's two calls are LOCKED 42** (2026-11-11): no confirm-once question about inventory lines outside eCat for L1, L2 and L4 (edit class O); L5's empty files become a client card design (class P).
+
+**NOW:** a fresh builder on `plan/tasks/READABLE_FOLLOWUPS.md` (branch `do/readable-followups`; seven items before the rerun, five that may wait). **Then:** the rerun's task note and `plan/GRADING_RUBRIC.md`, with the exact reads per client, on Kylor's yes. Nothing is graded; nothing has been confirmed by a client; nothing reaches a client.
+
+## Earlier state (2026-11-11: step 5's readable findings merged at `b98cf8a78`; one follow-up fix on a branch, not reviewed)
 
 **Step 5's first part, findings a person can read and confirm-once (`plan/tasks/READABLE_FINDINGS.md`, LOCKED 39 to
 41), is merged at `b98cf8a78`** after three review rounds (`plan/reviews/do-readable-findings_round1.md` to

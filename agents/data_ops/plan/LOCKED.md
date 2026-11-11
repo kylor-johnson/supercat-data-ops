@@ -274,3 +274,22 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     shows can be seen. That one sentence is allowed on a confirm-once card as a plain fact, as a named exception to
     item 3 (what we can't see goes in the support note and the run record, never on a client card). (c) Yes to the four declared count reads (inventory for L4, L6
     and L1; sales data for L6), through the read guard, one org each, saved privately with receipts.
+
+## Added 2026-11-11 (Kylor, the two calls carried since step 5's Stop 2)
+
+42. **Two calls before the graded rerun** (Kylor, 2026-11-11, in chat).
+    (a) **No confirm-once question about inventory lines outside eCat for L1, L2 and L4.** Kylor: "no unless they fail
+    in relation to their product file, as they are sending us source raw inventory data (needs to be validated) and
+    not all of their entire product line is in ecat, so unless it's a warning or failure, safe to assume we dont need
+    to flag". For those three clients, an inventory line naming an item that isn't an active product in eCat is
+    expected without a mark: no question, no card; its count stays on the run record and in the support note as proof.
+    A line for a product that **is** in the client's eCat products file (should have matched), and any other warning
+    or failure, keeps its finding. The other outside-the-catalog lines on those clients (L2's Product Stories, L4's
+    hand-built Products file) are not inventory: where the data map says SuperCat makes the file, they go to support
+    "On SuperCat's side" (item 40), never as a client question. L6's sales and inventory question is not covered by
+    this call. Changing those saved answers is **edit class O**, logged before and after.
+    (b) **L5's empty files are a client card** (Kylor: "yes this is a client call out"). The null and empty files EL1
+    names on L5 become a client card design in five parts (item 40), read only by Kylor like every card; its "at the
+    source" part names which of the two senders (L5-M1) sent them, or says that is NOT CHECKED in the support note.
+    Changing EL1's reader on that finding from support to client is **edit class P**, logged before and after
+    (KNOWN_LIMITS row 17 closes when it merges).
