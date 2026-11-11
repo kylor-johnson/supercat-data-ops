@@ -21,7 +21,7 @@ finding dated before the first ticket about the same thing? We can answer that w
 
 ## Now and next
 
-- **NOW: the follow-ups before the graded rerun** (`plan/tasks/READABLE_FOLLOWUPS.md`), the last preparation
+- **NOW: the follow-ups before the graded rerun** (`plan/tasks/READABLE_FOLLOWUPS.md`, at Stop 2, waiting on a fresh reviewer), the last preparation
   for step 5 of the eight gated steps in `plan/LOCKED.md` item 30. Step 5's readable findings and confirm-once are
   merged (`b98cf8a78`), and so is the mixed-state fix (`3f906beb1`). Kylor's two calls of 2026-11-11 are LOCKED 42.
   **Next:** the graded rerun's reads on six clients (on Kylor's yes), the orders skill to accepted, adopting

@@ -293,3 +293,19 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     source" part names which of the two senders (L5-M1) sent them, or says that is NOT CHECKED in the support note.
     Changing EL1's reader on that finding from support to client is **edit class P**, logged before and after
     (KNOWN_LIMITS row 17 closes when it merges).
+
+## Added 2026-11-11 (Kylor, at the follow-ups' Stop 1)
+
+43. **One question and one fixed reply on every client card** (Kylor, 2026-11-11, on the cards the one-question lint
+    tripped). (a) "If only some, tell us which" is folded into the one reply instruction ("fold into one reply
+    instruction"). (b) The "If any were real, tell us" line about orders that look like tests leaves the card; those
+    orders become a confirm-once question of their own, held until the main card is answered, and the client's yes is
+    a mark in the client context record (item 34's who, when and source) naming those customers only (Kylor: "useful
+    to call out for a one time confirmation ... the thing is how we injest their answer and make sure its not flagged
+    moving forward"). "Because" is banned on client cards, so the card reads "...off your Orders list: they look like
+    test orders." (c) A repeated reply instruction is dropped ("approved"). (d) Every client card has exactly one
+    reply instruction from a fixed set ("Done", "This is expected", "These are tests", "Do it for me", "I'll do it
+    myself"), each with its next step in the support note; the agent still checks the data rather than trusting a
+    "Done" (Kylor asked for "the most elite path for this being a headless agent and commercially sellable"; the
+    orchestrator's recommendation, taken). The charter lint enforces it. These edits are **edit class 43**, logged
+    before and after.

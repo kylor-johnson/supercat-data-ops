@@ -9,7 +9,7 @@ not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHEST
 
 **Kylor's two calls are LOCKED 42** (2026-11-11): no confirm-once question about inventory lines outside eCat for L1, L2 and L4 (edit class O); L5's empty files become a client card design (class P).
 
-**NOW:** a fresh builder on `plan/tasks/READABLE_FOLLOWUPS.md` (branch `do/readable-followups`; seven items before the rerun, five that may wait). **Then:** the rerun's task note and `plan/GRADING_RUBRIC.md`, with the exact reads per client, on Kylor's yes. Nothing is graded; nothing has been confirmed by a client; nothing reaches a client.
+**LOCKED 43** (Kylor at the follow-ups' Stop 1): one question and one fixed reply on every client card; test orders become their own confirm-once question. **NOW:** the follow-ups are at Stop 2 on `do/readable-followups` (`eed9dc186`), waiting on a fresh reviewer; earlier: a fresh builder on `plan/tasks/READABLE_FOLLOWUPS.md` (branch `do/readable-followups`; seven items before the rerun, five that may wait). **Then:** the rerun's task note and `plan/GRADING_RUBRIC.md`, with the exact reads per client, on Kylor's yes. Nothing is graded; nothing has been confirmed by a client; nothing reaches a client.
 
 ## Earlier state (2026-11-11: step 5's readable findings merged at `b98cf8a78`; one follow-up fix on a branch, not reviewed)
 

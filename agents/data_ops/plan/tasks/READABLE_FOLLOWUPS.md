@@ -109,6 +109,13 @@ Anything here would put a false or unkeepable line on an output Kylor grades. Ea
 12. **"Reply 'This is expected' and we stop asking"** while the details still ask about codes (round 3 item 8). Not
     wrong. No change; Kylor judges it at grading.
 
+13. **RV1's first sentence is dropped on L5's and L6's real output** (found at Stop 1): the claim check refuses
+    its bare "30" and "2". Added before the rerun (an output missing its headline). Done when: the sentence cites
+    its facts and survives on both; a case for each; the claim check still drops a truly uncited number. Edit class
+    N if a saved answer changes.
+
+Kylor's answers at Stop 1 are LOCKED 43 (edit class 43).
+
 ## 3. Stops and bounds
 
 - **Stop 1** (private page plus a 5-line report): for items 1 to 7, the before and after of every saved answer that
