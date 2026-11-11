@@ -4828,7 +4828,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1."
+   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.",
+   "Sales Data: the pattern is already confirmed (L6-I9, Verified; by L6-admin-1, client_admin, on 2026-11-11); this card asks only about the customer codes in the latest load that the mark doesn't list: CODE (the mark lists OLD1, OLD2). Don't ask the client to confirm the pattern again. Each code they call closed is added to the mark, one by one (LOCKED 41(b))."
   ]
  },
  {
@@ -4886,6 +4887,48 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "CO-L6-first-yes",
+  "check": "CO-L6-first-yes",
+  "output": "card",
+  "typed": false,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "CO-L6-first-yes",
+  "check": "CO-L6-first-yes",
+  "output": "note",
+  "typed": false,
+  "parts": 12,
+  "kept": 12,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.",
+   "Sales Data: the pattern is already confirmed (L6-I9, Verified; by L6-admin-1, client_admin, on 2026-11-11); this card asks only about the customer codes in the latest load that the mark doesn't list: CODE (the mark lists no codes). Don't ask the client to confirm the pattern again. Each code they call closed is added to the mark, one by one (LOCKED 41(b))."
   ]
  }
 ]

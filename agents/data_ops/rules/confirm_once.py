@@ -362,9 +362,24 @@ def _question(ask, quiet, feeds, judged, loaded, ctx, checked, note, n) -> Resul
     answer = "\n".join([f"[Needs a yes] {head}.", *body, q, "Details:", *[w for w in why if w], *codes,
                         *[f"Already confirmed as expected: {ft}." for ft in quiet],
                         f"What we checked: {checked}."])
-    note = note + [f"- Confirm-once question (plan/LOCKED.md item 39): no mark in the client context record for "
-                   f"{', '.join(ask)}. A yes from the client's admin, or from SuperCat on the admin's word, is recorded "
-                   "with who, when and source (LOCKED 34)."]
+    # review round 2: the reason for asking, by state. No mark: the confirm-once question. A mark (state "codes"): the
+    # pattern was confirmed; the latest load names customer codes the mark doesn't list (Kylor, Stop 1 answer 2).
+    unmarked = [ft for ft in ask if judged[ft]["state"] == "question"]
+    if unmarked:
+        note = note + [f"- Confirm-once question (plan/LOCKED.md item 39): no mark in the client context record for "
+                       f"{', '.join(unmarked)}. A yes from the client's admin, or from SuperCat on the admin's word, is "
+                       "recorded with who, when and source (LOCKED 34)."]
+    for ft in ask:
+        if judged[ft]["state"] != "codes":
+            continue
+        m = _mark_for(ctx, ft) or {}
+        listed = ((m.get("codes") or {}).get("bill_to_unknown") or [])
+        note = note + [f"- {ft}: the pattern is already confirmed ({m.get('line', 'mark')}; by {m.get('who')}, "
+                       f"{m.get('who_role')}, on {m.get('when')}); this card asks only about the customer codes in the "
+                       f"latest load that the mark doesn't list: {', '.join(judged[ft]['new_codes'])}"
+                       + (f" (the mark lists {', '.join(listed)})" if listed else " (the mark lists no codes)")
+                       + ". Don't ask the client to confirm the pattern again. Each code they call closed is added to "
+                       "the mark, one by one (LOCKED 41(b))."]
     return Result(RULE_ID, VERSION, ALERT, n, n, answer, note="\n".join(note), audience="client")
 
 

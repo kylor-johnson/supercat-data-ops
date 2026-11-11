@@ -3,7 +3,24 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-10, night: step 4 merged at `046a38c79`)
+## Current state (2026-11-11: step 5's readable findings at review round 3, branch `do/readable-findings`, not merged)
+
+**Step 5's first part, findings a person can read and confirm-once (`plan/tasks/READABLE_FINDINGS.md`, LOCKED 39 to
+41), is built on `do/readable-findings` and waits on review round 3.** Not merged. Stop 1 (`plan/stops/readable-findings_stop1.md`)
+was approved with Kylor's three answers (LOCKED 41). Stop 2 built confirm-once (CO1, `rules/confirm_once.py`, check
+BC-DO-15; class M) and the five parts (`common.card5`; A1, CR1, OT6, FS1, EL1 and RV1; class N); ran the four count
+reads LOCKED 41(c) allows (saved privately with receipts); put EL1 and CO1 in the live run; regenerated the release
+record. Evidence: `evals/EVIDENCE_2026-11-10_READABLE.md`; private page `reports/readable_findings_stop2_2026-11-10.html`.
+Review round 1 (FIX FIRST, `plan/reviews/do-readable-findings_round1.md`): one question per confirm-once card, and
+L2's customers card gives the main reason only for the 112 it covers; fixed at `0339b3f19`. Review round 2 (FIX
+FIRST, `_round2.md`): the follow-up codes card's support note said "no mark" when the pattern is confirmed; fixed in
+the commit carrying this line. On the branch: golden set 365/365 plain and `--strict`. Every changed saved answer is
+logged before and after in `evals/REGROUND_CHANGES.md`. **NOW:** a fresh reviewer, round 3. **Then:** merge, and the
+graded rerun's reads (step 5) on Kylor's yes. Carried, not this round's: the "fix in the next step" items of rounds 1
+and 2, known limits rows 14 to 19, and Kylor's two calls (whether confirm-once questions about files SuperCat's jobs
+make reach those clients; whether L5's empty files become a client card).
+
+## Earlier state (2026-11-10, night: step 4 merged at `046a38c79`)
 
 **Step 4, every load of every file type, is done.** Review round 1 was FIX FIRST on one finding (ten of L1's per-load
 lines credited SuperCat's pull job for loads before the job ran); the fix (EL1 v0.2, a `since` day on a data map line)
