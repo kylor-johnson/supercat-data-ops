@@ -309,3 +309,17 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     "Done" (Kylor asked for "the most elite path for this being a headless agent and commercially sellable"; the
     orchestrator's recommendation, taken). The charter lint enforces it. These edits are **edit class 43**, logged
     before and after.
+
+## Added 2026-11-11 (Kylor, at the rerun's Stop 2)
+
+44. **Inventory lines outside eCat are quiet for every client, L6 included** (Kylor, 2026-11-11, in chat: "yes [L6]
+    inventory goes quiet, if you think there is a determanistic way to include that in the ops agent"). Item 42(a)'s
+    rule becomes the rule for every client, not a list of three: an inventory line naming an item that isn't an active
+    product in eCat is expected without a mark, with no question and no card; its count stays on the run record and in
+    the support note. It is deterministic: the import log names the item, and the client's eCat products decide whether
+    it is carried. No model judges it. What still speaks up, unchanged: a line for an item that **is** an active product
+    in eCat, or that the same run's products file turned away; any other warning or failure; and the what-loaded count
+    (item 41) falling by 10% or more. L6's sales question stays: this call covers inventory only. The rerun's read list
+    (63 of 76, `do/rerun` `95f2a15f9`) had Kylor's yes, with two task-note corrections accepted: L6's no-export line
+    is L6-T1, and the held-orders read is off L4 and L6. Changing a saved answer for this is **edit class 44**, logged
+    before and after.
