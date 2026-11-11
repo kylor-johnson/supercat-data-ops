@@ -3,7 +3,13 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-11: the readable follow-ups at Stop 2, branch `do/readable-followups`, not reviewed)
+## Current state (2026-11-11: the follow-ups merged at `f58df36a4`; the rerun task note written)
+
+**The follow-ups are stamped and merged** (`f58df36a4`, `plan/reviews/do-readable-followups_round1.md`): LOCKED 42 and 43 hold on the six clients' saved reads; 9 client cards became 7, each with one question and one fixed reply. On main: golden set 394/394 plain and `--strict`, rule output 155/155, claim check 286 / 0 dropped. Branch and worktree deleted. KNOWN_LIMITS rows 20 and 21 added by the reviewer.
+
+**NOW:** `plan/tasks/RERUN.md`: three small fixes from the review first, then the reads on six clients (ceiling 76) **only on Kylor's yes**, then the grading page and his grades (`plan/GRADING_RUBRIC.md`, section for step 5). Nothing is graded; nothing has been confirmed by a client; nothing reaches a client.
+
+## Earlier state (2026-11-11: the readable follow-ups at Stop 2, branch `do/readable-followups`, not reviewed)
 
 **The follow-ups are built** on `do/readable-followups` (pushed, not merged, not reviewed): LOCKED 42 (no question about
 L1, L2, L4 inventory lines outside eCat; L5's empty files a client card naming the client's Business Central partner)

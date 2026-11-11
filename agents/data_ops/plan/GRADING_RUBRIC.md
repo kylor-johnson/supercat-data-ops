@@ -26,3 +26,18 @@ its commercial rubric apart from its hard gates the same way (agent-factory `ski
 **What a score changes.** A "no" or "don't send" from Kylor or the support lead becomes a trip case in the golden set (HC-DO-01
 obligation 4: a failure becomes a case). Anything named under 3 is checked against the read before the card changes.
 No wording round starts from a score alone (NEXT_SESSION_PROMPT guardrail 2): it needs the named change in 5.
+
+## The graded rerun (step 5, `plan/tasks/RERUN.md`)
+
+Added 2026-11-11. What Kylor grades, and how:
+
+- **Every output on the six clients:** each run-record line, each support note and each client card. A client card is
+  graded as the client would read it (the five parts of LOCKED 40, one question and one fixed reply, LOCKED 43); a
+  support note by question 1's support form; a run-record line by questions 3 and 5 only.
+- **The proof sits underneath, folded,** so a grade can point at a read, a count or a NOT CHECKED line.
+- **Grades are his words.** They go into the run record's `rubric` field and a private grades file; nothing is
+  paraphrased into a score he didn't give.
+- **A saved answer changed from a grade** is logged with his words quoted, class "grading". A "don't send" becomes a
+  trip case first; the right answer changes only from what he names under question 5.
+- **What a grade proves:** an output Kylor read on fresh data is "validated on real output" for that check on that
+  client; nothing is "accepted" until step 6's bar ("send as is", and a reviewer stamps).
