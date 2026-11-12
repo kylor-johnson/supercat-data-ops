@@ -361,3 +361,28 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     matrix with counts. Read-only BigQuery; ticket text stays private.
     (c) Shapes and wording at a builder's Stop 1 are the orchestrator's call against `COMMUNICATION.md`; Kylor sees
     output only after the verifier (item 45(c)), and grades only readability and send.
+
+## Added 2026-11-12 (orchestrator, at PLAIN_OUTPUT's and TICKET_CENSUS's Stop 1; LOCKED 46(c))
+
+47. **Four calls from the two Stop 1 reviews** (the orchestrator, under 46(c) and Kylor's "just do whatver you believe
+    is the most ELITE"; not open questions).
+    (a) **A "This is expected" on a line that names items marks those items only.** When the line names specific item
+    numbers (a related item eCat doesn't have, an item outside the catalog), the mark in the client context record
+    names those item numbers, with who, when and source (item 34); a line naming a new item asks again. This narrows
+    item 39's one mark per file type for these lines, as 43(b) did for test-order customers: a mark for a whole kind of
+    line would silence a product the client meant to sell. Changing a saved answer for this is **edit class 47**,
+    logged before and after.
+    (b) **L1's Sales Portal invoice and order rhythm is Verified.** The context record's data map already has both
+    schedules Verified from the deploy config (L1-M3, L1-M4); the rhythm lines (L1-D3, L1-D4) said Inferred on fewer
+    sources. They become Verified with the deploy config added, so the missed-loads check watches both from October
+    20. Built on `do/rerun`; any new missed day it finds goes through the verifier like every other line.
+    (c) **L6's sales confirm-once question stays in the support note.** The sales line is support only under 45(a)
+    (no cost to the client can be said), so item 39's question has no card. Nobody asks it now (nothing goes to a
+    client). Until a mark exists the agent stays quiet on that line and speaks up only on item 44's rule: what loaded
+    falls by 10% or more, or a new reason appears.
+    (d) **How the census counts a data question.** A ticket is a data question when the answer is in the client's
+    data, files or settings, including a how-to whose answer is about their data ("prices come from your products
+    file"). Account records (logins, users) and requests to change data or settings ("copy this user group") are
+    counted as their own two bands, never folded in or dropped, so the census shows the share three ways: pipe,
+    catalog, orders and settings; plus account records; plus change requests (the charter's "Next" admin work).
+    Tickets from SuperCat's own staff with no client question are set aside and counted.
