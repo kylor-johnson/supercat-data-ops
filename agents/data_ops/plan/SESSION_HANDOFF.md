@@ -3,6 +3,22 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
+## Current state (2026-11-12: both Stop 2s in; verifier next)
+
+**PLAIN_OUTPUT Stop 2** (`do/rerun` `f065cf9ec`, pushed, not merged): every card and note in three parts; the
+plain-words gate; LOCKED 47(a)(b) built. Orchestrator re-ran every suite in a throwaway worktree: rule output 162/162,
+golden set 428/428 plain and `--strict`, claim check 0 dropped, lint 0, path pass (`rules/test_ledger.py` fails to
+import standalone under `-I` on main too: carried, not this branch). Orchestrator's wording findings sent back
+(LOCKED 48: coverage counts to the proof, support notes in the third person, ERP by name; "Nobody was notified"
+and the 855/857 vs 1 order count flagged for the verifier). **Next:** the builder's small fix and a "Rebuild" section
+in the evidence record, then a fresh verifier from `plan/VERIFIER_PROMPT.md`, then Kylor grades on three questions.
+
+**TICKET_CENSUS Stop 2** (`do/ticket-census` `ec0554aec`, pushed, not merged): 905 conversations, 224 set aside, 681
+questions; data share 52.1% / 61.2% / 67.0% by LOCKED 47(d)'s bands (counts reconcile with
+`census_counts.json`; the report's "21 voicemails" is 7 in the file, the total holds). Proposed J46 to J50. Held:
+it needs its own verifier pass (LOCKED 45(c)) before Kylor sees the page; then the one question for him is whether
+1.0 grows toward answering data questions (a charter change).
+
 ## Current state (2026-11-11, late: the rerun's reads done; Kylor's grades; two sessions next)
 
 **The rerun's reads ran** on Kylor's yes (63 listed, `do/rerun` at `830023f6f`, not merged): 61 saved privately with
