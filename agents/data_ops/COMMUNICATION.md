@@ -2,6 +2,9 @@
 
 DRAFT, 2026-11-11, written by the orchestrator after Kylor's grades on the rerun (LOCKED 45). Waiting on Kylor's yes.
 Every client card and support note answers to this page, and `evals/charter_lint.py` enforces its word list.
+Today the cards come from templates, so this page is the spec for the templates and the lint's word list. If a model
+later writes or rewords cards, this same page is its instructions, and the same lint checks what it writes. Keep it
+short enough for a model to follow whole.
 
 ## Who is reading
 
@@ -10,6 +13,12 @@ Every client card and support note answers to this page, and `evals/charter_lint
   "what's wrong, does it hurt me, and what do I do?"
 - **A support note:** a SuperCat support person who may be new. They know the Admin Console. They should be able to
   answer the client's ticket from the note without running a query.
+
+| | Who we write for | Drift to avoid |
+|---|---|---|
+| Reader | The client's admin, or a support person | Engineers, the agent's own checks, Kylor alone |
+| Words | Their products, reps, ERP and Admin Console screens | Import-log and check vocabulary |
+| What they want | What's wrong, what it costs, what to do | Counts, coverage, how we checked |
 
 The test for both: someone who has never seen this agent reads it cold and can say what happened, what it costs, and
 what to do next. If they can't, it doesn't ship.
