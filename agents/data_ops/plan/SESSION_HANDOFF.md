@@ -3,7 +3,26 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-11: the follow-ups merged at `f58df36a4`; the rerun task note written)
+## Current state (2026-11-11, late: the rerun's reads done; Kylor's grades; two sessions next)
+
+**The rerun's reads ran** on Kylor's yes (63 listed, `do/rerun` at `830023f6f`, not merged): 61 saved privately with
+receipts, 2 NOT CHECKED (L2's import-log text read: connection closed; L5's sent-but-not-saved read: timed out), L2's
+pictures read at its 40,000-row LIMIT. LOCKED 44 (inventory lines outside eCat quiet for every client) and three card
+defects are built on the branch. **Kylor graded 16 of 23 and stopped: all "don't send"** ("this reads like only me and
+the agent could understand"); his words are in the private `reports/rerun_grades_2026-11-11.md`. LOCKED 45: three
+parts (what is wrong, why it matters, how to fix it), no internal words on cards or notes, correctness verified by a
+fresh session before he grades. LOCKED 46: `COMMUNICATION.md` adopted; a full ticket census.
+
+**NOW, two sessions in parallel:** a builder on `plan/tasks/PLAIN_OUTPUT.md` (on `do/rerun`), and a worker on
+`plan/tasks/TICKET_CENSUS.md` (its own branch). **Then:** a fresh verifier on the rewritten output, Kylor's grades on
+three questions, a fresh reviewer, merge `do/rerun` **squashed** (an earlier commit, `9198fc756`, holds one real
+customer number in a test; it must not reach main), delete the branch.
+
+**Carried:** compare inventory's what-loaded count against the previous run (LOCKED 44's 10% drop has nothing to compare
+to without a mark); Kylor's idea on L1's related-item line (did the item used to be a product? needs a read); the two
+failed reads and L2's pictures were not re-run (a re-run needs his yes).
+
+## Earlier state (2026-11-11: the follow-ups merged at `f58df36a4`; the rerun task note written)
 
 **The follow-ups are stamped and merged** (`f58df36a4`, `plan/reviews/do-readable-followups_round1.md`): LOCKED 42 and 43 hold on the six clients' saved reads; 9 client cards became 7, each with one question and one fixed reply. On main: golden set 394/394 plain and `--strict`, rule output 155/155, claim check 286 / 0 dropped. Branch and worktree deleted. KNOWN_LIMITS rows 20 and 21 added by the reviewer.
 

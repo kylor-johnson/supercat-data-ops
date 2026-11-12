@@ -347,3 +347,17 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     rubric's "is anything wrong" question leaves his page.
     (d) Every "don't send" here becomes a trip case through the plain-words gate in (b), not one case per item.
     Changing a saved answer for this is **edit class 45**, logged before and after.
+
+46. **The wording page, the ticket census, and the orchestrator's calls** (Kylor, 2026-11-11, in chat: "just do
+    whatver you believe is the most ELITE", on the open asks; and "this will need to be a probalistic (potentually)
+    agent following this determanstic work"; and on scope: "90% of the helpscout support and onboarding questions are
+    data-related and these just solve for a few order examples and like a few customer nuanced questions").
+    (a) `COMMUNICATION.md` is adopted: the shape, the reader, the word list, and the rules for a model that rewords.
+    The charter lint enforces its word list on every card and support note. It changes only through a LOCKED item.
+    (b) **A full ticket census runs** (`plan/tasks/TICKET_CENSUS.md`): every HelpScout ticket in the window, not a
+    keyword sample, sorted by the question asked and by whether the agent could answer it. The Nov 10 sweep counted
+    about 45 of 439 tickets as "pipe" and the built skills cover about half of those; the census decides whether 1.0
+    grows from "watch every import" to "answer a data question" (the charter's second way in), and re-scores the job
+    matrix with counts. Read-only BigQuery; ticket text stays private.
+    (c) Shapes and wording at a builder's Stop 1 are the orchestrator's call against `COMMUNICATION.md`; Kylor sees
+    output only after the verifier (item 45(c)), and grades only readability and send.

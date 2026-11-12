@@ -1,6 +1,7 @@
 # How the agent talks: communication standards
 
-DRAFT, 2026-11-11, written by the orchestrator after Kylor's grades on the rerun (LOCKED 45). Waiting on Kylor's yes.
+Adopted 2026-11-11, written by the orchestrator after Kylor's grades on the rerun (LOCKED 45, 46). Kylor: "just do
+whatever you believe is the most ELITE". Change it only through a LOCKED item.
 Every client card and support note answers to this page, and `evals/charter_lint.py` enforces its word list.
 Today the cards come from templates, so this page is the spec for the templates and the lint's word list. If a model
 later writes or rewords cards, this same page is its instructions, and the same lint checks what it writes. Keep it
@@ -68,6 +69,13 @@ One sentence per point where possible. The headline is parts 1 and 2 in one line
 - Before: "1 order your reps sent isn't in your Orders list."
   After: "An order Sam sent from their iPad on November 3 didn't save in SuperCat. It isn't in Admin Console → Orders,
   and it hasn't gone to Business Central."
+
+## When a model writes or rewords
+
+- It gets the facts (each number, name and date with its source) and this page, and nothing else to write from.
+- It may change words and order, never a fact: every number, name and date in its text must be one it was given.
+- What it writes passes the same gates as a template: the claim check, the word list above, one question and one reply.
+  If it fails, the template's text ships instead.
 
 ## What never changes
 

@@ -28,7 +28,8 @@ You don't build. You:
 ## 2. Read, every start
 
 1. `zsh ~/scratch/dataops/bin/check_this_mac.sh`; tell Kylor first about any FIX line.
-2. `CHARTER.md` (it wins), `plan/LOCKED.md`, `PATH.md`, `READ_FIRST.md`.
+2. `CHARTER.md` (it wins), `plan/LOCKED.md`, `PATH.md`, `READ_FIRST.md`, `COMMUNICATION.md` (how every card and
+   note reads; judge every builder's wording against it yourself, LOCKED 46(c)).
 3. The newest private addendum in `~/scratch/dataops/private/` (Kylor's verbatim words, last section first).
 4. Refresh the sources (`PATH.md` section 4, item 5): the strategy page and the newest research board edition; note a
    change in PATH, dated.
@@ -62,7 +63,10 @@ Three kinds of session, one machine at a time:
 1. **Orchestrator (you).** Owns the files in section 1. Re-reads PATH before every task note and every "what's next".
 2. **Worker.** One task note per session, its own worktree and branch `do/<item>`. Stop 1 before code (private page,
    5-line report); Stop 2 built, pushed, not merged. Never edits orchestrator files; proposes.
-3. **Reviewer.** A fresh session from `plan/REVIEW_PROMPT.md`. It merges only on its own stamp.
+3. **Verifier** (LOCKED 45(c)). Before any page reaches Kylor, a fresh session re-derives every number, name, date,
+   cause and step from the saved reads and server code and marks each output checked. Kylor never hunts for errors;
+   he answers only: would the reader understand it and know what to do, send or not, what to change.
+4. **Reviewer.** A fresh session from `plan/REVIEW_PROMPT.md`. It merges only on its own stamp.
 
 At each worker stop: re-run every suite in a throwaway worktree on the branch; diff the golden set against `main` and
 check every edit is in a LOCKED item 9 class; read the answers the cases now produce; probe any new guard or rule with
@@ -93,6 +97,12 @@ Answer each from the repo, not from a summary. Any "no" is a FIX FIRST, said to 
    skipped a check is not a stamp.
 
 ## 5. Where things stand
+
+- 2026-11-11 (late, handoff): Kylor graded the rerun page "don't send" on all 16 he read: only he and the agent could
+  understand it. LOCKED 45 (three parts; verified before he grades) and 46 (`COMMUNICATION.md`; the ticket census).
+  NOW: `PLAIN_OUTPUT.md` and `TICKET_CENSUS.md` in parallel. Before you paste, read the private addendum
+  `~/scratch/dataops/private/addendum_2026-11-11_late.md`. Lesson: the grading page was built for the agent's
+  bookkeeping, not for a reader; show Kylor only what a client or support person would read.
 
 **Current state lives in one place: `plan/SESSION_HANDOFF.md` "Current state"** (2026-11-10). The dated lines below are
 history: the live run merged at `40f4223`, hardening at `818cd04`; step 3 is NOW.

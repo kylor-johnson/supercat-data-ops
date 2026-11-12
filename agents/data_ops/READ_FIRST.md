@@ -22,9 +22,10 @@ finding dated before the first ticket about the same thing? We can answer that w
 ## Now and next
 
 - **NOW: the graded rerun on six clients** (`plan/tasks/RERUN.md`), step 5 of the eight gated steps in
-  `plan/LOCKED.md` item 30. Its reads wait on Kylor's yes. The follow-ups are merged (`f58df36a4`, LOCKED 42 and 43).
-  **Next:** the orders skill to accepted, adopting
-  the mapper and config audit, then the CEO package. Theme: the CEO's 1.0 (identify) frame, item 33.
+  `plan/LOCKED.md` item 30. The reads ran; Kylor's grades said the output is unreadable (LOCKED 45). Two sessions
+  now: `plan/tasks/PLAIN_OUTPUT.md` (every card and note in three parts, to `COMMUNICATION.md`, verified before he
+  grades again) and `plan/tasks/TICKET_CENSUS.md` (what share of data tickets the agent could answer; LOCKED 46).
+  Every card and note follows `COMMUNICATION.md`.
 
 ## Bounds
 

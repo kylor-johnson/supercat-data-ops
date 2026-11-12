@@ -52,8 +52,8 @@ the private file `~/scratch/dataops/private/reports/rerun_grades_2026-11-11.md` 
 
 - **Stop 1 (no grading by Kylor):** three outputs rewritten, before and after as the reader sees them: L1's
   related-item card (or why it is now support only), L5's empty-files card, and L1's missed-loads support note. Plus
-  the list of every card that becomes support only. Report in 5 lines; the orchestrator shows Kylor the three and
-  asks only "is this the shape?".
+  the list of every card that becomes support only. Report in 5 lines; the orchestrator judges them against
+  `COMMUNICATION.md` (LOCKED 46(c)); Kylor isn't asked.
 - **Stop 2:** every card and note rewritten on the rerun's saved reads; the gate passes; every suite; the page rebuilt
   to three questions. Then a **fresh verifier session** re-derives every number, name, date, cause and step from the
   saved reads and server code and sets the checked marks. Only then does Kylor grade.
