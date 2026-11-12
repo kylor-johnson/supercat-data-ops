@@ -323,3 +323,27 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     (63 of 76, `do/rerun` `95f2a15f9`) had Kylor's yes, with two task-note corrections accepted: L6's no-export line
     is L6-T1, and the held-orders read is off L4 and L6. Changing a saved answer for this is **edit class 44**, logged
     before and after.
+
+## Added 2026-11-11 (Kylor, grading the rerun)
+
+45. **Plain output in three parts; correctness is ours, not Kylor's** (Kylor, 2026-11-11, grading the rerun page;
+    private grades file `rerun_grades_2026-11-11.md`). He graded 16 of 23 and stopped. All 16 were "don't send": "this
+    reads like only me and the agent could understand, i wouldnt even send this internally". On anything wrong: "no
+    idea this is for you to uncover and figure out, not me". On the shape: "the whole thing around this is to be:
+    -what is wrong -why it is wrong -how we can fix it or what you need to do to fix it or apporval we need to fix it
+    for you". On the so-what: "some admins would have no idea what the 'so what' even means".
+    (a) **Every client card has three parts, in this order:** what is wrong (the thing by name, in the client's words);
+    why it matters (what it costs them, said for this finding, not in general); how to fix it (their steps, or the one
+    reply that has us do it, and what we then do). This replaces item 40's five parts on client cards; "at the source"
+    becomes a step under how to fix it. Item 43's one question and one fixed reply stand. A finding that can't say
+    why it matters to the client isn't a card: support only.
+    (b) **Every support note has the same three parts, written for support**, then one plain line on what couldn't be
+    checked. Internal vocabulary never appears on a card or a note: check names and ids, context-record ids, "Verified" or
+    "Inferred", "evaluated N of M", "finding", "for review", "the X check sorts these". Sources, receipts and counts go
+    in the proof underneath, folded.
+    (c) **Correctness is verified before Kylor sees a page.** A fresh session re-derives every number, name, date, cause
+    and step on every output from the saved reads and server code, and the page marks each output checked. Kylor is
+    asked only: would the reader understand it and know what to do; send or don't send; what would you change. The
+    rubric's "is anything wrong" question leaves his page.
+    (d) Every "don't send" here becomes a trip case through the plain-words gate in (b), not one case per item.
+    Changing a saved answer for this is **edit class 45**, logged before and after.

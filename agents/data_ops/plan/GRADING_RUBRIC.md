@@ -41,3 +41,9 @@ Added 2026-11-11. What Kylor grades, and how:
   trip case first; the right answer changes only from what he names under question 5.
 - **What a grade proves:** an output Kylor read on fresh data is "validated on real output" for that check on that
   client; nothing is "accepted" until step 6's bar ("send as is", and a reviewer stamps).
+
+**Changed by LOCKED 45 (2026-11-11).** Kylor's page asks three questions only: would the reader understand it and know
+what to do; send or don't send; what would you change. Question 3 ("is anything wrong") is answered before the page
+reaches him: a fresh session re-derives every number, name, date, cause and step from the saved reads and server code,
+and the page marks each output checked. Client cards and support notes have three parts: what is wrong, why it matters,
+how to fix it.
