@@ -386,3 +386,9 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     counted as their own two bands, never folded in or dropped, so the census shows the share three ways: pipe,
     catalog, orders and settings; plus account records; plus change requests (the charter's "Next" admin work).
     Tickets from SuperCat's own staff with no client question are set aside and counted.
+
+48. **Two lines added to `COMMUNICATION.md`** (the orchestrator, at PLAIN_OUTPUT's Stop 2, under 46(a) and (c)): a
+    support note talks about the client in the third person, with the ERP by name; counts that show how we checked
+    ("855 of 857 orders") go in the proof, not on a card or in a note's three parts. Changing a saved answer for this
+    is **edit class 45**. Also: a real order number in `plan/reviews/do-context-record_round2.md` was masked on main
+    (it stays in git history; nothing outside the repo copies it).

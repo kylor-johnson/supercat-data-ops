@@ -54,7 +54,7 @@ None new.
 - **L1, 2 orders not in the ERP, and 881 of the 883.**
   - `a1_orders_227` shows 905 submitted and 881 exported, so 24 orders are not in the ERP.
   - `a1_waiting_227` has 23 rows. 22 have created_at before 2026-10-13, all with 0 failures, summing to
-    $110,995.69. The 23rd is `127357-102726-92` ($8,800.00, Oct 27, 1 failure), which is also the only unexported
+    $110,995.69. The 23rd is an order (number masked) ($8,800.00, Oct 27, 1 failure), which is also the only unexported
     row in `a1_failed_227` (25 rows, 24 exported).
   - Not counted: 22. Counted: 905 − 22 = 883. Not in the ERP: 883 − 881 = 2, which is the $8,800.00 order plus one
     order that neither read lists.

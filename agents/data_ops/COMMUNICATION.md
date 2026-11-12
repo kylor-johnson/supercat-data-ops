@@ -42,6 +42,10 @@ One sentence per point where possible. The headline is parts 1 and 2 in one line
 - **The person and the date:** "an order Sam sent from their iPad on November 3", not "an order your reps sent".
 - **The file by what's in it:** "your daily inventory file", not "the Inventory feed".
 - **The item:** a customer by name and number, an order by number and amount, a product by item number and name.
+- **A support note talks about the client, not to them:** "the client's products file", never "your file"; the ERP by
+  name there too.
+- **Counts that show how we checked stay in the proof:** "855 of 857 orders are in QuickBooks" is coverage, not part
+  of what's wrong. A card may say "every other order this month is in QuickBooks" when that is true.
 
 ## Words we don't use, and what to say instead
 
