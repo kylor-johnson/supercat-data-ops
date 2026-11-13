@@ -5869,5 +5869,215 @@
    "Every other order sent in that period has an order saved in eCat.",
    "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 1, changed revisions 0, same-total repeats 0 (not counted)."
   ]
+ },
+ {
+  "case": "IA-L1-known-missed",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 38,
+  "kept": 38,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Product stories [Not sent]: No updates since at least August 25, as far back as we read.",
+   "Orders to QuickBooks [Needs a look]: Reps sent 122 orders from their iPads in this period, and all 122 are saved in eCat.",
+   "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
+  ]
+ },
+ {
+  "case": "IA-L1-not-in-notes",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 38,
+  "kept": 38,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Product stories [Not sent]: No updates since at least August 25, as far back as we read.",
+   "Orders to QuickBooks [Needs a look]: Reps sent 122 orders from their iPads in this period, and all 122 are saved in eCat.",
+   "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
+  ]
+ },
+ {
+  "case": "IA-L3-known-order-type",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 13,
+  "kept": 13,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Inventory [Expected]: No updates since at least August 13, as far back as we read.",
+   "Orders to NetSuite [Needs a look]: Reps sent 49 orders from their iPads in this period. No order sent since October 30 is stuck on its way to NetSuite.",
+   "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
+  ]
+ },
+ {
+  "case": "IA-L3-order-type-not-known",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 12,
+  "kept": 12,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Inventory [Expected]: No updates since at least August 13, as far back as we read.",
+   "Orders to NetSuite [Needs a look]: Reps sent 49 orders from their iPads in this period. No order sent since October 30 is stuck on its way to NetSuite.",
+   "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
+  ]
+ },
+ {
+  "case": "IA-L4-errors-silent",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 19,
+  "kept": 19,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Orders [Expected]: No orders were sent from the iPads in this period. Reps browse and present in eCat; they don't place orders there.",
+   "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
+  ]
+ },
+ {
+  "case": "IA-L3-errors-not-raised",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 13,
+  "kept": 13,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Inventory [Expected]: No updates since at least August 13, as far back as we read.",
+   "Orders to NetSuite [Needs a look]: Reps sent 49 orders from their iPads in this period. No order sent since October 30 is stuck on its way to NetSuite.",
+   "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
+  ]
+ },
+ {
+  "case": "IA-L4-quiet-outside",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 19,
+  "kept": 19,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Orders [Expected]: No orders were sent from the iPads in this period. Reps browse and present in eCat; they don't place orders there.",
+   "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
+  ]
+ },
+ {
+  "case": "IA-L2-cant-see",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 19,
+  "kept": 19,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
+  ]
+ },
+ {
+  "case": "IA-L6-open-and-gone",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 33,
+  "kept": 33,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
+  ]
  }
 ]

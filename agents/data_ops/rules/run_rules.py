@@ -39,6 +39,7 @@ import bc_do_11_customers_refused  # noqa: E402
 import confirm_once  # noqa: E402
 import context_record  # noqa: E402
 import every_load  # noqa: E402
+import import_account  # noqa: E402
 import rv1_accepted_with_issues  # noqa: E402
 from common import finish, load_fixture  # noqa: E402
 
@@ -57,6 +58,7 @@ RULES = {
     "BC-DO-11": bc_do_11_customers_refused,
     "EL1": every_load,
     "CO1": confirm_once,
+    "IA": import_account,  # the per-client import account (LOCKED 49): the page, scored on its frozen inputs
 }
 
 DATA_OPS = HERE.parent
@@ -84,6 +86,10 @@ def main() -> int:
     import test_context  # the client context record's loader: every refusal, its opposite, apply() (main track step 3)
 
     if test_context.main():
+        return 1
+    import test_import_account  # the per-client import account (step 5b): six pages from frozen inputs, the gates
+
+    if test_import_account.main():
         return 1
     manifest = json.loads((DATA_OPS / "evals" / "golden_set.json").read_text(encoding="utf-8"))
     passes = [c for c in manifest["cases"] if c["expect"] == "pass"]

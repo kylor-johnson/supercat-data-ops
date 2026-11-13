@@ -157,7 +157,8 @@
     "source": "Business Central, two ways",
     "mover": "two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central",
     "schedule": "the partner every 2 hours (its words); SuperCat's job at minute 0 of hours 0-16, 19-21 and 23",
-    "effect": "delta_if_clean"
+    "effect": "delta_if_clean",
+    "plain": "two senders: the client's Business Central partner by SFTP, and SuperCat's job from Business Central"
    },
    "label": "Verified",
    "source": [
@@ -177,7 +178,8 @@
     "source": "Business Central",
     "mover": "SuperCat's X5 job (whether the partner also sends one: NOT CHECKED)",
     "schedule": "minute 0 of hours 0-16, 19-21 and 23",
-    "effect": "replace"
+    "effect": "replace",
+    "plain": "SuperCat's job from Business Central, most hours"
    },
    "label": "Verified",
    "source": [
@@ -194,7 +196,8 @@
     "source": "Business Central",
     "mover": "the client's ERP partner by SFTP; SuperCat's own customer load is off (its full process is commented out of the schedule)",
     "schedule": "about 12 loads a day (2,233 in six months)",
-    "effect": "replace"
+    "effect": "replace",
+    "plain": "the client's Business Central partner by SFTP, about 12 a day"
    },
    "label": "Verified",
    "source": [
@@ -212,7 +215,8 @@
     "source": "option files",
     "mover": "by hand during setup (May 26 to June 4)",
     "schedule": "none since June 4",
-    "effect": "replace"
+    "effect": "replace",
+    "plain": "by hand during setup in June"
    },
    "label": "Inferred",
    "source": [
@@ -228,7 +232,8 @@
     "source": "option files",
     "mover": "by hand during setup",
     "schedule": "none since June 4",
-    "effect": "replace"
+    "effect": "replace",
+    "plain": "by hand during setup in June"
    },
    "label": "Inferred",
    "source": [
@@ -243,7 +248,8 @@
     "source": "option files",
     "mover": "by hand during setup",
     "schedule": "none since June 4",
-    "effect": "replace"
+    "effect": "replace",
+    "plain": "by hand during setup in June"
    },
    "label": "Inferred",
    "source": [
@@ -258,7 +264,8 @@
     "source": "option pictures",
     "mover": "by hand, once (May 29)",
     "schedule": "none since",
-    "effect": "add"
+    "effect": "add",
+    "plain": "by hand during setup in May"
    },
    "label": "Inferred",
    "source": [
@@ -273,7 +280,8 @@
     "source": "pictures",
     "mover": "a picture in the FTP images folder; who puts it there: NOT CHECKED",
     "schedule": "picked up every 3 minutes by the image import (the KB says within 15)",
-    "effect": "add"
+    "effect": "add",
+    "plain": "the FTP pictures folder"
    },
    "label": "Inferred",
    "source": [
@@ -288,7 +296,9 @@
    "field": "orders",
    "value": {
     "what": "each order to Business Central through exporter X5's API",
-    "how": "pushed on submit, one try per submit or Re-send (nothing retries on its own); from the third failure each failed try emails the error recipients; held orders are not pushed"
+    "how": "pushed on submit, one try per submit or Re-send (nothing retries on its own); from the third failure each failed try emails the error recipients; held orders are not pushed",
+    "plain": "each order goes to Business Central",
+    "erp_name": "Business Central"
    },
    "label": "Verified",
    "source": [
@@ -303,7 +313,8 @@
    "field": "error emails",
    "value": {
     "what": "import errors and order export errors, the ERP partner among them",
-    "how": "to 5 recipients"
+    "how": "to 5 recipients",
+    "plain": "import and order errors, the Business Central partner among the people who get them"
    },
    "label": "Verified",
    "source": [
@@ -311,6 +322,59 @@
     "CODE-ERRMAIL",
     "HS-13270"
    ]
+  },
+  {
+   "id": "L5-N1",
+   "section": "known",
+   "field": "Products",
+   "value": {
+    "file": "Products",
+    "says": "the client's Business Central partner sometimes sends a products file that holds just the word null; it isn't used, and a good file follows.",
+    "explains": {
+     "message": "columns_missing"
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15294",
+    "R-1104-ledger"
+   ],
+   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
+  },
+  {
+   "id": "L5-N2",
+   "section": "known",
+   "field": "Customers",
+   "value": {
+    "file": "Customers",
+    "says": "the client's Business Central partner sometimes sends a customers file that lacks the customer columns; it isn't used, and the customers stay as they were.",
+    "explains": {
+     "message": "columns_missing"
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15294",
+    "R-1104-ledger"
+   ],
+   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
+  },
+  {
+   "id": "L5-N3",
+   "section": "known",
+   "field": "orders_never_reached",
+   "value": {
+    "file": "orders_never_reached",
+    "says": "an order a rep sent on September 18 didn't reach eCat; support recovered it in October.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15431"
+   ],
+   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
   }
  ]
 }

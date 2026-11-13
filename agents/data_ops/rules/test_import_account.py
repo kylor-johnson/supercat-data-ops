@@ -1,0 +1,138 @@
+"""The per-client import account (plan/tasks/IMPORT_ACCOUNT.md, step 5b) on its six frozen, scrubbed inputs
+(evals/fixtures/import_account/, written by rules/import_account.py --freeze). Fixture evidence about the builder,
+never real-output validation (READ_FIRST.md, the evidence rule).
+
+What it holds, from the task note's section 1 item 6 and the orchestrator's Stop 1 rulings:
+- each client has a line for every file its context record names, in and out, and the iPad line;
+- a nightly file with a missed night says the dates; a Known line never raises a row (and its opposite does);
+- no internal word on the page (the plain-words gate) and every number cites a fact (the claim check): a sentence that
+  fails either is an error, so the trip cases show say() refusing;
+- status words come from the fixed set; the rulings on L3, L4 and unscheduled updates hold;
+- the frozen inputs carry no email, no exporter name and no unmasked customer code; with the private reads present,
+  collect() + scrub() still gives the frozen copy byte for byte.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+sys.path.insert(0, str(HERE))
+
+import import_account as ia  # noqa: E402
+
+
+def _accounts() -> dict:
+    out = {}
+    for code in ia.ORGS:
+        inputs = json.loads((ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8"))
+        out[code] = ia.build(inputs, ia.load_record(code))
+    return out
+
+
+def main() -> int:
+    fails: list[str] = []
+    accs = _accounts()
+    for code, acc in accs.items():
+        rec = ia.load_record(code)
+        names = {ln["file"] for ln in acc["lines"]}
+        for ln in rec["lines"]:
+            if ln["section"] == "data_in" and ia.FILE_NAMES.get(ln["field"], ln["field"]) not in names:
+                fails.append(f"{code}: no line for incoming file {ln['field']}")
+        outs = [ln for ln in rec["lines"] if ln["section"] == "data_out"]
+        if sum(1 for ln in acc["lines"] if ln["direction"] == "out") < len(outs) + 1:
+            fails.append(f"{code}: fewer outgoing lines than the record names, plus the iPad line")
+        for ln in acc["lines"]:
+            if ln["status"] not in ia.STATUS:
+                fails.append(f"{code} {ln['file']}: status {ln['status']!r} not in the fixed set")
+            if ln["status"] in ia.SETTING_STATUS and "email" not in ln["file"].lower():
+                fails.append(f"{code} {ln['file']}: a setting status on a file line")
+            if not ln["said"]:
+                fails.append(f"{code} {ln['file']}: a line with nothing said")
+            if ln["status"] == "Flowing" and ln["rows"]:
+                fails.append(f"{code} {ln['file']}: a row under a Flowing line")
+            for s in ln["said"] + ln["rows"] + ln["known"] + ln["details"] + ln["not_in_notes"]:
+                hits = ia.plain_words.hits(s["text"], reader="note")
+                if hits:
+                    fails.append(f"{code} {ln['file']}: plain words {hits}")
+        if len(acc["headline"]) != 2:
+            fails.append(f"{code}: the headline is two sentences")
+        if acc["sentences_checked"] < sum(len(ln["said"]) for ln in acc["lines"]):
+            fails.append(f"{code}: fewer sentences checked than said")
+    text = {c: ia.page_text(a) for c, a in accs.items()}
+    want = [  # (client, must appear) from the task note's tests and the Stop 1 rulings
+        ("L1", "It missed November 2, 3 and 5."),
+        ("L1", "Known: the nightly QuickBooks jobs stopped on November 2 and 3"),
+        ("L1", "Inventory [Flowing]"),
+        ("L1", "not_in_notes: Not in our notes: since October 20 it also came in 10 times outside the nightly run"),
+        ("L3", "Known: Hold for Confirmation orders were going into NetSuite as sales orders"),
+        ("L3", "Error emails [Not set up]: They go to no one."),
+        ("L4", "Error emails [Needs a look]: They go to no one."),
+        ("L4", "If a nightly file fails, no one is told."),
+        ("L4", "Came in 31 of the 31 nights since October 12."),
+        ("L2", "Products [Can't see]"),
+    ]
+    for code, s in want:
+        if s not in text[code]:
+            fails.append(f"{code}: missing {s!r}")
+    unwant = [("L3", "rows: 2 Hold for Confirmation"), ("L4", "Nothing on this page needs a look"),
+              ("L1", "rows: Not in our notes"), ("L3", "If a nightly file fails")]
+    for code, s in unwant:
+        if s in text[code]:
+            fails.append(f"{code}: should not say {s!r}")
+    # A known line never raises a row; without it, the same orders are a row (the opposite).
+    rec3 = ia.load_record("L3")
+    bare = dict(rec3, lines=[ln for ln in rec3["lines"] if ln["section"] != "known"])
+    acc = ia.build(json.loads((ia.FIXTURES / "L3.json").read_text(encoding="utf-8")), bare)
+    if "rows: 2 Hold for Confirmation" not in ia.page_text(acc):
+        fails.append("L3 without its known line: the order-type row is missing")
+    # Trip cases: say() refuses a bare number, an internal word and an unbacked "every".
+    pg = ia.Page("L9", "2026-11-11")
+    for bad in ("5 orders didn't go.", "The feed loaded fine.", "Every order went to NetSuite."):
+        try:
+            pg.say(bad)
+            fails.append(f"say() let through {bad!r}")
+        except ValueError:
+            pass
+    # The context record's known section refuses an unsourced clearing and an unknown kind of explanation.
+    import context_record as cr
+
+    srcs = cr.load_sources()
+    base = {"id": "L9-N1", "section": "known", "field": "Customers", "label": "Verified", "source": ["HS-15492"],
+            "value": {"file": "Customers", "says": "a sentence.", "explains": {"missed": ["2026-11-02"]}}}
+    bad = [dict(base, label="Inferred", source=["BOARD-1106"]),
+           dict(base, value=dict(base["value"], explains={"guess": True})),
+           dict(base, value=dict(base["value"], explains={"missed": ["Nov 2"]}))]
+    for ln in bad:
+        try:
+            cr.validate({"org": "L9", "lines": [ln]}, srcs)
+            fails.append(f"known line let through: {ln['label']} {ln['value']['explains']}")
+        except cr.RecordError:
+            pass
+    cr.validate({"org": "L9", "lines": [base]}, srcs)  # the opposite: a sourced, Verified line loads
+    # The frozen inputs: nothing that names a client or a customer.
+    for code in ia.ORGS:
+        raw = (ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8")
+        if re.search(r"[\w.+-]+@[\w.-]+\.\w+", raw):
+            fails.append(f"{code}: an email in the frozen inputs")
+        if not json.loads(raw).get("scrubbed"):
+            fails.append(f"{code}: frozen inputs not marked scrubbed")
+    # Freshness: with the private reads present, the frozen copies are what the reads give today.
+    raw_dir = ia.PRIVATE / "live_2026-11-11" / "rerun"
+    if raw_dir.is_dir():
+        for code in ia.ORGS:
+            fresh = ia.compact(ia.scrub(ia.collect(raw_dir, code, "2026-11-11")))
+            if fresh != (ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8"):
+                fails.append(f"{code}: frozen inputs differ from the saved reads (run --freeze)")
+    for f in fails:
+        print(f"IMPORT ACCOUNT FAIL: {f}")
+    print(f"IMPORT ACCOUNT: {len(accs)} pages, {sum(len(a['lines']) for a in accs.values())} lines, "
+          f"{sum(a['sentences_checked'] for a in accs.values())} sentences checked; {len(fails)} failures")
+    return 1 if fails else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

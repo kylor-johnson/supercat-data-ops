@@ -348,6 +348,34 @@
   "CODE-X1-EXPORT": {
    "kind": "code",
    "what": "supercat_server d7ba05930, exporter X1's order exporter (its folder under app/services/ names the client: private key), lines 14-25 and 123: notify_export_error emails every error recipient on every failed try; in since 6de132093 (2026-03-20)"
+  },
+  "HS-15413": {
+   "kind": "ticket",
+   "what": "HelpScout 15413, saved census pull 2026-11-12 (private)"
+  },
+  "HS-15606": {
+   "kind": "ticket",
+   "what": "HelpScout 15606, saved census pull 2026-11-12 (private)"
+  },
+  "HS-15444": {
+   "kind": "ticket",
+   "what": "HelpScout 15444, saved census pull 2026-11-12 (private)"
+  },
+  "HS-15431": {
+   "kind": "ticket",
+   "what": "HelpScout 15431, saved census pull 2026-11-12 (private)"
+  },
+  "K-1113": {
+   "kind": "kylor",
+   "what": "Kylor's grades on the rerun page, 2026-11-13 (private rerun_grades_2026-11-13.md): the order-type mapping to NetSuite isn't configured yet and is being built"
+  },
+  "R-1111-ledger_text-L4": {
+   "kind": "read",
+   "what": "saved rerun read ledger_text, org L4, 2026-11-11: two inventory files alternate to October 12; from October 15 one file names both sets of items"
+  },
+  "BOARD-1106": {
+   "kind": "board",
+   "what": "research board edition of 2026-11-06: names the Nov 2 stuck QuickBooks job"
   }
  }
 }

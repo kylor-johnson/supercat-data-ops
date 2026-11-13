@@ -1,0 +1,18 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Did every file come in, and did every order go out, for this client this period?",
+   "tool_facts": [
+    "rule IA v0.1",
+    "evaluated 7 of 7",
+    "4 files in, 3 out",
+    "29 facts, 18 sentences checked"
+   ],
+   "answer": "3 of the 4 files coming in are flowing; 1 wasn't sent in this period, which is usual for it. Needs a look: orders sent from an iPad but not saved in eCat.\nProducts [Flowing]: 2 updates on 1 day (October 12). 154 products are on the iPads.\nCustomers [Flowing]: 2 updates on 2 days (October 12 and November 4). There are 103 customers on the iPads now.\nPictures [Flowing]: 2 updates on 1 day (October 12). 154 of the 154 products show a main picture.\nInventory [Expected]: No updates since at least August 13, as far back as we read.\nOrders to NetSuite [Needs a look]: Reps sent 49 orders from their iPads in this period. No order sent since October 30 is stuck on its way to NetSuite.\n  known: Known: Hold for Confirmation orders were going into NetSuite as sales orders; on the October 30 call the change to send them as NetSuite Quotes was agreed, and it's being built (SuperCat, November 13).\n  rows: 6 of them aren't saved in eCat, so they aren't in Admin Console \u2192 Orders and weren't sent on. How to fix it: each one can be brought back from Admin Console \u2192 Orders \u2192 Order Recovery.\n  details: 2 Hold for Confirmation orders were sent to NetSuite since August 13.\n  details: 1 order from November 11 is still on the way and will be judged on the next run.\nError emails [Not set up]: They go to no one.\nOrders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them.\nNot seen: How many rows each file held isn't logged, so what came in is counted in customers and products, not file size.",
+   "audience": "run_record",
+   "run_record_line": "IA: finding. 3 of the 4 files coming in are flowing; 1 wasn't sent in this period, which is usual for it. Needs a look: orders sent from an iPad but not saved in eCat. What we checked: 7 of 7."
+  }
+ ]
+}

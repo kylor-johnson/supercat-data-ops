@@ -3,6 +3,16 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
+## Current state (2026-11-13, evening: import account Stop 2 pushed)
+
+**`do/import-account` pushed, not merged** (worktree `~/repos/supercat-data-ops-import-account`). Six import account
+pages from code (`rules/import_account.py` v0.1), private page `runs/import_account_2026-11-11/import_account_2026-11-11.html`;
+the context record's `known` section with 14 lines; nine golden cases (class 49); the fleet line designed with its
+reads (`evals/FLEET_LINE_DESIGN.md`, none run). Suites: rule output exit 0, golden set 454/454 plain and `--strict`,
+claim check 0 dropped, lint 0, path pass, name scan `--all` clean. Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`.
+**Next:** a fresh verifier on the six pages, then Kylor grades. Waiting on Kylor's yes: product names, unsaved orders
+by order, the fleet reads.
+
 ## Current state (2026-11-13, end of day: audit fine per Kylor; the builder is next)
 
 **Nothing is in progress.** Main at the commit that adds this line is the whole state: one branch (`main`), one

@@ -1,0 +1,269 @@
+{
+ "account_inputs": "agents/data_ops/evals/fixtures/import_account/L3.json",
+ "record": "L3",
+ "record_inline": {
+  "org": "L3",
+  "same_org_as": [
+   "F22"
+  ],
+  "as_of": "2026-11-10",
+  "lines": [
+   {
+    "id": "L3-P1",
+    "section": "order_push",
+    "field": "erp",
+    "value": "NetSuite, sales orders",
+    "label": "Verified",
+    "source": [
+     "PR-2662",
+     "PR-2663",
+     "R-1106-a1_orders"
+    ]
+   },
+   {
+    "id": "L3-P2",
+    "section": "order_push",
+    "field": "build",
+    "value": "2026-10-17 to 2026-10-30",
+    "label": "Verified",
+    "source": [
+     "K-1106",
+     "PR-2672",
+     "PR-2679",
+     "PR-2680"
+    ]
+   },
+   {
+    "id": "L3-P3",
+    "section": "order_push",
+    "field": "live_since",
+    "value": "2026-10-30",
+    "label": "Verified",
+    "source": [
+     "K-1106",
+     "LOCKED-26"
+    ],
+    "note": "end of the finalize call; every failed try Oct 17 to 28 is during the build"
+   },
+   {
+    "id": "L3-P4",
+    "section": "order_push",
+    "field": "owner_role",
+    "value": "SuperCat's integration engineer",
+    "label": "Verified",
+    "source": [
+     "K-1106"
+    ]
+   },
+   {
+    "id": "L3-R1",
+    "section": "order_rule",
+    "field": "types",
+    "value": {
+     "follows_skip_setting": false,
+     "skip_nonconfirmed": false,
+     "never_sent": [
+      "Quote"
+     ],
+     "never_as_sales_order": [
+      "Hold for Confirmation"
+     ]
+    },
+    "label": "Verified",
+    "source": [
+     "K-1106",
+     "T-L3-1030",
+     "R-1106-l4_held"
+    ],
+    "note": "the client's rules (Kylor; transcript) win over the server setting, which is off; how such an order lands in NetSuite is the ERP side (Kylor's open decision on ERP reads)"
+   },
+   {
+    "id": "L3-R2",
+    "section": "order_rule",
+    "field": "needs",
+    "value": "a country on the address and a customer number (the build-time error texts)",
+    "label": "Inferred",
+    "source": [
+     "R-1106-a1_failed"
+    ]
+   },
+   {
+    "id": "L3-D1",
+    "section": "feed",
+    "field": "Products",
+    "value": {
+     "how": "unknown",
+     "rhythm": "by_hand"
+    },
+    "label": "Inferred",
+    "source": [
+     "R-1106-ledger_counts"
+    ]
+   },
+   {
+    "id": "L3-D2",
+    "section": "feed",
+    "field": "Images",
+    "value": {
+     "how": "unknown",
+     "rhythm": "by_hand"
+    },
+    "label": "Inferred",
+    "source": [
+     "R-1106-ledger_counts"
+    ]
+   },
+   {
+    "id": "L3-D3",
+    "section": "feed",
+    "field": "Customers",
+    "value": {
+     "how": "unknown",
+     "rhythm": "by_hand"
+    },
+    "label": "Inferred",
+    "source": [
+     "R-1106-ledger_counts"
+    ]
+   },
+   {
+    "id": "L3-D4",
+    "section": "feed",
+    "field": "Inventory",
+    "value": {
+     "how": "one onboarding import SuperCat made on 2026-08-12; no live inventory feed yet (a NetSuite feed is future work)",
+     "rhythm": "none"
+    },
+    "label": "Verified",
+    "source": [
+     "K-1110b"
+    ]
+   },
+   {
+    "id": "L3-X1",
+    "section": "error_email",
+    "field": "recipients",
+    "value": 0,
+    "label": "Verified",
+    "source": [
+     "R-1106-recipients"
+    ],
+    "note": "whether that is on purpose is Kylor's open decision (LOCKED 14): tracked, not asked"
+   },
+   {
+    "id": "L3-I1",
+    "section": "intent",
+    "field": "marked_intended",
+    "value": [],
+    "label": "Verified",
+    "source": [
+     "K-1110"
+    ]
+   },
+   {
+    "id": "L3-M1",
+    "section": "data_in",
+    "field": "Products",
+    "value": {
+     "source": "the client's spreadsheets",
+     "mover": "SuperCat builds and loads the file by hand",
+     "schedule": "by hand",
+     "effect": "delta",
+     "plain": "SuperCat builds it by hand from the client's spreadsheets"
+    },
+    "label": "Verified",
+    "source": [
+     "HS-15268",
+     "HS-15447",
+     "R-1110-settings",
+     "R-1110-census"
+    ]
+   },
+   {
+    "id": "L3-M2",
+    "section": "data_in",
+    "field": "Customers",
+    "value": {
+     "source": "the client's customer list",
+     "mover": "SuperCat loads it by hand",
+     "schedule": "by hand",
+     "effect": "replace",
+     "plain": "SuperCat uploads the client's list by hand"
+    },
+    "label": "Verified",
+    "source": [
+     "HS-15282",
+     "HS-15231",
+     "R-1110-census"
+    ]
+   },
+   {
+    "id": "L3-M3",
+    "section": "data_in",
+    "field": "Images",
+    "value": {
+     "source": "the client's shared picture folder",
+     "mover": "SuperCat loads them by hand",
+     "schedule": "by hand",
+     "effect": "add",
+     "plain": "SuperCat uploads them by hand"
+    },
+    "label": "Verified",
+    "source": [
+     "HS-15447",
+     "R-1110-census"
+    ]
+   },
+   {
+    "id": "L3-M4",
+    "section": "data_in",
+    "field": "Inventory",
+    "value": {
+     "source": "one onboarding export",
+     "mover": "SuperCat, once (2026-08-12)",
+     "schedule": "none (no live feed)",
+     "effect": "replace",
+     "plain": "no live file yet; one setup file in August"
+    },
+    "label": "Verified",
+    "source": [
+     "K-1110b",
+     "HS-15468",
+     "R-1110-census"
+    ]
+   },
+   {
+    "id": "L3-T1",
+    "section": "data_out",
+    "field": "orders",
+    "value": {
+     "what": "sales orders to NetSuite",
+     "how": "pushed on submit, one try per submit or Re-send (nothing retries on its own); from the third failure each failed try emails the error recipients; held orders are not pushed; the client's order-type rules apply",
+     "plain": "each order becomes a NetSuite sales order",
+     "erp_name": "NetSuite"
+    },
+    "label": "Verified",
+    "source": [
+     "PR-2672",
+     "K-1106",
+     "CODE-ORDERS-OUT"
+    ]
+   },
+   {
+    "id": "L3-T2",
+    "section": "data_out",
+    "field": "error emails",
+    "value": {
+     "what": "import errors and order export errors",
+     "how": "to nobody (0 recipients)",
+     "plain": "import and order errors"
+    },
+    "label": "Verified",
+    "source": [
+     "R-1110-settings",
+     "CODE-ERRMAIL"
+    ]
+   }
+  ]
+ }
+}

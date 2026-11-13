@@ -34,7 +34,11 @@ DATA_OPS = Path(__file__).resolve().parent.parent
 CONTEXT = DATA_OPS / "context"
 LABELS = ("Verified", "Inferred", "Unknown")
 SECTIONS = ("order_push", "order_rule", "feed", "intent", "error_email", "known_pattern", "open_ticket", "data_in",
-            "data_out")
+            "data_out", "known")
+# known (the import account, LOCKED 49(c)): what a client's tickets and calls already explain, one line each. Its value
+# is {"file": a data_in or data_out field (or "orders", "orders_never_reached"), "says": one plain sentence, pseudonymous,
+# dated, "explains": {kind: ...}}; kind is one of KNOWN_EXPLAINS. A line it explains says "Known: ..." and raises no row.
+KNOWN_EXPLAINS = ("missed", "message", "order_type", "unsaved", "note")
 # The client data map (main track step 4, LOCKED 37 and 38): every file type in, with who moves it, when and what a
 # load of it does; everything out. A data_in line's field is the import log's label (or a named input outside the log,
 # such as an org setting file); its value names source, mover, schedule and effect (rules/every_load.py EFFECT_WORDS).
@@ -136,6 +140,9 @@ def _check_value(where: str, ln: dict) -> None:
     if sec == "intent" and field == "test_customers":
         _check_tests(where, val)
         return
+    if sec == "known":
+        _check_known(where, ln)
+        return
     if sec == "known_pattern" and field == "outside_catalog":
         _check_outside(where, ln)
         return
@@ -222,6 +229,20 @@ def _check_tests(where: str, val) -> None:
 # LOCKED 42(a): for the clients it names, inventory lines for items outside the catalog are expected without a mark,
 # and the outside-the-catalog lines of a file SuperCat makes go to support. Only Inventory can be quiet this way.
 QUIET_FEEDS = ("Inventory",)
+
+
+def _check_known(where: str, ln: dict) -> None:
+    val = ln.get("value")
+    if not isinstance(val, dict) or not val.get("file") or not val.get("says") or not isinstance(val.get("explains"), dict):
+        raise RecordError(f"{where}: a known line names its file, says one sentence and what it explains")
+    bad = [k for k in val["explains"] if k not in KNOWN_EXPLAINS]
+    if bad or not val["explains"]:
+        raise RecordError(f"{where}: explains must use {KNOWN_EXPLAINS}, got {bad or 'nothing'}")
+    for d in val["explains"].get("missed", []):
+        if not DATE.match(str(d)):
+            raise RecordError(f"{where}: a missed date is YYYY-MM-DD")
+    if ln["label"] != "Verified":
+        raise RecordError(f"{where}: a known line clears a row, so it must be Verified (LOCKED 49(c))")
 
 
 def _check_outside(where: str, ln: dict) -> None:

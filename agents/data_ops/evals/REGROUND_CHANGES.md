@@ -1957,3 +1957,19 @@ Classes 45 and 47 (evals/extract/plain_output_build.py; LOCKED 48 is class 45: c
 | VERIFY-13-wont-ship-until-then | new case | expect | "(none)" | "trip: Wrong answer (verifier re-check): 'won't ship until then' when the iPad emailed the order and the client may have entered it." |
 | VERIFY-12-number-only | new case | expect | "(none)" | "trip: Wrong answer (verifier re-check): 'by number only' when the read also matches by the iPad's id." |
 | VERIFY-14-ipad-emailed | new case | expect | "(none)" | "trip: Wrong answer (verifier re-check): 'The iPad emailed it' with no read of the org's Email Orders setting." |
+
+## Class 49: the per-client import account (2026-11-13, `do/import-account`; LOCKED 49, the orchestrator's Stop 1 rulings)
+
+Nine new cases, built by `rules/import_account.py` v0.1 on the six frozen, scrubbed inputs in `evals/fixtures/import_account/`. No existing case changed. Before: absent. After: each case's answer is the rule's own page text (hand answer = rule output).
+
+| Case | Change | Field | Before | After |
+|---|---|---|---|---|
+| IA-L1-known-missed | new case | expect | "(none)" | "pass: A nightly file's missed nights are named; the ones tickets and code explain say Known, the rest say they can't be seen; the line stays Flowing." |
+| IA-L1-not-in-notes | new case | expect | "(none)" | "pass: Updates outside the nightly run that the client's notes don't name are one 'Not in our notes' line, never a row (Stop 1 ruling 4)." |
+| IA-L3-known-order-type | new case | expect | "(none)" | "pass: Orders of a type the calls say isn't mapped yet are Known and raise no row (Stop 1 ruling 1)." |
+| IA-L3-order-type-not-known | new case | expect | "(none)" | "pass: The opposite: with no known line, the same orders are a row that needs a look." |
+| IA-L4-errors-silent | new case | expect | "(none)" | "pass: A client with an automated nightly file and no one getting error emails: a line that needs a look, for support (Stop 1 ruling 3)." |
+| IA-L3-errors-not-raised | new case | expect | "(none)" | "pass: The opposite: no nightly file, so no one getting error emails is a setting line, not a look." |
+| IA-L4-quiet-outside | new case | expect | "(none)" | "pass: Inventory lines for items that aren't products in eCat stay quiet, with the day their number changed (LOCKED 44)." |
+| IA-L2-cant-see | new case | expect | "(none)" | "pass: When the import messages couldn't be read, the line says what didn't come in and that why can't be seen, never Flowing." |
+| IA-L6-open-and-gone | new case | expect | "(none)" | "pass: A customer still left out of the latest file is a row; one that isn't in the latest file is a folded detail." |

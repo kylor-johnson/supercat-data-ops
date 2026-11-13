@@ -232,7 +232,8 @@
     "mover": "SuperCat pull job (QuickBooks customer import)",
     "schedule": "daily 06:00 UTC",
     "effect": "replace",
-    "since": "2026-10-20"
+    "since": "2026-10-20",
+    "plain": "nightly from QuickBooks (SuperCat's job)"
    },
    "label": "Verified",
    "source": [
@@ -253,7 +254,8 @@
     "mover": "SuperCat job builds inventory.csv from QuickBooks",
     "schedule": "daily 07:00 UTC",
     "effect": "replace",
-    "since": "2026-10-20"
+    "since": "2026-10-20",
+    "plain": "nightly, built from QuickBooks stock (SuperCat's job)"
    },
    "label": "Verified",
    "source": [
@@ -273,7 +275,8 @@
     "mover": "SuperCat pull job (QuickBooks sales import)",
     "schedule": "daily 07:30 UTC",
     "effect": "replace_unless_delta",
-    "since": "2026-10-20"
+    "since": "2026-10-20",
+    "plain": "nightly from QuickBooks invoices (SuperCat's job)"
    },
    "label": "Verified",
    "source": [
@@ -294,7 +297,8 @@
     "mover": "SuperCat pull job (QuickBooks sales import)",
     "schedule": "daily 07:30 UTC",
     "effect": "replace_unless_delta",
-    "since": "2026-10-20"
+    "since": "2026-10-20",
+    "plain": "nightly, one per QuickBooks invoice (SuperCat's job)"
    },
    "label": "Verified",
    "source": [
@@ -313,7 +317,8 @@
     "source": "the client's products file plus its sentinel file (multifile)",
     "mover": "the client by FTP; a QuickBooks catalog file goes to the reports folder for a person to move",
     "schedule": "by hand (the QuickBooks catalog job runs daily 06:30 UTC; its file waits in reports)",
-    "effect": "delta_if_clean"
+    "effect": "delta_if_clean",
+    "plain": "sent by the client by FTP when they choose (a products file plus a go file)"
    },
    "label": "Verified",
    "source": [
@@ -334,7 +339,8 @@
     "source": "pictures",
     "mover": "a picture in the FTP images folder; who puts it there: NOT CHECKED",
     "schedule": "picked up every 3 minutes by the image import (the KB says within 15)",
-    "effect": "add"
+    "effect": "add",
+    "plain": "the FTP pictures folder"
    },
    "label": "Inferred",
    "source": [
@@ -351,7 +357,8 @@
     "source": "stories file",
     "mover": "by hand (one load in six months)",
     "schedule": "by hand",
-    "effect": "replace"
+    "effect": "replace",
+    "plain": "by hand, rarely"
    },
    "label": "Inferred",
    "source": [
@@ -364,7 +371,9 @@
    "field": "orders",
    "value": {
     "what": "each order as a QuickBooks Estimate; document number from the customer PO",
-    "how": "pushed on submit, one try per submit or Re-send (nothing retries on its own); from the third failure each failed try emails the error recipients; held orders are not pushed"
+    "how": "pushed on submit, one try per submit or Re-send (nothing retries on its own); from the third failure each failed try emails the error recipients; held orders are not pushed",
+    "plain": "each order becomes a QuickBooks Estimate",
+    "erp_name": "QuickBooks"
    },
    "label": "Verified",
    "source": [
@@ -380,7 +389,8 @@
    "field": "error emails",
    "value": {
     "what": "import errors and order export errors",
-    "how": "to 1 recipient"
+    "how": "to 1 recipient",
+    "plain": "import and order errors"
    },
    "label": "Verified",
    "source": [
@@ -394,7 +404,9 @@
    "field": "reports folder",
    "value": {
     "what": "the QuickBooks catalog file",
-    "how": "left in the client's FTP reports folder daily"
+    "how": "left in the client's FTP reports folder daily",
+    "plain": "the QuickBooks catalog file, left in the client's FTP reports folder each day",
+    "plain_what": "Not counted here: nothing in what we read shows whether the client picks it up."
    },
    "label": "Verified",
    "source": [
@@ -402,6 +414,123 @@
     "DEPLOY-HELM",
     "KB-FTP"
    ]
+  },
+  {
+   "id": "L1-N1",
+   "section": "known",
+   "field": "Customers",
+   "value": {
+    "file": "Customers",
+    "says": "the nightly QuickBooks jobs stopped on November 2 and 3 and came back after the November 4 fix.",
+    "explains": {
+     "missed": [
+      "2026-11-02",
+      "2026-11-03"
+     ]
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "PR-2706",
+    "BOARD-1106"
+   ],
+   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
+  },
+  {
+   "id": "L1-N2",
+   "section": "known",
+   "field": "Inventory",
+   "value": {
+    "file": "Inventory",
+    "says": "the nightly QuickBooks jobs stopped on November 2 and 3 and came back after the November 4 fix.",
+    "explains": {
+     "missed": [
+      "2026-11-03"
+     ]
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "PR-2706",
+    "BOARD-1106"
+   ],
+   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
+  },
+  {
+   "id": "L1-N3",
+   "section": "known",
+   "field": "Portal Invoices",
+   "value": {
+    "file": "Portal Invoices",
+    "says": "the nightly QuickBooks jobs stopped on November 2 and 3 and came back after the November 4 fix.",
+    "explains": {
+     "missed": [
+      "2026-11-03"
+     ]
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "PR-2706",
+    "BOARD-1106"
+   ],
+   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
+  },
+  {
+   "id": "L1-N4",
+   "section": "known",
+   "field": "Portal Orders",
+   "value": {
+    "file": "Portal Orders",
+    "says": "the nightly QuickBooks jobs stopped on November 2 and 3 and came back after the November 4 fix.",
+    "explains": {
+     "missed": [
+      "2026-11-03"
+     ]
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "PR-2706",
+    "BOARD-1106"
+   ],
+   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
+  },
+  {
+   "id": "L1-N5",
+   "section": "known",
+   "field": "orders",
+   "value": {
+    "file": "orders",
+    "says": "nothing retries a failed order on its own today; a change to retry short-lived QuickBooks failures is still open.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "PR-2724",
+    "PR-2725"
+   ],
+   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
+  },
+  {
+   "id": "L1-N6",
+   "section": "known",
+   "field": "orders_never_reached",
+   "value": {
+    "file": "orders_never_reached",
+    "says": "the client raised orders that were emailed but didn't reach eCat on October 1 and November 10; support found the November 10 order still waiting on a rep's iPad.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15413",
+    "HS-15606"
+   ],
+   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
   }
  ]
 }

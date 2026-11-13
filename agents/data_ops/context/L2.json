@@ -208,7 +208,8 @@
     "source": "the client's catalog API, with the client's pricing file merged in",
     "mover": "SuperCat pull job (X1 catalog import, flat items on)",
     "schedule": "daily 04:00 on the job host's clock",
-    "effect": "delta"
+    "effect": "delta",
+    "plain": "daily from the client's catalog system (SuperCat's job), with the client's price list merged in"
    },
    "label": "Verified",
    "source": [
@@ -228,7 +229,8 @@
     "source": "the client's catalog API",
     "mover": "SuperCat pull job (X1 catalog import)",
     "schedule": "daily 04:00 on the job host's clock",
-    "effect": "replace"
+    "effect": "replace",
+    "plain": "daily, the same job"
    },
    "label": "Verified",
    "source": [
@@ -245,7 +247,8 @@
     "source": "the client's catalog API",
     "mover": "SuperCat pull job (X1 catalog import)",
     "schedule": "daily 04:00 on the job host's clock",
-    "effect": "replace"
+    "effect": "replace",
+    "plain": "daily, the same job"
    },
    "label": "Verified",
    "source": [
@@ -262,7 +265,8 @@
     "source": "the client's catalog API",
     "mover": "SuperCat pull job (X1 catalog import)",
     "schedule": "daily 04:00 on the job host's clock",
-    "effect": "replace"
+    "effect": "replace",
+    "plain": "daily, the same job"
    },
    "label": "Verified",
    "source": [
@@ -279,7 +283,8 @@
     "source": "the client's price list",
     "mover": "uploaded by hand as an org setting (by the client's admin or SuperCat); merged into each day's products file",
     "schedule": "by hand (last upload 2026-11-02)",
-    "effect": "rides_products"
+    "effect": "rides_products",
+    "plain": "the client's price list, uploaded by hand as a setting"
    },
    "label": "Verified",
    "source": [
@@ -298,7 +303,8 @@
     "source": "the client's customer file",
     "mover": "the client sends the file; it is uploaded by hand",
     "schedule": "by hand (18 loads in six months)",
-    "effect": "replace"
+    "effect": "replace",
+    "plain": "the client's customer file, uploaded by hand"
    },
    "label": "Verified",
    "source": [
@@ -315,7 +321,8 @@
     "source": "pictures",
     "mover": "a picture in the FTP images folder; who puts it there: NOT CHECKED",
     "schedule": "picked up every 3 minutes by the image import (the KB says within 15)",
-    "effect": "add"
+    "effect": "add",
+    "plain": "the FTP pictures folder"
    },
    "label": "Inferred",
    "source": [
@@ -332,7 +339,8 @@
     "source": "a picture sync",
     "mover": "SuperCat (not a file type)",
     "schedule": "irregular; last on 2026-09-29",
-    "effect": "not_a_feed"
+    "effect": "not_a_feed",
+    "plain": "a picture sync SuperCat runs now and then"
    },
    "label": "Verified",
    "source": [
@@ -346,7 +354,9 @@
    "field": "orders",
    "value": {
     "what": "each order to the client's order API",
-    "how": "pushed on submit, one try per submit or Re-send (nothing retries on its own); from the third failure each failed try emails the error recipients; held orders are not pushed"
+    "how": "pushed on submit, one try per submit or Re-send (nothing retries on its own); from the third failure each failed try emails the error recipients; held orders are not pushed",
+    "plain": "each order goes to the client's order system",
+    "erp_name": "the client's order system"
    },
    "label": "Verified",
    "source": [
@@ -361,7 +371,8 @@
    "field": "error emails",
    "value": {
     "what": "import errors and order export errors",
-    "how": "to 1 recipient"
+    "how": "to 1 recipient",
+    "plain": "import and order errors"
    },
    "label": "Verified",
    "source": [
@@ -375,13 +386,32 @@
    "field": "portal history",
    "value": {
     "what": "none yet: order and invoice history was asked for on 2026-11-06",
-    "how": "not built"
+    "how": "not built",
+    "plain": "Sales Portal order and invoice history",
+    "plain_what": "Not built yet: the client asked for it on November 6."
    },
    "label": "Verified",
    "source": [
     "HS-15596",
     "R-1110-census"
    ]
+  },
+  {
+   "id": "L2-N1",
+   "section": "known",
+   "field": "orders_never_reached",
+   "value": {
+    "file": "orders_never_reached",
+    "says": "the client asked on October 7 whether carts clear on their own after a refresh; support logged it with engineering.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15444"
+   ],
+   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
   }
  ]
 }

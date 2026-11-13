@@ -117,7 +117,8 @@
     "source": "the client's own system",
     "mover": "the client's data owner (how the file reaches us: NOT CHECKED; the inbound-email read was refused)",
     "schedule": "daily (119 loads on 99 days since 2026-07-14)",
-    "effect": "replace"
+    "effect": "replace",
+    "plain": "nightly, from the client's data owner"
    },
    "label": "Verified",
    "source": [
@@ -134,7 +135,8 @@
     "source": "the client's data and price spreadsheet",
     "mover": "SuperCat builds and loads the file by hand",
     "schedule": "by hand",
-    "effect": "delta_if_clean"
+    "effect": "delta_if_clean",
+    "plain": "SuperCat builds it by hand from the client's spreadsheet"
    },
    "label": "Verified",
    "source": [
@@ -153,7 +155,8 @@
     "source": "the client's spreadsheet",
     "mover": "SuperCat by hand",
     "schedule": "by hand",
-    "effect": "replace"
+    "effect": "replace",
+    "plain": "SuperCat, by hand"
    },
    "label": "Inferred",
    "source": [
@@ -169,7 +172,8 @@
     "source": "the client's customer list",
     "mover": "by hand (3 loads in six months)",
     "schedule": "by hand",
-    "effect": "replace"
+    "effect": "replace",
+    "plain": "by hand, a few times a year"
    },
    "label": "Inferred",
    "source": [
@@ -184,7 +188,8 @@
     "source": "the client's picture links",
     "mover": "SuperCat loads them by hand",
     "schedule": "by hand",
-    "effect": "add"
+    "effect": "add",
+    "plain": "SuperCat uploads them by hand"
    },
    "label": "Verified",
    "source": [
@@ -198,7 +203,9 @@
    "field": "orders",
    "value": {
     "what": "orders wait for the client's system to fetch them (Pull); reps don't place orders",
-    "how": "the client's pull through the batch order API, if any: at most 100 unexported orders per call, oldest first, held orders included; the client marks what it took"
+    "how": "the client's pull through the batch order API, if any: at most 100 unexported orders per call, oldest first, held orders included; the client marks what it took",
+    "plain": "the client's system collects them; no order is sent on",
+    "plain_what": "Reps browse and present in eCat; they don't place orders there."
    },
    "label": "Verified",
    "source": [
@@ -215,13 +222,49 @@
    "field": "error emails",
    "value": {
     "what": "import errors",
-    "how": "to nobody (0 recipients)"
+    "how": "to nobody (0 recipients)",
+    "plain": "import errors"
    },
    "label": "Verified",
    "source": [
     "R-1110-settings",
     "CODE-ERRMAIL"
    ]
+  },
+  {
+   "id": "L4-N1",
+   "section": "known",
+   "field": "Inventory",
+   "value": {
+    "file": "Inventory",
+    "says": "two inventory files took turns until October 12; since October 15 one combined file carries both lists, the new file the client asked about on October 15.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15492",
+    "R-1111-ledger_text-L4"
+   ],
+   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
+  },
+  {
+   "id": "L4-N2",
+   "section": "known",
+   "field": "Products",
+   "value": {
+    "file": "Products",
+    "says": "the October 27 email set out dropping the discontinued items and adding 44 new ones, and the client sent the updated file for those 44 on November 4.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15583"
+   ],
+   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
   }
  ]
 }
