@@ -392,3 +392,36 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     ("855 of 857 orders") go in the proof, not on a card or in a note's three parts. Changing a saved answer for this
     is **edit class 45**. Also: a real order number in `plan/reviews/do-context-record_round2.md` was masked on main
     (it stays in git history; nothing outside the repo copies it).
+
+## Added 2026-11-13 (Kylor's north star; the orchestrator re-grounds)
+
+49. **The lead output is the per-client import account; cards are rows under it; the census picks the next checks**
+    (Kylor, 2026-11-13: "this still seems to be down the rabbit hole of just some very nuanced orders and random
+    customer one off things"; his north star, now the top of `CHARTER.md`, with his yes).
+    (a) **One page per client per period accounts for every import, both ways:** each file and ERP feed coming in
+    (customers, products, inventory, prices, pictures, Sales Portal sales) and orders going out. One plain line per
+    file: did it arrive on schedule, what came in, what didn't and why, whether a change looks intended. "All flowing"
+    when it is. This page is the run record made readable, and it is what Kylor grades first.
+    (b) **Exceptions sit under their file's line as rows**, never as the page's headline: the order and customer cards
+    (items 27, 40, 43, 45) keep their three parts and one reply, but a reader meets them only inside the line they
+    belong to.
+    (c) **Before anything is flagged, the client's recent HelpScout tickets and recorded calls are read for context**
+    (the saved census pull, Fathom). A row that tickets or calls already explain says so in one line ("known: being
+    built", "known: fixed Nov 4") and is not raised as new.
+    (d) **Products by name or description, item number second.** Where the saved reads have no name, the row says so
+    and the read that would add it is listed for Kylor's yes.
+    (e) **The census decides which checks get built next** (ranked by issue, band 1; item 50). No check is built
+    because one client card asked for it.
+    (f) A fresh verifier re-derives every page before Kylor sees it (item 45(c)); Kylor grades readability and send
+    only.
+
+50. **Three branch and census calls** (the orchestrator, 2026-11-13, on Kylor's "Decide what happens" and "You make
+    the census's two counting calls").
+    (a) `do/rerun` and `do/rerun-verify` are squash-merged into main as one commit (`877a96f6f`), so the commits that
+    held a real customer code stay off main; both branches are deleted. No separate reviewer round: Kylor's
+    re-grounding supersedes the rerun's grading step, and the orchestrator re-ran every suite and the name scan.
+    (b) The census is finished (905 of 905) and squash-merged (`7923d1189`). Call 1: the 59 automated feed emails stay
+    out of the question count and belong on that client's import account as inbound signals. Call 2: band 1 counted by
+    issue (51.4%) ranks 1.0 work; bands 2 and 3 rank nothing in 1.0. The census does not change the charter.
+    (c) Step 5 of item 30 is done as a step (reads ran; outputs graded twice, none sendable); the next step is the
+    per-client import account (`plan/tasks/IMPORT_ACCOUNT.md`), before step 6.

@@ -1,0 +1,90 @@
+# Task note: the per-client import account (1.0's lead output, LOCKED 49)
+
+Written 2026-11-13 by the orchestrator after Kylor's north star (top of `CHARTER.md`). Not started. **No new reads**:
+the rerun's saved reads (`~/scratch/dataops/private/raw/live_2026-11-11/rerun/`) are the data. One read is listed for
+Kylor's yes (product names); it runs only on his word.
+
+Branch `do/import-account`, its own worktree `~/repos/supercat-data-ops-import-account`, from `main` at or after the
+commit that adds this note. Read `CHARTER.md` (the north star first), `plan/LOCKED.md` items 44, 45, 47, 49 and 50,
+`READ_FIRST.md`, `COMMUNICATION.md` (it wins on wording), `IMPORT_BEHAVIOR.md`, the six client context records
+(`context/L1.json` to `L6.json`: their `data_in`, `data_out` and `feed` lines are the list of files per client), the
+run records the rerun wrote (private `runs/rerun_2026-11-11_plain/`), and Kylor's grades in the private
+`reports/rerun_grades_2026-11-13.md`. **The dry run is the target:** the private page
+`reports/import_account_dryrun_gc_2026-11-13.html` (Groupe Courchesne) is the shape, wording and level of detail to
+reproduce from code, with Kylor's changes to it, which the orchestrator adds below under "Kylor on the dry run".
+
+**Serves**
+- Path step: the per-client import account (LOCKED 49, 50(c)), after step 5 and before step 6 of item 30.
+- Skill or job: Skill 1 (account for every load) as the frame; Skills 2 to 5 become rows inside it.
+- Harness gap: presentation (one page per client, a line per file) and the run record per org with one line per feed (Skill 1's blocking gap in `PATH.md` section 3).
+- Wedge: 01 product ingestion and normalization; 06 catalog QA and governance; 08 order integrity.
+- Board case or account: the six rerun clients (L1 to L6); the board's Nov 2 silent outage (L1) is a known line, not a catch.
+
+**Who reads it** (`plan/LOCKED.md` item 8)
+| Output this task changes | Reader | Charter line |
+|---|---|---|
+| The per-client import account: one page per client, one line per file both ways | run record | "Every load accounted for" (Four results); LOCKED 49(a) |
+| Exception rows under a file's line (today's cards, unchanged in substance) | kylor | "Every client card goes through Kylor; none goes to a client" |
+| The context lines ("known: ...") from tickets and calls | support | "Support doesn't have to dig" (Four results) |
+| The six pages with real names, for grading | private page | "Private page: Kylor and the support lead" |
+
+## 1. What to build
+
+1. **A file list per client, from the context record.** Every `data_in` line (customers, products, inventory, prices
+   and contract prices, pictures, stories, Sales Portal invoices and orders, anything else the record names) and every
+   `data_out` line (orders to the ERP, error emails, files we leave for the client). A file the record names that had
+   no load in the period still gets its line ("Not sent in this period; usual: …"). A load of a kind the record
+   doesn't name gets a line and a note that the record is missing it.
+2. **One line per file, in plain words** (`COMMUNICATION.md`): who sends it and how often, then four answers:
+   - **On schedule?** For files with a confirmed rhythm: nights arrived of nights expected since the watch date, and
+     the missed dates in words. For by-hand and irregular files: how many updates, on which days.
+   - **What came in:** the number that matters to the reader (customers on the iPads, products with stock, products
+     with a main picture), never file rows.
+   - **What didn't, and why:** from the import log and server code only; no guessed cause.
+   - **Intended?** Weighed against the client's history and the context lines (item 3). A status word from a fixed
+     set: Flowing, Needs action, Missed, Expected, Not sent, Can't see. "Flowing" when nothing needs a reader.
+3. **Context before any flag (LOCKED 49(c)).** For each client, read its HelpScout tickets from the census's saved
+   pull (private `reports/ticket_census/raw/all_window.json`, by the client's email domain) and its recorded calls
+   (Fathom, read-only: summaries, and the transcript wherever a line will quote it). Write what explains a line into
+   the client context record as a new `known` section (pseudonymous, sourced, dated: "the nightly QuickBooks jobs
+   stopped Nov 2 to 3; fixed Nov 4, PR #2706"). A line a known item explains says "Known: …" in one line and isn't raised.
+   Legrand (L4) is the test: its NetSuite orders may be an order type that isn't mapped yet, which the tickets and calls
+   already discuss. If so, the line says that, and no card appears.
+4. **Exceptions as rows under their file's line (LOCKED 49(b)).** Today's cards and support notes keep their three
+   parts and one reply, but sit inside the line they belong to (the stuck order under "Orders to QuickBooks"). The
+   page's headline is two sentences about the whole client, never one order.
+5. **Products by name (LOCKED 49(d)).** Where a row names a product and the saved reads have no name, the row shows
+   the item number and the page lists the one read that adds names (products: name and description for the named
+   items, one org) for Kylor's yes. If he says yes, run it through `rules/read_guard.py` for all six orgs in one
+   approved batch and save it privately.
+6. **The runner and tests.** `rules/import_account.py` builds each client's account from the saved reads plus the
+   context record, as data (the run record) and as the private page. Tests: each of the six has every file in its
+   record with a line; a file with a missed night says the dates; a "Known" line never raises a row; no internal word
+   (the plain-words gate covers the page); every number on the page cites a fact (`rules/claim_check.py`). The golden
+   set gains one case per new behaviour (edit class 49, logged before and after).
+
+## 2. Stops
+
+- **Stop 1 (before code):** Groupe Courchesne's page and Legrand's page made by hand from the saved reads, in the dry
+  run's shape, plus the file list for all six. Private page and a five-line report. Show it to the orchestrator, not
+  Kylor; the orchestrator rules on shape and words (LOCKED 46(c)).
+- **Stop 2 (built, pushed, not merged):** all six pages from code. A fresh verifier (`plan/VERIFIER_PROMPT.md`)
+  re-derives every number, date, name and cause on all six before Kylor sees them; then Kylor grades only "would the
+  reader understand it and know what to do" and "send or not".
+
+## 3. Bounds
+
+Read-only. No new Postgres reads without Kylor's yes (item 5 is the only one listed). Never touch the company repos.
+No real names in the repo (pseudonyms; the page with names is private). No subagents or workflows. Name scan `--all`
+before every push. Don't build a new check: the census ranks the next ones (LOCKED 50(b)); this task presents what the
+existing checks already found, one line per file.
+
+## 4. Evidence record (`plan/EVIDENCE_TEMPLATE.md`)
+
+End with `evals/EVIDENCE_<date>_IMPORT_ACCOUNT.md`: what was built, the six pages' line counts, what each "Known" line
+rests on, what stays NOT CHECKED per client, the verifier's result, Kylor's grades. "Path: step (import account).
+Moved: … Not touched: …".
+
+## Kylor on the dry run
+
+(Added by the orchestrator when Kylor answers. Build to it.)

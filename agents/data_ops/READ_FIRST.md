@@ -8,7 +8,7 @@ your task touches, with `IMPORT_BEHAVIOR.md` as reference.
 
 | Output | Reader | When it exists |
 |---|---|---|
-| **Run record** | Kylor and support | Always: one line per load and per order run, clean or not, with "N of M checked". The main product |
+| **Run record** | Kylor and support | Always: one line per load and per order run, clean or not, with "N of M checked". The main product, read as **the per-client import account** (LOCKED 49) |
 | **Support note** | Support | Only when there is something to explain: a finding, a check that couldn't run, an earlier problem now recovered, a removal marked intended. It carries the trail, the ticket and what wasn't checked |
 | **Client card** | Kylor only, as a design | Only when something the client expected didn't happen and they can act: headline, one line, one question |
 
@@ -21,11 +21,10 @@ finding dated before the first ticket about the same thing? We can answer that w
 
 ## Now and next
 
-- **NOW: the graded rerun on six clients** (`plan/tasks/RERUN.md`), step 5 of the eight gated steps in
-  `plan/LOCKED.md` item 30. The reads ran; Kylor's grades said the output is unreadable (LOCKED 45). Two sessions
-  now: `plan/tasks/PLAIN_OUTPUT.md` (every card and note in three parts, to `COMMUNICATION.md`, verified before he
-  grades again) and `plan/tasks/TICKET_CENSUS.md` (what share of data tickets the agent could answer; LOCKED 46).
-  Every card and note follows `COMMUNICATION.md`.
+- **NOW: the per-client import account** (`plan/tasks/IMPORT_ACCOUNT.md`, LOCKED 49): one page per client that accounts
+  for every import both ways, one plain line per file, "all flowing" when it is. The order and customer cards are
+  rows under their file's line, never the headline. Built from the saved Nov 11 reads; tickets and calls read before
+  anything is flagged; products by name. The ticket census (merged) ranks which checks get built next.
 
 ## Bounds
 

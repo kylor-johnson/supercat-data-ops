@@ -1,6 +1,6 @@
 # Data ops agent: charter
 
-Approved by Kylor on 2026-11-04 (audit, Stop 1, five rounds); two lines added on 2026-11-06 with his yes (the CEO's
+Led by Kylor's north star since 2026-11-13 (his words, his yes). Approved by Kylor on 2026-11-04 (audit, Stop 1, five rounds); two lines added on 2026-11-06 with his yes (the CEO's
 frame, and data readiness and admin work in "Next"); re-led on 2026-11-10 with his yes by the CEO's four stages and a
 fourth, unproven result. Every check answers to this page. It replaces the
 bottom-up charter of the foundation session (git history). Sources follow `CONTEXT.md`'s order of authority: Kylor's
@@ -8,7 +8,27 @@ calls first, then live reads and server code, then engineering's Confluence page
 accounts that matter; the blueprint sets direction only. Internally this agent is the Data Health Monitor; that name
 never reaches a client. Orgs are pseudonyms (key private). Inferred lines say so.
 
-## Why this matters
+## North star (Kylor's words, 2026-11-13; this is the top of everything)
+
+North star: clients stop depending on integrators. The agent runs their data pipe into SuperCat and normalizes it for their business. Longer term, maybe beyond SuperCat and across other data and catalog work, but that's the ambition, not the plan.
+
+Building now: 1.0 Identify (read-only)
+ The agent accounts for every import in both directions: files and ERP feeds coming in, orders going out to the ERP. For each one we know what landed, what didn't and why, and whether a change looks intentional. Orders that never made it to the ERP are already some of the best finds. Nothing reaches a client at this stage.
+
+Next, with gates: 2.0 Resolve
+ This is really two steps, and each one has its own gate:
+    - Showing clients what we found and getting a reply. Each card has one question and one fixed reply, like "Do it for me." This waits on the client alert channel, which we're building last, once the agent is hardened.
+    - Actually fixing things. This means the agent writes to client orgs, so it waits on our decision about writes, and we'd roll it out one kind of fix at a time, only on the owner's yes.
+
+Could build after that: 3.0 and beyond
+    - Data readiness first: check a new client's file before it loads and map their ERP export into eCat files. This is the growth bet, since it's what stalls new deals today.
+    - Then the agent runs the integration itself, and the client stops paying an integrator.
+
+Everything below answers to this. **The lead output of 1.0 is one page per client that accounts for every import,
+both ways** (LOCKED 49): each file and ERP feed coming in, and orders going out, one plain line each, "all flowing"
+when it is. Single-order and single-customer cards sit underneath it as rows, never as the headline.
+
+## The CEO's frame (below the north star)
 
 **What it's for** (Kjael, 2026-11-06, through Kylor): agentic help for client admins and SuperCat's data team with
 operational data work, starting from "this error" and "this thing isn't working". Four stages, in his order:
