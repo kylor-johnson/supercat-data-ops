@@ -39,6 +39,8 @@ READS: dict[str, object] = {
     "bc_do_05_pictures.LIVE_SQL_FILES": (None, {}),
     "bc_do_05_pictures.LIVE_SQL_CONTEXT": (("orders", "created_at"), {}),
     "bc_do_06_sent_not_stored.LIVE_SQL": (("audit_log_entries", "created_at"), {"from": FROM, "to": TO}),
+    "import_account_reads.PRODUCT_NAMES_SQL": (None, {"items": ["A-1", "B-2"]}),  # the import account's names read
+    "import_account_reads.UNSAVED_ORDERS_SQL": (("audit_log_entries", "created_at"), {"from": FROM, "to": TO}),
     "bc_do_06_sent_not_stored.GROUPS_SQL": (("audit_log_entries", "created_at"),
                                             {"from": FROM, "to": TO, "reviewed_bases": ["A-1-2", "B-3-4"]}),
     "bc_do_06_sent_not_stored.NAMES_SQL": (("shared_order_drafts", "created_at"),

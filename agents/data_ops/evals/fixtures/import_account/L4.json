@@ -2,7 +2,7 @@
  "code": "L4",
  "as_of": "2026-11-11",
  "version": "0.1",
- "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read"},
+ "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","product_names":"ok","unsaved_orders":"not read"},
  "text_from": "2026-09-27",
  "messages": [
   ["warning","Product not found, record ignored., BaseItemCode=ITEM-4498"],
@@ -2136,6 +2136,8 @@
   "ITEM-9696"
  ],
  "with_stock_row": 990,
+ "item_names": {"ITEM-2193":{"name":"Product ITEM-2193","retired":false},"ITEM-6092":{"name":"Product ITEM-6092","retired":false},"ITEM-4323":{"name":"Product ITEM-4323","retired":false},"ITEM-5778":{"name":"Product ITEM-5778","retired":false},"ITEM-7170":{"name":"Product ITEM-7170","retired":false},"ITEM-9488":{"name":"Product ITEM-9488","retired":false},"ITEM-6565":{"name":"Product ITEM-6565","retired":false},"ITEM-8709":{"name":"Product ITEM-8709","retired":false},"ITEM-9897":{"name":"Product ITEM-9897","retired":false},"ITEM-4279":{"name":"Product ITEM-4279","retired":false},"ITEM-7960":{"name":"Product ITEM-7960","retired":false},"ITEM-4294":{"name":"Product ITEM-4294","retired":false},"ITEM-5176":{"name":"Product ITEM-5176","retired":false},"ITEM-7106":{"name":"Product ITEM-7106","retired":false},"ITEM-5167":{"name":"Product ITEM-5167","retired":false},"ITEM-8739":{"name":"Product ITEM-8739","retired":false},"ITEM-9572":{"name":"Product ITEM-9572","retired":true},"ITEM-2712":{"name":"Product ITEM-2712","retired":false}},
+ "unsaved": null,
  "settings": {"export_type":"Pull","skip_nonconfirmed":false,"error_email_recipient_count":0,"order_email_recipient_count":1,"backup_order_email_recipient_count":1},
  "orders": {"by_type":null,"waiting":null,"failed":null,"sent_stored":{"orders_sent":0,"stored":0,"repeats_same_total":0,"open_changed_revisions":0,"open_nothing_stored":0,"open_with_draft":0,"open_restorable_from_admin":0},"held":null},
  "scrubbed": true

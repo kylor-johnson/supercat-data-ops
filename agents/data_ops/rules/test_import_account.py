@@ -52,6 +52,10 @@ def main() -> int:
                 fails.append(f"{code} {ln['file']}: a setting status on a file line")
             if not ln["said"]:
                 fails.append(f"{code} {ln['file']}: a line with nothing said")
+            for r in ln["rows"]:  # Stop 2 ruling 1: every row has the three parts (LOCKED 45(a))
+                if r.get("parts") != ["wrong", "why", "fix"] or not all(
+                        s in r["text"] for s in ("What's wrong: ", "\nWhy it matters: ", "\nHow to fix it: ")):
+                    fails.append(f"{code} {ln['file']}: a row without its three parts: {r['text'][:60]!r}")
             if ln["status"] == "Flowing" and ln["rows"]:
                 fails.append(f"{code} {ln['file']}: a row under a Flowing line")
             for s in ln["said"] + ln["rows"] + ln["known"] + ln["details"] + ln["not_in_notes"]:
@@ -71,14 +75,15 @@ def main() -> int:
         ("L3", "Known: Hold for Confirmation orders were going into NetSuite as sales orders"),
         ("L3", "Error emails [Not set up]: They go to no one."),
         ("L4", "Error emails [Needs a look]: They go to no one."),
-        ("L4", "If a nightly file fails, no one is told."),
+        ("L4", "If a nightly file fails, no one is told:"),
+        ("L4", '"Product ITEM-'),  # products by name (Stop 2 ruling 3): the frozen names are tokens
         ("L4", "Came in 31 of the 31 nights since October 12."),
         ("L2", "Products [Can't see]"),
     ]
     for code, s in want:
         if s not in text[code]:
             fails.append(f"{code}: missing {s!r}")
-    unwant = [("L3", "rows: 2 Hold for Confirmation"), ("L4", "Nothing on this page needs a look"),
+    unwant = [("L3", "rows: What's wrong: 2 Hold for Confirmation"), ("L4", "Nothing on this page needs a look"),
               ("L1", "rows: Not in our notes"), ("L3", "If a nightly file fails")]
     for code, s in unwant:
         if s in text[code]:
@@ -87,7 +92,7 @@ def main() -> int:
     rec3 = ia.load_record("L3")
     bare = dict(rec3, lines=[ln for ln in rec3["lines"] if ln["section"] != "known"])
     acc = ia.build(json.loads((ia.FIXTURES / "L3.json").read_text(encoding="utf-8")), bare)
-    if "rows: 2 Hold for Confirmation" not in ia.page_text(acc):
+    if "rows: What's wrong: 2 Hold for Confirmation" not in ia.page_text(acc):
         fails.append("L3 without its known line: the order-type row is missing")
     # Trip cases: say() refuses a bare number, an internal word and an unbacked "every".
     pg = ia.Page("L9", "2026-11-11")

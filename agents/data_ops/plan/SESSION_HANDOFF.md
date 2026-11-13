@@ -3,6 +3,12 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
+## Current state (2026-11-13, late: Stop 2 rulings built, pushed)
+
+`do/import-account` rebuilt to the Stop 2 rulings and pushed, not merged: three parts on every row, the ERP by name,
+the small read batch (7 of 8; L2's import messages failed again and the Postgres server dropped). A fresh verifier is
+next, then Kylor's grades. Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`, "Rebuild".
+
 ## Current state (2026-11-13, evening: import account Stop 2 pushed)
 
 **`do/import-account` pushed, not merged** (worktree `~/repos/supercat-data-ops-import-account`). Six import account

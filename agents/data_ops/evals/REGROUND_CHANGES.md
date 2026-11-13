@@ -1973,3 +1973,10 @@ Nine new cases, built by `rules/import_account.py` v0.1 on the six frozen, scrub
 | IA-L4-quiet-outside | new case | expect | "(none)" | "pass: Inventory lines for items that aren't products in eCat stay quiet, with the day their number changed (LOCKED 44)." |
 | IA-L2-cant-see | new case | expect | "(none)" | "pass: When the import messages couldn't be read, the line says what didn't come in and that why can't be seen, never Flowing." |
 | IA-L6-open-and-gone | new case | expect | "(none)" | "pass: A customer still left out of the latest file is a row; one that isn't in the latest file is a folded detail." |
+
+Class 49, rebuild at the orchestrator's Stop 2 rulings (2026-11-13, late): the nine IA cases' answers regenerated from
+`rules/import_account.py`. Before: a row was one sentence. After: every row is "What's wrong / Why it matters / How to
+fix it", and items show by name from the names read. Assertions changed: IA-L3-known-order-type and
+IA-L3-order-type-not-known now match "rows: What's wrong: 2 Hold for Confirmation"; IA-L4-errors-silent matches the
+three parts of the error-email row; IA-L6-open-and-gone matches the invalid-email row's three parts. No case was added
+or removed.

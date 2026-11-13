@@ -107,3 +107,29 @@ What stays NOT CHECKED, per client:
 
 Path: step 5b. Moved: six import account pages from code, verified gates, the fleet line designed with its reads.
 Not touched: the verifier pass, Kylor's grades, any new read, the fleet line's code, step 6 (schedule).
+
+## Rebuild to the orchestrator's Stop 2 rulings (2026-11-13, late)
+
+- **Three parts on every row** (ruling 1). Each row is now "What's wrong / Why it matters / How to fix it", each part
+  checked on its own, built by one helper (`row()`) with a table of why and how per kind of import message. The test
+  fails any row without the three. L6's invalid-email row says what it costs (reps can't see or order for that
+  customer on the iPad) and the fix (correct the buyer email at the file's source; support reads the email from the
+  client's file, since it isn't in the import message).
+- **The ERP by name** (ruling 2): QuickBooks, NetSuite and Business Central throughout. L2's context record names no
+  ERP (the client's own order API), so its line stays "the client's order system".
+- **The small read batch** (ruling 3, Kylor's yes), `rules/import_account_reads.py`, each through the guard, saved
+  privately in `raw/live_2026-11-11/import_account/`, 7 of 8 run:
+  - product names L1, L4, L5, L6: 16, 18, 3 and 11 rows. Items show as "name" (number). Two related items the pages
+    called "not a product" come back retired (deleted), and the page now says so. One (L6) was already a product on
+    November 11. The related-item message came from an earlier file, and the link works now. **The Stop 2 page had it
+    as a row; it is now a folded detail.**
+  - unsaved orders by order L2, L3, L6: 1, 6 and 3 orders. L3's six are not Hold for Confirmation: four were sent
+    during the NetSuite build (before October 30) and are a detail. The two left are $0.00 orders from November 3, and
+    they stay a row. L6's three are two test orders and one real order ($8,983.00, October 16), which is the row. L6's
+    read timed out once and ran on the same SQL the second time.
+  - **L2's import messages: NOT CHECKED again.** The re-read (narrowed to the period and to updates with a message)
+    failed with "Connection closed", as on November 11, and the Postgres server then dropped from the session. Bound in
+    two halves, `bound_ledger_text_287a.sql` and `b.sql`, not run. L2's five lines stay "Can't see".
+- Gates after the rebuild: rule output exit 0 (31 reads declared); golden set 454/454 plain and `--strict` (the nine IA
+  answers regenerated, class 49); claim check 0 dropped; lint 0; path pass; import account test 216 sentences, 0
+  failures; name scan `--all` clean.

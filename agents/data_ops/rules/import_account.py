@@ -186,6 +186,13 @@ def collect(raw: Path, code: str, as_of: str) -> dict:
     for r in ctx:
         if r["kind"] == "ordered" and r["v"]:
             ordered |= set(r["v"].split("\n"))
+    batch = raw.parent / "import_account"  # Kylor's yes, 2026-11-13: names and unsaved orders
+    names = {}
+    nrows, status["product_names"] = _read(batch, "product_names", org)
+    for r in nrows or []:
+        names[r["item_number"]] = {"name": (r.get("long_description") or r.get("short_description") or "").strip(),
+                                   "retired": bool(r.get("deleted"))}
+    unsaved, status["unsaved_orders"] = _read(batch, "unsaved_orders", org)
     inv = (reads["inv"] or [None])[0]
     settings = (reads["recipients"] or [None])[0]
     return {
@@ -197,6 +204,8 @@ def collect(raw: Path, code: str, as_of: str) -> dict:
         "no_main_picture": sorted(r["item"] for r in products if r["t"] != "true") if reads["px1_context"] else None,
         "ordered_last_year": sorted(ordered) if reads["px1_context"] else None,
         "with_stock_row": inv["active_products_with_stock_row"] if inv else None,
+        "item_names": names if status["product_names"] == "ok" else None,
+        "unsaved": unsaved,
         "settings": settings,
         "orders": {"by_type": reads["a1_orders"], "waiting": reads["a1_waiting"], "failed": reads["a1_failed"],
                    "sent_stored": (reads["ot6_sent"] or [None])[0], "held": (reads["l4_held"] or [None])[0]},
@@ -225,11 +234,18 @@ def scrub(inputs: dict) -> dict:
         it = item_in(key, text)
         if it and key not in ("columns_missing", "unknown_column"):
             items |= set(it.split(">"))
+    items |= set(d.get("item_names") or {})
     names = set()
     for row in (d["orders"]["waiting"] or []) + (d["orders"]["failed"] or []):
         for k in ("bill_to_company_name", "customer_num", "rep_first_name", "rep_last_name", "order_number"):
             if row.get(k):
                 names.add(str(row[k]))
+    for o in d.get("unsaved") or []:
+        for k in ("number", "customer", "customer_num", "rep_first", "rep_last"):
+            if o.get(k) and o.get(k).strip() and "test" not in o[k].lower():
+                names.add(o[k].strip())
+    for k, v in (d.get("item_names") or {}).items():  # a product's own words can carry a brand: tokens only
+        v["name"] = f"Product {k}" if v.get("name") else ""
     mapping = {v: _token("ITEM-", v, salt) for v in items if v}
     mapping.update({v: _token("NAME-", v, salt) for v in names if v})
     keys = sorted((k for k in mapping if len(k) >= 2), key=len, reverse=True)
@@ -249,6 +265,8 @@ def scrub(inputs: dict) -> dict:
         return fix(x) if isinstance(x, str) and not re.fullmatch(r"\d{4}-\d{2}-\d{2}[ T]?[\d:.]*", x) else x
 
     d = walk(d)
+    if d.get("item_names"):  # dict keys aren't walked: map them too
+        d["item_names"] = {fix(k): v for k, v in d["item_names"].items()}
     for row in (d["orders"]["waiting"] or []) + (d["orders"]["failed"] or []):  # codes inside an ERP's answer
         if row.get("export_errors"):
             row["export_errors"] = re.sub(r"((?i:customer)(?: number| #)?\s*[:=]?\s*|for )([A-Z0-9][A-Za-z0-9-]{1,})(?![A-Za-z])",
@@ -306,6 +324,17 @@ class Page:
 
     def code_(self, value: str) -> str:
         return self.fact(str(value), kind="org", metric="code")
+
+    names: dict = {}
+
+    def label(self, code: str) -> str:
+        """An item by its name, in quotes, then its number (LOCKED 49(d)); the number alone when no name was read."""
+        name = ((self.names.get(code) or {}).get("name") or "").strip()
+        if not name:
+            return code
+        if len(name) > 60:
+            name = name[:60].rsplit(" ", 1)[0] + " ..."
+        return f'"{name}" ({code})'
 
     def say(self, text: str, cites=(), part: str = "line") -> dict:
         """A sentence with its facts, checked now. Dates in the text cite their date facts."""
@@ -369,6 +398,7 @@ def build(inputs: dict, rec: dict) -> dict:
     end = _d(as_of)
     start = end - timedelta(days=PERIOD_DAYS)
     pg = Page(inputs["code"], as_of)
+    pg.names = inputs.get("item_names") or {}
     known = _known(rec)
     period_loads = [ld for ld in inputs["loads"] if _d(ld["at"]) >= start]
     lines, used_known = [], set()
@@ -395,6 +425,50 @@ def build(inputs: dict, rec: dict) -> dict:
             "scrubbed": bool(inputs.get("scrubbed")), "headline": headline, "lines": lines, "not_seen": not_seen,
             "reads_to_ask": reads, "known_used": sorted(used_known), "facts": len(pg.reg),
             "sentences_checked": len(pg.checked)}
+
+
+def row(pg, wrong: dict, why: str, fix: str, why_cites=(), fix_cites=()) -> dict:
+    """A row under a line: what's wrong, why it matters, how to fix it (LOCKED 45(a)), each part checked."""
+    w = pg.say(why, list(why_cites), part="row")
+    f = pg.say("How to fix it: " + fix, list(fix_cites), part="row")
+    return {"text": "What's wrong: " + wrong["text"] + "\nWhy it matters: " + w["text"] + "\n" + f["text"],
+            "cites": wrong["cites"] + w["cites"] + f["cites"], "parts": ["wrong", "why", "fix"]}
+
+
+ROW_WHY = {
+    "email_invalid": "While {it} is left out, reps can't see or order for {that} on the iPad.",
+    "name_too_long": "While {it} is left out, reps can't see or order for {that} on the iPad.",
+    "state_blank": "While {it} is left out, reps can't see or order for {that} on the iPad.",
+    "code_taken": "The second line for that customer number is skipped, so whatever it held (another ship-to) isn't "
+                  "on the iPad.",
+    "listed_twice": "eCat warns the stock shown on the iPad may be wrong for those items.",
+    "no_item_number": "Those lines bring nothing in.",
+    "second_file_item": "Those lines bring nothing in, so what they carried for those items isn't on the iPad.",
+    "wrong_columns": "Those lines bring nothing in.",
+    "header_blank": "The column under the blank heading isn't read.",
+    "picture_name": "Those products show without that picture on the iPad.",
+    "no_category": "They show under Other on the iPad, not in their own category.",
+    "other": "What this changes isn't something the import messages say.",
+}
+ROW_FIX = {
+    "email_invalid": "correct the buyer email for {that} where the client's {file} file comes from; the next update "
+                     "brings {it} in. The email itself isn't in the import message and the customer isn't in eCat, so "
+                     "support reads it from the client's file.",
+    "name_too_long": "shorten the buyer last name for {that} where the client's {file} file comes from; the next "
+                     "update brings {it} in.",
+    "state_blank": "add the billing state for {that} where the client's {file} file comes from; the next update "
+                   "brings {it} in.",
+    "code_taken": "take the repeated customer number out of the client's customers file, or give the second line its "
+                  "own number.",
+    "listed_twice": "take the repeated lines out of the inventory file.",
+    "no_item_number": "give each line its item number in the products file.",
+    "second_file_item": "add those items to the main products file, or take their lines out of the second file.",
+    "wrong_columns": "correct those lines so each has the same columns as the heading row.",
+    "header_blank": "give the column a heading in the file, or take it out.",
+    "picture_name": "correct the picture name in the products file.",
+    "no_category": "give each a category in the products file.",
+    "other": "support reads those lines in the client's file and decides.",
+}
 
 
 def _line(direction: str, name: str, sender: str, status: str) -> dict:
@@ -492,10 +566,9 @@ def _in_line(pg, inputs, rec, ln, loads, start, end, known, used) -> dict:
                                        f"{day_words(days[-1])}.", [n, nd, pg.day(days[-1])]))
     _count_sentence(pg, inputs, field, line)
     _known_notes(pg, known, field, line, used)
+    mover = str(val.get("mover", ""))
+    line["ours"] = "SuperCat" in mover and "client" not in mover.split("SuperCat")[0]
     _messages(pg, inputs, field, mine, line, known, used)
-    if line["status"] == "Needs a look" and "SuperCat" in str(val.get("mover", "")) and "client" not in str(
-            val.get("mover", "")).split("SuperCat")[0]:
-        line["rows"].append(pg.say("SuperCat builds this file, so the fix is ours, not the client's."))
     return line
 
 
@@ -533,9 +606,10 @@ def _count_sentence(pg, inputs, field, line) -> None:
         text = f"{len(products) - len(missing):,} of the {len(products):,} products show a main picture."
         cites = [a, b]
         if missing and len(missing) <= 10:
-            text += f" {_count_words(len(missing))} don't: {', '.join(missing)}."
-            cites += [pg.code_(x) for x in missing] + [pg.num(len(missing), "item", source="live_table",
-                                                              scope="no_picture")]
+            shown = [pg.label(x) for x in missing]
+            text += f" {_count_words(len(missing))} don't: {', '.join(shown)}."
+            cites += [pg.code_(x) for x in missing + shown] + [pg.num(len(missing), "item", source="live_table",
+                                                                       scope="no_picture")]
             line["items_named"] += missing
         elif missing:
             text += f" {len(missing):,} don't."
@@ -661,8 +735,8 @@ def _say_group(pg, inputs, field, key, g, latest, mine, products, line, known, u
                 fo = pg.num(len(on), "item", scope="now_products")
                 line["details"].append(pg.say(
                     f"{len(on)} of them are products now, added after the update that skipped them: "
-                    f"{', '.join(on[:8])}{' and others' if len(on) > 8 else ''}.",
-                    [fo] + [pg.code_(x) for x in on[:8]]))
+                    f"{', '.join(pg.label(x) for x in on[:8])}{' and others' if len(on) > 8 else ''}.",
+                    [fo] + [pg.code_(x) for x in on[:8]] + [pg.code_(pg.label(x)) for x in on[:8]]))
                 line["items_named"] += on[:8]
             line["details"].append(_record_says(pg, QUIET_WORDS["outside"]))
         elif key == "unknown_column":
@@ -694,7 +768,9 @@ def _say_group(pg, inputs, field, key, g, latest, mine, products, line, known, u
         elif recovered == files:
             line["details"].append(said)
         else:
-            line["rows"].append(said)
+            line["rows"].append(row(pg, said, f"While a file isn't used, the {line['file'].lower()} on the iPads stay "
+                                    "as they were before it.", "the sender sends the file again with its heading row "
+                                    "and columns; support checks which sender it was."))
             line["status"] = "Needs a look"
             line.setdefault("whys", []).append(f"{line['file'].lower()} files that weren't used")
         return
@@ -709,22 +785,33 @@ def _say_group(pg, inputs, field, key, g, latest, mine, products, line, known, u
     if key == "name_too_long":  # the limit is the server's (customer.rb, IMPORT_BEHAVIOR.md)
         cites.append(pg.fact(25, kind="org", metric="limit", source="server_code"))
     if key == "related_missing":
-        text, cites = _related(pg, inputs, g, line)
+        rows = _related(pg, inputs, g, line)
+        line["rows"].extend(rows)
+        if rows:
+            if line["status"] == "Flowing":
+                line["status"] = "Needs a look"
+            line.setdefault("whys", []).append(WHY["related_missing"])
+        return
     elif items and key not in ("columns_missing", "unknown_column"):
-        cites += [pg.code_(x) for x in named]
-        shown = [f"customer #{x}" for x in named] if key in CUSTOMER_KEYS else named
+        shown = [f"customer #{x}" for x in named] if key in CUSTOMER_KEYS else [pg.label(x) for x in named]
+        cites += [pg.code_(x) for x in named] + [pg.code_(s) for s in shown]
         text += f": {', '.join(shown)}{' and others' if len(items) > 6 else ''}"
         line["items_named"] += named
-    if key != "related_missing":
-        text += f" ({_over(n_lines, n_files)}, the last on {day_words(g['last_at'])})."
-        cites.append(pg.day(g["last_at"]))
+    text += f" ({_over(n_lines, n_files)}, the last on {day_words(g['last_at'])})."
+    cites.append(pg.day(g["last_at"]))
     said = pg.say(text, cites)
     if ks:
         line["known"].extend(_say_known(pg, k) for k in ks)
         line["details"].append(said)
         return
-    if still or key in ("related_missing",):
-        line["rows"].append(said)
+    if still:
+        many = len(items) > 1
+        words = {"it": "they" if many else "it", "that": "those customers" if many else "that customer",
+                 "file": line["file"].lower()}
+        fix = ROW_FIX.get(key, ROW_FIX["other"]).format(**words)
+        if line.get("ours"):
+            fix = "SuperCat builds this file, so the fix is ours: " + fix
+        line["rows"].append(row(pg, said, ROW_WHY.get(key, ROW_WHY["other"]).format(**words), fix))
         if line["status"] == "Flowing":
             line["status"] = "Needs a look"
         line.setdefault("whys", []).append(WHY.get(key, f"lines in the {line['file'].lower()} file that didn't come in"))
@@ -769,27 +856,51 @@ def _plain(key: str, g: dict) -> str:
     }.get(key, f'eCat said "{one}"')
 
 
-def _related(pg, inputs, g, line) -> str:
-    """'Product A lists B as a related item; B isn't a product in eCat, so the iPad doesn't show the link.'"""
+def _related(pg, inputs, g, line) -> list[dict]:
+    """One row per missing related item: which products name it, that the iPad drops the link, and what to do."""
     pairs = sorted(g["items"])
     missing = Counter(p.split(">")[1] for p in pairs)
     ordered = set(inputs.get("ordered_last_year") or [])
-    out, all_cites = [], []
-    for target, n in missing.most_common(3):
+    known_names = inputs.get("item_names") or {}
+    products = set(inputs.get("products") or [])
+    rows = []
+    for target, _n in missing.most_common(3):
         owners = sorted(p.split(">")[0] for p in pairs if p.split(">")[1] == target)
-        fo, ft = [pg.code_(x) for x in owners[:3]], pg.code_(target)
-        fn = pg.num(len(owners), "item", scope="lists_it")
-        who = (owners[0] if len(owners) == 1 else
-               f"{len(owners)} products ({', '.join(owners[:3])}{' and others' if len(owners) > 3 else ''})")
-        verb = "lists" if len(owners) == 1 else "list"
-        s = f"{who} {verb} {target} as a related item. {target} isn't a product in eCat, so the iPad doesn't show the link."
-        cites = fo + [ft] + ([fn] if len(owners) > 1 else [])
+        if target in products:  # it became a product after the file that named it: the link shows now
+            line["details"].append(pg.say(
+                f"{_join([pg.label(x) for x in owners[:3]])} {'lists' if len(owners) == 1 else 'list'} "
+                f"{pg.label(target)} as a related item. When that file came in it wasn't a product in eCat; it is now, "
+                "so the link shows.", [pg.code_(x) for x in owners[:3] + [target]] +
+                [pg.code_(pg.label(x)) for x in owners[:3] + [target]]))
+            continue
+        shown = [pg.label(x) for x in owners[:3]]
+        tl = pg.label(target)
+        cites = [pg.code_(x) for x in owners[:3] + [target]] + [pg.code_(s) for s in shown + [tl]]
+        if len(owners) == 1:
+            who = shown[0]
+        else:
+            cites.append(pg.num(len(owners), "item", scope="lists_it"))
+            who = f"{len(owners)} products ({', '.join(shown)}{' and others' if len(owners) > 3 else ''})"
+        info = known_names.get(target) or {}
+        if info.get("retired"):
+            state = f"{tl} was taken out of eCat (a retired product)"
+        else:
+            state = f"{tl} isn't a product in eCat"
+        wrong = pg.say(f"{who} {'lists' if len(owners) == 1 else 'list'} {target} as a related item, and {state}, so "
+                       "the iPad doesn't show the link.", cites, part="row")
+        it = "that product" if len(owners) == 1 else "those products"
+        why = f"Reps looking at {it} on the iPad don't see {target} offered with {'it' if len(owners) == 1 else 'them'}."
+        why_cites = [pg.code_(target)]
         if target in ordered:
-            s += f" Reps ordered {target} in the past year, so if it's still sold it belongs in the products file."
-        out.append(pg.say(s, cites)["text"])
-        all_cites += cites
+            why += f" Reps ordered {target} in the past year."
+        whose = "that product's" if len(owners) == 1 else "those products'"
+        fix = (f"if {target} is still sold, put it back in the products file; if not, take it out of {whose} related "
+               "items in the products file.")
+        if line.get("ours"):
+            fix = "SuperCat builds this file, so the fix is ours: " + fix
+        rows.append(row(pg, wrong, why, fix, why_cites, [pg.code_(target)]))
         line["items_named"] += owners[:3] + [target]
-    return " ".join(out).rstrip("."), all_cites
+    return rows
 
 
 def _unnamed_line(pg, feed, mine) -> dict:
@@ -817,8 +928,12 @@ def _out_lines(pg, inputs, rec, ln, start, end, known, used) -> list[dict]:
             line = _line("out", "Error emails", val.get("plain", ""), "Not set up")
             line["said"].append(pg.say("They go to no one."))
             if _automated(rec):  # the orchestrator's Stop 1 ruling 3: a failed night would be silent
-                line["rows"].append(pg.say("If a nightly file fails, no one is told. For support: add a recipient "
-                                           "the client names."))
+                daily = [FILE_NAMES.get(ln["field"], ln["field"]).lower() for ln in _ctx_lines(rec, "data_in")
+                         if _feed_rule(rec, ln["field"]).get("rhythm") in WATCHED]
+                line["rows"].append(row(pg, pg.say("Import error emails go to no one.", part="row"),
+                                        f"If a nightly file fails, no one is told: the {_join(daily)} on the iPads "
+                                        "would stop updating, and nobody would know.",
+                                        "support adds a recipient the client names."))
                 line["status"] = "Needs a look"
                 line.setdefault("whys", []).append("if a nightly file fails, no one is told")
             return [line]
@@ -850,7 +965,7 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
     if not o.get("by_type"):  # no order goes on from eCat: a client whose system collects them, or none at all
         line = _line("out", "Orders", val.get("plain", ""), "Expected")
         if sent and sent.get("orders_sent"):
-            _sent_stored(pg, sent, line, known, used)
+            _sent_stored(pg, sent, line, known, used, inputs)
         elif sent:
             line["said"].append(pg.say("No orders were sent from the iPads in this period.",
                                        [pg.num(0, "order", source="audit_log", scope="sent")]))
@@ -864,7 +979,7 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
     live_d = _d(live) if live and re.match(r"\d{4}", str(live)) else None
     line = _line("out", f"Orders to {erp}", val.get("plain", ""), "Flowing")
     if sent and sent.get("orders_sent") is not None:
-        _sent_stored(pg, sent, line, known, used)
+        _sent_stored(pg, sent, line, known, used, inputs, erp, live_d)
     else:
         line["said"].append(pg.say("Whether each order sent from an iPad was saved in eCat couldn't be read this "
                                    "time."))
@@ -891,12 +1006,15 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
         first, last = min(w["created_at"] for w in older), max(w["created_at"] for w in older)
         msgs = Counter(_erp_message(w) for w in older)
         top, n_top = msgs.most_common(1)[0]
-        line["rows"].append(pg.say(
+        wrong = pg.say(
             f"{_n(len(older), 'older order')}, written {day_words(first)} to {day_words(last)}, "
             f"{'has' if len(older) == 1 else 'have'} not been sent to {erp}; the most common answer ({n_top}) was "
-            f'"{_short(top)}". Whether they were entered in {erp} another way isn\'t something we can see.',
+            f'"{_short(top)}".',
             [fo, pg.day(first), pg.day(last), pg.num(n_top, "order", source="live_table", scope="stuck_older_top"),
-             pg.fact(_short(top), kind="order", metric="export_error", source="live_table")], part="row"))
+             pg.fact(_short(top), kind="order", metric="export_error", source="live_table")], part="row")
+        line["rows"].append(row(pg, wrong, f"Unless they were entered in {erp} another way, which we can't see, those "
+                                "orders haven't shipped.", f"support lists them for the client; for each one still "
+                                f"wanted, correct what {erp}'s answer names and click Resend (Admin Console → Orders)."))
         line["status"] = "Needs a look"
         line.setdefault("whys", []).append(f"older orders not sent to {erp}")
     if went:
@@ -911,17 +1029,18 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
     for k in _match_known(known, "orders", "note", used):
         line["known"].append(_say_known(pg, k))
     types = push.get("types") or {}
-    for row in o.get("by_type") or []:
-        if row["order_type"] in (types.get("never_as_sales_order") or []) and row.get("exported"):
+    for bt in o.get("by_type") or []:
+        if bt["order_type"] in (types.get("never_as_sales_order") or []) and bt.get("exported"):
             ks = _match_known(known, "orders", "order_type", used)
-            fe = pg.num(row["exported"], "order", source="live_table", scope="type")
-            s = pg.say(f"{row['exported']} {row['order_type']} orders were sent to {erp} since August 13.",
+            fe = pg.num(bt["exported"], "order", source="live_table", scope="type")
+            s = pg.say(f"{bt['exported']} {bt['order_type']} orders were sent to {erp} since August 13.",
                        [fe, pg.day("2026-08-13")])
             if ks:
                 line["details"].append(s)
                 line["known"].extend(_say_known(pg, k) for k in ks)
             else:
-                line["rows"].append(s)
+                line["rows"].append(row(pg, s, f"{_cap(erp)} gets them as the wrong kind of document.",
+                                        f"support sets up how these orders go to {erp}."))
                 line["status"] = "Needs a look"
     lines.append(line)
     if before:
@@ -940,7 +1059,7 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
     return lines
 
 
-def _sent_stored(pg, sent, line, known, used) -> None:
+def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d=None) -> None:
     n, stored = sent["orders_sent"], sent["stored"]
     open_new = sent.get("open_nothing_stored") or 0
     fs, fst = pg.num(n, "order", "total", source="audit_log", scope="sent"), pg.num(stored + (sent.get(
@@ -949,26 +1068,68 @@ def _sent_stored(pg, sent, line, known, used) -> None:
         line["said"].append(pg.say(f"Reps sent {n} orders from their iPads in this period, and all {n} are saved in "
                                    "eCat.", [fs, fst]))
         return
-    fo = pg.num(open_new, "order", source="audit_log", scope="unsaved")
     line["said"].append(pg.say(f"Reps sent {n} orders from their iPads in this period.", [fs]))
     ks = _match_known(known, "orders", "unsaved", used)
-    one = open_new == 1
-    text = (f"{open_new} of them {'isn' if one else 'aren'}'t saved in eCat, so {'it isn' if one else 'they aren'}'t in "
-            "Admin Console → Orders and " + ("wasn't" if one else "weren't") + " sent on.")
-    if sent.get("open_restorable_from_admin") == open_new:
-        text += (" How to fix it: " + ("it" if one else "each one") + " can be brought back from Admin Console → "
-                 "Orders → Order Recovery.")
-    row = pg.say(text, [fo, fs])
+    by_order = (inputs or {}).get("unsaved")
+    sent_to = f"sent to {erp}" if erp != "the ERP" else "sent on"
+    if by_order is None:  # the by-order read isn't there: the count alone
+        one = open_new == 1
+        wrong = pg.say(f"{open_new} of them {'isn' if one else 'aren'}'t saved in eCat.",
+                       [pg.num(open_new, "order", source="audit_log", scope="unsaved")], part="row")
+        rows = [row(pg, wrong, f"{'It isn' if one else 'They aren'}'t in Admin Console → Orders and "
+                    f"{'wasn' if one else 'weren'}'t {sent_to}, so unless someone entered "
+                    f"{'it' if one else 'them'} another way, {'it' if one else 'they'} won't ship.",
+                    "bring them back from Admin Console → Orders → Order Recovery.")]
+        line["reads_to_ask"].append({"read": "unsaved orders, by order", "what": "order number, type, customer, rep and "
+                                     "total from the iPad's own copy, this client only", "waits_on": "Kylor's yes"})
+    else:
+        def is_test(o):
+            return "test" in f"{o.get('customer') or ''} {o.get('customer_num') or ''}".lower()
+
+        build = [o for o in by_order if live_d and _d(o["last_sent"]) < live_d and not is_test(o)]
+        tests = [o for o in by_order if is_test(o)]
+        real = [o for o in by_order if o not in build and o not in tests]
+        rows = []
+        if real:
+            wrong = _order_list(pg, real, f"{'isn' if len(real) == 1 else 'aren'}'t saved in eCat")
+            one = len(real) == 1
+            rows.append(row(pg, wrong, f"{'It isn' if one else 'They aren'}'t in Admin Console → Orders and "
+                            f"{'wasn' if one else 'weren'}'t {sent_to}, so unless someone entered "
+                            f"{'it' if one else 'them'} another way, {'it' if one else 'they'} won't ship.",
+                            f"restore {'it' if one else 'each one'} from Admin Console → Orders → Order Recovery; "
+                            f"{'it then goes' if one else 'they then go'} on like any new order."))
+        if build:
+            line["details"].append(_order_list(pg, build, f"{'was' if len(build) == 1 else 'were'} sent during the "
+                                               f"{erp} build, before {day_words(live_d)}, and {'isn' if len(build) == 1 else 'aren'}'t saved",
+                                               extra=[pg.day(live_d)]))
+        if tests:
+            line["details"].append(_order_list(pg, tests, f"{'is a test order' if len(tests) == 1 else 'are test orders'}"
+                                               " by the customer's name and aren't saved"))
     if ks:
         line["known"].extend(_say_known(pg, k) for k in ks)
-        line["details"].append(row)
-    else:
-        line["rows"].append(row)
+        line["details"].extend({"text": r["text"], "cites": r["cites"]} for r in rows)
+    elif rows:
+        line["rows"].extend(rows)
         line["status"] = "Needs a look"
-        line.setdefault("whys", []).append(("an order" if one else "orders") + " sent from an iPad but not saved in eCat")
-        line["reads_to_ask"].append({"read": "unsaved orders, by order", "what": "for the orders sent and not saved: "
-                                     "order number, type, customer, rep and total from the saved drafts, this client "
-                                     "only", "waits_on": "Kylor's yes"})
+        line.setdefault("whys", []).append("orders sent from an iPad but not saved in eCat")
+
+
+def _order_list(pg, orders, tail: str, extra=()) -> dict:
+    """'Order A for X, $1.00 (Confirmed), sent by R on October 16, and ... <tail>.'"""
+    bits, cites = [], list(extra)
+    for o in orders[:6]:
+        total = f"${float(o['sent_total'] or 0):,.2f}"
+        rep_ = " ".join(x.strip() for x in (o.get("rep_first"), o.get("rep_last")) if x and x.strip())
+        cites += [pg.code_(o["number"]), pg.fact(total, kind="order", metric="amount", source="audit_log"),
+                  pg.day(o["last_sent"])] + [pg.code_(x) for x in (o.get("customer"), o.get("type"), rep_) if x]
+        bits.append(f"order {o['number']}{' for ' + o['customer'] if o.get('customer') else ''}, {total}"
+                    f"{' (' + o['type'] + ')' if o.get('type') else ''}{', sent by ' + rep_ if rep_ else ''} on "
+                    f"{day_words(o['last_sent'])}")
+    more = f" and {len(orders) - 6} more" if len(orders) > 6 else ""
+    if more:
+        cites.append(pg.num(len(orders) - 6, "order", source="audit_log", scope="more"))
+    text = _cap(_join(bits)) + more + " " + tail + "."
+    return pg.say(text, cites, part="row")
 
 
 def _erp_message(row: dict) -> str:
@@ -1002,20 +1163,21 @@ def _short(msg: str) -> str:
 def _stuck_row(pg, w, erp) -> dict:
     who = " ".join(x for x in (w.get("rep_first_name"), w.get("rep_last_name")) if x)
     total = f"${w['total']:,.2f}"
+    msg = _short(_erp_message(w))
     cites = [pg.code_(w["order_number"]), pg.fact(total, kind="order", metric="amount", source="live_table"),
-             *[pg.code_(x) for x in (w.get("bill_to_company_name"), w.get("rep_first_name"), w.get("rep_last_name")) if x],
-             pg.day(w["created_at"]), pg.fact(_short(_erp_message(w)), kind="order", metric="export_error",
-                                               source="live_table")]
+             pg.day(w["created_at"]), pg.fact(msg, kind="order", metric="export_error", source="live_table"),
+             *[pg.code_(x) for x in (w.get("bill_to_company_name"), w.get("rep_first_name"), w.get("rep_last_name")) if x]]
     cust = w.get("bill_to_company_name")
-    text = (f"Stuck: order {w['order_number']}{' for ' + cust if cust else ''}, {total}"
-            f"{', sent by ' + who if who else ''} on {day_words(w['created_at'])}. {_cap(erp)} answered "
-            f'"{_short(_erp_message(w))}", so it isn\'t in {erp} and won\'t ship from there until it\'s sent again.')
+    wrong = pg.say(f"Order {w['order_number']}{' for ' + cust if cust else ''}, {total}"
+                   f"{', sent by ' + who if who else ''} on {day_words(w['created_at'])}, is stuck: {erp} answered "
+                   f'"{msg}".', cites, part="row")
+    why = f"It isn't in {erp}, so it won't ship or be invoiced from there until it's sent again."
     if "Customer number is required" in _erp_message(w):
-        text += ("\nHow to fix it: find or set up the customer in " + erp + ", put its number in the order's Bill to "
-                 "code (Admin Console → Orders → Edit), then click Resend.")
+        fix = (f"find or set up the customer in {erp}, put its number in the order's Bill to code (Admin Console → "
+               "Orders → Edit), then click Resend.")
     else:
-        text += "\nHow to fix it: correct what the answer names, then click Resend (Admin Console → Orders)."
-    return pg.say(text, cites, part="row")
+        fix = f"correct what {erp}'s answer names, then click Resend (Admin Console → Orders)."
+    return row(pg, wrong, why, fix)
 
 
 def _never_left_ipad(pg, known, used) -> dict:
