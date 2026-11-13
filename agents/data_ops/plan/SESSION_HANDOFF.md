@@ -3,7 +3,7 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-13, end of day: paused for Kylor's independent audit)
+## Current state (2026-11-13, end of day: audit fine per Kylor; the builder is next)
 
 **Nothing is in progress.** Main at the commit that adds this line is the whole state: one branch (`main`), one
 worktree, no builder or verifier session open. Every task note carries a dated status line; only `IMPORT_ACCOUNT.md` is
