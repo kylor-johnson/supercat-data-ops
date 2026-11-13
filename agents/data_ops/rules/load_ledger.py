@@ -165,7 +165,9 @@ def register_facts(reg: Registry, led: Ledger, label: str, *, as_of: str, prefix
 
 def from_fixture(fx: dict) -> Ledger:
     """A frozen fixture's ledger (evals/extract/to_ledger.py wrote it)."""
-    return build(fx.get("header", {}).get("org", "") or fx.get("org", ""), fx.get("ledger") or [])
+    # the rerun (Stop 2): a read bound with a larger event cap says so in the header; the default is the old 500
+    return build(fx.get("header", {}).get("org", "") or fx.get("org", ""), fx.get("ledger") or [],
+                 max_events=int(fx.get("header", {}).get("max_events") or MAX_EVENTS))
 
 
 def as_events(led: Ledger) -> list[dict]:

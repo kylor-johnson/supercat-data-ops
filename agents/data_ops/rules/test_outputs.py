@@ -223,6 +223,35 @@ def run() -> list[str]:
     expect("check.yml: every line conditional is refused",
            any("one must always apply" in b for b in problems("not_checked:\n- line: X: NOT CHECKED.\n  when: erp\n")))
 
+    # LOCKED 45(b) and (d): the plain-words gate (rules/plain_words.py) refuses the words COMMUNICATION.md lists,
+    # lets plain words through, allows a column name only inside a step that says where it is, and trips on every
+    # one of Kylor's 16 "don't send" outputs
+    import plain_words
+
+    for bad_text, kind in (("Your ERP refused 4 orders.", "refused"), ("1 order isn't in your Orders list.", "Orders list"),
+                           ("It reached SuperCat on May 2.", "reached SuperCat"), ("Every load has a line.", "load"),
+                           ("client context record L1-D1, Verified", "record id"), ("evaluated 3 of 3", "label"),
+                           ("Sorted by the rows-outside-the-catalog check.", "check word"),
+                           ("Put it in MappedBillToCode.", "field name"), ("We checked the import log.", "import log"),
+                           ("It didn't come, because the job stopped.", "because")):
+        expect(f"plain-words gate refuses {kind!r}", any(h.startswith(kind) for h in plain_words.hits(bad_text, "card")))
+    plain = ("4 orders from November didn't get into Business Central. We sent each one, and Business Central sent it "
+             "back with an error, so they won't ship until they're fixed.\nAn order Sam sent from their iPad on "
+             "November 3 didn't save in SuperCat. It isn't in Admin Console → Orders.")
+    expect("plain-words gate passes COMMUNICATION.md's own rewrites", plain_words.hits(plain, "card") == [])
+    expect("plain-words gate allows a column name inside a step that says where",
+           plain_words.hits("2. Put the iPad's code in the MappedBillToCode column of your customers file.", "card") == [])
+    expect("plain-words gate: import log and UTC are allowed in a support note, not on a card",
+           plain_words.hits("The import log shows it at 06:10 UTC.", "note") == []
+           and plain_words.hits("The import log shows it at 06:10 UTC.", "card") != [])
+    sys.path.insert(0, str(HERE.parent / "evals"))
+    import charter_lint
+
+    ds = charter_lint.dont_send()
+    expect("all 16 of Kylor's don't-send outputs are in the set", len(ds) == 16)
+    expect("the gate trips on each of Kylor's don't-send outputs",
+           all(plain_words.hits(i["text"], "card" if i["kind"] == "client card" else "note") for i in ds))
+
     import check_path
 
     note_ok = ("**Who reads it**\n| Output | Reader | Charter line |\n|---|---|---|\n"

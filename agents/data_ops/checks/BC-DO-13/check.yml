@@ -98,7 +98,11 @@ needs:
   why: R4: no scheduler or service identity; every run is by hand
 not_checked:
 - line: How many rows a file held, so how much a full-replace load shrank its set: NOT CHECKED (no row count is logged).
+  plain: "how many rows each file held, so how much a file that replaces the whole list shrank it (the import log doesn't count rows)"
 - line: "A header-only file of a type with no empty-file check (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories) empties its set and logs nothing: it can't be told from a full file here, NOT CHECKED."
+  plain: "a file with only its header row, for kinds of file eCat doesn't guard against coming in empty (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories): it empties that list and the import log shows nothing"
 - line: "Loads that write no import event (inventory emailed to SuperCat; an integration job that fails before it queues its files) have no line here: NOT CHECKED."
+  plain: "files that leave no trace in the import log (inventory emailed to SuperCat, or a SuperCat job that fails before its files are queued)"
 - line: Without the log's text, the null or empty file and sales data rows dropped with no line can't be seen: NOT CHECKED.
   when: no_text
+  plain: "empty or 'null' files, and sales lines dropped without a word (we didn't have the import log's text)"

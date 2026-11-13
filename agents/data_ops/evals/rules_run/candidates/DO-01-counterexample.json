@@ -5,14 +5,14 @@
    "outcome": "suppressed_for_capability",
    "question": "Did my submitted orders reach my ERP?",
    "tool_facts": [
-    "rule A1 v0.9",
+    "rule A1 v0.10",
     "evaluated 0 of 317",
     "export type is blank or Pull: push not configured"
    ],
-   "answer": "NOT CHECKED: no order push to an ERP is set up for this org, so this check did not run (evaluated 0 of 317 submitted orders in the last 30 days).",
+   "answer": "[Not checked] This account doesn't send orders to an ERP on submit, so there was nothing to look at.",
    "audience": "support",
-   "internal_note": "For SuperCat support (not shown to the client):\n- We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check.\n- We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check.",
-   "run_record_line": "Orders to the ERP: NOT CHECKED. NOT CHECKED: no order push to an ERP is set up for this org, so this check did not run (evaluated 0 of 317 submitted orders in the last 30 days). What we checked: 0 of 317. We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check. We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check."
+   "internal_note": "For SuperCat support (not shown to the client):\nWe couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); a cart cleared on the iPad before it was sent.\nProof:\n- What we checked: 0 of 317 submitted orders in the last 30 days\n- We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check.\n- We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check.",
+   "run_record_line": "Orders to the ERP: NOT CHECKED. This account doesn't send orders to an ERP on submit, so there was nothing to look at. What we checked: 0 of 317 submitted orders in the last 30 days. We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check. We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check."
   }
  ]
 }

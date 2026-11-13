@@ -5,12 +5,12 @@
    "outcome": "useful_empty",
    "question": "Are the rows my files turn away ones I expect?",
    "tool_facts": [
-    "rule CO1 v0.2",
+    "rule CO1 v0.5",
     "evaluated 2 of 2"
    ],
-   "answer": "Rows outside the catalog: clean. No load turned rows away for items outside the catalog (evaluated 2 of 2 loads). What we checked: 2 of 2. Loads that write no import event have no lines to sort here: NOT CHECKED.",
+   "answer": "Rows outside the catalog: clean. No file in the period had lines for items that aren't the client's products in eCat. What we checked: 2 of 2 loads. Loads that write no import event have no lines to sort here: NOT CHECKED.",
    "audience": "run_record",
-   "run_record_line": "Rows outside the catalog: clean. No load turned rows away for items outside the catalog (evaluated 2 of 2 loads). What we checked: 2 of 2. Loads that write no import event have no lines to sort here: NOT CHECKED.",
+   "run_record_line": "Rows outside the catalog: clean. No file in the period had lines for items that aren't the client's products in eCat. What we checked: 2 of 2 loads. Loads that write no import event have no lines to sort here: NOT CHECKED.",
    "internal_note": ""
   }
  ]

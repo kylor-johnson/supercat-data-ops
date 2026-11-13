@@ -159,6 +159,7 @@ def _check_value(where: str, ln: dict) -> None:
 # Customer codes are marked one by one, never the reason as a whole (Kylor, step 5 Stop 1 answer 2).
 MARK_REASONS = ("product_not_found", "not_active_product", "related_item", "supplement_not_found")
 CODE_REASONS = ("bill_to_unknown",)
+ITEM_REASONS = ("related_item", "supplement_not_found")  # LOCKED 47(a)
 LOADED_METRICS = ("active_products_with_stock_row", "sales_rows")
 
 
@@ -180,6 +181,16 @@ def _check_expected(where: str, val) -> None:
         for r, codes in (m.get("codes") or {}).items():
             if r not in CODE_REASONS or not isinstance(codes, list) or not codes:
                 raise RecordError(f"{where}: codes lists named customer codes under {CODE_REASONS}")
+        # LOCKED 47(a): a line that names one item is marked by its item numbers, never as a whole kind of line
+        items = m.get("items") or {}
+        for r, its in items.items():
+            if r not in ITEM_REASONS or not isinstance(its, list) or not its or not all(isinstance(i, str) and i
+                                                                                          for i in its):
+                raise RecordError(f"{where}: items lists named item numbers under {ITEM_REASONS} (LOCKED 47a)")
+        whole = [r for r in m["reasons"] if r in ITEM_REASONS and r not in items]
+        if whole:
+            raise RecordError(f"{where}: {whole} names items, so the mark lists the item numbers it confirms under "
+                              "items; a whole kind of line can't be marked (LOCKED 47a)")
         ld = m.get("loaded")
         # follow-ups item 10 (round 1, next step): a mark with no count can never be watched for the 10% fall
         # (LOCKED 41a), so it is refused; a file with no count read can't be confirmed until one is read
@@ -296,6 +307,12 @@ def feed_context(rec: dict) -> dict:
         v = ln["value"]
         feeds[ln["field"]] = {"rhythm": v["rhythm"], "watch_from": v.get("watch_from"), "label": ln["label"],
                               "line": cite(ln), "how": v.get("how")}
+    # PLAIN_OUTPUT: what a load of that file does, from the data map (a full replace means the next run put it right)
+    for ln in rec["lines"]:
+        if (ln["section"] == "data_in" and ln.get("field") in feeds and ln["label"] == "Verified"
+                and isinstance(ln.get("value"), dict)):
+            feeds[ln["field"]]["effect"] = ln["value"].get("effect")
+            feeds[ln["field"]]["mover"] = ln["value"].get("mover")
     return {"code": rec["org"], "feeds": feeds}
 
 
@@ -356,12 +373,33 @@ def apply(fx: dict, key: str, code: str, folder: Path | None = None) -> dict:
     return fx if rec is None else apply_record(fx, key, rec)
 
 
+ERP_NAMES = ("Business Central", "NetSuite", "QuickBooks", "Acumatica", "Sage", "SAP", "Epicor", "Dynamics")
+
+
+def orders_out(rec: dict) -> dict | None:
+    """Where the client's orders go (the data_out orders line): the ERP by name when the line names one (COMMUNICATION:
+    "Business Central", not "your ERP"), and how: push (sent on submit), pull (fetched by the client), or none."""
+    ln = next((x for x in rec["lines"] if x["section"] == "data_out" and x.get("field") == "orders"
+               and x["label"] == "Verified" and isinstance(x.get("value"), dict)), None)
+    if not ln:
+        return None
+    text = f"{ln['value'].get('what', '')} {ln['value'].get('how', '')}"
+    erp = next((n for n in ERP_NAMES if n in text), None)
+    how = ("none" if re.search(r"(?i)no order export", text) else "pull" if re.search(r"(?i)\bpull\b", text)
+           else "push" if re.search(r"(?i)pushed on submit", text) else "unknown")
+    em = next((x for x in rec["lines"] if x["section"] == "error_email" and x.get("field") == "when"
+               and x["label"] == "Verified" and "every failed try" in str(x.get("value"))), None)
+    return {"erp": erp, "how": how, "line": cite(ln),
+            "each_try": f"{cite(em)}; sources {', '.join(em.get('source') or [])}" if em else ""}
+
+
 def apply_record(fx: dict, key: str, rec: dict) -> dict:
     """apply() for a record already validated (a constructed golden case carries its own: fixture key
     context_inline, validated against SOURCES.json by the runner)."""
     fx = json.loads(json.dumps(fx))
     if key in ("DO-01", "BC-DO-01-L5"):
         ctx = order_context(rec)
+        ctx["orders_out"] = orders_out(rec)
         fx["context"] = ctx
         if ctx.get("live_since"):
             fx.setdefault("org", {})["push_live_since"] = ctx["live_since"]
@@ -374,7 +412,8 @@ def apply_record(fx: dict, key: str, rec: dict) -> dict:
     elif key == "RV1":  # follow-ups item 4 (LOCKED 40): whose side each file is on comes from the data map
         fx["context"] = data_map_context(rec)
     elif key == "BC-DO-06":  # LOCKED 43b: the client's yes to "These are tests", by customer
-        fx["context"] = {"code": rec["org"], "intended": intended(rec), "tests": test_marks(rec)}
+        fx["context"] = {"code": rec["org"], "intended": intended(rec), "tests": test_marks(rec),
+                         "orders_out": orders_out(rec)}
     else:
         fx["context"] = {"code": rec["org"], "intended": intended(rec)}
     return fx

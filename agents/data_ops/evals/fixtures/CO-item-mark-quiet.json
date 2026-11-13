@@ -1,0 +1,72 @@
+{
+ "header": {
+  "org": "L9",
+  "as_of": "2026-11-11",
+  "constructed": true,
+  "case": "CO-item-mark-quiet"
+ },
+ "ledger": [
+  {
+   "event_id": "1",
+   "loaded_at": "2026-11-11T16:49:09",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 98,
+   "block_text": "Products\n  - - - :warning\n      - 'Line 7: Related item: ''R0020'' not found, BaseItemCode=R0022'\n",
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Related item: Q not found, BaseItemCode=X",
+     "rows": 1,
+     "named": 1,
+     "skips_line": false
+    }
+   ]
+  }
+ ],
+ "ordered_items": [
+  "R0020",
+  "R0031"
+ ],
+ "context_inline": {
+  "org": "L9",
+  "as_of": "2026-11-10",
+  "lines": [
+   {
+    "id": "L9-I1",
+    "section": "intent",
+    "field": "expected_patterns",
+    "label": "Verified",
+    "source": [
+     "K-1110"
+    ],
+    "value": [
+     {
+      "what": "related items the client no longer sells",
+      "feed": "Products",
+      "reasons": [
+       "related_item"
+      ],
+      "items": {
+       "related_item": [
+        "R0020"
+       ]
+      },
+      "who": "L9-admin-1",
+      "who_role": "client_admin",
+      "when": "2026-11-10",
+      "source": "constructed",
+      "loaded": {
+       "metric": "sales_rows",
+       "value": 1,
+       "read": "constructed",
+       "at": "2026-11-10"
+      }
+     }
+    ]
+   }
+  ]
+ }
+}

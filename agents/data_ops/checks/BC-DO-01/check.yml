@@ -98,22 +98,45 @@ needs:
 # sets on its Result (all must hold); a line without one always applies.
 not_checked:
 - line: We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check.
+  plain: "an order SuperCat never got (one still on the iPad, or sent only by email)"
 - line: We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check.
+  plain: "a cart cleared on the iPad before it was sent"
 - line: Whether each order landed correctly in your ERP (order type, freight, customer and PO number): NOT CHECKED. We can't see inside your ERP yet.
   when: erp
+  plain: "whether each order came into the ERP correctly (order type, freight, customer, PO number): we can't see inside the ERP"
 - line: The payment token your ERP gets with each order: NOT CHECKED. We can't see it from our side.
   when: netsuite
+  plain: "the payment token NetSuite gets with each order"
 - line: Whether the error emails reached anyone: NOT CHECKED (no mail log is read).
   when: push
+  plain: "whether the error emails reached anyone (we don't read the mail log)"
 - line: Why an order waits with no failure recorded: NOT CHECKED (the job queue is not read).
   when: push
+  plain: "why an order is waiting with no error (we don't read the job queue)"
 - line: Why each order was held: NOT CHECKED (it is written to the error tracker, which we don't read).
   when: held
+  plain: "why each order was kept back (the reason goes to Rollbar, which we don't read)"
 - line: "Whether a refused order was sent before the order push went live: NOT CHECKED (no go-live date is recorded yet; the client context record will hold it)."
   when: refused
+  plain: "whether an order the ERP sent back was sent before the client's order sending went live (no go-live date is on record yet)"
 - line: "Which order types the client's ERP should get: NOT CHECKED (the client context record doesn't say yet)."
   when: types_unknown
+  plain: "which order types the client's ERP should get (not on record yet)"
 - line: "When the order push went live: NOT CHECKED (the client context record doesn't say yet), so orders from before it are counted as usual."
   when: live_unknown
+  plain: "when the client's order sending went live (not on record yet), so older orders are counted too"
 - line: "Whether a refused order was sent before the order push went live: judged against a go-live date the client context record only infers (Inferred, its sources on the run-record line); a confirmed date is NOT CHECKED."
   when: refused_live_inferred
+  plain: "the go-live date older orders were judged against: it is our best reading, not a confirmed date"
+- line: "An order not in the ERP that the waiting-orders read doesn't list: which order, its dollars and whether it came before go-live are NOT CHECKED."
+  when: unlisted
+  plain: "one more order not in the ERP that what we read doesn't identify (which order, its dollars, whether it came before go-live)"
+- line: "Orders left out as from before go-live are picked by the day they were created, while the order counts use the day they were submitted: whether each falls inside the counts' window is NOT CHECKED, so the counted total is NOT CHECKED."
+  when: built_by_created
+  plain: "whether the orders left out as from before go-live fall inside the counts' window (one read dates orders by creation, the other by submission), so the counted total"
+- line: "Whether the client entered an order the ERP sent back into the ERP by hand: NOT CHECKED (no ERP read)."
+  when: sent_back
+  plain: "whether the client entered these orders into the ERP by hand (we can't see inside the ERP)"
+- line: "Whether the client entered an order eCat couldn't send into the ERP by hand: NOT CHECKED (no ERP read)."
+  when: no_customer_number
+  plain: "whether someone entered these orders into the ERP by hand (we can't see inside the ERP)"

@@ -9,9 +9,9 @@
     "evaluated 0 of 1630",
     "no push exporter: held state not readable"
    ],
-   "answer": "[Not checked] Your account doesn't send orders to an ERP.\nSo no order can be held back from one.\nWhat we checked: 0 of 1,630 orders submitted between July 1 and October 30, 2026.",
+   "answer": "[Not checked] The client's account doesn't send orders to an ERP.\nWhat happened: So no order can be kept from going to one.",
    "audience": "support",
-   "internal_note": "For SuperCat support (not shown to the client):\n- We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check.\n- We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check.",
+   "internal_note": "For SuperCat support (not shown to the client):\nWe couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); a cart cleared on the iPad before it was sent.\nProof:\n- What we checked: 0 of 1,630 orders submitted between July 1 and October 30, 2026.\n- We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check.\n- We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check.",
    "run_record_line": "Orders held back from the ERP: NOT CHECKED. Your account doesn't send orders to an ERP. What we checked: 0 of 1,630 orders submitted between July 1 and October 30, 2026. We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check. We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check."
   }
  ]

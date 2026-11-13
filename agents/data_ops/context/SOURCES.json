@@ -343,7 +343,11 @@
   },
   "CODE-X5-BUILD": {
    "kind": "code",
-   "what": "supercat_server 9a42cee9c, exporter X5 importer under app/models/importer/ (its file name: private key): build_product_file_helper writes PRODUCT_FIELD_MAPPING.keys (line 350) as the header row before any record, into a tempfile it then copies; queue_files copies products.csv and inventory.csv into the org's import folder. It can't write a file whose only field is 'null'"
+   "what": "supercat_server 9a42cee9c, exporter X5 importer under app/models/importer/ (its file name: private key): build_product_file_helper writes PRODUCT_FIELD_MAPPING.keys as the header row (line 394; line 350 is the mapping constant) before any record, into a tempfile it then copies; queue_files copies products.csv and inventory.csv into the org's import folder. It can't write a file whose only field is 'null'"
+  },
+  "CODE-X1-EXPORT": {
+   "kind": "code",
+   "what": "supercat_server d7ba05930, exporter X1's order exporter (its folder under app/services/ names the client: private key), lines 14-25 and 123: notify_export_error emails every error recipient on every failed try; in since 6de132093 (2026-03-20)"
   }
  }
 }

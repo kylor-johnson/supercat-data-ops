@@ -172,7 +172,59 @@ def test_record_line_quote_guard() -> None:
     expect("Second line" not in line, f"opposite: a closed headline pulled in its next line: {line[:160]}")
 
 
-TESTS = [test_code_version, test_lookup_shape, test_tie_order, test_kept_quantifiers_recorded, test_record_lines_whole,
+def test_customers_fresh_shapes() -> None:
+    """The graded rerun's Stop 2 (2026-11-11): two shapes the fresh reads gave crashed CR1. (a) The import-log text read
+    failed, so no refused line's wording was read: it must still run and not put a client card out. (b) One refused
+    customer with no name, labelled by a number with a digit: the label is a cited fact, not a plain word."""
+    import copy
+    import json
+    import bc_do_11_customers_refused as cr1
+    import common
+    fx = json.loads((HERE.parent / "evals" / "fixtures" / "BC-DO-11-refused.json").read_text(encoding="utf-8"))
+    a = copy.deepcopy(fx)
+    a["latest_refused"] = []
+    try:
+        r = common.finish(cr1.evaluate(a), "BC-DO-11")
+        expect(r.audience != "client", f"CR1 with no refused wording read put out a client card: {r.answer[:80]}")
+    except Exception as e:  # noqa: BLE001
+        expect(False, f"CR1 crashed with no refused wording read: {e!r}")
+    b = copy.deepcopy(fx)
+    b["latest_refused"] = ["Line 5: error=Validation failed: Buyer email is invalid: Customer # = ZX42"]
+    b["customers"] = {}
+    try:
+        r = common.finish(cr1.evaluate(b), "BC-DO-11")
+        expect("#ZX42" in r.answer, f"CR1 didn't name the unnamed customer by number: {r.answer[:80]}")
+    except Exception as e:  # noqa: BLE001
+        expect(False, f"CR1 crashed on one unnamed customer whose number has a digit: {e!r}")
+
+
+def test_rerun_read_plumbing() -> None:
+    """The graded rerun's Stop 2: (a) a ledger read bound with a larger event cap isn't called capped at 500 (L2's and
+    L5's feeds were wrongly 'covers only' before); (b) a read that ran and failed says so, never 'was not run'."""
+    import tempfile
+    import load_ledger
+    import run_live
+    rows = [{"event_id": i, "loaded_at": f"2026-11-{1 + i % 10:02d} 06:00:00", "feed": "Inventory", "fatal": 0,
+             "refused_lines": 0, "warnings": 0, "block_chars": 17} for i in range(600)]
+    expect(load_ledger.coverage(load_ledger.from_fixture({"header": {"org": "X"}, "ledger": rows})) is not None,
+           "600 events with no cap in the header should read as capped at the old 500")
+    expect(load_ledger.coverage(load_ledger.from_fixture({"header": {"org": "X", "max_events": 8000},
+                                                          "ledger": rows})) is None,
+           "600 events read under a cap of 8,000 were called capped")
+    with tempfile.TemporaryDirectory() as d:
+        (Path(d) / "NOT_CHECKED_ot6_sent_9.txt").write_text("-- receipt\nNOT CHECKED: the read failed: Error: Query "
+                                                            "execution timed out after 30 seconds. Consider it.\n")
+        r = run_live.Reads(Path(d), 9)
+        r.code = "L9"
+        try:
+            r.get("ot6_sent")
+            expect(False, "a failed read was treated as present")
+        except run_live.Skip as e:
+            expect("failed" in e.why and "not run again" in e.why and "was not run for" not in e.why,
+                   f"a failed read's reason is wrong: {e.why}")
+
+
+TESTS = [test_code_version, test_rerun_read_plumbing, test_customers_fresh_shapes, test_lookup_shape, test_tie_order, test_kept_quantifiers_recorded, test_record_lines_whole,
          test_record_line_quote_guard]
 
 

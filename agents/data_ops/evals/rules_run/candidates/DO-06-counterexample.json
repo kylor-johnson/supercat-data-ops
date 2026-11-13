@@ -8,9 +8,9 @@
     "rule A2 v0.3",
     "evaluated 3 of 7"
    ],
-   "answer": "Files refused whole: clean. Nothing to report for Portal Invoices files: evaluated 3 of 7 imports (the Portal Invoices ones), none found without a clean file within 24 hours. What we checked: 3 of 7. How many rows a refused file held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it).",
+   "answer": "Files refused whole: clean. Nothing to report for Portal Invoices files: every file eCat skipped had a good one within 24 hours. What we checked: evaluated 3 of 7 imports (the Portal Invoices ones). How many rows a refused file held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it).",
    "audience": "run_record",
-   "run_record_line": "Files refused whole: clean. Nothing to report for Portal Invoices files: evaluated 3 of 7 imports (the Portal Invoices ones), none found without a clean file within 24 hours. What we checked: 3 of 7. How many rows a refused file held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it)."
+   "run_record_line": "Files refused whole: clean. Nothing to report for Portal Invoices files: every file eCat skipped had a good one within 24 hours. What we checked: evaluated 3 of 7 imports (the Portal Invoices ones). How many rows a refused file held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it)."
   }
  ]
 }

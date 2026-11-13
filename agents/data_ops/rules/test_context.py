@@ -134,6 +134,19 @@ def main() -> int:
     _refused(lambda r: r["lines"][9]["value"][0].pop("who"), "a test-order mark with no who", fails)
     _refused(lambda r: r["lines"][9]["value"][0].__setitem__("when", "today"), "a test-order mark whose when isn't a "
              "date", fails)
+    # LOCKED 47(a): a line that names items is marked by its item numbers, never as a whole kind of line
+    _refused(mk(lambda m: m.__setitem__("reasons", ["related_item"])), "a related-item mark with no item numbers "
+             "(LOCKED 47a)", fails)
+    _refused(mk(lambda m: m.update(reasons=["related_item"], items={"related_item": []})),
+             "a related-item mark with an empty item list (LOCKED 47a)", fails)
+    _refused(mk(lambda m: m.update(reasons=["related_item"], items={"bill_to_unknown": ["C9"]})),
+             "items listed under a kind of line that doesn't name items (LOCKED 47a)", fails)
+    ok47 = copy.deepcopy(GOOD)
+    ok47["lines"][6]["value"][0].update(feed="Products", reasons=["related_item"], items={"related_item": ["R1"]})
+    try:
+        cr.load("L9", _folder(ok47))
+    except cr.RecordError as e:
+        fails.append(f"an item mark that lists its items was refused (LOCKED 47a): {e}")
     ctx6 = cr.apply({"examples": []}, "BC-DO-06", "L9", d).get("context", {})
     if [m["customers"] for m in ctx6.get("tests", [])] != [["Test Store A"]]:
         fails.append(f"apply() for OT6 gave no test-order marks: {ctx6}")
@@ -179,9 +192,14 @@ def main() -> int:
     if res is None or res.outcome != fs1.ALERT or "November 2 and 4" not in res.answer:
         fails.append(f"a Verified nightly feed's missed days weren't named: {res and res.answer}")
     shutil.rmtree(d)
+    # rerun section 1 item 3: the X5 header write is at line 394 of the importer (line 350 is the mapping constant;
+    # supercat_server 9a42cee9c, read with git show)
+    x5 = json.loads((HERE.parent / "context" / "SOURCES.json").read_text(encoding="utf-8"))["sources"]["CODE-X5-BUILD"]["what"]
+    if "(line 394;" not in x5 or "PRODUCT_FIELD_MAPPING.keys (line 350)" in x5:
+        fails.append(f"CODE-X5-BUILD doesn't name the header write at line 394: {x5[:160]}")
     for f in fails:
         print("CONTEXT RECORD TEST FAIL:", f)
-    print(f"CONTEXT RECORD TEST: {'PASS' if not fails else 'FAIL'} (6 records loaded; 32 refusals; apply, the feed "
+    print(f"CONTEXT RECORD TEST: {'PASS' if not fails else 'FAIL'} (6 records loaded; 35 refusals; apply, the feed "
           f"check and the data map; {len(fails)} failures)")
     return 1 if fails else 0
 

@@ -15,8 +15,8 @@ not a problem on every run: it is one question ("is this expected?"), then quiet
   a finding in five parts (LOCKED 40).
 
 What loaded comes from a count read (rules/loaded_count_reads.py), saved with its receipt and put on the fixture as
-fx["loaded"][<feed>]. Without one, what loaded is NOT CHECKED: a question is still asked, a marked pattern's drop
-can't be judged.
+fx["loaded"][<feed>]. Without one, what loaded is NOT CHECKED: a question (where one is due) is still asked, a marked
+pattern's drop can't be judged.
 
 Sales data's 50-line cap: after 50 refused rows the importer logs none, and its summary counts both reasons in one
 number it calls "invalid products" (sales_data_importer.rb:10, 78-80, 125-127, 196-220). So only the 50 logged lines
@@ -30,10 +30,10 @@ import re
 
 import every_load
 import load_ledger
-from common import ALERT, NOT_CHECKED, NOTHING, Result, day, day_range
+from common import ALERT, NOT_CHECKED, NOTHING, Result, day, day_range, shape
 
 RULE_ID = "CO1"
-VERSION = "0.2"
+VERSION = "0.5"
 QUESTION = "Are the rows my files turn away ones I expect?"
 SPEAK_UP_BELOW = 0.9  # Kylor, Stop 1 answer 1 (2026-11-10): 10% or more below the count at confirmation, any one load
 
@@ -42,33 +42,50 @@ OUTSIDE, SHOULD = "outside", "should"
 REASONS: dict[str, dict] = {
     "product_not_found": {"feeds": ("Inventory", "Product Stories"), "sort": OUTSIDE,
                           "rx": re.compile(r"^Product not found, record ignored"),
-                          "words": "name items that aren't active products in eCat",
+                          "words": "name items that aren't active products in eCat", "words_one": "names an item that isn't an active product in eCat",
                           "code": "inventory_importer.rb:113-118; importer.rb:353-361"},
     "not_active_product": {"feeds": ("Sales Data", "Customer Favorites"), "sort": OUTSIDE,
                            "rx": re.compile(r"^Base item code .* does not match an active product"),
-                           "words": "are for items that aren't active products in eCat",
+                           "words": "are for items that aren't active products in eCat", "words_one": "is for an item that isn't an active product in eCat",
                            "code": "sales_data_importer.rb:193-205"},
     "related_item": {"feeds": ("Products",), "sort": OUTSIDE,
                      "rx": re.compile(r"^Related item: .*not found"),
-                     "words": "link a related item that isn't a product in eCat",
+                     "words": "link a related item that isn't a product in eCat", "words_one": "links a related item that isn't a product in eCat",
                      "code": "product_importer_lib/validators.rb:185; transforms.rb:26"},
     "supplement_not_found": {"feeds": ("Product Supplements",), "sort": OUTSIDE,
                              "rx": re.compile(r"not found$"),
-                             "words": "update an item that isn't in the catalog",
+                             "words": "update an item that isn't in the catalog", "words_one": "updates an item that isn't in the catalog",
                              "code": "product_supplement_importer.rb:17-23"},
     "bill_to_unknown": {"feeds": ("Sales Data", "Customer Favorites"), "sort": SHOULD,
                         "rx": re.compile(r"^BillToCode \((.*)\) is invalid"),
-                        "words": "name a customer code eCat doesn't have",
+                        "words": "name a customer code eCat doesn't have", "words_one": "names a customer code eCat doesn't have",
                         "code": "sales_data_importer.rb:207-225"},
 }
 OUTSIDE_REASONS = tuple(k for k, v in REASONS.items() if v["sort"] == OUTSIDE)
+# LOCKED 47(a): a line that names one item (a related item, a supplement's item) is marked by its item numbers, never
+# as a whole kind of line: a new item asks again.
+ITEM_REASONS = ("related_item", "supplement_not_found")
+# PLAIN_OUTPUT (LOCKED 45, COMMUNICATION.md): each kind of line in the client's words (one, many), and in support's.
+PLAIN = {
+    "product_not_found": ("names an item that isn't one of {who} products in eCat",
+                          "name items that aren't {who} products in eCat"),
+    "not_active_product": ("is for an item that isn't one of {who} products in eCat",
+                           "are for items that aren't {who} products in eCat"),
+    "related_item": ("lists a related item that isn't one of {who} products in eCat",
+                     "list related items that aren't {who} products in eCat"),
+    "supplement_not_found": ("updates an item that isn't one of {who} products in eCat",
+                             "update items that aren't {who} products in eCat"),
+    "bill_to_unknown": ("names a customer code that isn't one of {who} customers in eCat",
+                        "name customer codes that aren't {who} customers in eCat"),
+}
+_ITEM_LINE = re.compile(r"Related item:? '*([^'\s,]+)'* not found(?:, BaseItemCode=(\S+))?|^(\S+) not found$")
 UNSORTED = re.compile(r"^\"?(-?\d+|-N) more rows with invalid products")
-UNITS = {"active_products_with_stock_row": "active products had stock", "sales_rows": "sales lines loaded"}
+UNITS = {"active_products_with_stock_row": "of your products had stock", "sales_rows": "sales lines came in"}
 MEANS = {"Sales Data": "Fewer of your sales lines are in eCat than when you confirmed, so reps see less sales history.",
-         "Inventory": "Fewer of your products have stock in eCat than when it was confirmed."}
+         "Inventory": "Fewer of your products show stock on the iPad than when it was confirmed."}
 LOADED_WORDS = {
-    "active_products_with_stock_row": "{value:,} of your {of:,} active products had stock",
-    "sales_rows": "{value:,} sales lines loaded, for {customers_with_sales:,} of your {customers:,} customers",
+    "active_products_with_stock_row": "{value:,} of your {of:,} products in eCat had stock",
+    "sales_rows": "{value:,} sales lines came in, for {customers_with_sales:,} of your {customers:,} customers",
 }
 
 
@@ -155,7 +172,15 @@ def sort_feeds(led, with_stopped: bool = False) -> dict[str, dict]:
             f["loads"] += 1
             f["lines"] += sum(by_reason.values())
             f["last_seen"] = at
-            f["latest"] = {"at": at, "by_reason": by_reason, "codes": codes, "unsorted": unsorted,
+            items: dict[str, dict] = {}
+            for _sev, _ln, msg in block:
+                rid = reason_of(ft, msg)
+                m = _ITEM_LINE.search(_clean(msg)) if rid in ITEM_REASONS else None
+                if m:  # verifier 2026-11-12: one item can be missing on many parents; keep each
+                    bases = items.setdefault(rid, {}).setdefault(m.group(1) or m.group(3), [])
+                    if m.group(2) and m.group(2) not in bases:
+                        bases.append(m.group(2))
+            f["latest"] = {"at": at, "by_reason": by_reason, "codes": codes, "unsorted": unsorted, "items": items,
                            "logged": sum(by_reason.values()), "should": should, "should_lines": len(should_lines),
                            "text": bool(block)}
     if with_stopped:
@@ -190,13 +215,18 @@ def _mark_for(ctx: dict, feed: str) -> dict | None:
 
 
 def _judge(feed: str, f: dict, mark: dict | None, ld: dict | None) -> dict:
-    """quiet | question | speak, with why."""
+    """quiet | question | codes | speak, with why. LOCKED 47(a): for a line that names items, a mark covers the item
+    numbers it lists and nothing else; a new item asks again (state "question", about the new items only)."""
     lt = f["latest"]
     outside = sorted(r for r in lt["by_reason"] if REASONS[r]["sort"] == OUTSIDE)
     codes = sorted(c for c in lt["codes"])
+    items = {r: sorted(v) for r, v in (lt.get("items") or {}).items()}
     if not mark:
-        return {"state": "question", "outside": outside, "codes": codes}
-    new_reasons = [r for r in outside if r not in (mark.get("reasons") or [])]
+        return {"state": "question", "outside": outside, "codes": codes, "new_items": items}
+    marked_items = mark.get("items") or {}
+    new_items = {r: [i for i in v if i not in (marked_items.get(r) or [])] for r, v in items.items()}
+    new_items = {r: v for r, v in new_items.items() if v}
+    new_reasons = [r for r in outside if r not in (mark.get("reasons") or []) and r not in ITEM_REASONS]
     allowed = set((mark.get("codes") or {}).get("bill_to_unknown") or [])
     new_codes = [c for c in codes if c not in allowed]
     base = (mark.get("loaded") or {}).get("value")
@@ -204,9 +234,9 @@ def _judge(feed: str, f: dict, mark: dict | None, ld: dict | None) -> dict:
     if ld and base and ld.get("metric") == (mark.get("loaded") or {}).get("metric"):
         if ld["value"] < SPEAK_UP_BELOW * base:
             drop = {"now": ld["value"], "then": base, "fell": round(100 * (base - ld["value"]) / base)}
-    state = "speak" if (drop or new_reasons) else ("codes" if new_codes else "quiet")
+    state = ("speak" if (drop or new_reasons) else "question" if new_items else "codes" if new_codes else "quiet")
     return {"state": state, "outside": outside, "codes": codes, "new_reasons": new_reasons, "new_codes": new_codes,
-            "drop": drop, "drop_checked": bool(ld and base)}
+            "new_items": new_items, "drop": drop, "drop_checked": bool(ld and base)}
 
 
 def _turned_away(lt: dict) -> int:
@@ -233,55 +263,33 @@ def _cap(text: str) -> str:
 
 
 def _file(feed: str, ours: bool) -> str:
-    return f"the {feed.lower()} SuperCat loads for you" if ours else f"your {feed.lower()} file"
+    return f"the {feed.lower()} file SuperCat makes for you" if ours else f"your {feed.lower()} file"
 
 
-def _describe(feed: str, f: dict, ld: dict | None, ours: bool = False) -> list[str]:
-    """What happened, per feed, in plain words."""
-    lt = f["latest"]
-    when = _when(lt["at"])
-    out = []
-    if feed in ("Sales Data", "Customer Favorites"):
-        share = _sales_share(lt, ld)
-        head = (f"Your sales file of {when} turned away {_turned_away(lt):,} lines"
-                + (f", about {share}% of the file" if share is not None else ""))
-        lw = _loaded_words(ld)
-        out.append(head + (f"; {lw}." if lw and share is not None else "."))
-        out.append(f"The log names {lt['logged']} of them: " + _reason_list(lt) + ".")
-    else:
-        n = lt["logged"]
-        what = (f"The {feed.lower()} SuperCat loaded for you on {when}" if ours
-                else f"Your {feed.lower()} file of {when}")
-        out.append(f"{what} has {n:,} {'line' if n == 1 else 'lines'} that "
-                   + _reason_list(lt, bare=True) + "; they load, but match nothing in your catalog."
-                   if feed == "Inventory" else
-                   f"{what} has {n:,} {'line' if n == 1 else 'lines'} that " + _reason_list(lt, bare=True) + ".")
-        lw = _loaded_words(ld)
-        if lw:
-            out.append(f"On {_when(ld['at'])}, {lw}.")
-    if f["loads"] > 1:
-        a, b = day_range(load_ledger_ts(f["first"]), load_ledger_ts(lt["at"]))
-        out.append(f"The same pattern was in {f['loads']} loads from {a} to {b}.")
-    return [re.sub(r" {2,}", " ", x).strip() for x in out]
+def _and(items: list[str]) -> str:
+    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
 
 
-def _reason_list(lt: dict, bare: bool = False) -> str:
+def _n(n: int, one: str, many: str) -> str:
+    return f"{n:,} {one if n == 1 else many}"
+
+
+def _kind(rid: str, n: int, who: str = "your") -> str:
+    one, many = PLAIN[rid]
+    return (one if n == 1 else many).format(who=who if n == 1 else ("your" if who == "your" else "the client's"))
+
+
+def _reason_list(lt: dict, who: str = "the client's") -> str:
+    """'3 lines name items that aren't the client's products in eCat; 1 line names a customer code ...'."""
     parts = []
     for rid in sorted(lt["by_reason"], key=lambda r: (REASONS[r]["sort"] != OUTSIDE, r)):
         n = lt["by_reason"][rid]
-        parts.append(REASONS[rid]["words"] if bare and len(lt["by_reason"]) == 1 else f"{n} {REASONS[rid]['words']}")
+        parts.append(f"{_n(n, 'line', 'lines')} {_kind(rid, n, who)}")
     return "; ".join(parts)
 
 
-def _codes_line(lt: dict, codes: list[str], later: bool = False) -> str:
-    n = sum(lt["codes"].get(c, 0) for c in codes)
-    shown = ", ".join(codes[:8]) + (f" and {len(codes) - 8} more" if len(codes) > 8 else "")
-    seen = (f"These codes come from the {lt['logged']} lines the log names; the log doesn't list the codes of the other "
-            f"{lt['unsorted']:,}." if lt.get("unsorted") else "")
-    return (f"The one thing to check: {n} {'line names' if n == 1 else 'lines name'} customer codes eCat doesn't have "
-            f"({shown}). If those are closed accounts, that's fine; if they're live customers, they're missing from "
-            f"your customers file. {seen}"
-            + (" Once you've answered the question above, we ask about these codes on their own." if later else "")).strip()
+def _shown(codes: list[str], k: int = 8) -> str:
+    return ", ".join(codes[:k]) + (f" and {len(codes) - k} more" if len(codes) > k else "")
 
 
 def _mover(ctx: dict, feed: str) -> dict | None:
@@ -295,60 +303,68 @@ def evaluate(fx: dict) -> Result:
     feeds = sort_feeds(led)
     n_loads = len(load_ledger.per_load(led))
     if not n_loads:
-        return Result(RULE_ID, VERSION, NOT_CHECKED, 0, 0, "NOT CHECKED: no file was imported in the window, so there "
-                      "were no turned-away rows to sort (evaluated 0 of 0).", audience="support")
+        answer = shape("not_checked", "No file came in during the period, so there was nothing to look at",
+                       proof=["What we checked: 0 of 0 loads"])
+        return Result(RULE_ID, VERSION, NOT_CHECKED, 0, 0, answer, audience="support")
     if not feeds:
         seen = _seen_until({ft: f for ft, f in sort_feeds(led, with_stopped=True).items() if not f.get("latest")})
-        head = ("No latest load turned rows away for items outside the catalog" if seen
-                else "No load turned rows away for items outside the catalog")
-        res = Result(RULE_ID, VERSION, NOTHING, n_loads, n_loads,
-                     " ".join([f"{head} (evaluated {n_loads} of {n_loads} loads).", *seen]), audience="support")
-        return res
+        head = ("The latest files have no lines for items that aren't the client's products in eCat" if seen
+                else "No file in the period had lines for items that aren't the client's products in eCat")
+        answer = shape("nothing", head, wrong=seen,
+                       proof=[f"What we checked: {n_loads} of {n_loads} loads"])
+        return Result(RULE_ID, VERSION, NOTHING, n_loads, n_loads, answer, audience="support")
     judged = {ft: _judge(ft, f, _mark_for(ctx, ft), loaded.get(ft)) for ft, f in feeds.items()}
     _kylor_42a(feeds, judged, ctx)
     stopped = {ft: f for ft, f in sort_feeds(led, with_stopped=True).items() if not f.get("latest")}
     conditions = ({"sales"} if any(ft in ("Sales Data", "Customer Favorites") for ft in feeds) else set()) | (
         {"no_count"} if any(ft not in loaded for ft in feeds) else set()) | ({"found"} if feeds else set())
-    res = _decide(feeds, judged, loaded, ctx, n_loads, stopped)
-    res.conditions = conditions
+    res = _decide(feeds, judged, loaded, ctx, n_loads, stopped, fx)
+    due = res.audience == "client" and "This is expected" in res.answer
+    speaks = res.audience == "client" and not due
+    res.conditions = conditions | ({"unasked"} if not due and not speaks else {"held"} if speaks and any(
+        judged[ft]["state"] in ("question", "codes") for ft in judged) else {"asked"} if due else {"unasked"})
     return res
 
 
 def _kylor_42a(feeds: dict, judged: dict, ctx: dict) -> None:
-    """LOCKED 42(a), for a client whose context record carries it (outside_catalog): an inventory line for an item
-    outside the catalog is expected without a mark (state "kylor": counted, quiet); a line for a product the client's
-    products file named and the latest products load refused should have matched (state "should": a finding); a file
-    SuperCat makes goes to support, On SuperCat's side (state "ours"), never as a client question."""
-    rule = ctx.get("outside")
-    if not rule:
-        return
+    """LOCKED 42(a) and 44: an inventory line for an item that isn't a product in eCat is expected without a mark
+    (state "kylor": counted, quiet); a line for a product the client's products file named and the latest products load
+    refused should have matched (state "should"); a file SuperCat makes goes to support (state "ours"). LOCKED 47(c):
+    a sales file's lines for items that aren't products, with no mark, go to the support note (state "sales"): no cost
+    to the client can be said (45a), so nobody is asked."""
+    rule = ctx.get("outside") or {}
+    quiet = set(rule.get("quiet_feeds", [])) | {"Inventory"}
     for ft, f in feeds.items():
         j, lt = judged[ft], f["latest"]
         if j["state"] not in ("question",):
-            continue  # a mark already speaks for this file type (LOCKED 39)
-        if ft in rule.get("quiet_feeds", []) and set(lt["by_reason"]) <= {"product_not_found"}:
+            continue
+        if ft in quiet and set(lt["by_reason"]) <= {"product_not_found"}:
             j["state"] = "should" if lt["should"] else "kylor"
         elif rule.get("ours_to_support") and _ours(ctx, ft) and not lt["codes"]:
             j["state"] = "ours"
+        elif ft in ("Sales Data", "Customer Favorites") and j["outside"] and not _mark_for(ctx, ft):
+            j["state"] = "sales"
 
 
 def _seen_until(stopped: dict) -> list[str]:
-    """Follow-ups item 3: the lines RV1 hands this check that its latest loads don't show."""
+    """Follow-ups item 3: kinds of line the latest files no longer show."""
     out = []
     for ft in sorted(stopped):
         f = stopped[ft]
-        n = f["lines"]
-        out.append(f"{ft}: {n:,} {'line' if n == 1 else 'lines'} for items outside the catalog in {f['loads']} "
-                   f"{'load' if f['loads'] == 1 else 'loads'}, seen until {_when(f['last_seen'])}, not in the latest "
-                   "load.")
+        out.append(f"{ft}: {_n(f['lines'], 'line', 'lines')} for items that aren't the client's products in eCat, in "
+                   f"{_n(f['loads'], 'file', 'files')}; last seen {_when(f['last_seen'])}, not in the latest file.")
     return out
 
 
-def _decide(feeds, judged, loaded, ctx, n_loads, stopped=None) -> Result:
-    stopped = stopped or {}
-    order = sorted(feeds, key=lambda ft: (-_turned_away(feeds[ft]["latest"]), ft))
-    checked = (f"{n_loads} of {n_loads} loads; {len(feeds)} file {'type' if len(feeds) == 1 else 'types'} with rows "
-               f"outside the catalog ({', '.join(order)})")
+def _ordered(fx: dict, items: list[str]) -> list[str] | None:
+    """The items, of these, on submitted orders in eCat in the last year; None when the orders read wasn't run."""
+    if "ordered_items" not in fx:
+        return None
+    have = set(fx["ordered_items"])
+    return [i for i in items if i in have]
+
+
+def _note_head(feeds, judged, loaded, ctx, order) -> list[str]:
     note = ["For SuperCat support (not shown to the client):"]
     for ft in order:
         f, j, ld, mark = feeds[ft], judged[ft], loaded.get(ft), _mark_for(ctx, ft)
@@ -358,218 +374,266 @@ def _decide(feeds, judged, loaded, ctx, n_loads, stopped=None) -> Result:
                     + (f"; turned away with no line: {lt['unsorted']:,} (can't be sorted: one counter takes both "
                        "kinds, sales_data_importer.rb:196-220)" if lt["unsorted"] else "")
                     + f"; loads with the pattern: {f['loads']}.")
+        for rid, its in sorted((lt.get("items") or {}).items()):
+            note.append(f"- {ft}: items named ({rid}): " + "; ".join(
+                (f"{i} (missing on {len(b)} {'item' if len(b) == 1 else 'items'}: {', '.join(b)})" if b else i)
+                for i, b in sorted(its.items())) + ".")
         if ld:
             note.append(f"- {ft}: what loaded: {_loaded_words(ld)} (count read {ld.get('read')}, {ld.get('at')}).")
         else:
             note.append(f"- {ft}: what loaded: NOT CHECKED (no count read for this run).")
         if mark:
-            note.append(f"- {ft}: confirmed expected ({mark.get('line', 'mark')}): kinds {', '.join(mark.get('reasons') or [])}; "
-                        f"by {mark.get('who')} ({mark.get('who_role')}) on {mark.get('when')}, source {mark.get('source')}; "
-                        f"count at confirmation {((mark.get('loaded') or {}).get('value')) or 'none'}.")
-            if not j["drop_checked"]:
+            note.append(f"- {ft}: confirmed expected ({mark.get('line', 'mark')}): kinds {', '.join(mark.get('reasons') or [])}"
+                        + (f"; items {mark.get('items')}" if mark.get("items") else "")
+                        + f"; by {mark.get('who')} ({mark.get('who_role')}) on {mark.get('when')}, source "
+                          f"{mark.get('source')}; count at confirmation {((mark.get('loaded') or {}).get('value')) or 'none'}.")
+            if not j.get("drop_checked"):
                 note.append(f"- {ft}: whether what loaded fell below 90% of the count at confirmation: NOT CHECKED "
                             "(no count on the mark or none read this run).")
         mv = _mover(ctx, ft)
         if mv:
             note.append(f"- {ft}: who sends it: {mv['mover']} ({mv['line']}).")
+    return note
 
-    speak = [ft for ft in order if judged[ft]["state"] == "speak"]
-    ask = [ft for ft in order if judged[ft]["state"] in ("question", "codes")]
-    quiet = [ft for ft in order if judged[ft]["state"] == "quiet"]
-    kylor = [ft for ft in order if judged[ft]["state"] == "kylor"]
-    support = [ft for ft in order if judged[ft]["state"] in ("ours", "should")]
+
+def _decide(feeds, judged, loaded, ctx, n_loads, stopped=None, fx=None) -> Result:
+    fx = fx or {}
+    stopped = stopped or {}
+    order = sorted(feeds, key=lambda ft: (-_turned_away(feeds[ft]["latest"]), ft))
+    checked = (f"{n_loads} of {n_loads} loads; {len(feeds)} file {'type' if len(feeds) == 1 else 'types'} with rows "
+               f"outside the catalog ({', '.join(order)})")
+    note = _note_head(feeds, judged, loaded, ctx, order)
     rule = ctx.get("outside") or {}
-    kylor_lines = []
-    for ft in kylor + [x for x in support if judged[x]["state"] == "should"]:
+    expected = []
+    for ft in order:
+        if judged[ft]["state"] not in ("kylor", "should"):
+            continue
         lt = feeds[ft]["latest"]
         n = lt["logged"] - lt["should_lines"]
         if n:
-            kylor_lines.append(f"{ft}: {n:,} {'line' if n == 1 else 'lines'} in the latest load ({_when(lt['at'])}) "
-                               "name items that aren't active products in eCat: expected for this client without a "
-                               f"mark ({rule.get('line', 'LOCKED 42a')}); no question.")
+            expected.append(f"{ft}: {_n(n, 'line', 'lines')} in the latest file ({_when(lt['at'])}) "
+                            "name items that aren't the client's products in eCat: expected for this client "
+                            "without a question.")
+            note.append(f"- {ft}: expected for this client without a mark ({rule.get('line', 'LOCKED 44')}); no "
+                        "question.")
     seen = _seen_until(stopped)
-    if seen:
-        note = note + [f"- {x}" for x in seen]
-    if kylor_lines:
-        note = note + [f"- {x}" for x in kylor_lines]
+    note += [f"- {x}" for x in seen]
 
+    speak = [ft for ft in order if judged[ft]["state"] == "speak"]
+    asked = [ft for ft in order if judged[ft]["state"] in ("question", "codes")]
+    cards = [ft for ft in asked if _card_cost(ft, feeds[ft], judged[ft], ctx, fx)]
+    told = [ft for ft in asked if ft not in cards]
+    support = [ft for ft in order if judged[ft]["state"] in ("ours", "should", "sales")] + told
+    quiet = [ft for ft in order if judged[ft]["state"] == "quiet"]
     if speak:
-        return _speak(speak, feeds, judged, loaded, ctx, checked, note, n_loads, held=ask)
-    if ask:
-        # review round 3: a card that would cover an unconfirmed type and a confirmed one asks only about the
-        # unconfirmed (LOCKED 39: quiet on a confirmed pattern). The confirmed type's new codes are held for their own
-        # card, which fires once this one is answered.
-        open_q = [ft for ft in ask if judged[ft]["state"] == "question"]
-        held = [ft for ft in ask if judged[ft]["state"] == "codes"] if open_q else []
-        if support:
-            note = note + [f"- {x}" for x in _support_lines(support, feeds, judged, ctx)]
-        return _question(open_q or ask, quiet, feeds, judged, loaded, ctx, checked, note, n_loads, held)
+        return _speak(speak, feeds, judged, loaded, ctx, checked, note, n_loads, held=cards + told)
+    if cards:
+        note += [f"- {x}" for x in _support_lines(support, feeds, judged, ctx, fx)]
+        return _question(cards[0], feeds, judged, loaded, ctx, checked, note, n_loads, fx,
+                         held=cards[1:], quiet=quiet)
+    should = [ft for ft in support if judged[ft]["state"] == "should"]
+    if should and not _ours(ctx, "Products"):
+        note += [f"- {x}" for x in _support_lines([x for x in support if x not in should], feeds, judged, ctx, fx)]
+        return _should_card(should, feeds, ctx, checked, note, n_loads)
     if support:
-        return _support(support, feeds, judged, ctx, checked, note, n_loads, kylor_lines + seen)
+        return _support(support, feeds, judged, ctx, checked, note, n_loads, fx, expected + seen)
     lines = []
     for ft in quiet:
         lt, ld, mark = feeds[ft]["latest"], loaded.get(ft), _mark_for(ctx, ft)
         base = (mark.get("loaded") or {}).get("value")
-        lines.append(f"{ft}: an expected pattern ({mark.get('line', 'mark')}, confirmed {mark.get('when')}): "
-                     f"{_turned_away(lt):,} lines turned away in the latest load, outside the catalog; what loaded: "
-                     + (f"{ld['value']:,} (at confirmation {base:,})" if ld and base else "NOT CHECKED") + ".")
-    head = ("Every pattern found is one the client confirmed as expected, and what loaded holds." if lines and not kylor_lines
-            else "Every line outside the catalog is one this client's record expects, and none should have matched."
-            if not lines else "Every pattern found is expected for this client (confirmed, or expected without a mark), "
-                              "and what loaded holds.")
-    res = Result(RULE_ID, VERSION, NOTHING, n_loads, n_loads,
-                 "\n".join([head, *lines, *kylor_lines, *seen, f"What we checked: {checked}."]), audience="support")
-    return res
+        lines.append(f"{ft}: the client confirmed these lines as expected on {mark.get('when')}; the latest file has "
+                     f"{_n(_turned_away(lt), 'line', 'lines')} like them; what came in: "
+                     + (f"{ld['value']:,} (at confirmation {base:,})" if ld and base else "no count this run") + ".")
+    head = ("Every kind of line found is one the client confirmed as expected, and what came in holds"
+            if lines and not expected else
+            "Every line for an item that isn't the client's product in eCat is expected for this client, and none "
+            "should have matched" if not lines else
+            "Every kind of line found is expected for this client, confirmed or without a question, and what came in "
+            "holds")
+    answer = shape("nothing", head, wrong=[*lines, *expected, *seen], proof=[f"What we checked: {checked}"])
+    return Result(RULE_ID, VERSION, NOTHING, n_loads, n_loads, answer, note="\n".join(note), audience="support")
 
 
-def _support_lines(support, feeds, judged, ctx) -> list[str]:
-    """The lines LOCKED 42(a) sends to support: a SuperCat-made file's lines outside the catalog, and inventory lines
-    for products the products file refused (they should have matched)."""
+def _card_cost(ft, f, j, ctx, fx) -> bool:
+    """LOCKED 45(a): a card only where what it costs the client can be said for this finding. A customer code eCat
+    doesn't have: its sales aren't in eCat. A related item that was on orders in eCat in the last year: reps can't
+    order it now. Anything else (a related item never ordered, or with no orders read; a story or supplement for an
+    item that isn't a product; a file SuperCat makes) goes to the support note."""
+    if _ours(ctx, ft):
+        return False
+    if j["state"] == "codes" or (not j["outside"] and j["codes"]):
+        return True
+    lt = f["latest"]
+    if set(lt["by_reason"]) <= {"related_item"}:
+        items = (j.get("new_items") or {}).get("related_item") or []
+        return bool(_ordered(fx, items))
+    return False
+
+
+def _support_lines(support, feeds, judged, ctx, fx) -> list[str]:
+    """What the support note says about each file that isn't a card, in plain words."""
     out = []
     for ft in support:
-        lt, mv = feeds[ft]["latest"], _mover(ctx, ft) or {}
+        lt, mv, j = feeds[ft]["latest"], _mover(ctx, ft) or {}, judged[ft]
         when = _when(lt["at"])
-        if judged[ft]["state"] == "should":
+        if j["state"] == "should":
             n, codes = lt["should_lines"], lt["should"]
-            shown = ", ".join(codes[:8]) + (f" and {len(codes) - 8} more" if len(codes) > 8 else "")
-            out.append(f"{ft}: {n} {'line' if n == 1 else 'lines'} in the load of {when} name products the latest "
-                       f"products load refused ({shown}), so they should have matched; they keep a finding "
-                       "(LOCKED 42a).")
+            out.append(f"{ft} file of {when}: {_n(n, 'line names a product', 'lines name products')} eCat couldn't "
+                       f"bring in from the latest products file ({_shown(codes)}), so no stock shows for "
+                       f"{'it' if n == 1 else 'them'}.")
+        elif j["state"] == "ours":
+            parents = (lt.get("items") or {}).get("related_item") or {}
+            on = [f"{i}, missing on {len(b)} {'item' if len(b) == 1 else 'items'}" if b else i
+                  for i, b in sorted(parents.items())]
+            out.append(f"{ft} file of {when} (SuperCat makes it): " + _reason_list(lt)
+                       + (f" ({'; '.join(on[:8])}{' and more' if len(on) > 8 else ''}; the list is in the proof)"
+                          if on else "") + ".")
+        elif j["state"] == "sales":
+            out.append(f"Sales file of {when}: eCat skipped {_turned_away(lt):,} lines; of the {lt['logged']} it "
+                       "names, " + _reason_list(lt) + ".")
         else:
-            n = lt["logged"]
-            out.append(f"{ft}: {n} {'line' if n == 1 else 'lines'} in the load of {when} "
-                       + _reason_list(lt, bare=True) + f"; SuperCat makes this file ({mv.get('mover', 'the client data map')}, "
-                       f"{mv.get('line', 'no line')}), so it goes to support, not to the client (LOCKED 42a).")
+            items = (j.get("new_items") or {}).get("related_item") or []
+            ordered = _ordered(fx, items)
+            parents = (lt.get("items") or {}).get("related_item") or {}
+            on = [f"{i}, missing on {len(parents[i])} {'item' if len(parents[i]) == 1 else 'items'}" if parents.get(i)
+                  else i for i in items]
+            out.append(f"{ft} file of {when}: " + _reason_list(lt)
+                       + (f" ({'; '.join(on[:8])}{' and more' if len(on) > 8 else ''}; the list is in the proof)"
+                          if items else "")
+                       + ("; none of them is on an order in eCat in the last year" if ordered == [] and items else
+                          "; the client's orders weren't read this run" if ordered is None and items else "") + ".")
     return out
 
 
-def _support(support, feeds, judged, ctx, checked, note, n, extra) -> Result:
-    """LOCKED 42(a)'s support finding, in five parts (LOCKED 40). Where the file that should have matched is the
-    client's own (the products file's mover isn't SuperCat), it is a client card instead."""
-    should = [ft for ft in support if judged[ft]["state"] == "should"]
-    ours_products = _ours(ctx, "Products")
-    client = bool(should) and not ours_products
-    happened = _support_lines(support, feeds, judged, ctx)
-    parts = []
-    if should:
-        k = sum(feeds[ft]["latest"]["should_lines"] for ft in should)
-        head = (f"{k} inventory {'line names a product' if k == 1 else 'lines name products'} the products file "
-                "turned away, so no stock shows for "
-                + ("it" if k == 1 else "them"))
+def _support(support, feeds, judged, ctx, checked, note, n, fx, extra) -> Result:
+    """A support output: lines for items that aren't the client's products where no cost to the client can be said
+    (LOCKED 45a, 47c), or a file SuperCat makes (LOCKED 42a). Three parts, written for support."""
+    happened = _support_lines(support, feeds, judged, ctx, fx)
+    states = {judged[ft]["state"] for ft in support}
+    if "should" in states:
+        head = "Products in an inventory file aren't in eCat: the products file didn't bring them in"
+        matters = ["Reps can't see those products or their stock on the iPad."]
+        fix = ["SuperCat makes the products file for this client, so the fix is ours: look at why the latest products "
+               "file left those products out, correct it and run it again. Nothing for the client to do."]
+    elif states <= {"ours"}:
+        head = f"The {support[0].lower()} file SuperCat makes for this client names items that aren't in eCat"
+        matters = ["Those lines bring nothing in; the rest of the file comes in. If the client asks why an item "
+                   "doesn't show, this is where to look."]
+        fix = ["SuperCat makes this file, so nothing for the client to do: look at the items it names and at how the "
+               "file is built."]
     else:
-        ft = support[0]
-        head = f"The {ft.lower()} file SuperCat makes for this client names items that aren't in eCat"
-    if client:
-        parts = [f"[Needs action] {head}.", *happened,
-                 "What it means for you: those products aren't in eCat, so reps see neither them nor their stock.",
-                 "Can your team correct those products in your products file? Reply \"Done\" once it's sent again, "
-                 "and we check the next load.", "Details:"]
-    else:
-        parts = [f"[Needs action] {head}.", *happened,
-                 "What it means for the client: "
-                 + ("those products aren't in eCat, so reps see neither them nor their stock."
-                    if should else "the lines load nothing; the rest of the file loads."),
-                 "Details:",
-                 "On SuperCat's side: SuperCat's own job or build makes these files (client data map: "
-                 + "; ".join(f"{ft}: {(_mover(ctx, ft) or {}).get('line', 'no line')}"
-                             for ft in sorted(set(support) | ({"Products"} if should else set())))
-                 + "). Support checks the products the products file turned away and the items the file names; "
-                   "nothing for the client to do."]
-    parts += [*extra, f"What we checked: {checked}."]
-    return Result(RULE_ID, VERSION, ALERT, n, n, "\n".join(parts), note="\n".join(note),
-                  audience="client" if client else "support")
+        head = "Lines in the client's files are for items that aren't their products in eCat"
+        matters = ["eCat skips those lines and the rest of each file comes in. No cost to the client can be said from "
+                   "what we read, so the client isn't asked. If they ask why some sales history or a related item is "
+                   "missing, these lines are the answer."]
+        fix = ["Nothing to do unless the client asks. If they say these lines are expected, record their yes in the "
+               "client's record (who, when, where), naming only the items or kinds of line listed here."]
+    answer = shape("alert", head, wrong=[], items=[*happened, *extra], matters=matters, steps=fix,
+                   proof=[f"What we checked: {checked}"])
+    return Result(RULE_ID, VERSION, ALERT, n, n, answer, note="\n".join(note), audience="support")
 
 
-def _question(ask, quiet, feeds, judged, loaded, ctx, checked, note, n, held=()) -> Result:
-    big = ask[0]
-    lt, ld = feeds[big]["latest"], loaded.get(big)
-    only_codes = all(judged[ft]["state"] == "codes" or not judged[ft]["outside"] for ft in ask)
-    if big in ("Sales Data", "Customer Favorites") and not only_codes:
-        share = _sales_share(lt, ld)
-        head = (f"About {share}% of your daily sales file is left out" if share is not None
-                else f"Your sales file turns away {_turned_away(lt):,} lines")
-        head += ". It looks expected. Confirm once and we stop asking"
-    elif only_codes:
-        head = f"Your {big.lower()} file names customer codes eCat doesn't have"
-    else:
-        head = (_cap(_file(big, _ours(ctx, big))) + " covers items that aren't in eCat. Confirm once and we "
-                "stop asking")
-    body = []
-    for ft in ask:
-        body += _describe(ft, feeds[ft], loaded.get(ft), _ours(ctx, ft))
-    mixed = any(feeds[ft]["latest"]["codes"] for ft in ask)
-    why = [f"Why it looks expected: {'most of the lines' if mixed else 'every line'} the log shows "
-           f"{'are' if mixed else 'is'} for items that aren't active products in eCat, and the rest of the file loads."
-           if not only_codes else ""]
-    # review round 1: one question per card (LOCKED 1). On the pattern's card the customer codes are the one thing to
-    # check, not a second question; once the pattern is confirmed, the codes get their own card (state "codes").
-    codes = [(_codes_line(feeds[ft]["latest"], judged[ft]["new_codes"] if judged[ft]["state"] == "codes"
-                          else judged[ft]["codes"], later=not only_codes))
-             for ft in ask if (judged[ft].get("new_codes") if judged[ft]["state"] == "codes" else judged[ft]["codes"])]
-    if only_codes:
-        # LOCKED 43(d): one reply from the fixed set
-        q = ("Are these customers closed accounts? If they are, reply \"This is expected\" and we stop asking about "
-             "these codes; a new code asks again.")
-    else:
-        # follow-ups item 6: the reply names every file it confirms; item 10: the 10% promise only where a count was
-        # read (LOCKED 41a), since a fall can't be seen without one
-        names = [_file(ft, _ours(ctx, ft)) for ft in ask]
-        about = ("" if len(ask) == 1 else
-                 f" about {'both' if len(ask) == 2 else 'all ' + str(len(ask))}: " + _and(names))
-        counted = [ft for ft in ask if loaded.get(ft)]
-        if counted and len(counted) == len(ask):
-            watch = "We speak up again only if what loads falls by 10% or more, or a new kind of line appears."
-        elif counted:
-            watch = (f"We speak up again only if what loads from {_and([_file(ft, _ours(ctx, ft)) for ft in counted])} "
-                     "falls by 10% or more, or a new kind of line appears.")
-        else:
-            watch = "We speak up again only if a new kind of line appears."
-        q = f"Is this expected? Reply \"This is expected\" and we stop asking{about}. {watch}"
-    answer = "\n".join([f"[Needs a yes] {head}.", *body, q, "Details:", *[w for w in why if w], *codes,
-                        *[f"Already confirmed as expected: {ft}." for ft in [*held, *quiet]],
-                        f"What we checked: {checked}."])
-    # review round 2: the reason for asking, by state. No mark: the confirm-once question. A mark (state "codes"): the
-    # pattern was confirmed; the latest load names customer codes the mark doesn't list (Kylor, Stop 1 answer 2).
-    unmarked = [ft for ft in ask if judged[ft]["state"] == "question"]
-    if unmarked:
-        note = note + [f"- Confirm-once question (plan/LOCKED.md item 39): no mark in the client context record for "
-                       f"{', '.join(unmarked)}. A yes from the client's admin, or from SuperCat on the admin's word, is "
-                       "recorded with who, when and source (LOCKED 34)."]
-        # follow-ups item 6: one yes covers exactly what the card named, one mark per file type
-        note = note + ["- One \"This is expected\" confirms exactly: "
-                       + "; ".join(f"{ft} ({', '.join(judged[ft]['outside'])})" for ft in unmarked)
-                       + ". Write one mark per file type with those kinds and nothing else; the customer codes are "
-                         "never part of it."
-                       + ("" if all(loaded.get(ft) for ft in unmarked) else
-                          " A file with no count read can't be marked until one is read (the loader refuses a mark "
-                          "without a count).")]
-    for ft in ask:
-        if judged[ft]["state"] != "codes":
-            continue
-        m = _mark_for(ctx, ft) or {}
-        listed = ((m.get("codes") or {}).get("bill_to_unknown") or [])
-        note = note + [f"- {ft}: the pattern is already confirmed ({m.get('line', 'mark')}; by {m.get('who')}, "
-                       f"{m.get('who_role')}, on {m.get('when')}); this card asks only about the customer codes in the "
-                       f"latest load that the mark doesn't list: {', '.join(judged[ft]['new_codes'])}"
-                       + (f" (the mark lists {', '.join(listed)})" if listed else " (the mark lists no codes)")
-                       + ". Don't ask the client to confirm the pattern again. Each code they call closed is added to "
-                       "the mark, one by one (LOCKED 41(b))."]
-    for ft in held:
-        m = _mark_for(ctx, ft) or {}
-        note = note + [f"- {ft}: the pattern is already confirmed ({m.get('line', 'mark')}; by {m.get('who')}, "
-                       f"{m.get('who_role')}, on {m.get('when')}), so this card doesn't ask about it. The latest load "
-                       f"names customer codes the mark doesn't list: {', '.join(judged[ft]['new_codes'])}. They are "
-                       "held for their own card, after this one is answered (one question per card). Don't ask the "
-                       "client to confirm the pattern again."]
+def _should_card(should, feeds, ctx, checked, note, n) -> Result:
+    """LOCKED 42(a): inventory lines for products the client's own products file named and eCat couldn't bring in.
+    They should have matched: the products are missing, so the client loses them on the iPad."""
+    k = sum(feeds[ft]["latest"]["should_lines"] for ft in should)
+    codes = sorted({c for ft in should for c in feeds[ft]["latest"]["should"]})
+    lt = feeds[should[0]]["latest"]
+    it = "it" if len(codes) == 1 else "them"
+    head = (f"{_n(len(codes), 'product', 'products')} in your inventory file "
+            f"{'isn' if len(codes) == 1 else 'aren'}'t in eCat, so reps can't see {it} or {'its' if len(codes) == 1 else 'their'} stock")
+    answer = shape(
+        "alert", head,
+        wrong=[f"Your inventory file of {_when(lt['at'])} has stock for {_n(len(codes), 'product', 'products')} "
+               f"({_shown(codes)}) that your latest products file named, but eCat couldn't bring "
+               f"{it} in from that file."],
+        matters=[f"Until {it} come{'s' if len(codes) == 1 else ''} in, your reps can't find {it} or see "
+                 f"{'its' if len(codes) == 1 else 'their'} stock on the iPad."],
+        steps=["Correct those products in your products file and send it again."],
+        question="Can your team do that? Reply \"Done\" once the file is sent again, and we'll look at the next one.",
+        proof=[f"Inventory lines for those products: {k}", f"What we checked: {checked}"])
     return Result(RULE_ID, VERSION, ALERT, n, n, answer, note="\n".join(note), audience="client")
 
 
-def _and(items: list[str]) -> str:
-    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
+def _question(ft, feeds, judged, loaded, ctx, checked, note, n, fx, held=(), quiet=()) -> Result:
+    """The client card for one file, where a cost can be said (LOCKED 45a): customer codes eCat doesn't have, or
+    related items that were on orders in eCat in the last year. One question, one reply (LOCKED 43)."""
+    j, lt = judged[ft], feeds[ft]["latest"]
+    when = _when(lt["at"])
+    unmarked = j["state"] == "question"
+    if j["state"] == "codes" or (not j["outside"] and j["codes"]):
+        codes = j["new_codes"] if j["state"] == "codes" else j["codes"]
+        k = sum(lt["codes"].get(c, 0) for c in codes)
+        it = "it" if len(codes) == 1 else "them"
+        head = (f"Your {ft.lower()} file names {_n(len(codes), 'customer code', 'customer codes')} that "
+                f"{'isn' if len(codes) == 1 else 'aren'}'t customers in eCat")
+        seen = ("" if not lt.get("unsorted") else
+                f" These are the codes in the first {lt['logged']} lines eCat lists; it doesn't list the codes in the "
+                f"other {lt['unsorted']:,} lines it skipped.")
+        answer = shape(
+            "alert", head,
+            wrong=[f"Your {ft.lower()} file of {when} has {_n(k, 'line', 'lines')} for {_shown(codes)}, and eCat "
+                   f"has no customer with {'that code' if len(codes) == 1 else 'those codes'}.{seen}"],
+            matters=[f"If {'it is a live customer' if len(codes) == 1 else 'any of them are live customers'}, "
+                     f"{'its' if len(codes) == 1 else 'their'} sales aren't in eCat, so your reps don't see that "
+                     "history."],
+            steps=[f"If {'it is a live customer' if len(codes) == 1 else 'they are live customers'}, add {it} to your "
+                   f"customers file; {'its' if len(codes) == 1 else 'their'} sales come in with the next sales file."],
+            question=(f"{'Is this a closed account' if len(codes) == 1 else 'Are these closed accounts'}? If "
+                      f"{'it is' if len(codes) == 1 else 'they are'}, reply \"This is expected\" and we won't ask about "
+                      f"{'this code' if len(codes) == 1 else 'these codes'} again; a new code asks again."),
+            proof=[f"What we checked: {checked}"])
+        note = note + [f"- One \"This is expected\" confirms exactly these customer codes for {ft}: {', '.join(codes)}. "
+                       "Each is added to the mark one by one (LOCKED 41(b))."]
+    else:
+        pairs = (lt.get("items") or {}).get("related_item") or {}
+        new = (j.get("new_items") or {}).get("related_item") or []
+        items = _ordered(fx, new)
+        bases = [pairs.get(i) for i in items if pairs.get(i)]
+        one = len(items) == 1
+        on1 = (pairs.get(items[0]) or []) if one else []
+        base1 = on1[0] if len(on1) == 1 else (f"{len(on1)} of your products" if on1 else "")
+        it = "it" if one else "them"
+        head = (f"{_and(items) if len(items) <= 3 else _n(len(items), 'item', 'items')} "
+                f"{'is' if one else 'are'}n't {'one of your products' if one else 'your products'} in eCat, so your "
+                f"reps can't order {it}")
+        wrong = ([f"Your products file of {when} lists {items[0]} as a related item of {base1}. "
+                  f"{items[0]} isn't in that file and isn't one of your products in eCat, so eCat left the link off: "
+                  + (f"{base1} doesn't show it" if len(on1) == 1 else "those products don't show it")
+                  + " as a related item on the iPad."] if one and bases else
+                 [f"Your products file of {when} lists these as related items, but none of them is in that file or "
+                  "is one of your products in eCat, so eCat left each link off:"])
+        listed = [] if one else [f"{i}, listed with {', '.join(pairs.get(i))}" if pairs.get(i) else i for i in items]
+        answer = shape(
+            "alert", head, wrong=wrong, items=listed,
+            matters=[f"{_and(items) if one else 'Each of them'} was ordered in eCat within the past year. If you "
+                     f"still sell {it}, your reps can't find {it} or order {it} on the iPad now."],
+            steps=[f"If you still sell {it}, add {it} to your products file and send the file as usual. "
+                   + (f"{'It shows' if one else 'They show'} on the iPad, linked to {base1}." if one and bases else
+                      "They show on the iPad, each linked to its product.")],
+            question=(f"Do you still sell {items[0] if one else 'them'}? If you've stopped, reply \"This is "
+                      f"expected\" and we won't ask about {'it' if one else 'these items'} again."),
+            proof=[f"What we checked: {checked}"])
+        note = note + [f"- On the orders read ({fx.get('ordered_read', 'px1_context')}): {', '.join(items)} "
+                       f"{'is' if one else 'are'} on submitted orders in eCat in the last 365 days, and "
+                       f"{'is' if one else 'are'}n't in the products list read (deleted is not true).",
+                       f"- One \"This is expected\" confirms exactly these items for {ft} (related_item): "
+                       f"{', '.join(items)}. Write one mark listing those item numbers and nothing else (LOCKED 47a); "
+                       "a new item asks again. A file with no count read can't be marked until one is read (the "
+                       "loader refuses a mark without a count)."]
+        other = [i for i in new if i not in items]
+        if other:
+            note = note + [f"- Also named, not on the card (no order in eCat in the last year, so no cost can be "
+                           f"said): {', '.join(other)}."]
+    for h in held:
+        note = note + [f"- Held for its own card, after this one is answered (one question per card): {h}."]
+    for q in quiet:
+        note = note + [f"- Already confirmed as expected: {q}."]
+    return Result(RULE_ID, VERSION, ALERT, n, n, answer, note="\n".join(note), audience="client")
 
 
 def _speak(speak, feeds, judged, loaded, ctx, checked, note, n, held=()) -> Result:
-    """A confirmed pattern changed: five parts (LOCKED 40)."""
+    """A confirmed kind of line changed: what came in fell 10% or more, or a new kind of line appeared."""
     ft = speak[0]
     j, lt, ld, mark = judged[ft], feeds[ft]["latest"], loaded.get(ft), _mark_for(ctx, ft)
     mv = _mover(ctx, ft)
@@ -579,36 +643,29 @@ def _speak(speak, feeds, judged, loaded, ctx, checked, note, n, held=()) -> Resu
     if j["drop"]:
         d = j["drop"]
         unit = UNITS.get((mark.get("loaded") or {}).get("metric"), "")
-        head = f"What loads from {_file(ft, ours)} fell by {d['fell']}% since {'it was confirmed' if ours else 'you confirmed it'}"
-        happened = (f"When {who} confirmed on {confirmed} that the lines this file turns away are expected, "
-                    f"{d['then']:,} {unit}. On {_when(ld['at'])}, {_loaded_words(ld)}.")
+        head = f"Less is coming in from {_file(ft, ours)} than when {who} confirmed it: down {d['fell']}%"
+        wrong = (f"When {who} confirmed on {confirmed} that the lines eCat skips in this file are expected, "
+                 f"{d['then']:,} {unit}. On {_when(ld['at'])}, {_loaded_words(ld)}.")
         means = MEANS.get(ft, "Less of this file's data is in eCat than when it was confirmed.")
     else:
-        rs = ", ".join(REASONS[r]["words"] for r in j["new_reasons"])
-        head = _cap(_file(ft, ours)) + " has a new kind of line turned away"
-        happened = (f"Since {who} confirmed this file on {confirmed}, its latest load (on {_when(lt['at'])}) has lines "
-                    f"that {rs}.")
-        means = "These rows didn't load, and they weren't part of what was confirmed."
-    parts = [f"[Needs action] {head}.", happened, f"What it means{'' if ours else ' for you'}: {means}"]
-    if not ours:
-        parts.append("Can your team check the file being sent? Reply \"Done\" once it's checked, and we look at the "
-                     "next load.")
-        parts.append("Details:")
-        if mv:
-            parts.append(f"At the source: this file comes from {mv['mover']}. The change is in the file as it is made.")
+        rs = "; ".join(_kind(r, 2) for r in j["new_reasons"])
+        head = _cap(_file(ft, ours)) + " has a new kind of line eCat skips"
+        wrong = (f"Since {who} confirmed this file on {confirmed}, its latest copy (on {_when(lt['at'])}) has lines "
+                 f"that {rs}.")
+        means = "Those lines didn't come into eCat, and they weren't part of what was confirmed."
+    if ours:
+        answer = shape("alert", head, wrong=[wrong], matters=[means],
+                       steps=["SuperCat's own job makes this file: look at the job for that day. "
+                              "Nothing for the client to do."], proof=[f"What we checked: {checked}"])
     else:
-        parts.append("Details:")
-        parts.append(f"On SuperCat's side: SuperCat's own job makes this file (client data map: {mv['mover']}, "
-                     f"{mv['line']}). Support checks the job for that day; nothing for the client to do.")
-    parts.append(f"What we checked: {checked}.")
-    # follow-ups item 11: one question per card, so a question held for another file type is named for support
+        answer = shape("alert", head, wrong=[wrong], matters=[means],
+                       steps=["Check the file being sent: something in it changed where it is made."],
+                       question="Can your team check it? Reply \"Done\" once it's checked, and we'll look at the "
+                                "next file.", proof=[f"What we checked: {checked}"])
     for h in [x for x in held if x != ft]:
-        held_state = judged[h]["state"]
-        note = note + [f"- Held: {h}'s " + ("confirm-once question (no mark yet)" if held_state == "question" else
-                                            f"customer codes the mark doesn't list ({', '.join(judged[h]['new_codes'])})")
-                       + " isn't on this card (one question per card); ask it once this finding is answered."]
-    for h in [x for x in speak[1:]]:
+        note = note + [f"- Held for its own card, once this one is answered (one question per card): {h}."]
+    for h in speak[1:]:
         note = note + [f"- Held: {h} changed too ({'what loaded fell' if judged[h]['drop'] else 'a new kind of line'}); "
                        "it gets its own card once this one is answered."]
-    return Result(RULE_ID, VERSION, ALERT, n, n, "\n".join(parts), note="\n".join(note),
+    return Result(RULE_ID, VERSION, ALERT, n, n, answer, note="\n".join(note),
                   audience="support" if ours else "client")

@@ -154,6 +154,13 @@ FILES_LIMIT = 40000  # the picture-files read's LIMIT (LIVE_SQL above)
 
 
 def evaluate(fx: dict) -> Result:
+    res = _evaluate(fx)
+    if not res.conditions:
+        res.conditions = {"judged"}  # the catalog was read whole, so every product was judged
+    return res
+
+
+def _evaluate(fx: dict) -> Result:
     read = fx.get("files_read") or {}
     if read.get("limit") and int(read.get("rows") or 0) >= int(read["limit"]):
         # hardening rule 1, the check itself: a picture-files read at its LIMIT is missing products after the cut, so
@@ -161,8 +168,10 @@ def evaluate(fx: dict) -> Result:
         facts = {"read": {"rows": f"{int(read['rows']):,}", "limit": f"{int(read['limit']):,}"}}
         F = lambda name: fill(template(CONTRACT, name), facts)[0]  # noqa: E731
         answer = card2("not_checked", F("headline_capped"), happened=[F("happened_capped")], checked=F("checked_capped"))
-        return Result(RULE_ID, VERSION, NOT_CHECKED, 0, int(read["rows"]), answer,
-                      [f"picture-files read at its LIMIT: {read['rows']} of {read['limit']} rows"], audience="support")
+        res = Result(RULE_ID, VERSION, NOT_CHECKED, 0, int(read["rows"]), answer,
+                     [f"picture-files read at its LIMIT: {read['rows']} of {read['limit']} rows"], audience="support")
+        res.conditions = {"capped"}  # verifier 2026-11-12: say the check couldn't finish; nothing was counted
+        return res
     org = fx["org"]
     active = int(fx["active"])
     shown = int(fx["shown"])
@@ -190,7 +199,9 @@ def evaluate(fx: dict) -> Result:
         all_new = new == blank
         facts["hid"] = {"count": f"{blank:,}", "new": "new " if all_new else "", "noun": plural(blank, "product", "products"),
                         "isnt": plural(blank, "isn't", "aren't"), "these": plural(blank, "it has", "these have"),
-                        "they_show": plural(blank, "it shows", "they show"), "sold": sum(1 for r in standing + no_name + near + refused if r["sold"])}
+                        "they_show": plural(blank, "it shows", "they show"), "sold": sum(1 for r in standing + no_name + near + refused if r["sold"]),
+                        "these_products": plural(blank, "this product", "these products"),
+                        "it_each": plural(blank, "it", "each")}
         found = [r["item"] for r in (standing + no_name + near + refused)[:SHOW_ROWS]]
         if blank > SHOW_ROWS:
             facts["more"] = {"n": f"{blank - SHOW_ROWS:,}"}
@@ -198,6 +209,7 @@ def evaluate(fx: dict) -> Result:
         tail.append(F("else_hidden"))
         answer = card3("alert", F("v3_head_hidden"), F("v3_line_hidden"), F("v3_q_hidden"),
                        found_title=T("v3_found_title_hidden"), found=found, self_serve=list(T("steps_hidden")),
+                       means=[F("means_hidden")],
                        we_do=[T("v3_we_do_hidden")], tail=tail, checked=checked)
     elif (fixable or hidden_char) and _so_what(near):
         n, nf = len(near), len(fixable)
@@ -231,11 +243,12 @@ def evaluate(fx: dict) -> Result:
         steps = list(T("steps_near")) + ([T("step_png")] if any(r["kind"] == "extension" for r in near) else [])
         if fixable:
             answer = card3("alert", F("v3_head_near"), F("v3_line_near"), F("v3_q_near"),
-                           found_title=T("v3_found_title_near"), found=found, self_serve=steps,
+                           found_title=T("v3_found_title_near"), found=found, self_serve=steps, means=[F("means_near")],
                            we_do=[F("v3_we_do_near")], tail=tail, checked=checked)
         else:  # only hidden characters: nothing SuperCat can rename; the fix is in the client's product data
             answer = card3("alert", F("v3_head_near"), F("v3_line_near"), F("v3_q_hidden_char"),
                            found_title=T("v3_found_title_near"), found=found, self_serve=[F("step_hidden_char")],
+                           means=[F("means_near")],
                            tail=tail, checked=checked)
     elif refused and _so_what(refused):
         facts["ref"] = _refused_facts(refused)
@@ -245,6 +258,7 @@ def evaluate(fx: dict) -> Result:
             found.append(F("v3_row_refused"))
         answer = card3("alert", F("v3_head_refused"), F("v3_line_refused"), F("v3_q_refused"),
                        found_title=T("v3_found_title_refused"), found=found, self_serve=list(T("steps_refused")),
+                       means=[F("means_refused")],
                        we_do=[T("v3_we_do_refused")], tail=[F("else_standing_short")] if standing else None,
                        checked=checked)
     elif near or refused:  # an import failure on products nobody sold or marked new: support only (no "so what")
@@ -302,4 +316,6 @@ def _refused_facts(refused: list[dict]) -> dict:
     n = len(refused)
     return {"count": n, "noun": plural(n, "product", "products"), "cant": plural(n, "can't", "can't"),
             "their": plural(n, "its", "their"), "sold": sum(1 for r in refused if r["sold"]),
-            "number": plural(n, "item number has", "item numbers have")}
+            "number": plural(n, "item number has", "item numbers have"),
+            "these": plural(n, "this product", "these products"), "s": plural(n, "s", ""),
+            "them": plural(n, "it", "them")}

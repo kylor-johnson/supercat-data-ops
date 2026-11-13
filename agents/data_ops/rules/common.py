@@ -108,112 +108,100 @@ def template(contract: str, name: str):
     return _TEMPLATES[contract][name]
 
 
-def card(kind: str, headline: str, body: list[str], steps: list[str] | None = None, rows: list[str] | None = None,
-         rows_title: str = "", tail: list[str] | None = None, checked: str = "") -> str:
-    """An admin card (Kylor, 2026-11-03): status and headline; what happened; how to fix it as numbered steps;
-    the rows; everything else; one 'What we checked' line with the N of M. Plain text, one part per line."""
-    parts = [headline, *body, *(steps or []), *(rows or []), *(tail or []), checked]
+# LOCKED 45 (2026-11-11) and COMMUNICATION.md: every client card and every support output has three parts, in this
+# order: what is wrong (the thing by name), why it matters (what it costs, said for this finding), how to fix it (their
+# steps, or the one reply that has us do it). The card's question and reply come last. Sources, counts, "What we
+# checked" and every other line go under "Proof:", which finish() moves into the support note, folded. The old layouts
+# (card, card2, card3, card5) keep their signatures and all write this one shape.
+WRONG, WHAT, MATTERS, FIX, PROOF = "What's wrong:", "What happened:", "Why it matters:", "How to fix it:", "Proof:"
+COULDNT = "We couldn't check:"
+
+
+def shape(kind: str, headline: str, *, wrong: list[str] | None = None, items: list[str] | None = None,
+          matters: list[str] | None = None, steps: list[str] | None = None, we_do: list[str] | None = None,
+          asks: list[str] | None = None, question: str = "", proof: list[str] | None = None,
+          ours: list[str] | None = None) -> str:
+    """The three-part output (LOCKED 45). A part with nothing true to say is left out, never filled. A finding says
+    "What's wrong:", anything else "What happened:". Refuses any unfilled fact."""
+    parts = [headline, *(wrong or []), *(items or []), *(matters or []), *(steps or []), *(we_do or []),
+             *(asks or []), question, *(proof or [])]
     left = [m.group(0) for p in parts for m in _PLACEHOLDER.finditer(p)]
     if left:
         raise MissingFact(f"unfilled in card: {left}")
-    lines = [f"[{_TEMPLATES['status'][kind]}] {headline}."]
-    lines += [b for b in body if b]
-    if steps:
-        lines.append("How to fix it:")
-        lines += [f"{i}. {s}" for i, s in enumerate(steps, 1)]
-    if rows:
-        lines.append(rows_title)
-        lines += [f"- {r}" for r in rows]
-    lines += [t for t in (tail or []) if t]
-    lines.append(f"What we checked: {checked}")
+    lines = [f"[{_TEMPLATES['status'][kind]}] {headline.rstrip('.')}."]
+    wrong = [w for w in (wrong or []) if w]
+    if wrong or items:
+        lines.append(f"{WRONG if kind in ('alert', 'question') else WHAT} {' '.join(wrong)}".rstrip())
+        lines += [f"- {x}" for x in (items or []) if x]
+    matters = [m for m in (matters or []) if m]
+    if matters:
+        lines.append(f"{MATTERS} {' '.join(matters)}")
+    steps = [x for x in (steps or []) if x]
+    we_do = [x for x in (we_do or []) if x]
+    if steps or we_do:
+        lines.append(FIX if len(steps) != 1 or we_do else f"{FIX} {steps[0]}")
+        if len(steps) > 1 or we_do:
+            lines += [f"{i}. {x}" for i, x in enumerate(steps, 1)]
+        if we_do:
+            lines.append(_TEMPLATES["sections"]["we_do_v3"] + " " + " ".join(we_do))
+    ours = [x for x in (ours or []) if x]
+    if ours:  # SuperCat's own part (LOCKED 40): what we do, never a step for the client
+        lines.append("On our side: " + " ".join(ours))
+    lines += [f"{i}. {a}" if len(asks) > 1 else a for i, a in enumerate(asks or [], 1) if a]
+    if question:
+        lines.append(question)
+    proof = [x for x in (proof or []) if x]
+    if proof:
+        lines.append(PROOF)
+        lines += [x if x.startswith("- ") else f"- {x}" for x in proof]
     return "\n".join(lines)
+
+
+def _checked_line(checked: str) -> list[str]:
+    return [f"What we checked: {checked}"] if checked else []
+
+
+def card(kind: str, headline: str, body: list[str], steps: list[str] | None = None, rows: list[str] | None = None,
+         rows_title: str = "", tail: list[str] | None = None, checked: str = "") -> str:
+    """The v1 card's arguments, written in the three-part shape (LOCKED 45)."""
+    return shape(kind, headline, wrong=body, items=rows, steps=steps,
+                 proof=[*(tail or []), *_checked_line(checked)])
 
 
 def card2(kind: str, headline: str, *, happened: list[str], found: list[str] | None = None,
           ask: list[str] | None = None, self_serve: list[str] | None = None, we_do: list[str] | None = None,
-          tail: list[str] | None = None, checked: str) -> str:
-    """Admin card v2 (plan/history/CARD_V2.md, Kylor 2026-11-03: concrete, SuperCat owns its failures, who has to do what, one
-    clear question when the client must decide). Sections, each only when it has content: what happened; What we
-    found (orders or reps, by name); What we need from you (one yes/no question each); What you can do now (steps);
-    What we'll do once you say yes; everything else; What we checked: N of M. Refuses any unfilled fact."""
-    parts = [headline, *happened, *(found or []), *(ask or []), *(self_serve or []), *(we_do or []), *(tail or []), checked]
-    left = [m.group(0) for p in parts for m in _PLACEHOLDER.finditer(p)]
-    if left:
-        raise MissingFact(f"unfilled in card: {left}")
+          tail: list[str] | None = None, checked: str, means: list[str] | None = None,
+          proof: list[str] | None = None) -> str:
+    """The v2 card's arguments (plan/history/CARD_V2.md), written in the three-part shape (LOCKED 45): what happened and
+    what we found are what's wrong; means is why it matters; the steps, what we do on a yes and the yes/no asks are how
+    to fix it; everything else and What we checked go under Proof."""
     if we_do and not ask:
         raise ValueError("a promise on 'yes' needs a question to say yes to")
-    sec = _TEMPLATES["sections"]
-    lines = [f"[{_TEMPLATES['status'][kind]}] {headline}."]
-    lines += [h for h in happened if h]
-    for title, body, numbered in ((sec["found"], found, False), (sec["ask"], ask, True),
-                                  (sec["self_serve"], self_serve, True), (sec["we_do"], we_do, False)):
-        if body:
-            lines.append(title)
-            lines += [f"{i}. {b}" if numbered else f"- {b}" for i, b in enumerate(body, 1)]
-    lines += [x for x in (tail or []) if x]
-    lines.append(f"What we checked: {checked}")
-    return "\n".join(lines)
+    return shape(kind, headline, wrong=happened, items=found, matters=means, steps=self_serve, we_do=we_do, asks=ask,
+                 proof=[*(proof or []), *(tail or []), *_checked_line(checked)])
 
 
 def card3(kind: str, headline: str, line: str, question: str, *, found_title: str = "", found: list[str] | None = None,
           self_serve: list[str] | None = None, we_do: list[str] | None = None, tail: list[str] | None = None,
-          checked: str) -> str:
-    """Client card, wireframe layout (Kylor 2026-11-03): a headline, one plain line, one question answered "Do it for
-    me" or "I'll do it myself", and everything else under Details (the list, the steps, what we do on "Do it for me",
-    everything else, What we checked). Support-only cards keep card2()."""
-    parts = [headline, line, question, *(found or []), *(self_serve or []), *(we_do or []), *(tail or []), checked]
-    left = [m.group(0) for p in parts for m in _PLACEHOLDER.finditer(p)]
-    if left:
-        raise MissingFact(f"unfilled in card: {left}")
-    sec = _TEMPLATES["sections"]
-    lines = [f"[{_TEMPLATES['status'][kind]}] {headline}.", line, question, sec["details"]]
-    if found:
-        lines.append(found_title)
-        lines += [f"- {x}" for x in found]
-    if self_serve:
-        lines.append(sec["self_serve_v3"])
-        lines += [f"{i}. {x}" for i, x in enumerate(self_serve, 1)]
-    if we_do:
-        lines.append(sec["we_do_v3"])
-        lines += [f"- {x}" for x in we_do]
-    lines += [x for x in (tail or []) if x]
-    lines.append(f"What we checked: {checked}")
-    return "\n".join(lines)
+          checked: str, means: list[str] | None = None, proof: list[str] | None = None) -> str:
+    """The wireframe card's arguments (Kylor 2026-11-03), written in the three-part shape (LOCKED 45)."""
+    return shape(kind, headline, wrong=[line], items=found, matters=means, steps=self_serve, we_do=we_do,
+                 question=question, proof=[*(proof or []), *(tail or []), *_checked_line(checked)])
 
 
 def card5(kind: str, headline: str, line: str, question: str = "", *, happened: list[str] | None = None,
           means: list[str] | None = None, self_serve: list[str] | None = None, we_do: list[str] | None = None,
           source: list[str] | None = None, ours: bool = False, source_ours: bool | None = None,
-          tail: list[str] | None = None, checked: str) -> str:
-    """A finding in five parts (plan/LOCKED.md item 40; main track step 5): a headline, one plain line, one question
-    (a client card; none on a support-only finding about SuperCat's own job), then under Details: what happened (the
-    list), what it means for you, how to fix it yourself, or approve and we fix it (wording only: the agent writes
-    nothing, LOCKED 15), and what to change at the source, or what SuperCat changes on its side. A part with nothing
-    true to say is left out, never filled. Everything else, then What we checked: N of M."""
-    parts = [headline, line, question, *(happened or []), *(means or []), *(self_serve or []), *(we_do or []),
-             *(source or []), *(tail or []), checked]
-    left = [m.group(0) for p in parts for m in _PLACEHOLDER.finditer(p)]
-    if left:
-        raise MissingFact(f"unfilled in card: {left}")
+          tail: list[str] | None = None, checked: str, proof: list[str] | None = None) -> str:
+    """LOCKED 40's five parts, written in LOCKED 45's three: what happened is what's wrong; what it means is why it
+    matters; fix it yourself, approve and we fix it, and at the source (or on SuperCat's side) are how to fix it, the
+    source as the last step (45(a)). An offer to fix it needs the question to say yes to."""
     if we_do and not question:
         raise ValueError("an offer to fix it needs a question to say yes to")
-    sec = _TEMPLATES["sections"]
-    lines = [f"[{_TEMPLATES['status'][kind]}] {headline}.", line]
-    if question:
-        lines.append(question)
-    lines.append(sec["details"])
-    for title, body, numbered in ((sec["happened_v5"], happened, False),
-                                  (sec["means_ours_v5"] if ours else sec["means_v5"], means, False),
-                                  (sec["self_serve_v5"], self_serve, True), (sec["we_do_v5"], we_do, False),
-                                  (sec["ours_v5"] if (ours if source_ours is None else source_ours) else sec["source_v5"],
-                                   source, False)):
-        body = [x for x in (body or []) if x]
-        if body:
-            lines.append(title)
-            lines += [f"{i}. {x}" if numbered else f"- {x}" for i, x in enumerate(body, 1)]
-    lines += [x for x in (tail or []) if x]
-    lines.append(f"What we checked: {checked}")
-    return "\n".join(x for x in lines if x)
+    side_ours = ours if source_ours is None else source_ours
+    return shape(kind, headline, wrong=[line] if line else [], items=happened, matters=means,
+                 steps=[*(self_serve or []), *([] if side_ours else (source or []))], we_do=we_do, question=question,
+                 ours=source if side_ours else None, proof=[*(proof or []), *(tail or []), *_checked_line(checked)])
 
 
 _INFERRED_CUE = re.compile(r"(?i)\b(possibly|may be|might|looks like|fits)\b")
@@ -417,7 +405,8 @@ RECORD_TITLES = {  # the run record's name for each check, by rule key (run_rule
 }
 STATUS_LINE = {ALERT: "finding", NOTHING: "clean", NOT_CHECKED: "NOT CHECKED"}
 _TAG = re.compile(r"^\[(?:All good|Nothing found)\] ")
-_DROP_LINES = ("Nothing to do here.", "Details:")
+_DROP_LINES = ("Nothing to do here.", "Details:", "Proof:")
+_PART_LABEL = re.compile(r"^(What's wrong|What happened|Why it matters|How to fix it):\s*")
 # A clean run keeps a support note only when there is something to explain (plan/LOCKED.md item 16, narrowing item
 # 1's list): a ticket about what this run checked, an earlier problem now recovered, a removal or period marked
 # intended, or a part of the check that couldn't run. What it didn't check is never a reason by itself: those lines go
@@ -428,7 +417,7 @@ _DROP_LINES = ("Nothing to do here.", "Details:")
 #   ticket:         "in your ticket"
 #   couldn't run:   "turned away whole" (an update the check couldn't read), "last ran on", "no regular rhythm"
 _EXPLAINS = re.compile(r"Earlier,|took turns until|marked as intended|already reviewed|left out of this check|"
-                       r"are left out|turned away whole|in your ticket|last ran on|no regular rhythm")
+                       r"are left out|turned away whole|in (?:your|the client's) ticket|last ran on|no regular rhythm|skipped whole")
 # In the note: the ticket the case serves (its "Serves:" line names it, so it is about this check), or an earlier
 # problem now recovered. A ticket mentioned anywhere else in the note is not enough (item 16).
 _NOTE_EXPLAINS = re.compile(r"(?im)^- Serves:.*(?:HelpScout #|#\d{4,}|SERV-\d+)|^- Earlier,|\bon a later (?:try|one)\b")
@@ -468,9 +457,13 @@ def record_line(key: str, outcome: str, answer: str, evaluated: int = 0, in_scop
         lines = [re.sub(r"^\[[A-Za-z ]+\] ", "", " ".join(head.split()))]
     for ln in lines:
         ln = _TAG.sub("", ln.strip())
+        if ln.startswith("- What we checked"):
+            continue
         if not ln or ln in _DROP_LINES or ln.startswith("What we checked"):
             continue
-        ln = ln.replace(" Nothing to do here.", "")
+        ln = _PART_LABEL.sub("", ln.replace(" Nothing to do here.", ""))
+        if not ln:
+            continue
         body.append(ln[2:] if ln.startswith("- ") else ln)
     text = " ".join(x if x.endswith((".", ":", "?", ")")) else x + ";" for x in body).rstrip(";")
     line = f"{record_title(key)}: {status}. {text} What we checked: {_checked(answer, evaluated, in_scope)}."
@@ -492,7 +485,10 @@ def strip_clean(answer: str) -> str:
         ln = _TAG.sub("", ln)
         if ln.strip() == "Nothing to do here.":
             continue
-        lines.append(ln.replace(" Nothing to do here.", ""))
+        ln = ln.replace(" Nothing to do here.", "")
+        if _PART_LABEL.sub("", ln.strip()) == "" and ln.strip():
+            continue  # a part label left with nothing after it
+        lines.append(ln)
     return "\n".join(lines)
 
 
@@ -601,10 +597,19 @@ REPLIES = {
                     "LOCKED 15)",
     "I'll do it myself": "check the data on the next run",
 }
-_REPLY_HEADING = re.compile(r'^(Or approve and we fix it \(reply [^)]*\):|If you reply "[^"]*":)\s*$')
+_REPLY_HEADING = re.compile(r'^(Or approve and we fix it \(reply [^)]*\):|If you reply "[^"]*":)')
 _REPLY = re.compile(r'\b[Rr]eply "')
 _SENTENCE = re.compile(r'(?<=[.?!])\s+(?=[A-Z0-9"])')
 NEXT_STEP = "On each reply (LOCKED 43): "
+# The same next steps in plain words, for the top of the support note (LOCKED 45b).
+REPLIES_PLAIN = {
+    "Done": "look at the next file or the order's state to see the problem is gone; the reply alone isn't proof",
+    "This is expected": "record their yes in the client's record (who said it, when, and where), naming only what the "
+                        "card names",
+    "These are tests": "record their yes in the client's record (who, when, where), naming only those customers",
+    "Do it for me": "make the change by hand, and only on this yes; the agent changes nothing itself",
+    "I'll do it myself": "look at the next file or the order's state to see the problem is gone",
+}
 
 
 def reply_sentences(answer: str) -> list[str]:
@@ -649,9 +654,130 @@ def finish(result: "Result", key: str) -> "Result":
         step = next_step_line(out["answer"])
         if step and step not in (out["note"] or ""):
             out["note"] = ((out["note"] or "For SuperCat support (not shown to the client):") + "\n- " + step)
+    plain_outputs(out, plain_lines_for(key, result.conditions) if lines else [])
     result.audience, result.answer, result.note, result.record_line = (out["audience"], out["answer"], out["note"],
                                                                        out["record_line"])
     return result
+
+
+def plain_lines_for(key: str | None, conditions=()) -> list[str]:
+    import checks
+
+    return checks.plain_lines(checks.check_of(key), set(conditions) | ({key} if key else set()))
+
+
+def split_proof(text: str) -> tuple[str, list[str]]:
+    """An output's visible part, and the lines under its "Proof:" heading (LOCKED 45: folded, for support)."""
+    head, sep, tail = (text or "").partition("\n" + PROOF + "\n")
+    if not sep and (text or "").startswith(PROOF + "\n"):
+        head, tail = "", text[len(PROOF) + 1:]
+    return head, [x for x in tail.split("\n") if x.strip()] if sep or tail else []
+
+
+def visible(note: str) -> str:
+    """The part of a support note support reads first: everything above its "Proof:" heading."""
+    return split_proof(note)[0]
+
+
+def _first_sentence(text: str) -> str:
+    return _TAG_ANY.sub("", text.split("\n")[0]).strip()
+
+
+_TAG_ANY = re.compile(r"^\[[A-Za-z' ]+\] ")
+
+
+_VOICE = [(re.compile(r"\bYour reps\b"), "The client's reps"), (re.compile(r"\byour reps\b"), "the client's reps"),
+          (re.compile(r"\bYour\b"), "The client's"), (re.compile(r"\byour\b"), "the client's"),
+          (re.compile(r"\byou've\b"), "they've"), (re.compile(r"\byou're\b"), "they're"),
+          (re.compile(r"\b(with|to|for|tell|tells|ask|give|send|show|let|from|at|and) you\b"), r"\1 the client"),
+          (re.compile(r"\bYou\b"), "They"), (re.compile(r"\byou\b"), "they")]
+
+
+def support_voice(text: str) -> str:
+    """A card's sentence as support reads it: the client named, not addressed ("your file" -> "the client's file")."""
+    for rx, to in _VOICE:
+        text = rx.sub(to, text)
+    return text
+
+
+_EVAL = re.compile(r"\s*\((evaluated \d[\d,]* of [^()]*(?:\([^()]*\)[^()]*)*)\)|:? ?evaluated (\d[\d,]* of \d[\d,]*[^.;]*)")
+
+
+def sentence_shape(kind: str, text: str, matters: str = "", fix: str = "", head: str = "") -> str:
+    """A check that writes one sentence (A2, A3, the older A1 path) in the three-part shape (LOCKED 45b): its count
+    ("evaluated N of M", "What we checked") goes under Proof, its status words ("Nothing to report:", "NOT CHECKED:")
+    go, and the sentence is the headline."""
+    proof = []
+    m = re.search(r"\s*What we checked: (.+)$", text)
+    if m:
+        proof.append(f"What we checked: {m.group(1).rstrip('.')}")
+        text = text[:m.start()]
+    for mm in list(_EVAL.finditer(text)):
+        proof.append("What we checked: " + (mm.group(1) or mm.group(2)).strip())
+    text = _EVAL.sub("", text)
+    text = support_voice(re.sub(r"^(Nothing to report(?: yet)?|NOT CHECKED): ", "", text.strip()))
+    if not text.startswith(("eCat", "iPad")):
+        text = text[:1].upper() + text[1:]
+    if head:  # a short headline; the sentence is what's wrong
+        return shape(kind, head, wrong=[text], matters=[matters] if matters else [], steps=[fix] if fix else [],
+                     proof=proof)
+    first, _, rest = text.partition(". ")
+    return shape(kind, first.rstrip("."), wrong=[rest] if rest else [], matters=[matters] if matters else [],
+                 steps=[fix] if fix else [], proof=proof)
+
+
+def to_support(answer: str, why: str) -> str:
+    """LOCKED 45(a): a card that can't say what it costs the client becomes support only. The same three parts in
+    support's voice: the client named, not addressed; no question or reply; why it matters says why no one asks."""
+    out = []
+    for ln in answer.split("\n"):
+        if _REPLY.search(ln) and not ln.startswith(PROOF):
+            continue  # the card's question and reply, and the "If you reply" line
+        out.append(ln if ln.startswith(("- What we checked", PROOF)) else support_voice(ln))
+    text = "\n".join(out)
+    if re.search(r"(?m)^Why it matters: ", text):
+        text = re.sub(r"(?m)^(Why it matters: .*)$", lambda m: m.group(1) + " " + why, text, count=1)
+    else:
+        text = text.replace(f"\n{FIX}", f"\n{MATTERS} {why}\n{FIX}", 1)
+    return text
+
+
+def plain_outputs(out: dict, plain: list[str]) -> dict:
+    """LOCKED 45 on a charter_output dict, in place. The card or support output keeps its three parts; its Proof goes
+    to the support note. The note is rebuilt: its heading; for a client card, the same three parts written for support
+    (what's wrong, why it matters, what support does on each reply); one plain line on what we couldn't check; then
+    "Proof:" and every other line (sources, counts, the not-checked lines as declared, the reply steps as locked)."""
+    if out["audience"] == "run_record":
+        return out
+    answer, proof = split_proof(out["answer"])
+    couldnt = [x[len(COULDNT):].strip().rstrip(".") for x in answer.split("\n") if x.startswith(COULDNT)]
+    if couldnt:  # a hand answer's own "We couldn't check" line belongs at the top of the support note
+        answer = "\n".join(x for x in answer.split("\n") if not x.startswith(COULDNT))
+        plain = [*couldnt, *[x for x in plain if x not in couldnt]]
+    if out["audience"] == "support":  # LOCKED 45(b): written for support, the client named, not addressed
+        answer = "\n".join(x if x.startswith("- What we checked") else support_voice(x) for x in answer.split("\n"))
+    out["answer"] = answer
+    old = [x for x in (out.get("note") or "").split("\n")[1:] if x.strip()]
+    old_vis, old_proof = split_proof("\n".join(old))
+    old_lines = [x for x in old_vis.split("\n") if x.strip()] + old_proof
+    top = []
+    if out["audience"] == "client":
+        top.append(f"{WRONG} {support_voice(_first_sentence(answer))}")
+        m = re.search(r"(?m)^Why it matters: (.+)$", answer)
+        if m:
+            top.append(f"{MATTERS} {support_voice(m.group(1))}")
+        vals = [v for v in reply_values(answer) if v in REPLIES_PLAIN]
+        if vals:
+            top.append(f"{FIX} " + " ".join(f'If the client replies "{v}": {REPLIES_PLAIN[v]}.' for v in vals))
+    if plain:
+        top.append(f"{COULDNT} " + "; ".join(plain) + ".")
+    rest = [x if x.startswith("- ") else f"- {x}" for x in proof + old_lines]
+    rest = [x for i, x in enumerate(rest) if x not in rest[:i]]
+    if not top and not rest:
+        out["note"] = ""
+        return out
+    out["note"] = "\n".join([NOTE_HEAD, *top, *([PROOF, *rest] if rest else [])])
+    return out
 
 
 def _type_not_checked(result: "Result", lines: list[str]) -> None:

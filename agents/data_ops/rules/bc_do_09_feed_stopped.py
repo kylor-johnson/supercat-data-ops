@@ -24,10 +24,10 @@ from statistics import median
 
 import load_ledger
 from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card5, check_banned, day, day_range, fill, internal_note,
-                    parse_ts, plural, template)
+                    parse_ts, plural, shape, template)
 
 RULE_ID = "FS1"
-VERSION = "0.4"
+VERSION = "0.5"
 CONTRACT = "BC-DO-09"
 QUESTION = "Are the files that load every day still arriving?"
 RHYTHM_DAYS, RHYTHM_MIN = 28, 24
@@ -157,7 +157,54 @@ def scheduled_misses(firsts: list[str], watch_from: str, usual: str | None, as_o
             "usual": f"{int(minutes) // 60:02d}:{int(minutes) % 60:02d}"}
 
 
-def with_context(ctx: dict, feeds: dict, as_of: datetime) -> Result | None:
+def all_ok_runs(led) -> dict[str, list[datetime]]:
+    """Every load with no fatal line, per feed (the gaps a missed day left: the last update before, the first after)."""
+    out: dict[str, list[datetime]] = {}
+    for r in led.rows:
+        if not r.get("fatal"):
+            out.setdefault(r["feed"], []).append(parse_ts(str(r["loaded_at"]).replace(" ", "T")[:19]))
+    return {k: sorted(v) for k, v in out.items()}
+
+
+def _at(t: datetime) -> str:
+    return f"{day(t, year=False)} at {t:%H:%M} UTC"
+
+
+NAME_WORDS = {"Customers": "customers", "Inventory": "inventory", "Portal Invoices": "Sales Portal invoices",
+              "Portal Orders": "Sales Portal orders"}
+
+
+def _cap(s: str) -> str:
+    return s[:1].upper() + s[1:]
+
+
+GAP_WORDS = {  # PLAIN_OUTPUT (Stop 1 review item 1): what each missed day cost, per file, in support's words
+    "Customers": "A customer added or changed after {prev} wasn't on reps' iPads until {next}.",
+    "Inventory": "The iPad showed the stock from {prev} until {next}.",
+    "Portal Invoices": "The Sales Portal's invoices stayed as of {prev} until {next}.",
+    "Portal Orders": "The Sales Portal's order history stayed as of {prev} until {next}.",
+}
+GAP_OPEN = {"Customers": "No customer added or changed after {prev} has reached reps' iPads yet.",
+            "Inventory": "The iPad still shows the stock from {prev}.",
+            "Portal Invoices": "The Sales Portal's invoices are still as of {prev}.",
+            "Portal Orders": "The Sales Portal's order history is still as of {prev}."}
+
+
+def gaps(runs: list[datetime], missed: list, as_of: datetime) -> list[dict]:
+    """Each stretch of missed days as one gap: the last update before it and the first after it (None if none yet)."""
+    out = []
+    for d0 in missed:
+        start = datetime(d0.year, d0.month, d0.day)
+        prev = max((r for r in runs if r < start), default=None)
+        nxt = min((r for r in runs if r >= start and r <= as_of), default=None)
+        if out and out[-1]["prev"] == prev and out[-1]["next"] == nxt:
+            out[-1]["days"].append(d0)
+        else:
+            out.append({"prev": prev, "next": nxt, "days": [d0]})
+    return out
+
+
+def with_context(ctx: dict, feeds: dict, as_of: datetime, runs: dict | None = None) -> Result | None:
     """FS1 with the client context record: a feed the record confirms (Verified) as nightly or daily, with the day its
     schedule started, is judged on every scheduled day, so a missed night is named even when the feed loaded again
     since (L1's customers, November 2, 3 and 5). A feed the record says loads by hand, irregularly or not at all is
@@ -197,7 +244,8 @@ def with_context(ctx: dict, feeds: dict, as_of: datetime) -> Result | None:
         res = Result(RULE_ID, VERSION, NOTHING, len(sched), facts["ctx"]["total"], answer, base, audience="support")
         res.conditions = {"rhythm_inferred"} if inferred else set()
         return res
-    found = []
+    runs = runs or {}
+    found, matters = [], []
     for k, j in sorted(hit.items()):
         c = sched[k]
         days = [datetime.combine(d0, datetime.min.time()) for d0 in j["missed"]]
@@ -205,21 +253,46 @@ def with_context(ctx: dict, feeds: dict, as_of: datetime) -> Result | None:
                          "missed_days": _days_words([d.date() for d in days]), "last": day(j["last"]) if j["last"]
                          else "none in the read", "usual": j["usual"]}
         found.append(F("found_ctx"))
+        latest = max((r for r in runs.get(k, []) if r <= as_of), default=None)
+        how = (c.get("how") or "").strip()
+        wrong_line = (f"{_cap(NAME_WORDS.get(k, k.lower()))}: {c['rhythm']}" + (f" ({how})" if how else "") + f", usually in by {j['usual']} UTC; "
+                      f"no file came in on {_days_words(j['missed'])}."
+                      + (f" The latest came in {_at(latest)}." if latest else " None has come in since."))
+        hit[k]["wrong"] = wrong_line
+        for g in gaps(runs.get(k, []), j["missed"], as_of):
+            if g["prev"] is None:
+                continue
+            nm = _cap(NAME_WORDS.get(k, k.lower()))
+            w = GAP_WORDS.get(k, nm + " in eCat stayed as of {prev} until {next}.")
+            if g["next"] is None:
+                w = GAP_OPEN.get(k, nm + " in eCat is still as of {prev}.")
+            matters.append(w.format(prev=_at(g["prev"]), next=_at(g["next"]) if g["next"] else ""))
     reopened = all(j["last"] and j["last"].date() > j["missed"][-1] for j in hit.values())
-    facts["ctx"].update({"names": _and(sorted(hit)), "nights": sum(len(j["missed"]) for j in hit.values()),
+    nights = sum(len(j["missed"]) for j in hit.values())
+    facts["ctx"].update({"names": _and(sorted(hit)), "nights": nights,
                          "due": sum(j["due"] for k, j in judged.items() if k in hit),
                          "load": plural(len(hit), "loads", "load"),
                          "last": day(min(j["last"] for j in hit.values())) if reopened else ""})
-    # v0.4 (step 5, LOCKED 40): five parts. Whose side comes from the record's "how" (a SuperCat job, or the client's
-    # file); support only either way (no client card for a feed today). No cause: the log says only that no file came.
-    hows = {k: (sched[k].get("how") or "") for k in hit}
+    hows = {k: (sched[k].get("mover") or sched[k].get("how") or "") for k in hit}
     ours = bool(hows) and all(re.match(r"(?i)supercat", h) for h in hows.values())
-    facts["ctx"]["hows"] = "; ".join(f"{k}: {h or 'who sends it: NOT CHECKED'} ({sched[k]['line']})" for k, h in sorted(hows.items()))
-    facts["ctx"]["names_lower"] = _and(sorted(x.lower() for x in hit))
-    answer = card5("alert", F("headline_ctx"), F("happened_ctx" if reopened else "happened_ctx_open"), "",
-                   happened=found, means=[F("means_ctx")], source=[F("ours_ctx" if ours else "source_ctx")],
-                   ours=True, source_ours=ours, checked=checked)
-    note = internal_note(CONTRACT, found + [T("note_trace"), T("note_ctx_cause"), T("note_check")])
+    names = _and([NAME_WORDS.get(x, x.lower()) for x in sorted(hit)])
+    n_days = len({d0 for j in hit.values() for d0 in j["missed"]})
+    head = (f"{nights} nightly {'update' if nights == 1 else 'updates'} didn't come in on {n_days} "
+            f"{'day' if n_days == 1 else 'days'} since {facts['ctx']['from']} ({names})"
+            + (". " + ("It is" if len(hit) == 1 else "Both are" if len(hit) == 2 else "All are")
+               + " coming in again" if reopened else ""))
+    replace = all((sched[k].get("effect") or "") == "replace" for k in hit)
+    if ours:
+        fix = ["Nothing for the client to do: these are SuperCat's own jobs. Ask engineering why no file came on "
+               "those days: each job's missed-run alarm and Rollbar say why."
+               + (" Each run replaces the whole list, so the next run already put it right; nothing needs reloading."
+                  if replace and reopened else " Check that the next run brought everything up to date.")]
+    else:
+        fix = ["Ask the client whether their file was sent on those days, and send it again if it wasn't."]
+    matters.append(f"If the client asks about missing or old {names} on those days, start here.")
+    answer = shape("alert", head, wrong=[hit[k]["wrong"] for k in sorted(hit)], matters=matters, steps=fix,
+                   proof=[*found, f"What we checked: {checked}"])
+    note = internal_note(CONTRACT, [T("note_trace"), T("note_ctx_cause"), T("note_check")])
     hits = check_banned(answer, CONTRACT)
     if hits:
         raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
@@ -248,7 +321,7 @@ def _evaluate(fx: dict) -> Result:
     feeds = load_ledger.first_ok_per_day(led)
     ctx = (fx.get("context") or {}).get("feeds")
     if ctx:  # the client context record gives each feed's rhythm (main track step 3)
-        res = with_context(ctx, feeds, as_of)
+        res = with_context(ctx, feeds, as_of, all_ok_runs(led))
         if res is not None:
             return res
     judged = {k: judge(v, as_of) for k, v in feeds.items()}

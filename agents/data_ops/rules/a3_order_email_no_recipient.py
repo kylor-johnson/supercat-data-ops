@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from common import ALERT, NOTHING, Result, day, parse_ts
+from common import sentence_shape, ALERT, NOTHING, Result, day, parse_ts
 
 RULE_ID = "A3"
 VERSION = "0.1"
@@ -43,6 +43,19 @@ def _web_on(sites: list[dict]) -> bool:
 
 
 def evaluate(fx: dict) -> Result:
+    res = _evaluate(fx)
+    kind = {ALERT: "alert", NOTHING: "nothing"}.get(res.outcome, "not_checked")
+    res.answer = sentence_shape(  # PLAIN_OUTPUT (LOCKED 45b)
+        kind, res.answer,
+        "No one at the client gets the order email for those orders, so an order can come in without anyone being "
+        "told." if res.outcome == ALERT else "",
+        "Ask the client who should get order emails, then set that recipient on the account or on a user group in "
+        "the Admin Console." if res.outcome == ALERT else "",
+        head="Order emails go to no one" if res.outcome == ALERT else "")
+    return res
+
+
+def _evaluate(fx: dict) -> Result:
     org = fx["org"]
     device_on = bool(org.get("send_order_email_on_submit"))
     web_on = _web_on(fx.get("mobile_sites", []))

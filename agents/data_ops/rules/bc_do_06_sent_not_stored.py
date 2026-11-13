@@ -4,11 +4,11 @@ from __future__ import annotations
 
 import re
 
-from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, card5, check_banned, day, day_range, fill, internal_note, parse_ts,
+from common import (to_support, ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, card5, check_banned, day, day_range, fill, internal_note, parse_ts,
                     plural, template)
 
 RULE_ID = "OT6"
-VERSION = "0.7"
+VERSION = "0.10"
 CONTRACT = "BC-DO-06"
 QUESTION = "Did every order my reps sent from the iPad get stored?"
 WINDOW_DAYS = 30
@@ -175,6 +175,10 @@ def evaluate(fx: dict) -> Result:
     sent = fx.get("sent") or {}
     orders = int(sent.get("orders") or 0)
     facts: dict = {"window": {"from": first, "to": last}, "sent": {"orders": f"{orders:,}"}}
+    # PLAIN_OUTPUT (LOCKED 45a): what an unsaved order costs depends on where the client's orders go (data_out)
+    out = (fx.get("context") or {}).get("orders_out") or {}
+    erp = out.get("erp") or "your ERP"
+    facts["erp"] = {"name": erp, "how": out.get("how") or "unknown"}
     T = lambda name: template(CONTRACT, name)  # noqa: E731
     F = lambda name: fill(T(name), facts)[0]  # noqa: E731
 
@@ -243,7 +247,8 @@ def evaluate(fx: dict) -> Result:
         for r in tests_open:
             rows_t.append(f"{r['number']}, {day(parse_ts(r['sent']), year=False)}: {r['customer']}"
                           + (f", {r['type']}" if r.get("type") else "") + f", {_money(r['total'])}")
-        answer = card5("question", F("test_head"), "", F("test_q"), happened=rows_t, checked=checked)
+        answer = card5("question", F("test_head"), "", F("test_q"), happened=rows_t, checked=checked,
+                       means=[F("test_means")], self_serve=[T("test_fix")])
         outcome = ALERT
         note_lines.append(F("test_note_ask"))
     elif open_count == 0:
@@ -304,8 +309,28 @@ def evaluate(fx: dict) -> Result:
             if not restorable_row:
                 resend_rows.append(dict(facts["row"]))
         if not complete and nothing:
+            stuck = nothing - restorable
             found.append(f"{nothing} new {plural(nothing, 'order', 'orders')} with nothing saved; "
-                         "the list is on your Order Recovery page.")
+                         + ("the list is on your Order Recovery page." if not (restorable and stuck > 0) else
+                            f"{restorable} of them can be restored from your Order Recovery page."))
+            copy = changed == 0 and with_draft == nothing  # the read shows a sent copy of every new one
+            if restorable and stuck > 0 and not copy:
+                found.append(f"{stuck} of the {nothing} can't be restored there, so "
+                             f"{plural(stuck, 'it has', 'they have')} to be sent again from the iPad.")
+                note_lines.append(f"Not restorable from Order Recovery: {stuck} of {nothing}. Why, and which "
+                                  f"{plural(stuck, 'order', 'orders')}: NOT CHECKED (the by-order read wasn't on this "
+                                  "run's read list).")
+            elif restorable and stuck > 0:
+                # rerun (L6, class N): the read shows a sent copy of every one, but only `restorable` of them have an
+                # order number and items, which Order Recovery needs; the card asks only about those
+                found.append(f"{stuck} of the {nothing} can't be restored there: SuperCat has {plural(stuck, 'its', 'their')} "
+                             f"sent {plural(stuck, 'copy', 'copies')}, but {plural(stuck, 'it', 'they')} came through "
+                             "with no order number or no items, so "
+                             f"{plural(stuck, 'it has', 'they have')} to be sent again from the iPad.")
+                note_lines.append(f"Not restorable from Order Recovery: {stuck} of {nothing} (the read's draft for "
+                                  f"{plural(stuck, 'it', 'each')} has no order number or no items). Which "
+                                  f"{plural(stuck, 'order', 'orders')}, and which of the two is missing: NOT CHECKED "
+                                  "(the by-order read wasn't on this run's read list).")
         if changed:
             found.append(F("found_changed"))
             ask.append(F("ask_changed"))
@@ -322,7 +347,9 @@ def evaluate(fx: dict) -> Result:
                 type_txt = (next(iter(types)) if len(types) == 1
                             else "; ".join(f"{k} for {_and(v)}" for k, v in types.items()))
             else:
-                refs = f"the {restorable} {plural(restorable, 'order', 'orders')} listed there"  # mistake 4: plurals
+                # verifier 2026-11-12: the page lists every stuck order since January 1, not only this run's
+                refs = (f"the {restorable} {plural(restorable, 'order', 'orders')} sent between {first} and {last} "
+                        "(the page can list older ones too)")
                 type_txt = "as sent"
             n = restorable
             facts["fix"] = {"refs": refs, "types": type_txt, "each_keeps": plural(n, "it keeps", "each keeps"),
@@ -346,6 +373,8 @@ def evaluate(fx: dict) -> Result:
         facts["open"].update({"count_word": str(open_count), "arent": plural(open_count, "isn't", "aren't"),
                               "orders_word": plural(open_count, "order", "orders"),  # mistake 4 (hardening): plurals
                               "they_cap": plural(open_count, "It", "They"),
+                              "it_them": plural(open_count, "it", "them"), "it_they": plural(open_count, "it", "they"),
+                              "wasnt": plural(open_count, "wasn't", "weren't"),
                               "shows": "shows" if n_ipads == 1 else "show"})
         facts["rep"]["ipad_cap"] = (f"{rep_name}'s iPad" if rep_name else "The rep's iPad" if one_rep else "Your reps' iPads")
         if real:
@@ -353,6 +382,15 @@ def evaluate(fx: dict) -> Result:
             f3, l3 = day_range(parse_ts(dates[0]), parse_ts(dates[-1]))
             facts["open"].update({"span": day(parse_ts(dates[0])) if dates[0] == dates[-1] else f"{f3} to {l3}",
                                   "total": _money(sum(float(r["total"]) for r in real))})
+        how = facts["erp"]["how"]
+        facts["erp"]["head"] = (f" and haven't gone to {erp}" if how == "push" and open_count > 1 else
+                                f" and hasn't gone to {erp}" if how == "push" else "")
+        facts["erp"]["cost"] = (f", so {plural(open_count, 'it', 'they')} haven't gone to {erp} and won't ship until "
+                                "then" if how == "push" else
+                                f", so {plural(open_count, 'it', 'they')} aren't there for your system to fetch"
+                                if how == "pull" else
+                                ", and they haven't gone anywhere orders go from there" if how == "unknown" else "")
+        facts["erp"]["cost"] = facts["erp"]["cost"].replace("it haven't", "it hasn't").replace("it aren't", "it isn't")
         if nothing and changed:
             head3 = "v3_head_mixed"
         elif nothing:
@@ -362,13 +400,16 @@ def evaluate(fx: dict) -> Result:
         line3 = (F("v3_line_new") if nothing and real else F("v3_line_new_nototal") if nothing else F("v3_line_changed"))
         nr = len(resend_rows)
         facts.setdefault("fix", {}).update({
-            "all_it": f"all {restorable}" if restorable > 1 else "it", "these": plural(nr, "this order", "these orders"),
+            "all_it": (f"the {restorable} that can be restored" if (not complete and restorable < nothing)
+                       else f"all {restorable}" if restorable > 1 else "it"), "these": plural(nr, "this order", "these orders"),
             "some": " (name the ones you want, if only some)" if restorable > 1 else "", "each_as": plural(restorable, "as", "each as"),
             "done": plural(nr, "it's sent", "they're sent"), "not_real": plural(nr, "if it wasn't", "which weren't"),
             "it_them": plural(restorable or nr, "it", "them"), "they_are": plural(restorable or nr, "it is", "they are")})
         question = (F("v3_q_restore") if restorable else
                     fill(T("v3_q_resend"), {**facts, "fix": {**facts["fix"], "it_them": plural(nr, "it", "them")}})[0] if nr
-                    else F("v3_q_changed"))
+                    else F("v3_q_changed") if changed else F("v3_q_send_again"))
+        if not restorable and not nr and not changed:  # PLAIN_OUTPUT: none can be restored; they're sent again
+            self_serve.append(F("step_send_again"))
         found3 = []
         for r in real:
             n_items = int(r.get("items") or 0)
@@ -384,10 +425,13 @@ def evaluate(fx: dict) -> Result:
         found3 += [x for x in found if not x.startswith("Order ")]
         we_do3 = ([F("v3_we_do_restore")] if restorable else []) + ([T("v3_we_do_changed")] if changed else [])
         # v0.6 (step 5, LOCKED 40): five parts; the count of the rest says what it means; the failure is SuperCat's
-        means = [F("means_v5_changed" if head3 == "v3_head_changed" else "means_v5")] + [x for x in tail if x.startswith("Everything else")]
-        rest = [x for x in tail if not x.startswith("Everything else")]
+        # verifier re-check 2026-11-12: say what we can see (not saved, not sent from eCat) and the condition (someone
+        # may have entered it another way); no read covers the org's Email Orders setting, so no "the iPad emailed it"
+        means = [F("means_v5_changed" if head3 == "v3_head_changed" else
+                   "means_v5_push" if facts["erp"]["how"] == "push" else "means_v5")]
+        rest = list(tail)  # LOCKED 48: "the other N orders" is how we checked: proof only
         answer = card5("alert", F(head3), line3, question, happened=found3, means=means, self_serve=self_serve,
-                       we_do=we_do3, source=[F("ours_v5")], source_ours=True, tail=rest, checked=checked)
+                       we_do=we_do3, tail=rest, checked=checked)  # verifier: no cause, no "on us" (create.rb:46-47, 106-130)
         outcome = ALERT
 
         facts["note"] = {"nothing": nothing, "changed": f"{changed:,}", "repeats": f"{repeats:,}", "restorable": restorable}
@@ -406,7 +450,7 @@ def evaluate(fx: dict) -> Result:
     if tests_open:
         facts.setdefault("note", {})["tests"] = _and([f"order {r['number']} ({r['customer']})" for r in tests_open])
         note_lines.append(fill(T("note_tests"), facts)[0])
-        if open_count:  # the held state: asked on its own card once this one is answered (one question per card)
+        if open_count:  # the held state: asked on its own card on the first run with no real order open (one question per card)
             note_lines.append(F("test_note_held"))
     note_lines += test_note
     for tk in ((fx.get("briefing") or {}).get("tickets") or []):
@@ -416,4 +460,12 @@ def evaluate(fx: dict) -> Result:
     hits = check_banned(answer, CONTRACT)
     if hits:
         raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
-    return Result(RULE_ID, VERSION, outcome, orders, orders, answer, base, fx.get("examples") or [], note)
+    res = Result(RULE_ID, VERSION, outcome, orders, orders, answer, base, fx.get("examples") or [], note)
+    if outcome == ALERT and facts["erp"]["how"] == "none":
+        # LOCKED 45(a), PLAIN_OUTPUT Stop 1 (accepted): orders reach this client only as order emails, which the iPad
+        # sends itself, so what a missing Admin Console entry costs can't be said: support only
+        res.audience = "support"
+        res.answer = to_support(answer, "Orders reach this client only as order emails, which the iPad sends itself, so "
+                                        "what a missing Admin Console entry costs them can't be said: nobody is asked. "
+                                        "If the client asks about these orders, the steps below restore them.")
+    return res

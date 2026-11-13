@@ -9,10 +9,10 @@
     "evaluated 0 of 40000",
     "picture-files read at its LIMIT: 40000 of 40000 rows"
    ],
-   "answer": "[Not checked] The picture check didn't run: the product read came back full, so part of the catalog is missing from it.\nThe read of products and their pictures returned 40,000 rows, the most it returns (40,000), so products after the cut aren't in it. Judging pictures on part of the catalog would call pictures that show missing, so every product's picture is NOT CHECKED.\nWhat we checked: 0 of 40,000 rows read were judged.",
+   "answer": "[Not checked] We couldn't finish looking at pictures: the read stopped at 40,000 rows, the most it returns.\nWhat happened: The products after row 40,000 aren't in the read. Judging part of the catalog would call pictures that do show missing, so no product's picture was checked and nothing was counted.",
    "audience": "support",
-   "internal_note": "For SuperCat support (not shown to the client):\n- Pictures on the FTP that no import tried: NOT CHECKED (the FTP listing isn't read; we list what an import logged).\n- Why a picture named in the products file was never uploaded: NOT CHECKED (counted in this note, kept off the card).",
-   "run_record_line": "Pictures an import failed: NOT CHECKED. The picture check didn't run: the product read came back full, so part of the catalog is missing from it. What we checked: 0 of 40,000 rows read were judged. Pictures on the FTP that no import tried: NOT CHECKED (the FTP listing isn't read; we list what an import logged). Why a picture named in the products file was never uploaded: NOT CHECKED (counted in this note, kept off the card)."
+   "internal_note": "For SuperCat support (not shown to the client):\nWe couldn't check: pictures in the FTP folder that no import tried (we don't read the FTP folder); any product's picture: the read stopped at its row limit before the whole catalog, so no picture was judged and nothing was counted.\nProof:\n- What we checked: 0 of 40,000 rows read were judged.\n- Pictures on the FTP that no import tried: NOT CHECKED (the FTP listing isn't read; we list what an import logged).\n- Every product's picture: NOT CHECKED (the read stopped at its row limit before the whole catalog, so nothing was judged or counted).",
+   "run_record_line": "Pictures an import failed: NOT CHECKED. We couldn't finish looking at pictures: the read stopped at 40,000 rows, the most it returns. What we checked: 0 of 40,000 rows read were judged. Pictures on the FTP that no import tried: NOT CHECKED (the FTP listing isn't read; we list what an import logged). Every product's picture: NOT CHECKED (the read stopped at its row limit before the whole catalog, so nothing was judged or counted)."
   }
  ]
 }

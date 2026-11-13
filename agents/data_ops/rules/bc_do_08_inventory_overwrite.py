@@ -201,7 +201,8 @@ def evaluate(fx: dict) -> Result:
                           "show": plural(len(empty), "has", "have")}
         line = F("v3_line_empty") if empty else F("v3_line_none_empty")
         answer = card3("alert", F("v3_head"), line, T("v3_q"), found_title=T("found_title"), found=rows,
-                       self_serve=list(T("steps")), tail=[F("tail_same_day")] if c["same_day"] else None, checked=checked)
+                       self_serve=list(T("steps")), tail=[F("tail_same_day")] if c["same_day"] else None, checked=checked,
+                       means=[T("means")])
         outcome, audience, extra = ALERT, "client", [T("note_alternating")]
     elif judged and len(empty) == len(judged):
         answer = card2("alert", T("headline_empty"), happened=[F("happened_empty")], found=rows, checked=checked)

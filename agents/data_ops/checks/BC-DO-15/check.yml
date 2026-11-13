@@ -77,9 +77,25 @@ needs:
   why: R4: no scheduler or service identity; every run is by hand
 not_checked:
 - line: "Loads that write no import event have no lines to sort here: NOT CHECKED."
+  plain: "files that leave no trace in the import log"
 - line: "Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the client's answer to the question settles it."
-  when: found
+  when: found asked
+  plain: "whether an item that isn't one of the client's products in eCat should have been (the client's answer settles it)"
+- line: "Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; no question is asked about it on this run."
+  when: found unasked
+  plain: "whether an item that isn't one of the client's products in eCat should have been (we don't ask about it this time)"
+- line: "Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; the question about it is held for its own card, after this finding (one question per card)."
+  when: found held
+  plain: "whether an item that isn't one of the client's products in eCat should have been (we ask about it separately, after this card)"
 - line: "Sales data lines past the fiftieth that a load turns away can't be sorted: the importer counts both kinds in one number and names no code, so a customer code eCat doesn't have is NOT CHECKED unless it is in the logged lines."
   when: sales
+  plain: "which customer codes are behind the sales lines eCat skipped past the first fifty (the import log names only the first fifty)"
 - line: "What loaded, where no count was read for this run: NOT CHECKED; a question is still asked, a marked pattern's fall is NOT CHECKED."
-  when: no_count
+  when: no_count asked
+  plain: "how many came in, where we had no count for this run, so a drop can't be seen yet"
+- line: "What loaded, where no count was read for this run: NOT CHECKED; a marked pattern's fall is NOT CHECKED."
+  when: no_count unasked
+  plain: "how many came in, where we had no count for this run, so a drop can't be seen yet"
+- line: "What loaded, where no count was read for this run: NOT CHECKED; a question is held for its own card, a marked pattern's fall is NOT CHECKED."
+  when: no_count held
+  plain: "how many came in, where we had no count for this run, so a drop can't be seen yet"

@@ -56,4 +56,6 @@ needs:
 # sets on its Result (all must hold); a line without one always applies.
 not_checked:
 - line: How many rows a refused file held: NOT CHECKED (no row count is logged).
+  plain: "how many rows a file eCat skipped held (the import log doesn't count rows)"
 - line: A file that never arrived isn't in this check: we can't see it here (the feed check covers it).
+  plain: "a file that never arrived (the missed-files watch covers that)"

@@ -138,4 +138,6 @@ needs:
 # sets on its Result (all must hold); a line without one always applies.
 not_checked:
 - line: Whether your ERP's customer list matches: NOT CHECKED.
+  plain: "whether the ERP's customer list matches eCat's"
 - line: Whether a customer left out of a file was left out on purpose: NOT CHECKED; what a file holds is the client's choice.
+  plain: "whether a customer was left out of the file on purpose (that is the client's choice)"

@@ -10,7 +10,7 @@ from __future__ import annotations
 from datetime import timedelta
 
 import load_ledger
-from common import ALERT, NOT_CHECKED, NOTHING, Result, day, day_range, parse_ts, times
+from common import sentence_shape, ALERT, NOT_CHECKED, NOTHING, Result, day, day_range, parse_ts, times
 
 RULE_ID = "A2"
 VERSION = "0.3"
@@ -30,6 +30,15 @@ def evaluate(fx: dict) -> Result:
     led = load_ledger.from_fixture(fx)
     res = _evaluate(fx, led)
     res.cover = load_ledger.coverage(led, LIVE_SQL_WINDOW_DAYS)  # hardening rule 1: a capped read names its dates
+    kind = {ALERT: "alert", NOTHING: "nothing"}.get(res.outcome, "not_checked")
+    res.answer = sentence_shape(  # PLAIN_OUTPUT (LOCKED 45b)
+        kind, res.answer,
+        "Nothing in a skipped file came in, so eCat kept what it had: whatever that file changed isn't on the iPad "
+        "until a good one comes. If the client asks why something didn't update, look here." if res.outcome == ALERT
+        else "",
+        "Ask whoever makes the file (the client, or SuperCat if it's our job) why it came through that way, and have "
+        "a good file sent." if res.outcome == ALERT else "",
+        head="eCat skipped a file whole and no good one followed" if res.outcome == ALERT else "")
     return res
 
 
@@ -54,8 +63,8 @@ def _evaluate(fx: dict, led) -> Result:
     if total == 0:
         return Result(
             RULE_ID, VERSION, NOT_CHECKED, 0, 0,
-            "NOT CHECKED: no data file was imported in the window, so there was nothing to "
-            "check (evaluated 0 of 0).",
+            "NOT CHECKED: no data file came in during the period, so there was nothing to "
+            "look at (evaluated 0 of 0).",
         )
 
     by_type: dict[str, list[tuple]] = {}
@@ -85,16 +94,16 @@ def _evaluate(fx: dict, led) -> Result:
             first, last = day_range(min(unrecovered), max(unrecovered))
             when = f"on {day(unrecovered[0])}" if len(unrecovered) == 1 else f"from {first} to {last}"
             sentences.append(
-                f"Your {file_type} file was rejected in full {times(len(unrecovered))} {when}, and no "
-                f"clean {file_type} file arrived within 24 hours of any of them (evaluated {n} of "
+                f"eCat skipped your {file_type} file whole {times(len(unrecovered))} {when}, and no "
+                f"good {file_type} file came within 24 hours of any of them (evaluated {n} of "
                 f"{total} imports, the {file_type} ones, from {day(d1, year=False)} to {day(d2, year=False)})."
             )
         for file_type, ts, nxt in nulls:  # LOCKED 35 (class L): a file holding only 'null' is a finding, never clean
-            after = (f" The next {file_type} file loaded at {nxt.strftime('%H:%M')} UTC." if nxt and nxt.date() == ts.date()
-                     else f" The next {file_type} file loaded on {day(nxt)} at {nxt.strftime('%H:%M')} UTC." if nxt
-                     else f" No {file_type} file has loaded since.")
-            sentences.append(f"1 {file_type} file was refused whole on {day(ts)} at {ts.strftime('%H:%M')} UTC: its "
-                             f"only field was 'null'.{after}")
+            after = (f" The next {file_type} file came in at {nxt.strftime('%H:%M')} UTC." if nxt and nxt.date() == ts.date()
+                     else f" The next {file_type} file came in on {day(nxt)} at {nxt.strftime('%H:%M')} UTC." if nxt
+                     else f" No {file_type} file has come in since.")
+            sentences.append(f"1 {file_type} file was skipped whole by eCat on {day(ts)} at {ts.strftime('%H:%M')} "
+                             f"UTC: its only field was 'null'.{after}")
         if not alerts:
             n_eval = len({t for ft, _, _ in nulls for t, _ in by_type.get(ft, [])})
             res = Result(RULE_ID, VERSION, ALERT, n_eval, total,
@@ -109,14 +118,14 @@ def _evaluate(fx: dict, led) -> Result:
 
     if quiet:
         file_type, n, _, _, _ = quiet[0]
-        others = "" if len(quiet) == 1 else f" and {len(quiet) - 1} other file types"
+        others = "" if len(quiet) == 1 else f" and {len(quiet) - 1} other kinds of file"
         return Result(
             RULE_ID, VERSION, NOTHING, n, total,
-            f"Nothing to report for {file_type} files{others}: evaluated {n} of {total} imports "
-            f"(the {file_type} ones), none found without a clean file within 24 hours.",
+            f"Nothing to report for {file_type} files{others} (evaluated {n} of {total} imports "
+            f"(the {file_type} ones)): every file eCat skipped had a good one within 24 hours.",
         )
 
     return Result(
         RULE_ID, VERSION, NOTHING, total, total,
-        f"Nothing to report: evaluated {total} of {total} imports, none refused whole.",
+        f"Nothing to report: eCat skipped no file whole (evaluated {total} of {total} imports).",
     )

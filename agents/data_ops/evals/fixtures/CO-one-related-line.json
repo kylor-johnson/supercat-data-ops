@@ -1,0 +1,30 @@
+{
+ "header": {
+  "org": "L9",
+  "as_of": "2026-11-11",
+  "case": "CO-one-related-line",
+  "constructed": true,
+  "note": "one related-item line in a client's own products file (the rerun's L1 shape)"
+ },
+ "ledger": [
+  {
+   "event_id": "1",
+   "loaded_at": "2026-11-11T16:49:09",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 1,
+   "block_chars": 71,
+   "block_text": "Products\n  - - - :warning\n      - 'Line 2: Related item: B1 not found'\n",
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Related item: B1 not found",
+     "rows": 1,
+     "named": null,
+     "skips_line": false
+    }
+   ]
+  }
+ ]
+}

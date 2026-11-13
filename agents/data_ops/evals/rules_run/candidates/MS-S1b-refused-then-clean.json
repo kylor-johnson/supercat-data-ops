@@ -8,10 +8,10 @@
     "rule A2 v0.3",
     "evaluated 23 of 30"
    ],
-   "answer": "1 Products file was refused whole on November 4, 2026 at 08:07 UTC: its only field was 'null'. The next Products file loaded at 08:22 UTC. What we checked: 23 of 30.",
+   "answer": "[Needs action] eCat skipped a file whole and no good one followed.\nWhat's wrong: 1 Products file was skipped whole by eCat on November 4, 2026 at 08:07 UTC: its only field was 'null'. The next Products file came in at 08:22 UTC.\nWhy it matters: Nothing in a skipped file came in, so eCat kept what it had: whatever that file changed isn't on the iPad until a good one comes. If the client asks why something didn't update, look here.\nHow to fix it: Ask whoever makes the file (the client, or SuperCat if it's our job) why it came through that way, and have a good file sent.",
    "audience": "support",
-   "internal_note": "For SuperCat support (not shown to the client):\n- A Products file whose only field was 'null' was refused whole on November 4, 2026 at 08:07 UTC; nothing in it loaded. Why the file held 'null': NOT CHECKED (it is built on the sender's side).\n- How many rows a refused file held: NOT CHECKED (no row count is logged).\n- A file that never arrived isn't in this check: we can't see it here (the feed check covers it).",
-   "run_record_line": "Files refused whole: finding. 1 Products file was refused whole on November 4, 2026 at 08:07 UTC: its only field was 'null'. The next Products file loaded at 08:22 UTC. What we checked: 23 of 30. What we checked: 23 of 30. How many rows a refused file held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it)."
+   "internal_note": "For SuperCat support (not shown to the client):\nWe couldn't check: how many rows a file eCat skipped held (the import log doesn't count rows); a file that never arrived (the missed-files watch covers that).\nProof:\n- What we checked: 23 of 30\n- A Products file whose only field was 'null' was refused whole on November 4, 2026 at 08:07 UTC; nothing in it loaded. Why the file held 'null': NOT CHECKED (it is built on the sender's side).\n- How many rows a refused file held: NOT CHECKED (no row count is logged).\n- A file that never arrived isn't in this check: we can't see it here (the feed check covers it).",
+   "run_record_line": "Files refused whole: finding. eCat skipped a file whole and no good one followed. What we checked: 23 of 30. How many rows a refused file held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it)."
   }
  ]
 }

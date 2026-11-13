@@ -10,6 +10,13 @@ only. Nothing here is sent anywhere.
     python3 -I agents/data_ops/rules/run_live.py                  # from the repo root; the 2026-11-06 run
     python3 -I agents/data_ops/rules/run_live.py --raw DIR --out DIR --org 302=L3     # a frozen copy (the test)
     python3 -I agents/data_ops/rules/run_live.py --saved-only --out DIR              # the six, saved reads only
+    python3 -I agents/data_ops/rules/run_live.py --rerun 2026-11-12 --out DIR       # the graded rerun's fresh reads
+    python3 -I agents/data_ops/rules/run_live.py --saved-only --rerun-plan --out DIR # the rerun's dry run (Stop 1)
+
+--rerun DATE (plan/tasks/RERUN.md section 3): the six clients from $DATAOPS_RAW/live_<DATE>/rerun/<read>_<org id>.json,
+each window ending on DATE; the count reads behind CO1 from the same folder (inv_<org id>.json, sales_<org id>.json).
+--rerun-plan: a read rules/rerun_reads.py takes off a client's list is "not applicable" with the context record's line
+that says so, not "not run" (the dry run on the saved November 6 and 10 reads uses it, so its shape is the rerun's).
 
 --saved-only (follow-ups item 8, for a reviewer): runs the six rerun clients (L1 to L4 on the 2026-11-06 reads; L5 and
 L6 on their 2026-11-10 import-log reads) from saved files alone. It opens no database connection: it refuses to start
@@ -48,6 +55,7 @@ import confirm_once as co1  # noqa: E402
 import context_record  # noqa: E402
 import every_load as el1  # noqa: E402
 import load_ledger  # noqa: E402
+import rerun_reads  # noqa: E402
 import rv1_accepted_with_issues as rv1  # noqa: E402
 from typed import CardFailed  # noqa: E402
 import common  # noqa: E402
@@ -69,6 +77,8 @@ SAVED_TOO = {124: ("L5", "2026-11-10", {"ledger_text": "18_ledger_text_L5.json"}
              76: ("L6", "2026-11-10", {"ledger_text": "19_ledger_text_L6.json"})}
 RAW_STEP4 = PRIVATE / "every_load_2026-11-10" / "results"
 DB_MODULES = ("psycopg", "psycopg2", "pg8000", "asyncpg", "sqlalchemy", "mcp")
+RERUN_OFF: dict = {}  # --rerun / --rerun-plan: live code -> {read: why it is off the list} (rerun_reads.OFF)
+LOADED_BY_ORG = False  # --rerun: the count reads are saved as <prefix>_<org id>.json beside the others
 USE_CONTEXT = True  # --no-context: the run as it was before the client context record (the private before/after page)
 
 # Each check's window, as its module declares it, ending on the run day (plan/tasks/LIVE_RUN.md section 1).
@@ -77,6 +87,7 @@ WINDOWS = {"BC-DO-01-L5": ("2026-05-10", a1.LOOKBACK_DAYS), "BC-DO-01-L4": ("202
            "RV1": (None, rv1.LOOKBACK_DAYS), "BC-DO-09": (None, 90), "BC-DO-11": (None, cr1.WINDOW_DAYS),
            "BC-DO-08": (None, ow1.WINDOW_DAYS), "BC-DO-05": (None, 45),
            "EL1": (None, el1.LIVE_SQL_WINDOW_DAYS), "CO1": (None, el1.LIVE_SQL_WINDOW_DAYS)}
+_WINDOWS_1106 = dict(WINDOWS)
 SKILLS = [("Skill 1: Account for every load", ["EL1", "RV1", "CO1", "DO-06"]),
           ("Skill 2: Catch a load that took data away", ["BC-DO-11", "BC-DO-08"]),
           ("Skill 3: Is every feed still arriving?", ["BC-DO-09"]),
@@ -89,12 +100,21 @@ LOADED = PRIVATE / "readable_findings_2026-11-10"
 LOADED_READS = {"inv": ("Inventory", "active_products_with_stock_row"), "sales": ("Sales Data", "sales_rows")}
 
 
+TEXT_KEYS = {"RV1", "EL1", "CO1", "BC-DO-05"}  # their fixture's ledger comes from the import-log text read
+
+
 class Skip(Exception):
     """A check that can't run on this client: kind 'not applicable' (a setting says so) or 'NOT CHECKED' (no read)."""
 
     def __init__(self, kind: str, why: str):
         super().__init__(why)
         self.kind, self.why = kind, why
+
+
+def start(key: str) -> str:
+    """A check's window start: its fixed date on the 2026-11-06 run, else its days back from the run day."""
+    frm, days = WINDOWS[key]
+    return frm or since(days)
 
 
 def since(days: int) -> str:
@@ -114,9 +134,12 @@ def read_summary(name: str, d: dict) -> dict:
     limit = (limits[0] if ledger else limits[-1]) if limits else d.get("limit")
     got = len({r.get("event_id") for r in rows}) if ledger else len(rows)
     stamps = sorted(str(r[k])[:19] for r in rows for k in _STAMPS if isinstance(r, dict) and r.get(k))
-    return {"read": name, "rows": got, "unit": "events" if ledger else "rows", "limit": limit,
-            "at_limit": bool(limit) and got >= int(limit), "from": stamps[0] if stamps else None,
-            "to": stamps[-1] if stamps else None}
+    out = {"read": name, "rows": got, "unit": "events" if ledger else "rows", "limit": limit,
+           "at_limit": bool(limit) and got >= int(limit), "from": stamps[0] if stamps else None,
+           "to": stamps[-1] if stamps else None}
+    if RERUN_OFF and d.get("receipt"):  # the rerun's run record carries each read's guard receipt
+        out["receipt"] = d["receipt"]
+    return out
 
 
 class Reads:
@@ -127,6 +150,17 @@ class Reads:
     def get(self, name: str, *, required: bool = True):
         p = self.raw / (self.files.get(name) or f"{name}_{self.org}.json")
         if not p.exists():
+            off = RERUN_OFF.get(getattr(self, "code", ""), {})
+            failed = self.raw / f"NOT_CHECKED_{name}_{self.org}.txt"  # the rerun: a read that ran and failed
+            if failed.exists():
+                why = failed.read_text(encoding="utf-8").splitlines()[-1].replace("NOT CHECKED: ", "")
+                why = why.split(" Consider")[0].rstrip(".")
+                if required:
+                    raise Skip("NOT CHECKED", f"the {name.replace('_', ' ')} read ran on the run day and failed "
+                                              f"({why}); it was not run again")
+                return None
+            if name in off:
+                raise Skip("not applicable", f"the {name.replace('_', ' ')} read is off this client's list: {off[name]}")
             if required:
                 raise Skip("NOT CHECKED", f"the {name.replace('_', ' ')} read was not run for this client")
             return None
@@ -169,8 +203,9 @@ def _ledger(rows: list[dict], frm: str) -> list[dict]:
     return out
 
 
-def _gaps(rows: list[dict], what: str) -> list[str]:
-    led = load_ledger.build("", [{**r, "loaded_at": _ts(r["loaded_at"])} for r in rows])
+def _gaps(rows: list[dict], what: str, used: dict | None = None) -> list[str]:
+    lim = int((used or {}).get("limit") or load_ledger.MAX_EVENTS)  # the event cap the read was bound with
+    led = load_ledger.build("", [{**r, "loaded_at": _ts(r["loaded_at"])} for r in rows], max_events=lim)
     return [f"{what}: {g}" for g in led.gaps]
 
 
@@ -179,7 +214,9 @@ def _gaps(rows: list[dict], what: str) -> list[str]:
 def settings(r: Reads) -> dict:
     row = r.rows("recipients")[0]
     et = row.get("export_type") or ""
-    return {"export_type": et, "push": et not in ("", "Pull"), "recipients": len(row.get("error_email_recipients") or [])}
+    n = (int(row["error_email_recipient_count"] or 0) if "error_email_recipient_count" in row  # the rerun: a count only
+         else len(row.get("error_email_recipients") or []))
+    return {"export_type": et, "push": et not in ("", "Pull"), "recipients": n}
 
 
 def fx_a1(r: Reads) -> tuple[dict, list[str]]:
@@ -201,15 +238,16 @@ def fx_a1(r: Reads) -> tuple[dict, list[str]]:
     def order(o: dict) -> dict:
         name = " ".join(x for x in (o.get("rep_first_name"), o.get("rep_last_name")) if x)
         return {"number": o["order_number"], "type": o["order_type"], "total": float(o["total"] or 0),
-                "created": _ts(o["created_at"])[:10], "num_failures": int(o["num_failures"] or 0),
+                "created": _ts(o["created_at"])[:10], "created_at": _ts(o["created_at"]),
+                "num_failures": int(o["num_failures"] or 0),
                 "error_text": _errors(o.get("export_errors")), "customer": o.get("bill_to_company_name"),
                 "rep_name": name, "has_customer_number": bool(o.get("customer_num"))}
 
     failed = r.rows("a1_failed", required=False) or []
-    fx = {"header": {"org": r.code, "as_of": AS_OF, "window": f"orders.created_at in [{WINDOWS['BC-DO-01-L5'][0]}, {AS_OF}]"},
+    fx = {"header": {"org": r.code, "as_of": AS_OF, "window": f"orders.created_at in [{start('BC-DO-01-L5')}, {AS_OF}]"},
           "org": {"code": s["export_type"], "push": True, "skip_nonconfirmed": bool(held[0].get("skip_nonconfirmed")),
                   "error_recipients": s["recipients"]},
-          "window": {"from": WINDOWS["BC-DO-01-L5"][0], "to": AS_OF, "days": a1.LOOKBACK_DAYS,
+          "window": {"from": start("BC-DO-01-L5"), "to": AS_OF, "days": a1.LOOKBACK_DAYS,
                      "grace_hours": a1.GRACE_HOURS}, "read_status": "ok",
           "orders": {"submitted": submitted, "exported": exported},
           "types_taken": sorted(t["order_type"] for t in types if int(t["exported"] or 0) and t["order_type"]),
@@ -218,6 +256,12 @@ def fx_a1(r: Reads) -> tuple[dict, list[str]]:
           "stuck": [order(o) for o in waiting if int(o["num_failures"] or 0) >= 1],
           "waiting_no_failure": [order(o) for o in waiting if not int(o["num_failures"] or 0)],
           "failed_then_exported": [order(o) for o in failed if o.get("is_exported")]}
+    # verifier 2026-11-12: the counts read leaves out orders under a day old at the moment it ran; the order rows must
+    # too, so the read's own time (its receipt) bounds them
+    d = r.get("a1_waiting", required=False) or {}
+    m = re.search(r"(\d{4}-\d\d-\d\dT\d\d:\d\d)Z", str(d.get("receipt") or ""))
+    if m:
+        fx["read_at"] = m.group(1)
     return fx, gaps
 
 
@@ -237,38 +281,40 @@ def fx_l4(r: Reads) -> tuple[dict, list[str]]:
 
 def fx_ot6(r: Reads) -> tuple[dict, list[str]]:
     row = r.rows("ot6_sent")[0]
-    frm = WINDOWS["BC-DO-06"][0]
+    frm = start("BC-DO-06")
     return {"header": {"org": r.code, "as_of": AS_OF}, "org": r.code,
             "window": {"from": frm, "to": AS_OF, "days": ot6.WINDOW_DAYS}, "read_status": "ok",
             "sent": {"orders": int(row["orders_sent"])}, "stored": int(row["stored"]),
             "repeats_same_total": int(row["repeats_same_total"]),
             "open": {"changed_revisions": int(row["open_changed_revisions"]), "nothing_stored": int(row["open_nothing_stored"]),
                      "with_draft": int(row["open_with_draft"]), "restorable_from_admin": int(row["open_restorable_from_admin"])},
-            "examples": []}, ["per-order names (rep, customer, type) not read: the by-order read was not in the 40"]
+            "examples": []}, ["per-order names (rep, customer, type) not read: the by-order read "
+                         + ("is not on the rerun's read list (plan/tasks/RERUN.md section 2)" if RERUN_OFF
+                            else "was not in the 40")]
 
 
 def fx_a2(r: Reads) -> tuple[dict, list[str]]:
     rows = r.rows("ledger_counts")
     return ({"header": {"org": r.code, "as_of": AS_OF}, "ledger": _ledger(rows, since(a2.LIVE_SQL_WINDOW_DAYS))},
-            _gaps(rows, "import-log counts read"))
+            _gaps(rows, "import-log counts read", r.used.get("ledger_counts")))
 
 
 def fx_rv1(r: Reads) -> tuple[dict, list[str]]:
     rows = r.rows("ledger_text")
     return ({"header": {"org": r.code, "as_of": AS_OF, "window_days": rv1.LOOKBACK_DAYS},
-             "ledger": _ledger(rows, since(rv1.LOOKBACK_DAYS))}, _gaps(rows, "import-log text read"))
+             "ledger": _ledger(rows, since(rv1.LOOKBACK_DAYS))}, _gaps(rows, "import-log text read", r.used.get("ledger_text")))
 
 
 def fx_fs1(r: Reads) -> tuple[dict, list[str]]:
     rows = r.rows("ledger_counts")
     return ({"header": {"org": r.code}, "org": r.code, "as_of": f"{AS_OF}T23:59:00", "ledger": _ledger(rows, since(90))},
-            _gaps(rows, "import-log counts read"))
+            _gaps(rows, "import-log counts read", r.used.get("ledger_counts")))
 
 
 def fx_cr1(r: Reads) -> tuple[dict, list[str]]:
     rows = r.rows("ledger_counts")
     text = r.rows("ledger_text", required=False) or []
-    gaps = _gaps(rows, "import-log counts read")
+    gaps = _gaps(rows, "import-log counts read", r.used.get("ledger_counts"))
     cust = [x for x in text if x["feed"] == "Customers" and not int(x["fatal"] or 0)]
     latest = []
     if cust:
@@ -290,6 +336,10 @@ def fx_ow1(r: Reads) -> tuple[dict, list[str]]:
         raise Skip("not applicable", "no inventory load in the 30-day window" +
                    (f" (the last one was {last[:10]})" if last else " or in the 90-day read"))
     coll = r.rows("ow1_collections", required=False)
+    off = RERUN_OFF.get(r.code, {})
+    if coll is None and "ow1_collections" in off:
+        raise Skip("not applicable", f"{len(inv)} inventory loads in the window; the per-collection inventory read is "
+                                     f"off this client's list: {off['ow1_collections']}")
     if coll is None:
         raise Skip("NOT CHECKED", f"{len(inv)} inventory loads in the window, but the per-collection inventory read "
                                   "did not fit in the 40-read budget")
@@ -302,7 +352,7 @@ def fx_ow1(r: Reads) -> tuple[dict, list[str]]:
         n = sum(1 for sev, _ln, msg in load_ledger.decode_block(last["block_text"]) if "not found" in msg.lower())
         if n:
             fx["last_load_not_found"] = f"{n:,}"
-    return fx, _gaps(rows, "import-log counts read")
+    return fx, _gaps(rows, "import-log counts read", r.used.get("ledger_counts"))
 
 
 def fx_px1(r: Reads) -> tuple[dict, list[str]]:
@@ -346,7 +396,7 @@ def fx_px1(r: Reads) -> tuple[dict, list[str]]:
             if m:
                 refused.add(m.group(1))
     prods = [x for x in text if x["feed"] == "Products"]
-    gaps = _gaps(r.rows("ledger_text", required=False) or [], "import-log text read")
+    gaps = _gaps(r.rows("ledger_text", required=False) or [], "import-log text read", r.used.get("ledger_text"))
     return {"header": {"org": r.code, "as_of": AS_OF}, "files_read": files_read, "org": {"requires_photo": requires},
             "active": len(imgs),
             "shown": shown, "missing": missing, "no_name": no_name, "candidate_files": cand,
@@ -366,20 +416,21 @@ def _text_ledger(rows: list[dict], frm: str) -> list[dict]:
 def fx_el1(r: Reads) -> tuple[dict, list[str]]:
     rows = r.rows("ledger_text")
     return ({"header": {"org": r.code, "as_of": AS_OF}, "ledger": _text_ledger(rows, since(el1.LIVE_SQL_WINDOW_DAYS))},
-            _gaps(rows, "import-log text read"))
+            _gaps(rows, "import-log text read", r.used.get("ledger_text")))
 
 
 def loaded_counts(code: str, folder: Path | None = None) -> dict:
     """What loaded, per file type, from the step 5 count reads for this live code (none: {}; CO1 says NOT CHECKED)."""
     out = {}
     for prefix, (feed, metric) in LOADED_READS.items():
-        p = (folder or LOADED) / f"{prefix}_{code}.json"
+        p = (folder or LOADED) / f"{prefix}_{rerun_reads.ORGS[code] if LOADED_BY_ORG else code}.json"
         if not p.exists():
             continue
         d = json.loads(p.read_text(encoding="utf-8"))
         row = d["rows"][0]
-        ld = {"metric": metric, "value": int(row[metric]), "read": f"R-1110-loaded-{prefix}-{code}",
-              "at": str(d.get("ran", ""))[:10]}
+        ld = {"metric": metric, "value": int(row[metric]),
+              "read": f"R-{AS_OF[5:7]}{AS_OF[8:10]}-loaded-{prefix}-{code}" if LOADED_BY_ORG else f"R-1110-loaded-{prefix}-{code}",
+              "at": str(d.get("ran") or d.get("as_of") or "")[:10]}
         if metric == "active_products_with_stock_row":
             ld["of"] = int(row["active_products"])
         else:
@@ -390,7 +441,13 @@ def loaded_counts(code: str, folder: Path | None = None) -> dict:
 
 def fx_co1(r: Reads) -> tuple[dict, list[str]]:
     fx, gaps = fx_el1(r)
-    fx["loaded"] = loaded_counts(r.code)
+    fx["loaded"] = loaded_counts(r.code, r.raw if LOADED_BY_ORG else None)
+    # PLAIN_OUTPUT (LOCKED 45a): the items on submitted orders in the last year, from the pictures check's saved read
+    # (px1_context, kind "ordered"); with it a related item that isn't a product can say what it costs. No read: absent.
+    ctx = r.rows("px1_context", required=False)
+    if ctx:
+        fx["ordered_items"] = sorted({i for x in ctx if x["kind"] == "ordered" and x["v"] for i in x["v"].split("\n")})
+        fx["ordered_read"] = (r.used.get("px1_context") or {}).get("receipt") or "px1_context"
     return fx, gaps
 
 
@@ -407,6 +464,10 @@ def run_check(key: str, r: Reads) -> dict:
         line = f"{title}: {s.kind}: {s.why}."
         return {"key": key, "title": title, "outcome": s.kind, "record_line": line, "note": "", "card": "",
                 "audience": "run_record", "evaluated": 0, "in_scope": 0, "gaps": [], "record": None}
+    # the rerun (Stop 2): the check's ledger knows the event cap its read was bound with (L2 8,000; L5 15,000 and 7,000)
+    lim = (r.used.get("ledger_text" if key in TEXT_KEYS else "ledger_counts") or {}).get("limit")
+    if lim and isinstance(fx, dict) and "ledger" in fx:
+        fx.setdefault("header", {})["max_events"] = int(lim)
     if USE_CONTEXT:  # the client context record (main track step 3), by live code; no record: the fixture unchanged
         fx = context_record.apply(fx, key, r.code)
     try:
@@ -422,6 +483,7 @@ def run_check(key: str, r: Reads) -> dict:
                      facts_used=[], facts={}, release_id=RELEASE, gaps=gaps, reads=list(r.used.values()))
     return {"key": key, "title": title, "outcome": res.outcome, "record_line": res.record_line, "note": res.note or "",
             "card": res.answer if res.audience == "client" else "", "audience": res.audience,
+            "support": res.answer if res.audience == "support" else "",  # LOCKED 45(b): the support output, three parts
             "evaluated": res.evaluated, "in_scope": res.in_scope, "gaps": gaps, "record": rec}
 
 
@@ -476,11 +538,19 @@ def main(argv: list[str]) -> int:
     parser.add_argument("--saved-only", action="store_true",
                         help="the six rerun clients from saved reads, with no database connection possible")
     parser.add_argument("--raw-step4", type=Path, default=RAW_STEP4, help="where L5's and L6's saved reads are")
+    parser.add_argument("--rerun", metavar="DATE", help="the graded rerun's fresh reads for the six, as of DATE")
+    parser.add_argument("--rerun-plan", action="store_true", help="reads off a client's rerun list are not applicable")
     a = parser.parse_args(argv)
-    global USE_CONTEXT, AS_OF
+    global USE_CONTEXT, AS_OF, RERUN_OFF, LOADED_BY_ORG
     USE_CONTEXT = not a.no_context
+    RERUN_OFF = rerun_reads.OFF if (a.rerun or a.rerun_plan) else {}
+    LOADED_BY_ORG = bool(a.rerun)
     a.out.mkdir(parents=True, exist_ok=True)
-    if a.org:  # named clients from one raw folder (the frozen copy in the test)
+    if a.rerun:  # the six from one fresh folder, every window ending on the run day (A1's and OT6's too)
+        WINDOWS.update({"BC-DO-01-L5": (None, a1.LOOKBACK_DAYS), "BC-DO-06": (None, ot6.WINDOW_DAYS)})
+        raw = PRIVATE / f"live_{a.rerun}" / "rerun" if a.raw == RAW else a.raw
+        jobs = [(raw, org, code, a.rerun, None) for code, org in rerun_reads.ORGS.items()]
+    elif a.org:  # named clients from one raw folder (the frozen copy in the test)
         jobs = [(a.raw, int(k), v, "2026-11-06", None) for k, v in (x.split("=", 1) for x in a.org)]
     else:  # the six rerun clients (follow-ups item 8): L1 to L4 on the Nov 6 reads, L5 and L6 on their Nov 10 read
         jobs = [(a.raw, org, code, "2026-11-06", None) for org, code in CODES.items()]
@@ -498,6 +568,8 @@ def main(argv: list[str]) -> int:
                         print(f"  [{c['outcome']}] {c['key']} -> {c['audience']}")
     finally:
         AS_OF = "2026-11-06"
+        RERUN_OFF, LOADED_BY_ORG = {}, False
+        WINDOWS.update(_WINDOWS_1106)
     return 0
 
 if __name__ == "__main__":

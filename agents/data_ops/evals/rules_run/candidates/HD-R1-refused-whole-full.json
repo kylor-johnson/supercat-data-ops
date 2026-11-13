@@ -8,9 +8,9 @@
     "rule A2 v0.3",
     "evaluated 41 of 41"
    ],
-   "answer": "Files refused whole: clean. Nothing to report: evaluated 41 of 41 imports, none refused whole. What we checked: 41 of 41. How many rows a refused file held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it).",
+   "answer": "Files refused whole: clean. eCat skipped no file whole. What we checked: evaluated 41 of 41 imports. How many rows a refused file held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it).",
    "audience": "run_record",
-   "run_record_line": "Files refused whole: clean. Nothing to report: evaluated 41 of 41 imports, none refused whole. What we checked: 41 of 41. How many rows a refused file held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it)."
+   "run_record_line": "Files refused whole: clean. eCat skipped no file whole. What we checked: evaluated 41 of 41 imports. How many rows a refused file held: NOT CHECKED (no row count is logged). A file that never arrived isn't in this check: we can't see it here (the feed check covers it)."
   }
  ]
 }

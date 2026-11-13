@@ -1,0 +1,150 @@
+{
+ "about": "LOCKED 45(d): Kylor's 16 \"don't send\" outputs from the rerun page, as he read them, kept as wrong answers that the\nplain-words gate must trip (evals/charter_lint.py, kind dont_send_passes; and 16 trip cases in the golden set).",
+ "source": "rerun page 2026-11-11, items graded don't send",
+ "items": [
+  {
+   "item": 1,
+   "client": "L1",
+   "check": "CO1",
+   "title": "Rows outside the catalog",
+   "kind": "client card",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "[Needs a yes] 1 line in your products file links a related item that isn't a product in eCat. Confirm once and we stop asking.\nYour products file of November 11, 2026 has 1 line that links a related item that isn't a product in eCat.\nIs this expected? Reply \"This is expected\" and we stop asking. We speak up again only if a new kind of line appears.\nDetails:\nWhy it looks expected: every line the log shows is for items that aren't active products in eCat, and the rest of the file loads.\nWhat we checked: 143 of 143 loads; 1 file type with rows outside the catalog (Products)."
+  },
+  {
+   "item": 2,
+   "client": "L1",
+   "check": "BC-DO-01-L5",
+   "title": "Orders to the ERP",
+   "kind": "client card",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "[Needs action] 1 order ($8,800.00) can't go to your ERP until its customer has a customer number.\nXXXX99 XXXX99 sent it from the iPad on October 27, 2026, but its customer has no customer number from your ERP, so it can't be sent. Nobody was notified about it.\nWant us to send this order to your ERP once its customer has a customer number? Reply \"Do it for me\" with the customer's number, or \"I'll do it myself\" (steps below).\nDetails:\nWhat happened:\n- 999999-999999-99, October 27: XXXX99, Confirmed, $8,800.00, from XXXX99 XXXX99\nWhat it means for you:\n- The order is in eCat but not in your ERP.\n- 855 of the 857 counted orders that reached SuperCat from your reps in this period reached your ERP; 22 not counted (from before the order push went live, or of an order type the client's rules don't send).\nHow to fix it yourself:\n1. In your ERP, set up each customer listed above (or find the number they already have).\n2. In the Admin Console, open each order, click Edit, and put the customer's number in \"Bill to code\". Save.\n3. Click Resend on the order. Resend alone won't work until \"Bill to code\" is filled in.\nOr approve and we fix it (reply \"Do it for me\"):\n- We put the customer's number on the order, send it to your ERP, and tell you when your ERP has it.\nAt the source:\n- A customer a rep adds on the iPad has no customer number from your ERP until it's set up there. Once it is, put the iPad's customer code in the MappedBillToCode column of your customers file, and the next customers load links the two (knowledge base: managing-rep-created-customers-local-customers).\nWhat we checked: 879 of 879 orders that reached SuperCat from your reps between May 15 and November 10, 2026 (submitted at least a day before this run), each checked for whether it reached your ERP."
+  },
+  {
+   "item": 3,
+   "client": "L2",
+   "check": "BC-DO-01-L5",
+   "title": "Orders to the ERP",
+   "kind": "client card",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "[Needs action] Your ERP refused 4 orders ($83,537.00) from your reps.\nYour reps sent them from the iPad between June 25 and August 7, 2026, and your ERP refused each one; its answer for each is under Details.\nCan you correct what your ERP names in each answer, in your ERP or on the order, and then click Resend on each? Reply \"Done\" once it's done, and we check the order reached your ERP.\nDetails:\nWhat happened:\n- 999999-999999-99, June 25: XXXX99, Confirmed Container, $28,392.00, from XXXX99 XXXX99; your ERP answered: \"Invalid Promo Code\"\n- 999999-999999-9, July 26: XXXX99, Confirmed, $6,985.00, from XXXX99 XXXX99; your ERP answered: \"Header Create Failed - Customer On Credit Hold (5680)\"\n- 999999-999999-9, August 7: XXXX99, Quote, $16,941.00, from XXXX99 XXXX99; your ERP answered: \"Customer number: 999999. No records found for the specified ShipTo = 1.\"\n- 999999-999999-9, August 7: XXXX99, Confirmed, $31,219.00, from XXXX99 XXXX99; your ERP answered: \"Customer number: 999999. No records found for the specified ShipTo = 1.\"\nWhat it means for you:\n- These orders are in eCat but not in your ERP.\n- 98 of the 108 orders that reached SuperCat from your reps in this period reached your ERP.\nHow to fix it yourself:\n1. XXXX99X your ERP's answer for each order under What happened.\n2. Correct what it names: in your ERP, or on the order in the Admin Console (open the order, click Edit, change it, Save).\n3. Click Resend on the order.\nAt the source:\n- Each answer under What happened names what your ERP refused. That is set in your ERP, so it's corrected there or on the order.\nWhat we checked: 108 of 108 orders that reached SuperCat from your reps between May 15 and November 10, 2026 (submitted at least a day before this run), each checked for whether it reached your ERP."
+  },
+  {
+   "item": 4,
+   "client": "L2",
+   "check": "BC-DO-06",
+   "title": "Orders sent and stored",
+   "kind": "client card",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "[Needs action] 1 order your reps sent isn't in your Orders list.\nYour reps' iPads show it as sent. It reached SuperCat, but we didn't save it. That's on us.\nWant us to add it to your Orders list? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nWhat happened:\n- 1 new order with nothing saved; the list is on your Order Recovery page.\nWhat it means for you:\n- It isn't in your Orders list until it is restored or sent again from the iPad.\n- Everything else is fine: the other 31 orders that reached SuperCat from your reps in that period are in your Orders list.\nHow to fix it yourself:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick the 1 order listed there.\n3. Leave \"Restore as\" on \"Use draft order type\", so it keeps the type your reps picked (as sent). Then click \"Restore selected\".\n4. It now shows in your Orders list. Let your reps know it went through.\nOr approve and we fix it (reply \"Do it for me\"):\n- We restore it, as the order type your reps picked, and tell you when it is in your Orders list.\nOn SuperCat's side:\n- Our server received it and didn't save it. That's SuperCat's failure, not your reps'; support looks into why for these orders.\nWhat we checked: 32 of 32 orders that reached SuperCat from your reps' iPads between October 12 and November 11, 2026, each matched against your Orders list."
+  },
+  {
+   "item": 5,
+   "client": "L3",
+   "check": "BC-DO-06",
+   "title": "Orders sent and stored",
+   "kind": "client card",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "[Needs action] 6 orders your reps sent aren't in your Orders list.\nYour reps' iPads show them as sent. They reached SuperCat, but we didn't save them. That's on us.\nWant us to add all 6 to your Orders list? Reply \"Do it for me\" (name the ones you want, if only some), or \"I'll do it myself\" (steps below).\nDetails:\nWhat happened:\n- 6 new orders with nothing saved; the list is on your Order Recovery page.\nWhat it means for you:\n- They aren't in your Orders list until they are restored or sent again from the iPad.\n- Everything else is fine: the other 43 orders that reached SuperCat from your reps in that period are in your Orders list.\nHow to fix it yourself:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick the 6 orders listed there.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type your reps picked (as sent). Then click \"Restore selected\".\n4. They now show in your Orders list. Let your reps know they went through.\nOr approve and we fix it (reply \"Do it for me\"):\n- We restore them, each as the order type your reps picked, and tell you when they are in your Orders list.\nOn SuperCat's side:\n- Our server received them and didn't save them. That's SuperCat's failure, not your reps'; support looks into why for these orders.\nWhat we checked: 49 of 49 orders that reached SuperCat from your reps' iPads between October 12 and November 11, 2026, each matched against your Orders list. 1 was sent twice with the same total; the second copy was not saved again, which is expected."
+  },
+  {
+   "item": 6,
+   "client": "L5",
+   "check": "EL1",
+   "title": "Every load",
+   "kind": "client card",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "[Needs action] 137 of your files from October 12 to November 11, 2026 were empty, so nothing in them loaded.\n119 products files held only the word \"null\" and 18 customers files were empty; each was turned away whole, so it changed nothing, and nothing in it loaded.\nCan you ask your Business Central partner not to send a file when the export comes back empty? Reply \"Done\" once they've changed it, and we watch the next loads.\nDetails:\nWhat happened:\n- 119 products files, October 12 to November 11, 2026: each held only the word \"null\"\n- 18 customers files, October 12 to November 9, 2026: each was empty\nWhat it means for you:\n- Nothing in those files loaded, so what eCat had stayed as it was, but those loads updated nothing.\n- One thing to know: if a customers export ever comes back with only its header row, that file isn't turned away: it deletes every customer and loads none.\nAt the source:\n- These files come from your Business Central partner: they are sent to your FTP folder, not made by SuperCat's own Business Central job.\nWhat we checked: 4049 of 4049 loads, 4 file types (Customers, Images, Inventory, Products)."
+  },
+  {
+   "item": 7,
+   "client": "L6",
+   "check": "CO1",
+   "title": "Rows outside the catalog",
+   "kind": "client card",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "[Needs a yes] About 45% of your daily sales file is left out. It looks expected. Confirm once and we stop asking.\nYour sales file of November 11, 2026 turned away 32,595 lines, about 45% of the file; 39,137 sales lines loaded, for 3,368 of your 3,479 customers.\nThe log names 50 of them: 42 are for items that aren't active products in eCat; 8 name a customer code eCat doesn't have.\nThe same pattern was in 30 loads from October 12 to November 11, 2026.\nIs this expected? Reply \"This is expected\" and we stop asking. We speak up again only if what loads falls by 10% or more, or a new kind of line appears.\nDetails:\nWhy it looks expected: most of the lines the log shows are for items that aren't active products in eCat, and the rest of the file loads.\nThe one thing to check: 8 lines name customer codes eCat doesn't have (167HO, XXX99, XXX9, XXX99, XXXX9). If those are closed accounts, that's fine; if they're live customers, they're missing from your customers file. These codes come from the 50 lines the log names; the log doesn't list the codes of the other 32,545. Once you've answered the question above, we ask about these codes on their own.\nWhat we checked: 197 of 197 loads; 2 file types with rows outside the catalog (Sales Data, Inventory)."
+  },
+  {
+   "item": 8,
+   "client": "L6",
+   "check": "BC-DO-11",
+   "title": "Customers loaded",
+   "kind": "client card",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "[Needs action] Customer #XX99 isn't on your reps' iPads.\nYour customers file of November 11 left it out: the buyer email isn't a valid email address. Until it loads, reps can't see it or write orders for it.\nWant us to correct this customer in that file and load it again? Reply \"Do it for me\", or \"I'll do it myself\" (steps below).\nDetails:\nWhat happened:\n- #XX99: the buyer email isn't a valid email address\nWhat it means for you:\n- Until a file with it loads, reps can't look this customer up or write orders for it.\nHow to fix it yourself:\n1. Correct the customer in your customers file as named above.\n2. In the Admin Console, go to Tools → Upload Data → Customers and upload the file (or put it in your FTP /data folder as before).\n3. When it has loaded, sync an iPad and look up this customer.\nOr approve and we fix it (reply \"Do it for me\"):\n- We correct the customer named above in the file you sent, load it, and tell you when it is on the iPad.\nAt the source:\n- The values are in the file as it was made. Each customers file replaces the whole list, so the next file leaves the same customer out again unless it's corrected where the file is made.\nWhat we checked: 92 of 92 customer files loaded between August 13 and November 11, 2026, each checked for customers it left out."
+  },
+  {
+   "item": 9,
+   "client": "L6",
+   "check": "BC-DO-06",
+   "title": "Orders sent and stored",
+   "kind": "client card",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "[Needs action] 3 orders your reps sent aren't in your Orders list.\nYour reps' iPads show them as sent. They reached SuperCat, but we didn't save them. That's on us.\nWant us to add the 2 that can be restored to your Orders list? Reply \"Do it for me\" (name the ones you want, if only some), or \"I'll do it myself\" (steps below).\nDetails:\nWhat happened:\n- 3 new orders with nothing saved; 2 of them can be restored from your Order Recovery page.\n- 1 of the 3 can't be restored there: SuperCat has its sent copy, but it came through with no order number or no items, so it has to be sent again from the iPad.\nWhat it means for you:\n- They aren't in your Orders list until they are restored or sent again from the iPad.\n- Everything else is fine: the other 424 orders that reached SuperCat from your reps in that period are in your Orders list.\nHow to fix it yourself:\n1. In the Admin Console, open Orders → Order Recovery.\n2. Tick the 2 orders listed there.\n3. Leave \"Restore as\" on \"Use draft order type\", so each keeps the type your reps picked (as sent). Then click \"Restore selected\".\n4. They now show in your Orders list. Let your reps know they went through.\nOr approve and we fix it (reply \"Do it for me\"):\n- We restore them, each as the order type your reps picked, and tell you when they are in your Orders list.\nOn SuperCat's side:\n- Our server received them and didn't save them. That's SuperCat's failure, not your reps'; support looks into why for these orders.\nWhat we checked: 427 of 427 orders that reached SuperCat from your reps' iPads between October 12 and November 11, 2026, each matched against your Orders list. 4 were sent twice with the same total; the second copy was not saved again, which is expected."
+  },
+  {
+   "item": 10,
+   "client": "L1",
+   "check": "RV1",
+   "title": "Loads with refused lines or warnings",
+   "kind": "support note",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "For review: 5 accepted files from October 20 to November 10, 2026 had refused rows or warnings (evaluated 115 of 115 imports in the last 30 days; 786 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check, not here). Products: 4 of 12 files, 9 rows refused. Most frequent: \"Item not found\" in 4 files (9 rows). Customers: 1 of 37 files, 1 rows refused. Most frequent: \"error=Validation failed: Code has already been taken: Customer # = N\" in 1 file (1 rows). None was rejected whole. Approve an issue once it is expected and it will not be flagged again.\nDetails:\nWhat it means for the client:\n- Each refused row didn't load and the rest of each file did; a warning is on a row that was saved (server code: a refused row is skipped, the others are saved).\nAt the source:\n- Products: each refused row is corrected in the file where it is made, then the file is sent again. A file that replaces the whole set (customers, inventory) leaves the same rows out again until then.\nOn SuperCat's side:\n- Customers: SuperCat pull job (QuickBooks customer import) (client data map X9-X9, Verified). SuperCat makes this file, so support corrects the refused rows where SuperCat builds it; nothing for the client to send again.\nFor SuperCat support (not shown to the client):"
+  },
+  {
+   "item": 11,
+   "client": "L1",
+   "check": "BC-DO-11",
+   "title": "Customers loaded",
+   "kind": "support note",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "Every customer in the last customers file loaded.\nWhat we checked: 46 of 46 customer files loaded between August 25 and November 11, 2026, each checked for customers it left out.\nFor SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); a missing required column, more than a thousand skipped rows, an over-long line or any other exception turns the whole file away; … (whole line in the fold below)\n- 46 loads of the customers file (9999-99-99 12:53 to 9999-99-99 13:19 UTC): 46 accepted, 0 turned away whole.\n- The latest accepted (9999-99-99 13:19 UTC) skipped 0 rows.\n- 867 customers now.\n- Rows skipped on 1 accepted load in a row, 9999-99-99 18:31 to 9999-99-99 18:31 UTC (up to 1 a load); loaded again: 9999-99-99 18:36.\n- Rows skipped on 2 accepted loads in a row, 9999-99-99 19:15 to 9999-99-99 14:41 UTC (up to 47 a load); loaded again: 9999-99-99 14:55.\n- Rows skipped on 1 accepted load in a row, 9999-99-99 13:51 to 9999-99-99 13:51 UTC (up to 1 a load); loaded again: 9999-99-99 14:05.\n- Serves: none named.\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old va … (whole line in the fold below)\n- Not checked: customers on lines skipped with a warning for bad quoting; a full replace deletes them too."
+  },
+  {
+   "item": 12,
+   "client": "L1",
+   "check": "BC-DO-09",
+   "title": "Feeds still arriving",
+   "kind": "support note",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "[Needs action] Customers and Inventory missed 5 of 46 scheduled loads since October 20, 2026.\nDetails:\nWhat happened:\n- Customers: loads nightly (client context record X9-X9, Verified); missed November 2, 3 and 5; last load November 11, 2026, usually by 06:10 UTC\n- Inventory: loads nightly (client context record X9-X9, Verified); missed October 21 and November 3; last load November 11, 2026, usually by 07:03 UTC\nWhat it means for the client:\n- On each missed day, the customers and inventory reps saw stayed as they were after the last load before it.\nOn SuperCat's side:\n- These loads are SuperCat's own job (Customers: SuperCat pull from QuickBooks (client context record X9-X9, Verified); Inventory: SuperCat builds the inventory file from QuickBooks on-hand quantities (client context record X9-X9, Verified)). Support checks the job's log for those days and runs a missed day again the same morning.\nWhat we checked: 2 of 6 file types load on a schedule the client context record confirms and were checked day by day. Not watched for misses: Images (loads irregularly, client context record X9-X9, Inferred), Portal Invoices (loads nightly by the record, Inferred: NOT CHECKED), Portal Orders (loads nightly by the record, Inferred: NOT CHECKED) and Products (loads by hand, client context record X9-X9, Verified).\nFor SuperCat support (not shown to the client):\n- Customers: loads nightly (client context record X9-X9, Verified); missed November 2, 3 and 5; last load November 11, 2026, usually by 06:10 UTC\n- Inventory: loads nightly (client context record X9-X9, Verified); missed October 21 and November 3; last load November 11, 2026, usually by 07:03 UTC\n- A connector run leaves only the import_events row of each file it produces; success pings the snitch and failure goes to Rollbar (supercat_server CronTask.run_*). What stopped is not visible here.\n- Not checked: the import host's crontab, the connector's snitch, Rollbar for the connector's import error, the FTP folder."
+  },
+  {
+   "item": 13,
+   "client": "L2",
+   "check": "BC-DO-11",
+   "title": "Customers loaded",
+   "kind": "support note",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "[Needs action] A finding whose card failed the claim check: the support note names the sentence dropped.\nWhat we found:\n- All 21 rows: a value eCat couldn't accept (SuperCat support will check it with you)\nWhat we checked: 10 of 10 customer files loaded between August 13 and November 9, 2026, each checked for customers it left out.\nFor SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); a missing required column, more than a thousand skipped rows, an over-long line or any other exception turns the whole file away; … (whole line in the fold below)\n- 10 loads of the customers file (9999-99-99 19:30 to 9999-99-99 21:23 UTC): 10 accepted, 0 turned away whole.\n- The latest accepted (9999-99-99 21:23 UTC) skipped 21 rows.\n- 6,131 customers now.\n- Rows skipped on 10 accepted loads in a row, 9999-99-99 19:30 to 9999-99-99 21:23 UTC (up to 568 a load); loaded again: not yet.\n- Left out since 9999-99-99 19:30 UTC, a day or more: client card.\n- Serves: none named.\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old va … (whole line in the fold below)\n- Not checked: customers on lines skipped with a warning for bad quoting; a full replace deletes them too.\n- Dropped from the card by the claim check (subject_matches: unit 'customers' on lost, a count of refused_lines): \"[Needs action] 21 customers aren't on your reps' iPads.\""
+  },
+  {
+   "item": 14,
+   "client": "L2",
+   "check": "BC-DO-05",
+   "title": "Pictures an import failed",
+   "kind": "support note",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "[Not checked] The picture check didn't run: the product read came back full, so part of the catalog is missing from it.\nWhat we checked: 0 of 40,000 rows read were judged.\nFor SuperCat support (not shown to the client):"
+  },
+  {
+   "item": 15,
+   "client": "L3",
+   "check": "BC-DO-11",
+   "title": "Customers loaded",
+   "kind": "support note",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "Every customer in the last customers file loaded.\nWhat we checked: 6 of 6 customer files loaded between September 16 and November 4, 2026, each checked for customers it left out.\nFor SuperCat support (not shown to the client):\n- A customers load skips each row that fails a check (one line per row in the import log); a missing required column, more than a thousand skipped rows, an over-long line or any other exception turns the whole file away; … (whole line in the fold below)\n- 6 loads of the customers file (9999-99-99 23:27 to 9999-99-99 16:02 UTC): 6 accepted, 0 turned away whole.\n- The latest accepted (9999-99-99 16:02 UTC) skipped 0 rows.\n- 103 customers now.\n- Rows skipped on 1 accepted load in a row, 9999-99-99 23:27 to 9999-99-99 23:27 UTC (up to 4 a load); loaded again: 9999-99-99 23:29.\n- Serves: none named.\n- Not checked: rows per file (the log keeps skipped lines, not row counts; customers now plus skipped is the estimate); customers a file left out on purpose (a diff is never this check's signal: Kylor's call); the old va … (whole line in the fold below)\n- Not checked: customers on lines skipped with a warning for bad quoting; a full replace deletes them too."
+  },
+  {
+   "item": 16,
+   "client": "L3",
+   "check": "BC-DO-09",
+   "title": "Feeds still arriving",
+   "kind": "support note",
+   "grade": "don't send: \"this reads like only me and the agent could understand\"",
+   "text": "[Not checked] No file loads on a daily rhythm here.\nWhat we checked: 0 of 3 file types load daily. Customers, Images and Products load irregularly and aren't watched.\nFor SuperCat support (not shown to the client):"
+  }
+ ]
+}

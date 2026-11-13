@@ -4,8 +4,8 @@
   "check": "DO-01",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -18,11 +18,49 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "2 orders submitted between July 9 and September 4, 2026 failed on their one attempt to reach your ERP and have not reached it since (evaluated 13 of 13 orders with a failed send in the last 180 days; 10 are order types your ERP has taken none of in that time, so they are not counted)."
+   "What's wrong: They failed to go to the client's ERP and haven't gone since. Each was tried once and not sent again. 10 are order types the client's ERP has taken none of in that time, so they are not counted."
   ]
  },
  {
   "case": "DO-01-failure",
+  "check": "DO-01",
+  "output": "note",
+  "typed": false,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "DO-01-counterexample",
+  "check": "DO-01",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "DO-01-counterexample",
   "check": "DO-01",
   "output": "note",
   "typed": false,
@@ -38,15 +76,18 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); a cart cleared on the iPad before it was sent."
   ]
  },
  {
-  "case": "DO-01-counterexample",
-  "check": "DO-01",
+  "case": "DO-02-failure",
+  "check": "DO-02",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -60,50 +101,12 @@
   ]
  },
  {
-  "case": "DO-01-counterexample",
-  "check": "DO-01",
+  "case": "DO-02-failure",
+  "check": "DO-02",
   "output": "note",
   "typed": false,
   "parts": 2,
   "kept": 2,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "DO-02-failure",
-  "check": "DO-02",
-  "output": "card",
-  "typed": false,
-  "parts": 1,
-  "kept": 1,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "DO-02-failure",
-  "check": "DO-02",
-  "output": "note",
-  "typed": false,
-  "parts": 1,
-  "kept": 1,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -143,8 +146,30 @@
   "check": "DO-04",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "What's wrong: 1 order submitted on the iPad, on August 7, 2026 (1 item), has no matching order in Admin Console → Orders."
+  ]
+ },
+ {
+  "case": "DO-04-failure",
+  "check": "DO-04",
+  "output": "note",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -184,8 +209,8 @@
   "check": "DO-06",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -203,8 +228,8 @@
   "check": "DO-06",
   "output": "note",
   "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -215,6 +240,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: how many rows a file eCat skipped held (the import log doesn't count rows); a file that never arrived (the missed-files watch covers that)."
   ]
  },
  {
@@ -241,8 +269,8 @@
   "check": "BC-DO-12",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -260,8 +288,8 @@
   "check": "BC-DO-12",
   "output": "note",
   "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -298,8 +326,27 @@
   "check": "BC-DO-10",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "BC-DO-10-failure",
+  "check": "BC-DO-10",
+  "output": "note",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -339,8 +386,30 @@
   "check": "DO-12",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 2,
+  "kept": 2,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "What happened: No order has been placed yet, so there is nothing to compare price codes against."
+  ]
+ },
+ {
+  "case": "DO-12-not-live",
+  "check": "DO-12",
+  "output": "note",
+  "typed": false,
+  "parts": 3,
+  "kept": 3,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -358,8 +427,8 @@
   "check": "DO-13",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -372,7 +441,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Price level 98 is visible and is the default for 8 customers, but none of 60 sampled active products has a price at that level (evaluated 60 of 5278 active products)."
+   "What's wrong: Price level 98 is visible and is the default for 8 customers, but none of 60 sampled products in eCat has a price at that level."
   ]
  },
  {
@@ -380,8 +449,8 @@
   "check": "DO-13",
   "output": "note",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -421,15 +490,12 @@
   "check": "RV1",
   "output": "card",
   "typed": true,
-  "parts": 6,
-  "kept": 6,
+  "parts": 7,
+  "kept": 7,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [],
-  "quantifiers_not_checked": [
-   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
-  ]
+  "not_checked": []
  },
  {
   "case": "RV1-failure",
@@ -467,8 +533,8 @@
   "check": "DO-14",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -481,7 +547,9 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "For review before this customers file loads: it would replace all 3,418 live customers, and it is poorer than what is live (evaluated 4 of 4 columns compared). Addresses: the file fills the bill-to address on 749 of 3,517 rows; live has it on 3,418 of 3,418, so about 2,669 addresses would be blanked. Price levels: every customer would move from a discount-net level to a list level (49 of 49 sampled customers differ). City and state also differ on 45% and 26% of sampled customers. Is this change intended, or is the file missing data? Mark it intended and it will not be flagged again; otherwise send a corrected file."
+   "[Needs action] If this customers file comes in, it replaces all 3,418 live customers with poorer data.",
+   "What's wrong: Addresses: the file fills the bill-to address on 749 of 3,517 rows; live has it on 3,418 of 3,418, so about 2,669 addresses would be blanked. Price levels: every customer would move from a discount-net level to a list level (49 of 49 sampled customers differ). City and state also differ on 45% and 26% of sampled customers.",
+   "Why it matters: Reps would lose those addresses on the iPad, and every customer would be priced at list."
   ]
  },
  {
@@ -489,8 +557,8 @@
   "check": "DO-14",
   "output": "note",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -530,8 +598,8 @@
   "check": "BC-DO-06",
   "output": "card",
   "typed": false,
-  "parts": 16,
-  "kept": 16,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -549,8 +617,8 @@
   "check": "BC-DO-06",
   "output": "note",
   "typed": false,
-  "parts": 8,
-  "kept": 8,
+  "parts": 16,
+  "kept": 16,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -563,6 +631,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); an order still on the iPad, not sent yet; a cart cleared on the iPad before it was sent; why the server didn't save an order (we don't read Rollbar or the server logs); whether any saved order was later deleted or hidden from Admin Console → Orders (the read matches an order by its number or the id the iPad gave it).",
+   "Every other order sent in that period has an order saved in eCat.",
    "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 0, changed revisions 268, same-total repeats 1,169 (not counted).",
    "Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record."
   ]
@@ -610,8 +680,8 @@
   "check": "BC-DO-07",
   "output": "card",
   "typed": false,
-  "parts": 11,
-  "kept": 11,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -624,7 +694,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "These versions can drop an order or send one twice. The current version, build 20260909, has every fix we know of."
+   "What's wrong: These versions can drop an order or send one twice. The current version, build 20260909, has every fix we know of."
   ]
  },
  {
@@ -632,8 +702,8 @@
   "check": "BC-DO-07",
   "output": "note",
   "typed": false,
-  "parts": 6,
-  "kept": 6,
+  "parts": 10,
+  "kept": 10,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -654,8 +724,8 @@
   "check": "BC-DO-07",
   "output": "card",
   "typed": false,
-  "parts": 12,
-  "kept": 12,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -668,7 +738,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "These versions can drop an order or send one twice. The current version, build 20260909, has every fix we know of."
+   "What's wrong: These versions can drop an order or send one twice. The current version, build 20260909, has every fix we know of."
   ]
  },
  {
@@ -676,8 +746,8 @@
   "check": "BC-DO-07",
   "output": "note",
   "typed": false,
-  "parts": 5,
-  "kept": 5,
+  "parts": 10,
+  "kept": 10,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -695,8 +765,8 @@
   "check": "BC-DO-06",
   "output": "card",
   "typed": false,
-  "parts": 22,
-  "kept": 22,
+  "parts": 14,
+  "kept": 14,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -709,7 +779,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Want us to add all 4 to your Orders list? Reply \"Do it for me\" (name the ones you want, if only some), or \"I'll do it myself\" (steps below)."
+   "What's wrong: SuperCat got them (October 2 to October 17, 2026, $7,029.00), but no order was saved for them.",
+   "Want us to add all 4 to Admin Console → Orders? Reply \"Do it for me\" (name the ones you want, if only some), or \"I'll do it myself\" (steps above)."
   ]
  },
  {
@@ -717,8 +788,8 @@
   "check": "BC-DO-06",
   "output": "note",
   "typed": false,
-  "parts": 10,
-  "kept": 10,
+  "parts": 18,
+  "kept": 18,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -731,6 +802,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); an order still on the iPad, not sent yet; a cart cleared on the iPad before it was sent; why the server didn't save an order (we don't read Rollbar or the server logs); whether any saved order was later deleted or hidden from Admin Console → Orders (the read matches an order by its number or the id the iPad gave it).",
+   "Every other order sent in that period has an order saved in eCat.",
    "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 4, changed revisions 0, same-total repeats 1 (not counted)."
   ]
  },
@@ -758,27 +831,8 @@
   "check": "BC-DO-06",
   "output": "card",
   "typed": false,
-  "parts": 19,
-  "kept": 19,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "BC-DO-06-partly-restorable",
-  "check": "BC-DO-06",
-  "output": "note",
-  "typed": false,
-  "parts": 10,
-  "kept": 10,
+  "parts": 11,
+  "kept": 11,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -791,7 +845,32 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 1, changed revisions 0, same-total repeats 4 (not counted)."
+   "What's wrong: SuperCat got it (October 16, 2026, $8,983.00), but no order was saved for it."
+  ]
+ },
+ {
+  "case": "BC-DO-06-partly-restorable",
+  "check": "BC-DO-06",
+  "output": "note",
+  "typed": false,
+  "parts": 18,
+  "kept": 18,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); an order still on the iPad, not sent yet; a cart cleared on the iPad before it was sent; why the server didn't save an order (we don't read Rollbar or the server logs); whether any saved order was later deleted or hidden from Admin Console → Orders (the read matches an order by its number or the id the iPad gave it).",
+   "Every other order sent in that period has an order saved in eCat.",
+   "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 1, changed revisions 0, same-total repeats 4 (not counted).",
+   "Held (LOCKED 43b): the test-order question about Test Store A and Test Store B isn't on this card (one question per card); it gets its own card on the first run where no other order on this card is still open, not on a reply to this card."
   ]
  },
  {
@@ -818,8 +897,8 @@
   "check": "BC-DO-01-L4",
   "output": "card",
   "typed": false,
-  "parts": 11,
-  "kept": 11,
+  "parts": 7,
+  "kept": 7,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -832,7 +911,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "[Needs action] A $10,029.00 Quote from Sam Ortiz for Willow Creek Homes is saved in SuperCat but never went to your ERP."
+   "[Needs action] A $10,029.00 Quote from Sam Ortiz for Willow Creek Homes is saved in SuperCat but never went to the client's ERP."
   ]
  },
  {
@@ -840,8 +919,8 @@
   "check": "BC-DO-01-L4",
   "output": "note",
   "typed": false,
-  "parts": 9,
-  "kept": 9,
+  "parts": 12,
+  "kept": 12,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -900,8 +979,8 @@
   "check": "BC-DO-01-L4",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -914,7 +993,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "So no order can be held back from one."
+   "What happened: So no order can be kept from going to one."
   ]
  },
  {
@@ -922,8 +1001,30 @@
   "check": "BC-DO-01-L4",
   "output": "note",
   "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "parts": 5,
+  "kept": 5,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); a cart cleared on the iPad before it was sent."
+  ]
+ },
+ {
+  "case": "BC-DO-06-reviewed",
+  "check": "BC-DO-06",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -938,63 +1039,6 @@
  },
  {
   "case": "BC-DO-06-reviewed",
-  "check": "BC-DO-06",
-  "output": "card",
-  "typed": false,
-  "parts": 2,
-  "kept": 2,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "BC-DO-06-reviewed",
-  "check": "BC-DO-06",
-  "output": "note",
-  "typed": false,
-  "parts": 4,
-  "kept": 4,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "BC-DO-06-partly-set-aside",
-  "check": "BC-DO-06",
-  "output": "card",
-  "typed": false,
-  "parts": 16,
-  "kept": 16,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "BC-DO-06-partly-set-aside",
   "check": "BC-DO-06",
   "output": "note",
   "typed": false,
@@ -1012,6 +1056,49 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); an order still on the iPad, not sent yet; a cart cleared on the iPad before it was sent; why the server didn't save an order (we don't read Rollbar or the server logs); whether any saved order was later deleted or hidden from Admin Console → Orders (the read matches an order by its number or the id the iPad gave it)."
+  ]
+ },
+ {
+  "case": "BC-DO-06-partly-set-aside",
+  "check": "BC-DO-06",
+  "output": "card",
+  "typed": false,
+  "parts": 8,
+  "kept": 8,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "BC-DO-06-partly-set-aside",
+  "check": "BC-DO-06",
+  "output": "note",
+  "typed": false,
+  "parts": 16,
+  "kept": 16,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); an order still on the iPad, not sent yet; a cart cleared on the iPad before it was sent; why the server didn't save an order (we don't read Rollbar or the server logs); whether any saved order was later deleted or hidden from Admin Console → Orders (the read matches an order by its number or the id the iPad gave it).",
+   "Every other order sent in that period has an order saved in eCat.",
    "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 0, changed revisions 5, same-total repeats 518 (not counted).",
    "Changed revisions never show on Order Recovery (it matches by number or uuid). The order numbers are in the run record."
   ]
@@ -1107,8 +1194,8 @@
   "check": "BC-DO-01-L5",
   "output": "card",
   "typed": true,
-  "parts": 4,
-  "kept": 4,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1131,8 +1218,8 @@
   "check": "BC-DO-09",
   "output": "card",
   "typed": false,
-  "parts": 12,
-  "kept": 12,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1145,7 +1232,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Images, Inventory, Product Stories, Products and Taxonomies usually have a file every day. None has arrived since September 30, 2026. Other files did load in that time (Customers), so imports were running."
+   "What's wrong: Images, Inventory, Product Stories, Products and Taxonomies usually have a file every day. None has come in since September 30, 2026. Other files did come in during that time (Customers), so imports were running."
   ]
  },
  {
@@ -1153,8 +1240,8 @@
   "check": "BC-DO-09",
   "output": "note",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 10,
+  "kept": 10,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1167,6 +1254,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "We couldn't check: files that don't come every day (we don't watch them yet); why a file didn't come (we don't read the jobs' missed-run alarm or Rollbar); whether a file came but left no trace (a misnamed file, a products file sent in parts without its finishing file, or file imports switched off).",
    "A connector run leaves only the import_events row of each file it produces; success pings the snitch and failure goes to Rollbar (supercat_server CronTask.run_*). What stopped is not visible here.",
    "Other file types loaded in the gap (Customers): the import itself ran (Inferred: the files never arrived)."
   ]
@@ -1214,8 +1302,8 @@
   "check": "BC-DO-09",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1233,27 +1321,8 @@
   "check": "BC-DO-09",
   "output": "note",
   "typed": false,
-  "parts": 2,
-  "kept": 2,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "BC-DO-05-failure",
-  "check": "BC-DO-05",
-  "output": "card",
-  "typed": false,
-  "parts": 33,
-  "kept": 33,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1266,6 +1335,29 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "We couldn't check: files that don't come every day (we don't watch them yet); why a file didn't come (we don't read the jobs' missed-run alarm or Rollbar)."
+  ]
+ },
+ {
+  "case": "BC-DO-05-failure",
+  "check": "BC-DO-05",
+  "output": "card",
+  "typed": false,
+  "parts": 28,
+  "kept": 28,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Why it matters: On the iPad, each product shows an empty picture, so reps show customers products with no picture.",
    "Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches."
   ]
  },
@@ -1274,8 +1366,8 @@
   "check": "BC-DO-05",
   "output": "note",
   "typed": false,
-  "parts": 8,
-  "kept": 8,
+  "parts": 16,
+  "kept": 16,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1288,6 +1380,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "Why it matters: On the iPad, each product shows an empty picture, so reps show customers products with no picture.",
+   "We couldn't check: pictures in the FTP folder that no import tried (we don't read the FTP folder); why a picture the products file names was never uploaded.",
    "By product: a little off (dash for underscore, extension, hidden character or space) 19 (dash 17, extension 1, hidden 1; 12 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 1,491 (143 sold; main-name endings: _front 1,459, _alt1 31, _angle1 1); no picture named 45.",
    "Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card."
   ]
@@ -1297,8 +1391,8 @@
   "check": "BC-DO-05",
   "output": "card",
   "typed": false,
-  "parts": 14,
-  "kept": 14,
+  "parts": 10,
+  "kept": 10,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1311,6 +1405,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "Why it matters: On the iPad, the product shows an empty picture, so reps show customers product with no picture.",
    "Upload pictures as .jpg: the picture names in your products file are always read as .jpg, so a .png or .tif never matches."
   ]
  },
@@ -1318,170 +1413,6 @@
   "case": "BC-DO-05-tif",
   "check": "BC-DO-05",
   "output": "note",
-  "typed": false,
-  "parts": 10,
-  "kept": 10,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "By product: a little off (dash for underscore, extension, hidden character or space) 1 (extension 1; 1 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,933 (6 sold; main-name endings: (item number only) 4,930, _z140 1, _22z22 1, _pp261 1); no picture named 2.",
-   "Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.",
-   "Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.",
-   "Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10."
-  ]
- },
- {
-  "case": "BC-DO-05-counterexample",
-  "check": "BC-DO-05",
-  "output": "card",
-  "typed": false,
-  "parts": 25,
-  "kept": 25,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "[Needs action] 21 products can't show a picture: the import refused or couldn't match the picture names, but none sold in the last year or is new.",
-   "Names the import refused (/, ( or )): 21. Pictures uploaded a little off from the name the products file asks for: 0. Support only: nothing shows the client needs these."
-  ]
- },
- {
-  "case": "BC-DO-05-counterexample",
-  "check": "BC-DO-05",
-  "output": "note",
-  "typed": false,
-  "parts": 9,
-  "kept": 9,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,934 (7 sold; main-name endings: (item number only) 4,931, _z140 1, _22z22 1, _pp261 1); no picture named 2.",
-   "Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.",
-   "Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.",
-   "Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10."
-  ]
- },
- {
-  "case": "BC-DO-05-hidden",
-  "check": "BC-DO-05",
-  "output": "card",
-  "typed": false,
-  "parts": 38,
-  "kept": 38,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "\"Require Photos?\" is on, so a product without a picture isn't sent to the iPad, and these have no picture yet."
-  ]
- },
- {
-  "case": "BC-DO-05-hidden",
-  "check": "BC-DO-05",
-  "output": "note",
-  "typed": false,
-  "parts": 7,
-  "kept": 7,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 0 (0 sold; main-name endings: none); no picture named 43."
-  ]
- },
- {
-  "case": "BC-DO-08-failure",
-  "check": "BC-DO-08",
-  "output": "card",
-  "typed": false,
-  "parts": 24,
-  "kept": 24,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Each inventory file replaces all the inventory before it, so only the last file's items keep their stock. Right now 7 collections (436 products) have no stock loaded.",
-   "Can your team send one inventory file with all your items in it? Reply \"Done\" once it's done, and we check the next load.",
-   "Put every collection's items in one inventory file."
-  ]
- },
- {
-  "case": "BC-DO-08-failure",
-  "check": "BC-DO-08",
-  "output": "note",
-  "typed": false,
-  "parts": 10,
-  "kept": 10,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
-   "15 collections of 5+ products in the product file; 567 of 1,026 products have inventory; 567 inventory rows in all."
-  ]
- },
- {
-  "case": "BC-DO-08-held",
-  "check": "BC-DO-08",
-  "output": "card",
   "typed": false,
   "parts": 17,
   "kept": 17,
@@ -1497,16 +1428,21 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Two different inventory files took turns until 2026-10-12. The same file has loaded every time since 2026-10-15."
+   "Why it matters: On the iPad, the product shows an empty picture, so reps show customers product with no picture.",
+   "We couldn't check: pictures in the FTP folder that no import tried (we don't read the FTP folder); why a picture the products file names was never uploaded.",
+   "By product: a little off (dash for underscore, extension, hidden character or space) 1 (extension 1; 1 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,933 (6 sold; main-name endings: (item number only) 4,930, _z140 1, _22z22 1, _pp261 1); no picture named 2.",
+   "Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.",
+   "Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.",
+   "Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10."
   ]
  },
  {
-  "case": "BC-DO-08-held",
-  "check": "BC-DO-08",
-  "output": "note",
+  "case": "BC-DO-05-counterexample",
+  "check": "BC-DO-05",
+  "output": "card",
   "typed": false,
-  "parts": 10,
-  "kept": 10,
+  "parts": 23,
+  "kept": 23,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1519,6 +1455,171 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "[Needs action] 21 products can't show a picture: eCat dropped or couldn't match the picture names, but none sold in the last year or is new.",
+   "What's wrong: Names eCat dropped (/, ( or )): 21. Pictures uploaded a little off from the name the products file asks for: 0. Support only: nothing shows the client needs these."
+  ]
+ },
+ {
+  "case": "BC-DO-05-counterexample",
+  "check": "BC-DO-05",
+  "output": "note",
+  "typed": false,
+  "parts": 12,
+  "kept": 12,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: pictures in the FTP folder that no import tried (we don't read the FTP folder); why a picture the products file names was never uploaded.",
+   "By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 21 (0 sold); named but never uploaded 4,934 (7 sold; main-name endings: (item number only) 4,931, _z140 1, _22z22 1, _pp261 1); no picture named 2.",
+   "Refused: a picture name with / ( or ) is dropped at every products load with a warning (136 products loads in 16 days). The count is a floor: the import logs read were cut at 30,000 characters each, so a product whose refused name was past the cut counts as naming no picture.",
+   "Named but never uploaded is not an import failure (Kylor 2026-11-03): kept off the client card.",
+   "Named but never uploaded, by category code: QXO 4,848, WUP 18, OPPX 10."
+  ]
+ },
+ {
+  "case": "BC-DO-05-hidden",
+  "check": "BC-DO-05",
+  "output": "card",
+  "typed": false,
+  "parts": 34,
+  "kept": 34,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "What's wrong: \"Require Photos?\" is on, so a product without a picture isn't sent to the iPad, and these have no picture yet."
+  ]
+ },
+ {
+  "case": "BC-DO-05-hidden",
+  "check": "BC-DO-05",
+  "output": "note",
+  "typed": false,
+  "parts": 14,
+  "kept": 14,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: pictures in the FTP folder that no import tried (we don't read the FTP folder); why a picture the products file names was never uploaded.",
+   "By product: a little off (dash for underscore, extension, hidden character or space) 0 (none; 0 sold in 365 days); name refused by the import 0 (0 sold); named but never uploaded 0 (0 sold; main-name endings: none); no picture named 43."
+  ]
+ },
+ {
+  "case": "BC-DO-08-failure",
+  "check": "BC-DO-08",
+  "output": "card",
+  "typed": false,
+  "parts": 21,
+  "kept": 21,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "What's wrong: Each inventory file replaces all the inventory before it, so only the last file's items keep their stock. Right now 7 collections (436 products) have no stock.",
+   "Put every collection's items in one inventory file.",
+   "Can your team send one inventory file with all your items in it? Reply \"Done\" once it's done, and we'll check the next file."
+  ]
+ },
+ {
+  "case": "BC-DO-08-failure",
+  "check": "BC-DO-08",
+  "output": "note",
+  "typed": false,
+  "parts": 17,
+  "kept": 17,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: whether the stock numbers match the ERP; stock before the latest inventory file (eCat keeps only today's stock).",
+   "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
+   "15 collections of 5+ products in the product file; 567 of 1,026 products have inventory; 567 inventory rows in all."
+  ]
+ },
+ {
+  "case": "BC-DO-08-held",
+  "check": "BC-DO-08",
+  "output": "card",
+  "typed": false,
+  "parts": 15,
+  "kept": 15,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "What happened: Two different inventory files took turns until 2026-10-12. The same file has come in every time since 2026-10-15."
+  ]
+ },
+ {
+  "case": "BC-DO-08-held",
+  "check": "BC-DO-08",
+  "output": "note",
+  "typed": false,
+  "parts": 13,
+  "kept": 13,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: whether the stock numbers match the ERP; stock before the latest inventory file (eCat keeps only today's stock).",
    "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
    "15 collections of 5+ products in the product file; 987 of 1,026 products have inventory; 1,887 inventory rows in all.",
    "Two file shapes took turns until 2026-10-12 (last switch back); one shape every load since 2026-10-15."
@@ -1548,27 +1649,8 @@
   "check": "BC-DO-08",
   "output": "card",
   "typed": false,
-  "parts": 17,
-  "kept": 17,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "BC-DO-08-clean",
-  "check": "BC-DO-08",
-  "output": "note",
-  "typed": false,
-  "parts": 8,
-  "kept": 8,
+  "parts": 15,
+  "kept": 15,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1581,6 +1663,29 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "What happened: 100 inventory files from 2026-10-05 to 2026-10-21 13:00 UTC, none with a warning, so we couldn't tell them apart."
+  ]
+ },
+ {
+  "case": "BC-DO-08-clean",
+  "check": "BC-DO-08",
+  "output": "note",
+  "typed": false,
+  "parts": 11,
+  "kept": 11,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: whether the stock numbers match the ERP; stock before the latest inventory file (eCat keeps only today's stock).",
    "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
    "13 collections of 5+ products in the product file; 3,724 of 6,632 products have inventory; 3,724 inventory rows in all.",
    "No load had a warning, so the log cannot tell one file from another. The health record (each run's counts per collection) will."
@@ -1591,8 +1696,8 @@
   "check": "BC-DO-08",
   "output": "card",
   "typed": false,
-  "parts": 17,
-  "kept": 17,
+  "parts": 15,
+  "kept": 15,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1605,8 +1710,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "[Needs action] No collection has inventory loaded.",
-   "Every collection is empty after the last inventory load (2026-11-03 07:01 UTC), so this is not one file replacing another. Support only: nothing goes to the client from this check."
+   "[Needs action] No collection has stock.",
+   "What's wrong: Every collection is empty after the last inventory file (2026-11-03 07:01 UTC), so this is not one file replacing another. Support only: nothing goes to the client from this."
   ]
  },
  {
@@ -1614,8 +1719,8 @@
   "check": "BC-DO-08",
   "output": "note",
   "typed": false,
-  "parts": 8,
-  "kept": 8,
+  "parts": 11,
+  "kept": 11,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1628,6 +1733,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "We couldn't check: whether the stock numbers match the ERP; stock before the latest inventory file (eCat keeps only today's stock).",
    "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
    "15 collections of 5+ products in the product file; 0 of 1,026 products have inventory; 0 inventory rows in all.",
    "Every collection empty: the wipe guard's case (POV order of work, item 1). No client card from this check."
@@ -1638,14 +1744,15 @@
   "check": "BC-DO-11",
   "output": "card",
   "typed": true,
-  "parts": 8,
-  "kept": 8,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
   "not_checked": [],
   "quantifiers_not_checked": [
-   "not covered: Everything else is fine: every other customer in each update loaded. ('every' needs N of N customer, above 0; cites no count of that subject)"
+   "not covered: Since October 23, every customer update from Business Central has left it out: the buyer's last name is longer than the 25 characters eCat allows. ('every' needs N of N customer, above 0; cites code.name_limit=25 (max_length, validation))",
+   "not covered: Everything else is fine: every other customer in each update came in. ('every' needs N of N customer, above 0; cites no count of that subject)"
   ]
  },
  {
@@ -1673,7 +1780,7 @@
   "not_checked": [],
   "quantifiers_not_checked": [
    "not covered: [Needs action] None of the 363 customers in your last customers file are on your reps' iPads. ('none' needs a 0 count of customers from a source that counts the whole set)",
-   "not covered: Your customers file of April 18 gives every customer's country as \"USA\"; eCat needs the 2-letter code, \"US\", so none of them loaded. Until a corrected file loads, reps see no customers and can't write orders. ('every' needs N of N customer's, above 0; cites code.country_letters=2 (code_length, validation))",
+   "not covered: Your customers file of April 18 gives every customer's country as \"USA\"; eCat needs the 2-letter code, \"US\", so none of them came in. Until a corrected file comes in, reps see no customers and can't write orders. ('every' needs N of N customer's, above 0; cites code.country_letters=2 (code_length, validation))",
    "not covered: All 363 customers: the country is \"USA\" instead of the 2-letter code (for example US) ('all' needs N of N customers, above 0; cites n.country=363 (count, refused), code.country_letters=2 (code_length, validation))"
   ]
  },
@@ -1702,7 +1809,7 @@
   "not_checked": [],
   "quantifiers_not_checked": [
    "not covered: [Needs action] None of the customers in your last customers file are on your reps' iPads. ('none' needs a 0 count of customers from a source that counts the whole set)",
-   "not covered: Your customers file of April 27 gives every customer the price code \"net\", and you don't have a price level with that code, so none of them loaded. Until a corrected file loads, reps see no customers and can't write orders. ('every' needs N of N customer, above 0; cites no count of that subject)",
+   "not covered: Your customers file of April 27 gives every customer the price code \"net\", and you don't have a price level with that code, so none of them came in. Until a corrected file comes in, reps see no customers and can't write orders. ('every' needs N of N customer, above 0; cites no count of that subject)",
    "not covered: All 389 rows: the price code \"net\" isn't one of your price levels ('all' needs N of N rows, above 0; cites n.price_code=389 (refused_lines, refused))"
   ]
  },
@@ -1754,9 +1861,9 @@
   "failed": false,
   "not_checked": [],
   "quantifiers_not_checked": [
-   "not covered: [All good] Every customer in the last update from Business Central loaded. ('every' needs N of N customer, above 0; cites no count of that subject)",
+   "not covered: [All good] Every customer in the last update from Business Central came in. ('every' needs N of N customer, above 0; cites no count of that subject)",
    "not covered: The last update (November 3) left no customer out; 3,839 customers are on the iPad now. ('no' needs a 0 count of customer from a source that counts the whole set)",
-   "not covered: Earlier, 33 updates in a row (October 23 to October 26) left out 1 customer row; it has loaded on every update since October 26. ('every' needs N of N update, above 0; cites run1.n=33 (count, run1), run1.max=1 (refused_lines, run1))"
+   "not covered: Earlier, 33 updates in a row (October 23 to October 26) left out 1 customer row; it has come in with every update since October 26. ('every' needs N of N update, above 0; cites run1.n=33 (count, run1), run1.max=1 (refused_lines, run1))"
   ]
  },
  {
@@ -1783,9 +1890,9 @@
   "failed": false,
   "not_checked": [],
   "quantifiers_not_checked": [
-   "not covered: [All good] Every customer in the last update from Business Central loaded. ('every' needs N of N customer, above 0; cites no count of that subject)",
+   "not covered: [All good] Every customer in the last update from Business Central came in. ('every' needs N of N customer, above 0; cites no count of that subject)",
    "not covered: The last update (November 1) left no customer out. ('no' needs a 0 count of customer from a source that counts the whole set)",
-   "not covered: Earlier, 33 updates in a row (October 23 to October 26) left out 1 customer row; it has loaded on every update since October 26. ('every' needs N of N update, above 0; cites run1.n=33 (count, run1), run1.max=1 (refused_lines, run1))"
+   "not covered: Earlier, 33 updates in a row (October 23 to October 26) left out 1 customer row; it has come in with every update since October 26. ('every' needs N of N update, above 0; cites run1.n=33 (count, run1), run1.max=1 (refused_lines, run1))"
   ]
  },
  {
@@ -1812,7 +1919,7 @@
   "failed": false,
   "not_checked": [],
   "quantifiers_not_checked": [
-   "not covered: [All good] Every customer in the last customers file loaded. ('every' needs N of N customer, above 0; cites no count of that subject)",
+   "not covered: [All good] Every customer in the last customers file came in. ('every' needs N of N customer, above 0; cites no count of that subject)",
    "not covered: The last file (October 12) left no customer out; 42 customers are on the iPad now. ('no' needs a 0 count of customer from a source that counts the whole set)"
   ]
  },
@@ -1840,7 +1947,7 @@
   "failed": false,
   "not_checked": [],
   "quantifiers_not_checked": [
-   "not covered: [All good] Every customer in the last customers file loaded. ('every' needs N of N customer, above 0; cites no count of that subject)",
+   "not covered: [All good] Every customer in the last customers file came in. ('every' needs N of N customer, above 0; cites no count of that subject)",
    "not covered: The last file (October 23) left no customer out; 277 customers are on the iPad now. ('no' needs a 0 count of customer from a source that counts the whole set)"
   ]
  },
@@ -1942,8 +2049,8 @@
   "check": "MS-B5",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1956,7 +2063,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Every order that reached SuperCat from your reps' iPads is in your Orders list."
+   "Every order the client's reps sent from the iPad is in Admin Console → Orders."
   ]
  },
  {
@@ -1964,8 +2071,8 @@
   "check": "MS-B5",
   "output": "note",
   "typed": false,
-  "parts": 4,
-  "kept": 4,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -1983,27 +2090,8 @@
   "check": "MS-B6",
   "output": "card",
   "typed": false,
-  "parts": 10,
-  "kept": 10,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "MS-B6-cart-cleared",
-  "check": "MS-B6",
-  "output": "note",
-  "typed": false,
-  "parts": 9,
-  "kept": 9,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2016,6 +2104,30 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "What's wrong: SuperCat got them, but no order was saved for them."
+  ]
+ },
+ {
+  "case": "MS-B6-cart-cleared",
+  "check": "MS-B6",
+  "output": "note",
+  "typed": false,
+  "parts": 17,
+  "kept": 17,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); an order still on the iPad, not sent yet; a cart cleared on the iPad before it was sent; why the server didn't save an order (we don't read Rollbar or the server logs); whether any saved order was later deleted or hidden from Admin Console → Orders (the read matches an order by its number or the id the iPad gave it).",
+   "Every other order sent in that period has an order saved in eCat.",
    "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 2, changed revisions 0, same-total repeats 0 (not counted)."
   ]
  },
@@ -2024,8 +2136,8 @@
   "check": "MS-B7",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2062,8 +2174,8 @@
   "check": "MS-S1b",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2081,8 +2193,8 @@
   "check": "MS-S1b",
   "output": "note",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2093,6 +2205,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: how many rows a file eCat skipped held (the import log doesn't count rows); a file that never arrived (the missed-files watch covers that)."
   ]
  },
  {
@@ -2100,15 +2215,12 @@
   "check": "MS-S1c",
   "output": "card",
   "typed": true,
-  "parts": 5,
-  "kept": 5,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [],
-  "quantifiers_not_checked": [
-   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
-  ]
+  "not_checked": []
  },
  {
   "case": "MS-S1c-skipped-line",
@@ -2127,8 +2239,8 @@
   "check": "MS-S1d",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2139,6 +2251,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Why it matters: None of the three clients' products updated that day."
   ]
  },
  {
@@ -2146,8 +2261,8 @@
   "check": "MS-S1d",
   "output": "note",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2165,15 +2280,14 @@
   "check": "MS-S1f",
   "output": "card",
   "typed": true,
-  "parts": 5,
-  "kept": 5,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
   "not_checked": [],
   "quantifiers_not_checked": [
-   "not covered: Each unknown field name means the whole column was skipped in every row: UPC (the importer's name for it is upc_value), Barcode. ('every' needs N of N row, above 0; cites no count of that subject)",
-   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
+   "not covered: A column eCat doesn't know is skipped in every row: \"UPC\" (eCat's name for it is \"upc_value\"), \"Barcode\". ('every' needs N of N row, above 0; cites no count of that subject)"
   ]
  },
  {
@@ -2212,8 +2326,8 @@
   "check": "MS-S2a",
   "output": "card",
   "typed": false,
-  "parts": 4,
-  "kept": 4,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2226,14 +2340,36 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "[Needs action] The products file loaded on August 18 removed all 102 of your products from the iPad.",
-   "None of the file's 1,020 items matches any of your products, so the file looks like it isn't yours."
+   "[Needs action] The products file that came in on August 18 removed all 102 of your products from the iPad.",
+   "What's wrong: None of the file's 1,020 items matches any of your products, so the file looks like it isn't yours."
   ]
  },
  {
   "case": "MS-S2a-wrong-org-products",
   "check": "MS-S2a",
   "output": "note",
+  "typed": false,
+  "parts": 6,
+  "kept": 6,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "What's wrong: The products file that came in on August 18 removed all 102 of the client's products from the iPad."
+  ]
+ },
+ {
+  "case": "MS-S2b-marked-intended",
+  "check": "MS-S2b",
+  "output": "card",
   "typed": false,
   "parts": 2,
   "kept": 2,
@@ -2252,29 +2388,10 @@
  {
   "case": "MS-S2b-marked-intended",
   "check": "MS-S2b",
-  "output": "card",
-  "typed": false,
-  "parts": 3,
-  "kept": 3,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "MS-S2b-marked-intended",
-  "check": "MS-S2b",
   "output": "note",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2318,7 +2435,7 @@
   "failed": false,
   "not_checked": [],
   "quantifiers_not_checked": [
-   "not covered: [All good] Every customer in the last customers file loaded. ('every' needs N of N customer, above 0; cites no count of that subject)"
+   "not covered: [All good] Every customer in the last customers file came in. ('every' needs N of N customer, above 0; cites no count of that subject)"
   ]
  },
  {
@@ -2338,8 +2455,8 @@
   "check": "MS-S3a",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2352,7 +2469,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Every file that loads daily is still arriving."
+   "Every file that comes in daily is still coming in."
   ]
  },
  {
@@ -2360,8 +2477,8 @@
   "check": "MS-S3a",
   "output": "note",
   "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2417,8 +2534,8 @@
   "check": "MS-S3d",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2429,6 +2546,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Why it matters: Each inventory file replaces all the stock, so the iPad showed no stock until the next good pull."
   ]
  },
  {
@@ -2436,8 +2556,8 @@
   "check": "MS-S3d",
   "output": "note",
   "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "parts": 3,
+  "kept": 3,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2479,8 +2599,8 @@
   "check": "MS-S5a",
   "output": "card",
   "typed": false,
-  "parts": 4,
-  "kept": 4,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2498,8 +2618,8 @@
   "check": "MS-S5a",
   "output": "note",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 7,
+  "kept": 7,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2517,8 +2637,8 @@
   "check": "MS-S5b",
   "output": "card",
   "typed": false,
-  "parts": 4,
-  "kept": 4,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2531,13 +2651,36 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "They hold Yes and No, and these filters only match Y. 1,828 values across the three."
+   "What's wrong: They hold Yes and No, and these filters only match Y. 1,828 values across the three.",
+   "Why it matters: When a rep taps one of these filters on the iPad, no product shows, so they can't narrow the catalog by it."
   ]
  },
  {
   "case": "MS-S5b-dead-filter-chips",
   "check": "MS-S5b",
   "output": "note",
+  "typed": false,
+  "parts": 6,
+  "kept": 6,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Why it matters: When a rep taps one of these filters on the iPad, no product shows, so they can't narrow the catalog by it."
+  ]
+ },
+ {
+  "case": "MS-S5c-deleted-price-level",
+  "check": "MS-S5c",
+  "output": "card",
   "typed": false,
   "parts": 2,
   "kept": 2,
@@ -2556,29 +2699,10 @@
  {
   "case": "MS-S5c-deleted-price-level",
   "check": "MS-S5c",
-  "output": "card",
+  "output": "note",
   "typed": false,
   "parts": 3,
   "kept": 3,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "MS-S5c-deleted-price-level",
-  "check": "MS-S5c",
-  "output": "note",
-  "typed": false,
-  "parts": 1,
-  "kept": 1,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2596,15 +2720,12 @@
   "check": "HD-R1",
   "output": "card",
   "typed": true,
-  "parts": 7,
-  "kept": 7,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [],
-  "quantifiers_not_checked": [
-   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
-  ]
+  "not_checked": []
  },
  {
   "case": "HD-R1-refused-lines-capped",
@@ -2700,8 +2821,8 @@
   "check": "HD-M1",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2719,8 +2840,8 @@
   "check": "HD-M1",
   "output": "note",
   "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2731,6 +2852,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: files that don't come every day (we don't watch them yet); why a file didn't come (we don't read the jobs' missed-run alarm or Rollbar)."
   ]
  },
  {
@@ -2757,8 +2881,8 @@
   "check": "HD-M7",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2776,8 +2900,8 @@
   "check": "HD-M7",
   "output": "note",
   "typed": false,
-  "parts": 6,
-  "kept": 6,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2788,6 +2912,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: files that don't come every day (we don't watch them yet); why a file didn't come (we don't read the jobs' missed-run alarm or Rollbar)."
   ]
  },
  {
@@ -2843,8 +2970,8 @@
   "check": "HD-M2",
   "output": "card",
   "typed": true,
-  "parts": 4,
-  "kept": 4,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2891,8 +3018,8 @@
   "check": "HD-I27",
   "output": "card",
   "typed": true,
-  "parts": 4,
-  "kept": 4,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2915,8 +3042,8 @@
   "check": "HD-I27",
   "output": "card",
   "typed": true,
-  "parts": 4,
-  "kept": 4,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -2939,8 +3066,8 @@
   "check": "HD-I27",
   "output": "card",
   "typed": true,
-  "parts": 4,
-  "kept": 4,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3035,27 +3162,8 @@
   "check": "HD-M4",
   "output": "card",
   "typed": false,
-  "parts": 19,
-  "kept": 19,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "HD-M4-sent-stored-one",
-  "check": "HD-M4",
-  "output": "note",
-  "typed": false,
-  "parts": 9,
-  "kept": 9,
+  "parts": 11,
+  "kept": 11,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3068,6 +3176,30 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "What's wrong: SuperCat got it, but no order was saved for it."
+  ]
+ },
+ {
+  "case": "HD-M4-sent-stored-one",
+  "check": "HD-M4",
+  "output": "note",
+  "typed": false,
+  "parts": 17,
+  "kept": 17,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); an order still on the iPad, not sent yet; a cart cleared on the iPad before it was sent; why the server didn't save an order (we don't read Rollbar or the server logs); whether any saved order was later deleted or hidden from Admin Console → Orders (the read matches an order by its number or the id the iPad gave it).",
+   "Every other order sent in that period has an order saved in eCat.",
    "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 1, changed revisions 0, same-total repeats 0 (not counted)."
   ]
  },
@@ -3076,8 +3208,8 @@
   "check": "HD-M4",
   "output": "card",
   "typed": false,
-  "parts": 19,
-  "kept": 19,
+  "parts": 11,
+  "kept": 11,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3090,7 +3222,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Want us to add all 6 to your Orders list? Reply \"Do it for me\" (name the ones you want, if only some), or \"I'll do it myself\" (steps below)."
+   "What's wrong: SuperCat got them, but no order was saved for them.",
+   "Want us to add all 6 to Admin Console → Orders? Reply \"Do it for me\" (name the ones you want, if only some), or \"I'll do it myself\" (steps above)."
   ]
  },
  {
@@ -3098,8 +3231,8 @@
   "check": "HD-M4",
   "output": "note",
   "typed": false,
-  "parts": 9,
-  "kept": 9,
+  "parts": 17,
+  "kept": 17,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3112,6 +3245,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); an order still on the iPad, not sent yet; a cart cleared on the iPad before it was sent; why the server didn't save an order (we don't read Rollbar or the server logs); whether any saved order was later deleted or hidden from Admin Console → Orders (the read matches an order by its number or the id the iPad gave it).",
+   "Every other order sent in that period has an order saved in eCat.",
    "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 6, changed revisions 0, same-total repeats 0 (not counted)."
   ]
  },
@@ -3144,8 +3279,8 @@
   "check": "HD-M6",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3158,7 +3293,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Two different inventory files took turns until 2026-10-14. The same file has loaded every time since 2026-10-15."
+   "What happened: Two different inventory files took turns until 2026-10-14. The same file has come in every time since 2026-10-15."
   ]
  },
  {
@@ -3166,8 +3301,8 @@
   "check": "HD-M6",
   "output": "note",
   "typed": false,
-  "parts": 9,
-  "kept": 9,
+  "parts": 12,
+  "kept": 12,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3180,6 +3315,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "We couldn't check: whether the stock numbers match the ERP; stock before the latest inventory file (eCat keeps only today's stock).",
    "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
    "15 collections of 5+ products in the product file; 987 of 1,030 products have inventory; 1,886 inventory rows in all.",
    "File shapes took turns until 2026-10-14, with 2 switches back between shapes on 3+ days (under the 4 that make it alternating); one shape every load since 2026-10-15; same-day different files on 3 days (2026-10-08, 2026-10-10, 2026-10-12)."
@@ -3190,8 +3326,8 @@
   "check": "HD-R5",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3204,7 +3340,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Two different inventory files took turns until 2026-10-14. The same file has loaded every time since 2026-10-15."
+   "What happened: Two different inventory files took turns until 2026-10-14. The same file has come in every time since 2026-10-15."
   ]
  },
  {
@@ -3212,8 +3348,8 @@
   "check": "HD-R5",
   "output": "note",
   "typed": false,
-  "parts": 9,
-  "kept": 9,
+  "parts": 12,
+  "kept": 12,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3226,6 +3362,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "We couldn't check: whether the stock numbers match the ERP; stock before the latest inventory file (eCat keeps only today's stock).",
    "Every inventory load deletes the org's inventory and inserts the file (supercat_server 314cafcf0: ActiveRecordImporter#before_import delete_all; InventoryImporter does not override it).",
    "15 collections of 5+ products in the product file; 987 of 1,030 products have inventory; 1,886 inventory rows in all.",
    "File shapes took turns until 2026-10-14, with 2 switches back between shapes on 3+ days (under the 4 that make it alternating); one shape every load since 2026-10-15; same-day different files on 3 days (2026-10-08, 2026-10-10, 2026-10-12)."
@@ -3255,25 +3392,6 @@
   "check": "HD-M8",
   "output": "card",
   "typed": false,
-  "parts": 3,
-  "kept": 3,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "HD-M8-pictures-at-limit",
-  "check": "HD-M8",
-  "output": "note",
-  "typed": false,
   "parts": 2,
   "kept": 2,
   "dropped": [],
@@ -3286,6 +3404,31 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "What happened: The products after row 40,000 aren't in the read. Judging part of the catalog would call pictures that do show missing, so no product's picture was checked and nothing was counted."
+  ]
+ },
+ {
+  "case": "HD-M8-pictures-at-limit",
+  "check": "HD-M8",
+  "output": "note",
+  "typed": false,
+  "parts": 5,
+  "kept": 5,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: pictures in the FTP folder that no import tried (we don't read the FTP folder); any product's picture: the read stopped at its row limit before the whole catalog, so no picture was judged and nothing was counted."
   ]
  },
  {
@@ -3456,8 +3599,8 @@
   "check": "CR-N1",
   "output": "card",
   "typed": false,
-  "parts": 11,
-  "kept": 11,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3468,6 +3611,11 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "[Needs action] 9 nightly updates didn't come in on 5 days since October 20, 2026 (customers, inventory, Sales Portal invoices and Sales Portal orders). All are coming in again.",
+   "What's wrong: Customers: nightly (SuperCat pull from QuickBooks), usually in by 06:10 UTC; no file came in on November 2, 3 and 5. The latest came in November 6 at 06:10 UTC. Inventory: nightly (SuperCat builds the inventory file from QuickBooks on-hand quantities), usually in by 07:03 UTC; no file came in on October 21 and November 3. The latest came in November 6 at 07:03 UTC. Sales Portal invoices: nightly (SuperCat pull of QuickBooks invoices), usually in by 07:43 UTC; no file came in on October 29 and November 3. The latest came in November 6 at 07:43 UTC. Sales Portal orders: nightly (made one to one from the QuickBooks invoices), usually in by 07:43 UTC; no file came in on October 29 and November 3. The latest came in November 6 at 07:43 UTC.",
+   "How to fix it: Nothing for the client to do: these are SuperCat's own jobs. Ask engineering why no file came on those days: each job's missed-run alarm and Rollbar say why. Check that the next run brought everything up to date."
   ]
  },
  {
@@ -3475,8 +3623,8 @@
   "check": "CR-N1",
   "output": "note",
   "typed": false,
-  "parts": 9,
-  "kept": 9,
+  "parts": 13,
+  "kept": 13,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3516,8 +3664,8 @@
   "check": "SWEEP-1",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3535,8 +3683,8 @@
   "check": "SWEEP-1",
   "output": "note",
   "typed": false,
-  "parts": 2,
-  "kept": 2,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3547,6 +3695,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: how many rows a file eCat skipped held (the import log doesn't count rows); a file that never arrived (the missed-files watch covers that)."
   ]
  },
  {
@@ -3573,8 +3724,8 @@
   "check": "SWEEP-2",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3592,8 +3743,8 @@
   "check": "SWEEP-2",
   "output": "note",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3611,8 +3762,8 @@
   "check": "SWEEP-2",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3630,8 +3781,8 @@
   "check": "SWEEP-2",
   "output": "note",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3649,8 +3800,8 @@
   "check": "SWEEP-3",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3668,8 +3819,8 @@
   "check": "SWEEP-3",
   "output": "note",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3706,8 +3857,8 @@
   "check": "SWEEP-4",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3725,8 +3876,8 @@
   "check": "SWEEP-4",
   "output": "note",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3763,8 +3914,8 @@
   "check": "SWEEP-5",
   "output": "card",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3777,7 +3928,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Two orders a rep emailed (158 and 159) never reached SuperCat; the last one received from that rep is 157."
+   "[Needs action] Two orders a rep emailed (158 and 159) never came to SuperCat; the last one we got from that rep is 157."
   ]
  },
  {
@@ -3785,8 +3936,8 @@
   "check": "SWEEP-5",
   "output": "note",
   "typed": false,
-  "parts": 1,
-  "kept": 1,
+  "parts": 2,
+  "kept": 2,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3940,8 +4091,8 @@
   "check": "LOAD-options",
   "output": "card",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3954,8 +4105,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Every load, every file type: 2 Options loads from November 9, 2026 at 06:00 UTC to November 10, 2026 at 06:00 UTC came without an option groups file in the same run: loading options empties every option group's option list until an option groups file loads.",
-   "Loading options empties every option group's option list (option_importer.rb:48-51), so until an option groups file loads, the option groups list no options."
+   "2 options files from November 9, 2026 at 06:00 UTC to November 10, 2026 at 06:00 UTC came without an option groups file in the same run: an options file empties every option group's list of options until an option groups file comes in.",
+   "Why it matters: An options file on its own empties every option group's list of options, so until an option groups file comes in, reps see option groups with no options to pick."
   ]
  },
  {
@@ -3963,8 +4114,8 @@
   "check": "LOAD-options",
   "output": "note",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -3977,7 +4128,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "2 Options loads from November 9, 2026 at 06:00 UTC to November 10, 2026 at 06:00 UTC came without an option groups file in the same run: loading options empties every option group's option list until an option groups file loads."
+   "We couldn't check: how many rows each file held, so how much a file that replaces the whole list shrank it (the import log doesn't count rows); a file with only its header row, for kinds of file eCat doesn't guard against coming in empty (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories): it empties that list and the import log shows nothing; files that leave no trace in the import log (inventory emailed to SuperCat, or a SuperCat job that fails before its files are queued)."
   ]
  },
  {
@@ -4311,8 +4462,8 @@
   "check": "LOAD-options",
   "output": "card",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4325,8 +4476,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Every load, every file type: 1 Options load November 10, 2026 at 14:00 UTC came without an option groups file in the same run: loading options empties every option group's option list until an option groups file loads.",
-   "Loading options empties every option group's option list (option_importer.rb:48-51), so until an option groups file loads, the option groups list no options."
+   "1 options file November 10, 2026 at 14:00 UTC came without an option groups file in the same run: an options file empties every option group's list of options until an option groups file comes in.",
+   "Why it matters: An options file on its own empties every option group's list of options, so until an option groups file comes in, reps see option groups with no options to pick."
   ]
  },
  {
@@ -4334,8 +4485,8 @@
   "check": "LOAD-options",
   "output": "note",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4348,7 +4499,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "1 Options load November 10, 2026 at 14:00 UTC came without an option groups file in the same run: loading options empties every option group's option list until an option groups file loads."
+   "We couldn't check: how many rows each file held, so how much a file that replaces the whole list shrank it (the import log doesn't count rows); a file with only its header row, for kinds of file eCat doesn't guard against coming in empty (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories): it empties that list and the import log shows nothing; files that leave no trace in the import log (inventory emailed to SuperCat, or a SuperCat job that fails before its files are queued)."
   ]
  },
  {
@@ -4375,8 +4526,8 @@
   "check": "LOAD-null",
   "output": "card",
   "typed": false,
-  "parts": 13,
-  "kept": 13,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4389,9 +4540,10 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "5 products files held only the word \"null\" and 2 customers files were empty; each was turned away whole, so it changed nothing, and nothing in it loaded.",
-   "5 products files, November 7 to November 8, 2026: each held only the word \"null\"",
-   "One thing to know: if a customers export ever comes back with only its header row, that file isn't turned away: it deletes every customer and loads none."
+   "[Needs action] 2 of your customers files from November 7 to November 8 were empty. One with only a header row would erase every customer from your reps' iPads.",
+   "What's wrong: Between November 7 and November 8, 2026, 2 of the customers files your Business Central partner sends to your FTP folder were empty, on 2 different days. Between November 7 and November 8, 2026, 5 of the products files your Business Central partner sends to your FTP folder held only the word \"null\", on 2 different days. eCat skipped each of these files, so nothing changed, and the next good file came within about 2 hours for customers and 19 minutes for products.",
+   "Why it matters: Your customers and products stayed as they were this time. But if the customers export ever comes through with its header row and no customers, eCat doesn't skip it: it deletes every customer, and your reps can't look up a customer or write an order on the iPad until the next full file comes in.",
+   "How to fix it: Ask your Business Central partner to send no file when the export comes back with nothing in it."
   ]
  },
  {
@@ -4399,8 +4551,8 @@
   "check": "LOAD-null",
   "output": "note",
   "typed": false,
-  "parts": 172,
-  "kept": 172,
+  "parts": 180,
+  "kept": 180,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4413,7 +4565,11 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "5 Products files were refused whole from November 7, 2026 at 05:37 UTC to November 8, 2026 at 00:40 UTC: each one's only field was 'null', so nothing in it loaded.",
+   "What's wrong: 2 of the client's customers files from November 7 to November 8 were empty. One with only a header row would erase every customer from the client's reps' iPads.",
+   "Why it matters: The client's customers and products stayed as they were this time. But if the customers export ever comes through with its header row and no customers, eCat doesn't skip it: it deletes every customer, and the client's reps can't look up a customer or write an order on the iPad until the next full file comes in.",
+   "We couldn't check: how many rows each file held, so how much a file that replaces the whole list shrank it (the import log doesn't count rows); a file with only its header row, for kinds of file eCat doesn't guard against coming in empty (customers, option groups, kit items, matrix options, riser prices, taxonomies, payment information, tracking, territories, sales data, stories): it empties that list and the import log shows nothing; files that leave no trace in the import log (inventory emailed to SuperCat, or a SuperCat job that fails before its files are queued).",
+   "5 products files from November 7, 2026 at 05:37 UTC to November 8, 2026 at 00:40 UTC held only the word \"null\": eCat skipped each one, so nothing in them came in.",
+   "Customers: longest wait from a skipped file to the next file that came in: 2:01:41; 1 skipped with none after in the read.",
    "  - Products: SuperCat's own Business Central job always writes a full header row, so it can't send a file whose only field is 'null' (server code); 2 of the 16 such files loaded at hours that job doesn't run (deploy schedule); support's reply on an earlier one said it was pushed to SFTP (HelpScout 15294); the partner is the only other sender the data map names (L5-M1).",
    "The header-only line on the card: customer_importer.rb:169-175 (a header-only customers file deletes every customer and loads none, with no fatal).",
    "Nov 7 00:41 Products: landed; updated products and marked the ones left out deleted (no refused line); 0 refused lines, 0 warnings; map: two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central (L5-M1, Verified); own check: files refused whole (A2) and the null file (EL1); the products-wipe guard is not wired yet.",
@@ -4596,8 +4752,8 @@
   "check": "CO-L6",
   "output": "card",
   "typed": false,
-  "parts": 10,
-  "kept": 10,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4608,6 +4764,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "How to fix it: Nothing to do unless the client asks. If they say these lines are expected, record their yes in the client's record (who, when, where), naming only the items or kinds of line listed here."
   ]
  },
  {
@@ -4615,8 +4774,8 @@
   "check": "CO-L6",
   "output": "note",
   "typed": false,
-  "parts": 12,
-  "kept": 12,
+  "parts": 13,
+  "kept": 13,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4629,8 +4788,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.",
-   "One \"This is expected\" confirms exactly: Sales Data (not_active_product); Inventory (product_not_found). Write one mark per file type with those kinds and nothing else; the customer codes are never part of it."
+   "We couldn't check: files that leave no trace in the import log; whether an item that isn't one of the client's products in eCat should have been (we don't ask about it this time); which customer codes are behind the sales lines eCat skipped past the first fifty (the import log names only the first fifty).",
+   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1."
   ]
  },
  {
@@ -4638,8 +4797,8 @@
   "check": "CO-L4",
   "output": "card",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4657,8 +4816,8 @@
   "check": "CO-L4",
   "output": "note",
   "typed": false,
-  "parts": 10,
-  "kept": 10,
+  "parts": 13,
+  "kept": 13,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4676,8 +4835,8 @@
   "check": "CO-MS-S1g",
   "output": "card",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 1,
+  "kept": 1,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4688,31 +4847,6 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Why it looks expected: every line the log shows is for items that aren't active products in eCat, and the rest of the file loads."
-  ]
- },
- {
-  "case": "CO-MS-S1g-question",
-  "check": "CO-MS-S1g",
-  "output": "note",
-  "typed": false,
-  "parts": 8,
-  "kept": 8,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "One \"This is expected\" confirms exactly: Inventory (product_not_found). Write one mark per file type with those kinds and nothing else; the customer codes are never part of it. A file with no count read can't be marked until one is read (the loader refuses a mark without a count)."
   ]
  },
  {
@@ -4720,8 +4854,8 @@
   "check": "CO-MS-S1a",
   "output": "card",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 1,
+  "kept": 1,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4732,31 +4866,6 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Why it looks expected: every line the log shows is for items that aren't active products in eCat, and the rest of the file loads."
-  ]
- },
- {
-  "case": "CO-MS-S1a-question",
-  "check": "CO-MS-S1a",
-  "output": "note",
-  "typed": false,
-  "parts": 8,
-  "kept": 8,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "One \"This is expected\" confirms exactly: Inventory (product_not_found). Write one mark per file type with those kinds and nothing else; the customer codes are never part of it. A file with no count read can't be marked until one is read (the loader refuses a mark without a count)."
   ]
  },
  {
@@ -4783,8 +4892,8 @@
   "check": "CO-L6-drop",
   "output": "card",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4802,8 +4911,8 @@
   "check": "CO-L6-drop",
   "output": "note",
   "typed": false,
-  "parts": 12,
-  "kept": 12,
+  "parts": 18,
+  "kept": 18,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4816,6 +4925,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "We couldn't check: files that leave no trace in the import log; whether an item that isn't one of the client's products in eCat should have been (we don't ask about it this time); which customer codes are behind the sales lines eCat skipped past the first fifty (the import log names only the first fifty).",
    "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1."
   ]
  },
@@ -4843,27 +4953,8 @@
   "check": "CO-L6-new-code",
   "output": "card",
   "typed": false,
-  "parts": 8,
-  "kept": 8,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "CO-L6-new-code",
-  "check": "CO-L6-new-code",
-  "output": "note",
-  "typed": false,
-  "parts": 13,
-  "kept": 13,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4876,8 +4967,31 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.",
-   "Sales Data: the pattern is already confirmed (L6-I9, Verified; by L6-admin-1, client_admin, on 2026-11-11); this card asks only about the customer codes in the latest load that the mark doesn't list: CODE (the mark lists OLD1, OLD2). Don't ask the client to confirm the pattern again. Each code they call closed is added to the mark, one by one (LOCKED 41(b))."
+   "What's wrong: Your sales data file of November 10, 2026 has 8 lines for CODE, and eCat has no customer with that code. These are the codes in the first 50 lines eCat lists; it doesn't list the codes in the other 32,540 lines it skipped."
+  ]
+ },
+ {
+  "case": "CO-L6-new-code",
+  "check": "CO-L6-new-code",
+  "output": "note",
+  "typed": false,
+  "parts": 20,
+  "kept": 20,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "How to fix it: If the client replies \"This is expected\": record their yes in the client's record (who said it, when, and where), naming only what the card names.",
+   "We couldn't check: files that leave no trace in the import log; whether an item that isn't one of the client's products in eCat should have been (the client's answer settles it); which customer codes are behind the sales lines eCat skipped past the first fifty (the import log names only the first fifty).",
+   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1."
   ]
  },
  {
@@ -4885,8 +4999,8 @@
   "check": "CO-L1-ours",
   "output": "card",
   "typed": false,
-  "parts": 6,
-  "kept": 6,
+  "parts": 4,
+  "kept": 4,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4904,8 +5018,8 @@
   "check": "CO-L1-ours",
   "output": "note",
   "typed": false,
-  "parts": 6,
-  "kept": 6,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4942,8 +5056,8 @@
   "check": "CO-L6-first-yes",
   "output": "card",
   "typed": false,
-  "parts": 8,
-  "kept": 8,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4954,6 +5068,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "What's wrong: Your sales data file of November 10, 2026 has 8 lines for CODE, and eCat has no customer with that code. These are the codes in the first 50 lines eCat lists; it doesn't list the codes in the other 32,540 lines it skipped."
   ]
  },
  {
@@ -4961,8 +5078,8 @@
   "check": "CO-L6-first-yes",
   "output": "note",
   "typed": false,
-  "parts": 13,
-  "kept": 13,
+  "parts": 20,
+  "kept": 20,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4975,8 +5092,9 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.",
-   "Sales Data: the pattern is already confirmed (L6-I9, Verified; by L6-admin-1, client_admin, on 2026-11-11); this card asks only about the customer codes in the latest load that the mark doesn't list: CODE (the mark lists no codes). Don't ask the client to confirm the pattern again. Each code they call closed is added to the mark, one by one (LOCKED 41(b))."
+   "How to fix it: If the client replies \"This is expected\": record their yes in the client's record (who said it, when, and where), naming only what the card names.",
+   "We couldn't check: files that leave no trace in the import log; whether an item that isn't one of the client's products in eCat should have been (the client's answer settles it); which customer codes are behind the sales lines eCat skipped past the first fifty (the import log names only the first fifty).",
+   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1."
   ]
  },
  {
@@ -4984,8 +5102,8 @@
   "check": "CO-L6-mixed",
   "output": "card",
   "typed": false,
-  "parts": 8,
-  "kept": 8,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -4998,7 +5116,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Why it looks expected: every line the log shows is for items that aren't active products in eCat, and the rest of the file loads."
+   "What's wrong: Your sales data file of November 10, 2026 has 8 lines for CODE, and eCat has no customer with that code. These are the codes in the first 50 lines eCat lists; it doesn't list the codes in the other 32,540 lines it skipped."
   ]
  },
  {
@@ -5006,8 +5124,8 @@
   "check": "CO-L6-mixed",
   "output": "note",
   "typed": false,
-  "parts": 14,
-  "kept": 14,
+  "parts": 19,
+  "kept": 19,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5020,8 +5138,9 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.",
-   "One \"This is expected\" confirms exactly: Inventory (product_not_found). Write one mark per file type with those kinds and nothing else; the customer codes are never part of it."
+   "How to fix it: If the client replies \"This is expected\": record their yes in the client's record (who said it, when, and where), naming only what the card names.",
+   "We couldn't check: files that leave no trace in the import log; whether an item that isn't one of the client's products in eCat should have been (the client's answer settles it); which customer codes are behind the sales lines eCat skipped past the first fifty (the import log names only the first fifty).",
+   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1."
   ]
  },
  {
@@ -5048,8 +5167,8 @@
   "check": "CO-L2-support",
   "output": "card",
   "typed": false,
-  "parts": 8,
-  "kept": 8,
+  "parts": 7,
+  "kept": 7,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5067,8 +5186,8 @@
   "check": "CO-L2-support",
   "output": "note",
   "typed": false,
-  "parts": 10,
-  "kept": 10,
+  "parts": 13,
+  "kept": 13,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5086,27 +5205,8 @@
   "check": "CO-L6-seen-until",
   "output": "card",
   "typed": false,
-  "parts": 9,
-  "kept": 9,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "CO-L6-seen-until",
-  "check": "CO-L6-seen-until",
-  "output": "note",
-  "typed": false,
-  "parts": 15,
-  "kept": 15,
+  "parts": 8,
+  "kept": 8,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5119,8 +5219,30 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1.",
-   "One \"This is expected\" confirms exactly: Sales Data (not_active_product); Inventory (product_not_found). Write one mark per file type with those kinds and nothing else; the customer codes are never part of it. A file with no count read can't be marked until one is read (the loader refuses a mark without a count)."
+   "How to fix it: Nothing to do unless the client asks. If they say these lines are expected, record their yes in the client's record (who, when, where), naming only the items or kinds of line listed here."
+  ]
+ },
+ {
+  "case": "CO-L6-seen-until",
+  "check": "CO-L6-seen-until",
+  "output": "note",
+  "typed": false,
+  "parts": 16,
+  "kept": 16,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: files that leave no trace in the import log; whether an item that isn't one of the client's products in eCat should have been (we don't ask about it this time); which customer codes are behind the sales lines eCat skipped past the first fifty (the import log names only the first fifty); how many came in, where we had no count for this run, so a drop can't be seen yet.",
+   "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1."
   ]
  },
  {
@@ -5128,15 +5250,12 @@
   "check": "RV1-L5-real",
   "output": "card",
   "typed": true,
-  "parts": 5,
-  "kept": 5,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
-  "not_checked": [],
-  "quantifiers_not_checked": [
-   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
-  ]
+  "not_checked": []
  },
  {
   "case": "RV1-L5-real",
@@ -5155,15 +5274,14 @@
   "check": "RV1-L6-real",
   "output": "card",
   "typed": true,
-  "parts": 5,
-  "kept": 5,
+  "parts": 6,
+  "kept": 6,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
   "not_checked": [],
   "quantifiers_not_checked": [
-   "not covered: Each unknown field name means the whole column was skipped in every row: Territory2. ('every' needs N of N row, above 0; cites no count of that subject)",
-   "not covered: None was rejected whole. Approve an issue once it is expected and it will not be flagged again. ('none' needs a 0 count of was from a source that counts the whole set)"
+   "not covered: A column eCat doesn't know is skipped in every row: \"Territory2\". ('every' needs N of N row, above 0; cites no count of that subject)"
   ]
  },
  {
@@ -5215,8 +5333,8 @@
   "check": "CO-L6-drop-held",
   "output": "card",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 5,
+  "kept": 5,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5234,8 +5352,8 @@
   "check": "CO-L6-drop-held",
   "output": "note",
   "typed": false,
-  "parts": 12,
-  "kept": 12,
+  "parts": 18,
+  "kept": 18,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5248,6 +5366,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "We couldn't check: files that leave no trace in the import log; whether an item that isn't one of the client's products in eCat should have been (we don't ask about it this time); which customer codes are behind the sales lines eCat skipped past the first fifty (the import log names only the first fifty).",
    "Sales Data: latest load 2026-11-10 08:16 UTC; logged lines by kind: bill_to_unknown 8, not_active_product 42; turned away with no line: 32,540 (can't be sorted: one counter takes both kinds, sales_data_importer.rb:196-220); loads with the pattern: 1."
   ]
  },
@@ -5256,14 +5375,15 @@
   "check": "BC-DO-11-feed-split",
   "output": "card",
   "typed": true,
-  "parts": 8,
-  "kept": 8,
+  "parts": 9,
+  "kept": 9,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
   "not_checked": [],
   "quantifiers_not_checked": [
-   "not covered: Everything else is fine: every other customer in each update loaded. ('every' needs N of N customer, above 0; cites no count of that subject)"
+   "not covered: Since October 23, every customer update from Business Central has left them out, with 2 problems: for 2, the buyer email isn't a valid email address; for 1, the buyer's last name is longer than the 25 characters eCat allows. ('every' needs N of N customer, above 0; cites n.causes=2 (count, refusal_reasons), n.cause.email.0=2 (count, refused), n.cause.last_name_long.1=1 (count, refused), code.name_limit=25 (max_length, validation))",
+   "not covered: Everything else is fine: every other customer in each update came in. ('every' needs N of N customer, above 0; cites no count of that subject)"
   ]
  },
  {
@@ -5302,8 +5422,8 @@
   "check": "BC-DO-06-tests",
   "output": "note",
   "typed": false,
-  "parts": 7,
-  "kept": 7,
+  "parts": 14,
+  "kept": 14,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5316,6 +5436,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "How to fix it: If the client replies \"These are tests\": record their yes in the client's record (who, when, where), naming only those customers.",
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); an order still on the iPad, not sent yet; a cart cleared on the iPad before it was sent; why the server didn't save an order (we don't read Rollbar or the server logs); whether any saved order was later deleted or hidden from Admin Console → Orders (the read matches an order by its number or the id the iPad gave it).",
    "On each reply (LOCKED 43): \"These are tests\": write a test-order mark naming those customers only, with who, when and source (LOCKED 34, 43b)."
   ]
  },
@@ -5362,8 +5484,8 @@
   "check": "BC-DO-06-tests-other",
   "output": "note",
   "typed": false,
-  "parts": 8,
-  "kept": 8,
+  "parts": 15,
+  "kept": 15,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5376,7 +5498,376 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "How to fix it: If the client replies \"These are tests\": record their yes in the client's record (who, when, where), naming only those customers.",
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); an order still on the iPad, not sent yet; a cart cleared on the iPad before it was sent; why the server didn't save an order (we don't read Rollbar or the server logs); whether any saved order was later deleted or hidden from Admin Console → Orders (the read matches an order by its number or the id the iPad gave it).",
    "On each reply (LOCKED 43): \"These are tests\": write a test-order mark naming those customers only, with who, when and source (LOCKED 34, 43b)."
+  ]
+ },
+ {
+  "case": "BC-DO-06-unlisted-restorable",
+  "check": "BC-DO-06-unlisted-restorable",
+  "output": "card",
+  "typed": false,
+  "parts": 12,
+  "kept": 12,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "What's wrong: SuperCat got them, but no order was saved for them.",
+   "1 of the 3 can't be restored there: SuperCat has its sent copy, but it came through with no order number or no items, so it has to be sent again from the iPad.",
+   "Want us to add the 2 that can be restored to Admin Console → Orders? Reply \"Do it for me\" (name the ones you want, if only some), or \"I'll do it myself\" (steps above)."
+  ]
+ },
+ {
+  "case": "BC-DO-06-unlisted-restorable",
+  "check": "BC-DO-06-unlisted-restorable",
+  "output": "note",
+  "typed": false,
+  "parts": 18,
+  "kept": 18,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); an order still on the iPad, not sent yet; a cart cleared on the iPad before it was sent; why the server didn't save an order (we don't read Rollbar or the server logs); whether any saved order was later deleted or hidden from Admin Console → Orders (the read matches an order by its number or the id the iPad gave it).",
+   "Every other order sent in that period has an order saved in eCat.",
+   "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 3, changed revisions 0, same-total repeats 4 (not counted)."
+  ]
+ },
+ {
+  "case": "BC-DO-11-one-unnamed",
+  "check": "BC-DO-11-one-unnamed",
+  "output": "card",
+  "typed": true,
+  "parts": 9,
+  "kept": 9,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "BC-DO-11-one-unnamed",
+  "check": "BC-DO-11-one-unnamed",
+  "output": "note",
+  "typed": true,
+  "parts": 10,
+  "kept": 10,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "CO-one-related-line",
+  "check": "CO-one-related-line",
+  "output": "card",
+  "typed": false,
+  "parts": 5,
+  "kept": 5,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "How to fix it: Nothing to do unless the client asks. If they say these lines are expected, record their yes in the client's record (who, when, where), naming only the items or kinds of line listed here."
+  ]
+ },
+ {
+  "case": "CO-one-related-line",
+  "check": "CO-one-related-line",
+  "output": "note",
+  "typed": false,
+  "parts": 9,
+  "kept": 9,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "CO-related-no-orders",
+  "check": "CO-related-no-orders",
+  "output": "card",
+  "typed": false,
+  "parts": 5,
+  "kept": 5,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "How to fix it: Nothing to do unless the client asks. If they say these lines are expected, record their yes in the client's record (who, when, where), naming only the items or kinds of line listed here."
+  ]
+ },
+ {
+  "case": "CO-related-no-orders",
+  "check": "CO-related-no-orders",
+  "output": "note",
+  "typed": false,
+  "parts": 9,
+  "kept": 9,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "CO-related-ordered",
+  "check": "CO-related-ordered",
+  "output": "card",
+  "typed": false,
+  "parts": 5,
+  "kept": 5,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "CO-related-ordered",
+  "check": "CO-related-ordered",
+  "output": "note",
+  "typed": false,
+  "parts": 16,
+  "kept": 16,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "How to fix it: If the client replies \"This is expected\": record their yes in the client's record (who said it, when, and where), naming only what the card names.",
+   "Also named, not on the card (no order in eCat in the last year, so no cost can be said): R0031."
+  ]
+ },
+ {
+  "case": "CO-item-mark-new-item",
+  "check": "CO-item-mark-new-item",
+  "output": "card",
+  "typed": false,
+  "parts": 5,
+  "kept": 5,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "CO-item-mark-new-item",
+  "check": "CO-item-mark-new-item",
+  "output": "note",
+  "typed": false,
+  "parts": 17,
+  "kept": 17,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "How to fix it: If the client replies \"This is expected\": record their yes in the client's record (who said it, when, and where), naming only what the card names."
+  ]
+ },
+ {
+  "case": "CO-item-mark-quiet",
+  "check": "CO-item-mark-quiet",
+  "output": "card",
+  "typed": false,
+  "parts": 1,
+  "kept": 1,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "VERIFY-06-too-new",
+  "check": "VERIFY-06-too-new",
+  "output": "card",
+  "typed": true,
+  "parts": 10,
+  "kept": 10,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "VERIFY-06-too-new",
+  "check": "VERIFY-06-too-new",
+  "output": "note",
+  "typed": true,
+  "parts": 23,
+  "kept": 23,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": []
+ },
+ {
+  "case": "VERIFY-07-many-parents",
+  "check": "VERIFY-07-many-parents",
+  "output": "card",
+  "typed": false,
+  "parts": 5,
+  "kept": 5,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "How to fix it: Nothing to do unless the client asks. If they say these lines are expected, record their yes in the client's record (who, when, where), naming only the items or kinds of line listed here."
+  ]
+ },
+ {
+  "case": "VERIFY-07-many-parents",
+  "check": "VERIFY-07-many-parents",
+  "output": "note",
+  "typed": false,
+  "parts": 9,
+  "kept": 9,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "VERIFY-13-sent-not-saved-push",
+  "check": "VERIFY-13-sent-not-saved-push",
+  "output": "card",
+  "typed": false,
+  "parts": 11,
+  "kept": 11,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "What's wrong: SuperCat got it, but no order was saved for it."
+  ]
+ },
+ {
+  "case": "VERIFY-13-sent-not-saved-push",
+  "check": "VERIFY-13-sent-not-saved-push",
+  "output": "note",
+  "typed": false,
+  "parts": 17,
+  "kept": 17,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "We couldn't check: an order SuperCat never got (one still on the iPad, or sent only by email); an order still on the iPad, not sent yet; a cart cleared on the iPad before it was sent; why the server didn't save an order (we don't read Rollbar or the server logs); whether any saved order was later deleted or hidden from Admin Console → Orders (the read matches an order by its number or the id the iPad gave it).",
+   "Every other order sent in that period has an order saved in eCat.",
+   "Class: received and never stored. The audit log has each send; no order row has its number or uuid. New orders 1, changed revisions 0, same-total repeats 0 (not counted)."
   ]
  }
 ]

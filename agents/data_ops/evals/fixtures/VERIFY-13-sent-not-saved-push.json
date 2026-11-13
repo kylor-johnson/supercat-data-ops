@@ -1,0 +1,30 @@
+{
+ "header": {
+  "org": "L2",
+  "as_of": "2026-11-06",
+  "case": "VERIFY-13-sent-not-saved-push",
+  "constructed": true,
+  "note": "HD-L2-OT6's reads with L3's client context record (orders pushed to NetSuite on submit)"
+ },
+ "org": "L2",
+ "window": {
+  "from": "2026-10-07",
+  "to": "2026-11-06",
+  "days": 30
+ },
+ "read_status": "ok",
+ "sent": {
+  "orders": 29
+ },
+ "stored": 28,
+ "repeats_same_total": 0,
+ "open": {
+  "changed_revisions": 0,
+  "nothing_stored": 1,
+  "with_draft": 1,
+  "restorable_from_admin": 1
+ },
+ "examples": [],
+ "frozen": "live run 2026-11-06, client L2, check BC-DO-06; built by rules/run_live.py and scrubbed by evals/extract/live_run_freeze.py freeze_fx",
+ "context_code": "L3"
+}

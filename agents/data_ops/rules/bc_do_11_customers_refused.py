@@ -42,7 +42,7 @@ from facts import Registry
 from typed import Book, CardFailed, Said, said  # noqa: F401 (moved to rules/typed.py, main track step 1)
 
 RULE_ID = "CR1"
-VERSION = "0.5"
+VERSION = "0.7"
 CONTRACT = "BC-DO-11"
 QUESTION = "Did every customer we sent load?"
 WINDOW_DAYS = 90
@@ -290,7 +290,17 @@ def _evaluate(fx: dict) -> Result:
         b.word("cust", {"label": label, "number": "", "name": ""})
     for k, v in (("them", "it" if one else "them"), ("it_they", "it" if one else "they"), ("is_are", "is" if one else "are")):
         b.word(k, v)
-    b.word("it_label", b.get("cust.label") if one else "each of them")
+    # rerun, class N (L6): one customer affected is singular all the way through (line, question, steps, offer, source)
+    b.word("cw", {"these": "this customer" if one else "these customers", "it_them": "it" if one else "them",
+                  "same": "the same customer" if one else "the same customers",
+                  "its_corrected": "it's corrected" if one else "they're corrected",
+                  "each": "the customer" if one else "each customer",
+                  "one_of": "this customer" if one else "one of these customers",
+                  "named": "the customer named above" if one else "the customers named above",
+                  "they_are": "it is" if one else "they are",
+                  "blank": "the customer" if one else "the customers with a blank price code"})
+    # rerun Stop 2 (L6): one refused customer with no name is labelled by its number, a fact; it keeps its cite
+    b.word("it_label", said(b.get("cust.label"), [b.alias.get("cust.label", "cust.label")]) if one else "each of them")
     b.word("whole_part", said(" " + b.say(T("whole_part")), b.say(T("whole_part")).cites) if c["whole"] else "")
     b.word("upd_label", f"update from {source}" if feed else "customers file")
     same_day = bool(loads) and loads[0][0][:10] == loads[-1][0][:10]
@@ -357,7 +367,9 @@ def _evaluate(fx: dict) -> Result:
             head = g("headline")[0].split("] ", 1)[1].rstrip(".") if g("headline") else T("head_kept")
             checked = g("checked")[0].split(": ", 1)[1] if g("checked") else f"{n_eval:,} of {len(loads):,} customer files."
             answer = card2(kind, head, happened=(g("line") + g("happened")) or [T("happened_kept")],
-                           found=g("found") or None, checked=checked)
+                           found=g("found") or None, checked=checked,
+                           means=(g("means") or [T("means_kept")]) if kind == "alert" else None,
+                           self_serve=[T("fix_kept")] if kind == "alert" else None)
         elif layout == "card5":
             head = g("headline")[0].split("] ", 1)[1].rstrip(".")
             answer = card5(kind, head, g("line")[0], (g("question") or [""])[0], happened=g("found"),
@@ -409,7 +421,8 @@ def _evaluate(fx: dict) -> Result:
             ns = [n for n, ks in per if k in ks and n]
             # follow-ups item 5: any cause with more customers than the list shows is given with its count
             if not ns or len(list(dict.fromkeys(ns))) > cap:
-                n_ = len(count[k]) if not ns else len(list(dict.fromkeys(ns)))
+                # rerun Stop 2: no refused-line wording read (text read NOT CHECKED): the count read's refused lines
+                n_ = (len(count[k]) if k in count else refused) if not ns else len(list(dict.fromkeys(ns)))
                 named = bool(ns)
                 b.put("n", n_, fid=f"n.{k[0]}", kind="customer" if named else "load",
                       metric="count" if named else "refused_lines", scope="refused", source="import_log", frm=frm)
@@ -463,7 +476,7 @@ def _evaluate(fx: dict) -> Result:
             head = b.say(T("head_one")) if one else F("head_some")
             # review round 1 (step 5): the main reason is said only for the customers it covers; when other reasons
             # cover the rest, the line counts both and the list below gives each one
-            main_n = len(count[main])
+            main_n = len(count.get(main) or ())  # rerun Stop 2: no refused-line wording read (text read NOT CHECKED)
             if numbered and extras and main_n < lost:
                 # follow-ups item 5: every cause with its count, and how many have more than one
                 ks = [main] + sorted(extras, key=lambda k: -len(count[k]))
@@ -496,9 +509,9 @@ def _evaluate(fx: dict) -> Result:
                 steps.insert(2, said(step_t["feed_many"], []))
             we_do = None
             # v0.4 (step 5, LOCKED 40): five parts; "we can't change this one" says what to change at the source
-            means = [said(T("means"), []), F("fine_feed") if now_readable else said(T("fine_feed_unread"), [])]
+            means = [b.say(T("means"))]
             source = [F("cant_do")]
-            tail = None
+            tail = [F("fine_feed") if now_readable else said(T("fine_feed_unread"), [])]  # LOCKED 48: to the proof
         else:
             short = [k for k in extras if k[0] == "shortname_long"]
             n_short = len({n for n, ks in per if short and short[0] in ks})
@@ -531,12 +544,12 @@ def _evaluate(fx: dict) -> Result:
                 question = b.say(q["file_price_blank" if blank else "file"])
                 we_do = [b.say(wd["file_price_blank" if blank else "file"])]
             else:
-                steps = [said(x, []) for x in step_t["file"]]
+                steps = [b.say(x) for x in step_t["file"]]
                 question, we_do = b.say(q["file"]), [b.say(wd["file"])]
-            steps += [said(step_t["upload"], []), said(step_t["check"], [])]
+            steps += [said(step_t["upload"], []), b.say(step_t["check"])]
             tail = None
-            means = [said(T("means"), [])]
-            source = [said(T("source_file"), [])]
+            means = [b.say(T("means"))]
+            source = [b.say(T("source_file"))]
         found = rows_for([main] + extras)
         parts = [head_part("alert", head), ("line", _claims([line], "customer")),
                  ("question", _claims([question], "customer")), ("found", _claims(found, "customer")),
@@ -597,9 +610,15 @@ def _evaluate(fx: dict) -> Result:
         whole_at = c["whole_after"][-1][0]
         b.put("whole_day", _day(whole_at), raw=whole_at, fid="whole_after_at", metric="loaded_at", scope="refused_whole", **L)
         if cols:
-            b.put("cols", _list(cols), kind="load", metric="code", scope="refused_whole", source="import_log")
+            b.put("cols", _list([_col_words(x) for x in cols]), raw=_list(cols), kind="load", metric="code",
+                  scope="refused_whole", source="import_log")
         b.word("col_noun", plural(len(cols), "column", "columns") if cols else "")
         happened.append(F("s_whole_after") if cols else F("s_whole_after_nocols"))
     parts = [head_part("nothing", F("s_head_clean")), ("happened", _claims(happened, "customer")), checked_part()]
     return result(NOTHING, len(c["accepted"]), parts, "nothing", "card2", "support", [])
 
+
+def _col_words(col: str) -> str:
+    """A column's name as a person says it (PLAIN_OUTPUT): BillToPostCode -> 'bill-to post code'."""
+    words = re.sub(r"(?<=[a-z0-9])(?=[A-Z])|(?<=[A-Za-z])(?=\d)", " ", col).lower()
+    return re.sub(r"\b(bill|ship) to\b", r"\1-to", words)

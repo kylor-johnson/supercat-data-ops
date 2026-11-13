@@ -45,4 +45,6 @@ needs:
 # sets on its Result (all must hold); a line without one always applies.
 not_checked:
 - line: We can't see whether the order emails reach anyone: we read the settings, not a mail log.
+  plain: "whether the order emails reach anyone (we read the settings, not a mail log)"
 - line: We can't see bounced or blocked addresses.
+  plain: "bounced or blocked addresses"

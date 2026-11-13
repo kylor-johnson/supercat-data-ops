@@ -164,6 +164,17 @@
    ]
   },
   {
+   "id": "L2-X2",
+   "section": "error_email",
+   "field": "when",
+   "value": "every failed try",
+   "label": "Verified",
+   "source": [
+    "CODE-X1-EXPORT"
+   ],
+   "note": "verifier 2026-11-12: the exporter emails on each failed try, not only from the third"
+  },
+  {
    "id": "L2-I1",
    "section": "intent",
    "field": "marked_intended",

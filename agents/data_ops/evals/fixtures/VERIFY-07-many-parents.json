@@ -1,0 +1,29 @@
+{
+ "header": {
+  "org": "L9",
+  "as_of": "2026-11-11",
+  "constructed": true,
+  "case": "VERIFY-07-many-parents"
+ },
+ "ledger": [
+  {
+   "event_id": "7",
+   "loaded_at": "2026-11-05T21:29:00",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 3,
+   "block_chars": 276,
+   "block_text": "Products\n  - - - :warning\n      - 'Line 1: Related item: ''R0500'' not found, BaseItemCode=R0501'\n    - - :warning\n      - 'Line 2: Related item: ''R0500'' not found, BaseItemCode=R0502'\n    - - :warning\n      - 'Line 3: Related item: ''R0500'' not found, BaseItemCode=R0503'\n",
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Related item: Q not found, BaseItemCode=X",
+     "rows": 3,
+     "named": 3,
+     "skips_line": false
+    }
+   ]
+  }
+ ]
+}

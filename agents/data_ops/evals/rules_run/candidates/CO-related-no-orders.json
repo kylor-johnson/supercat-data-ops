@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "available",
+   "question": "Are the rows my files turn away ones I expect?",
+   "tool_facts": [
+    "rule CO1 v0.5",
+    "evaluated 1 of 1"
+   ],
+   "answer": "[Needs action] Lines in the client's files are for items that aren't their products in eCat.\nWhat's wrong:\n- Products file of November 11, 2026: 2 lines list related items that aren't the client's products in eCat (R0020, missing on 1 item; R0031, missing on 1 item; the list is in the proof); the client's orders weren't read this run.\nWhy it matters: eCat skips those lines and the rest of each file comes in. No cost to the client can be said from what we read, so the client isn't asked. If they ask why some sales history or a related item is missing, these lines are the answer.\nHow to fix it: Nothing to do unless the client asks. If they say these lines are expected, record their yes in the client's record (who, when, where), naming only the items or kinds of line listed here.",
+   "audience": "support",
+   "internal_note": "For SuperCat support (not shown to the client):\nWe couldn't check: files that leave no trace in the import log; whether an item that isn't one of the client's products in eCat should have been (we don't ask about it this time); how many came in, where we had no count for this run, so a drop can't be seen yet.\nProof:\n- What we checked: 1 of 1 loads; 1 file type with rows outside the catalog (Products)\n- Products: latest load 2026-11-11 16:49 UTC; logged lines by kind: related_item 2; loads with the pattern: 1.\n- Products: items named (related_item): R0020 (missing on 1 item: R0022); R0031 (missing on 1 item: R0030).\n- Products: what loaded: NOT CHECKED (no count read for this run).\n- Loads that write no import event have no lines to sort here: NOT CHECKED.\n- Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; no question is asked about it on this run.\n- What loaded, where no count was read for this run: NOT CHECKED; a marked pattern's fall is NOT CHECKED.",
+   "run_record_line": "Rows outside the catalog: finding. Lines in the client's files are for items that aren't their products in eCat. What we checked: 1 of 1 loads; 1 file type with rows outside the catalog (Products). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; no question is asked about it on this run. What loaded, where no count was read for this run: NOT CHECKED; a marked pattern's fall is NOT CHECKED."
+  }
+ ]
+}

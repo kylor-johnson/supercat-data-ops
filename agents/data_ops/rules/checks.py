@@ -117,6 +117,22 @@ def not_checked_lines(check_id: str | None, conditions=()) -> list[str]:
     return out
 
 
+def plain_lines(check_id: str | None, conditions=()) -> list[str]:
+    """LOCKED 45(b): the same lines as not_checked_lines(), each in plain words for support (its `plain:`), in order,
+    without repeats. The support note's one "We couldn't check" line is made of these; the lines as declared go in the
+    proof."""
+    global _ALL
+    if _ALL is None:
+        _ALL = all_checks()
+    c = _ALL.get(check_id or "")
+    held = set(conditions)
+    out = []
+    for x in (c or {}).get("not_checked") or []:
+        if isinstance(x, dict) and set(str(x.get("when") or "").split()) <= held and x.get("plain") not in out:
+            out.append(x["plain"])
+    return out
+
+
 def validate(golden: dict) -> list[str]:
     import claim_check
 
@@ -154,6 +170,8 @@ def validate(golden: dict) -> list[str]:
                 bad.append(f"{name}: not_checked line says neither NOT CHECKED nor can't see: {line!r}")
             elif re.search(r"\d", line):
                 bad.append(f"{name}: not_checked line holds a digit (typed notes would drop it): {line!r}")
+            elif not x.get("plain"):
+                bad.append(f"{name}: not_checked line has no plain words for support (LOCKED 45b): {line!r}")
         if not any(not str((x or {}).get("when") or "") for x in nc or [] if isinstance(x, dict)) and nc:
             bad.append(f"{name}: every not_checked line has a condition; one must always apply")
         if not (CHECKS / name / "contract.md").is_file():

@@ -8,12 +8,12 @@ from datetime import timedelta
 import checks
 import claim_check
 from common import (ALERT, NOT_CHECKED, NOTHING, Result, card2, card3, card5, check_banned, day, day_range, internal_note,
-                    parse_ts, plural, template, window_days)
+                    parse_ts, plural, shape, template, window_days)
 from facts import latest_read, read_as_of
 from typed import Book, join
 
 RULE_ID = "A1"
-VERSION = "0.9"
+VERSION = "0.10"
 CONTRACT = "BC-DO-01-L5"
 QUESTION = "Did my submitted orders reach my ERP?"
 LOOKBACK_DAYS = 180
@@ -75,6 +75,13 @@ NETSUITE_EMAIL_LINES = "app/services/netsuite/order_exporter.rb lines 14, 18 and
 # named 69181e6cb (Oct 23), which is another commit. Master is not production: what ran for a given try (deploy
 # dates) is not read.
 NETSUITE_SINCE = ("2026-10-15", "6f70c863a")
+# Verifier, 2026-11-12 (supercat_server d7ba05930): the QuickBooks exporter also emails every error recipient on every
+# failed try, a validation failure included (app/services/quickbooks/order_exporter.rb:18-21 calls notify_export_error,
+# 187-191 delivers to each recipient; in since 3d993767b, 2026-08-25). A client's custom exporter that does the same is
+# named in its client context record (section error_email, field when, value "every failed try"), never here: its
+# name is private. The generic exporters email only from the third failed try (MAX_TRIES).
+EACH_TRY = {"NetSuite": NETSUITE_EMAIL_LINES,
+            "QuickBooks": "app/services/quickbooks/order_exporter.rb lines 18-21 and 187-191 at d7ba05930"}
 
 # Read R3 (main track step 1): the orders in the window that failed at least once, exported or not, so the support
 # note can name the ones that failed and reached the ERP later, by error, in the log's own words. Same filters and
@@ -158,6 +165,18 @@ def already_exists(r: dict) -> bool:
     return bool(last and ALREADY_EXISTS.search(last))
 
 
+def each_try(fx: dict) -> str:
+    """The server code (or the client context record's line) that says this org's exporter emails on every failed try;
+    empty when it emails only from the third (MAX_TRIES)."""
+    org = fx.get("org") or {}
+    code = str(org.get("code") or org.get("export_type") or "")
+    for name, where in EACH_TRY.items():
+        if name.lower() in code.lower():
+            return where
+    out = (fx.get("context") or {}).get("orders_out") or {}
+    return out.get("each_try") or ""
+
+
 def classify(error: str) -> str:
     t = (error or "").lower()
     if MISSING_CUSTOMER_NUMBER.search(t):
@@ -214,6 +233,16 @@ def evaluate_rows(fx: dict) -> Result:
     b.put("orders.submitted", f"{submitted:,}", raw=submitted, kind="order", metric="total", scope="received", **W)
     b.put("orders.exported", f"{exported:,}", raw=exported, kind="order", metric="count", scope="received", **W)
     b.word("skipped.note", "")
+    # PLAIN_OUTPUT (COMMUNICATION.md): the ERP by name when the client context record says it ("NetSuite"), else "your
+    # ERP"; the date the read speaks for, so a card can say an order is still not there "as of" it
+    erp_name = ((fx.get("context") or {}).get("orders_out") or {}).get("erp")
+    b.word("dest.erp", erp_name or "your ERP")
+    b.word("dest.erp_cap", erp_name or "Your ERP")
+    b.word("dest.the", erp_name or "the ERP")
+    b.word("dest.the_cap", erp_name or "The ERP")
+    b.word("dest.erps", f"{erp_name}'s" if erp_name else "your ERP's")
+    b.put("dest.as_of", day(parse_ts(b.card_as_of[:10])), raw=b.card_as_of[:10], kind="org", metric="date",
+          scope="read", source="live_table")
     T = lambda name: template(CONTRACT, name)  # noqa: E731
     F = lambda name, extra=(): b.say(T(name), extra)  # noqa: E731
     if not org.get("push"):
@@ -267,6 +296,13 @@ def evaluate_rows(fx: dict) -> Result:
                       scope="type_exported", **W)
                 zeros.append(f"type.{typ}.exported")
         b.word("skipped.note", join([" ", F("skipped_note", tuple(zeros))]))
+    # verifier 2026-11-12 (item 6): an order under GRACE_HOURS old when the read ran is outside the window the counts
+    # use; it isn't judged yet (said on the run-record line and in the proof, never as a finding)
+    too_new = []
+    if fx.get("read_at") and grace:
+        cut = parse_ts(fx["read_at"]) - timedelta(hours=grace)
+        too_new = [r for r in rows if r.get("created_at") and parse_ts(r["created_at"].replace(" ", "T")) > cut]
+        rows = [r for r in rows if r not in too_new]
     cust = [r for r in rows if r["cls"] == "customer"]
     erp = [r for r in rows if r["cls"] == "erp"]
     other = [r for r in rows if r["cls"] == "other"]
@@ -327,7 +363,16 @@ def evaluate_rows(fx: dict) -> Result:
         for k, v in (("noun", plural(n, "order", "orders")), ("was", plural(n, "was", "were")),
                      ("is", plural(n, "is", "are")), ("it_them", plural(n, "it", "each")),
                      ("answer", plural(n, "its answer", "each answer")),
-                     ("the_orders_cap", plural(n, "The order", "These orders")), ("each", plural(n, "it", "each one"))):
+                     ("the_orders_cap", plural(n, "The order", "These orders")), ("each", plural(n, "it", "each one")),
+                     ("none", plural(n, "it", "none of them")), ("has", plural(n, "hasn't", "has")),
+                     ("date_word", plural(len({r["created"][:10] for r in refused}), "date", "dates")),
+                     ("them", plural(n, "it", "them")),
+                     ("they", plural(n, "it", "they")), ("they_are", plural(n, "it's", "they're")),
+                     ("isnt", plural(n, "isn't", "aren't")), ("it_each", plural(n, "it", "each one")),
+                     ("each_tried", (plural(n, "it was tried once and not sent again",
+                                            "each was tried once and not sent again")
+                                     if all(int(r.get("num_failures") or 0) == 1 for r in refused) else
+                                     plural(n, "no try went through", "no try went through for any of them")))):
             b.word(f"rej.{k}", v)
 
     parts: dict = {}
@@ -362,7 +407,7 @@ def evaluate_rows(fx: dict) -> Result:
         b.word("cust.when", when)
         reps = {(r.get("rep_name") or "").strip() for r in cust}
         b.word("cust.who_cap", next(iter(reps)) if len(reps) == 1 and "" not in reps else "Your reps")
-        b.word("cust.told", F("told_some") if emailed else F("told_none"))
+        b.word("cust.told", "")  # verifier 2026-11-12: who was emailed isn't ours to say on a card (EACH_TRY)
         found3 = []
         for i, r in enumerate(cust):
             row_facts(r, f"c{i}")
@@ -382,10 +427,10 @@ def evaluate_rows(fx: dict) -> Result:
         tail.append(F(ELSE_COUNT) if waiting or other or refused or early or built or waiting_built
                     else F(ELSE_FINE))
         # v0.8 (step 5, LOCKED 40): five parts; the count of the rest says what it means, the source part is the KB's
-        means = [F("means_cust"), tail.pop()]
+        means = [F("means_cust")]  # LOCKED 48: the count of the rest is how we checked: it stays in the proof (tail)
         parts = {"headline": F("v3_head"), "happened": F("v3_line"), "ask": F("v3_q"), "found": found3,
-                 "means": means, "self_serve": list(T("steps")), "we_do": [F("v3_we_do")],
-                 "source": [T("source_cust")], "tail": tail, "checked": checked,
+                 "means": means, "self_serve": [b.say(x) for x in T("steps")], "we_do": [F("v3_we_do")],
+                 "source": [F("source_cust")], "tail": tail, "checked": checked,
                  "found_title": T("v3_found_title_one" if n == 1 else "v3_found_title")}
         outcome, layout = ALERT, "card5"
     elif refused:  # LOCKED item 27: refused by the client's ERP on the client's own data: a card design, Kylor only
@@ -408,6 +453,7 @@ def evaluate_rows(fx: dict) -> Result:
             found.append(F("v3_row" if n == 1 else "rej_row"))
         if n == 1:
             b.word("rej.said", b.say("{row.said}"))
+        b.word("rej.listed", b.say("the order" if n == 1 else "the {rej.count} orders listed"))
         tail = []
         if erp:
             b.put("erp.count", len(erp), kind="order", metric="count", scope="erp", **W)
@@ -415,11 +461,12 @@ def evaluate_rows(fx: dict) -> Result:
             b.word("erp.noun", plural(len(erp), "order", "orders"))
             b.word("erp.is", plural(len(erp), "is", "are"))
             tail = [F("erp_line")]
-        means = [F("means_rej"), F(ELSE_COUNT) if waiting or other or early or built or waiting_built else F(ELSE_FINE)]
+        means = [F("means_rej")]  # LOCKED 48: the count of the rest goes to the proof
+        tail = tail + [F(ELSE_COUNT) if waiting or other or early or built or waiting_built else F(ELSE_FINE)]
         parts = {"headline": F("rej_head"), "happened": F("rej_line_one" if n == 1 else "rej_line_many"),
                  # no "approve and we fix it": a Resend changes the org, and no new card offers that (LOCKED 15)
-                 "ask": F("rej_q"), "found": found, "means": means, "self_serve": list(T("rej_steps")),
-                 "source": [T("source_rej")], "tail": tail, "checked": checked,
+                 "ask": F("rej_q"), "found": found, "means": means, "self_serve": [b.say(x) for x in T("rej_steps")],
+                 "source": [F("source_rej")], "tail": tail, "checked": checked,
                  "found_title": T("v3_found_title_one" if n == 1 else "v3_found_title")}
         outcome, layout = ALERT, "card5"
     elif erp or other:
@@ -468,7 +515,12 @@ def evaluate_rows(fx: dict) -> Result:
                 else:
                     head = "headline_other_many"
                 happened = "happened_other_many"
-        parts = {"headline": F(head), "happened": F(happened), "found": found, "checked": checked}
+        b.word("erp.it_them", plural(len(grp), "it", "them"))
+        b.word("erp.isnt", plural(len(grp), "isn't", "aren't"))
+        b.word("erp.they", plural(len(grp), "it", "they"))
+        parts = {"headline": F(head), "happened": F(happened), "found": found, "checked": checked,
+                 "means": [F("means_erp_only" if erp else "means_other")],
+                 "self_serve": [F("fix_erp_only" if erp else "fix_other")]}
         outcome, layout = ALERT, "card2"
     elif early:  # LOCKED item 26: refusals only from before the push went live: build noise, a run-record line
         b.put("early.count", len(early), kind="order", metric="count", scope="refused_before_live", **W)
@@ -476,7 +528,7 @@ def evaluate_rows(fx: dict) -> Result:
         b.put("early.live", day(parse_ts(live_since)), raw=live_since, kind="org", metric="date", scope="push_live_since",
               source="context_record")
         b.word("early.noun", plural(len(early), "order", "orders"))
-        parts = {"headline": F("headline_early"), "happened": T("happened_early"), "checked": checked}
+        parts = {"headline": F("headline_early"), "happened": F("happened_early"), "checked": checked}
         outcome, layout = NOTHING, "card2"
     else:
         parts = {"headline": F("headline_nothing_ctx", ("orders.counted", "orders.exported")) if out_rows
@@ -501,6 +553,17 @@ def evaluate_rows(fx: dict) -> Result:
         res.record_extra.append(f"Order push go-live: before {day(parse_ts(before))} ({ctx.get('live_line', '')}; "
                                 f"sources {ctx.get('live_sources', '')}); every refused order is dated after it.")
     res.conditions_extra |= set(ctx.get("unknown") or [])
+    if too_new:
+        res.record_extra.append(f"{len(too_new)} {plural(len(too_new), 'order', 'orders')} under {grace} hours old when "
+                                "the read ran: not judged yet (outside the counts' window).")
+    if refused:
+        res.conditions_extra.add("sent_back")
+    if cust:
+        res.conditions_extra.add("no_customer_number")
+    if any("the waiting-orders read doesn't list" in x for x in res.record_extra):
+        res.conditions_extra.add("unlisted")  # verifier (item 2): a not-sent order no read identifies
+    if built or waiting_built or early:
+        res.conditions_extra.add("built_by_created")  # verifier (item 2): go-live exclusions by creation date
     return res
 
 
@@ -587,8 +650,10 @@ def _apart_lines(live, excluded, submitted, exported, gap) -> list[str]:
         lines.append("Not counted (client context record): " +
                      "; ".join(f"{len(rs)} {w} ({_money(total(rs))})" for rs, w, _t in out) + ".")
     if lines:
-        lines.append(f"{exported:,} of the {counted:,} counted orders that reached SuperCat from your reps in this "
-                     f"period reached your ERP" + (f"; {n_out} not counted." if n_out else "."))
+        # verifier re-check 2026-11-12: state the counts as the read gives them, never a counted total the proof says
+        # can't be checked
+        lines.append(f"{exported:,} of the {submitted:,} orders submitted in the window were sent to your ERP" +
+                     (f"; the {n_out} above are left out." if n_out else "."))
     return [" ".join(lines)] if lines else []
 
 
@@ -708,10 +773,14 @@ def _note_lines(b, F, T, org, rows, cust, erp, other, waiting, fx, submitted, re
                   scope="error_recipients", source="live_table")
             b.put("note.emailed", sum(1 for r in rows if int(r.get("num_failures") or 0) >= MAX_TRIES), kind="order",
                   metric="count", scope="emailed", **W)
+            each = each_try(fx)
             if erp_name == "NetSuite":
                 b.put("code.netsuite", NETSUITE_EMAIL_LINES, kind="org", metric="code", scope="netsuite_email",
                       source="server_code")
                 lines.append(("note_email", F("note_email_netsuite")))
+            elif each:
+                b.put("code.each_try", each, kind="org", metric="code", scope="each_try_email", source="server_code")
+                lines.append(("note_email", F("note_email_each")))
             else:
                 b.put("note.max", MAX_TRIES, kind="order", metric="max_tries", scope="error_email", source="server_code")
                 lines.append(("note_email", F("note_email")))
@@ -884,7 +953,8 @@ def _typed_result(b, parts: dict, layout: str, outcome: str, audience: str, note
                        source=keep.get("source"), tail=keep.get("tail"), checked=keep["checked"])
     else:
         answer = card2("alert" if outcome == ALERT else "nothing", keep["headline"], happened=[keep["happened"]],
-                       found=keep.get("found"), checked=keep["checked"])
+                       found=keep.get("found"), means=keep.get("means"), self_serve=keep.get("self_serve"),
+                       checked=keep["checked"])
     hits = check_banned(answer, CONTRACT)
     if hits:
         raise ValueError(f"banned claim in {CONTRACT} card: {hits}")
@@ -926,8 +996,8 @@ def _evaluate_v02(fx: dict) -> Result:
         submitted = sum(g.get("n", 0) for g in fx.get("order_groups", []))
         return Result(
             RULE_ID, VERSION, NOT_CHECKED, 0, submitted,
-            "NOT CHECKED: no order push to an ERP is set up for this org, so this "
-            f"check did not run (evaluated 0 of {submitted} submitted orders in the last {days} days).",
+            shape("not_checked", "This account doesn't send orders to an ERP on submit, so there was nothing to look at",
+                  proof=[f"What we checked: 0 of {submitted} submitted orders in the last {days} days"]),
             ["export type is blank or Pull: push not configured"],
         )
 
@@ -936,28 +1006,27 @@ def _evaluate_v02(fx: dict) -> Result:
     if in_scope == 0:
         return Result(
             RULE_ID, VERSION, NOT_CHECKED, 0, 0,
-            "NOT CHECKED: no order had a failed send to your ERP in the last "
-            f"{days} days, so there was nothing to check (evaluated 0 of 0).",
+            shape("not_checked", f"No order failed to go to your ERP in the last {days} days, so there was nothing to "
+                  "look at", proof=["What we checked: 0 of 0"]),
         )
 
     counted = [t for t in types if t["exported"] > 0 and t["stuck"] > 0]
     not_counted = sum(t["stuck"] for t in types if t["exported"] == 0)
     stuck = sum(t["stuck"] for t in counted)
     if not_counted == 1:
-        skipped = ("; 1 is of an order type your ERP has taken none of in that time, so it is "
-                   "not counted")
+        skipped = "1 is of an order type your ERP has taken none of in that time, so it is not counted"
     elif not_counted:
-        skipped = (f"; {not_counted} are order types your ERP has taken none of in that time, so "
-                   "they are not counted")
+        skipped = f"{not_counted} are order types your ERP has taken none of in that time, so they are not counted"
     else:
         skipped = ""
     facts = [f"counted {stuck}, not counted {not_counted} (order type never exported in the window)"]
+    checked = f"What we checked: {in_scope} of {in_scope} orders with a failed send in the last {days} days"
 
     if stuck == 0:
         return Result(
             RULE_ID, VERSION, NOTHING, in_scope, in_scope,
-            f"Nothing to report: every order with a failed send in the last {days} days reached "
-            f"your ERP later (evaluated {in_scope} of {in_scope}, none found still waiting{skipped}).",
+            shape("nothing", f"Every order that failed to go to your ERP in the last {days} days went through later",
+                  wrong=[skipped[:1].upper() + skipped[1:] + "." if skipped else ""], proof=[checked]),
             facts,
         )
 
@@ -965,14 +1034,18 @@ def _evaluate_v02(fx: dict) -> Result:
     first, last = day_range(min(parse_ts(t["first_stuck"]) for t in counted),
                             max(parse_ts(t["last_stuck"]) for t in counted))
     one = stuck == 1
-    attempt = "its one attempt" if one else "their one attempt"
-    verb = f"failed on {attempt} to reach" if one_attempt else "failed to reach"
-    noun, have = ("order", "has") if one else ("orders", "have")
+    noun, have = ("order", "hasn't") if one else ("orders", "haven't")
     when = f"on {last}" if one else f"between {first} and {last}"
+    tried = (" Each was tried once and not sent again." if not one else " It was tried once and not sent again."
+             ) if one_attempt else ""
     return Result(
         RULE_ID, VERSION, ALERT, in_scope, in_scope,
-        f"{stuck} {noun} submitted {when} {verb} your ERP and {have} not "
-        f"reached it since (evaluated {in_scope} of {in_scope} orders with a failed send in "
-        f"the last {days} days{skipped}).",
+        shape("alert", f"{stuck} {noun} submitted {when} {have} gone to your ERP",
+              wrong=[f"{'It' if one else 'They'} failed to go to your ERP and {have} gone since.{tried}"
+                     + (f" {skipped[:1].upper() + skipped[1:]}." if skipped else "")],
+              matters=[f"{'It isn' if one else 'They aren'}'t in your ERP, so {'it' if one else 'they'} won't ship "
+                       "until sent again."],
+              steps=["Read the error on each order in the Admin Console, correct what it names, and click Resend."],
+              proof=[checked]),
         facts,
     )

@@ -5,13 +5,13 @@
    "outcome": "useful_empty",
    "question": "Are the files that load every day still arriving?",
    "tool_facts": [
-    "rule FS1 v0.4",
+    "rule FS1 v0.5",
     "evaluated 1 of 5",
     "watched 1 of 5 file types; stopped 0"
    ],
-   "answer": "Feeds still arriving: clean. Every file that loads daily is still arriving. Inventory: each loaded on its usual day. What we checked: 1 of 5 file types load on a daily rhythm and were checked. Customers, Images, Product Stories and Products load irregularly and aren't watched. Feeds the client context record doesn't confirm as nightly or daily aren't watched for misses: NOT CHECKED. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read).",
+   "answer": "Feeds still arriving: clean. Every file that comes in daily is still coming in. Inventory: each came in on its usual day. What we checked: 1 of 5 file types load on a daily rhythm and were checked. Customers, Images, Product Stories and Products load irregularly and aren't watched. Feeds the client context record doesn't confirm as nightly or daily aren't watched for misses: NOT CHECKED. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read).",
    "audience": "run_record",
-   "run_record_line": "Feeds still arriving: clean. Every file that loads daily is still arriving. Inventory: each loaded on its usual day. What we checked: 1 of 5 file types load on a daily rhythm and were checked. Customers, Images, Product Stories and Products load irregularly and aren't watched. Feeds the client context record doesn't confirm as nightly or daily aren't watched for misses: NOT CHECKED. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read).",
+   "run_record_line": "Feeds still arriving: clean. Every file that comes in daily is still coming in. Inventory: each came in on its usual day. What we checked: 1 of 5 file types load on a daily rhythm and were checked. Customers, Images, Product Stories and Products load irregularly and aren't watched. Feeds the client context record doesn't confirm as nightly or daily aren't watched for misses: NOT CHECKED. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read).",
    "internal_note": ""
   }
  ]

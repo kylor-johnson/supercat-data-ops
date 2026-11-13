@@ -451,7 +451,7 @@ def check(card: Card, reg: Registry | None = None, rules: tuple[str, ...] | None
     return Outcome(kept, dropped, req, not_checked, quants)
 
 
-_SAYS = re.compile(r"NOT CHECKED|\bcan't see\b")
+_SAYS = re.compile(r"NOT CHECKED|\bcan't see\b|^We couldn't check:")  # PLAIN_OUTPUT: the note's plain line counts
 
 
 def untyped(check_id: str, audience: str, as_of: str, text: str, declared: list[str] | None = ()) -> Card:

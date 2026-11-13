@@ -131,13 +131,14 @@
     "watch_from": "2026-10-20",
     "usual_time_utc": "07:43"
    },
-   "label": "Inferred",
+   "label": "Verified",
    "source": [
+    "DEPLOY-HELM",
     "DOC-QBO",
     "R-1106-ledger_counts",
     "T-L1-1013"
    ],
-   "note": "the call says portal data would be ingested and shown to the client's admin first; portal imports are step 4's scope"
+   "note": "the call says portal data would be ingested and shown to the client's admin first; portal imports are step 4's scope; Verified 2026-11-11 by LOCKED 47(b): the deploy config schedules the QuickBooks sales import daily at 07:30 UTC (L1-M3, L1-M4), so the missed-loads check watches it from October 20"
   },
   {
    "id": "L1-D4",
@@ -149,12 +150,14 @@
     "watch_from": "2026-10-20",
     "usual_time_utc": "07:43"
    },
-   "label": "Inferred",
+   "label": "Verified",
    "source": [
+    "DEPLOY-HELM",
     "DOC-QBO",
     "R-1106-ledger_counts",
     "T-L1-1013"
-   ]
+   ],
+   "note": "Verified 2026-11-11 by LOCKED 47(b): the deploy config schedules the QuickBooks sales import daily at 07:30 UTC (L1-M3, L1-M4), so the missed-loads check watches it from October 20"
   },
   {
    "id": "L1-D5",

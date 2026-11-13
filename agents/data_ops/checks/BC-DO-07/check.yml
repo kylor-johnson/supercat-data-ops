@@ -59,5 +59,8 @@ needs:
 # sets on its Result (all must hold); a line without one always applies.
 not_checked:
 - line: The build of a rep with no login in the window: NOT CHECKED.
+  plain: "the app version of a rep who didn't log in during the period"
 - line: Builds from logins before each rep's latest: NOT CHECKED.
+  plain: "app versions from logins before each rep's latest"
 - line: The build-to-defect map is a draft: its server commit is NOT CHECKED.
+  plain: "which app versions have which known problems (that list is still a draft)"

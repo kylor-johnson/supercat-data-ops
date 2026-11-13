@@ -94,7 +94,7 @@ def main() -> int:
         miss = run_live.run_check("BC-DO-06", r)
     if miss["outcome"] != "NOT CHECKED" or "not run" not in miss["record_line"]:
         fails.append(f"missing read: {miss['outcome']} {miss['record_line']!r}")
-    if "Every load has a line: 12 loads" not in checks["EL1"]["record_line"]:
+    if "Every file has a line: 12 files" not in checks["EL1"]["record_line"]:
         fails.append("EL1: the live run doesn't give every load its line")
     # Step 5: the count reads become CO1's 'loaded' (one per file type; none: {}).
     with tempfile.TemporaryDirectory() as ld:
@@ -115,8 +115,32 @@ def main() -> int:
         r = run_live.Reads(Path(raw), 9)
         r.code = "L9"
         co = run_live.run_check("CO1", r)
-        if co["outcome"] != "available" or "2 lines that name items" not in co["card"]:
-            fails.append(f"CO1 on a live-shaped read: {co['outcome']} {co['card'][:120]!r}")
+        # LOCKED 44 (2026-11-11): inventory lines outside eCat are quiet for every client: a line, no question
+        if (co["outcome"] == "available" or co["card"]
+                or "expected for this client without a question" not in (co["record_line"] + co["note"])):
+            fails.append(f"CO1 asked about inventory lines outside eCat (LOCKED 44): {co['outcome']} {co['card'][:120]!r}")
+    with tempfile.TemporaryDirectory() as raw:
+        block = ("Products\n  - - - :warning\n      - 'Line 2: Related item: B1 not found'\n"
+                 "    - - :warning\n      - 'Line 3: Related item: B2 not found'\n")
+        (Path(raw) / "ledger_text_9.json").write_text(json.dumps({"rows": [
+            {"event_id": "1", "loaded_at": "2026-11-05T07:00:00", "feed": "Products", "fatal": 0, "refused_lines": 0,
+             "warnings": 2, "block_chars": len(block), "block_text": block}]}), encoding="utf-8")
+        r = run_live.Reads(Path(raw), 9)
+        r.code = "L9"
+        co = run_live.run_check("CO1", r)
+        # PLAIN_OUTPUT (LOCKED 45a): with no orders read, no cost can be said, so the related items go to support
+        if (co["outcome"] != "available" or co["audience"] != "support" or "B1; B2" not in co["support"]
+                or "the client's orders weren't read this run" not in co["support"]):
+            fails.append(f"CO1 on a live-shaped read: {co['outcome']} {co['audience']} {co['support']!r}")
+        # with the pictures read's ordered items, an item on an order in the last year is a client card naming it
+        (Path(raw) / "px1_context_9.json").write_text(json.dumps({"rows": [
+            {"kind": "ordered", "item": None, "v": "B1\nZ9", "t": None}]}), encoding="utf-8")
+        r = run_live.Reads(Path(raw), 9)
+        r.code = "L9"
+        co = run_live.run_check("CO1", r)
+        if (co["outcome"] != "available" or co["audience"] != "client" or "B1 isn't one of your products in eCat"
+                not in co["card"] or "B2" in co["card"] or "This is expected" not in co["card"]):
+            fails.append(f"CO1 with ordered items: {co['outcome']} {co['audience']} {co['card'][:160]!r}")
     # follow-ups item 8: --saved-only writes the same bytes as the plain runner, and can't open a connection
     with tempfile.TemporaryDirectory() as o1, tempfile.TemporaryDirectory() as o2:
         with contextlib.redirect_stdout(io.StringIO()):

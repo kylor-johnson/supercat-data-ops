@@ -8,10 +8,10 @@
     "rule A3 v0.1",
     "evaluated 24 of 24"
    ],
-   "answer": "Order email is on for iPad orders, but no recipient is set on your account, its backup, or any of your 22 user groups, and 994 orders were submitted in the last 180 days, the latest on October 26, 2026 (evaluated 24 of 24 recipient settings).",
+   "answer": "[Needs action] Order emails go to no one.\nWhat's wrong: Order email is on for iPad orders, but no recipient is set on the client's account, its backup, or any of the client's 22 user groups, and 994 orders were submitted in the last 180 days, the latest on October 26, 2026.\nWhy it matters: No one at the client gets the order email for those orders, so an order can come in without anyone being told.\nHow to fix it: Ask the client who should get order emails, then set that recipient on the account or on a user group in the Admin Console.",
    "audience": "support",
-   "internal_note": "For SuperCat support (not shown to the client):\n- We can't see whether the order emails reach anyone: we read the settings, not a mail log.\n- We can't see bounced or blocked addresses.",
-   "run_record_line": "Order email recipients: finding. Order email is on for iPad orders, but no recipient is set on your account, its backup, or any of your 22 user groups, and 994 orders were submitted in the last 180 days, the latest on October 26, 2026 (evaluated 24 of 24 recipient settings). What we checked: 24 of 24. We can't see whether the order emails reach anyone: we read the settings, not a mail log. We can't see bounced or blocked addresses."
+   "internal_note": "For SuperCat support (not shown to the client):\nWe couldn't check: whether the order emails reach anyone (we read the settings, not a mail log); bounced or blocked addresses.\nProof:\n- What we checked: evaluated 24 of 24 recipient settings\n- We can't see whether the order emails reach anyone: we read the settings, not a mail log.\n- We can't see bounced or blocked addresses.",
+   "run_record_line": "Order email recipients: finding. Order emails go to no one. What we checked: evaluated 24 of 24 recipient settings. We can't see whether the order emails reach anyone: we read the settings, not a mail log. We can't see bounced or blocked addresses."
   }
  ]
 }

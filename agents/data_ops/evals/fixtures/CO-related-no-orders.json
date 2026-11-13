@@ -1,0 +1,29 @@
+{
+ "header": {
+  "org": "L9",
+  "as_of": "2026-11-11",
+  "constructed": true,
+  "case": "CO-related-no-orders"
+ },
+ "ledger": [
+  {
+   "event_id": "1",
+   "loaded_at": "2026-11-11T16:49:09",
+   "feed": "Products",
+   "fatal": 0,
+   "refused_lines": 0,
+   "warnings": 2,
+   "block_chars": 187,
+   "block_text": "Products\n  - - - :warning\n      - 'Line 7: Related item: ''R0020'' not found, BaseItemCode=R0022'\n    - - :warning\n      - 'Line 9: Related item: ''R0031'' not found, BaseItemCode=R0030'\n",
+   "issues": [
+    {
+     "severity": "warning",
+     "pattern": "Related item: Q not found, BaseItemCode=X",
+     "rows": 2,
+     "named": 2,
+     "skips_line": false
+    }
+   ]
+  }
+ ]
+}

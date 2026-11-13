@@ -22,6 +22,15 @@ It reads the right answers (expect: pass) in evals/golden_set.json and fails on:
                       per card"; KNOWN_LIMITS row 19; LOCKED 43). A question mark inside a quoted label ("Require
                       Photos?") isn't a question; the five-part heading that restates the reply isn't a second one.
 
+  plain_words         LOCKED 45(b) and COMMUNICATION.md: a client card, a support output, or the visible part of a
+                      support note (above its "Proof:") with a word the gate refuses (rules/plain_words.py: check
+                      names and ids, Verified or Inferred, "evaluated N of M", import-log and check vocabulary, field
+                      names outside a step that says where to find them)
+  three_parts         LOCKED 45(a) and (b): a client card without "What's wrong:", "Why it matters:" and "How to fix
+                      it:"; a support output on a finding without "What's wrong:"
+  dont_send_passes    LOCKED 45(d): one of Kylor's 16 "don't send" outputs from the rerun page
+                      (evals/fixtures/rerun_dont_send.json) that the plain-words gate lets through
+
 One tally is recorded and never fails:
   client_card_without_note  a client card with no support note beside it
 
@@ -40,16 +49,20 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "rules"))
 import common  # noqa: E402  (the fixed reply set and how a reply is read: one definition, LOCKED 43)
+import plain_words  # noqa: E402  (LOCKED 45: one word list for the gate and its trip cases)
 
 GOLDEN = Path(__file__).resolve().parent / "golden_set.json"
+DONT_SEND = Path(__file__).resolve().parent / "fixtures" / "rerun_dont_send.json"
 GATE = True
 READERS = ("run_record", "support", "client")
 KINDS = ("clean_run_client", "cant_see_on_client", "client_no_question", "in_your_account", "no_reader",
-         "no_record_line", "clean_not_record", "tag_on_clean", "note_without_not_checked", "one_question")
+         "no_record_line", "clean_not_record", "tag_on_clean", "note_without_not_checked", "one_question",
+         "plain_words", "three_parts", "dont_send_passes")
 TALLIES = ("client_card_without_note",)
 CANT_SEE = re.compile(r"(?i:\bwe can(?:'|no)t see\b|\bwe don't read\b|\bisn't in this check\b|\[not checked\])"
                       r"|NOT CHECKED")
-NOT_CHECKED_LINE = re.compile(r"(?i)not checked|\bwe can(?:'|no)t see\b|\bwe don't read\b|\bnot read\b")
+NOT_CHECKED_LINE = re.compile(r"(?i)not checked|\bwe can(?:'|no)t see\b|\bwe don't read\b|\bnot read\b|"
+                              r"\bwe couldn't check\b")
 TAGS = ("[All good]", "[Nothing found]", "Nothing to do here")
 _QUOTED = re.compile(r'"[^"\n]*"')
 _STATEMENT_ASK = re.compile(r"(?i)\b(let us know|tell us|please (confirm|let us))\b")
@@ -121,9 +134,35 @@ def lint(golden: dict) -> dict[str, list[str]]:
                     record_cases += 1
         if reader == "support" and not NOT_CHECKED_LINE.search(" ".join((answer, note))):
             hits["note_without_not_checked"].append(c["id"])
+        if reader in ("client", "support"):
+            words = plain_hits(answer, note, reader)
+            if words:
+                hits["plain_words"].append(f"{c['id']} ({'; '.join(words[:4])})")
+            missing = three_parts(answer, reader, outcome)
+            if missing:
+                hits["three_parts"].append(f"{c['id']} (no {', '.join(missing)})")
+    for item in dont_send():
+        if not plain_words.hits(item["text"], "card" if item["kind"] == "client card" else "note"):
+            hits["dont_send_passes"].append(f"rerun item {item['item']} ({item['client']}, {item['title']})")
     if record_cases == 0:
         hits["clean_not_record"].append("(no right answer is a clean run given as its run-record line alone)")
     return hits
+
+
+def plain_hits(answer: str, note: str, reader: str) -> list[str]:
+    """The gate's hits on what the reader sees first: the card or support output, and the note above its Proof."""
+    return (plain_words.hits(answer, "card" if reader == "client" else "note")
+            + plain_words.hits(common.visible(note or ""), "note"))
+
+
+def three_parts(answer: str, reader: str, outcome: str | None) -> list[str]:
+    need = ([common.WRONG, common.MATTERS, common.FIX] if reader == "client" and outcome == "available"
+            else [common.WRONG] if reader == "support" and outcome == "available" else [])
+    return [x.rstrip(":") for x in need if not re.search(rf"(?m)^{re.escape(x)}", answer or "")]
+
+
+def dont_send() -> list[dict]:
+    return json.loads(DONT_SEND.read_text(encoding="utf-8"))["items"] if DONT_SEND.exists() else []
 
 
 def gate_hits(hits: dict[str, list[str]]) -> int:

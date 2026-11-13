@@ -33,7 +33,7 @@ import re
 import claim_check
 import confirm_once
 import load_ledger
-from common import ALERT, NOT_CHECKED, NOTHING, Result, day, day_range, internal_note, parse_ts
+from common import shape, ALERT, NOT_CHECKED, NOTHING, Result, day, day_range, internal_note, parse_ts
 from facts import Registry
 
 RULE_ID = "RV1"
@@ -240,8 +240,8 @@ def _evaluate(fx: dict, led, days: int) -> Result:
     t_days = typed.fact("window.days", days, metric="window_days")
 
     if total == 0:
-        s = _S(typed).w("NOT CHECKED: no data file was imported in the last ").n("window.days", days, metric="window_days")
-        s.w(" days, so there was nothing to review (evaluated ").n("imports.evaluated", 0).w(" of ").cite(t_total).w("0).")
+        s = _S(typed).w("No data file came in during the last ").n("window.days", days, metric="window_days")
+        s.w(" days, so there was nothing to look at (").n("imports.evaluated", 0).w(" of ").cite(t_total).w("0 imports).")
         return _finish(Result(RULE_ID, VERSION, NOT_CHECKED, 0, 0, s.text), typed, [("sentence", [s.claim()])], [])
 
     approved = {(a["file_type"], a["pattern"]) for a in fx.get("approved", [])}
@@ -291,17 +291,16 @@ def _evaluate(fx: dict, led, days: int) -> Result:
 
     def owned_clause(x: _S) -> None:
         if owned_rows:
-            x.w("; ").cite(t_owned).w(f"{owned_rows} {'line' if owned_rows == 1 else 'lines'} for items outside the "
-                                      f"catalog ({', '.join(sorted(owned_types))}) "
-                                      f"{'is' if owned_rows == 1 else 'are'} sorted by the rows-outside-the-catalog "
-                                      "check, not here")
+            x.w(" ").cite(t_owned).w(f"{owned_rows} {'line' if owned_rows == 1 else 'lines'} for items that aren't the "
+                                     f"client's products in eCat ({', '.join(sorted(owned_types))}) "
+                                     f"{'is' if owned_rows == 1 else 'are'} counted on their own, not here.")
     if not items:
-        s = _S(typed).w("Nothing to review: evaluated ").cite(t_total).w(f"{total} of ").w(f"{total}")
-        _span_words(s, led, days, t_days).w(", none accepted with refused rows or warnings left to review")
+        s = _S(typed).w("No file came in with a line eCat skipped or warned on that needs a look: ").cite(t_total)
+        s.w(f"{total} of ").w(f"{total}")
+        _span_words(s, led, days, t_days).w(".")
         if approved_rows:
-            s.cite(t_appr).w(f"; {approved_rows} rows matched issues approved earlier and are not flagged")
+            s.cite(t_appr).w(f" {approved_rows} rows matched issues the client already called expected.")
         owned_clause(s)
-        s.w(".")
         res = Result(RULE_ID, VERSION, NOTHING, total, total, s.text)
         return _finish(res, typed, [("sentence", [s.claim()])], note)
 
@@ -320,11 +319,12 @@ def _evaluate(fx: dict, led, days: int) -> Result:
         s = _S(typed).w(f"{ft}: ").n(f"{ft}.files_flagged", flagged).w(" of ").n(f"{ft}.files", files_of_type[ft]).w(" files")
         counts = []
         if refused:
-            counts.append(("rows_refused", refused, " rows refused", "refused_lines", "refused"))
+            counts.append(("rows_refused", refused, " row skipped" if refused == 1 else " rows skipped", "refused_lines",
+                           "refused"))
         if skipped:
             why = _skip_reason(mine)
             counts.append(("lines_skipped", skipped, (" line skipped" if skipped == 1 else " lines skipped") +
-                           f" ({why}: {'its row' if skipped == 1 else 'their rows'} didn't load)", "refused_lines",
+                           f" ({why}: {'its row' if skipped == 1 else 'their rows'} didn't come in)", "refused_lines",
                            "reader_skipped"))
         if warned:
             counts.append(("warnings", warned, " warnings", "warning_lines", "warned"))
@@ -334,7 +334,8 @@ def _evaluate(fx: dict, led, days: int) -> Result:
         for k, i in enumerate(mine[:SHOWN_PER_TYPE]):
             lab = label(i["pattern"])
             unit = ("lines skipped" if i["rows"] != 1 else "line skipped") if i["skips_line"] else (
-                "rows" if i["severity"] == "error" else "warnings")
+                ("rows" if i["rows"] != 1 else "row") if i["severity"] == "error" else
+                ("warnings" if i["rows"] != 1 else "warning"))
             s.w("; " if k else "").w(f"\"{lab}\" ").cite(typed.fact(f"{ft}.{i['key']}.label", lab, kind="feed",
                 metric="refusal_line" if i["severity"] == "error" else "warning_line"))
             s.w("in ").n(f"{ft}.{i['key']}.files", i["files"]).w(" files" if i["repeating"] else " file")
@@ -350,7 +351,7 @@ def _evaluate(fx: dict, led, days: int) -> Result:
         unknown = [UNKNOWN_FIELD.match(label(i["pattern"]) + ".") for i in mine]
         names = [m.group(1) for m in unknown if m]
         if names:
-            u = _S(typed).w("Each unknown field name means the whole column was skipped in every row: ")
+            u = _S(typed).w("A column eCat doesn't know is skipped in every row: ")
             u.cite(typed.fact("code.unknown_header", "an unknown header is kept and set on no field (importer.rb:128-131, "
                               "transformer.rb:262-270)", kind="feed", metric="code_behavior", source="server_code"))
             shown = []
@@ -360,7 +361,7 @@ def _evaluate(fx: dict, led, days: int) -> Result:
                 col = IMPORTER_COLUMN.get(nm.strip().lower())
                 if col:
                     u.cite(typed.fact(f"code.importer_column.{col}", col, kind="feed", metric="code", source="server_code"))
-                shown.append(f"{nm} (the importer's name for it is {col})" if col else nm)
+                shown.append(f"\"{nm}\" (eCat's name for it is \"{col}\")" if col else f"\"{nm}\"")
             u.w(", ".join(shown) + ".")
             claims.append(u.claim())
         parts.append((f"type.{ft}", claims))
@@ -370,17 +371,21 @@ def _evaluate(fx: dict, led, days: int) -> Result:
     last_ts = max(parse_ts(i["last"]) for i in flagged_all)
     first, last = day_range(first_ts, last_ts)
     n_files = sum(_files_flagged(events, ft, approved) for ft in {i["file_type"] for i in items})
-    h = _S(typed).w("For review: ").n("files.flagged", n_files).w(" accepted files from ").date(first, first_ts)
-    h.w(" to ").date(last, last_ts).w(" had refused rows or warnings (evaluated ").cite(t_total).w(f"{total} of {total}")
-    _span_words(h, led, days, t_days)
+    h = _S(typed).n("files.flagged", n_files).w(" file" if n_files == 1 else " files")
+    if first == last:
+        h.w(" on ").date(first, first_ts)
+    else:
+        h.w(" from ").date(first, first_ts).w(" to ").date(last, last_ts)
+    h.w(" came in with lines eCat skipped or warned on")
+    checked = _S(typed).w("What we checked: ").cite(t_total).w(f"{total} of {total}")
+    _span_words(checked, led, days, t_days)
+    close = _S(typed).w("eCat didn't skip any of these files whole.")
     if approved_rows:
-        h.cite(t_appr).w(f"; {approved_rows} rows matched issues approved earlier and are not flagged")
-    owned_clause(h)
-    h.w(").")
-    close = _S(typed).w("None was rejected whole. Approve an issue once it is expected and it will not be flagged again.")
+        close.cite(t_appr).w(f" {approved_rows} rows matched issues the client already called expected.")
+    owned_clause(close)
     # v0.4 (step 5, LOCKED 40): what it means and what to change at the source, from server code; support only
-    means = _S(typed).w("Each refused row didn't load and the rest of each file did; a warning is on a row that was "
-                        "saved (server code: a refused row is skipped, the others are saved).")
+    means = _S(typed).w("Each skipped line didn't come into eCat, and the rest of each file did; a warning is on a row "
+                        "that was saved. If the client asks why a product or a customer is missing, look here first.")
     # v0.5 (follow-ups item 4, LOCKED 40): whose side each flagged file is on comes from the client data map; a
     # file SuperCat's own job or build makes is corrected on SuperCat's side, never sent again by the client
     data_in = (fx.get("context") or {}).get("data_in") or {}
@@ -388,26 +393,23 @@ def _evaluate(fx: dict, led, days: int) -> Result:
     theirs = [ft for ft in by_type if ft not in ours]
     src_parts = []
     if theirs:
-        source = _S(typed).w(("Each" if not ours else f"{', '.join(theirs)}: each")
-                             + " refused row is corrected in the file where it is made, then the file is sent "
-                               "again. A file that replaces the whole set (customers, inventory) leaves the same rows "
-                               "out again until then.")
+        source = _S(typed).w(("The client corrects each" if not ours else f"{', '.join(theirs)}: the client corrects each")
+                             + " skipped row in the file where it is made, then sends the file again. A file that "
+                               "replaces the whole list (customers, inventory) leaves the same rows out again until then.")
         src_parts.append(("source", [source.claim()]))
     if ours:
         o = _S(typed)
         for k, ft in enumerate(ours):
             d = data_in[ft]
-            o.w("; " if k else "").w(f"{ft}: ").cite(
-                typed.fact(f"map.{ft}.mover", d["mover"], kind="feed", metric="code", source="context_record")
-            ).w(d["mover"]).w(" (client data map ").cite(
-                typed.fact(f"map.{ft}.line", d["line"], kind="feed", metric="code", source="context_record")
-            ).w(d["line"] + ")")
-        o.w(". SuperCat makes " + ("this file" if len(ours) == 1 else "these files")
-            + ", so support corrects the refused rows where SuperCat builds " + ("it" if len(ours) == 1 else "them")
+            o.w(", " if k else "").w(ft).cite(
+                typed.fact(f"map.{ft}.mover", d["mover"], kind="feed", metric="code", source="context_record"),
+                typed.fact(f"map.{ft}.line", d["line"], kind="feed", metric="code", source="context_record"))
+        o.w(": SuperCat makes " + ("this file" if len(ours) == 1 else "these files")
+            + ", so support corrects the skipped rows where SuperCat builds " + ("it" if len(ours) == 1 else "them")
             + "; nothing for the client to send again.")
         src_parts.append(("ours", [o.claim()]))
     all_parts = [("headline", [h.claim()]), *parts, ("close", [close.claim()]), ("means", [means.claim()]),
-                 *src_parts]
+                 *src_parts, ("checked", [checked.claim()])]
     res = Result(RULE_ID, VERSION, ALERT, total, total, "",
                  [f"{len(items)} review items, {sum(i['repeating'] for i in items)} repeating"],
                  [{k: v for k, v in i.items() if k != "series"} for i in items])
@@ -484,14 +486,18 @@ def _finish(res: Result, typed: _Typed, parts: list[tuple], note: list[tuple]) -
     card = claim_check.Card(CONTRACT, "internal", typed.as_of,
                             [claim_check.Part(n, c, n in ("headline", "sentence")) for n, c in parts])
     out = claim_check.check(card, typed.reg)
-    body = " ".join(c.text for p in out.kept if p.name not in ("means", "source", "ours") for c in p.claims)
-    extra = {p.name: " ".join(c.text for c in p.claims) for p in out.kept if p.name in ("means", "source", "ours")}
-    if extra:  # five parts (LOCKED 40): under Details, so the run-record line keeps the finding's own sentence
-        body = "\n".join([body, "Details:", *[f"{t}\n- {extra[k]}" for k, t in
-                                              (("means", "What it means for the client:"), ("source", "At the source:"),
-                                               ("ours", "On SuperCat's side:"))
-                                              if k in extra]])
-    res.answer = body
+    # PLAIN_OUTPUT (LOCKED 45b): three parts for support; the counts behind them go under Proof
+    txt = {p.name: [c.text for c in p.claims] for p in out.kept}
+    kind = {ALERT: "alert", NOTHING: "nothing"}.get(res.outcome, "not_checked")
+    if "headline" in txt:
+        res.answer = shape(kind, " ".join(txt["headline"]),
+                           wrong=[x for n, xs in txt.items() if n.startswith("type.") or n == "close" for x in xs],
+                           matters=txt.get("means"), steps=[*txt.get("source", []), *txt.get("ours", [])],
+                           proof=txt.get("checked"))
+    else:
+        sent = " ".join(txt.get("sentence", []))
+        head, _, rest = sent.partition(": ")
+        res.answer = shape(kind, head if rest else sent.rstrip("."), wrong=[rest] if rest else [])
     res.audience = AUDIENCE
     res.cards = {"card": (card, typed.reg)}
     res.claims = {"card": out.record()}

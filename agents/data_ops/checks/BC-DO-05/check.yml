@@ -72,4 +72,10 @@ needs:
 # sets on its Result (all must hold); a line without one always applies.
 not_checked:
 - line: Pictures on the FTP that no import tried: NOT CHECKED (the FTP listing isn't read; we list what an import logged).
+  plain: "pictures in the FTP folder that no import tried (we don't read the FTP folder)"
 - line: Why a picture named in the products file was never uploaded: NOT CHECKED (counted in this note, kept off the card).
+  when: judged
+  plain: "why a picture the products file names was never uploaded"
+- line: "Every product's picture: NOT CHECKED (the read stopped at its row limit before the whole catalog, so nothing was judged or counted)."
+  when: capped
+  plain: "any product's picture: the read stopped at its row limit before the whole catalog, so no picture was judged and nothing was counted"

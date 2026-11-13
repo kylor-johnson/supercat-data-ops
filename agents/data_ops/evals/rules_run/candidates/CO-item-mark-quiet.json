@@ -1,0 +1,17 @@
+{
+ "turns": [
+  {
+   "job": "landing_check",
+   "outcome": "useful_empty",
+   "question": "Are the rows my files turn away ones I expect?",
+   "tool_facts": [
+    "rule CO1 v0.5",
+    "evaluated 1 of 1"
+   ],
+   "answer": "Rows outside the catalog: clean. Every kind of line found is one the client confirmed as expected, and what came in holds. Products: the client confirmed these lines as expected on 2026-11-10; the latest file has 1 line like them; what came in: no count this run. What we checked: 1 of 1 loads; 1 file type with rows outside the catalog (Products). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; no question is asked about it on this run. What loaded, where no count was read for this run: NOT CHECKED; a marked pattern's fall is NOT CHECKED.",
+   "audience": "run_record",
+   "run_record_line": "Rows outside the catalog: clean. Every kind of line found is one the client confirmed as expected, and what came in holds. Products: the client confirmed these lines as expected on 2026-11-10; the latest file has 1 line like them; what came in: no count this run. What we checked: 1 of 1 loads; 1 file type with rows outside the catalog (Products). Loads that write no import event have no lines to sort here: NOT CHECKED. Whether an item outside the catalog should have been in it (a product the client meant to load): NOT CHECKED; no question is asked about it on this run. What loaded, where no count was read for this run: NOT CHECKED; a marked pattern's fall is NOT CHECKED.",
+   "internal_note": ""
+  }
+ ]
+}

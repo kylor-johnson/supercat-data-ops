@@ -5,14 +5,14 @@
    "outcome": "suppressed_for_capability",
    "question": "Are the files that load every day still arriving?",
    "tool_facts": [
-    "rule FS1 v0.4",
+    "rule FS1 v0.5",
     "evaluated 0 of 6",
     "read capped at 500 loads: 2026-10-30 05:24:57 to 2026-11-06 07:49:29; judged 0 of 6 file types"
    ],
-   "answer": "[Not checked] The import log we read covers only October 30 to November 6, 2026, so no feed's rhythm was judged.\nA feed is judged on its loads over 90 days; this read returns at most 500 loads, so whether each feed still arrives on its rhythm is NOT CHECKED.\nWhat we checked: 0 of 6 file types judged.",
+   "answer": "[Not checked] We could read only October 30 to November 6, 2026 of the import history, so we couldn't tell whether each file still comes on schedule.\nWhat happened: Whether a file still comes on schedule is judged over 90 days; this read returns at most 500 files, so we couldn't check it.",
    "audience": "support",
-   "internal_note": "For SuperCat support (not shown to the client):\n- Feeds that don't load daily aren't watched yet: NOT CHECKED until the health record is built.\n- Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read).",
-   "run_record_line": "Feeds still arriving: NOT CHECKED. The import log we read covers only October 30 to November 6, 2026, so no feed's rhythm was judged. What we checked: 0 of 6 file types judged. Feeds that don't load daily aren't watched yet: NOT CHECKED until the health record is built. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)."
+   "internal_note": "For SuperCat support (not shown to the client):\nWe couldn't check: files that don't come every day (we don't watch them yet); why a file didn't come (we don't read the jobs' missed-run alarm or Rollbar).\nProof:\n- What we checked: 0 of 6 file types judged.\n- Feeds that don't load daily aren't watched yet: NOT CHECKED until the health record is built.\n- Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read).",
+   "run_record_line": "Feeds still arriving: NOT CHECKED. We could read only October 30 to November 6, 2026 of the import history, so we couldn't tell whether each file still comes on schedule. What we checked: 0 of 6 file types judged. Feeds that don't load daily aren't watched yet: NOT CHECKED until the health record is built. Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read)."
   }
  ]
 }

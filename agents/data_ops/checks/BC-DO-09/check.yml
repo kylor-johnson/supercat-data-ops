@@ -67,10 +67,15 @@ needs:
 not_checked:
 - line: Feeds that don't load daily aren't watched yet: NOT CHECKED until the health record is built.
   when: no_context
+  plain: "files that don't come every day (we don't watch them yet)"
 - line: "Feeds the client context record doesn't confirm as nightly or daily aren't watched for misses: NOT CHECKED."
   when: context
+  plain: "files our records don't list as nightly or daily (we don't watch them for missed days)"
 - line: Why a feed went quiet: NOT CHECKED (the missed-run alarm and the error tracker are not read).
+  plain: "why a file didn't come (we don't read the jobs' missed-run alarm or Rollbar)"
 - line: "A feed whose rhythm the client context record only infers: NOT CHECKED until the rhythm is confirmed."
   when: rhythm_inferred
+  plain: "files whose nightly schedule isn't confirmed in our records yet"
 - line: "A file that leaves no log row can't be told apart here: a misnamed file, a multi-file products file with no sentinel file, or file loading switched off for the org are candidates for a quiet feed, each NOT CHECKED."
   when: missed
+  plain: "whether a file came but left no trace (a misnamed file, a products file sent in parts without its finishing file, or file imports switched off)"

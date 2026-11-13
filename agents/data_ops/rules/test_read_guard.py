@@ -61,6 +61,8 @@ READS: dict[str, object] = {
     # step 5, what loaded (LOCKED 39): declared at Stop 1, not run
     "loaded_count_reads.INVENTORY_LOADED_SQL": (None, {}),
     "loaded_count_reads.SALES_LOADED_SQL": (None, {}),
+    # step 5, the graded rerun (plan/tasks/RERUN.md): the recipients read as counts only, declared at Stop 1
+    "rerun_reads.RECIPIENTS_SQL": (None, {}),
 }
 # load_ledger.sql(ORG, FROM, TO) as it was before the guard (main 664e70c); the guard must not change a byte.
 LEDGER_SHA = {False: "e9d8c3c6f278b7d82ebcf47167826d743b1bb6239bd6b741ac2fa96c4b6e96ff",
@@ -245,6 +247,43 @@ def run() -> list[str]:
         G.bind(cr1.LIVE_SQL_COUNT + ";", ORG)
     except G.ReadRefused as e:
         bad.append(f"read_guard: a single trailing ';' refused: {e}")
+    bad += rerun_plan()
+    return bad
+
+
+def rerun_plan() -> list[str]:
+    """The graded rerun's read list (plan/tasks/RERUN.md section 2): under the ceiling; every read binds through the
+    guard for its client; every read off a list names a context record line that exists (or LOCKED 41(c))."""
+    import json
+    import re
+    import rerun_reads as R
+
+    bad = []
+    if R.plan_count() > R.CEILING:
+        bad.append(f"rerun: {R.plan_count()} reads is over the ceiling of {R.CEILING}")
+    kinds = set(R.READS)
+    for code, reads in R.PLAN.items():
+        if set(reads) | set(R.OFF.get(code, {})) != kinds:
+            bad.append(f"rerun: {code}'s reads and off-list reads don't cover the {len(kinds)} kinds exactly")
+        if set(reads) & set(R.OFF.get(code, {})):
+            bad.append(f"rerun: {code} has a read both on and off its list")
+        rec = json.loads((HERE.parent / "context" / f"{code}.json").read_text(encoding="utf-8"))
+        ids = {x["id"] for x in rec["lines"]}
+        for read, why in R.OFF.get(code, {}).items():
+            named = re.findall(r"\bL[1-6]-[A-Z]\d+\b", why)
+            if not named and "LOCKED 41(c)" not in why:
+                bad.append(f"rerun: {code} {read} is off with no context line or LOCKED item named")
+            for line_id in named:
+                if line_id not in ids:
+                    bad.append(f"rerun: {code} {read} names {line_id}, which isn't in context/{code}.json")
+        for read in reads:
+            try:
+                R.bound(code, read, "2026-11-12")
+            except G.ReadRefused as e:
+                bad.append(f"rerun: {code} {read} refused by the guard: {e}")
+    rows = R.RECIPIENTS_SQL.lower()
+    if "error_email_recipients' as" in rows or "-> 'error_email_recipients' as" in rows or "order_email_recipient as" in rows:
+        bad.append("rerun: the recipients read returns addresses, not counts")
     return bad
 
 

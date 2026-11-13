@@ -84,6 +84,9 @@ needs:
 # sets on its Result (all must hold); a line without one always applies.
 not_checked:
 - line: Whether the stock numbers match your ERP: NOT CHECKED.
+  plain: "whether the stock numbers match the ERP"
 - line: Inventory before the last load: NOT CHECKED (the current state is kept, not each day's; earlier days are read from import events).
+  plain: "stock before the latest inventory file (eCat keeps only today's stock)"
 - line: "Whether the file grew or a different file took its place: NOT CHECKED (the import log keeps no row count or file name)."
   when: one_way
+  plain: "whether the file grew or a different file took its place (the import log keeps no row count or file name)"

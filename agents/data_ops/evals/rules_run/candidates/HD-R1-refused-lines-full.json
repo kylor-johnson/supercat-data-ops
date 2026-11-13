@@ -8,9 +8,9 @@
     "rule RV1 v0.5",
     "evaluated 41 of 41"
    ],
-   "answer": "Loads with refused lines or warnings: clean. Nothing to review: evaluated 41 of 41 imports in the last 30 days, none accepted with refused rows or warnings left to review; 22903 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check, not here. What we checked: 41 of 41. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
+   "answer": "Loads with refused lines or warnings: clean. No file came in with a line eCat skipped or warned on that needs a look. 41 of 41 imports in the last 30 days. 22903 lines for items that aren't the client's products in eCat (Inventory, Products) are counted on their own, not here. What we checked: 41 of 41. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
    "audience": "run_record",
-   "run_record_line": "Loads with refused lines or warnings: clean. Nothing to review: evaluated 41 of 41 imports in the last 30 days, none accepted with refused rows or warnings left to review; 22903 lines for items outside the catalog (Inventory, Products) are sorted by the rows-outside-the-catalog check, not here. What we checked: 41 of 41. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
+   "run_record_line": "Loads with refused lines or warnings: clean. No file came in with a line eCat skipped or warned on that needs a look. 41 of 41 imports in the last 30 days. 22903 lines for items that aren't the client's products in eCat (Inventory, Products) are counted on their own, not here. What we checked: 41 of 41. Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED). Lines the file reader skipped beyond what the import log names: NOT CHECKED.",
    "internal_note": ""
   }
  ]

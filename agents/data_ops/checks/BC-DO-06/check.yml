@@ -87,6 +87,12 @@ needs:
 # sets on its Result (all must hold); a line without one always applies.
 not_checked:
 - line: We can't see an order that never reached us: one that stayed on the iPad, or went out only by email, isn't in this check.
+  plain: "an order SuperCat never got (one still on the iPad, or sent only by email)"
 - line: We can't see an order while it's still on the iPad: one not yet sent isn't in this check.
+  plain: "an order still on the iPad, not sent yet"
 - line: We can't see a cart that was never sent: if a cart was cleared on the iPad before Submit, it never reached us and isn't in this check.
+  plain: "a cart cleared on the iPad before it was sent"
 - line: Why the server didn't store an order: NOT CHECKED (the error tracker and server logs are not read).
+  plain: "why the server didn't save an order (we don't read Rollbar or the server logs)"
+- line: "Whether a saved order was later deleted or made inactive, and so hidden from Admin Console → Orders: NOT CHECKED (the read matches an order by its number or the id the iPad gave it, nothing else)."
+  plain: "whether any saved order was later deleted or hidden from Admin Console → Orders (the read matches an order by its number or the id the iPad gave it)"

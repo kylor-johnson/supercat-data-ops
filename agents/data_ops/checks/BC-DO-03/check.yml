@@ -102,4 +102,6 @@ needs:
 # sets on its Result (all must hold); a line without one always applies.
 not_checked:
 - line: Rows sent in each file: NOT CHECKED (no row count is logged, so a file's total of lines is NOT CHECKED).
+  plain: "how many rows each file held (the import log doesn't count rows)"
 - line: Lines the file reader skipped beyond what the import log names: NOT CHECKED.
+  plain: "rows the importer skipped without naming them in the import log"

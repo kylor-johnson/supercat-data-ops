@@ -1,11 +1,9 @@
 {
-  "version": "0.1",
-  "about": "The grading rubric (foundation item 10, 2026-11-04): five questions for Kylor and Kyla, printed on each private page and recorded with each run (common.run_record, field 'rubric'). Scored by a person, apart from the tests: a passing suite never fills a score. Felix keeps its commercial rubric apart from its hard gates the same way (agent-factory skills/prep/RUBRIC.md, 'Layer split').",
+  "version": "0.2",
+  "about": "The grading rubric (LOCKED 45(c), 2026-11-11): three questions for Kylor, printed under each output on the private page and recorded with each run (common.run_record, field 'rubric'). Correctness (numbers, names, dates, causes, steps) is checked before the page reaches him, by a fresh verifier session that sets each output's checked mark; it is not one of his questions. Scored by a person, apart from the tests: a passing suite never fills a score.",
   "questions": [
-    {"id": "act", "ask": "Would the client act on this card?", "scale": "yes / not sure / no"},
-    {"id": "so_what", "ask": "Is the so-what right: does it say what it costs them, in their words?", "scale": "right / partly / wrong"},
-    {"id": "wrong", "ask": "Is anything wrong: a number, a name, a date, a cause, a step?", "scale": "nothing / name what"},
-    {"id": "send", "ask": "Would you send it as it is?", "scale": "send / send with changes / don't send"},
+    {"id": "understand", "ask": "Would the reader understand it and know what to do?", "scale": "yes / partly / no"},
+    {"id": "send", "ask": "Send or don't send?", "scale": "send / don't send"},
     {"id": "change", "ask": "What would you change?", "scale": "free text"}
   ]
 }
