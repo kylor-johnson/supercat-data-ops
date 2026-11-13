@@ -118,3 +118,21 @@ Stop 1 accepted: both pages match the saved reads (spot-checked: L4 inventory 31
 4. Unscheduled loads that aren't in the context record (L1's 13 extra inventory updates) stay on the page as "Not in
    our notes", one line, never as a row needing a look unless something was lost.
 5. The product-names read waits on Kylor. Build with item numbers; the page lists the read.
+
+## The orchestrator's rulings at Stop 2 (2026-11-13)
+
+Stop 2 re-run by the orchestrator on `1b89c3fb5` in a throwaway worktree: rule output exit 0; golden set 454/454 plain
+and `--strict`, 9 added, none edited or removed; path gate pass; name scan `--all` 710 files clean; no real customer
+code in the branch. The builder's four choices stand: the not-in-notes count starts at the watch date; orders stuck
+from before the period are rows; the duplicated customer number is corrected; L6's portal "complete" warning stays in
+the details (the verifier settles from server code what it changes).
+1. **Every row under a line has the three parts** (LOCKED 45(a)): what's wrong, what it costs the client, how to fix
+   it. L6's invalid-email row has only the first: add that reps can't see or order for that customer on the iPad
+   while it's left out, and the fix (correct the buyer email for that customer in the client's ERP; the next daily
+   file brings it in). The email itself is not in the import message and the customer isn't in eCat, so the row says
+   the email has to be read from the client's file. Check every row on all six pages for the same gap.
+2. **Name the ERP** where the context record names it; "the client's order system" only where it doesn't.
+3. Reads: if Kylor says yes to the small batch (product names for L1, L4, L5, L6; unsaved orders by order for L2, L3,
+   L6; L2's import messages re-read, the read that failed on Nov 11), run them through `rules/read_guard.py`, save
+   them privately, and rebuild the six pages. The fleet reads wait until Kylor has graded the six.
+
