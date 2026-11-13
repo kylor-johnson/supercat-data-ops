@@ -66,12 +66,22 @@ reproduce from code, with Kylor's changes to it, which the orchestrator adds bel
    (the plain-words gate covers the page); every number on the page cites a fact (`rules/claim_check.py`). The golden
    set gains one case per new behaviour (edit class 49, logged before and after).
 
+7. **The fleet line, after the six pass the verifier** (Kylor, 2026-11-13: "are we too narrow in only using a few
+   clients"). The six were picked from tickets and the board, so they lean toward messy integrations; 93 clients are
+   active (supercat-4.0 `ttfv/active_orgs.csv`). Design one line per active client from counts-only reads across all
+   of them (per client, per file kind, per day: loads, refused lines, warnings; orders submitted, sent, stuck), in the
+   shape of the Nov 2 fleet count (`evals/FLEET_COUNT_2026-11-02.md`: counts only, no client named in the repo). Each
+   line says "all flowing" or how many files need a look, and the same file breaking at many clients on the same day
+   is one platform line, not many (charter step 3). It picks which clients get a full page next. **List those reads
+   at Stop 2 for Kylor's yes; run none before it.** Pick two plain FTP-only clients from the fleet line for full pages,
+   since none of the six is one.
+
 ## 2. Stops
 
 - **Stop 1 (before code):** L1's page and L4's page made by hand from the saved reads, in the dry
   run's shape, plus the file list for all six. Private page and a five-line report. Show it to the orchestrator, not
   Kylor; the orchestrator rules on shape and words (LOCKED 46(c)).
-- **Stop 2 (built, pushed, not merged):** all six pages from code. A fresh verifier (`plan/VERIFIER_PROMPT.md`)
+- **Stop 2 (built, pushed, not merged):** all six pages from code, the fleet line designed with its read list (item 7). A fresh verifier (`plan/VERIFIER_PROMPT.md`)
   re-derives every number, date, name and cause on all six before Kylor sees them; then Kylor grades only "would the
   reader understand it and know what to do" and "send or not".
 
