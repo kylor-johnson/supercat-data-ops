@@ -101,3 +101,20 @@ Moved: … Not touched: …".
 ## Kylor on the dry run
 
 (Added by the orchestrator when Kylor answers. Build to it.)
+
+## The orchestrator's rulings at Stop 1 (2026-11-13; LOCKED 46(c))
+
+Stop 1 accepted: both pages match the saved reads (spot-checked: L4 inventory 31 of 31 nights, 896 skipped items,
+990 products with a stock row). The four corrections to the dry run are right; the dry run was wrong on them.
+1. **The NetSuite "Known" test moves to L3.** L4 sends no orders through eCat (no order export in its saved reads).
+   Kylor's "do not send" with the order-type context came on L3's card. Item 3's test is L3: if tickets and calls
+   explain those orders as an order type not mapped yet (Hold for Confirmation), the line says "Known" and no row is raised.
+2. **Two status words are added, for setting lines only:** "Set up" and "Not set up". The fixed set is now Flowing,
+   Needs a look, Missed, Expected, Not sent, Can't see, Set up, Not set up. Use "Needs a look", not "Needs action".
+3. **L4's import errors reaching no one is a line that needs a look, for support.** Its nightly inventory file is
+   automated, so a failed night would be silent, the same shape as L1's Nov 2 outage. The line says it in one plain
+   sentence ("If a nightly file fails, no one is told"). The headline stops saying nothing needs a look. It is
+   support's to fix and is never a client card.
+4. Unscheduled loads that aren't in the context record (L1's 13 extra inventory updates) stay on the page as "Not in
+   our notes", one line, never as a row needing a look unless something was lost.
+5. The product-names read waits on Kylor. Build with item numbers; the page lists the read.
