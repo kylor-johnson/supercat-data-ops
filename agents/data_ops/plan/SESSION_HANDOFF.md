@@ -9,8 +9,8 @@ Kylor's north star is the top of `CHARTER.md` (his words). LOCKED 49: the lead o
 accounts for every import both ways; cards are rows under it; the census picks the next checks. LOCKED 50: `do/rerun`
 plus `do/rerun-verify` squash-merged (`877a96f6f`; the commits holding a real customer code stay off main); the census
 finished and squash-merged (`7923d1189`) with the two counting calls; all three branches and worktrees deleted.
-**NOW:** `plan/tasks/IMPORT_ACCOUNT.md`, waiting on Kylor's word on the Groupe Courchesne dry run (private
-`reports/import_account_dryrun_gc_2026-11-13.html`) and his yes or no on the product-names read.
+**NOW:** `plan/tasks/IMPORT_ACCOUNT.md`, waiting on Kylor's word on the L1 dry run (private
+`reports/import_account_dryrun_L1_2026-11-13.html`) and his yes or no on the product-names read.
 
 ## Current state (2026-11-12: both Stop 2s in; verifier next)
 

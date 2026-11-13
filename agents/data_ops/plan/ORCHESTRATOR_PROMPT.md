@@ -100,8 +100,8 @@ Answer each from the repo, not from a summary. Any "no" is a FIX FIRST, said to 
 
 - 2026-11-13: Kylor's north star now leads `CHARTER.md`; two days of one-off cards were drift from it. LOCKED 49
   (the per-client import account is the lead output; cards are rows; the census picks the next checks) and 50 (rerun
-  and census squash-merged, branches deleted). NOW: `plan/tasks/IMPORT_ACCOUNT.md`; the Groupe Courchesne dry run is
-  private `reports/import_account_dryrun_gc_2026-11-13.html`. Lesson: check every task note against the north star's
+  and census squash-merged, branches deleted). NOW: `plan/tasks/IMPORT_ACCOUNT.md`; the L1 dry run is
+  private `reports/import_account_dryrun_L1_2026-11-13.html`. Lesson: check every task note against the north star's
   "accounts for every import in both directions" before anything else; a page Kylor can't scan by file is drift.
 - 2026-11-11 (late, handoff): Kylor graded the rerun page "don't send" on all 16 he read: only he and the agent could
   understand it. LOCKED 45 (three parts; verified before he grades) and 46 (`COMMUNICATION.md`; the ticket census).

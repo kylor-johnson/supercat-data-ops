@@ -10,7 +10,7 @@ commit that adds this note. Read `CHARTER.md` (the north star first), `plan/LOCK
 (`context/L1.json` to `L6.json`: their `data_in`, `data_out` and `feed` lines are the list of files per client), the
 run records the rerun wrote (private `runs/rerun_2026-11-11_plain/`), and Kylor's grades in the private
 `reports/rerun_grades_2026-11-13.md`. **The dry run is the target:** the private page
-`reports/import_account_dryrun_gc_2026-11-13.html` (Groupe Courchesne) is the shape, wording and level of detail to
+`reports/import_account_dryrun_L1_2026-11-13.html` (L1) is the shape, wording and level of detail to
 reproduce from code, with Kylor's changes to it, which the orchestrator adds below under "Kylor on the dry run".
 
 **Serves**
@@ -48,7 +48,7 @@ reproduce from code, with Kylor's changes to it, which the orchestrator adds bel
    (Fathom, read-only: summaries, and the transcript wherever a line will quote it). Write what explains a line into
    the client context record as a new `known` section (pseudonymous, sourced, dated: "the nightly QuickBooks jobs
    stopped Nov 2 to 3; fixed Nov 4, PR #2706"). A line a known item explains says "Known: …" in one line and isn't raised.
-   Legrand (L4) is the test: its NetSuite orders may be an order type that isn't mapped yet, which the tickets and calls
+   L4 is the test: its NetSuite orders may be an order type that isn't mapped yet, which the tickets and calls
    already discuss. If so, the line says that, and no card appears.
 4. **Exceptions as rows under their file's line (LOCKED 49(b)).** Today's cards and support notes keep their three
    parts and one reply, but sit inside the line they belong to (the stuck order under "Orders to QuickBooks"). The
@@ -65,7 +65,7 @@ reproduce from code, with Kylor's changes to it, which the orchestrator adds bel
 
 ## 2. Stops
 
-- **Stop 1 (before code):** Groupe Courchesne's page and Legrand's page made by hand from the saved reads, in the dry
+- **Stop 1 (before code):** L1's page and L4's page made by hand from the saved reads, in the dry
   run's shape, plus the file list for all six. Private page and a five-line report. Show it to the orchestrator, not
   Kylor; the orchestrator rules on shape and words (LOCKED 46(c)).
 - **Stop 2 (built, pushed, not merged):** all six pages from code. A fresh verifier (`plan/VERIFIER_PROMPT.md`)
