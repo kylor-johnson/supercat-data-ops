@@ -9,8 +9,8 @@ say. Kylor, 2026-11-04: "this can't keep happening", meaning sessions working on
 
 - **Kylor's north star leads** (2026-11-13, top of `CHARTER.md`): clients stop depending on integrators; 1.0 accounts for every import both ways, one page per client (LOCKED 49). Below it,
   **the CEO's frame:** the CEO's four stages, as in `CHARTER.md` "The CEO's frame". Every step on this path is
-  judged against 1.0 first. Data readiness (Skills 6 and 10) is the next product bet once 1.0 is graded, not a side
-  track; its build slot stays step 7.
+  judged against 1.0 first. Data readiness (Skills 6 and 10) is 3.0 in the north star: after 2.0's two gates
+  unless Kylor moves it (`CHARTER.md` "Where this is going").
 - **The strategy** (truth-layer thesis, `/projects/agentic-commercial-truth-layer-strategy`): SuperCat becomes the
   commercial truth layer for home furnishings. Product truth is the root wedge. "Read first, write later." "The moat
   is not the connector layer; it is the canonical commercial schema, the rule layer, the review loop, and the
@@ -99,9 +99,9 @@ run) are done: foundation `8568e5a` and before; support notes `78da933`; the liv
 | 4 | **Every load, all data** (item 31): Sales Portal imports and every other load type get a run-record line; Admin settings named as a gap with a plan | Skill 1 | Every load in the period has a line, explained or NOT CHECKED | Done: merged `046a38c79` after two review rounds (`plan/reviews/do-every-load_round*.md`; round 2 was not independent, said in the record); every load on the six saved reads has a line; golden set 343/343 plain and `--strict`, rule output 133/133; evidence `evals/EVIDENCE_2026-11-10_EVERY_LOAD.md` |
 | 5 | **Rerun live on six clients; Kylor grades** | Skills 1 to 5 | Every output graded | Done as a step (LOCKED 50(c)): 63 reads (61 saved); plain output and its verifier squash-merged `877a96f6f`; Kylor graded twice, none sendable (Nov 11, Nov 13: "down the rabbit hole of just some very nuanced orders and random customer one off things"). The ticket census merged `7923d1189` |
 | 5b | **The per-client import account** (LOCKED 49): one page per client, one plain line per file both ways, cards as rows under it, context from tickets and calls first | Skill 1 as the frame; Skills 2 to 5 as rows | All six pages built from the saved reads, verified, and Kylor would read them as is | **NOW**: `plan/tasks/IMPORT_ACCOUNT.md`; L1's dry run is the target |
-| 6 | **Orders skill to accepted, as the template:** grading fixes; orders that never reached SuperCat (verify the read in server code first); its own release record, calibration counted apart, a server-capability page | Skill 4 | Kylor calls it "send as is"; a reviewer stamps | After step 5 |
-| 7 | **Adopt what exists, read-only:** the onboarding mapper (Skill 10, data readiness) and the config audit | Skills 10, 1 | Both run from this repo and reproduce their known results | After step 6 |
-| 8 | **The CEO package** in Felix's shape, framed 1.0 to 2.0: per skill its three states, tests, live results and server needs; ticket evidence; missing list; known limits; the three engineering ticket drafts | All | A fresh reviewer stamps; Kylor would hand it over as is | After step 7 |
+| 6 | **1.0 done: the import account on schedule.** The census's top gap as rows in the account: orders that never left the iPad (verify the read in server code first); the next census-ranked rows; the account run on a schedule with an off switch (engineering ticket drafts) | Skills 1 to 5 inside the account | Every client's page reads "as is" to Kylor, verified; runs on a schedule (charter bar 3 and 5) | After 5b |
+| 7 | **The CEO package** in Felix's shape, framed by the north star's stages: per skill its three states, tests, live results and server needs; ticket evidence; missing list; known limits; the engineering ticket drafts | All | A fresh reviewer stamps; Kylor would hand it over as is | After step 6 |
+| 2.0 and 3.0 | **Gated, not scheduled:** 2.0a show and reply (the alert channel, built last); 2.0b fix (Kylor's writes decision); 3.0 data readiness, adopting the onboarding mapper and the config audit read-only (after 2.0 unless Kylor moves it) | Skills 6 to 11 | Each stage's gate is Kylor's call | Waiting on its gate |
 
 **Orchestrator, alongside the main track:** the private engineering ticket drafts (schedule, service identity, read
 contracts; SFS ticket shape) after the re-grounding fix merges (`plan/LOCKED.md` item 12). Nothing is ever filed.

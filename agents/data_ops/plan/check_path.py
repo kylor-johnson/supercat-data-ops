@@ -49,6 +49,19 @@ def main() -> int:
     if now != 1:
         problems.append(f"PATH.md marks {now} steps as **NOW**; it must mark exactly one")
 
+    # LOCKED 51: the NOW task note names its north-star stage (CHARTER.md "Where this is going"), so a session that
+    # works one card without moving a client's import account is caught before it starts.
+    nowrow = next((ln for ln in path.splitlines() if "**NOW**" in ln), "")
+    m_note = re.search(r"plan/tasks/([A-Z_]+\.md)", nowrow)
+    if not m_note:
+        problems.append("the NOW row in PATH.md names no task note (plan/tasks/<NAME>.md)")
+    else:
+        now_note = (HERE / "tasks" / m_note.group(1))
+        stage = re.search(r"North star stage:\s*(1\.0|2\.0a|2\.0b|3\.0)\b[^\n]*", now_note.read_text(encoding="utf-8")) \
+            if now_note.exists() else None
+        if not stage:
+            problems.append(f"{m_note.group(1)} (the NOW note) has no \"North star stage: 1.0|2.0a|2.0b|3.0 ...\" line (LOCKED 51)")
+
     notes = sorted((HERE / "tasks").glob("*.md"))
     for path_ in notes:
         note = path_.read_text(encoding="utf-8")

@@ -14,6 +14,7 @@ run records the rerun wrote (private `runs/rerun_2026-11-11_plain/`), and Kylor'
 reproduce from code, with Kylor's changes to it, which the orchestrator adds below under "Kylor on the dry run".
 
 **Serves**
+- North star stage: 1.0 Identify, its lead output: every client's imports accounted for, both ways, one page each.
 - Path step: the per-client import account (LOCKED 49, 50(c)), after step 5 and before step 6 of item 30.
 - Skill or job: Skill 1 (account for every load) as the frame; Skills 2 to 5 become rows inside it.
 - Harness gap: presentation (one page per client, a line per file) and the run record per org with one line per feed (Skill 1's blocking gap in `PATH.md` section 3).

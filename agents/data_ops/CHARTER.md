@@ -93,18 +93,26 @@ internal lane first"; "do not tell clients about existing issues"; "no fixes on 
 
 No baseline exists yet for any sign. The signs are Inferred (the simplest test for each result).
 
-## Where this is going
+## Where this is going (the north star's stages, in its order)
 
-- **Today (1.0 Identify):** watch and explain every load. Read-only.
-- **Next (data readiness, and the start of 2.0):** diagnose, and propose the fix to whoever owns it. Help with data readiness (map a client's export into
-  eCat files, check a file before it loads) and with the repetitive admin work around the pipe (updating product
-  details, marking items discontinued), each change made only on the owner's yes.
-- **Later (2.0 Resolve, then the team a client doesn't staff; Kylor's north star):** the agent runs the client's integration itself: reads the ERP, maps to eCat's format,
-  loads. That replaces hand-built pipelines and third-party integrators. Examples (Kylor): F22's NetSuite work and the
-  exporter engineering built; F14's third-party integrator; the ERP pulls SuperCat runs for F21, F32, F55 and F56;
-  clients who build and maintain their own pipelines. Prior work: supercat-4.0's onboarding mapper, one shared mapper
-  for all six eCat file types, byte-identical for F15 and F22, where builds used to be about 60 hand-built scripts
-  (`onboarding-agents/1-ingestion/mapping/`, `ground-truth/BUILD_SPEC.md`). Not a task now.
+The CEO said the same thing in his words (relayed by Kylor, 2026-11-13; private `ceo_ops_commentary_2026-11-13.md`):
+SuperCat for Operations is where this "gets on". First "Hey, this thing's not working", then "Great, fix it", then
+data readiness, "a major blocker to buying", and the grunt work of data operations teams. The stages below are the
+same three steps.
+
+| Stage | What the agent does | Gate before it starts | Done when |
+|---|---|---|---|
+| **1.0 Identify (NOW)** | One page per client accounts for every import, both ways (LOCKED 49): each file and ERP feed in, orders out to the ERP; what landed, what didn't and why, whether a change looks intended. Orders that never reached the ERP are among the best finds. Read-only; nothing reaches a client | None | Every client's page reads "as is" to Kylor, verified, and runs on a schedule with an off switch (bar conditions 3 and 5) |
+| **2.0a Resolve: show and reply** | The client sees what we found: one question and one fixed reply per card ("Do it for me") | The client alert channel, built last, once the agent is hardened (Kylor, 2026-11-05) | Replies come back and the agent checks the data, not the reply |
+| **2.0b Resolve: fix** | The agent writes to client orgs, one kind of fix at a time, only on the owner's yes | Kylor's decision on writes | Each kind of fix has its own clean record |
+| **3.0 Data readiness** | Check a new client's file before it loads; map their ERP export into eCat files. The growth bet: it is what stalls new deals | After 2.0, unless Kylor moves it | The fourth result's pair of dates exists for one new client |
+| **3.0 Run the integration** | Read the ERP, map, load: the client stops paying an integrator. Examples (Kylor): F22's NetSuite work and the exporter engineering built; F14's third-party integrator; the ERP pulls SuperCat runs for F21, F32, F55 and F56. Head start: supercat-4.0's onboarding mapper (byte-identical for F15 and F22; `onboarding-agents/1-ingestion/mapping/`) | Writes, and ERP access | Not a task now |
+
+Beyond that, maybe beyond SuperCat and across other data and catalog work: the ambition, not the plan.
+
+**The loop to avoid** (Nov 11 to 13): work that improves one order or customer card without moving a client's import
+account is not 1.0 work. Cards are rows under a file's line. Every task note names its north-star stage, and the path
+gate refuses the NOW note without one (LOCKED 51).
 
 **Not yet:** fixing an org (until Kylor decides on writes); building integrations (engineering's today); running a
 client's onboarding (an incident is a test case, not a project). **Not this agent's:** rep advice (Felix).
@@ -159,6 +167,7 @@ Until every condition holds for a check, its client cards go through Kylor. Toda
 
 | Output | Reader | What it may hold |
 |---|---|---|
+| **Import account** (the run record, read as one page per client) | Kylor and support; the lead output (LOCKED 49) | One plain line per file both ways, "all flowing" when it is; exceptions as rows under their line |
 | Client card | The client's admin (today: Kylor only) | Headline, one line, one question, details behind a toggle; only a so-what and an action they can take |
 | Support note | SuperCat support | What the data shows, the trail, the ticket, what wasn't checked. Never shown to the client |
 | Private page | Kylor and the support lead | Real names, cases, reads. Never published or committed |

@@ -425,3 +425,13 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     issue (51.4%) ranks 1.0 work; bands 2 and 3 rank nothing in 1.0. The census does not change the charter.
     (c) Step 5 of item 30 is done as a step (reads ran; outputs graded twice, none sendable); the next step is the
     per-client import account (`plan/tasks/IMPORT_ACCOUNT.md`), before step 6.
+
+51. **The north star's stages run the plan, and a gate holds it** (Kylor, 2026-11-13: "does the charter reflect this
+    thinking ... as we keep keep keep getting caught up in this same loop"; with the CEO's commentary he relayed).
+    (a) `CHARTER.md` "Where this is going" is the north star's table: 1.0 Identify (NOW), 2.0a show and reply (gate: the
+    alert channel), 2.0b fix (gate: writes), 3.0 data readiness then running the integration (after 2.0 unless Kylor
+    moves it). Its "Who reads what" table leads with the import account.
+    (b) `PATH.md`'s main track follows it: 5b the import account (NOW), 6 "1.0 done" (rows ranked by the census, on a
+    schedule), 7 the CEO package; 2.0 and 3.0 are gated, not scheduled. The old step 7 (adopt the mapper) is 3.0.
+    (c) `plan/check_path.py` fails unless the NOW task note carries "North star stage: 1.0|2.0a|2.0b|3.0", and the drift
+    check's first question is which import-account line the work moves.
