@@ -1,5 +1,7 @@
 # Task note: findings a person can read, and confirm-once (main track step 5, before the reads)
 
+**Status (2026-11-13): Done: merged `b98cf8a78`.** History, not orders.
+
 Written 2026-11-10 by the orchestrator, on Kylor's "yes to both" (`plan/LOCKED.md` items 39 and 40). Not started.
 It runs before the six-client rerun so that what Kylor grades is already in the shape he asked for.
 

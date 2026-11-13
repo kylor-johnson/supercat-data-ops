@@ -1,5 +1,7 @@
 # Task note: the client context record (main track step 3)
 
+**Status (2026-11-13): Done: merged `561159541`.** History, not orders.
+
 Written 2026-11-06 by the orchestrator, on Kylor's yes (`plan/LOCKED.md` items 25 and 26); revised 2026-11-10 for
 items 29 to 33 (six clients, the ticket sweep's cases, the rerun moved to its own step); sources and the private page
 tightened 2026-11-10 by the drift check (no database reads, saved sweep excerpts only). Not started. `do/harden` is merged

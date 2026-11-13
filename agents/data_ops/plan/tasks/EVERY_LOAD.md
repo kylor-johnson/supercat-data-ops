@@ -1,5 +1,7 @@
 # Task note: every load, every file type (main track step 4)
 
+**Status (2026-11-13): Done: merged `046a38c79`.** History, not orders.
+
 Written 2026-11-10 by the orchestrator, on Kylor's calls (`plan/LOCKED.md` items 31, 35, 36 and 37). Not started: it
 begins only after step 3 (`do/context-record`) is stamped and merged. The orchestrator re-checks this note against
 PATH before the paste.

@@ -1,5 +1,7 @@
 # Task note: the per-client import account (1.0's lead output, LOCKED 49)
 
+**Status (2026-11-13): Not started. Held until Kylor's independent audit reports; no builder session is open.**
+
 Written 2026-11-13 by the orchestrator after Kylor's north star (top of `CHARTER.md`). Not started. **No new reads**:
 the rerun's saved reads (`~/scratch/dataops/private/raw/live_2026-11-11/rerun/`) are the data. One read is listed for
 Kylor's yes (product names); it runs only on his word.

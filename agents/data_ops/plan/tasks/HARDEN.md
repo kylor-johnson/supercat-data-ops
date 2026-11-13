@@ -1,5 +1,7 @@
 # Task note: hardening from the first live run (main track step 2)
 
+**Status (2026-11-13): Done: merged `818cd0446`.** History, not orders.
+
 **Done:** stamped in review round 7 and merged at `818cd04` (2026-11-10). Kept as the record of what this step asked.
 
 Written 2026-11-06 by the orchestrator, on Kylor's yes (`plan/LOCKED.md` items 25 and 26). The first live run

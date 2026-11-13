@@ -3,6 +3,17 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
+## Current state (2026-11-13, end of day: paused for Kylor's independent audit)
+
+**Nothing is in progress.** Main at the commit that adds this line is the whole state: one branch (`main`), one
+worktree, no builder or verifier session open. Every task note carries a dated status line; only `IMPORT_ACCOUNT.md` is
+open, and it is not started (held until the audit reports). LOCKED ends at 51.
+
+Waiting on Kylor, not started by anyone: his word on the L1 dry run (private
+`reports/import_account_dryrun_L1_2026-11-13.html`, a design, not built output); yes or no to the product-names read;
+whether to rewrite history to drop two client names in `ee964533e` (masked on main in `dec9f37dd`); the builder paste,
+held. After the audit: fold its findings into `IMPORT_ACCOUNT.md`, then the builder.
+
 ## Current state (2026-11-13: re-grounded on Kylor's north star)
 
 Kylor's north star is the top of `CHARTER.md` (his words). LOCKED 49: the lead output is one page per client that

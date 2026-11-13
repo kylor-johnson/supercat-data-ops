@@ -1,5 +1,7 @@
 # Task note: readable findings, the follow-ups before the graded rerun (main track step 5)
 
+**Status (2026-11-13): Done: merged `f58df36a4`.** History, not orders.
+
 Written 2026-11-11 by the orchestrator. Not started. It runs after `plan/tasks/READABLE_FINDINGS.md` (merged
 `b98cf8a78`) and the mixed-state fix (merged `3f906beb1`), and before the rerun's reads, so that what Kylor grades
 holds no false or unkeepable line.

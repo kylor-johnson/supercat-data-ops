@@ -1,5 +1,7 @@
 # Task note: the ticket census (what share of data questions could the agent answer?)
 
+**Status (2026-11-13): Done: squash-merged `7923d1189` (LOCKED 50).** History, not orders.
+
 Written 2026-11-11 by the orchestrator, from LOCKED 46(b). Not started. It runs alongside `PLAIN_OUTPUT.md`
 (different session, no shared files). **No Postgres reads.** HelpScout in BigQuery, read-only.
 

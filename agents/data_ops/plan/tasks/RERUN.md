@@ -1,5 +1,7 @@
 # Task note: the graded rerun on six clients (main track step 5, the reads and the grading)
 
+**Status (2026-11-13): Done: squash-merged `877a96f6f` (LOCKED 50).** History, not orders.
+
 Written 2026-11-11 by the orchestrator. Not started. **No read runs until Kylor says yes to the read list below.**
 It follows the follow-ups (merged `f58df36a4`, `plan/reviews/do-readable-followups_round1.md`).
 

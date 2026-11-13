@@ -1,5 +1,7 @@
 # Task note: the live run of Skills 1 to 5 on four clients (main track step 5, pulled forward)
 
+**Status (2026-11-13): Done: merged `40f4223`.** History, not orders.
+
 Written 2026-11-06 by the orchestrator, on Kylor's yes (`plan/LOCKED.md` item 24). Goal of the week: hand this agent
 to the CEO ready the way a Felix skill is ready, and Felix's rule is that a skill counts only once it has run on real
 output and a person has read it. Today no skill has. This task fixes that for Skills 1 to 5.

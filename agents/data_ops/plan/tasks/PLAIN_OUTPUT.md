@@ -1,5 +1,7 @@
 # Task note: plain output in three parts (main track step 5, before Kylor grades again)
 
+**Status (2026-11-13): Done: squash-merged `877a96f6f` (LOCKED 50).** History, not orders.
+
 Written 2026-11-11 by the orchestrator. Not started. It follows Kylor's grades on the rerun page (LOCKED 45): 16 of 23
 graded, all 16 "don't send" because only he and the agent could read them. **No new reads**: the rerun's saved reads
 (`raw/live_2026-11-11/rerun/`, 61 saved, 2 NOT CHECKED) are the data.
