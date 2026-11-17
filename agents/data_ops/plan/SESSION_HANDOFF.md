@@ -3,6 +3,40 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
+## Current state (2026-11-17, end of day: a fresh orchestrator takes over)
+
+**Kylor's decisions today:** a fresh orchestrator takes over from here and runs the builder and verifier rounds
+itself (his answer, 2026-11-17, to "should I start and manage the builder and verifier sessions myself": "spin up a
+fresh orchestrator ... to take over from here"); Kylor sees a step only when it is finished, with a list of every
+ruling made, which he can overrule. Cost stated to him: about 150k to 350k tokens per builder-plus-verifier round.
+Yes to the 7 reads in `IMPORT_ACCOUNT.md` (v0.6 section). Yes to the 93-client fleet line (279 count-only reads, design
+in `evals/FLEET_LINE_DESIGN.md` on the branch) **after** v0.6 passes a verifier and he has re-graded.
+
+**Where the work is:** branch `do/import-account` at `723856d66` (v0.5, not merged), worktree
+`~/repos/supercat-data-ops-import-account`. The fifth verifier found all six pages right
+(`do/import-account-verify-5` at `b22a448df`, not merged; private `reports/VERIFY_2026-11-17d_private.md`). Kylor read
+the pages and they are not sendable: **LOCKED 52** (files judged against their own rhythm; status words Up to date,
+Needs attention, Confirm, Set at setup, Not set up; attention first; rows in the client's words with a stop-it-again
+fix) and the task note's "Kylor on the six pages (2026-11-17), and v0.6" section, where the orchestrator settled L1's
+customer, L2's Warehouse setting and L4's related item from saved reads, server code and SuperCat's build notes.
+
+**Next, in order:**
+1. Start a builder (a subagent with its own worktree, or the existing worktree) on v0.6: the task note section and
+   LOCKED 52; it folds `do/import-account-verify-5` in first, runs the 7 reads through `rules/read_guard.py`, rebuilds
+   the private page, runs every gate. The orchestrator re-runs the gates itself (rule output, golden set plain and
+   `--strict`, path gate, name scan `--all` with pipefail reading its last line, and a hand grep of the diff for client,
+   customer, rep and staff names: the name scan misses customer names and exporter paths).
+2. A fresh verifier (`plan/VERIFIER_PROMPT.md`) on all six pages; builder fixes; repeat until six of six. Rule on
+   what verifiers leave open, in the task note, without asking Kylor anything the repo, saved reads or server code
+   can settle (`git show` only on company repos; client build notes are in the iCloud `SuperCat_Simple_Final`
+   implementation folders).
+3. Kylor re-grades the private page on two questions (would the reader understand and know what to do; send or not).
+4. Reviewer, squash-merge, delete every branch and worktree, update PATH, this file and LOCKED.
+5. The fleet line (item 7), then full pages for the clients it picks, including two FTP-only clients.
+
+Watch for drift: every round must move a line on the import account (ORCHESTRATOR_PROMPT 4b, question 0). Five
+verifier rounds on wording is the limit of what more rounds on the same six buys; after v0.6, breadth comes next.
+
 ## Current state (2026-11-13, end of day: audit fine per Kylor; the builder is next)
 
 **Nothing is in progress.** Main at the commit that adds this line is the whole state: one branch (`main`), one

@@ -283,3 +283,6 @@ follows-products file's last update that lack a story, a main picture, a stock r
 follows-products lines say what the saved reads show and the gap goes to "What we couldn't check".
 
 The fifth verifier branch is folded into `do/import-account` and deleted, like the others.
+
+**Kylor, 2026-11-17: yes to all 7 reads above.** Run them through `rules/read_guard.py`, one org per read, with a
+LIMIT and date window, saved privately in `raw/live_2026-11-11/import_account/`.
