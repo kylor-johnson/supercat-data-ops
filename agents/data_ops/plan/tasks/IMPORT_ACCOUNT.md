@@ -172,3 +172,29 @@ Rulings where the fix needed a call:
 - Every page header names both reads of Nov 13; L1, L4, L5, L6 drop "product names, none run".
 - The evidence record gets a "Rebuild" section naming the one command that rebuilds the private page.
 - Golden set: one case each for A, B and C (edit class 49, logged before and after).
+
+## The orchestrator's rulings on the second verifier pass (2026-11-17)
+
+The second pass (`evals/VERIFY_2026-11-17.md`, branch `do/import-account-verify-2` at `330698d72`; private copy
+`reports/VERIFY_2026-11-17_private.md`, the v0.2 pages it checked in `reports/import_account_v02_f16a43ad6/`) checked
+L6, found L3 right except two call lines it couldn't read, and found 8 wrong claims on L1, L2, L4 and L5. The builder's
+two flags are settled: L1's 9 stands. All 8 fixes stand, with these calls:
+- The branch is folded into `do/import-account` like the first, not merged to main. Its line quoting L4's footer
+  names the client: mask it to L4 before deleting the branch. The name scan said clean, so the builder greps that
+  file by hand too.
+- **The private page is stale** (still v0.1). The rebuild writes the private page at the task note's path, and the
+  evidence record's "Rebuild" section names that output path. The next verifier checks that file, not a scratch copy.
+- **L6, October:** one sentence, no repeat: "Nothing came October 18; October 19's files came in the afternoon instead
+  of overnight." Flowing.
+- **L5:** 2 older orders not sent, with a Resend fix if they qualify; 7 resubmissions (5 refused, 2 never tried) on the
+  support line, no Resend step. Products files lack three columns, named.
+- **L2's stuck order:** no admin screen sets the order's Warehouse field, and whether the rep can re-enter it on the
+  iPad isn't checked. The row says the order needs a Warehouse value that no Admin Console screen can set, and the
+  fix is support's (until that is checked, it is "Needs a look" for support, not a client step).
+- **Ranges, not "about":** L1 118 to 126, L4 896 to 936. **L2:** the 18 off-hour updates are counted once, as extras.
+- **L5's customers Known line** cites only what explains the customers files; if nothing does, it isn't "Known".
+- **L4:** "one file comes every night"; the footer's ticket counts come from the census pull as counted, or go.
+- **Calls the verifier can't read:** for every call a page or Known line cites, the builder saves the Fathom summary (and
+  any quoted transcript lines) privately in `raw/live_2026-11-11/import_account/calls/`, one file per call with its
+  recording id. Fathom is read-only and item 3 already directs these reads; no Postgres read is involved. A line whose call
+  can't be saved drops the call.
