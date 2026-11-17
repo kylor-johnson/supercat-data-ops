@@ -8,6 +8,9 @@ What it holds, from the task note's section 1 item 6 and the orchestrator's Stop
 - no internal word on the page (the plain-words gate) and every number cites a fact (the claim check): a sentence that
   fails either is an error, so the trip cases show say() refusing;
 - status words come from the fixed set; the rulings on L3, L4 and unscheduled updates hold;
+- the rulings on the first verifier pass (Nov 17): A, who refused an order (eCat's own rule or the ERP's answer, from
+  server code); B, a nightly file counted at its nightly hour, every missed night dated, in the client's time; C, unread
+  is "Can't see", a stale message is a detail, what support thought is never "found";
 - the frozen inputs carry no email, no exporter name and no unmasked customer code; with the private reads present,
   collect() + scrub() still gives the frozen copy byte for byte.
 """
@@ -68,8 +71,26 @@ def main() -> int:
             fails.append(f"{code}: fewer sentences checked than said")
     text = {c: ia.page_text(a) for c, a in accs.items()}
     want = [  # (client, must appear) from the task note's tests and the Stop 1 rulings
-        ("L1", "It missed November 2, 3 and 5."),
-        ("L1", "Known: the nightly QuickBooks jobs stopped on November 2 and 3"),
+        # B: a nightly file counted at its nightly hour, every missed night dated, in the client's time (Nov 17)
+        ("L1", "Came in 19 of the 23 nights since October 20. It missed November 2, 3, 4 and 5."),
+        ("L1", "Came in 18 of the 23 nights since October 20. It missed October 21, 29, November 3, 4 and 11."),
+        ("L1", "Known: the nightly QuickBooks jobs stopped on November 2 until the change of November 4 went in"),
+        ("L6", "It missed October 18 and 19. On October 19 an update came later that day"),
+        ("L2", "Came in 31 of the 31 nights since October 12."),
+        # A: who refused the order, from server code (Nov 17)
+        ("L1", "eCat didn't send it: its own rule stopped it with \"Customer number is required\""),
+        ("L2", "eCat didn't send it: its own rule stopped it with \"Warehouse custom field is required\""),
+        ("L2", "How to fix it: fill in the order's Warehouse field in eCat"),
+        ("L3", "failed once: eCat sent it to NetSuite, and no answer came back in time"),
+        ("L3", "How to fix it: check NetSuite for the order first"),
+        ("L5", "Resubmitted orders (for support) [Needs a look]: 5 orders"),
+        ("L5", "Resend can't clear them"),
+        # C: unread is "Can't see", stale is a detail, "thought" not "found" (Nov 17)
+        ("L2", "Inventory [Can't see]"),
+        ("L2", "Product stories [Can't see]"),
+        ("L6", "Products [Flowing]"),
+        ("L6", "support thought they were still on the rep's iPad"),
+        ("L5", "were empty, so they weren't used"),
         ("L1", "Inventory [Flowing]"),
         ("L1", "not_in_notes: Not in our notes: since October 20 it also came in 10 times outside the nightly run"),
         ("L3", "Known: Hold for Confirmation orders were going into NetSuite as sales orders"),
@@ -84,7 +105,18 @@ def main() -> int:
         if s not in text[code]:
             fails.append(f"{code}: missing {s!r}")
     unwant = [("L3", "rows: What's wrong: 2 Hold for Confirmation"), ("L4", "Nothing on this page needs a look"),
-              ("L1", "rows: Not in our notes"), ("L3", "If a nightly file fails")]
+              ("L1", "rows: Not in our notes"), ("L3", "If a nightly file fails"),
+              ("L1", "QuickBooks answered \"Customer number is required"), ("L3", "No order sent since"),
+              ("L5", "answered \"Order is a resubmission"), ("L6", "rows: What's wrong: \"Product"),
+              ("L1", "product names: products"), ("L4", "product names: products"), ("L6", "related item that isn't")]
+    for code in ia.ORGS:  # C: what support thought is never written as found
+        for k in ia._known(ia.load_record(code)):
+            if re.search(r"\bsupport found\b", k["says"]):
+                fails.append(f"{code}: a known line says support found what it only thought: {k['id']}")
+    for code, acc_ in accs.items():  # the page header names the reads it is built from; a read used isn't asked again
+        if "the two reads of November 13" not in text[code]:
+            fails.append(f"{code}: the header doesn't name the reads of November 13")
+        text[code] += "\n" + json.dumps(acc_["reads_to_ask"])
     for code, s in unwant:
         if s in text[code]:
             fails.append(f"{code}: should not say {s!r}")
@@ -94,6 +126,14 @@ def main() -> int:
     acc = ia.build(json.loads((ia.FIXTURES / "L3.json").read_text(encoding="utf-8")), bare)
     if "rows: What's wrong: 2 Hold for Confirmation" not in ia.page_text(acc):
         fails.append("L3 without its known line: the order-type row is missing")
+    # A, on every refusal the six clients' orders carry: an eCat rule is never written as the ERP's answer.
+    for code in ia.ORGS:
+        inputs = json.loads((ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8"))
+        for w in (inputs["orders"]["waiting"] or []) + (inputs["orders"]["failed"] or []):
+            m = ia._erp_message(w)
+            who, _always = ia.refusal(m)
+            if who != "erp" and re.search(r'answered "' + re.escape(ia._norm(m)[:30]), text[code]):
+                fails.append(f"{code}: eCat's own message written as the ERP's answer: {ia._norm(m)[:50]!r}")
     # Trip cases: say() refuses a bare number, an internal word and an unbacked "every".
     pg = ia.Page("L9", "2026-11-11")
     for bad in ("5 orders didn't go.", "The feed loaded fine.", "Every order went to NetSuite."):

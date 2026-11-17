@@ -133,3 +133,58 @@ Not touched: the verifier pass, Kylor's grades, any new read, the fleet line's c
 - Gates after the rebuild: rule output exit 0 (31 reads declared); golden set 454/454 plain and `--strict` (the nine IA
   answers regenerated, class 49); claim check 0 dropped; lint 0; path pass; import account test 216 sentences, 0
   failures; name scan `--all` clean.
+
+## Rebuild
+
+The private page and its six run records are rebuilt by one command, from the repo root, on the machine that holds the
+private folder:
+
+```
+python3 -I agents/data_ops/rules/import_account.py --as-of 2026-11-11
+```
+
+It reads only saved files (`~/scratch/dataops/private/raw/live_2026-11-11/rerun/` and `.../import_account/`, plus the
+context records) and writes `~/scratch/dataops/private/runs/import_account_2026-11-11/` (`L1.json` to `L6.json` and
+`import_account_2026-11-11.html`). No database connection. `--freeze` refreshes the scrubbed fixtures in
+`evals/fixtures/import_account/`; `--from-fixtures` builds from them (no real names).
+
+## The first verifier pass, fixed (2026-11-17; `evals/VERIFY_2026-11-13.md`, the orchestrator's rulings)
+
+`rules/import_account.py` v0.2. All 19 fixes, each class applied on all six pages:
+
+- **A, who refused the order** (fixes 4, 5, 8, 12). A table of every refusal message the six clients' orders carry, each
+  found in supercat_server (`git show origin/master`, `d7ba05930`): eCat's own rules (customer number, warehouse field,
+  resubmission, the QuickBooks tax code and customer id, NetSuite country, NetSuite shared email), eCat's own export step
+  failing (a blank ship-to code), no answer in time (a timeout), and the ERP's own answers (everything else). The page
+  says "eCat didn't send it: its own rule stopped it with ..." or "QuickBooks answered ...", and the fix follows: the
+  warehouse field is filled in eCat; a timeout says check NetSuite first, Resend only if it isn't there (L3's Nov 11
+  order is now a row); resubmissions are a support line, "Needs a look", with no Resend fix, and their read (the earlier
+  order of each, one org) is listed for Kylor's yes, not run. Orders that failed and then went through are split into
+  eCat's rules and the ERP's answers, every kind shown, each order counted once by its last answer. Older orders count
+  the ones never tried (L5: 9 = 4 in the row, 5 resubmissions).
+- **B, counting a schedule** (fixes 2, 10, 15). A nightly file counts only the update at its nightly hour (the record's
+  usual time, or the data_in line's "daily, about 07:10 UTC" when no feed line exists); others are extras, said once.
+  Every missed night is dated, and a missed night with a later update that day says so. Dates are in the client's time
+  (Eastern); a nightly run is named by the morning it ends (a run from 8 pm counts for the next day), so L2's 04:04 UTC
+  job stays 31 of 31 across the clock change.
+- **C, unread is not fine** (fixes 6, 16, 18, 19). Warnings that couldn't be read make a line "Can't see" (L2 inventory,
+  product stories). A related item the latest update didn't repeat is a folded detail (L6). Known lines say "support
+  thought", never "found" (L1-N6, L6-N1); L6's unsaved order says the client may have its order email and asks them.
+- **The rest:** both reads of Nov 13 named on every page header, the product-names ask dropped where it ran (fix 1);
+  140 items (a code the log wraps as "( 21304 )" is the same item; fix 3); the log's unquoted messages are read, so
+  L5's three empty inventory files are on the page (fix 13); all nine missing columns (fix 14); the picture sync counts
+  its own updates (fix 7); 42 custom fields (fix 17); "an order" (fix 9); Hold for Confirmation "in the last six
+  months", the read's window.
+
+Calls made, for the verifier:
+- L6's daily files miss October 18 **and 19** under ruling B: the Oct 19 bundle came at 16:27 UTC, not about 07:10.
+  The page says the later update; the status stays Flowing, as the ruling says.
+- Client time moves a few counts: L5's 2,970 products updates are 2,954 in Eastern days (the 30-day window starts at
+  Eastern midnight); L5's empty files fall on November 3 and 10 Eastern (November 4 00:06 and November 11 00:05 UTC are the evening before in Eastern).
+- Fix 19's "most likely" isn't on the page: the claim check bans "likely". "support thought" carries it.
+- L1's inventory misses of October 21, 29 and November 11: no ticket or call explains them (the census pull's five L1
+  threads, the Oct 13 and Nov 10 calls); they stay dates on the line, each with the later update said.
+
+Gates: rule output exit 0 (the import account test 237 sentences, 0 failures; golden subset 177/177; claim check 0
+dropped; charter lint 0); golden set 457/457 plain and `--strict`; path gate pass; name scan `--all` clean (run before
+the push). Built and checked on saved reads; not re-verified, not graded.

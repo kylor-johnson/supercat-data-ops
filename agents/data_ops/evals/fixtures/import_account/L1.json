@@ -1,7 +1,7 @@
 {
  "code": "L1",
  "as_of": "2026-11-11",
- "version": "0.1",
+ "version": "0.2",
  "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","a1_orders":"ok","a1_waiting":"ok","a1_failed":"ok","ot6_sent":"ok","recipients":"ok","l4_held":"ok","product_names":"ok","unsaved_orders":"not read"},
  "text_from": "2026-09-28",
  "messages": [
@@ -279,7 +279,7 @@
   ["warning","Product not found, record ignored., BaseItemCode=ITEM-1103"],
   ["warning","Product not found, record ignored., BaseItemCode=ITEM-7314"],
   ["warning","Product not found, record ignored., BaseItemCode=ITEM-2791"],
-  ["warning","Product not found, record ignored., BaseItemCode=ITEM-9280"],
+  ["warning","Product not found, record ignored., BaseItemCode=ITEM-8083 ( 21304 )"],
   ["warning","Product not found, record ignored., BaseItemCode=ITEM-3527"],
   ["warning","Product not found, record ignored., BaseItemCode=ITEM-3385"],
   ["warning","Product not found, record ignored., BaseItemCode=ITEM-6379"],

@@ -3,6 +3,15 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
+## Current state (2026-11-17: the first verifier pass fixed, pushed)
+
+`do/import-account` fast-forwarded to the verifier's record (`evals/VERIFY_2026-11-13.md`, fix 10's customer masked;
+`do/import-account-verify` deleted), main merged, and all 19 fixes made to the orchestrator's rulings A, B and C on all
+six pages (`rules/import_account.py` v0.2). Three new golden cases (class 49). Pushed, not merged. L2's import-messages
+retry failed again on Nov 17 (first half, "Connection closed"); L2's lines stay "Can't see". Next: a fresh verifier,
+then Kylor's grades. Waiting on Kylor's yes: L5's resubmission read (the earlier order of each), the fleet reads.
+Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`, "Rebuild" and "The first verifier pass, fixed".
+
 ## Current state (2026-11-13, late: Stop 2 rulings built, pushed)
 
 `do/import-account` rebuilt to the Stop 2 rulings and pushed, not merged: three parts on every row, the ERP by name,

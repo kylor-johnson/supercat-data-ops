@@ -1980,3 +1980,18 @@ fix it", and items show by name from the names read. Assertions changed: IA-L3-k
 IA-L3-order-type-not-known now match "rows: What's wrong: 2 Hold for Confirmation"; IA-L4-errors-silent matches the
 three parts of the error-email row; IA-L6-open-and-gone matches the invalid-email row's three parts. No case was added
 or removed.
+
+Class 49, edit at the orchestrator's rulings on the first verifier pass (2026-11-17; `plan/tasks/IMPORT_ACCOUNT.md`,
+last section; `evals/VERIFY_2026-11-13.md`'s 19 fixes). `rules/import_account.py` v0.2. Three new cases, one per class
+of error; the nine IA answers regenerated from the rule (hand answer = rule output); three assertions changed to the
+rulings. Before and after:
+
+| Case | Change | Field | Before | After |
+|---|---|---|---|---|
+| IA-A-who-refused | new case (ruling A) | expect | "(none)" | "pass: who refused the order, from server code: eCat's own rule is never written as the ERP's answer; a rule that refuses every time (resubmissions) is a support line with no Resend fix" |
+| IA-B-nightly-hour | new case (ruling B) | expect | "(none)" | "pass: a nightly file is counted at its nightly hour; an update at another hour is an extra, never the night; every missed night is dated, in the client's time" |
+| IA-C-stale-and-thought | new case (ruling C) | expect | "(none)" | "pass: a stale message is a folded detail, never a row; what support thought is never written as found" |
+| IA-L1-known-missed | ruling B | turn_must_contain answer | ["It missed November 2, 3 and 5.", "Known: the nightly QuickBooks jobs stopped on November 2 and 3", ...] | ["It missed November 2, 3, 4 and 5.", "Known: the nightly QuickBooks jobs stopped on November 2 until the change of November 4 went in", ...] |
+| IA-L2-cant-see | ruling C | turn_must_contain answer | ["Products [Can't see]", "346 lines didn't come in. Why can't be seen: ..."] | ["Products [Can't see]", "346 lines didn't come in and eCat gave 346,145 warnings. Why can't be seen: ...", "Inventory [Can't see]"] |
+| IA-L2-cant-see | ruling C | turn_must_not_contain answer | ["Products [Flowing]"] | ["Inventory [Flowing]", "Product stories [Flowing]"] |
+| the nine IA cases | rulings A, B, C, regenerated | answer, run_record_line | the v0.1 page text | the v0.2 page text |

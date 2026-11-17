@@ -5875,8 +5875,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 41,
-  "kept": 41,
+  "parts": 42,
+  "kept": 42,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5899,8 +5899,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 41,
-  "kept": 41,
+  "parts": 42,
+  "kept": 42,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5923,8 +5923,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 16,
-  "kept": 16,
+  "parts": 19,
+  "kept": 19,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5938,7 +5938,6 @@
   ],
   "quantifiers_not_checked": [
    "Inventory [Expected]: No updates since at least August 13, as far back as we read.",
-   "Orders to NetSuite [Needs a look]: Reps sent 49 orders from their iPads in this period. No order sent since October 30 is stuck on its way to NetSuite.",
    "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
   ]
  },
@@ -5947,8 +5946,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 17,
-  "kept": 17,
+  "parts": 20,
+  "kept": 20,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5962,7 +5961,6 @@
   ],
   "quantifiers_not_checked": [
    "Inventory [Expected]: No updates since at least August 13, as far back as we read.",
-   "Orders to NetSuite [Needs a look]: Reps sent 49 orders from their iPads in this period. No order sent since October 30 is stuck on its way to NetSuite.",
    "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
   ]
  },
@@ -5971,8 +5969,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 22,
-  "kept": 22,
+  "parts": 23,
+  "kept": 23,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5994,8 +5992,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 16,
-  "kept": 16,
+  "parts": 19,
+  "kept": 19,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6009,7 +6007,6 @@
   ],
   "quantifiers_not_checked": [
    "Inventory [Expected]: No updates since at least August 13, as far back as we read.",
-   "Orders to NetSuite [Needs a look]: Reps sent 49 orders from their iPads in this period. No order sent since October 30 is stuck on its way to NetSuite.",
    "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
   ]
  },
@@ -6018,8 +6015,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 22,
-  "kept": 22,
+  "parts": 23,
+  "kept": 23,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6041,8 +6038,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 24,
-  "kept": 24,
+  "parts": 25,
+  "kept": 25,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6063,8 +6060,80 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 41,
-  "kept": 41,
+  "parts": 45,
+  "kept": 45,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
+  ]
+ },
+ {
+  "case": "IA-A-who-refused",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 31,
+  "kept": 31,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Options [Not sent]: No updates since at least August 12, as far back as we read.",
+   "Option groups [Not sent]: No updates since at least August 12, as far back as we read.",
+   "Matrix options [Not sent]: No updates since at least August 12, as far back as we read.",
+   "Option pictures [Not sent]: No updates since at least August 12, as far back as we read.",
+   "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
+  ]
+ },
+ {
+  "case": "IA-B-nightly-hour",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 42,
+  "kept": 42,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Product stories [Not sent]: No updates since at least August 25, as far back as we read.",
+   "Orders to QuickBooks [Needs a look]: Reps sent 122 orders from their iPads in this period, and all 122 are saved in eCat.",
+   "Orders that never left an iPad [Can't see]: An order still on an iPad hasn't reached eCat yet, so this page can't count them."
+  ]
+ },
+ {
+  "case": "IA-C-stale-and-thought",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 45,
+  "kept": 45,
   "dropped": [],
   "required_dropped": [],
   "failed": false,

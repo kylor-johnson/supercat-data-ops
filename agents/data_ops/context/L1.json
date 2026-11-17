@@ -421,11 +421,12 @@
    "field": "Customers",
    "value": {
     "file": "Customers",
-    "says": "the nightly QuickBooks jobs stopped on November 2 and 3 and came back after the November 4 fix.",
+    "says": "the nightly QuickBooks jobs stopped on November 2 until the change of November 4 went in (an update earlier that day came before it); this file's nightly run came back on November 6.",
     "explains": {
      "missed": [
       "2026-11-02",
-      "2026-11-03"
+      "2026-11-03",
+      "2026-11-04"
      ]
     }
    },
@@ -442,10 +443,11 @@
    "field": "Inventory",
    "value": {
     "file": "Inventory",
-    "says": "the nightly QuickBooks jobs stopped on November 2 and 3 and came back after the November 4 fix.",
+    "says": "the nightly QuickBooks jobs stopped on November 2 until the change of November 4 went in (an update earlier that day came before it); this file's nightly run came back on November 5.",
     "explains": {
      "missed": [
-      "2026-11-03"
+      "2026-11-03",
+      "2026-11-04"
      ]
     }
    },
@@ -462,10 +464,11 @@
    "field": "Portal Invoices",
    "value": {
     "file": "Portal Invoices",
-    "says": "the nightly QuickBooks jobs stopped on November 2 and 3 and came back after the November 4 fix.",
+    "says": "the nightly QuickBooks jobs stopped on November 2 until the change of November 4 went in (an update earlier that day came before it); this file's nightly run came back on November 5.",
     "explains": {
      "missed": [
-      "2026-11-03"
+      "2026-11-03",
+      "2026-11-04"
      ]
     }
    },
@@ -482,10 +485,11 @@
    "field": "Portal Orders",
    "value": {
     "file": "Portal Orders",
-    "says": "the nightly QuickBooks jobs stopped on November 2 and 3 and came back after the November 4 fix.",
+    "says": "the nightly QuickBooks jobs stopped on November 2 until the change of November 4 went in (an update earlier that day came before it); this file's nightly run came back on November 5.",
     "explains": {
      "missed": [
-      "2026-11-03"
+      "2026-11-03",
+      "2026-11-04"
      ]
     }
    },
@@ -520,7 +524,7 @@
    "field": "orders_never_reached",
    "value": {
     "file": "orders_never_reached",
-    "says": "the client raised orders that were emailed but didn't reach eCat on October 1 and November 10; support found the November 10 order still waiting on a rep's iPad.",
+    "says": "the client raised orders that were emailed but didn't reach eCat on October 1 and November 10; support thought the November 10 order was still on a rep's iPad.",
     "explains": {
      "note": true
     }
