@@ -248,3 +248,32 @@ Three calls on what the verifier left to me:
    The other four keep the new-PO fix.
 5. **L6's Aug 13 ticket** (a safeguard blocked orders from reps on older app versions; same rep account) goes in the
    unsaved order's details as a lead, worded as not shown by any saved read. It never becomes the row's cause.
+
+## Kylor on the six pages (2026-11-17), and v0.6
+
+The fifth pass (`evals/VERIFY_2026-11-17d.md`, branch `do/import-account-verify-5` at `b22a448df`) found all six
+right. Kylor read them and the pages are not sendable yet: LOCKED 52 sets the rules. Per client:
+- **L1:** the orders line leads with the one stuck order in the client's words (an $8,800.00 order from Oct 27
+  didn't reach QuickBooks because that customer has no QuickBooks customer number in eCat), the fix, and the setting
+  that stops it (check whether the customer came from the client's customers file or was made on an iPad). "122 sent,
+  all saved" is the Up to date summary; the retry change, the pre-go-live orders, the reports folder and "orders that
+  never left an iPad" go to the support section.
+- **L2:** inventory and stories are Up to date (31 of 31 landed); the unread warnings go to "What we couldn't check".
+  The Warehouse row gets the missing second fix: an order custom field has a "Required" box in Admin Console (Order
+  Custom Fields, server code `order_custom_fields/_form_v2.html.erb`), so ticking it for Warehouse would stop reps
+  submitting without one. Whether the client's Warehouse field is already required needs one read (below); whether the
+  iPad enforces the box isn't in server code, so the row says so.
+- **L4:** the retired related items become a Confirm row: these products list items that look discontinued; yes or no,
+  and on yes the related items come out of the product file. If the Oct 27 email already names them as discontinued,
+  it is the answer and the row is a fix, not a question.
+- **L5:** the option files (options, option groups, matrix options, option pictures) are Set at setup (June, May for
+  option pictures). The whole page is reworked under 52: no "Not sent", no read-window words.
+- **L6:** customers and the daily bundle are Up to date; Oct 18 and 19 move to the details.
+- All six: Up to date replaces Flowing; Needs attention replaces Needs a look; follows-products files judged per 52(a).
+
+Reads for Kylor's yes (one org each, through `rules/read_guard.py`, saved privately): (1) L2's order custom fields
+(key, label, required); (2) for each of the six, the products added since each follows-products file's last update
+that lack a story, a main picture, a stock row or a price. If he says no, the follows-products lines say what the
+saved reads show and the gap goes to "What we couldn't check".
+
+The fifth verifier branch is folded into `do/import-account` and deleted, like the others.
