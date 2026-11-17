@@ -1,7 +1,7 @@
 {
  "code": "L3",
  "as_of": "2026-11-11",
- "version": "0.3",
+ "version": "0.4",
  "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","a1_orders":"ok","a1_waiting":"ok","a1_failed":"ok","ot6_sent":"ok","recipients":"ok","l4_held":"ok","product_names":"not read","unsaved_orders":"ok"},
  "text_from": "2026-09-29",
  "messages": [["warning","Custom field 'ITEM-3155' is missing."]],

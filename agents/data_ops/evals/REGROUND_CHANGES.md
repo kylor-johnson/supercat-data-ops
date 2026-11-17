@@ -2009,3 +2009,13 @@ from the rule (hand answer = rule output); five assertions changed to the ruling
 | IA-L4-quiet-outside | fix 4 | turn_must_contain answer | "has listed about 896 of them" | "has listed 896 to 936 of them" |
 | IA-L6-open-and-gone | ruling on October | turn_must_contain answer | (none) | "Nothing came October 18; October 19's files came in the afternoon instead of overnight." |
 
+
+Class 49, edit at the orchestrator's rulings on the third verifier pass (2026-11-17; `plan/tasks/IMPORT_ACCOUNT.md`, last
+section; `evals/VERIFY_2026-11-17b.md`). `rules/import_account.py` v0.4. No new case; five IA answers regenerated from the
+rule (hand answer = rule output); two assertions changed to the rulings. Before and after:
+
+| Case | Change | Field | Before | After |
+|---|---|---|---|---|
+| IA-L3-known-order-type | ruling 1 | turn_must_contain answer | "Known: Hold for Confirmation orders were going into NetSuite as sales orders" | the three dated statements (Oct 29 call, Oct 30 call, Nov 13) |
+| IA-A-who-refused | rulings 3 and 6 | turn_must_contain answer | "7 orders, written May 20 to August 7, are resubmissions ...; 2 weren't tried yet." | "2 orders, written May 20 to June 25, are resubmissions ..."; "5 resubmitted orders, written August 4 to August 7, fall in that time"; "check Business Central for it first (it may be partly there); click Resend only if it isn't there" |
+| IA-L3-known-order-type, IA-L3-errors-not-raised, IA-L2-cant-see, IA-A-who-refused, IA-D-l2-warehouse-and-extras | rulings 1 to 6, regenerated | answer | the v0.3 page text | the v0.4 page text |

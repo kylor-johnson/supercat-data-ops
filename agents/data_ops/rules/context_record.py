@@ -38,7 +38,7 @@ SECTIONS = ("order_push", "order_rule", "feed", "intent", "error_email", "known_
 # known (the import account, LOCKED 49(c)): what a client's tickets and calls already explain, one line each. Its value
 # is {"file": a data_in or data_out field (or "orders", "orders_never_reached"), "says": one plain sentence, pseudonymous,
 # dated, "explains": {kind: ...}}; kind is one of KNOWN_EXPLAINS. A line it explains says "Known: ..." and raises no row.
-KNOWN_EXPLAINS = ("missed", "message", "order_type", "unsaved", "note")
+KNOWN_EXPLAINS = ("missed", "message", "order_type", "unsaved", "note", "resubmissions")
 # The client data map (main track step 4, LOCKED 37 and 38): every file type in, with who moves it, when and what a
 # load of it does; everything out. A data_in line's field is the import log's label (or a named input outside the log,
 # such as an org setting file); its value names source, mover, schedule and effect (rules/every_load.py EFFECT_WORDS).
@@ -241,6 +241,10 @@ def _check_known(where: str, ln: dict) -> None:
     for d in val["explains"].get("missed", []):
         if not DATE.match(str(d)):
             raise RecordError(f"{where}: a missed date is YYYY-MM-DD")
+    if "resubmissions" in val["explains"]:  # resubmitted orders written inside a dated window (third-pass ruling 6)
+        w = val["explains"]["resubmissions"]
+        if not isinstance(w, dict) or not all(DATE.match(str(w.get(k, ""))) for k in ("from", "to")):
+            raise RecordError(f"{where}: a resubmissions window is {{from, to}}, each YYYY-MM-DD")
     if ln["label"] != "Verified":
         raise RecordError(f"{where}: a known line clears a row, so it must be Verified (LOCKED 49(c))")
 

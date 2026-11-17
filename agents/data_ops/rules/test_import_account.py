@@ -80,7 +80,17 @@ def main() -> int:
         ("L1", "Each full update since November 5 has listed 118 to 126 of them"),
         ("L4", "Each full update since October 15 has listed 896 to 936 of them"),
         ("L5", "(3 of them: baseitemcode, collectioncodes, tradenamecode)"),
-        ("L5", "7 orders, written May 20 to August 7, are resubmissions (a copy of an earlier order); 2 weren't tried yet."),
+        ("L5", "2 orders, written May 20 to June 25, are resubmissions (a copy of an earlier order)."),
+        # the third verifier pass and its rulings (Nov 17): the app-bug window is Known, the busy record is checked
+        # first, each order-system reason is quoted with what changes before a Resend, the Quote line is three dated statements
+        ("L5", "5 resubmitted orders, written August 4 to August 7, fall in that time"),
+        ("L5", "Known: from August 4 to 13 support told the client that an iPad app update of July 28"),
+        ("L5", "check Business Central for it first (it may be partly there); click Resend only if it isn't there"),
+        ("L2", "for 5, the client's order system answered \"The system couldn't capture the order. ... Customer "),
+        ("L2", "Invalid Promo Code\""), ("L2", "Credit Hold\""), ("L2", "whose customer is on credit hold"),
+        ("L2", "put a new PO number in the order's Customer PO (Admin Console → Orders → Edit)"),
+        ("L2", "Known: on July 31 the client asked support to change the promo code"),
+        ("L2", "Known: on August 3 support set the Warehouse"),
         ("L5", "2 older orders, written June 5 to October 6, have not been sent to Business Central"),
         ("L4", "one inventory file comes in a night"),
         ("L2", "Came in 31 of the 31 nights since October 12."),
@@ -90,7 +100,7 @@ def main() -> int:
         ("L2", "no Admin Console screen can set an order's Warehouse field"),
         ("L3", "failed once: eCat sent it to NetSuite, and no answer came back in time"),
         ("L3", "How to fix it: check NetSuite for the order first"),
-        ("L5", "Resubmitted orders (for support) [Needs a look]: 7 orders"),
+        ("L5", "Resubmitted orders (for support) [Needs a look]: 2 orders"),
         ("L5", "Resend can't clear them"),
         # C: unread is "Can't see", stale is a detail, "thought" not "found" (Nov 17)
         ("L2", "Inventory [Can't see]"),
@@ -100,7 +110,7 @@ def main() -> int:
         ("L5", "were empty, so they weren't used"),
         ("L1", "Inventory [Flowing]"),
         ("L1", "not_in_notes: Not in our notes: since October 20 it also came in 10 times outside the nightly run"),
-        ("L3", "Known: Hold for Confirmation orders were going into NetSuite as sales orders"),
+        ("L3", "Known: on the October 29 call, a Hold for Confirmation order had gone into NetSuite as a sales order, and sending them as NetSuite Quotes was agreed; on the October 30 call, the fix was to go in that day; on November 13, SuperCat said the order-type mapping isn't configured yet and is being built."),
         ("L3", "Error emails [Not set up]: They go to no one."),
         ("L4", "Error emails [Needs a look]: They go to no one."),
         ("L4", "If a nightly file fails, no one is told:"),
@@ -111,7 +121,9 @@ def main() -> int:
     for code, s in want:
         if s not in text[code]:
             fails.append(f"{code}: missing {s!r}")
-    unwant = [("L3", "rows: What's wrong: 2 Hold for Confirmation"), ("L4", "Nothing on this page needs a look"),
+    unwant = [("L3", "confirmed on October 30"), ("L5", "where Business Central answered, correct what its answer names"),
+              ("L2", "answered \"The system couldn't capture the order\" and"), ("L5", "for each of the 7 resubmitted"),
+              ("L3", "rows: What's wrong: 2 Hold for Confirmation"), ("L4", "Nothing on this page needs a look"),
               ("L1", "rows: Not in our notes"), ("L3", "If a nightly file fails"),
               ("L1", "QuickBooks answered \"Customer number is required"), ("L3", "No order sent since"),
               ("L5", "answered \"Order is a resubmission"), ("L6", "rows: What's wrong: \"Product"),

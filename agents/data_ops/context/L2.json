@@ -79,7 +79,7 @@
     "CODE-X1-JOB",
     "R-1106-ledger_counts"
    ],
-   "note": "the job runs daily at 04:00 on the host's clock (L2-M1); the saved read shows its files at 04:03 to 04:05 UTC every day, so 04:04 UTC is the nightly hour (verifier pass 2, Nov 17)"
+   "note": "the job runs daily at 04:00 on the host's clock (L2-M1); the saved read shows its files at 04:03 to 04:05 UTC every day of the period, so 04:04 UTC is the nightly hour (verifier pass 2, Nov 17)"
   },
   {
    "id": "L2-D2",
@@ -96,7 +96,7 @@
     "CODE-X1-JOB",
     "R-1106-ledger_counts"
    ],
-   "note": "the job runs daily at 04:00 on the host's clock (L2-M1); the saved read shows its files at 04:03 to 04:05 UTC every day, so 04:04 UTC is the nightly hour (verifier pass 2, Nov 17)"
+   "note": "the job runs daily at 04:00 on the host's clock (L2-M1); the saved read shows its files at 04:03 to 04:05 UTC every day of the period, so 04:04 UTC is the nightly hour (verifier pass 2, Nov 17)"
   },
   {
    "id": "L2-D3",
@@ -113,7 +113,7 @@
     "CODE-X1-JOB",
     "R-1106-ledger_counts"
    ],
-   "note": "the job runs daily at 04:00 on the host's clock (L2-M1); the saved read shows its files at 04:03 to 04:05 UTC every day, so 04:04 UTC is the nightly hour (verifier pass 2, Nov 17)"
+   "note": "the job runs daily at 04:00 on the host's clock (L2-M1); the saved read shows its files at 04:03 to 04:05 UTC every day of the period, so 04:04 UTC is the nightly hour (verifier pass 2, Nov 17)"
   },
   {
    "id": "L2-D4",
@@ -130,7 +130,7 @@
     "CODE-X1-JOB",
     "R-1106-ledger_counts"
    ],
-   "note": "the job runs daily at 04:00 on the host's clock (L2-M1); the saved read shows its files at 04:03 to 04:05 UTC every day, so 04:04 UTC is the nightly hour (verifier pass 2, Nov 17)"
+   "note": "the job runs daily at 04:00 on the host's clock (L2-M1); the saved read shows its files at 04:03 to 04:05 UTC every day of the period, so 04:04 UTC is the nightly hour (verifier pass 2, Nov 17)"
   },
   {
    "id": "L2-D5",
@@ -226,7 +226,7 @@
     "R-1110-settings",
     "R-1110-census"
    ],
-   "note": "the log shows these loads at about 04:04 UTC every day"
+   "note": "the log shows these loads at about 04:04 UTC every day of the period"
   },
   {
    "id": "L2-M2",
@@ -419,6 +419,40 @@
     "HS-15444"
    ],
    "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
+  },
+  {
+   "id": "L2-N2",
+   "section": "known",
+   "field": "orders",
+   "value": {
+    "file": "orders",
+    "says": "on July 31 the client asked support to change the promo code on one of these orders; support changed it and found its PO number had to change too before it could go.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-14871"
+   ],
+   "note": "import account (LOCKED 49(c)): the census pull read back to its start, third-pass ruling 5, 2026-11-17"
+  },
+  {
+   "id": "L2-N3",
+   "section": "known",
+   "field": "orders",
+   "value": {
+    "file": "orders",
+    "says": "on August 3 support set the Warehouse on the client's stuck orders, and two of them still didn't go: the client's order system answered that their PO number already exists.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-14877"
+   ],
+   "note": "import account (LOCKED 49(c)): the census pull read back to its start, third-pass ruling 5, 2026-11-17"
   }
  ]
 }

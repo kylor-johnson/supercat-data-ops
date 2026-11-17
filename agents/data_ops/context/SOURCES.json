@@ -383,11 +383,31 @@
   },
   "CALL-198193670": {
    "kind": "transcript",
-   "what": "Fathom 198193670 \"Integration Convo\", 2026-10-30: Brent to deploy the fix mapping Hold for Confirmation to Quotes (summary saved privately)"
+   "what": "Fathom 198193670 \"Integration Convo\", 2026-10-30: engineering to deploy the fix mapping Hold for Confirmation to Quotes (summary saved privately)"
   },
   "CALL-191381756": {
    "kind": "transcript",
    "what": "Fathom 191381756 \"SuperCat Admin Training\", 2026-10-09: a client contact says a named colleague maintains the product and inventory files (summary and quoted lines saved privately)"
+  },
+  "HS-14871": {
+   "kind": "ticket",
+   "what": "HelpScout 14871, 2026-07-31, census pull (saved private reports/ticket_census/raw/all_window.json)"
+  },
+  "HS-14877": {
+   "kind": "ticket",
+   "what": "HelpScout 14877, 2026-08-03, census pull"
+  },
+  "HS-14896": {
+   "kind": "ticket",
+   "what": "HelpScout 14896, 2026-08-04, census pull (support's duplicate-order notice)"
+  },
+  "HS-14943": {
+   "kind": "ticket",
+   "what": "HelpScout 14943, 2026-08-06, census pull (support's update on the July 28 app defect)"
+  },
+  "HS-15129": {
+   "kind": "ticket",
+   "what": "HelpScout 15129, 2026-08-13, census pull (support's order cleanup notice)"
   }
  }
 }

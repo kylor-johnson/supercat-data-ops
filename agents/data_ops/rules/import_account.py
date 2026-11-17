@@ -45,7 +45,7 @@ import plain_words  # noqa: E402
 from claim_check import Card, Claim, Part  # noqa: E402
 from facts import Registry  # noqa: E402
 
-VERSION = "0.3"
+VERSION = "0.4"
 CHECK_ID = "IMPORT-ACCOUNT"
 DATA_OPS = HERE.parent
 FIXTURES = DATA_OPS / "evals" / "fixtures" / "import_account"
@@ -1108,6 +1108,13 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
     before = [w for w in (o.get("waiting") or []) if live_d and _d(w["created_at"]) < live_d]
     always = [w for w in waiting if refusal(_erp_message(w))[1] or is_resubmission(w, erp)]  # eCat refuses these every time
     waiting = [w for w in waiting if w not in always]
+    explained = []  # resubmissions a known line places inside a dated window (third-pass ruling 6)
+    for k in _match_known(known, "orders", "resubmissions", used):
+        win = k["explains"]["resubmissions"]
+        inside = [w for w in always if is_resubmission(w, erp) and win["from"] <= _d(w["created_at"]).isoformat() <= win["to"]]
+        if inside:
+            explained.append((k, inside))
+            always = [w for w in always if w not in inside]
     stuck = [w for w in waiting if w.get("num_failures")]  # a failed try, whatever its day: nothing retries it
     fresh = [w for w in stuck if _d(w["created_at"]) >= start]
     older = [w for w in waiting if _d(w["created_at"]) < start]  # tried and refused, or never tried
@@ -1131,6 +1138,14 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
         line["details"].append(_went_detail(pg, went, erp))
     for k in _match_known(known, "orders", "note", used):
         line["known"].append(_say_known(pg, k))
+    for k, inside in explained:
+        line["known"].append(_say_known(pg, k))
+        first, last = min(w["created_at"] for w in inside), max(w["created_at"] for w in inside)
+        n = len(inside)
+        line["details"].append(pg.say(
+            f"{_n(n, 'resubmitted order')}, written {day_words(first)} to {day_words(last)}, "
+            f"{'falls' if n == 1 else 'fall'} in that time; eCat's own rule didn't send {_them(n)} to {erp}.",
+            [pg.num(n, "order", source="live_table", scope="resub_known"), pg.day(first), pg.day(last)]))
     types = push.get("types") or {}
     for bt in o.get("by_type") or []:
         if bt["order_type"] in (types.get("never_as_sales_order") or []) and bt.get("exported"):
@@ -1208,8 +1223,18 @@ def _older_row(pg, older, erp) -> dict:
                    f"{'has' if len(older) == 1 else 'have'} not been sent to {erp}: {_join(bits)}.", cites, part="row")
     whos = {who for who, *_x in reasons}
     fix = ["support lists them for the client and asks which are still wanted"]
-    if "erp" in whos:
-        fix.append(f"where {erp} answered, correct what its answer names and click Resend (Admin Console → Orders)")
+    generic = False
+    for who, msg, _raw, n in reasons:
+        if who != "erp":
+            continue
+        step = next((f(n, erp) for rx, f in ERP_FIXES if re.search(rx, msg)), None)
+        if step:
+            fix.append(step)
+        else:
+            generic = True
+    if generic:
+        fix.append(f"{'for the rest, ' if len(fix) > 1 else ''}where {erp} answered, correct what its answer names and "
+                   "click Resend (Admin Console → Orders)")
     if "ecat" in whos:
         fix.append("where eCat's own rule stopped it, correct the order in eCat and click Resend")
     if "never" in whos:  # a never-tried order that isn't a resubmission: Resend sends it
@@ -1217,7 +1242,8 @@ def _older_row(pg, older, erp) -> dict:
     if "ecat_code" in whos:
         fix.append("where eCat's own export step failed, support raises it with engineering before any Resend")
     return row(pg, wrong, f"eCat hasn't sent {'it' if len(older) == 1 else 'them'} to {erp}; whether anyone entered "
-               f"{'it' if len(older) == 1 else 'them'} there another way can't be seen.", "; ".join(fix) + ".")
+               f"{'it' if len(older) == 1 else 'them'} there another way can't be seen.", "; ".join(fix) + ".",
+               fix_cites=cites)
 
 
 def _went_detail(pg, went, erp) -> dict:
@@ -1371,6 +1397,37 @@ REFUSALS = [
 ]
 
 
+# What changes before a Resend, per ERP answer whose fix is known (the orchestrator's rulings on the third verifier
+# pass, 2 and 3). The Customer PO is an input on the order's edit screen and is what exporter X1 sends as the PO
+# (orders/_form_order_info1_v2.html.erb:48-49; exporter X1's order exporter, line 80); the promo code is an order custom
+# field (line 82), which the Admin Console shows read-only, so support sets it (the client's Jul 31 ticket).
+def _them(n: int) -> str:
+    return "it" if n == 1 else "them"
+
+
+def _the(n: int) -> str:
+    return "the order" if n == 1 else f"the {n:,} orders"
+
+
+ERP_FIXES = [
+    (r"Customer \w+# Already Exists",  # "PO#" in the reads; the scrub writes "CODE#"
+     lambda n, erp: f"for {_the(n)} whose PO number already exists, put a new PO number in the order's "
+                    f"Customer PO (Admin Console → Orders → Edit), then click Resend"),
+    (r"Invalid Promo Code",
+     lambda n, erp: f"for {_the(n)} with an invalid promo code, support corrects the code (the Admin Console "
+                    f"can't edit it), then clicks Resend"),
+    (r"Credit Hold",  # "Customer On Credit Hold" in the reads; the scrub masks "On"
+     lambda n, erp: f"for {_the(n)} whose customer is on credit hold, the client releases the hold in "
+                    f"{erp}, then clicks Resend"),
+    (r"can't save your changes right now",
+     lambda n, erp: f"for {_the(n)} {erp} couldn't save while a record was busy, check {erp} for "
+                    f"{_them(n)} first ({_them(n)} may be partly there); click Resend only if {_them(n)} isn't there"
+                    if n == 1 else
+                    f"for {_the(n)} {erp} couldn't save while a record was busy, check {erp} for each "
+                    f"first (each may be partly there); click Resend only for one that isn't there"),
+]
+
+
 def is_resubmission(w: dict, erp: str) -> bool:
     """eCat's own rule for Business Central: an order number with more than three parts (after a trailing -S) is a
     resubmission and is never sent (exporter X5's order exporting file, lines 112-117). Applies to an order that was
@@ -1393,6 +1450,9 @@ def refusal(msg: str) -> tuple[str, bool]:
 
 def _norm(msg: str) -> str:
     """One wording per kind of answer, so orders group by what was said, not by the code or number inside it."""
+    # the client's order system names its reason after "No Order Created|", past where _short() cuts; keep it (third
+    # verifier, W2: the quote dropped the reason, so "correct what its answer names" had nothing to point at)
+    reason = re.search(r"No Order Created\|-?\s*(?:Header Create Failed - )?([^|\\]+?)\s*(?:\(\d+\))?\s*\|", msg or "")
     msg = _short(msg)
     msg = re.sub(r"^:\s*", "", msg)
     msg = re.sub(r"^Exception: (?:\w+ - )?", "", msg)
@@ -1406,7 +1466,7 @@ def _norm(msg: str) -> str:
     msg = re.sub(r"Customer \S+ is blocked", "the customer is blocked", msg)
     msg = re.sub(r"(billto_qbocustomerid) for .*$", r"\1 for that customer", msg)
     msg = re.sub(r"(Duplicate Document Number Error).*$", r"\1: that order number has already been used", msg)
-    msg = re.sub(r"(couldn't capture the order\.).*$", r"\1", msg)
+    msg = re.sub(r"(couldn't capture the order\.).*$", r"\1" + (f" ... {reason.group(1)}" if reason else ""), msg)
     msg = re.sub(r"undefined method.*$", "eCat's export step failed on a blank ship-to code", msg)
     msg = re.sub(r"Net::ReadTimeout.*$", "no answer came back in time", msg)
     return msg.rstrip(" .")
@@ -1672,7 +1732,7 @@ def main(argv=None) -> int:
         page = page_html(accounts, names, "Import accounts",
                          f"Private. Built by rules/import_account.py v{VERSION} from the saved reads of {a.as_of} and "
                          f"the two reads of {BATCH_DAY} (product names; unsaved orders, by order); no reads since. Every number, date and code on it is a typed fact, and every sentence passed the claim "
-                         "check and the plain-words gate. Rebuilt after the second verifier pass (8 fixes and the Fathom calls saved); not yet re-verified.")
+                         "check and the plain-words gate. Rebuilt after the third verifier pass (4 fixes; every client's tickets read back to the start of the census pull); not yet re-verified.")
         (out / f"import_account_{a.as_of}.html").write_text(page, encoding="utf-8")
     return 0
 

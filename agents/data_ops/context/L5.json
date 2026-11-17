@@ -357,6 +357,62 @@
     "HS-15431"
    ],
    "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
+  },
+  {
+   "id": "L5-N4",
+   "section": "known",
+   "field": "orders",
+   "value": {
+    "file": "orders",
+    "says": "from August 4 to 13 support told the client that an iPad app update of July 28 sent old orders to eCat a second time, that these copies weren't sent to Business Central, and that support removed them.",
+    "explains": {
+     "resubmissions": {
+      "from": "2026-07-28",
+      "to": "2026-08-13"
+     }
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-14896",
+    "HS-14943",
+    "HS-15129"
+   ],
+   "note": "import account (LOCKED 49(c)): the census pull read back to its start, third-pass ruling 5, 2026-11-17; window from the app update (Jul 28) to the cleanup notice (Aug 13)"
+  },
+  {
+   "id": "L5-N5",
+   "section": "known",
+   "field": "orders",
+   "value": {
+    "file": "orders",
+    "says": "on August 19 support told the client that Business Central's \"can't save your changes right now\" answer comes from a record another session had locked, and that the order may already be partly in Business Central.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15166"
+   ],
+   "note": "import account (LOCKED 49(c)): the census pull read back to its start, third-pass ruling 5, 2026-11-17"
+  },
+  {
+   "id": "L5-N6",
+   "section": "known",
+   "field": "orders",
+   "value": {
+    "file": "orders",
+    "says": "on August 27 support told the client that \"Sales Header already exists\" comes after part of an order went in, and that the partial order is removed in Business Central before a Resend.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15210"
+   ],
+   "note": "import account (LOCKED 49(c)): the census pull read back to its start, third-pass ruling 5, 2026-11-17"
   }
  ]
 }

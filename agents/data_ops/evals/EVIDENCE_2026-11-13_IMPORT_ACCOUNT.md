@@ -207,8 +207,44 @@ orchestrator's rulings, all in `rules/import_account.py` v0.3, the context recor
   and portal files read the same way (one update, 11:08 Eastern), so their extras fell from 10 to 9 and from 1 to 0.
 - **Calls:** every Fathom call a page or Known line cites is saved privately in `raw/live_2026-11-11/import_account/calls/`
   (7 files, one per recording id). The L3 Known line now says agreed on the Oct 29 call and confirmed on Oct 30 (the Oct 30
-  summary says Brent would deploy the fix that day, not that it is built; "being built" rests on Kylor's Nov 13 grade). The
+  summary says engineering would deploy the fix that day, not that it is built; "being built" rests on Kylor's Nov 13 grade). The
   L4 call supports only that a client colleague maintains the product and inventory files, so the footer says that.
 - Gates after the rebuild: see the commit's report (rule output exit 0; golden set plain and `--strict`; path gate; name scan
   `--all`; name grep of the diff).
 
+
+## Third verifier pass: the 4 fixes and the full ticket window, v0.4 (2026-11-17)
+
+`evals/VERIFY_2026-11-17b.md` (L1, L4, L6 right; one wrong claim each on L2, L3, L5; one context note too strong), fixed under
+the orchestrator's rulings on the third pass. `rules/import_account.py` v0.4, the context records, `rules/context_record.py`.
+- **L3 (ruling 1):** the Known line and L3-N1 are three dated statements: the Oct 29 call (a Hold for Confirmation order had
+  gone in as a sales order; Quotes agreed), the Oct 30 call (the fix was to go in that day), Nov 13 (not configured yet,
+  being built).
+- **L2 (ruling 2):** the client's order system names its reason past where the answer used to be cut; the row now quotes it
+  with its count: PO number already exists 5, no ship-to record 2, invalid promo code 1, credit hold 1. The fix says what
+  changes before a Resend: a new PO number in the order's Customer PO (Admin Console → Orders → Edit; the field exporter X1
+  sends as the PO, line 80), support corrects the promo code (an order custom field, read-only in the Admin Console), the
+  client releases the credit hold. Two Known lines cite the Jul 31 and Aug 3 tickets (L2-N2, L2-N3).
+- **L5 (ruling 3):** Business Central's "can't save your changes right now" order: check Business Central first, Resend only
+  if it isn't there. The generic "correct what its answer names" no longer appears on L5.
+- **L2 context (ruling 4):** "every day of the period" in L2-D1 to D4 and L2-M1.
+
+**The wider ticket read (ruling 5):** every client's threads in the census pull (`reports/ticket_census/raw/all_window.json`,
+May 15 to Nov 11), read back to its start; each footer now states the window. The pull keeps 900 characters of the first
+customer message and of the longest staff reply per thread, so a reply longer than that is read in part.
+- L2, 7 threads (Jul 31 to Nov 6). Changed: two Known lines on the orders line (above). Not changed: the Aug 6 thread (the
+  July 28 app update's duplicates) explains no line on the page.
+- L3, 9 threads (Aug 10 to Oct 13). Nothing changed: all onboarding (the first product and inventory files, catalog
+  changes, admin access, the market inventory one-off). The Aug 10 thread agrees with L3-D4 (one setup inventory file).
+- L5, 26 threads (May 21 to Oct 12). Changed: three Known lines on the orders line. L5-N4 (Aug 4, 6 and 13 notices: the July
+  28 app update resent old orders; the copies weren't sent to Business Central and support removed them) explains the
+  resubmissions written inside Jul 28 to Aug 13 (ruling 6, a new known kind `resubmissions` with a dated window): 5 orders,
+  Aug 4 to 7, are now a detail under that Known line. The 2 outside it (May 20, Jun 25) stay on the support line, and the
+  listed read shrinks to those 2. L5-N5 (Aug 19: the locked-record answer; the order may already be partly in Business
+  Central) backs the new fix; L5-N6 (Aug 27: "Sales Header already exists" follows a partial order) explains one of the 2
+  orders that failed and then went through. Not changed: the TIFF picture threads (Excel export and display, not a missing
+  main picture), the UPC and pack-quantity threads (outside the period's lines), login and setup threads.
+- L6, 21 threads (May 29 to Nov 10). Nothing changed: the Aug 5 and 13 duplicate-order threads and the Aug 13 safeguard
+  thread are about orders in August; no line on the page is about them. The footer lists them.
+
+Gates after the rebuild: see the commit's report.

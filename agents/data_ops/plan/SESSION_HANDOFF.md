@@ -3,6 +3,16 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
+## Current state (2026-11-17, latest: the third verifier pass fixed, pushed)
+
+`do/import-account` fast-forwarded to `evals/VERIFY_2026-11-17b.md` (no names in it; `do/import-account-verify-3` and its
+worktree deleted), main merged, and the orchestrator's four fixes and two calls on the third pass made: L3's Known line in
+three dated statements; L2's older orders quote each reason with its count and what changes before a Resend; L5's
+locked-record order is checked in Business Central first; "every day of the period" in L2's context. Every client's tickets
+read back to the start of the census pull: two Known lines on L2, three on L5 (the July 28 app update's resubmissions are
+Known, 2 stay on the support line), nothing new on L3 or L6. `rules/import_account.py` v0.4; private page rebuilt at its
+path. Pushed, not merged. Next: a fresh verifier on v0.4, then Kylor's grades. Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`.
+
 ## Current state (2026-11-17, later: the second verifier pass fixed, pushed)
 
 `do/import-account` fast-forwarded to `evals/VERIFY_2026-11-17.md` (L4's footer name masked; `do/import-account-verify-2`
