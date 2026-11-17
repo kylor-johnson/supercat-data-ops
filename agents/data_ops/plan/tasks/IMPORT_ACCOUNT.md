@@ -136,3 +136,39 @@ the details (the verifier settles from server code what it changes).
    L6; L2's import messages re-read, the read that failed on Nov 11), run them through `rules/read_guard.py`, save
    them privately, and rebuild the six pages. The fleet reads wait until Kylor has graded the six.
 
+
+## The orchestrator's rulings on the first verifier pass (2026-11-17)
+
+The verifier (`evals/VERIFY_2026-11-13.md`, branch `do/import-account-verify` at `a34f87e3f`; private copy
+`reports/VERIFY_2026-11-13_private.md`) found 0 of 6 pages right and 19 wrong claims. All 19 stand. The branch is
+not merged to main (it sits on unmerged work): the builder fast-forwards `do/import-account` to it, masks the one
+customer name it carries (fix 10's line names an L3 customer), and deletes it. Three classes of error, so each fix
+is applied on all six pages, not only where the verifier found it:
+
+A. **Who refused the order.** Four refusals were eCat's own checks, written as the ERP's answer (fixes 4, 5, 8, 12).
+   For every refusal message on every page, find in server code (`git show` only) whether eCat or the ERP wrote it.
+   eCat's own: "eCat didn't send it because …"; the ERP's: "QuickBooks answered …". The fix follows: an eCat check is
+   fixed in eCat; a rule that refuses every time (L5's resubmissions) gets no Resend fix.
+B. **Counting a schedule.** A nightly file is counted at its nightly hour from the context record; an update at
+   another hour is counted once, as an extra, never as the night (fix 2). Every missed night of a daily file says its
+   date, including a single one (fix 15). Dates are in the client's time (Eastern unless the context record says
+   otherwise); re-check every timestamp after 8 pm Eastern (fix 10).
+C. **Unread is not fine.** A file whose warnings couldn't be read is "Can't see", never "Flowing" (fix 6); a stale
+   message is a detail, never a row (fix 16); what support thought is never written as found (fixes 18, 19).
+
+Rulings where the fix needed a call:
+- L1 known line: the stop covered the nightly runs of Nov 2, 3 and 4 (the Nov 4 afternoon update came before the
+  fix); customers came back Nov 6. Say that. L1 inventory's other misses (Oct 21, 29, Nov 11): check tickets and calls
+  first; if nothing explains them, they stay as dates on the line (a later file restored stock), not rows.
+- L3's Nov 11 order is a row under "Orders to NetSuite": failed once on a timeout, nothing retries; a $5,300.00
+  order may or may not be in NetSuite; fix: check NetSuite for it first, Resend only if it isn't there.
+- L5's five resubmissions: eCat's rule refuses them every time, and whether each original reached Business Central
+  needs a read we don't have. This is a support line ("Needs a look"), not a client row; list the read (the original
+  order of each resubmission, one org) for Kylor's yes, do not run it. The 9 older orders include 2 never tried (Aug 7).
+- L6's daily files: one miss (Oct 18), the next day's whole file replaced it: status Flowing, the date said.
+- L6's unsaved order stays a row: it isn't in eCat's order history (restore through Order Recovery); the client's
+  order email normally goes from the iPad either way, so whether they have the order can't be seen: ask them to check.
+- L6's headline drops the related item; L2 and L6 headlines say "an order".
+- Every page header names both reads of Nov 13; L1, L4, L5, L6 drop "product names, none run".
+- The evidence record gets a "Rebuild" section naming the one command that rebuilds the private page.
+- Golden set: one case each for A, B and C (edit class 49, logged before and after).
