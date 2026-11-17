@@ -188,3 +188,27 @@ Calls made, for the verifier:
 Gates: rule output exit 0 (the import account test 237 sentences, 0 failures; golden subset 177/177; claim check 0
 dropped; charter lint 0); golden set 457/457 plain and `--strict`; path gate pass; name scan `--all` clean (run before
 the push). Built and checked on saved reads; not re-verified, not graded.
+
+## Second verifier pass: the 8 fixes, v0.3 (2026-11-17)
+
+`evals/VERIFY_2026-11-17.md` (L6 checked; L3 right except two call lines; 8 wrong claims on L1, L2, L4, L5). Fixed under the
+orchestrator's rulings, all in `rules/import_account.py` v0.3, the context records and the private context file:
+- **L5:** 2 older orders not sent (one Business Central answer, one eCat export step); 7 resubmissions (2 never tried) on the
+  support line, no Resend step (`is_resubmission`: eCat's rule counts the parts of the order number, kept as `order_parts` in
+  the scrubbed inputs). Products files lack three named columns (`BaseItemCode` now parsed). L5's customers "Known" line
+  removed: nothing but the import log explains it.
+- **L2:** the Warehouse row says no Admin Console screen sets the field and the fix is support's. L2's nightly hour is
+  Verified (04:04 UTC), so its 18 off-hour updates are counted once as extras (they were not before).
+- **L1, L4:** ranges ("118 to 126", "896 to 936"), not "about". L4's Known line: "one inventory file comes in a night";
+  its footer counts are from the census pull as counted (20 tickets, 13 subjects, 2 mailboxes).
+- **L6 and every nightly file:** a missed night with exactly one update at another hour that day says "<day>'s files came in
+  the <part of day> instead of overnight", is not also an extra, and a night with nothing says "Nothing came <day>".
+  L6 reads: "Nothing came October 18; October 19's files came in the afternoon instead of overnight." L1's Nov 4 inventory
+  and portal files read the same way (one update, 11:08 Eastern), so their extras fell from 10 to 9 and from 1 to 0.
+- **Calls:** every Fathom call a page or Known line cites is saved privately in `raw/live_2026-11-11/import_account/calls/`
+  (7 files, one per recording id). The L3 Known line now says agreed on the Oct 29 call and confirmed on Oct 30 (the Oct 30
+  summary says Brent would deploy the fix that day, not that it is built; "being built" rests on Kylor's Nov 13 grade). The
+  L4 call supports only that a client colleague maintains the product and inventory files, so the footer says that.
+- Gates after the rebuild: see the commit's report (rule output exit 0; golden set plain and `--strict`; path gate; name scan
+  `--all`; name grep of the diff).
+

@@ -342,24 +342,6 @@
    "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
   },
   {
-   "id": "L5-N2",
-   "section": "known",
-   "field": "Customers",
-   "value": {
-    "file": "Customers",
-    "says": "the client's Business Central partner sometimes sends a customers file that lacks the customer columns; it isn't used, and the customers stay as they were.",
-    "explains": {
-     "message": "columns_missing"
-    }
-   },
-   "label": "Verified",
-   "source": [
-    "HS-15294",
-    "R-1104-ledger"
-   ],
-   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
-  },
-  {
    "id": "L5-N3",
    "section": "known",
    "field": "orders_never_reached",

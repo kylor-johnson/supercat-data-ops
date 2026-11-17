@@ -376,6 +376,18 @@
   "BOARD-1106": {
    "kind": "board",
    "what": "research board edition of 2026-11-06: names the Nov 2 stuck QuickBooks job"
+  },
+  "CALL-197903393": {
+   "kind": "transcript",
+   "what": "Fathom 197903393 \"Integration Sync\", 2026-10-29: Kylor confirmed Hold for Confirmation maps to a NetSuite Quote (summary saved privately in raw/live_2026-11-11/import_account/calls/)"
+  },
+  "CALL-198193670": {
+   "kind": "transcript",
+   "what": "Fathom 198193670 \"Integration Convo\", 2026-10-30: Brent to deploy the fix mapping Hold for Confirmation to Quotes (summary saved privately)"
+  },
+  "CALL-191381756": {
+   "kind": "transcript",
+   "what": "Fathom 191381756 \"SuperCat Admin Training\", 2026-10-09: a client contact says a named colleague maintains the product and inventory files (summary and quoted lines saved privately)"
   }
  }
 }

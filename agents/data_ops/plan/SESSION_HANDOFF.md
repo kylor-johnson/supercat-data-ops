@@ -3,6 +3,14 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
+## Current state (2026-11-17, later: the second verifier pass fixed, pushed)
+
+`do/import-account` fast-forwarded to `evals/VERIFY_2026-11-17.md` (L4's footer name masked; `do/import-account-verify-2`
+deleted), main merged, the 8 fixes and L6's October sentence made to the rulings (`rules/import_account.py` v0.3). Seven
+Fathom calls saved in `raw/live_2026-11-11/import_account/calls/`. The private page at its own path is rebuilt (v0.3; it
+was still v0.1). One new golden case (class 49). Pushed, not merged. Next: a fresh verifier on that file, then Kylor's
+grades. Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`, "Second verifier pass".
+
 ## Current state (2026-11-17: the first verifier pass fixed, pushed)
 
 `do/import-account` fast-forwarded to the verifier's record (`evals/VERIFY_2026-11-13.md`, fix 10's customer masked;

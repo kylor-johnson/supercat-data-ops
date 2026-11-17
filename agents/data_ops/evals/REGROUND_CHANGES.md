@@ -1995,3 +1995,17 @@ rulings. Before and after:
 | IA-L2-cant-see | ruling C | turn_must_contain answer | ["Products [Can't see]", "346 lines didn't come in. Why can't be seen: ..."] | ["Products [Can't see]", "346 lines didn't come in and eCat gave 346,145 warnings. Why can't be seen: ...", "Inventory [Can't see]"] |
 | IA-L2-cant-see | ruling C | turn_must_not_contain answer | ["Products [Flowing]"] | ["Inventory [Flowing]", "Product stories [Flowing]"] |
 | the nine IA cases | rulings A, B, C, regenerated | answer, run_record_line | the v0.1 page text | the v0.2 page text |
+
+Class 49, edit at the orchestrator's rulings on the second verifier pass (2026-11-17; `plan/tasks/IMPORT_ACCOUNT.md`, last
+section; `evals/VERIFY_2026-11-17.md`'s 8 fixes). `rules/import_account.py` v0.3. One new case; the IA answers regenerated
+from the rule (hand answer = rule output); five assertions changed to the rulings. Before and after:
+
+| Case | Change | Field | Before | After |
+|---|---|---|---|---|
+| IA-D-l2-warehouse-and-extras | new case | expect | "(none)" | "pass: an order eCat's Warehouse rule stops is a support line (no Admin Console screen sets the field); updates at other hours are counted once, as extras" |
+| IA-A-who-refused | fix 1, 2, 6 | turn_must_contain / must_not_contain answer | "Resubmitted orders (for support) [Needs a look]", ... | adds "7 orders ... 2 weren't tried yet", "2 older orders, written June 5 to October 6", "(3 of them: baseitemcode, collectioncodes, tradenamecode)"; must not say "one not tried yet can be sent with Resend" or a Known customers line |
+| IA-L1-known-missed | ruling B wording | turn_must_contain answer | "It missed November 2, 3, 4 and 5." | "Nothing came November 2, 3 and 5;" |
+| IA-B-nightly-hour | fix 4 and ruling B | turn_must_contain answer | "It missed November 2, 3, 4 and 5." ... "On October 29, November 4 and 11 an update came later that day" | "Nothing came ..."; "November 4's file came in the morning instead of overnight"; "listed 118 to 126" |
+| IA-L4-quiet-outside | fix 4 | turn_must_contain answer | "has listed about 896 of them" | "has listed 896 to 936 of them" |
+| IA-L6-open-and-gone | ruling on October | turn_must_contain answer | (none) | "Nothing came October 18; October 19's files came in the afternoon instead of overnight." |
+

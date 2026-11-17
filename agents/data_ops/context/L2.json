@@ -73,12 +73,13 @@
     "rhythm": "daily",
     "usual_time_utc": "04:04"
    },
-   "label": "Inferred",
+   "label": "Verified",
    "source": [
-    "DOC-X1",
+    "DEPLOY-ANSIBLE",
+    "CODE-X1-JOB",
     "R-1106-ledger_counts"
    ],
-   "note": "seen daily Oct 31 to Nov 6 only: the read hit its 500-event limit; the same job writes Product Stories, Taxonomies and Inventory"
+   "note": "the job runs daily at 04:00 on the host's clock (L2-M1); the saved read shows its files at 04:03 to 04:05 UTC every day, so 04:04 UTC is the nightly hour (verifier pass 2, Nov 17)"
   },
   {
    "id": "L2-D2",
@@ -89,11 +90,13 @@
     "rhythm": "daily",
     "usual_time_utc": "04:04"
    },
-   "label": "Inferred",
+   "label": "Verified",
    "source": [
-    "DOC-X1",
+    "DEPLOY-ANSIBLE",
+    "CODE-X1-JOB",
     "R-1106-ledger_counts"
-   ]
+   ],
+   "note": "the job runs daily at 04:00 on the host's clock (L2-M1); the saved read shows its files at 04:03 to 04:05 UTC every day, so 04:04 UTC is the nightly hour (verifier pass 2, Nov 17)"
   },
   {
    "id": "L2-D3",
@@ -104,11 +107,13 @@
     "rhythm": "daily",
     "usual_time_utc": "04:04"
    },
-   "label": "Inferred",
+   "label": "Verified",
    "source": [
-    "DOC-X1",
+    "DEPLOY-ANSIBLE",
+    "CODE-X1-JOB",
     "R-1106-ledger_counts"
-   ]
+   ],
+   "note": "the job runs daily at 04:00 on the host's clock (L2-M1); the saved read shows its files at 04:03 to 04:05 UTC every day, so 04:04 UTC is the nightly hour (verifier pass 2, Nov 17)"
   },
   {
    "id": "L2-D4",
@@ -119,11 +124,13 @@
     "rhythm": "daily",
     "usual_time_utc": "04:04"
    },
-   "label": "Inferred",
+   "label": "Verified",
    "source": [
-    "DOC-X1",
+    "DEPLOY-ANSIBLE",
+    "CODE-X1-JOB",
     "R-1106-ledger_counts"
-   ]
+   ],
+   "note": "the job runs daily at 04:00 on the host's clock (L2-M1); the saved read shows its files at 04:03 to 04:05 UTC every day, so 04:04 UTC is the nightly hour (verifier pass 2, Nov 17)"
   },
   {
    "id": "L2-D5",

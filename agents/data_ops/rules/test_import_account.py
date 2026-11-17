@@ -72,18 +72,25 @@ def main() -> int:
     text = {c: ia.page_text(a) for c, a in accs.items()}
     want = [  # (client, must appear) from the task note's tests and the Stop 1 rulings
         # B: a nightly file counted at its nightly hour, every missed night dated, in the client's time (Nov 17)
-        ("L1", "Came in 19 of the 23 nights since October 20. It missed November 2, 3, 4 and 5."),
-        ("L1", "Came in 18 of the 23 nights since October 20. It missed October 21, 29, November 3, 4 and 11."),
+        ("L1", "Came in 19 of the 23 nights since October 20. Nothing came November 2, 3 and 5;"),
+        ("L1", "Came in 18 of the 23 nights since October 20. Nothing came October 21 and November 3;"),
         ("L1", "Known: the nightly QuickBooks jobs stopped on November 2 until the change of November 4 went in"),
-        ("L6", "It missed October 18 and 19. On October 19 an update came later that day"),
+        ("L6", "Nothing came October 18; October 19's files came in the afternoon instead of overnight."),
+        ("L2", "it also came in 18 times outside the nightly run, on October 13, 15, 16, 17, 18, 19, 21, 22, 23, November 2 and 9"),
+        ("L1", "Each full update since November 5 has listed 118 to 126 of them"),
+        ("L4", "Each full update since October 15 has listed 896 to 936 of them"),
+        ("L5", "(3 of them: baseitemcode, collectioncodes, tradenamecode)"),
+        ("L5", "7 orders, written May 20 to August 7, are resubmissions (a copy of an earlier order); 2 weren't tried yet."),
+        ("L5", "2 older orders, written June 5 to October 6, have not been sent to Business Central"),
+        ("L4", "one inventory file comes in a night"),
         ("L2", "Came in 31 of the 31 nights since October 12."),
         # A: who refused the order, from server code (Nov 17)
         ("L1", "eCat didn't send it: its own rule stopped it with \"Customer number is required\""),
         ("L2", "eCat didn't send it: its own rule stopped it with \"Warehouse custom field is required\""),
-        ("L2", "How to fix it: fill in the order's Warehouse field in eCat"),
+        ("L2", "no Admin Console screen can set an order's Warehouse field"),
         ("L3", "failed once: eCat sent it to NetSuite, and no answer came back in time"),
         ("L3", "How to fix it: check NetSuite for the order first"),
-        ("L5", "Resubmitted orders (for support) [Needs a look]: 5 orders"),
+        ("L5", "Resubmitted orders (for support) [Needs a look]: 7 orders"),
         ("L5", "Resend can't clear them"),
         # C: unread is "Can't see", stale is a detail, "thought" not "found" (Nov 17)
         ("L2", "Inventory [Can't see]"),
@@ -108,7 +115,10 @@ def main() -> int:
               ("L1", "rows: Not in our notes"), ("L3", "If a nightly file fails"),
               ("L1", "QuickBooks answered \"Customer number is required"), ("L3", "No order sent since"),
               ("L5", "answered \"Order is a resubmission"), ("L6", "rows: What's wrong: \"Product"),
-              ("L1", "product names: products"), ("L4", "product names: products"), ("L6", "related item that isn't")]
+              ("L1", "product names: products"), ("L4", "product names: products"), ("L6", "related item that isn't"),
+              ("L5", "one not tried yet can be sent with Resend"), ("L5", "Known: the client's Business Central partner sometimes sends a customers"),
+              ("L2", "fill in the order's Warehouse field"), ("L1", "has listed about"), ("L4", "has listed about"),
+              ("L6", "It missed October")]
     for code in ia.ORGS:  # C: what support thought is never written as found
         for k in ia._known(ia.load_record(code)):
             if re.search(r"\bsupport found\b", k["says"]):

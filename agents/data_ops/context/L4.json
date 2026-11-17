@@ -118,13 +118,14 @@
     "mover": "the client's data owner (how the file reaches us: NOT CHECKED; the inbound-email read was refused)",
     "schedule": "daily (119 loads on 99 days since 2026-07-14)",
     "effect": "replace",
-    "plain": "nightly, from the client's data owner"
+    "plain": "nightly, from the client"
    },
    "label": "Verified",
    "source": [
-    "T-L4-1009",
+    "CALL-191381756",
     "HS-15492",
-    "R-1110-census"
+    "R-1110-census",
+    "T-L4-1009"
    ]
   },
   {
@@ -237,7 +238,7 @@
    "field": "Inventory",
    "value": {
     "file": "Inventory",
-    "says": "two inventory files took turns until October 12; since October 15 one combined file carries both lists, the new file the client asked about on October 15.",
+    "says": "two inventory files took turns until October 12; since October 15 one inventory file comes in a night, and the client asked about a new inventory file on October 15.",
     "explains": {
      "note": true
     }

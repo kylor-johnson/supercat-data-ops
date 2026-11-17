@@ -45,7 +45,7 @@ import plain_words  # noqa: E402
 from claim_check import Card, Claim, Part  # noqa: E402
 from facts import Registry  # noqa: E402
 
-VERSION = "0.2"
+VERSION = "0.3"
 CHECK_ID = "IMPORT-ACCOUNT"
 DATA_OPS = HERE.parent
 FIXTURES = DATA_OPS / "evals" / "fixtures" / "import_account"
@@ -126,7 +126,7 @@ def item_in(key: str, text: str) -> str | None:
             "code_taken": r"Customer # = (\S+)", "name_too_long": r"Customer # = (\S+)",
             "email_invalid": r"Customer # = (\S+)", "state_blank": r"Customer # = (\S+)",
             "related_missing": r"Related item: '+([^']+)'+ not found, BaseItemCode=(\S+)",
-            "second_file_item": r"Item not found: (\S+)", "columns_missing": r"Column (\w+) is missing",
+            "second_file_item": r"Item not found: (\S+)", "columns_missing": r"Column (\w+) is missing|(\w+) field is missing",
             "unknown_column": r"Field name (\S+) is unknown", "no_category": r"BaseItemCode: (\S+):",
             "sale_not_a_product": r"Base item code (.+?) does not match", "sale_customer_unknown": r"BillToCode \((.+?)\)",
             "custom_field_missing": r"Custom field '(.+)' is missing"}
@@ -136,6 +136,8 @@ def item_in(key: str, text: str) -> str | None:
     def clean(x: str) -> str:  # the log's YAML can leave a quote, or a wrapped " ( 21304 )", on a code: the same item
         return re.sub(r"\s*\(\s*\d+\s*\)$", "", x.strip("'\""))
 
+    if key == "columns_missing":  # "Column x is missing" or "BaseItemCode field is missing": both name a column
+        return clean(m.group(1) or m.group(2))
     return clean(m.group(1)) if key != "related_missing" else f"{clean(m.group(2))}>{clean(m.group(1))}"
 
 
@@ -187,6 +189,8 @@ def collect(raw: Path, code: str, as_of: str) -> dict:
                 refs.append(index[k])
         loads.append({"at": r["loaded_at"][:19], "feed": r["feed"], "fatal": r["fatal"], "lines": r["refused_lines"],
                       "warnings": r["warnings"], "msgs": refs})
+    for r in reads["a1_waiting"] or []:  # the number of parts in the order number: eCat's resubmission rule counts them
+        r["order_parts"] = len((r.get("order_number") or "").replace("-S", "").split("-"))
     ctx = reads["px1_context"] or []
     products = [r for r in ctx if r["kind"] == "prod"]
     ordered = set()
@@ -584,16 +588,32 @@ def _in_line(pg, inputs, rec, ln, loads, start, end, known, used) -> dict:
         since = pg.day(watch)
         text = f"Came in {got} of the {len(expect)} nights since {day_words(watch)}."
         cites = [f_got, f_all, since]
-        if missed:
-            text += f" It missed {dates_words(missed)}."
-            cites += pg.days_fact(missed)
-        line["said"].append(pg.say(text, cites))
-        later = [d for d in missed if d in set(days)]  # no nightly update, but one came at another hour that day
+        # a missed night with exactly one update at another hour that day: that update replaced it (ruling on L6, Nov 17)
+        off = {}
+        for ld in mine:
+            if usual and _off_schedule(ld["at"], usual):
+                off.setdefault(_d(ld["at"]), []).append(ld)
+        later = [d for d in missed if len(off.get(d, [])) == 1]
         whole_set = val.get("effect") in ("replace", "replace_unless_delta")
-        if later:
-            line["said"].append(pg.say(f"On {dates_words(later)} an update came later that day"
-                                       f"{'; each file replaces the whole set' if whole_set else ''}.",
-                                       pg.days_fact(later)))
+        never = [d for d in missed if d not in later]
+        bundle = "bundle" in str(val.get("plain") or "")
+        if missed:
+            bits = []
+            blank = [d for d in never if d not in off]
+            other = [d for d in never if d in off]  # two or more updates at other hours: listed below as extras
+            if blank:
+                bits.append(f"Nothing came {dates_words(blank)}")
+                cites += pg.days_fact(blank)
+            if other:
+                bits.append(f"on {dates_words(other)} the nightly file didn't come, but updates came at other hours")
+                cites += pg.days_fact(other)
+            for d in later:
+                hr = _local(off[d][0]["at"]).hour
+                part = "morning" if hr < 12 else "afternoon" if hr < 18 else "evening"
+                bits.append(f"{day_words(d)}'s {'files' if bundle else 'file'} came in the {part} instead of overnight")
+                cites += pg.days_fact([d])
+            text += " " + "; ".join(bits) + "."
+        line["said"].append(pg.say(text, cites))
         after = [d for d in missed if d not in later and d + timedelta(days=1) in on_time]
         if after and whole_set:
             line["said"].append(pg.say(f"The next night's file came in after {dates_words(after)}, and each file "
@@ -610,7 +630,8 @@ def _in_line(pg, inputs, rec, ln, loads, start, end, known, used) -> dict:
             line["known"].append(pg.say(f"Why {dates_words(unexplained)} {'was' if len(unexplained) == 1 else 'were'} "
                                         "missed can't be seen in what we read.", pg.days_fact(unexplained)))
         if usual:
-            extra = [ld for ld in mine if _d(ld["at"]) >= watch and _off_schedule(ld["at"], usual)]
+            extra = [ld for ld in mine if _d(ld["at"]) >= watch and _off_schedule(ld["at"], usual)
+                     and _d(ld["at"]) not in later]
             if extra:
                 xd = sorted({_d(ld["at"]) for ld in extra})
                 n = pg.num(len(extra), "load")
@@ -769,7 +790,8 @@ def _level_change(mine, key, field):
     earlier = [n for at, n in counts if at < since]
     if not earlier or since[:10] == counts[0][0][:10]:
         return None
-    return c, since, max(earlier)
+    now = [n for at, n in counts if at >= since and n >= 0.8 * c]  # the full updates since: a range, not "about"
+    return c, since, max(earlier), min(now), max(now)
 
 
 def _recovery(mine, g) -> tuple[int, int]:
@@ -803,11 +825,12 @@ def _say_group(pg, inputs, field, key, g, latest, mine, products, line, known, u
             line["details"].append(pg.say(text, [fi, fl, ff]))
             step = _level_change(mine, key, field)
             if step:
-                c, since, before = step
+                c, since, before, lo, hi = step
+                span = f"{lo:,}" if lo == hi else f"{lo:,} to {hi:,}"
                 line["details"].append(pg.say(
-                    f"Each full update since {day_words(since)} has listed about {c:,} of them; before that it was "
-                    f"{before:,} or fewer.", [pg.num(c, "item", scope="level_now"), pg.day(since),
-                                             pg.num(before, "item", scope="level_before")]))
+                    f"Each full update since {day_words(since)} has listed {span} of them; before that it was "
+                    f"{before:,} or fewer.", [pg.num(lo, "item", scope="level_low"), pg.num(hi, "item", scope="level_high"),
+                                             pg.day(since), pg.num(before, "item", scope="level_before")]))
             if on:
                 fo = pg.num(len(on), "item", scope="now_products")
                 line["details"].append(pg.say(
@@ -1083,7 +1106,7 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
                                    "time."))
     waiting = [w for w in (o.get("waiting") or []) if live_d is None or _d(w["created_at"]) >= live_d]
     before = [w for w in (o.get("waiting") or []) if live_d and _d(w["created_at"]) < live_d]
-    always = [w for w in waiting if refusal(_erp_message(w))[1]]  # eCat refuses these every time: support's line
+    always = [w for w in waiting if refusal(_erp_message(w))[1] or is_resubmission(w, erp)]  # eCat refuses these every time
     waiting = [w for w in waiting if w not in always]
     stuck = [w for w in waiting if w.get("num_failures")]  # a failed try, whatever its day: nothing retries it
     fresh = [w for w in stuck if _d(w["created_at"]) >= start]
@@ -1189,7 +1212,7 @@ def _older_row(pg, older, erp) -> dict:
         fix.append(f"where {erp} answered, correct what its answer names and click Resend (Admin Console → Orders)")
     if "ecat" in whos:
         fix.append("where eCat's own rule stopped it, correct the order in eCat and click Resend")
-    if "never" in whos:
+    if "never" in whos:  # a never-tried order that isn't a resubmission: Resend sends it
         fix.append("one not tried yet can be sent with Resend")
     if "ecat_code" in whos:
         fix.append("where eCat's own export step failed, support raises it with engineering before any Resend")
@@ -1222,11 +1245,16 @@ def _always_line(pg, orders, erp) -> dict:
     line = _line("out", "Resubmitted orders (for support)", "", "Needs a look")
     first, last = min(w["created_at"] for w in orders), max(w["created_at"] for w in orders)
     n = len(orders)
+    refused = sum(1 for w in orders if w.get("num_failures"))
+    never = n - refused
+    split = (f" ({never} {'wasn' if never == 1 else 'weren'}'t tried yet)" if never and refused else "")
     line["said"].append(pg.say(
         f"{_n(n, 'order')}, written {day_words(first)} to {day_words(last)}, {'is a resubmission' if n == 1 else 'are resubmissions'}"
-        f" (a copy of an earlier order). eCat's own rule doesn't send a resubmission to {erp}, so Resend can't clear "
-        f"{'it' if n == 1 else 'them'}. Whether each earlier order reached {erp} can't be seen.",
-        [pg.num(n, "order", source="live_table", scope="resubmissions"), pg.day(first), pg.day(last)]))
+        f" (a copy of an earlier order){split.replace(' (', '; ', 1).rstrip(')') if split else ''}. eCat's own rule doesn't send a resubmission to {erp}, so Resend can't "
+        f"clear {'it' if n == 1 else 'them'}. Whether each earlier order reached {erp} can't be seen.",
+        [pg.num(n, "order", source="live_table", scope="resubmissions"), pg.day(first), pg.day(last)] +
+        ([pg.num(refused, "order", source="live_table", scope="resub_refused"),
+          pg.num(never, "order", source="live_table", scope="resub_never")] if split else [])))
     line["whys"] = [f"{'a resubmitted order' if n == 1 else 'resubmitted orders'} for support to check"]
     line["reads_to_ask"].append({"read": "the earlier order of each resubmission", "what": f"for each of the {n} "
                                  f"resubmitted orders, the earlier order it copies and whether that one was sent to "
@@ -1343,6 +1371,18 @@ REFUSALS = [
 ]
 
 
+def is_resubmission(w: dict, erp: str) -> bool:
+    """eCat's own rule for Business Central: an order number with more than three parts (after a trailing -S) is a
+    resubmission and is never sent (exporter X5's order exporting file, lines 112-117). Applies to an order that was
+    never tried too: the second verifier found two such orders on L5 (Nov 17)."""
+    if erp != "Business Central":
+        return False
+    parts = w.get("order_parts")  # counted in collect(), so the scrubbed fixtures keep it
+    if parts is None and w.get("order_number"):
+        parts = len(w["order_number"].replace("-S", "").split("-"))
+    return bool(parts and parts > 3)
+
+
 def refusal(msg: str) -> tuple[str, bool]:
     """(who wrote it, whether it refuses every time) for an order's last message."""
     for rx, who, always, _src in REFUSALS:
@@ -1427,14 +1467,17 @@ def _stuck_row(pg, w, erp) -> dict:
     wrong = pg.say(f"{head}, is stuck: {_said(who, erp, msg)}.", cites, part="row")
     if who == "ecat":
         why = f"{_cap(erp)} didn't get it, so it won't ship or be invoiced from there until it's sent again."
+        if "Warehouse custom field is required" in raw:
+            why = (f"The order needs a Warehouse value that no Admin Console screen can set, so {erp} doesn't get it "
+                   "and it won't ship or be invoiced from there.")
     else:
         why = f"It isn't in {erp}, so it won't ship or be invoiced from there until it's sent again."
     if "Customer number is required" in raw:
         fix = (f"find or set up the customer in {erp}, put its number in the order's Bill to code (Admin Console → "
                "Orders → Edit), then click Resend.")
     elif "Warehouse custom field is required" in raw:
-        fix = ("fill in the order's Warehouse field in eCat, then click Resend (Admin Console → Orders). Whether the "
-               "order's edit screen shows that field wasn't checked.")
+        fix = ("support looks at it: no Admin Console screen can set an order's Warehouse field, and whether the rep can "
+               "enter it again on the iPad hasn't been checked.")
     elif who == "ecat":
         fix = "correct on the order in eCat what eCat's rule names, then click Resend (Admin Console → Orders)."
     else:
@@ -1629,7 +1672,7 @@ def main(argv=None) -> int:
         page = page_html(accounts, names, "Import accounts",
                          f"Private. Built by rules/import_account.py v{VERSION} from the saved reads of {a.as_of} and "
                          f"the two reads of {BATCH_DAY} (product names; unsaved orders, by order); no reads since. Every number, date and code on it is a typed fact, and every sentence passed the claim "
-                         "check and the plain-words gate. Rebuilt after the first verifier pass (19 fixes); not yet re-verified.")
+                         "check and the plain-words gate. Rebuilt after the second verifier pass (8 fixes and the Fathom calls saved); not yet re-verified.")
         (out / f"import_account_{a.as_of}.html").write_text(page, encoding="utf-8")
     return 0
 
