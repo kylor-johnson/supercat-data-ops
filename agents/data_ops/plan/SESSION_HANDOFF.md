@@ -3,58 +3,39 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-17, latest: the fourth verifier pass fixed, pushed)
+## Current state (2026-11-17, end of day: a fresh orchestrator takes over)
 
-`do/import-account` fast-forwarded to `evals/VERIFY_2026-11-17c.md` (no names in it; `do/import-account-verify-4`
-deleted, no worktree left), main merged, and the orchestrator's two fixes and three calls on the fourth pass made: L5's
-order with no ship-to code is the client's fix (Ship to code, Business Central first, Resend only if it isn't there; the
-Known line never says recovered); L5's five August copies "stopped 3; 2 not tried" and still waiting in eCat; L2's
-copy-shaped PO order checks the client's system first; L6's Aug 13 ticket is a lead in the unsaved order's details.
-`rules/import_account.py` v0.5; private page rebuilt at its path. Pushed, not merged. Next: a fresh verifier on v0.5,
-then Kylor's grades. Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`, "Fourth verifier pass".
+**Kylor's decisions today:** a fresh orchestrator takes over from here and runs the builder and verifier rounds
+itself (his answer, 2026-11-17, to "should I start and manage the builder and verifier sessions myself": "spin up a
+fresh orchestrator ... to take over from here"); Kylor sees a step only when it is finished, with a list of every
+ruling made, which he can overrule. Cost stated to him: about 150k to 350k tokens per builder-plus-verifier round.
+Yes to the 7 reads in `IMPORT_ACCOUNT.md` (v0.6 section). Yes to the 93-client fleet line (279 count-only reads, design
+in `evals/FLEET_LINE_DESIGN.md` on the branch) **after** v0.6 passes a verifier and he has re-graded.
 
-## Current state (2026-11-17, later still: the third verifier pass fixed, pushed)
+**Where the work is:** branch `do/import-account` at `723856d66` (v0.5, not merged), worktree
+`~/repos/supercat-data-ops-import-account`. The fifth verifier found all six pages right
+(`do/import-account-verify-5` at `b22a448df`, not merged; private `reports/VERIFY_2026-11-17d_private.md`). Kylor read
+the pages and they are not sendable: **LOCKED 52** (files judged against their own rhythm; status words Up to date,
+Needs attention, Confirm, Set at setup, Not set up; attention first; rows in the client's words with a stop-it-again
+fix) and the task note's "Kylor on the six pages (2026-11-17), and v0.6" section, where the orchestrator settled L1's
+customer, L2's Warehouse setting and L4's related item from saved reads, server code and SuperCat's build notes.
 
-`do/import-account` fast-forwarded to `evals/VERIFY_2026-11-17b.md` (no names in it; `do/import-account-verify-3` and its
-worktree deleted), main merged, and the orchestrator's four fixes and two calls on the third pass made: L3's Known line in
-three dated statements; L2's older orders quote each reason with its count and what changes before a Resend; L5's
-locked-record order is checked in Business Central first; "every day of the period" in L2's context. Every client's tickets
-read back to the start of the census pull: two Known lines on L2, three on L5 (the July 28 app update's resubmissions are
-Known, 2 stay on the support line), nothing new on L3 or L6. `rules/import_account.py` v0.4; private page rebuilt at its
-path. Pushed, not merged. Next: a fresh verifier on v0.4, then Kylor's grades. Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`.
+**Next, in order:**
+1. Start a builder (a subagent with its own worktree, or the existing worktree) on v0.6: the task note section and
+   LOCKED 52; it folds `do/import-account-verify-5` in first, runs the 7 reads through `rules/read_guard.py`, rebuilds
+   the private page, runs every gate. The orchestrator re-runs the gates itself (rule output, golden set plain and
+   `--strict`, path gate, name scan `--all` with pipefail reading its last line, and a hand grep of the diff for client,
+   customer, rep and staff names: the name scan misses customer names and exporter paths).
+2. A fresh verifier (`plan/VERIFIER_PROMPT.md`) on all six pages; builder fixes; repeat until six of six. Rule on
+   what verifiers leave open, in the task note, without asking Kylor anything the repo, saved reads or server code
+   can settle (`git show` only on company repos; client build notes are in the iCloud `SuperCat_Simple_Final`
+   implementation folders).
+3. Kylor re-grades the private page on two questions (would the reader understand and know what to do; send or not).
+4. Reviewer, squash-merge, delete every branch and worktree, update PATH, this file and LOCKED.
+5. The fleet line (item 7), then full pages for the clients it picks, including two FTP-only clients.
 
-## Current state (2026-11-17, later: the second verifier pass fixed, pushed)
-
-`do/import-account` fast-forwarded to `evals/VERIFY_2026-11-17.md` (L4's footer name masked; `do/import-account-verify-2`
-deleted), main merged, the 8 fixes and L6's October sentence made to the rulings (`rules/import_account.py` v0.3). Seven
-Fathom calls saved in `raw/live_2026-11-11/import_account/calls/`. The private page at its own path is rebuilt (v0.3; it
-was still v0.1). One new golden case (class 49). Pushed, not merged. Next: a fresh verifier on that file, then Kylor's
-grades. Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`, "Second verifier pass".
-
-## Current state (2026-11-17: the first verifier pass fixed, pushed)
-
-`do/import-account` fast-forwarded to the verifier's record (`evals/VERIFY_2026-11-13.md`, fix 10's customer masked;
-`do/import-account-verify` deleted), main merged, and all 19 fixes made to the orchestrator's rulings A, B and C on all
-six pages (`rules/import_account.py` v0.2). Three new golden cases (class 49). Pushed, not merged. L2's import-messages
-retry failed again on Nov 17 (first half, "Connection closed"); L2's lines stay "Can't see". Next: a fresh verifier,
-then Kylor's grades. Waiting on Kylor's yes: L5's resubmission read (the earlier order of each), the fleet reads.
-Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`, "Rebuild" and "The first verifier pass, fixed".
-
-## Current state (2026-11-13, late: Stop 2 rulings built, pushed)
-
-`do/import-account` rebuilt to the Stop 2 rulings and pushed, not merged: three parts on every row, the ERP by name,
-the small read batch (7 of 8; L2's import messages failed again and the Postgres server dropped). A fresh verifier is
-next, then Kylor's grades. Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`, "Rebuild".
-
-## Current state (2026-11-13, evening: import account Stop 2 pushed)
-
-**`do/import-account` pushed, not merged** (worktree `~/repos/supercat-data-ops-import-account`). Six import account
-pages from code (`rules/import_account.py` v0.1), private page `runs/import_account_2026-11-11/import_account_2026-11-11.html`;
-the context record's `known` section with 14 lines; nine golden cases (class 49); the fleet line designed with its
-reads (`evals/FLEET_LINE_DESIGN.md`, none run). Suites: rule output exit 0, golden set 454/454 plain and `--strict`,
-claim check 0 dropped, lint 0, path pass, name scan `--all` clean. Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`.
-**Next:** a fresh verifier on the six pages, then Kylor grades. Waiting on Kylor's yes: product names, unsaved orders
-by order, the fleet reads.
+Watch for drift: every round must move a line on the import account (ORCHESTRATOR_PROMPT 4b, question 0). Five
+verifier rounds on wording is the limit of what more rounds on the same six buys; after v0.6, breadth comes next.
 
 ## Current state (2026-11-13, end of day: audit fine per Kylor; the builder is next)
 

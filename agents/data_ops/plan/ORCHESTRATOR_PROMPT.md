@@ -51,6 +51,9 @@ You don't build. You:
   never committed.
 - Every paste says exactly where it goes (which session, fresh or existing, when).
 - Tell him before more than 5 live reads. No subagents or workflows without stating the cost and getting his yes.
+  Standing yes (Kylor, 2026-11-17): the orchestrator starts the builder and verifier for the step in front of it
+  itself (one builder, a fresh verifier each round; about 150k to 350k tokens a round) and brings Kylor only finished
+  steps with the list of its rulings. Anything beyond one builder and one verifier at a time still needs his yes.
 - Never touch the company repos (agent-factory, supercat_server, supercat-4.0): `git show` only, never offer a PR.
 - Never contact a client or tell one about an existing issue. Nothing outward without his yes.
 - Hand yourself off before you drift: once your context has been summarized, update section 5 of this file, write a
@@ -100,6 +103,13 @@ Answer each from the repo, not from a summary. Any "no" is a FIX FIRST, said to 
    skipped a check is not a stamp.
 
 ## 5. Where things stand
+
+- 2026-11-17 (handoff to a fresh orchestrator): five verifier rounds took the six pages from 19 wrong claims to none;
+  Kylor then read them and they still weren't sendable, because every file was judged against one 31-day window as
+  if it came nightly. LOCKED 52 fixes the judging (rhythm per file, attention first, rows in the client's words, a
+  stop-it-again fix). Lesson: a page can be fully verified and still wrong for its reader; before ruling on wording,
+  ask of every line "would the client care, and what would they do?". Settle facts from saved reads, server code and
+  the client build notes before asking Kylor anything. State: `plan/SESSION_HANDOFF.md`.
 
 - 2026-11-13: Kylor's north star now leads `CHARTER.md`; two days of one-off cards were drift from it. LOCKED 49
   (the per-client import account is the lead output; cards are rows; the census picks the next checks) and 50 (rerun

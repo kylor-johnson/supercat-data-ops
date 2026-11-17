@@ -435,3 +435,30 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     schedule), 7 the CEO package; 2.0 and 3.0 are gated, not scheduled. The old step 7 (adopt the mapper) is 3.0.
     (c) `plan/check_path.py` fails unless the NOW task note carries "North star stage: 1.0|2.0a|2.0b|3.0", and the drift
     check's first question is which import-account line the work moves.
+
+## Added 2026-11-17 (Kylor's first read of the six import account pages)
+
+52. **A file is judged against its own rhythm; the page leads with what needs the reader** (Kylor, 2026-11-17, on the
+    v0.5 pages after five verifier passes: "why does it say things like 'this period'"; "not all of our clients have an
+    automated pipeline ... WHY?"; "if they had a successful import on the last one, then who cares?"; "what does 'cant
+    see' even mean?"; "wouldnt the fix be to suggest requiring order fields"; "it still reads like only a supercat admin
+    could understand").
+    (a) **Rhythm.** Every file gets one: automated (daily, twice daily, weekly or monthly, from its load history and the
+    context record), by hand, set at setup, or follows products (stories, pictures, option files, and any file the
+    context record ties to new products). An automated file needs attention only when its latest expected load is
+    missing or failed now, or more than one of its last seven expected loads was missed; a missed night followed by a
+    good whole file is a detail, never the line. A by-hand file shows its last update and is never "missed". A set-at-
+    setup file says so with its month. A follows-products file needs attention only when products added since its last
+    update lack it. "This period", "since at least" and "as far back as we read" leave the page; the read window is
+    said once, in the footer.
+    (b) **Status words**, replacing the set in the Stop 1 ruling: Up to date, Needs attention, Confirm (a yes or no the
+    client can answer, with what happens on yes), Set at setup, Not set up. "Can't see" is never a status: a file that
+    landed is judged by what landed, and what couldn't be read goes in a "What we couldn't check" section for support.
+    (c) **Layout.** The page leads with Needs attention and Confirm rows, each saying whether it is coming in or going
+    out; everything Up to date collapses into one list below. Files keep a fixed order by kind, not by status.
+    (d) **Rows are written for the client.** What's wrong in one plain sentence (customer, amount, date); order numbers,
+    reps and import messages in the details. Where a setting would stop it happening again, the row has two fixes:
+    this one, and the setting. A Known line shows only where it changes what the reader does; internal facts (a retry
+    change still open, what we can't count) go to the support section.
+    (e) The finer layout of coming in and going out is parked (Kylor: "no need to focus on niche little ui/ux things
+    for now").

@@ -248,3 +248,41 @@ Three calls on what the verifier left to me:
    The other four keep the new-PO fix.
 5. **L6's Aug 13 ticket** (a safeguard blocked orders from reps on older app versions; same rep account) goes in the
    unsaved order's details as a lead, worded as not shown by any saved read. It never becomes the row's cause.
+
+## Kylor on the six pages (2026-11-17), and v0.6
+
+The fifth pass (`evals/VERIFY_2026-11-17d.md`, branch `do/import-account-verify-5` at `b22a448df`) found all six
+right. Kylor read them and the pages are not sendable yet: LOCKED 52 sets the rules. Per client:
+- **L1:** the orders line leads with the one stuck order in the client's words: an $8,800.00 order from Oct 27
+  didn't reach QuickBooks because the order has no customer number (settled by the orchestrator from `a1_waiting`
+  227: `customer_num` is empty, which is how an order for a customer a rep added on the iPad looks; such customers need
+  a QuickBooks number before Resend). Fix: set the customer up in QuickBooks, put its number in the order's Bill to
+  code, Resend. There is no setting that prevents it today; the row says new customers added on an iPad always need
+  this step. "122 sent, all saved" is the Up to date summary; the retry change, the pre-go-live orders, the reports
+  folder and "orders that never left an iPad" go to the support section.
+- **L2:** inventory and stories are Up to date (31 of 31 landed); the unread warnings go to "What we couldn't check".
+  The Warehouse row gets the missing second fix (settled in server code, `git show` only): the exporter reads the
+  order custom field keyed `warehouse` (exporter X1), an order custom field has a "Required" box in
+  Admin Console (Order Custom Fields), and the iPad receives that flag, but only for the user groups the field is
+  assigned to (`organizations/build_organization_hash.rb`, `order_custom_fields_attrs`). So the stop-it fix is: make
+  sure Warehouse is required and assigned to every rep user group. Whether it already is needs read (1) below; until
+  then the row says both settings and that they weren't checked.
+- **L4:** settled by the orchestrator from SuperCat's own build notes for this client (private): the retired related
+  item (the White 65W USB Outlet) is not discontinued. It is a new item priced in Canada but not yet in the US, left
+  out of the products file until a US price comes; the nine other colours list it. The row is a Confirm for the client:
+  send its US price (already asked in SuperCat's follow-up) and it goes in, or say it isn't sold in the US and it comes
+  out of the related items. SuperCat builds this file, so the fix is ours either way.
+- **L5:** the option files (options, option groups, matrix options, option pictures) are Set at setup (June, May for
+  option pictures). The whole page is reworked under 52: no "Not sent", no read-window words.
+- **L6:** customers and the daily bundle are Up to date; Oct 18 and 19 move to the details.
+- All six: Up to date replaces Flowing; Needs attention replaces Needs a look; follows-products files judged per 52(a).
+
+Reads for Kylor's yes (one org each, through `rules/read_guard.py`, saved privately): (1) L2's order custom fields
+(key, label, required) and the user groups each is assigned to; (2) for each of the six, the products added since each
+follows-products file's last update that lack a story, a main picture, a stock row or a price. If he says no, the
+follows-products lines say what the saved reads show and the gap goes to "What we couldn't check".
+
+The fifth verifier branch is folded into `do/import-account` and deleted, like the others.
+
+**Kylor, 2026-11-17: yes to all 7 reads above.** Run them through `rules/read_guard.py`, one org per read, with a
+LIMIT and date window, saved privately in `raw/live_2026-11-11/import_account/`.
