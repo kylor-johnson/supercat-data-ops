@@ -225,3 +225,26 @@ Two calls on the context the pages miss (LOCKED 49(c): tickets and calls read be
    sent to the client's ERP. The resubmissions inside that window become one Known line citing the tickets, not a support
    line. Those outside it stay on the support line, and the listed read (the earlier order of each) shrinks to them. If
    none are left outside, the read goes.
+
+## The orchestrator's rulings on the fourth verifier pass (2026-11-17)
+
+The fourth pass (`evals/VERIFY_2026-11-17c.md`, branch `do/import-account-verify-4` at `35374ce8a`; private copy
+`reports/VERIFY_2026-11-17c_private.md`) found L1, L2, L3, L4 and L6 right and two wrong claims on L5. Both fixes
+stand. The branch is folded into `do/import-account` like the others and deleted, with any worktree it left.
+
+1. **L5's order with no ship-to code** (the Sep 18 order): the fix is the client's to make: fill in the order's Ship to
+   code (Admin Console, Orders, Edit), check Business Central for a partial order first (eCat creates the header
+   before the step that failed), then Resend only if it isn't there. The Known line says support found it and what it
+   needs; it never says recovered or done, since the order hasn't reached Business Central.
+2. **L5's five August resubmissions:** "eCat's own rule stopped 3; 2 haven't been tried, and the same rule would stop
+   them."
+
+Three calls on what the verifier left to me:
+3. **L5's Known line on the July 28 copies** says what is true on both sides: support told the client they were copies
+   that won't be sent, and they still sit in eCat as waiting to send. A detail for support (clearing them is a write),
+   never a client row.
+4. **L2's "PO number already exists" order shaped like a resubmitted copy:** for that one order the fix is to check the
+   client's system first, because the earlier order may already be there and a new PO number would send it twice.
+   The other four keep the new-PO fix.
+5. **L6's Aug 13 ticket** (a safeguard blocked orders from reps on older app versions; same rep account) goes in the
+   unsaved order's details as a lead, worded as not shown by any saved read. It never becomes the row's cause.
