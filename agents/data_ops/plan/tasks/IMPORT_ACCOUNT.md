@@ -198,3 +198,30 @@ two flags are settled: L1's 9 stands. All 8 fixes stand, with these calls:
   any quoted transcript lines) privately in `raw/live_2026-11-11/import_account/calls/`, one file per call with its
   recording id. Fathom is read-only and item 3 already directs these reads; no Postgres read is involved. A line whose call
   can't be saved drops the call.
+
+## The orchestrator's rulings on the third verifier pass (2026-11-17)
+
+The third pass (`evals/VERIFY_2026-11-17b.md`, branch `do/import-account-verify-3` at `03febf7b3`; private copy
+`reports/VERIFY_2026-11-17b_private.md`) checked every claim: L1, L4 and L6 right; one wrong claim each on L2, L3 and
+L5, and one context note too strong. The private page is confirmed as the build of `2ce9e5562`. All four fixes stand.
+The branch is folded into `do/import-account` like the first two (no client names found in it) and deleted, with its
+worktree `~/repos/supercat-data-ops-verify3`.
+
+1. **L3's Known line, and the same line in `context/L3.json`:** three statements, dated, nothing more: Oct 29, a Hold for
+   Confirmation order had gone in as a sales order and the Quote mapping was agreed; Oct 30, the fix was to go in that
+   day; Nov 13 (Kylor), not configured yet and being built.
+2. **L2's 9 older orders:** quote each reason the order system gave, with its count (the PO number already exists: 5;
+   an invalid promo code: 1; credit hold: 1; and the rest as given). The fix names what changes before a Resend (a new
+   PO number for the five). Cite the Jul 31 and Aug 3 tickets that cover them.
+3. **L5's locked-record order:** Business Central was busy, so there is nothing to correct. Treat it like L3's timeout:
+   check Business Central first (the order may be partly there), and Resend only if it isn't.
+4. **`context/L2.json`:** "every day of the period", not "every day".
+
+Two calls on the context the pages miss (LOCKED 49(c): tickets and calls read before anything is flagged):
+5. **The ticket read covers the whole census pull for every client.** L2, L3, L5 and L6 read only from mid-September.
+   Read each one's tickets back to the pull's start; anything that explains a line becomes a sourced Known line, and
+   the footer says the window read. Where nothing changes, say so in the evidence record.
+6. **L5's resubmissions:** the August tickets put the duplicates down to the July 28 iPad app bug and say they weren't
+   sent to the client's ERP. The resubmissions inside that window become one Known line citing the tickets, not a support
+   line. Those outside it stay on the support line, and the listed read (the earlier order of each) shrinks to them. If
+   none are left outside, the read goes.
