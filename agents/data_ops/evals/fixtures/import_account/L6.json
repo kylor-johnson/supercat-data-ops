@@ -1,7 +1,7 @@
 {
  "code": "L6",
  "as_of": "2026-11-11",
- "version": "0.4",
+ "version": "0.5",
  "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","product_names":"ok","unsaved_orders":"ok"},
  "text_from": "2026-09-27",
  "messages": [

@@ -347,7 +347,7 @@
    "field": "orders_never_reached",
    "value": {
     "file": "orders_never_reached",
-    "says": "an order a rep sent on September 18 didn't reach eCat; support recovered it in October.",
+    "says": "an order a rep sent on September 18 didn't reach eCat; support tracked it down in October; it is in eCat now but needs a ship-to code before it can go to Business Central (ticket, October 5).",
     "explains": {
      "note": true
     }
@@ -356,7 +356,7 @@
    "source": [
     "HS-15431"
    ],
-   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
+   "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13; fourth-pass ruling 1, 2026-11-17: tracked down, never recovered (the order hasn't reached Business Central)"
   },
   {
    "id": "L5-N4",
@@ -364,7 +364,7 @@
    "field": "orders",
    "value": {
     "file": "orders",
-    "says": "from August 4 to 13 support told the client that an iPad app update of July 28 sent old orders to eCat a second time, that these copies weren't sent to Business Central, and that support removed them.",
+    "says": "from August 4 to 13 support told the client that an iPad app update of July 28 sent old orders to eCat a second time, that these copies won't be sent to Business Central, and that support removed them.",
     "explains": {
      "resubmissions": {
       "from": "2026-07-28",

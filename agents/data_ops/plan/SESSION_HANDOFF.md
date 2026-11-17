@@ -3,7 +3,17 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-17, latest: the third verifier pass fixed, pushed)
+## Current state (2026-11-17, latest: the fourth verifier pass fixed, pushed)
+
+`do/import-account` fast-forwarded to `evals/VERIFY_2026-11-17c.md` (no names in it; `do/import-account-verify-4`
+deleted, no worktree left), main merged, and the orchestrator's two fixes and three calls on the fourth pass made: L5's
+order with no ship-to code is the client's fix (Ship to code, Business Central first, Resend only if it isn't there; the
+Known line never says recovered); L5's five August copies "stopped 3; 2 not tried" and still waiting in eCat; L2's
+copy-shaped PO order checks the client's system first; L6's Aug 13 ticket is a lead in the unsaved order's details.
+`rules/import_account.py` v0.5; private page rebuilt at its path. Pushed, not merged. Next: a fresh verifier on v0.5,
+then Kylor's grades. Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`, "Fourth verifier pass".
+
+## Current state (2026-11-17, later still: the third verifier pass fixed, pushed)
 
 `do/import-account` fast-forwarded to `evals/VERIFY_2026-11-17b.md` (no names in it; `do/import-account-verify-3` and its
 worktree deleted), main merged, and the orchestrator's four fixes and two calls on the third pass made: L3's Known line in

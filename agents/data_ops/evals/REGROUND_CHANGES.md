@@ -2019,3 +2019,14 @@ rule (hand answer = rule output); two assertions changed to the rulings. Before 
 | IA-L3-known-order-type | ruling 1 | turn_must_contain answer | "Known: Hold for Confirmation orders were going into NetSuite as sales orders" | the three dated statements (Oct 29 call, Oct 30 call, Nov 13) |
 | IA-A-who-refused | rulings 3 and 6 | turn_must_contain answer | "7 orders, written May 20 to August 7, are resubmissions ...; 2 weren't tried yet." | "2 orders, written May 20 to June 25, are resubmissions ..."; "5 resubmitted orders, written August 4 to August 7, fall in that time"; "check Business Central for it first (it may be partly there); click Resend only if it isn't there" |
 | IA-L3-known-order-type, IA-L3-errors-not-raised, IA-L2-cant-see, IA-A-who-refused, IA-D-l2-warehouse-and-extras | rulings 1 to 6, regenerated | answer | the v0.3 page text | the v0.4 page text |
+
+Class 49, edit at the orchestrator's rulings on the fourth verifier pass (2026-11-17; `plan/tasks/IMPORT_ACCOUNT.md`, last
+section; `evals/VERIFY_2026-11-17c.md`). `rules/import_account.py` v0.5. No new case; five IA answers regenerated from the
+rule (hand answer = rule output); three assertions extended to the rulings, none removed. Before and after:
+
+| Case | Change | Field | Before | After |
+|---|---|---|---|---|
+| IA-A-who-refused | rulings 1 to 3 | turn_must_contain answer | (none for these) | "still sit in eCat as waiting to send: eCat's own rule stopped 3; 2 haven't been tried, and the same rule would stop them"; "the client fills in the Ship to code (Admin Console → Orders → Edit)"; "support tracked it down in October; it is in eCat now but needs a ship-to code" |
+| IA-D-l2-warehouse-and-extras | ruling 4 | turn_must_contain answer | (none for these) | "for the 4 orders whose PO number already exists, put a new PO number"; "for the order shaped like a copy of an earlier order, check the client's order system for the earlier order first" |
+| IA-L6-open-and-gone | ruling 5 | turn_must_contain answer | (none for this) | "A lead, not shown by any saved read: on August 13 support told the client" |
+| IA-L2-cant-see, IA-D-l2-warehouse-and-extras, IA-A-who-refused, IA-L6-open-and-gone, IA-C-stale-and-thought | rulings 1 to 5, regenerated | answer | the v0.4 page text | the v0.5 page text |

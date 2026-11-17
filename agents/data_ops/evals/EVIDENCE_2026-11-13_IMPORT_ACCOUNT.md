@@ -248,3 +248,26 @@ customer message and of the longest staff reply per thread, so a reply longer th
   thread are about orders in August; no line on the page is about them. The footer lists them.
 
 Gates after the rebuild: see the commit's report.
+
+
+## Fourth verifier pass: the 2 fixes and three calls, v0.5 (2026-11-17)
+
+`evals/VERIFY_2026-11-17c.md` (L1, L2, L3, L4, L6 right; two wrong claims on L5), fixed under the orchestrator's rulings on
+the fourth pass. `rules/import_account.py` v0.5, `rules/context_record.py`, the L5 and L6 records, `context/SOURCES.json`.
+- **L5, the order with no ship-to code (ruling 1):** the fix is the client's: fill in the Ship to code (Admin Console →
+  Orders → Edit), look in Business Central for a partial order first (eCat creates the order there before the step that
+  failed), Resend only if it isn't there. L5-N3 says support tracked it down in October and it needs a ship-to code before
+  it can go; never recovered or done. The ruling's word is "found"; the import account test refuses "support found" in a
+  Known line (ruling C, first pass), so the line says "tracked it down" and the test is unchanged.
+- **L5, the five August copies (rulings 2 and 3):** "eCat's own rule stopped 3; 2 haven't been tried, and the same rule
+  would stop them"; the detail says they still sit in eCat as waiting to send and clearing them is for support, under the
+  Known line that says what support told the client (they won't be sent; support removed them). A detail, never a row.
+- **L2, the "PO number already exists" order shaped like a copy (ruling 4):** check the client's order system for the
+  earlier order first; the other 4 keep the new-PO fix.
+- **L6, the Aug 13 ticket (ruling 5):** a new known kind `lead` (`context_record.py`: a lead explains nothing else; it goes
+  in the details, never as Known, never removes a row). L6-L1 sits under the unsaved order: "A lead, not shown by any saved
+  read: ...". Worded around two banned phrases ("safeguard" holds "safe"; "duplicate order"): "a server block meant for
+  repeated orders was stopping new orders from reps on older app versions".
+- Page text against v0.4: only those lines and the page footer changed.
+
+Gates after the rebuild: see the commit's report.

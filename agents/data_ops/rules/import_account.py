@@ -45,7 +45,7 @@ import plain_words  # noqa: E402
 from claim_check import Card, Claim, Part  # noqa: E402
 from facts import Registry  # noqa: E402
 
-VERSION = "0.4"
+VERSION = "0.5"
 CHECK_ID = "IMPORT-ACCOUNT"
 DATA_OPS = HERE.parent
 FIXTURES = DATA_OPS / "evals" / "fixtures" / "import_account"
@@ -1142,10 +1142,20 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
         line["known"].append(_say_known(pg, k))
         first, last = min(w["created_at"] for w in inside), max(w["created_at"] for w in inside)
         n = len(inside)
-        line["details"].append(pg.say(
+        stopped = sum(1 for w in inside if w.get("num_failures"))
+        untried = n - stopped
+        rule = (f"eCat's own rule stopped {stopped}; {untried} {'hasn' if untried == 1 else 'haven'}'t been tried, and "
+                f"the same rule would stop {_them(untried)}" if stopped and untried else
+                f"eCat's own rule stopped {_them(n)}" if stopped else
+                f"{'it hasn' if n == 1 else 'they haven'}'t been tried, and eCat's own rule would stop {_them(n)}")
+        cites = [pg.num(n, "order", source="live_table", scope="resub_known"), pg.day(first), pg.day(last)]
+        if stopped and untried:
+            cites += [pg.num(stopped, "order", source="live_table", scope="resub_known_stopped"),
+                      pg.num(untried, "order", source="live_table", scope="resub_known_untried")]
+        line["details"].append(pg.say(  # both sides (fourth-pass rulings 2 and 3): told they won't be sent; still here
             f"{_n(n, 'resubmitted order')}, written {day_words(first)} to {day_words(last)}, "
-            f"{'falls' if n == 1 else 'fall'} in that time; eCat's own rule didn't send {_them(n)} to {erp}.",
-            [pg.num(n, "order", source="live_table", scope="resub_known"), pg.day(first), pg.day(last)]))
+            f"{'falls' if n == 1 else 'fall'} in that time and still {'sits' if n == 1 else 'sit'} in eCat as waiting to "
+            f"send: {rule}. Clearing {_them(n)} is for support.", cites))
     types = push.get("types") or {}
     for bt in o.get("by_type") or []:
         if bt["order_type"] in (types.get("never_as_sales_order") or []) and bt.get("exported"):
@@ -1227,6 +1237,19 @@ def _older_row(pg, older, erp) -> dict:
     for who, msg, _raw, n in reasons:
         if who != "erp":
             continue
+        if re.search(PO_EXISTS, msg):  # fourth-pass ruling 4: a copy-shaped order may already be there under the old PO
+            copies = sum(1 for w in older if (w.get("order_parts") or 0) > 3
+                         and re.search(PO_EXISTS, _norm(_erp_message(w)) or ""))
+            if n - copies:
+                fix.append(ERP_FIXES[0][1](n - copies, erp))
+                if copies:
+                    cites.append(pg.num(n - copies, "order", source="live_table", scope="older_po_new"))
+            if copies:
+                cites.append(pg.num(copies, "order", source="live_table", scope="older_po_copy"))
+                fix.append(f"for {'the order' if copies == 1 else f'the {copies} orders'} shaped like a copy of an "
+                           f"earlier order, check {erp} for the earlier order first, since a new PO number would send "
+                           f"it twice")
+            continue
         step = next((f(n, erp) for rx, f in ERP_FIXES if re.search(rx, msg)), None)
         if step:
             fix.append(step)
@@ -1239,8 +1262,11 @@ def _older_row(pg, older, erp) -> dict:
         fix.append("where eCat's own rule stopped it, correct the order in eCat and click Resend")
     if "never" in whos:  # a never-tried order that isn't a resubmission: Resend sends it
         fix.append("one not tried yet can be sent with Resend")
-    if "ecat_code" in whos:
-        fix.append("where eCat's own export step failed, support raises it with engineering before any Resend")
+    for who, _msg, _raw, n in reasons:  # fourth-pass ruling 1: the client's fix; the header may already be in the ERP
+        if who == "ecat_code":
+            fix.append(f"for {_the(n)} with no ship-to code, the client fills in the Ship to code (Admin Console → "
+                       f"Orders → Edit), looks in {erp} for a partial order first (eCat creates the order there before "
+                       f"the step that failed), and clicks Resend only if {'it' if n == 1 else 'one'} isn't there")
     return row(pg, wrong, f"eCat hasn't sent {'it' if len(older) == 1 else 'them'} to {erp}; whether anyone entered "
                f"{'it' if len(older) == 1 else 'them'} there another way can't be seen.", "; ".join(fix) + ".",
                fix_cites=cites)
@@ -1342,6 +1368,10 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
         if tests:
             line["details"].append(_order_list(pg, tests, f"{'is a test order' if len(tests) == 1 else 'are test orders'}"
                                                " by the customer's name and aren't saved"))
+    if rows:  # a ticket no saved read shows: a detail, never the row's cause (fourth-pass ruling 5)
+        for k in _match_known(known, "orders", "lead", used):
+            fid = pg.fact(k["says"], kind="org", metric="lead", source="context_record")
+            line["details"].append(pg.say("A lead, not shown by any saved read: " + k["says"], [fid]))
     if ks:
         line["known"].extend(_say_known(pg, k) for k in ks)
         line["details"].extend({"text": r["text"], "cites": r["cites"]} for r in rows)
@@ -1409,8 +1439,9 @@ def _the(n: int) -> str:
     return "the order" if n == 1 else f"the {n:,} orders"
 
 
+PO_EXISTS = r"Customer \w+# Already Exists"  # "PO#" in the reads; the scrub writes "CODE#"
 ERP_FIXES = [
-    (r"Customer \w+# Already Exists",  # "PO#" in the reads; the scrub writes "CODE#"
+    (PO_EXISTS,  # "PO#" in the reads; the scrub writes "CODE#"
      lambda n, erp: f"for {_the(n)} whose PO number already exists, put a new PO number in the order's "
                     f"Customer PO (Admin Console → Orders → Edit), then click Resend"),
     (r"Invalid Promo Code",
@@ -1732,7 +1763,7 @@ def main(argv=None) -> int:
         page = page_html(accounts, names, "Import accounts",
                          f"Private. Built by rules/import_account.py v{VERSION} from the saved reads of {a.as_of} and "
                          f"the two reads of {BATCH_DAY} (product names; unsaved orders, by order); no reads since. Every number, date and code on it is a typed fact, and every sentence passed the claim "
-                         "check and the plain-words gate. Rebuilt after the third verifier pass (4 fixes; every client's tickets read back to the start of the census pull); not yet re-verified.")
+                         "check and the plain-words gate. Rebuilt after the fourth verifier pass (2 fixes on L5's page and three calls); not yet re-verified.")
         (out / f"import_account_{a.as_of}.html").write_text(page, encoding="utf-8")
     return 0
 

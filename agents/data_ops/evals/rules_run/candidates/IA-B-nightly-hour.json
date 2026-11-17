@@ -5,7 +5,7 @@
    "outcome": "available",
    "question": "Did every file come in, and did every order go out, for this client this period?",
    "tool_facts": [
-    "rule IA v0.4",
+    "rule IA v0.5",
     "evaluated 12 of 12",
     "7 files in, 5 out",
     "183 facts, 50 sentences checked"

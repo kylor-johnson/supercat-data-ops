@@ -365,6 +365,10 @@
    "kind": "ticket",
    "what": "HelpScout 15431, saved census pull 2026-11-12 (private)"
   },
+  "HS-15131": {
+   "kind": "ticket",
+   "what": "HelpScout 15131, 2026-08-13, census pull (support on the block that stopped orders from older app versions)"
+  },
   "K-1113": {
    "kind": "kylor",
    "what": "Kylor's grades on the rerun page, 2026-11-13 (private rerun_grades_2026-11-13.md): the order-type mapping to NetSuite isn't configured yet and is being built"
