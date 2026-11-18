@@ -138,8 +138,8 @@ sources:
   git_blob_sha: 2c215760340391e66c6e0612cd05551e7095c834
   sha256: 78187ec6834b57d6d45c6572b544d1f5dac1603aa8b43b4de2e2cd0238bad20d
 - path: agents/data_ops/rules/test_read_guard.py
-  git_blob_sha: c95726656bc7625e21ea1a07047f27a59190cce0
-  sha256: 6301b2b623196079c1c97eddabdff811e7a9b4c6febd7b6cc4f0589f50ea4f39
+  git_blob_sha: 69e54fe2f73d12cc389db86fa047c7584b070db0
+  sha256: ef556da7bd4fcc6671f0a738e1a3d3c0627872ff738837501481f097a9710414
 - path: agents/data_ops/rules/test_outputs.py
   git_blob_sha: 050194c433bf124b3fedcd18fe626d479e5e79fc
   sha256: aac8c2da2a8a0e664146e631df5ae6cc769604dfdf78ba443526c34a76cccce6
@@ -1211,8 +1211,8 @@ runtime_layers:
       git_blob_sha: 2c215760340391e66c6e0612cd05551e7095c834
       sha256: 78187ec6834b57d6d45c6572b544d1f5dac1603aa8b43b4de2e2cd0238bad20d
     - path: agents/data_ops/rules/test_read_guard.py
-      git_blob_sha: c95726656bc7625e21ea1a07047f27a59190cce0
-      sha256: 6301b2b623196079c1c97eddabdff811e7a9b4c6febd7b6cc4f0589f50ea4f39
+      git_blob_sha: 69e54fe2f73d12cc389db86fa047c7584b070db0
+      sha256: ef556da7bd4fcc6671f0a738e1a3d3c0627872ff738837501481f097a9710414
     - path: agents/data_ops/rules/test_outputs.py
       git_blob_sha: 050194c433bf124b3fedcd18fe626d479e5e79fc
       sha256: aac8c2da2a8a0e664146e631df5ae6cc769604dfdf78ba443526c34a76cccce6

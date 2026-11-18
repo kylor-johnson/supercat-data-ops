@@ -609,3 +609,23 @@ One fresh builder on `do/import-account`. Estimate 350k to 500k tokens. Read fir
 source; the number of patterns and situations; any situation without a pattern; tokens spent. "Path: step 5b. Moved:
 ... Not touched: ...".
 
+
+## Length pass and the fleet line (2026-11-18, night; one builder, about 450k tokens)
+
+**Length (Kylor: the pages are "still so ungodly long"; then: the client page is client-facing only).** Built: the client
+page keeps the issue, what it means and what to do; every support line, what couldn't be checked, each fix step's full
+conditions with file and line, the line details and the still-open list go to a private support file beside it
+(`import_account_<day>_support.html`; dated line under LOCKED 49). A fix step prints only the conditions that fail or
+aren't known for its order (`COND_STATES`; `FIX_CONDITIONS` stays the source). "More on this file" only for lines the
+client acts on, at most 3 (`patterns.MORE_ON_FILE`; none today). The face budget (`patterns.FACE_WORDS` = 250,
+`rules/test_face_budget.py`) **fails on all six**: headline plus visible rows run 254 to 775 words; the test names the
+pattern lines over it, and cutting them is Kylor's call (LOCKED 54(d), 55(b)), never wording trimmed to pass. Whole
+pages fell from 10,853 words to 5,146. Golden set v0.59 (class 49). Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`,
+"The length pass".
+
+**The fleet line** (`rules/fleet_line.py`, `evals/FLEET_LINE_2026-11-18.md`): 93 reads, one per active client; 31 all
+flowing, 32 need a look, 30 with nothing in 90 days; one platform event (portal invoices refused whole September 11 to
+13 at 34 clients) and one small one (products, September 10, 3 clients). About eight unlike clients proposed privately
+(`reports/fleet_line_2026-11-18.md`), three FTP-only (Inferred). Their page reads wait on Kylor's yes.
+
+**Next:** Kylor's one read (handoff field 5). Not started: the eight pages, any check on this pass.
