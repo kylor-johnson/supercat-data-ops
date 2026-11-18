@@ -3,6 +3,34 @@
 The old handoff (its log, links, setup, standing rules and traps) is `plan/history/SESSION_HANDOFF_LOG.md`: history,
 not orders. Standing rules are in `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
+## Current state (2026-11-18: paused for a process review; a fresh orchestrator takes over after it)
+
+**Kylor's decisions today:** pause the page work; run a process review in a fresh session (it writes
+`plan/PROCESS_REVIEW_PLAN.md`, plan only); this orchestrator reviews that plan and writes the prompt for a fresh
+orchestrator, who applies it and then finishes the pages. Yes to HelpScout, HubSpot and subscription reads for the six
+clients (read-only, one client at a time); only L1's have been run. One page first (L1), which he read: "it looks
+fine", but "too in the weeds". He has not frozen it as a page he would send.
+
+**Where the work is:** branch `do/import-account` at this commit's parent `4b7b26629` (pushed, not merged), worktree
+`~/repos/supercat-data-ops-import-account`. Main is untouched since `f86be8ada`.
+- **v0.6, three builder and verifier rounds** (verifier branches `do/import-account-verify-6`, `-7`, `-8`, pushed and
+  folded in): 0 of 6, then 3 of 6, then 4 of 6 (L3 to L6). Stopped at three rounds as ruled. Each pass found a new,
+  deeper condition (L1's stuck-order fix was wrong three times, one step further each time), and a verified page was
+  still not readable to Kylor. Every ruling is in `plan/tasks/IMPORT_ACCOUNT.md`.
+- **v0.7, L1 only** (`f826612ed`, `4b7b26629`): Kylor's calls of 2026-11-18 (task note, "v0.7"; LOCKED 53): issue
+  first, numbered fix, Confirm for pictures and stories with drawn reply boxes, "Manual import" and "Live" for "sent
+  by hand" and "set at setup", inventory extras never flagged, an open ticket named on its row. L2 to L6 still render
+  as v0.6 (`V07_PAGES = ("L1",)`). Not verified: a reading sample.
+- **Open on the pages:** L2 has no Sales Portal (its line comes off; check subscriptions before listing a file, but
+  plans are named by tier, so a tier-to-product table is needed); L2's picture sync is started by the products
+  import, not by hand; "Live" is not built (first needed on L3); the five other clients' ticket, HubSpot and
+  subscription reads; the eighth pass's nine notes (`evals/VERIFY_2026-11-18a.md`).
+- **Cost, against the 150k to 350k a round stated on 2026-11-17:** the builder about 900k tokens in all, each
+  verifier 370k to 480k.
+
+**Next, in order:** (1) the process review's plan; (2) Kylor freezes the page he would send; (3) a fresh orchestrator
+applies the plan and rolls the L1 pattern to the other five. Not updated by this session: `PATH.md`.
+
 ## Current state (2026-11-17, end of day: a fresh orchestrator takes over)
 
 **Kylor's decisions today:** a fresh orchestrator takes over from here and runs the builder and verifier rounds
