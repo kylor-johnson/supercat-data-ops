@@ -343,3 +343,38 @@ account test 325 sentences, 0 failures). Two things differ from the wording rule
   order by amount; the order number's date part agrees but is not the source. Inferred, said so in the evidence
   record. If the verifier finds it too thin, the fallback is "reached eCat on October 6".
 
+
+## The orchestrator's rulings on the sixth verifier pass (2026-11-17, v0.6 round 2)
+
+The sixth pass (`evals/VERIFY_2026-11-17e.md`, `2e8778ca5`, folded in) marked 0 of 6: 8 wrong claims, 1 it couldn't
+check, 6 notes. Everything new in v0.6 that it re-derived held (every rhythm, every last-seven-days count, the setup
+months, the Warehouse facts, every headline count). Round 2 is `abc732c65`; re-run by the orchestrator in a throwaway
+worktree: the same gates pass, golden set 472/472 twice, import account test 327 sentences, name scan clean.
+
+**The eight wrong claims, all fixed as the verifier's sources say:**
+1. L1's stuck order: Resend fails until the nightly customers update has brought the new customer into eCat with its
+   QuickBooks id. The fix now gives the steps in the order that works.
+2. L1 inventory: 118 to 125 items (126 was lines).
+3. L2's nine older orders were sent and not accepted; "eCat hasn't sent them" is gone.
+4. L2 Warehouse: the path is Admin Console → Orders → Custom Fields.
+5. L3: four unsaved orders were sent before NetSuite went live on October 30; "during the build" is gone.
+6. L5, both orders: each was tried once; the row says what happened to each.
+7. L5, both orders: the fix says to remove a partial order in Business Central before Resend.
+8. L6 sales history: the count of more rows is quoted from the latest update with its date, not as one number for 30.
+
+**Rulings on what it couldn't check and on its notes:**
+9. L4: nothing saved shows SuperCat's July follow-up about a US price was sent. The clause leaves the row; the support
+   section says it is drafted in the build notes and that whether it was sent isn't in what we read.
+10. L5's order dated September 18 stands: amount, ticket, the blank ship-to code, the rep's number prefix and the
+    day eCat got it all agree, and no other order of that amount is in the reads.
+11. Where every product was last changed after a file's last update (L3, L4), "added or changed since" says nothing
+    and reads as if the products were new. Those rows say the plain fact ("7 of the 1,033 products are without a main
+    picture"). L4 pictures stays Needs attention, L4 stories stays Confirm, L3's 58 stay a detail under Set at setup.
+    "Are without" rather than "have no": the claim check refuses "have no" without a zero count, and the gate wins.
+12. L4's 7 picture names and the count come from one read (November 11). The story count is from the November 17
+    read, the only one that counts stories.
+13. The zeros ("No product added since then lacks …") stay; the page says once that the read ran on November 17.
+14. A Known line under a nightly file names the nights that file itself missed (L1's inventory came in on November 2;
+    its customers file did not).
+15. L2's stop-it-again step stays as built: right per code, and the page already says it isn't known whether it
+    would have stopped this order.
