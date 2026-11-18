@@ -286,3 +286,60 @@ The fifth verifier branch is folded into `do/import-account` and deleted, like t
 
 **Kylor, 2026-11-17: yes to all 7 reads above.** Run them through `rules/read_guard.py`, one org per read, with a
 LIMIT and date window, saved privately in `raw/live_2026-11-11/import_account/`.
+
+## The orchestrator's rulings on v0.6, round 1 (2026-11-17, before the sixth verifier)
+
+v0.6 built on `do/import-account` (`8770a4590` the reads, `921cc6900` the pages). Re-run by the orchestrator in a
+throwaway worktree on `921cc6900`: rule output exit 0; golden set 472/472 plain and `--strict`; path gate pass; charter
+lint 0 hits; read guard pass (33 reads declared); foundation and import account tests pass (6 pages, 53 lines);
+name scan `--all` 740 files clean (pipefail, last line read); hand grep of the diff and both commit messages against
+the private page, the saved reads and the private keys: nothing new. All 7 approved reads ran once, through the
+guard, one org each; none is NOT CHECKED. The guard gained two tables (order custom fields and their user groups),
+with five refusals as tests. The builder used about 630k tokens with the fixes, above the 150k to 350k stated to Kylor.
+
+**What read (1) settled.** L2's Warehouse order field is already required, and it is assigned to 12 of the 14 user
+groups. The two without it are rep groups (3 users, all on an iPad since October 12). So the stop-it-again fix is to
+assign it to those two groups. Which group the stuck order's rep is in was not read; it stays under "What we couldn't
+check" and the row does not say why that order had no Warehouse.
+
+**The builder's calls that stand** (each asked "would the client care, and what would they do?"):
+1. Rows are written with no "you" (today's readers are Kylor and support; the note gate refuses second person).
+2. A related item taken out of eCat is a Confirm on L1 as on L4: only the client knows whether it is still sold.
+3. Unsaved orders with a $0.00 total are a Confirm (L3): they may not be real orders.
+4. L4's 156 products without a story are a Confirm; its 7 without a main picture are Needs attention.
+5. Up to 3 older stuck orders get a row each; more than that is one row with the total (L2's nine).
+6. A by-hand file with nothing new is Up to date with its last update, never "missed".
+7. L5's files come through the day, which 52(a)'s four speeds don't name. They are judged by day over the last seven
+   days and by whether the latest file was used. This is within 52(a) ("from its load history"); Kylor can overrule.
+8. "Added since" can't be read exactly (eCat keeps the day a product last changed, not the day it was added), so rows
+   say "added or changed" and the limit is said once under "What we couldn't check".
+9. Orders that never left an iPad, the reports folder, orders from before go-live and resubmitted orders are support
+   notes, not lines.
+
+**Four fixes ruled before the verifier:**
+1. L2's nine older orders: one plain sentence in the row (how many, the dates, the total); each order's answer from
+   the order system and its own fix go in the details (52(d)).
+2. Error emails that go to no one (L3, L4) stay "Not set up" and stay support's (Stop 1 ruling 3; whether the client
+   is told is Kylor's open decision, not re-asked). But the collapsed list no longer says its files "need nothing":
+   it is "Everything else" with counts by status word, the headline counts only Up to date and Set at setup lines as
+   needing nothing, and the Error emails line says the consequence in one sentence where a file is automated or
+   orders go to an ERP.
+3. L5's $3,204.00 order is dated by the day the rep wrote it (September 18, the ticket of October 5), not the day it
+   reached eCat (October 6), which goes in the details.
+4. L4's related-item row: the build-notes background moves to the details; the row keeps what we see, the question,
+   and what happens on yes and on no.
+
+**Left open on purpose** (nothing saved or in code settles it; each is said on the page under "What we couldn't
+check", none is asked of Kylor): why L4's October 28 products file left the related item out (the July notes say new,
+Canada-priced, US price list requested; none says "left out until a US price comes", so the page doesn't); whether a
+rep can enter Warehouse again on the iPad for an order already sent; whether L3's 58 products without stock were
+added after August.
+
+**After the fixes** (`ffa7304d3`, re-run by the orchestrator: the same gates pass; golden set 472/472 twice; import
+account test 325 sentences, 0 failures). Two things differ from the wording ruled, and both stand:
+- L2's fix line says "why each order didn't go and what to do for it is in the details": "reason" is on the banned
+  list and the claim check dropped it. The list is not changed.
+- L5's September 18 rests on the October 5 ticket (the rep's September 18 order for the same amount), matched to the
+  order by amount; the order number's date part agrees but is not the source. Inferred, said so in the evidence
+  record. If the verifier finds it too thin, the fallback is "reached eCat on October 6".
+
