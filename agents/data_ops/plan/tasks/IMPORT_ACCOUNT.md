@@ -431,3 +431,23 @@ and both stand:
   November 11, a products update re-dates the whole set, and no saved read shows how many products it looked at.
 - "Whether every product has a story" reads "Whether there are products without a story couldn't be checked": the
   claim check refuses "every" without a count, and the gate wins.
+
+
+## Stopped after three rounds (2026-11-18): four of six, not six of six
+
+The eighth pass (`evals/VERIFY_2026-11-18a.md`, `1c96db250`, folded in) marked L3, L4, L5 and L6. L1 and L2 each
+have one wrong claim, and nine notes wait for a ruling. Per the orchestrator's rule, no fourth round was started;
+Kylor decides what happens next. Nothing below is ruled.
+
+- **L1, the stuck order's fix, wrong three passes running, each time one step further on.** Pass six: the nightly
+  customers update must come before Resend. Pass seven: the customer needs Customer # and a default tax code. Pass
+  eight: the customers import also refuses a customer without a billing address line, city, state or postal code,
+  so Resend still fails. The fix is written one condition at a time from what the last verifier found; nobody has
+  listed every condition from the code in one go.
+- **L2, Picture sync is called "run by hand".** The products import queues it itself after an update whose file
+  names pictures by web link. The rhythm, and so the status rule applied, rest on nothing; the same gap is in the
+  context record. It last ran September 29 and why it stopped is not shown.
+- **The nine notes**, of which three could move a mark: inventory lines the page calls "skipped" are saved by the
+  code (L4, L5, L6 were marked on eCat's own message); L2's Portal history is listed as going out where L1 and L6
+  list the same files as coming in; L2 Pictures is Up to date with 41 products without a main picture while L1, L4
+  and L5 are Needs attention for 4, 7 and 17.
