@@ -378,3 +378,47 @@ worktree: the same gates pass, golden set 472/472 twice, import account test 327
     its customers file did not).
 15. L2's stop-it-again step stays as built: right per code, and the page already says it isn't known whether it
     would have stopped this order.
+
+
+## The orchestrator's rulings on the seventh verifier pass (2026-11-18, v0.6 round 3, the last)
+
+The seventh pass (`evals/VERIFY_2026-11-17f.md`, `68f3a1c2d`, folded in) marked 3 of 6 (L2, L3, L4). Every sentence
+the sixth pass found wrong now holds. Left: 1 wrong claim (L1), one kind of sentence it couldn't check on four lines
+(L1 twice, L5, L6), 7 notes. No new live read is allowed, so every fix below is made from the saved reads and code.
+
+**The wrong claim:**
+1. L1's stuck order, "How to fix it": the nightly customers update brings a QuickBooks customer only when its
+   "Customer #" field is filled in QuickBooks, and Resend also stops when the customer is without a default sales tax
+   code there. The step says both, before "wait for the next nightly customers update": fill in Customer #, set the
+   default tax code. The client would otherwise wait for an update that never brings the customer.
+
+**The sentence it couldn't check ("No product added since then lacks a main picture / a story"):**
+2. Ruling 13 of the sixth pass is withdrawn. For L1, L4, L5 and L6 every products update re-stamps every product, so
+   the November 17 read's zero is forced by its window and says nothing. The sentence comes off every line where the
+   read can't be shown to have looked at products. It stays only where it can (L2, as the verifier found).
+3. Where a second saved read gives the count, the row says the plain count, as ruling 11 did for L3 and L4, and the
+   status follows the same rule L4's pictures line follows: L1 Pictures (4 without a main picture, November 11 read),
+   L5 Pictures (17 without, same read). The status line and the details must agree. The zero test in `_follow()` must
+   not return before the "every product changed" test.
+4. Where no second read exists (L1 Product stories, L6 Product stories), the line keeps only what is seen (the file's
+   own last update and rhythm) and its status rests on that alone; "whether every product has a story" goes once
+   under "What we couldn't check", with the plain reason: the check looks only at products not updated since
+   November 11, and every product has been. Never a status of its own (52).
+5. L6 Pictures and L3 Pictures hold from the November 11 picture read alone and stay.
+
+**The notes:**
+6. L1 Inventory "7 of the last 7 days" stays Up to date: stock was updated that day, which is what the client cares
+   about. That the November 11 nightly run did not come at its hour and two updates came later that morning goes in
+   the support section.
+7. L1 "That is how an order looks when a rep adds a new customer on the iPad" is not shown for this order. It becomes
+   "This can happen when a rep adds a new customer on the iPad."
+8. L3 and L4, the last "What we couldn't check" line names only the files it is true of (L3: the stock number; L4:
+   stories and pictures, not inventory).
+9. L4's headline asks what the row asks ("sold in the US?"); "still sold" is gone.
+10. L2: one of the nine is a quote. The row says "8 orders and 1 quote" wherever it says 9 orders; the total stands.
+11. L5's ship-to fix says the code must be one Business Central has (three other orders were refused for a code it
+    did not find).
+12. L1's footer PR states stay in the support section with the date of the read they come from.
+
+Each of 1, 3, 4, 7, 9, 10 and 11 becomes a test that refuses the old wording. This is the third round: if the next
+verifier does not mark all six, the orchestrator stops and tells Kylor what keeps failing.
