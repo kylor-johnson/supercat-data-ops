@@ -563,7 +563,7 @@
    "field": "orders_never_reached",
    "value": {
     "file": "orders_never_reached",
-    "says": "the client raised orders that were emailed but didn't reach eCat on October 1 and November 10; support thought the November 10 order was still on a rep's iPad.",
+    "says": "the client raised orders that were emailed but didn't reach eCat on October 1 and November 10; support's answer of November 12: the order of September 30 didn't reach the server, eCat doesn't resend a failed send on the next sync, and the rep resubmits it from the iPad on Wi-Fi, where it comes through with -1 added to its number.",
     "explains": {
      "note": true
     }
@@ -571,7 +571,8 @@
    "label": "Verified",
    "source": [
     "HS-15413",
-    "HS-15606"
+    "HS-15606",
+    "R-1118b-hs-15606"
    ],
    "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
   },

@@ -500,6 +500,38 @@
   "R-1118-hubspot-L6": {
    "kind": "read",
    "what": "HubSpot activity on L6's company record, read 2026-11-18 (the HubSpot connector, read-only; saved privately)"
+  },
+  "R-1118b-hs-15595": {
+   "kind": "ticket",
+   "what": "HelpScout 15595 (L6), its threads read 2026-11-18 late through BigQuery, one ticket (private: raw/live_2026-11-18/import_account/late/): two orders a rep emailed on November 5 and 6 had not reached the server; resubmitted on Wi-Fi, one under a new number; closed November 11"
+  },
+  "R-1118b-hs-15606": {
+   "kind": "ticket",
+   "what": "HelpScout 15606 (L1), its threads read 2026-11-18 late through BigQuery, one ticket (private): an order of September 30 emailed but never received by the server; eCat doesn't resend a failed send in the background or on the next sync; resubmitted it comes through ending in -1"
+  },
+  "R-1118b-hs-15431": {
+   "kind": "ticket",
+   "what": "HelpScout 15431 (L5), its threads read 2026-11-18 late through BigQuery, one ticket (private): the September 18 order recovered into eCat on October 6; it needs a ship-to code to go to Business Central; on October 7 the client had already entered its items by hand"
+  },
+  "R-1118b-hs-15633": {
+   "kind": "ticket",
+   "what": "HelpScout 15633 (L3), its threads read 2026-11-18 late through BigQuery, one ticket (private): the November 11 order; NetSuite refused it for the Work Order permission; on November 16 the client added it, resent the order and wrote it is in NetSuite; the ticket stays open for another question"
+  },
+  "R-1118b-hs-15444": {
+   "kind": "ticket",
+   "what": "HelpScout 15444 (L2), its threads read 2026-11-18 late through BigQuery, one ticket (private): a cart clearing, not a submitted order"
+  },
+  "R-1118b-hubspot-L3": {
+   "kind": "read",
+   "what": "HubSpot activity on L3's company record read again 2026-11-18 late (read-only; private): the thread Kylor logged that day, the same as HelpScout 15633's answer of November 16"
+  },
+  "R-1118b-hubspot-L4": {
+   "kind": "read",
+   "what": "HubSpot activity on L4's company record read again 2026-11-18 late (read-only; private): four Spot Check emails Kylor logged that day, among them the client's sheet of November 5 marking six items Remove and SuperCat's email of October 27 on the 44 new products"
+  },
+  "T-L2-1116": {
+   "kind": "transcript",
+   "what": "L2 order and invoice history kickoff call, 2026-11-16 (Fathom, read 2026-11-18 late; private): the client's ERP is Infor, hosted by the client; eCat sends each order to the client's API; the client uploads the customers file by hand"
   }
  }
 }

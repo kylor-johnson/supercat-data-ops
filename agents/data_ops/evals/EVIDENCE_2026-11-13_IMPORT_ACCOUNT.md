@@ -767,3 +767,58 @@ in `evals/REGROUND_CHANGES.md`. Rebuild: `python3 -I agents/data_ops/rules/impor
 Path: step 5b (import account). Moved: v0.7 on L2 to L6, the wording table, status cites, fix-step conditions,
 subscriptions, L2's picture sync, "Live". Not touched: binding to metric and period, any verifier pass, Kylor's grades,
 main, any company repo, any client org.
+
+## The pattern round (2026-11-18, late; the task note's "Pattern round", LOCKED 54)
+
+Built by one fresh builder on `do/import-account`. Built and checked on saved reads and the fixtures; not verified, not
+graded.
+
+**Reads (Kylor's yes in his notes of 2026-11-18 late; read-only; saved privately under
+`raw/live_2026-11-18/import_account/late/`).** HelpScout, one ticket per query (BigQuery, dataset `helpscout`, `LIMIT 1`):
+15595 (L6), 15606 (L1), 15431 (L5), 15444 (L2), 15633 (L3). HubSpot again for L3 (emails since November 13, 8 of 8) and
+L4 (emails since October 1, the newest 15 of 57; four bodies Kylor logged that day). Fathom: the meeting list since
+November 13, then the summary and transcript of support's November 16 call with L2. Nothing else; nothing written.
+
+**The pattern table** (`rules/patterns.py`): 258 patterns, 21 row situations (opener, more, why it matters, numbered
+steps, yes, on record, the setting, the headline's words), 96 sentence situations and 141 words, headings and phrases
+that fill other patterns' slots; 87 are rendered as sentences on the six pages. Slots are named and formatted in the
+table (one and many, lists, money, dates in the client's time). `Page.say()` refuses a sentence on a v0.7 page that no
+pattern rendered (`FreeSentence`); a situation with no pattern raises `NoPattern` with the facts it would use. Record
+text from the client context record and ERP messages quoted word for word are slots like any other (their words are the
+record's or the message's). `COMMUNICATION.md` "The pattern list" is generated (`rules/patterns.py --write`), and
+`test_import_account.py` fails when it differs; "When a model writes or rewords" is out. A row's face may now say
+"your" for the client's own systems (Kylor's naming call); every other second-person word still fails.
+
+**Facts unchanged** (`evals/fixtures/import_account/facts_before_patterns.json`, written from the fixtures at
+`3f4df5a5a`): every line cites the same facts before and after, except seven lines his notes changed, which the test
+prints (L1 page notes; L2 orders; L3 orders; L4 pictures and page notes; L5 orders; L6 orders).
+
+**What the reads settled** (each in the context record with its source):
+- Lost orders (note 2): support's answer on 15606 states the shape (the order email goes through the iPad's Mail
+  outbox; a failed send is not retried on the next sync; a resubmit ends in -1). Server code: eCat writes the
+  submission to its audit log before it saves the order and returns the save's errors to the iPad only
+  (`app/services/orders/create.rb:44-62, 74-76` at `d7ba05930`); a resubmission of the same order gets the next number
+  (`app/models/order.rb:197-212`). 15595 (L6) and 15606 (L1) are orders the server never received, not the page's rows;
+  15431 (L5) is the September 18 order on L5's page, which the client finished in Business Central on October 7: that
+  row is now a Confirm. The unsaved rows (L2, L6; L3's $0.00 Confirm) name Order Recovery, then a resubmit on Wi-Fi and
+  how to tell a -1 resubmit; L2's order is itself a -1.
+- L1's portal files (note 4): the iPad's sales history is the sales history file only (`app/models/sales_data.rb:31-40`,
+  `api/v1/sales_data_controller.rb`); the portal order and invoice files are read by eCat Online's Sales Portal pages,
+  behind the site's Sales Portal setting (`app/helpers/ecat_permissions_helper.rb:20-28`). No plan names the Sales
+  Portal, so the two lines are "Order history" and "Invoice history"; whether the site has it on wasn't read.
+- L2's ERP (note 5): Infor, hosted by the client (the November 16 call); the orders go through the client's API.
+- L2's June to August orders (note 7): after go-live: the client's system answered each one, and 98 orders went to it in
+  the six-month read; LOCKED 26 doesn't apply.
+- L3's $5,300.00 order (note 8): ticket 15633 is this order; in NetSuite since November 16 by the client's word: a
+  detail, not Needs attention.
+- L4 (note 9): the client's November 5 sheet marks six items Remove; none is among the 1,033 products of November 11, so
+  no row rested on them; a support line says so. SuperCat's October 27 email on the 44 new products' pictures is the
+  Pictures row's On record.
+- L6's customers file (note 10): nightly from the client's ERP (context record L6-M1), so the fix is in the ERP.
+
+Golden set v0.57 (class 49; history copy `evals/history/golden_set.v0.56.json`;
+`evals/extract/import_account_patterns_build.py`): 20 IA answers regenerated, 6 cases' assertion values changed, logged
+in `evals/REGROUND_CHANGES.md`.
+
+Path: step 5b (import account). Moved: the pattern table, Kylor's eleven notes. Not touched: binding to metric and
+period, any verifier pass, Kylor's grades, main, any company repo, any client org.

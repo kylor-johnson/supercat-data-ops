@@ -396,12 +396,17 @@
      "order_written": {
       "total": 3204.0,
       "date": "2026-09-18"
+     },
+     "done_by_hand": {
+      "total": 3204.0,
+      "date": "2026-09-18"
      }
     }
    },
    "label": "Verified",
    "source": [
-    "HS-15431"
+    "HS-15431",
+    "R-1118b-hs-15431"
    ],
    "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13; fourth-pass ruling 1, 2026-11-17: tracked down, never recovered (the order hasn't reached Business Central)"
   },
@@ -460,6 +465,22 @@
     "HS-15210"
    ],
    "note": "import account (LOCKED 49(c)): the census pull read back to its start, third-pass ruling 5, 2026-11-17"
+  },
+  {
+   "id": "L5-N7",
+   "section": "known",
+   "field": "orders",
+   "label": "Verified",
+   "source": [
+    "R-1118b-hs-15431"
+   ],
+   "value": {
+    "file": "orders",
+    "says": "support recovered this order into eCat on October 6 and said it needs a ship-to code before it can go to Business Central; on October 7 the client wrote that it had already entered the order's items in Business Central itself (ticket of October 5, closed).",
+    "explains": {
+     "on_record": "done_by_hand"
+    }
+   }
   }
  ]
 }

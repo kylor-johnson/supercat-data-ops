@@ -43,6 +43,7 @@ sys.path.insert(0, str(HERE))
 
 import claim_check  # noqa: E402
 import context_record  # noqa: E402
+import patterns as P  # noqa: E402
 import plain_words  # noqa: E402
 from claim_check import Card, Claim, Part  # noqa: E402
 from facts import Registry  # noqa: E402
@@ -73,44 +74,18 @@ V07_PAGES = ("L1", "L2", "L3", "L4", "L5", "L6")
 # heading and row opener on a v0.7 page comes from here, one line each, each citing the line of COMMUNICATION.md's
 # "Kylor's wording calls" it rests on (rules/test_import_account.py checks each cite is in that section). A change to
 # this table alone is a wording change: rebuild, the claim check, the banned-words gate and the import account test.
-WORDING = {
-    # status words
-    "attention": ("Needs attention", "**Needs attention** only for what costs the client an order or data."),
-    "confirm": ("Confirm", "**Confirm** for anything else that needs a yes"),
-    "ok": ("Up to date", "**Up to date** and **Not set up** stand."),
-    "unset": ("Not set up", "**Up to date** and **Not set up** stand."),
-    "live": ("Live", "**\"Live\"** for a file loaded once"),
-    # rhythm labels (the line's first words)
-    "manual": ("Manual import; last updated {day}.", "**\"Manual import; last updated <day>\"**"),
-    "last": ("Last updated {day}.", "a file that moves with products says when it last updated"),
-    "loaded": ("Live: it came in once, in {month}, and nothing has changed it since.", "**\"Live\"** for a file loaded once, with when it was loaded"),
-    "waits": ("A regular file is waiting on {what}.", "where known, what a regular feed is waiting on"),
-    "nightly": ("Automated, nightly; it came in on {got} of the last {of} days", "Each file is judged by its own rhythm"),
-    # sender labels (under a file's name): the record's plain_v07 words, which must open with one of these
-    "sender_manual": ("manual import", "**\"Manual import; last updated <day>\"**"),
-    # section headings
-    "lead": ("Needs attention or a yes or no", "Needs attention and Confirm rows lead"),
-    "rest": ("Everything else", "everything up to date collapses into one list below"),
-    "support": ("For SuperCat support", "what couldn't be read goes in \"What we couldn't check\", for support"),
-    "unchecked": ("What we couldn't check", "what couldn't be read goes in \"What we couldn't check\", for support"),
-    # row openers
-    "why": ("Why it matters: ", "Then why it matters."),
-    "steps": ("What to do:", "Then the fix as numbered steps, each saying where to click."),
-    "again": ("To stop it happening again: ", "**Where a setting would stop it happening again,**"),
-    "record": ("On record: ", "**An open ticket on the same issue** is named on the row"),
-    "none": ("nothing on record in tickets or emails (read {day}).", "the row says **\"nothing on record\"**"),
-    "yes": ("Yes, this is right as it is. ", "A Confirm row draws its reply choices (yes, stop flagging it; no, fix it;"),
-    "no": ("No, fix it:", "A Confirm row draws its reply choices (yes, stop flagging it; no, fix it;"),
-    "notes": ("Notes: ________", "A Confirm row draws its reply choices (yes, stop flagging it; no, fix it;"),
-    # inventory extras: at most one neutral line in the details
-    "extras": ("This file covers more products than are in eCat; stock comes in for the ones that are in eCat.",
-               "At most one neutral line in the details"),
+WORDING = {  # the old wording table's keys -> their patterns (rules/patterns.py holds the words; LOCKED 54(a))
+    "attention": "word.attention", "confirm": "word.confirm", "ok": "word.ok", "unset": "word.unset", "live": "word.live",
+    "manual": "rhythm.manual", "last": "rhythm.last", "loaded": "rhythm.live", "waits": "waits.on",
+    "nightly": "rhythm.nightly", "sender_manual": "sender.manual", "lead": "head.lead", "rest": "head.rest",
+    "support": "head.support", "unchecked": "head.unchecked", "steps": "head.steps", "none": "record.none",
+    "no": "box.no", "notes": "box.notes", "extras": "extras.inventory",
 }
 
 
 def W(key: str, **kw) -> str:
-    """A line of the wording table, filled in."""
-    return WORDING[key][0].format(**kw) if kw else WORDING[key][0]
+    """A heading or word of the pattern table, filled in."""
+    return P.text(WORDING.get(key, key), **kw)
 
 
 LAST_EXPECTED = 7  # an automated file needs attention when more than one of its last seven expected updates was missed
@@ -162,14 +137,6 @@ MESSAGES = [
     ("second_file_item", ("Products",), r"Item not found: \S+", None, False),
     ("custom_field_missing", ("Products",), r"Custom field '.+' is missing", None, False),
 ]
-QUIET_WORDS = {
-    "outside": "Lines for items that aren't products in eCat stay quiet (a SuperCat call, November 11). What would raise them: a "
-               "product that is in eCat being skipped, or stock falling for a tenth of products.",
-    "harmless": "eCat ignores these lines and the rest of the file comes in.",
-    "warning_only": "eCat warns but the file comes in; what the warning changes on the Sales Portal wasn't checked.",
-    "sales": "Sales history lines for item or customer codes eCat doesn't have stay quiet (a SuperCat call, November 12). "
-             "What would raise them: a new kind of line, or the sales history shrinking by a tenth.",
-}
 
 
 def classify(feed: str, text: str) -> tuple[str, str | None, bool]:
@@ -337,6 +304,8 @@ def collect(raw: Path, code: str, as_of: str) -> dict:
         names[r["item_number"]] = {"name": (r.get("long_description") or r.get("short_description") or "").strip(),
                                    "retired": bool(r.get("deleted"))}
     unsaved, status["unsaved_orders"] = _read(batch, "unsaved_orders", org)
+    for o in unsaved or []:  # a resubmission from the iPad carries one more part (-1): counted on the real number
+        o["order_parts"] = len(str(o.get("number") or "").split("-"))
     follows, status["follows_products"] = _follows(batch, org)
     fields, status["order_fields"] = _order_fields(batch, org)
     if fields:  # the read's window: a user who logged in on an iPad since the page's first day
@@ -531,6 +500,9 @@ def _d(ts) -> date:
     return _local(ts).date()
 
 
+P.DATE = _d  # the pattern table's dates are the client's days
+
+
 def day_words(d: date | str) -> str:
     d = _d(d) if isinstance(d, str) else d
     return f"{d:%B} {d.day}"
@@ -548,7 +520,9 @@ def dates_words(ds: list) -> str:
 
 class Page:
     """One client's facts and sentences. say() checks a sentence at once: the claim check's typed rules and the
-    plain-words gate. A sentence that fails raises: the page is never shown thinner than it was written."""
+    plain-words gate. A sentence that fails raises: the page is never shown thinner than it was written. On a v0.7 page
+    every sentence comes from a pattern (p(), or a row's parts): a sentence no pattern rendered raises FreeSentence
+    (LOCKED 54(a))."""
 
     def __init__(self, code: str, as_of: str):
         self.code, self.as_of, self.reg, self.n, self.checked = code, as_of, Registry(), 0, []
@@ -556,6 +530,7 @@ class Page:
         self.context_day = None  # the day tickets and emails were read for this client (v0.7), when they were
         self.known = []  # the client context record's known lines (v0.7 rows look up what is on record)
         self.used_known = set()
+        self.patterns_used = Counter()
 
     def fact(self, value, *, kind="feed", metric="count", scope="all", source="import_log", as_of=None, frm=None,
              name=None) -> str:
@@ -586,10 +561,16 @@ class Page:
             name = name[:60].rsplit(" ", 1)[0] + " ..."
         return f'"{name}" ({code})'
 
-    def say(self, text: str, cites=(), part: str = "line", gate_as: str | None = None) -> dict:
+    def p(self, pid: str, cites=(), part: str = "line", gate_as: str | None = None, **slots) -> dict:
+        """A sentence situation's pattern, its slots filled with facts, then checked (say())."""
+        return self.say(P.text(pid, **slots), cites, part, gate_as, _pid=pid)
+
+    def say(self, text: str, cites=(), part: str = "line", gate_as: str | None = None, _pid: str | None = None) -> dict:
         """A sentence with its facts, checked now. Dates in the text cite their date facts. A row (part "row") is
         written so a client's admin could read it (LOCKED 52(d)): it passes the support reader's gate and the client
         card's too, so it holds neither a second person nor "because", UTC or the import log."""
+        if self.v07 and _pid is None:
+            raise P.FreeSentence(f"{self.code}: a sentence no pattern rendered: {text!r}")
         cites = list(dict.fromkeys(cites))
         kinds = {self.reg[c].subject_kind for c in cites
                  if self.reg[c] and self.reg[c].numeric and self.reg[c].subject_kind not in claim_check.CONTEXT_KINDS}
@@ -601,12 +582,17 @@ class Page:
         seen = gate_as or text  # a numbered step is gated as the reader sees it, with its number (the claim check
         # reads the sentence without it: a step's number is not a fact)
         gate = plain_words.hits(seen, reader="note") + (plain_words.hits(seen, reader="card") if part == "row" else [])
+        if part == "row":  # a row is written to the client: its own systems are "your" (Kylor, 2026-11-18 late;
+            # COMMUNICATION.md, "Naming"); every other second-person word still fails
+            gate = [g for g in gate if g.lower() != "second person: 'your'"]
         problems = [d["rule"] + ": " + d["detail"] for d in out.dropped] + ([f"quantifier: {q}"] if q else []) + \
                    [f"plain words: {g}" for g in gate]
         if problems:
             raise ValueError(f"{self.code}: sentence failed: {text!r}: {problems}")
         self.checked.append(text)
-        return {"text": text, "cites": cites}
+        if _pid:
+            self.patterns_used[_pid.split(":")[0]] += 1
+        return {"text": text, "cites": cites, "pattern": _pid}
 
     def days_fact(self, ds) -> list[str]:
         return [self.day(d) for d in ds]
@@ -657,7 +643,9 @@ def build(inputs: dict, rec: dict) -> dict:
     pg.context_day = inputs.get("context_read_on")
     known = _known(rec)
     pg.known = known
-    inputs = dict(inputs, _known=known)
+    subs = inputs.get("subscriptions")
+    inputs = dict(inputs, _known=known, _portal=has_product(subs, "portal") if subs is not None else None,
+                  _data_in={ln["field"]: ln["value"] for ln in _ctx_lines(rec, "data_in")})
     period_loads = [ld for ld in inputs["loads"] if _d(ld["at"]) >= start]
     lines, used_known = [], set()
     ins = sorted(_ctx_lines(rec, "data_in"), key=lambda ln: ORDER_IN.index(ln["field"]) if ln["field"] in ORDER_IN else 99)
@@ -670,83 +658,74 @@ def build(inputs: dict, rec: dict) -> dict:
     for ln in _ctx_lines(rec, "data_out"):
         lines.extend(_out_lines(pg, inputs, rec, ln, start, end, known, used_known, support))
     _never_left_ipad(pg, known, used_known, support, unchecked)
-    if pg.v07:
-        for line in lines:  # a count that names no issue is never the opener: it goes in the details
-            if line["rows"]:
-                line["details"], line["said"] = line["said"] + line["details"], []
-        subs = inputs.get("subscriptions")
-        if subs is not None:
-            active = [s_["plan"] for s_ in subs if s_["status"] == "active"]
-            if active:
-                f = pg.fact(", ".join(active), kind="org", metric="known", source="live_table")
-                shown = [a for a in active if not plain_words.hits(a, reader="note")]  # a plan named in a code word
-                more = len(active) - len(shown)
-                fm = [pg.num(more, "org", source="live_table", scope="plans_more")] if more else []
-                support.append(pg.say(f"Subscriptions, read {day_words(V07_DAY)}: {_n(len(active), 'active plan')} "
-                                      f"({_join(shown + ([f'{more} more'] if more else []))}).",
-                                      [pg.day(V07_DAY), pg.num(len(active), "org", source="live_table", scope="plans"), f]
-                                      + fm))
-            else:
-                unchecked.append(pg.say(f"Subscriptions, read {day_words(V07_DAY)}: 0 plans on record, so which "
-                                        "products the client has couldn't be read from them; its files are listed as "
-                                        "they come in.",
-                                        [pg.day(V07_DAY), pg.num(0, "org", source="live_table", scope="plans")]))
-            portal = has_product(subs, "portal")
-            if portal is None and active and any(ln["file"].startswith("Sales Portal") for ln in lines):
-                support.append(pg.say("The plans are named by tier, not by product, so the plan list doesn't say "
-                                      "whether the Sales Portal is part of them; its two files are listed since they "
-                                      "update nightly."))
-            if portal is False:  # Kylor, 2026-11-18: a product the client doesn't have never gets a line
-                gone = [ln for ln in lines if ln.get("product") == "portal"]
-                lines = [ln for ln in lines if ln not in gone]
-                if gone:
-                    support.append(pg.say(f"The Sales Portal isn't among the client's plans (read {day_words(V07_DAY)}), "
-                                          f"so {_join([ln['file'].lower() for ln in gone])} "
-                                          f"{'isn' if len(gone) == 1 else 'aren'}'t listed here.", [pg.day(V07_DAY)]))
-                    for k in _match_known(known, "portal history", "note", used_known):
-                        support.append(_say_known(pg, k))
+    for k in [k for k in known if (k.get("explains") or {}).get("removed_asked")]:  # a removal the client asked for
+        used_known.add(k["id"])
+        support.append(pg.p("page.removed_asked", [pg.fact(k["says"], kind="org", metric="known",
+                                                            source="context_record")], says=k["says"]))
+    for line in lines:  # a count that names no issue is never the opener: it goes in the details
+        if line["rows"]:
+            line["details"], line["said"] = line["said"] + line["details"], []
+    if subs is not None:
+        active = [s_["plan"] for s_ in subs if s_["status"] == "active"]
+        if active:
+            f = pg.fact(", ".join(active), kind="org", metric="known", source="live_table")
+            shown = [a for a in active if not plain_words.hits(a, reader="note")]  # a plan named in a code word
+            more = len(active) - len(shown)
+            fm = [pg.num(more, "org", source="live_table", scope="plans_more")] if more else []
+            support.append(pg.p("subs.active", [pg.day(V07_DAY), pg.num(len(active), "org", source="live_table",
+                                                                         scope="plans"), f] + fm,
+                                day=V07_DAY, n=len(active), plans=shown + ([f"{more} more"] if more else [])))
+        else:
+            unchecked.append(pg.p("subs.none", [pg.day(V07_DAY), pg.num(0, "org", source="live_table", scope="plans")],
+                                  day=V07_DAY))
+        portal = inputs["_portal"]
+        named_by_use = [ln for ln in lines if ln.get("product") == "portal" and ln.get("named_by_use")]
+        if portal is None and active and named_by_use:  # Kylor, 2026-11-18 late: named by what they do (note 4)
+            support.append(pg.p("subs.portal_named", [pg.fact(", ".join(active), kind="org", metric="known",
+                                                              source="live_table"),
+                                                      pg.fact("eCat Online's Sales Portal pages read the portal order "
+                                                              "and invoice files (app/helpers/ecat_permissions_helper.rb:"
+                                                              "20-28; app/controllers/ecat_orders_controller.rb:5); the "
+                                                              "iPad's sales history is the sales history file only "
+                                                              "(app/models/sales_data.rb:31-40)", kind="org",
+                                                              metric="code_behavior", source="server_code")],
+                                files=[ln["file"] for ln in named_by_use], one=len(named_by_use)))
+        if portal is False:  # Kylor, 2026-11-18: a product the client doesn't have never gets a line
+            gone = [ln for ln in lines if ln.get("product") == "portal"]
+            lines = [ln for ln in lines if ln not in gone]
+            if gone:
+                support.append(pg.p("subs.no_portal", [pg.day(V07_DAY)], day=V07_DAY,
+                                    files=[ln["file"].lower() for ln in gone], one=len(gone)))
+                for k in _match_known(known, "portal history", "note", used_known):
+                    support.append(_say_known(pg, k))
     for line in lines:  # each line's notes for support and what couldn't be read, said under the file's name
         support += [dict(s, file=line["file"]) for s in line["support"]]
         unchecked += [dict(s, file=line["file"]) for s in line["unchecked"]]
-    unchecked.append(pg.say("How many rows each file held isn't something eCat keeps, so what came in is counted in "
-                            "customers and products, not file size."))
+    unchecked.append(pg.p("page.rows"))
     fr = inputs.get("follows")
     if fr:
         last_day = str(_d(fr["to"]) - timedelta(days=1))
         if any(ln.get("used_follow") for ln in lines):  # only where the page rests something on that read
-            unchecked.append(pg.say(
-                "eCat keeps the day a product last changed, not the day it was added, so \"added or changed\" is the "
-                "closest this page can say; a product taken out and brought back counts as an old one. Products changed "
-                f"after {day_words(last_day)} weren't part of that read. It ran on {day_words(fr['read_on'])}, so a "
-                f"product that lacked something on {day_words(inputs['as_of'])} and got it by then reads as fine.",
-                [pg.day(last_day), pg.day(fr["read_on"]), pg.day(inputs["as_of"])]))
-        unseen = [LACKS[ln["unseen"]] for ln in lines if ln.get("unseen")]
+            unchecked.append(pg.p("page.follows_read", [pg.day(last_day), pg.day(fr["read_on"]), pg.day(inputs["as_of"])],
+                                  last=last_day, read_on=fr["read_on"], as_of=inputs["as_of"]))
+        unseen = [P.text("lacks." + ln["unseen"]) for ln in lines if ln.get("unseen")]
         if unseen:  # round 3, 4: no second saved read counts these, and the one read's window may hold no product
-            unchecked.append(pg.say(
-                f"Whether there are products without {_join(unseen)} couldn't be checked. The one read that counts them "
-                f"(run {day_words(fr['read_on'])}) looks only at products last changed by {day_words(last_day)}, a "
-                "products update here re-dates the whole set of products, and no saved read shows how many products that "
-                "read looked at.", [pg.day(fr["read_on"]), pg.day(last_day)]))
-        whole = [LACKS[ln["whole"]] for ln in lines if ln.get("whole")]
+            unchecked.append(pg.p("page.unseen", [pg.day(fr["read_on"]), pg.day(last_day)], lacks=unseen,
+                                  read_on=fr["read_on"], last=last_day))
+        whole = [P.text("lacks." + ln["whole"]) for ln in lines if ln.get("whole")]
         if whole:  # round 3, 8: only the files it is true of
             oldest = inputs["products_changed_from"]
-            unchecked.append(pg.say(f"The earliest last change among the products is {day_words(oldest)}, after "
-                                    f"{'that file' if len(whole) == 1 else 'those files'}'s last "
-                                    f"update{'' if len(whole) == 1 else 's'}, so whether the products without "
-                                    f"{' or '.join(whole)} are new since then can't be told.".replace("files's", "files'"),
-                                    [pg.day(oldest)]))
-    if pg.v07:  # every status word cites the fact its rule rests on, or the build fails (§11, lesson 4)
-        for line in lines:
-            status_cite(pg, line)
+            unchecked.append(pg.p("page.whole", [pg.day(oldest)], oldest=oldest, one=len(whole), lacks=whole))
+    for line in lines:  # every status word cites the fact its rule rests on, or the build fails (§11, lesson 4)
+        status_cite(pg, line)
     headline = _headline(pg, lines)
     names = sorted({it for line in lines for it in line.get("items_named", [])})
     reads = [{"read": "product names", "what": "products: item number, name and short description for the items "
                                               "named on this page, this client only", "items": len(names),
               "waits_on": "Kylor's yes"}] if names and inputs.get("item_names") is None else []
     reads += [r for line in lines for r in line.get("reads_to_ask", [])] + [r for s in support for r in s.get("reads_to_ask", [])]
-    footer = pg.say(f"This page covers {day_words(start)} to {day_words(end)}; a file's last update can be older, from "
-                    f"the import history back to {day_words(_history_start(inputs))}.",
-                    [pg.day(start), pg.day(end), pg.day(_history_start(inputs))])
+    footer = pg.p("footer.window", [pg.day(start), pg.day(end), pg.day(_history_start(inputs))], start=start, end=end,
+                  first=_history_start(inputs))
     return {"code": inputs["code"], "as_of": as_of, "from": str(start), "version": VERSION,
             "read_from": reads_used(inputs), "footer": footer["text"],
             "v07": pg.v07,
@@ -754,7 +733,7 @@ def build(inputs: dict, rec: dict) -> dict:
             "scrubbed": bool(inputs.get("scrubbed")), "headline": headline, "lines": lines,
             "support": support, "unchecked": unchecked,
             "reads_to_ask": reads, "known_used": sorted(used_known | pg.used_known), "facts": len(pg.reg),
-            "sentences_checked": len(pg.checked)}
+            "sentences_checked": len(pg.checked), "patterns_used": dict(sorted(pg.patterns_used.items()))}
 
 
 class StatusUncited(ValueError):
@@ -762,11 +741,12 @@ class StatusUncited(ValueError):
 
 
 def status_cite(pg, line: dict) -> dict:
-    """The status word on a v0.7 line, said through say() with the facts its rule rests on (plan/PROCESS_REVIEW_PLAN.md
-    §11, lesson 4): Needs attention and Confirm rest on their rows' facts; a file coming in that is Up to date or Live
-    rests on its rhythm (the context record's rhythm line, with its source: the record or server code) and what came in
-    against it; a line going out rests on the facts it states (counts read, the record's line). A status with no such
-    cite raises StatusUncited: the page is never built with a status that rests on nothing."""
+    """The status word on a v0.7 line, said through its pattern with the facts its rule rests on
+    (plan/PROCESS_REVIEW_PLAN.md §11, lesson 4): Needs attention and Confirm rest on their rows' facts; a file coming
+    in that is Up to date or Live rests on its rhythm (the context record's rhythm line, with its source: the record or
+    server code) and what came in against it; a line going out rests on the facts it states (counts read, the record's
+    line). A status with no such cite raises StatusUncited: the page is never built with a status that rests on
+    nothing."""
     word = line["status"]
     if word in ("Needs attention", "Confirm"):
         kind = "attention" if word == "Needs attention" else "confirm"
@@ -783,7 +763,7 @@ def status_cite(pg, line: dict) -> dict:
     rests = list(dict.fromkeys(c for c in rests if pg.reg[c]))
     if not rests:
         raise StatusUncited(f"{pg.code} {line['file']}: status {word!r} cites no fact its rule rests on ({need})")
-    said = pg.say(f"{word}.", rests, part="status")
+    said = pg.p("word.status", rests, part="status", word=word)
     line["status_cites"] = [{"id": c, "source": pg.reg[c].source, "metric": pg.reg[c].metric} for c in rests]
     line["status_said"] = said
     return said
@@ -805,111 +785,74 @@ def reads_used(inputs: dict) -> str:
     b13 = [w for k, w in (("product_names", "product names"), ("unsaved_orders", "unsaved orders, by order")) if r.get(k) == "ok"]
     b17 = [w for k, w in (("order_fields", "the order fields and the user groups they are assigned to"),
                           ("follows_products", "products added or changed since each file's last update")) if r.get(k) == "ok"]
-    text = f"Built from the saved reads of {day_words(inputs['as_of'])}"
-    if b13:
-        text += f", the reads of {BATCH_DAY} ({_join(b13)})"
-    if b17:
-        text += f" and the reads of {V06_DAY} ({_join(b17)})"
+    b18 = []
     if r.get("subscriptions") == "ok" or inputs.get("context_read_on"):  # the v0.7 reads, where they were run
         b18 = (["subscriptions"] if r.get("subscriptions") == "ok" else []) + (
             ["tickets and emails"] if inputs.get("context_read_on") else [])
-        text += f", and the reads of {day_words(V07_DAY)} ({_join(b18)})"
-    return text + ". No reads since."
+    return P.text("footer.reads", as_of=inputs["as_of"], b13=b13, b13_day=BATCH_DAY, b17=b17, b17_day=V06_DAY, b18=b18,
+                  b18_day=P.day(V07_DAY), late=[], late_day="")
 
 
-def steps_of(fix: str) -> list[str]:
-    """A fix written as one sentence, as numbered steps (Kylor, 2026-11-18: "the fix as numbered steps"): split where
-    it says "then", each step a sentence of its own."""
-    parts = re.split(r";\s+then\s+|,\s+then\s+|\.\s+Then\s+|;\s+(?=[a-z])", fix.strip())
-    out = []
-    for p_ in parts:
-        p_ = p_.strip().rstrip(".")
-        if p_:
-            out.append(p_[:1].upper() + p_[1:] + ".")
-    return out
 
 
-def row(pg, wrong: dict, why: str, fix: str, why_cites=(), fix_cites=(), *, again: str | None = None, again_cites=(),
-        details=(), short: str = "", many: str = "", about: str | None = None, steps=None, conds: str | None = None) -> dict:
-    """A row under a line, for the client's admin (LOCKED 45(a), 52(d)): what's wrong in one plain sentence, why it
-    matters, how to fix this one, and, where a setting would stop it happening again, that setting. Order numbers, reps
-    and import messages sit in the row's details. Each part is checked. On a v0.7 page it is a v0.7 row: the issue, why
-    it matters, the fix as numbered steps, and what tickets and emails hold on it (about: its on-record key)."""
-    if pg.v07:
-        return row7(pg, "attention", wrong["text"], why, list(wrong["cites"]) + list(why_cites) + list(fix_cites),
-                    steps=steps or steps_of(fix), again=again, again_cites=again_cites,
-                    record=_on_record(pg, pg.known, None, about), details=details, short=short, many=many,
-                    conds=conds)
-    w = pg.say(why, list(why_cites), part="row")
-    f = pg.say("How to fix it: " + fix, list(fix_cites), part="row")
-    text = "What's wrong: " + wrong["text"] + "\nWhy it matters: " + w["text"] + "\n" + f["text"]
-    parts, cites = ["wrong", "why", "fix"], wrong["cites"] + w["cites"] + f["cites"]
-    if again:
-        a = pg.say("To stop it happening again: " + again, list(again_cites), part="row")
-        text, parts, cites = text + "\n" + a["text"], parts + ["again"], cites + a["cites"]
-    return {"kind": "attention", "text": text, "cites": cites, "parts": parts, "details": list(details), "short": short,
-            "many": many}
 
 
-def confirm(pg, see: dict, ask: str, yes: str, no: str, cites=(), *, details=(), short: str = "") -> dict:
-    """A Confirm row (LOCKED 52(b)): what we see, a yes or no the client can answer, and what happens on each."""
-    q = pg.say("Confirm: " + ask[:1].upper() + ask[1:], list(cites), part="row")
-    y = pg.say("If yes: " + yes, list(cites), part="row")
-    n = pg.say("If no: " + no, list(cites), part="row")
-    return {"kind": "confirm", "text": "What we see: " + see["text"] + "\n" + q["text"] + "\n" + y["text"] + "\n" + n["text"],
-            "cites": see["cites"] + list(cites), "parts": ["see", "ask", "yes", "no"], "details": list(details),
-            "short": short}
 
 
 def _on_record(pg, known, used, about: str) -> tuple[str, list]:
     """What tickets and emails hold on a row's issue (v0.7, call 7 and 9): the sourced known line for it, or "nothing
     on record"; never that nobody asked. When they weren't read for this client, it says so."""
     if not pg.context_day:
-        return "tickets and emails weren't read for this page.", []
+        return P.text("record.unread"), []
     day = pg.day(pg.context_day)
     for k in known or ():
         if about and (k.get("explains") or {}).get("on_record") == about:
             if used is not None:
                 used.add(k["id"])
             pg.used_known.add(k["id"])
-            return k["says"], [day, pg.fact(k["says"], kind="org", metric="known", source="context_record")]
-    return W("none", day=day_words(pg.context_day)), [day]
+            return P.text("record.says", says=k["says"]), [day, pg.fact(k["says"], kind="org", metric="known",
+                                                                        source="context_record")]
+    return P.text("record.none", day=pg.context_day), [day]
 
 
-def row7(pg, kind: str, issue: str, why: str, cites=(), *, more=(), steps=(), again: str | None = None, again_cites=(),
-         yes: str | None = None, record=("", ()), details=(), short: str = "", many: str = "",
-         conds: str | None = None) -> dict:
-    """A v0.7 row (Kylor, 2026-11-18): the issue itself in the first sentence, then why it matters, then the fix as
-    numbered steps that say where to click. A Confirm row draws its reply choices: a box for "yes, this is right, stop
-    flagging it", a box for "no, fix it" with its steps, and a notes box. Drawn only: nothing is wired or sent. An
-    open ticket on the same issue is named on the row, or "nothing on record". Every sentence is checked."""
+def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), details=(), conds: str | None = None,
+         again_cites=()) -> dict:
+    """A v0.7 row from its situation's pattern (Kylor, 2026-11-18; LOCKED 54): the issue itself in the first sentence,
+    then why it matters, then the fix as numbered steps that say where to click. A Confirm row draws its reply choices:
+    a box for "yes, this is right, stop flagging it", a box for "no, fix it" with its steps, and a notes box. Drawn only:
+    nothing is wired or sent. An open ticket on the same issue is named on the row, or "nothing on record". Every
+    sentence is checked."""
     cites = list(cites)
-
-    def s(text):
-        return pg.say(text, cites, part="row")["text"]
-
     if conds is not None:  # the fix's full list of conditions in server code, each with its file and line
         cites.append(_conds_fact(pg, conds))
-    out, parts = [s(issue)] + [s(m) for m in more], ["issue"]
-    out.append(s(W("why") + why))
+    pp = P.row_parts(pid, **slots)
+
+    def s(text, part):
+        return pg.say(text, cites, part="row", _pid=f"{pid}:{part}")["text"]
+
+    out, parts = [s(pp["opener"], "opener")] + [s(m, "more") for m in pp.get("more", [])], ["issue"]
+    out.append(pg.p("part.why", cites, part="row", x=pp["why"])["text"])
     parts.append("why")
-    numbered = [f"{i}. " + pg.say(t, cites, part="row", gate_as=f"{i}. {t}")["text"] for i, t in enumerate(steps, 1)]
+    numbered = [f"{i}. " + pg.say(t, cites, part="row", gate_as=f"{i}. {t}", _pid=f"{pid}:steps")["text"]
+                for i, t in enumerate(pp["steps"], 1)]
     if kind == "attention":
         out += [W("steps")] + numbered
         parts.append("steps")
     else:
         # the drawn box is not part of the checked sentence (the claim check reads "[ ]" as a status tag)
-        out += ["[ ] " + s(W("yes") + yes), "[ ] " + W("no")] + numbered + [W("notes")]
+        out += ["[ ] " + pg.p("part.yes", cites, part="row", x=pp["yes"])["text"], "[ ] " + W("no")] + numbered + \
+               [W("notes")]
         parts += ["yes", "no", "notes"]
-    if again:
-        out.append(pg.say(W("again") + again, cites + list(again_cites), part="row")["text"])
+    if pp.get("again"):
+        out.append(pg.p("part.again", cites + list(again_cites), part="row", x=pp["again"])["text"])
         parts.append("again")
     text, rc = record
     cites += list(rc)
-    out.append(s(W("record") + text))
+    out.append(pg.p("part.record", cites, part="row", x=text)["text"])
     parts.append("record")
+    short = pp.get("short", "")
     return {"kind": kind, "text": "\n".join(out), "cites": cites, "parts": parts, "details": list(details),
-            "short": short, "many": many, "v07": True, "conds": conds}
+            "short": short, "many": pp.get("many") or short, "v07": True, "conds": conds, "pattern": pid}
 
 
 def _add_row(line: dict, r: dict) -> None:
@@ -925,41 +868,6 @@ def _add_row(line: dict, r: dict) -> None:
         line.setdefault("whys", []).append((r["kind"], r["short"], r.get("many") or r["short"]))
 
 
-ROW_WHY = {
-    "email_invalid": "Reps can't see or order for {that} on the iPad until {it} come{s} in.",
-    "name_too_long": "Reps can't see or order for {that} on the iPad until {it} come{s} in.",
-    "state_blank": "Reps can't see or order for {that} on the iPad until {it} come{s} in.",
-    "code_taken": "The second line for that customer number is skipped, so whatever it held (another ship-to) isn't "
-                  "on the iPad.",
-    "listed_twice": "eCat warns the stock shown on the iPad may be wrong for those items.",
-    "no_item_number": "Those lines bring nothing in.",
-    "second_file_item": "Those lines bring nothing in, so what they carried for those items isn't on the iPad.",
-    "wrong_columns": "Those lines bring nothing in.",
-    "header_blank": "The column under the blank heading isn't read.",
-    "picture_name": "Those products show without that picture on the iPad.",
-    "no_category": "They show under Other on the iPad, not in their own category.",
-    "custom_field_missing": "What eCat keeps for those custom fields on the products in that file wasn't checked.",
-    "other": "What this changes isn't something the import messages say.",
-}
-ROW_FIX = {
-    "email_invalid": "correct the buyer email for {that} where the {file} file comes from; the next file brings {it} "
-                     "in.",
-    "name_too_long": "shorten the buyer last name for {that} where the {file} file comes from; the next file brings "
-                     "{it} in.",
-    "state_blank": "add the billing state for {that} where the {file} file comes from; the next file brings {it} in.",
-    "code_taken": "take the repeated customer number out of the customers file, or give the second line its own "
-                  "number.",
-    "listed_twice": "take the repeated lines out of the inventory file.",
-    "no_item_number": "give each line its item number in the products file.",
-    "second_file_item": "add those items to the main products file, or take their lines out of the second file.",
-    "wrong_columns": "correct those lines so each has the same columns as the heading row.",
-    "header_blank": "give the column a heading in the file, or take it out.",
-    "picture_name": "correct the picture name in the products file.",
-    "no_category": "give each a category in the products file.",
-    "custom_field_missing": "add the custom field columns to the products file, or ask SuperCat support to take out "
-                            "the custom fields no longer used.",
-    "other": "ask SuperCat support to read those lines in the file.",
-}
 
 
 def _line(direction: str, name: str, sender: str, status: str, rhythm: str = "") -> dict:
@@ -980,7 +888,7 @@ def _match_known(known, file_key: str, kind: str, used: set):
 
 def _say_known(pg: Page, k: dict) -> dict:
     fid = pg.fact(k["says"], kind="org", metric="known", source="context_record")
-    return pg.say("Known: " + k["says"], [fid], part="known")
+    return pg.p("known.says", [fid], part="known", says=k["says"])
 
 
 RHYTHM_WORDS = {"day": "nightly", "twice_a_day": "twice a day", "week": "weekly", "month": "monthly",
@@ -993,14 +901,16 @@ MONTHS = ("January", "February", "March", "April", "May", "June", "July", "Augus
 def _in_line(pg, inputs, rec, ln, loads, start, end, known, used) -> dict:
     """One file coming in, judged against its own rhythm (LOCKED 52(a))."""
     field, val = ln["field"], ln["value"]
-    name = FILE_NAMES.get(field, field)
+    name, by_use = _file_name(field, inputs)
     r = val.get("rhythm") or {}
     kind = r.get("kind") or "by_hand"
     assert kind in RHYTHMS, kind
     mine = sorted((ld for ld in loads if ld["feed"] == field), key=lambda x: x["at"])
     last = r.get("last") or file_last(inputs, field)
-    line = _line("in", name, (pg.v07 and val.get("plain_v07")) or val.get("plain") or val["schedule"], "Up to date", kind)
+    line = _line("in", name, val.get("plain_v07") or val.get("plain") or val["schedule"], "Up to date", kind)
     line["product"] = PRODUCT_OF.get(field)
+    line["named_by_use"] = by_use
+    line["field"] = field
     mover = str(val.get("mover", ""))
     line["ours"] = "SuperCat" in mover and "client" not in mover.split("SuperCat")[0]
     # the rhythm this line's status rests on: the record line's own words, its source (LOCKED 52(a); §11 lesson 4)
@@ -1010,14 +920,11 @@ def _in_line(pg, inputs, rec, ln, loads, start, end, known, used) -> dict:
         y, m = (int(v) for v in r["setup_month"].split("-"))
         month = pg.fact(f"{MONTHS[m - 1]} {y}", kind="load", metric="date", source="context_record")
         cites = [month, pg.fact(y, kind="load", metric="year", source="context_record")]
-        if pg.v07:  # Kylor, 2026-11-18: "Set at setup" is "Live", with when it was loaded (LOCKED 53(a))
-            line["status"] = W("live")
-            line["said"].append(pg.say(W("loaded", month=f"{MONTHS[m - 1]} {y}"), cites))
-            if r.get("waits_on"):
-                line["said"].append(_record_says(pg, W("waits", what=r["waits_on"])))
-        else:
-            line["status"] = "Set at setup"
-            line["said"].append(pg.say(f"Set at setup in {MONTHS[m - 1]} {y}; nothing has changed it since.", cites))
+        line["status"] = W("live")  # Kylor, 2026-11-18: "Set at setup" is "Live", with when it was loaded (53(a))
+        line["said"].append(pg.p("rhythm.live", cites, month=f"{MONTHS[m - 1]} {y}"))
+        if r.get("waits_on"):
+            line["said"].append(pg.p("waits.on", [pg.fact(r["waits_on"], kind="org", metric="known",
+                                                          source="context_record")], what=r["waits_on"]))
         line["rests"] += cites
     elif kind == "automated":
         _automated(pg, inputs, rec, ln, mine, line, r, start, end, known, used)
@@ -1025,17 +932,14 @@ def _in_line(pg, inputs, rec, ln, loads, start, end, known, used) -> dict:
         how = "Follows products" if kind == "follows_products" else "Sent by hand"
         if val.get("effect") == "not_a_feed":
             how = "Run by hand"
-        if last and pg.v07:  # Kylor, 2026-11-18: "sent by hand" means nothing to a client; "follows products" goes
+        if last:  # Kylor, 2026-11-18: "sent by hand" means nothing to a client; "follows products" goes
             fd = pg.day(last)
-            line["said"].append(pg.say(W("manual", day=day_words(last)) if kind == "by_hand" else
-                                       W("last", day=day_words(last)), [fd]))
+            line["said"].append(pg.p("rhythm.manual" if kind == "by_hand" else "rhythm.last", [fd], day=last))
             line["rests"].append(fd)
-        elif last:
-            line["said"].append(pg.say(f"{how}; last update {day_words(last)}.", [pg.day(last)]))
         else:
-            line["said"].append(pg.say(f"{how}."))
-            line["unchecked"].append(pg.say("When it was last updated isn't in the import history."))
-    if pg.v07 and val.get("unchecked"):  # what the record says the reads can't show about this file
+            line["said"].append(pg.p("rhythm.none", how=how))
+            line["unchecked"].append(pg.p("line.no_last"))
+    if val.get("unchecked"):  # what the record says the reads can't show about this file
         line["unchecked"].append(_record_says(pg, val["unchecked"]))
     _follow(pg, inputs, field, line, last)
     _count_sentence(pg, inputs, field, line)
@@ -1044,9 +948,6 @@ def _in_line(pg, inputs, rec, ln, loads, start, end, known, used) -> dict:
     return line
 
 
-STALE_WHY = {"Inventory": "The iPads show stock as of the last file that came in.",
-             "Customers": "The iPads show the customer list as of the last file that came in.",
-             "Products": "The iPads show the products as of the last file that came in."}
 
 
 def _slots(every: str, end: date, n: int = LAST_EXPECTED) -> list[tuple[date, date]]:
@@ -1073,25 +974,18 @@ def _automated(pg, inputs, rec, ln, mine, line, r, start, end, known, used) -> N
     assert every in EVERY, every
     rule = _feed_rule(rec, field) or _rule_from_schedule(ln)
     good = [ld for ld in mine if not ld["fatal"]]
-    fix = ("SuperCat runs this job: support finds why it stopped and runs it again." if line["ours"] else
-           "send the file again from where it comes from; the next good file brings everything in.")
-    why = STALE_WHY.get(field, f"What eCat shows for {name.lower()} is as of the last file that came in.")
     if every in ("week", "month"):
         hist = [ld for ld in inputs["loads"] if ld["feed"] == field and not ld["fatal"]]
         first_seen = min((_d(ld["at"]) for ld in hist), default=end)
         slots = [s for s in _slots(every, end) if s[1] >= first_seen]
         missed = [s for s in slots if not any(s[0] <= _d(ld["at"]) <= s[1] for ld in hist)]
-        unit = every
         got = len(slots) - len(missed)
         gf, sf = pg.num(got, "load"), pg.num(len(slots), "load", "total")
         line["rests"] += [gf, sf]
-        line["said"].append(pg.say(
-            f"Automated, {RHYTHM_WORDS[every]}; it came in on {got} of its last {len(slots)} {unit}s.", [gf, sf]))
+        line["said"].append(pg.p("rhythm.every", [gf, sf], every=RHYTHM_WORDS[every], got=got, of=len(slots), unit=every))
         if slots and (slots[-1] in missed or len(missed) > 1):
-            when = dates_words([s[0] for s in missed])
-            _add_row(line, row(pg, pg.say(f"The {name.lower()} file didn't come in for the {unit}s starting {when}.",
-                                          pg.days_fact([s[0] for s in missed]), part="row"), why, fix,
-                               short=f"the {name.lower()} file didn't come in", conds="file_again", about="file_missed"))
+            _add_row(line, _file_row(pg, line, field, pg.days_fact([s[0] for s in missed]),
+                                     when=[s[0] for s in missed], unit=every))
         return
     if every in ("hour", "twice_a_day"):
         days = [end - timedelta(days=i) for i in range(LAST_EXPECTED)][::-1]
@@ -1102,22 +996,19 @@ def _automated(pg, inputs, rec, ln, mine, line, r, start, end, known, used) -> N
         if mine:
             hc = [pg.num(len(days) - len(missed), "load"), pg.num(len(days), "load", "total"), pg.day(mine[-1]["at"])]
             line["rests"] += hc
-            line["said"].append(pg.say(
-                f"Automated, {RHYTHM_WORDS[every]}; it came in on {len(days) - len(missed)} of the last {len(days)} days, "
-                f"the last on {day_words(mine[-1]['at'])}.", hc))
-            line["details"].append(pg.say(f"{_n(len(mine), 'update')} on {_n(len(all_days), 'day')} from "
-                                          f"{day_words(start)} to {day_words(end)}.",
-                                          [pg.num(len(mine), "load"), pg.num(len(all_days), "load", scope="days"),
-                                           pg.day(start), pg.day(end)]))
+            line["said"].append(pg.p("rhythm.daily_last", hc, every=RHYTHM_WORDS[every], got=len(days) - len(missed),
+                                     of=len(days), last=mine[-1]["at"]))
+            line["details"].append(pg.p("count.updates", [pg.num(len(mine), "load"),
+                                                          pg.num(len(all_days), "load", scope="days"), pg.day(start),
+                                                          pg.day(end)],
+                                        loads=len(mine), days=len(all_days), start=start, end=end))
         else:
-            line["said"].append(pg.say(f"Automated, {RHYTHM_WORDS[every]}."))
+            line["said"].append(pg.p("rhythm.bare", every=RHYTHM_WORDS[every]))
         if not mine or end in missed or len(missed) > 1 or failed_now:
-            what = (f"The latest {name.lower()} file, on {day_words(mine[-1]['at'])}, wasn't used" if failed_now and mine
-                    else f"The {name.lower()} file didn't come in on {dates_words(missed)}" if missed
-                    else f"The {name.lower()} file hasn't come in")
-            _add_row(line, row(pg, pg.say(what + ".", ([pg.day(mine[-1]["at"])] if failed_now and mine else
-                                                       pg.days_fact(missed)), part="row"), why, fix,
-                               short=f"the {name.lower()} file didn't come in", conds="file_again", about="file_missed"))
+            if failed_now and mine:
+                _add_row(line, _file_row(pg, line, field, [pg.day(mine[-1]["at"])], latest=mine[-1]["at"]))
+            else:
+                _add_row(line, _file_row(pg, line, field, pg.days_fact(missed), when=missed))
         return
     # every day: counted at its nightly hour (the record's usual time); an update at another hour that day still
     # brings the whole file, so the night is a detail, not a miss (rulings B, Nov 17; LOCKED 52(a))
@@ -1137,71 +1028,62 @@ def _automated(pg, inputs, rec, ln, mine, line, r, start, end, known, used) -> N
     got7 = len(last7) - len(gone7)
     f7, a7 = pg.num(got7, "load", scope="last7"), pg.num(len(last7), "load", "total", scope="last7")
     line["rests"] += [f7, a7]
-    line["said"].append(pg.say(W("nightly", got=got7, of=len(last7))
-                               + (f" (nothing came {dates_words(gone7)})." if gone7 else "."),
-                               [f7, a7] + pg.days_fact(gone7)))
+    line["said"].append(pg.p("rhythm.nightly", [f7, a7] + pg.days_fact(gone7), got=got7, of=len(last7), gone=gone7))
     failed_now = bool(mine) and mine[-1]["fatal"]
     if end in nothing or len(gone7) > 1 or failed_now:
-        what = (f"The latest {name.lower()} file, on {day_words(mine[-1]['at'])}, wasn't used" if failed_now else
-                f"The nightly {name.lower()} file didn't come in on {dates_words(gone7)}")
-        _add_row(line, row(pg, pg.say(what + ".", [pg.day(mine[-1]["at"])] if failed_now else pg.days_fact(gone7),
-                                      part="row"), why, fix, short=f"the {name.lower()} file didn't come in", conds="file_again", about="file_missed"))
+        if failed_now:
+            _add_row(line, _file_row(pg, line, field, [pg.day(mine[-1]["at"])], latest=mine[-1]["at"]))
+        else:
+            _add_row(line, _file_row(pg, line, field, pg.days_fact(gone7), when=gone7, nightly=True))
     # the details: every night since the watch date, each missed night dated
     got = len(expect) - len(missed)
-    text = f"From {day_words(watch)} to {day_words(end)} it came in at its nightly hour on {got} of {len(expect)} nights."
     cites = [pg.num(got, "load"), pg.num(len(expect), "load", "total"), pg.day(watch), pg.day(end)]
     later = [d for d in missed if len(off.get(d, [])) == 1]
+    bits = []
     if missed:
-        bits = []
         other = [d for d in missed if d in off and d not in later]
         if nothing:
-            bits.append(f"Nothing came {dates_words(nothing)}")
+            bits.append(P.text("count.nights.nothing", d=nothing))
             cites += pg.days_fact(nothing)
         if other:
-            bits.append(f"on {dates_words(other)} the nightly file didn't come, but updates came at other hours")
+            bits.append(P.text("count.nights.other", d=other))
             cites += pg.days_fact(other)
         for d in later:
             hr = _local(off[d][0]["at"]).hour
             part = "morning" if hr < 12 else "afternoon" if hr < 18 else "evening"
-            bits.append(f"{day_words(d)}'s {'files' if bundle else 'file'} came in the {part} instead of overnight")
+            bits.append(P.text("count.nights.later", d=d, bundle=bundle, part=part))
             cites += pg.days_fact([d])
-        text += " " + "; ".join(bits) + "."
     if missed or got != len(last7):
-        line["details"].append(pg.say(text, cites))
+        line["details"].append(pg.p("count.nights", cites, watch=watch, end=end, got=got, of=len(expect),
+                                    bits="; ".join(bits)))
     after = [d for d in nothing if d + timedelta(days=1) in on_time]
     if after and val.get("effect") in ("replace", "replace_unless_delta"):
-        line["details"].append(pg.say(f"The next night's file came in after {dates_words(after)}, and each file "
-                                      "replaces the whole set.", pg.days_fact(after)))
+        line["details"].append(pg.p("count.next_night", pg.days_fact(after), d=after))
     ks = _match_known(known, field, "missed", used)
     explained = {_d(x) for k in ks for x in k["explains"]["missed"]}
     for k in ks:
         own = [d for d in missed if d in {_d(v) for v in k["explains"]["missed"]}]
         back = min((d for d in on_time if own and d > max(own)), default=None)
         if k.get("cause") and own and back:  # this file's own nights, never the job's as a whole
-            text = (f"Known: {k['cause']}; this file's nightly run didn't come at its hour on {dates_words(own)} and came "
-                    f"back on {day_words(back)}.")
-            line["details"].append(pg.say(text, [pg.fact(k["cause"], kind="org", metric="known", source="context_record")]
-                                          + pg.days_fact(own + [back]), part="known"))
+            line["details"].append(pg.p("night.known", [pg.fact(k["cause"], kind="org", metric="known",
+                                                                 source="context_record")] + pg.days_fact(own + [back]),
+                                        part="known", cause=k["cause"], own=own, back=back))
         elif own or not k.get("cause"):
             line["details"].append(_say_known(pg, k))
     unexplained = [d for d in missed if d not in explained]
     if unexplained:
-        line["unchecked"].append(pg.say(f"Why the nightly run of {dates_words(unexplained)} was missed isn't shown by "
-                                        "what we read.", pg.days_fact(unexplained)))
+        line["unchecked"].append(pg.p("night.unexplained", pg.days_fact(unexplained), d=unexplained))
     if end in missed and end in off:  # the day counts as in (stock was updated); how it came in is for support
         hours = [_local(ld["at"]).hour for ld in off[end]]
         part = "morning" if max(hours) < 12 else "afternoon" if max(hours) < 18 else "day"
-        line["support"].append(pg.say(
-            f"The nightly run of {day_words(end)} didn't come at its hour; {_n(len(off[end]), 'update')} came later that "
-            f"{part}, so the day counts as in.", [pg.day(end), pg.num(len(off[end]), "load", scope="latest_off")]))
+        line["support"].append(pg.p("night.late", [pg.day(end), pg.num(len(off[end]), "load", scope="latest_off")],
+                                    d=end, n=len(off[end]), daypart=part))
     if usual:
         extra = [ld for ld in mine if _d(ld["at"]) >= watch and _off_schedule(ld["at"], usual) and _d(ld["at"]) not in later]
         if extra:
             xd = sorted({_d(ld["at"]) for ld in extra})
-            line["support"].append(pg.say(
-                f"Not in our notes: since {day_words(watch)} it also came in {_n(len(extra), 'time')} outside the "
-                f"nightly run, on {dates_words(xd)}. Who sends those isn't recorded.",
-                [pg.num(len(extra), "load"), pg.day(watch)] + pg.days_fact(xd)))
+            line["support"].append(pg.p("night.extra", [pg.num(len(extra), "load"), pg.day(watch)] + pg.days_fact(xd),
+                                        watch=watch, n=len(extra), d=xd))
 
 
 def _follow(pg, inputs, field, line, last) -> None:
@@ -1210,35 +1092,35 @@ def _follow(pg, inputs, field, line, last) -> None:
     what = BRINGS.get(field)
     if not what or line["rhythm"] not in ("follows_products", "set_at_setup"):
         return
+    lacks = P.text("lacks." + what)
     fr = inputs.get("follows")
     if not fr:
-        line["unchecked"].append(pg.say(f"Whether products added since its last update lack {LACKS[what]} wasn't read."))
+        line["unchecked"].append(pg.p("page.read_not", lacks=lacks))
         return
     n, day = fr["gaps"][what], fr["days"][what]
     oldest = inputs.get("products_changed_from")
     whole = bool(oldest and last and oldest > last[:19])  # every product changed since: the id test proves none old
-    v07_all = pg.v07 and what == "picture" and bool(inputs.get("no_main_picture"))
+    v07_all = what == "picture" and bool(inputs.get("no_main_picture"))
     if v07_all:  # Kylor, 2026-11-18: products without a main picture are a Confirm on every page, new or not (53(b))
         whole = True
     if whole and what == "picture" and not (inputs.get("no_main_picture") or []) and inputs.get("products"):
         # the picture read of the as-of day alone: every product shows a main picture (round 3, 5)
-        line["said"].append(pg.say(f"No product added since then lacks {LACKS[what]}.",
-                                   [pg.num(0, "item", source="live_table", scope="no_picture")]))
+        line["said"].append(pg.p("count.no_gap", [pg.num(0, "item", source="live_table", scope="no_picture")],
+                                 lacks=lacks))
         return
     if n == 0 and not (whole and what == "picture"):
         # The November 17 read looks only at products last changed by the saved reads' last day. Where every products
         # update re-dates every product, its zero is forced by that window and says nothing (round 3, 2 to 4): the
         # sentence stays only where the read returned something for this client, so it did look at its products.
         if not whole and sum(fr["gaps"].values()) > 0:
-            line["said"].append(pg.say(f"No product added since then lacks {LACKS[what]}.",
-                                       [pg.num(0, "item", source="live_table", scope=f"gap_{what}")]))
+            line["said"].append(pg.p("count.no_gap", [pg.num(0, "item", source="live_table", scope=f"gap_{what}")],
+                                     lacks=lacks))
             line["used_follow"] = True
         else:
             line["unseen"] = what  # said once per page under What we couldn't check; never a status of its own
         return
     rows = [r for r in fr["rows"] if what in r["lacks"]]
     ours = line.get("ours")
-    since = f"since the last {line['file'].lower()} update ({day_words(day)})"
     if whole and what == "picture":  # the names and the count from one read: the picture read of the as-of day
         missing, total = list(inputs.get("no_main_picture") or []), len(inputs.get("products") or [])
         if not missing:
@@ -1246,70 +1128,43 @@ def _follow(pg, inputs, field, line, last) -> None:
         shown, codes, n = [pg.label(i) for i in missing[:8]], missing[:8], len(missing)
         cites = [pg.num(n, "item", source="live_table", scope="no_picture"),
                  pg.num(total, "item", "total", source="live_table")]
-        lead = f"{n:,} of the {total:,} products are without a main picture"
+        lead = P.text("lead.whole", n=n, total=total, lacks=lacks)
     else:
         shown = [f'"{r["name"]}" ({r["item"]})' if r["name"] else r["item"] for r in rows[:6]]
         codes = [r["item"] for r in rows[:6]]
         fn, fd = pg.num(n, "item", source="live_table", scope=f"gap_{what}"), pg.day(day)
         if whole:
             cites = [fn, pg.num(fr["active"], "item", "total", source="live_table", scope="follows_active")]
-            lead = f"{n:,} of the {fr['active']:,} products are without {LACKS[what]}"
+            lead = P.text("lead.whole", n=n, total=fr["active"], lacks=lacks)
         else:
             cites = [fn, fd]
-            lead = f"{n:,} products added or changed {since} are without {LACKS[what]}"
+            lead = P.text("lead.since", n=n, file=line["file"], day=day, lacks=lacks)
             early = [ld for ld in inputs["loads"] if ld["feed"] == "Products" and last and ld["at"][:10] == day and ld["at"] < last]
             if early:  # the read's day starts at midnight: a products update earlier that day is counted too
-                line["unchecked"].append(pg.say(f"The products update earlier on {day_words(day)}, before this file's "
-                                                "last update, is counted in that number too.", [pg.day(day)]))
+                line["unchecked"].append(pg.p("page.early", [pg.day(day)], day=day))
     if whole and not v07_all:
         line["whole"] = what  # said once per page, under What we couldn't check (build())
     if not (whole and what == "picture"):
         line["used_follow"] = True  # the count is the November 17 read's
-    names = (": " + ", ".join(shown) + (f" and {n - len(shown):,} more" if n > len(shown) else "")) if shown else ""
+    more = n - len(shown) if shown and n > len(shown) else 0
     cites += [pg.code_(c) for c in codes + shown] + (
-        [pg.num(n - len(shown), "item", source="live_table", scope=f"gap_more_{what}")] if shown and n > len(shown) else [])
+        [pg.num(more, "item", source="live_table", scope=f"gap_more_{what}")] if more else [])
     line["items_named"] += codes
+    slots = {"lead": lead, "named": shown, "more": more, "ours": bool(ours)}
     if what == "stock":  # a file set at setup: the count is a detail
-        line["details"].append(pg.say(lead.replace("are without a stock number", "have no stock number") + ".", cites[:2]))
-    elif what == "story" and pg.v07:  # Kylor, 2026-11-18: a yes or no; "right as they are" stops the flag
-        _add_row(line, row7(pg, "confirm", f"{lead} on the iPad{names}.",
-                            "A rep who opens one of them on the iPad sees no story text for it.", cites,
-                            yes="These products won't be flagged again.",
-                            steps=(["Send SuperCat the story text for them, by item number; SuperCat builds the "
-                                    "stories file and adds them. They show on the iPad after the next stories update."]
-                                   if ours else
-                                   ["Add them to the stories file, by item number, with their text.",
-                                    "Send the stories file by FTP. They show on the iPad after that update."]),
-                            record=_on_record(pg, pg.known, None, "stories"), conds="stories",
-                            short="whether the products without a story should have one"))
-    elif what == "story":
-        see = pg.say(f"{lead} on the iPad{names}.", cites, part="row")
-        _add_row(line, confirm(pg, see, "should these products have a story?",
-                               ("send the story text for them; SuperCat builds this file and adds them."
-                                if ours else "add them to the stories file and send it; the stories come in with it."),
-                               "nothing to do; they stay without a story.",
-                               short="whether the products without a story should have one"))
+        if whole:
+            line["details"].append(pg.p("count.stock_gap", cites[:2], n=n, total=fr["active"]))
+        else:
+            line["details"].append(pg.p("count.stock_gap_since", cites[:2], n=n, file=line["file"].lower(), day=day))
+    elif what == "story":  # Kylor, 2026-11-18: a yes or no; "right as they are" stops the flag
+        _add_row(line, row7(pg, "confirm", "row.no_story", slots, cites,
+                            record=_on_record(pg, pg.known, None, "stories"), conds="stories"))
+    elif what == "picture":  # Kylor, 2026-11-18: a yes or no; "right as they are" stops the flag
+        _add_row(line, row7(pg, "confirm", "row.no_picture", slots, cites,
+                            record=_on_record(pg, inputs.get("_known"), None, "pictures"), conds="pictures"))
     else:
-        thing = {"picture": "main picture", "price": "price"}[what]
-        wrong = pg.say(f"{lead}{names}.", cites, part="row")
-        why = ("They show without a picture on the iPad." if what == "picture" else
-               "Reps see no price for them on the iPad.")
-        fix = (("send the pictures for these products, as files or links; SuperCat uploads pictures for this client."
-                if ours else "upload their pictures to the FTP pictures folder, each named the way the products file "
-                             "names it.") if what == "picture" else
-               "add them to the price list and upload it again; the next products update brings the prices in.")
-        if pg.v07 and what == "picture":  # Kylor, 2026-11-18: a yes or no; "right as they are" stops the flag
-            steps = (["Send SuperCat the pictures for these products, as files or web links, named by item number.",
-                      "SuperCat uploads them; they show on the iPad after the next pictures update."] if ours else
-                     ["Upload their pictures to the FTP pictures folder, each named the way the products file names "
-                      "it (capitals don't matter). They show on the iPad after the next pictures update."])
-            _add_row(line, row7(pg, "confirm", f"{lead} on the iPad{names}.",
-                                "A rep who opens one of them on the iPad sees it without a picture.", cites,
-                                yes="These products won't be flagged again.", steps=steps,
-                                record=_on_record(pg, inputs.get("_known"), None, "pictures"), conds="pictures",
-                                short="whether the products without a main picture are right as they are"))
-            return
-        _add_row(line, row(pg, wrong, why, fix, short=f"products without a {thing}", conds="file_again"))
+        _add_row(line, row7(pg, "attention", "row.no_price", slots, cites,
+                            record=_on_record(pg, pg.known, None, "prices"), conds="file_again"))
 
 
 def _rule_from_schedule(ln: dict) -> dict:
@@ -1341,47 +1196,38 @@ def _count_sentence(pg, inputs, field, line) -> None:
     out = line["details"]
     if what == "customers" and inputs.get("customers_now") is not None:
         n = pg.num(inputs["customers_now"], "customer", source="live_table")
-        out.append(pg.say(f"There are {inputs['customers_now']:,} customers on the iPads now.", [n]))
+        out.append(pg.p("count.customers", [n], n=inputs["customers_now"]))
     products = inputs.get("products")
     if what == "products" and products is not None:
         n = pg.num(len(products), "item", source="live_table")
-        out.append(pg.say(f"{len(products):,} products are on the iPads.", [n]))
+        out.append(pg.p("count.products", [n], n=len(products)))
     if what == "stock" and products is not None and inputs.get("with_stock_row") is not None:
         have, total = inputs["with_stock_row"], len(products)
         a, b, c = (pg.num(have, "item", source="live_table"), pg.num(total, "item", "total", source="live_table"),
                    pg.num(total - have, "item", source="live_table", scope="no_stock"))
-        out.append(pg.say(f"{have:,} of the {total:,} products get a stock number, and {total - have:,} "
-                          "don't.", [a, b, c]))
+        out.append(pg.p("count.stock", [a, b, c], have=have, total=total, none=total - have))
     if what == "pictures" and products is not None:
         missing = inputs["no_main_picture"]
         a = pg.num(len(products) - len(missing), "item", source="live_table")
         b = pg.num(len(products), "item", "total", source="live_table")
-        text = f"{len(products) - len(missing):,} of the {len(products):,} products show a main picture."
-        cites = [a, b]
+        cites, named = [a, b], []
         if missing and len(missing) <= 10 and not line["rows"]:  # a row above already names them
-            shown = [pg.label(x) for x in missing]
-            text += f" {_count_words(len(missing))} don't: {', '.join(shown)}."
-            cites += [pg.code_(x) for x in missing + shown] + [pg.num(len(missing), "item", source="live_table",
+            named = [pg.label(x) for x in missing]
+            cites += [pg.code_(x) for x in missing + named] + [pg.num(len(missing), "item", source="live_table",
                                                                        scope="no_picture")]
             line["items_named"] += missing
         elif missing:
-            text += f" {len(missing):,} don't."
             cites.append(pg.num(len(missing), "item", source="live_table", scope="no_picture"))
-        out.append(pg.say(text, cites))
+        out.append(pg.p("count.pictures", cites, have=len(products) - len(missing), total=len(products),
+                        missing=len(missing), named=named))
 
 
 def _n(n: int, one: str, many: str | None = None) -> str:
     return f"{n:,} {one if n == 1 else (many or one + 's')}"
 
 
-def _over(n_lines: int, n_files: int) -> str:
-    return f"{_n(n_lines, 'line')} over {_n(n_files, 'update')}"
 
 
-def _count_words(n: int) -> str:
-    words = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine",
-             10: "Ten"}
-    return words.get(n, str(n))
 
 
 def _messages(pg, inputs, field, mine, line, known, used) -> None:
@@ -1395,17 +1241,18 @@ def _messages(pg, inputs, field, mine, line, known, used) -> None:
         cites, bits = [], []
         if lines_n:
             cites.append(pg.num(lines_n, "feed", "refused_lines"))
-            bits.append(f"{lines_n:,} lines didn't come in")
+            bits.append(P.text("msg.unread.lines", n=lines_n))
         if whole:
             cites.append(pg.num(whole, "load", scope="whole"))
-            bits.append(f"{whole} files weren't used at all")
+            bits.append(P.text("msg.unread.whole", n=whole))
         if warns:  # unread is not fine: a warning nobody read never leaves the file "Flowing" (ruling C, Nov 17)
             cites.append(pg.num(warns, "feed", "warnings"))
-            bits.append(f"eCat gave {warns:,} {'warning' if warns == 1 else 'warnings'}")
+            bits.append(P.text("msg.unread.warn", n=warns))
         if bits:  # unread is not fine, and not a status either (LOCKED 52(b)): judged by what came in, the gap said
-            what = "Why isn't known" if (lines_n or whole) else "What they say isn't known"
-            line["unchecked"].append(pg.say(_cap(" and ".join(bits)) + f". {what}: the import messages couldn't be "
-                                            "read.", cites))
+            joined = bits[0]
+            for b in bits[1:]:
+                joined = P.text("msg.unread.join", a=joined, b=b)
+            line["unchecked"].append(pg.p("msg.unread", cites, bits=joined, why=bool(lines_n or whole)))
         return
     groups: dict = defaultdict(lambda: {"lines": 0, "files": set(), "items": Counter(), "dates": set(), "texts": Counter(),
                                         "quiet": None, "whole": False, "last_at": None, "item_last": {}, "last_text": None})
@@ -1480,44 +1327,22 @@ def _say_group(pg, inputs, field, key, g, latest, mine, products, line, known, u
     if g["quiet"] == "harmless" and g["files"] <= whole_files:  # part of a file that wasn't used at all: said there
         return
     if g["quiet"]:
-        if key == "not_a_product" and pg.v07:
-            line["details"].append(pg.say(W("extras")))
+        if key == "not_a_product":  # Kylor, 2026-11-18: never flagged, never "skipped" (53(d))
+            line["details"].append(pg.p("extras.inventory"))
             return
-        if key == "not_a_product":
-            on = sorted(i for i in g["items"] if i in products)
-            items = len(g["items"])
-            fi = pg.num(items, "item", scope="outside")
-            text = (f"{items:,} different items in these files aren't products in eCat, so their lines are skipped "
-                    f"({_over(n_lines, n_files)}).")
-            line["details"].append(pg.say(text, [fi, fl, ff]))
-            step = _level_change(mine, key, field)
-            if step:
-                c, since, before, lo, hi = step
-                span = f"{lo:,}" if lo == hi else f"{lo:,} to {hi:,}"
-                line["details"].append(pg.say(
-                    f"Each full update since {day_words(since)} has listed {span} of them; before that it was "
-                    f"{before:,} or fewer.", [pg.num(lo, "item", scope="level_low"), pg.num(hi, "item", scope="level_high"),
-                                             pg.day(since), pg.num(before, "item", scope="level_before")]))
-            if on:
-                fo = pg.num(len(on), "item", scope="now_products")
-                line["details"].append(pg.say(
-                    f"{len(on)} of them are products now, added after the update that skipped them: "
-                    f"{', '.join(pg.label(x) for x in on[:8])}{' and others' if len(on) > 8 else ''}.",
-                    [fo] + [pg.code_(x) for x in on[:8]] + [pg.code_(pg.label(x)) for x in on[:8]]))
-                line["items_named"] += on[:8]
-            line["support"].append(_record_says(pg, QUIET_WORDS["outside"]))
-        elif key == "unknown_column":
+        if key == "unknown_column":
             cols = sorted(g["items"])
-            line["details"].append(pg.say(f"A column eCat doesn't use ({', '.join(cols)}) is skipped, and the rest of "
-                                          f"the file comes in ({_over(n_lines, n_files)}).",
-                                          [fl, ff] + [pg.code_(c) for c in cols]))
+            line["details"].append(pg.p("msg.column", [fl, ff] + [pg.code_(c) for c in cols], cols=cols, lines=n_lines,
+                                        files=n_files))
         else:
-            what = _plain(key, g)
+            what = _plain(key, g, line["file"])
             quote = ([pg.fact(g.get("last_text") or next(iter(g["texts"])), kind="feed", metric="refusal_line"),
                       pg.day(g["last_at"])] if '"' in what else [])
+            quiet = P.text("quiet." + g["quiet"])
             (line["unchecked"] if g["quiet"] == "warning_only" else line["details"]).append(
-                pg.say(f"{what} ({_over(n_lines, n_files)}). {QUIET_WORDS[g['quiet']]}", [fl, ff] + quote + [
-                    pg.fact(QUIET_WORDS[g["quiet"]], kind="org", metric="known", source="context_record")]))
+                pg.p("msg.quiet", [fl, ff] + quote + [pg.fact(quiet, kind="org", metric="known",
+                                                              source="context_record")],
+                     plain=what, lines=n_lines, files=n_files, quiet=quiet))
         return
     if g["whole"]:
         files, recovered = _recovery(mine, g)
@@ -1525,33 +1350,27 @@ def _say_group(pg, inputs, field, key, g, latest, mine, products, line, known, u
         ftot = pg.num(files, "load", "total", scope="recovered")
         cols = sorted({i for i in g["items"]})
         shown = cols if len(cols) <= 10 else cols[:9]
-        what = ("were empty" if key == "empty_file" and files > 1 else "was empty" if key == "empty_file" else
-                "came without the columns eCat needs" + (f" ({len(cols)} of them: {', '.join(c.lower() for c in shown)}"
-                                                         f"{' and others' if len(shown) < len(cols) else ''})" if cols else ""))
-        one = files == 1
         fd = sorted({_d(x) for x in g["files"]})
-        when = f" on {dates_words(fd)}" if len(fd) <= 8 else ""
-        text = (f"{files} {'file' if one else 'files'}{when} {what}, so {'it wasn' if one else 'they weren'}'t used and "
-                f"nothing changed. A good file came in within a day after {recovered} of the {files}.")
-        said = pg.say(text, [fr, ftot, pg.num(files, "load", scope="whole")] + [pg.code_(c.lower()) for c in shown] +
-                      ([pg.num(len(cols), "org", scope="columns")] if cols else []) + (pg.days_fact(fd) if when else []))
+        when = fd if len(fd) <= 8 else []
+        slots = dict(files=files, when=when, empty=key == "empty_file", many=files > 1, cols=[c.lower() for c in shown],
+                     ncols=len(cols), others=len(shown) < len(cols), recovered=recovered)
+        cites = [fr, ftot, pg.num(files, "load", scope="whole")] + [pg.code_(c.lower()) for c in shown] + \
+                ([pg.num(len(cols), "org", scope="columns")] if cols else []) + (pg.days_fact(fd) if when else [])
+        said = pg.p("msg.unused", cites, **slots)
         if ks:
             line["details"].append(said)
             line["details"].extend(_say_known(pg, k) for k in ks)
         elif recovered == files:  # a file that wasn't used, followed by a good whole file: a detail (LOCKED 52(a))
             line["details"].append(said)
         else:
-            _add_row(line, row(pg, pg.say(text, said["cites"], part="row"),
-                               f"While a file isn't used, the {line['file'].lower()} on the iPads stay as they were "
-                               "before it.", "send the file again with its heading row and columns.",
-                               short=f"{line['file'].lower()} files that weren't used", conds="file_again"))
+            _add_row(line, row7(pg, "attention", "row.file_unused", {"unused": said["text"], "file": line["file"]},
+                                said["cites"], conds="file_again", record=_on_record(pg, known, used, "file_unused")))
         return
     # lines that didn't come in, or warnings with an effect
-    what = _plain(key, g)
+    what = _plain(key, g, line["file"])
     items = list(g["items"])
     named = [i.split(">")[0] for i in items[:6]]
     cites = [fl, ff]
-    text = what
     if key in ("other", "header_blank", "custom_field_missing"):
         cites.append(pg.fact(next(iter(g["texts"])), kind="feed", metric="refusal_line"))
     if key == "custom_field_missing" or (key == "other" and len(g["texts"]) > 1):
@@ -1562,99 +1381,69 @@ def _say_group(pg, inputs, field, key, g, latest, mine, products, line, known, u
         for r in _related(pg, inputs, g, line, latest, known, used):
             _add_row(line, r)
         return
-    elif items and key not in ("columns_missing", "unknown_column", "custom_field_missing"):
+    shown = []
+    if items and key not in ("columns_missing", "unknown_column", "custom_field_missing"):
         shown = [f"customer #{x}" for x in named] if key in CUSTOMER_KEYS else [pg.label(x) for x in named]
         cites += [pg.code_(x) for x in named] + [pg.code_(s) for s in shown]
-        text += f": {', '.join(shown)}{' and others' if len(items) > 6 else ''}"
         line["items_named"] += named
-    count = pg.say(f"{_n(n_files, 'file')} had this, the last on {day_words(g['last_at'])} ({_n(n_lines, 'line')}).",
-                   [fl, ff, pg.day(g["last_at"])])
+    others = len(items) > 6 and bool(shown)
+    count = pg.p("msg.count", [fl, ff, pg.day(g["last_at"])], files=n_files, last=g["last_at"], lines=n_lines)
     if ks or not still:  # explained by a ticket or call, or gone from the latest update: a detail, never a row
-        said = pg.say(text + f" ({_over(n_lines, n_files)}, the last on {day_words(g['last_at'])}).",
-                      cites + [pg.day(g["last_at"])])
         if ks:
-            line["details"].append(said)
+            line["details"].append(pg.p("msg.known", cites + [pg.day(g["last_at"])], plain=what, named=shown,
+                                        others=others, lines=n_lines, files=n_files, last=g["last_at"]))
             line["details"].extend(_say_known(pg, k) for k in ks)
         else:
-            later = pg.say(f"Not in the latest update ({day_words(latest)}).", [pg.day(latest)])
-            line["details"].append({"text": said["text"] + " " + later["text"], "cites": said["cites"] + later["cites"]})
+            line["details"].append(pg.p("msg.stale", cites + [pg.day(g["last_at"]), pg.day(latest)], plain=what,
+                                        named=shown, others=others, lines=n_lines, files=n_files, last=g["last_at"],
+                                        latest=latest))
         return
     many = len(items) > 1
-    words = {"it": "they" if many else "it", "that": "those customers" if many else "that customer",
-             "file": line["file"].lower(), "s": "" if many else "s"}
-    fix = ROW_FIX.get(key, ROW_FIX["other"]).format(**words)
-    if line.get("ours"):
-        fix = "SuperCat builds this file, so the fix is SuperCat's: " + fix
     details = [count]
+    record = _on_record(pg, known, used, f"message_{key}")
     if key in CUSTOMER_KEYS and key != "code_taken":  # the customer by number, what the file got wrong, in plain words
-        who = _join([f"customer {x}" for x in named]) + (" and others" if len(items) > 6 else "")
-        text = (f"{_cap(who)} {'aren' if many else 'isn'}'t on the iPads: "
-                f"{CUSTOMER_WRONG[key].format(its='their' if many else 'its')}.")
         if key == "email_invalid":
-            details.append(pg.say("The email itself isn't in the import message and the customer isn't in eCat, so it "
-                                  "has to be read from the customers file."))
-    else:
-        text += "."
-    steps7 = {"email_invalid": [f"Correct the buyer email for {_join(['customer ' + x for x in named])} where the "
-                                f"{words['file']} file comes from (it has to be a valid address).",
-                                f"The next {words['file']} file brings {words['it']} in; {words['it']} then "
-                                f"show{'' if many else 's'} on the iPads."],
-              "state_blank": [f"Add the billing state and postal code for {_join(['customer ' + x for x in named])} "
-                              f"where the {words['file']} file comes from.",
-                              f"The next {words['file']} file brings {words['it']} in; {words['it']} then "
-                              f"show{'' if many else 's'} on the iPads."],
-              "name_too_long": [f"Shorten the buyer last name for {_join(['customer ' + x for x in named])} to 25 "
-                                f"characters or fewer where the {words['file']} file comes from.",
-                                f"The next {words['file']} file brings {words['it']} in; {words['it']} then "
-                                f"show{'' if many else 's'} on the iPads."]}.get(key) if not line.get("ours") else None
-    ckey = {"email_invalid": "customer_email", "state_blank": "customer_state", "name_too_long": "customer_name",
-            "code_taken": "customer_code"}.get(key, "file_again")
-    _add_row(line, row(pg, pg.say(text, cites, part="row"), ROW_WHY.get(key, ROW_WHY["other"]).format(**words), fix,
-                       details=details, conds=ckey, about=f"message_{key}", steps=steps7,
-                       short=WHY.get(key, f"lines in the {line['file'].lower()} file that didn't come in")))
+            details.append(pg.p("msg.email_where"))
+        line_value = (inputs.get("_data_in") or {}).get(field) or {}
+        rhythm = line_value.get("rhythm") or {}
+        auto = (rhythm or {}).get("kind") == "automated"
+        who = P.join([f"customer {x}" for x in named]) + (" and others" if len(items) > 6 else "")
+        _add_row(line, row7(pg, "attention", "row.customer",
+                            {"who": who, "many": not many, "wrong": P.text("wrong." + key), "fix": P.text("fix." + key),
+                             "ours": bool(line.get("ours")), "auto": auto, "file": line["file"],
+                             "source": (line_value or {}).get("source") or "the client's system",
+                             "every": RHYTHM_WORDS.get((rhythm or {}).get("every") or "day", "nightly"),
+                             "short": P.text("short." + key)},
+                            cites, details=details, conds={"email_invalid": "customer_email",
+                                                          "state_blank": "customer_state",
+                                                          "name_too_long": "customer_name"}[key], record=record))
+        return
+    ckey = "customer_code" if key == "code_taken" else "file_again"
+    fixk = "fix." + key if "fix." + key in P.PATTERNS else "fix.other"
+    whyk = "why." + key if "why." + key in P.PATTERNS else "why.other"
+    shortk = "short." + key if "short." + key in P.PATTERNS else None
+    _add_row(line, row7(pg, "attention", "row.lines",
+                        {"plain": what, "named": shown, "others": others, "why": P.text(whyk), "fix": P.text(fixk),
+                         "ours": bool(line.get("ours")),
+                         "short": P.text(shortk) if shortk else P.text("short.lines", file=line["file"])},
+                        cites, details=details, conds=ckey, record=record))
 
 
-WHY = {"related_missing": "a related item that isn't a product in eCat", "email_invalid": "a customer with an email "
-       "that isn't valid", "name_too_long": "a customer whose name is too long", "state_blank": "a customer with no "
-       "billing state", "listed_twice": "items listed twice in the inventory file", "no_item_number": "lines with "
-       "no item number", "second_file_item": "items the second products file names that the main file doesn't"}
 CUSTOMER_KEYS = ("code_taken", "name_too_long", "email_invalid", "state_blank")
-CUSTOMER_WRONG = {"email_invalid": "{its} buyer email in the customers file isn't a valid address",
-                  "name_too_long": "{its} buyer last name in the customers file is longer than 25 characters",
-                  "state_blank": "{its} billing state in the customers file is blank"}
 
 
-def _plain(key: str, g: dict) -> str:
+def _plain(key: str, g: dict, file: str = "") -> str:
+    """The plain words for an import message (a phrase from the pattern table: plain.<key>)."""
     one = next(iter(g["texts"]))
-    return {
-        "listed_twice": "The file lists some items twice, and eCat warns this may break how stock shows",
-        "wrong_columns": "Some lines had a different number of columns from the heading row, so they didn't come in",
-        "null_field": "The file's heading row was just the word null",
-        "ended_early": "eCat's clean-up step reported the file ended early",
-        "unknown_column": f"A column eCat doesn't use ({', '.join(sorted(g['items']))}) is ignored",
-        "code_taken": "A customer number was in the file twice, so the second copy was skipped",
-        "name_too_long": "Customers whose buyer last name is longer than 25 characters didn't come in",
-        "email_invalid": "Customers whose buyer email isn't a valid address didn't come in",
-        "state_blank": "Customers with no billing state didn't come in",
-        "story_not_a_product": "Stories for items that aren't products in eCat are skipped",
-        "sale_not_a_product": "Sales history lines for item codes that aren't products in eCat are skipped",
-        "sale_customer_unknown": "Sales history lines for customer codes eCat doesn't have are skipped",
-        "sale_more": "Past the lines it lists one by one, eCat adds a count of more rows with invalid products to each "
-                     f'update; the latest, on {day_words(g["last_at"])}, said "{g.get("last_text") or one}"',
-        "portal_complete": "The Sales Portal orders file has no column named complete, and eCat warns the Sales Portal "
-                           "needs it",
-        "header_blank": f'A products file had a blank column heading (eCat said "{one}")',
-        "no_item_number": "Lines with no item number didn't come in",
-        "no_category": "Products came in with no category, so they show under Other",
-        "picture_name": "Some lines had a blank or unusable picture name, and eCat skipped that picture",
-        "second_file_item": "The second products file had lines for items the main file doesn't have, so those lines "
-                            "were skipped",
-        "columns_missing": "The file came without a column eCat needs",
-        "custom_field_missing": f"The products file had no column for {len(g['items'])} of the custom fields set up in "
-                                f"eCat (eCat warns once for each, such as \"{one}\")",
-        "empty_file": "The file came with no rows",
-    }.get(key, f'eCat said "{one}"' if len(g["texts"]) == 1 else
-           f'eCat gave {len(g["texts"])} different messages, such as "{one}"')
+    slots = {"cols": sorted(g["items"]), "last": g["last_at"], "msg": g.get("last_text") or one, "n": len(g["items"]),
+             "file": file}
+    if key in ("header_blank", "custom_field_missing"):
+        slots["msg"] = one
+    pid = "plain." + key
+    if pid not in P.PATTERNS:
+        pid = "plain.other_one" if len(g["texts"]) == 1 else "plain.other_many"
+        slots.update(msg=one, n=len(g["texts"]))
+    return P.text(pid, **slots)
 
 
 def _related(pg, inputs, g, line, latest, known=(), used=None) -> list[dict]:
@@ -1671,86 +1460,46 @@ def _related(pg, inputs, g, line, latest, known=(), used=None) -> list[dict]:
     for target, _n in missing.most_common(3):
         owners = sorted(p.split(">")[0] for p in pairs if p.split(">")[1] == target)
         if target in products:  # it became a product after the file that named it: the link shows now
-            line["details"].append(pg.say(
-                f"{_join([pg.label(x) for x in owners[:3]])} {'lists' if len(owners) == 1 else 'list'} "
-                f"{pg.label(target)} as a related item. When that file came in it wasn't a product in eCat; it is now, "
-                "so the link shows.", [pg.code_(x) for x in owners[:3] + [target]] +
-                [pg.code_(pg.label(x)) for x in owners[:3] + [target]]))
+            line["details"].append(pg.p("msg.related_now", [pg.code_(x) for x in owners[:3] + [target]] +
+                                        [pg.code_(pg.label(x)) for x in owners[:3] + [target]],
+                                        owners=[pg.label(x) for x in owners[:3]], one=len(owners), target=pg.label(target)))
             continue
         shown = [pg.label(x) for x in owners[:3]]
         tl = pg.label(target)
         last = max(g["item_last"][p] for p in pairs if p.split(">")[1] == target)
         if last != latest:  # stale: the latest update didn't repeat it, so it is a detail, never a row (ruling C)
-            line["details"].append(pg.say(
-                f"{_join(shown)} listed {tl} as a related item, and it isn't a "
-                f"product in eCat (the last on {day_words(last)}). Not in the latest update ({day_words(latest)}).",
-                [pg.code_(x) for x in owners[:3] + [target]] + [pg.code_(x) for x in shown + [tl]] +
-                [pg.day(last), pg.day(latest)]))
+            line["details"].append(pg.p("msg.related_stale", [pg.code_(x) for x in owners[:3] + [target]] +
+                                        [pg.code_(x) for x in shown + [tl]] + [pg.day(last), pg.day(latest)],
+                                        owners=shown, target=tl, last=last, latest=latest))
             line["items_named"] += owners[:3] + [target]
             continue
         cites = [pg.code_(x) for x in owners[:3] + [target]] + [pg.code_(s) for s in shown + [tl]]
-        if len(owners) == 1:
-            who = shown[0]
-        else:
+        if len(owners) > 1:
             cites.append(pg.num(len(owners), "item", scope="lists_it"))
-            who = f"{len(owners)} products ({', '.join(shown)}{' and others' if len(owners) > 3 else ''})"
         info = known_names.get(target) or {}
-        state = (f"{tl} was taken out of eCat (a retired product)" if info.get("retired") else
-                 f"{tl} isn't a product in eCat")
-        text = (f"{who} {'lists' if len(owners) == 1 else 'list'} {target} as a related item, and {state}, so the iPad "
-                "doesn't show the link.")
-        if target in ordered:
-            text += f" Reps ordered {target} in the past year."
         whose = "that product's" if len(owners) == 1 else "those products'"
-        code = [pg.code_(target)]
         details = []
         k = ks[0] if ks else None
+        q = {}
         if k:  # what the build notes hold about this item, and the question they leave open
             if used is not None:
                 used.add(k["id"])
             fid = pg.fact(k["says"], kind="org", metric="known", source="context_record")
-            details.append(pg.say(_cap(k["says"]), [fid]))
+            details.append(pg.p("record.cap", [fid], says=k["says"]))
             if k["explains"]["related_item"].get("support"):
                 line["support"].append(_record_says(pg, k["explains"]["related_item"]["support"]))
-            ask, yes, no = (k["explains"]["related_item"][p].format(item=target, whose=whose) for p in ("ask", "yes", "no"))
-        else:
-            ask = f"is {target} still sold?"
-            yes = f"put {target} back in the products file; the link shows again with the next products update."
-            no = f"take {target} out of {whose} related items in the products file."
-            if line.get("ours"):
-                yes = f"SuperCat builds this file and puts {target} back in it."
-                no = f"SuperCat builds this file and takes {target} out of {whose} related items."
-        if pg.v07:
-            same = len(owners) == 1 and (known_names.get(owners[0]) or {}).get("name") and \
-                (known_names.get(owners[0]) or {}).get("name") == info.get("name")
-            gone_ = "retired from eCat" if info.get("retired") else "not in eCat"
-            more = [(f"The product, still in eCat: {shown[0]}." if len(owners) == 1 else
-                     f"The products, still in eCat: {', '.join(shown)}{' and others' if len(owners) > 3 else ''}."),
-                    f"The related item {'it links' if len(owners) == 1 else 'they link'} to, {gone_}: "
-                    f"{target}{' (the same name, a different item number)' if same else ''}."]
-            looking = owners[0] if len(owners) == 1 else "those products"
-            why7 = (f"On the iPad the link doesn't show, so reps looking at {looking} aren't offered {target}."
-                    + (f" Reps ordered {target} in the past year." if target in ordered else ""))
-            q = (k["explains"]["related_item"] if k else {})
-            yes7 = (q.get("right7") or f"{target} is {'retired' if info.get('retired') else 'left out'} on purpose, "
-                    "and this link won't be flagged again.").format(item=target, whose=whose)
-            steps7 = [t.format(item=target, whose=whose) for t in q.get("steps7") or (
-                [f"Tell SuperCat to put {target} back in the products file; SuperCat builds this file.",
-                 "The link shows on the iPad after that products update."] if line.get("ours") else
-                [f"Put {target} back in the products file.",
-                 "Send the products file and its go file by FTP. The link shows on the iPad after that update."])]
-            opener = (("A product still links" if len(owners) == 1 else f"{len(owners)} products still link") +
-                      (" to a related item that was retired from eCat." if info.get("retired") else
-                       " to a related item that isn't in eCat."))
-            rows.append(row7(pg, "confirm", opener, why7, cites, more=more, yes=yes7, steps=steps7,
-                             record=_on_record(pg, known, used, "related_item"), details=details, conds="related",
-                             short=(q.get("short") or "whether a retired related item should come back")))
-            line["items_named"] += owners[:3] + [target]
-            continue
-        see = pg.say(text, cites, part="row")
-        rows.append(confirm(pg, see, ask, yes, no, code, details=details,
-                            short=(k["explains"]["related_item"].get("short") if k else None)
-                            or "whether a related item that isn't in eCat is still sold"))
+            q = k["explains"]["related_item"]
+        same = len(owners) == 1 and (known_names.get(owners[0]) or {}).get("name") and \
+            (known_names.get(owners[0]) or {}).get("name") == info.get("name")
+        steps7 = [t.format(item=target, whose=whose) for t in q.get("steps7") or []]
+        slots = {"one": len(owners), "n": len(owners), "retired": bool(info.get("retired")), "owners": shown,
+                 "others": len(owners) > 3, "target": target, "same": bool(same),
+                 "looking": owners[0] if len(owners) == 1 else "those products", "ordered": target in ordered,
+                 "right": (q.get("right7") or "").format(item=target, whose=whose), "steps": bool(steps7),
+                 "s1": steps7[0] if steps7 else "", "s2": steps7[1] if len(steps7) > 1 else "",
+                 "ours": bool(line.get("ours")), "short": q.get("short") or ""}
+        rows.append(row7(pg, "confirm", "row.related", slots, cites, record=_on_record(pg, known, used, "related_item"),
+                         details=details, conds="related"))
         line["items_named"] += owners[:3] + [target]
     return rows
 
@@ -1758,8 +1507,8 @@ def _related(pg, inputs, g, line, latest, known=(), used=None) -> list[dict]:
 def _unnamed_line(pg, feed, mine) -> dict:
     line = _line("in", FILE_NAMES.get(feed, feed), "not in our notes", "Up to date", "by_hand")
     days = sorted({_d(ld["at"]) for ld in mine})
-    line["said"].append(pg.say(f"Last update {day_words(days[-1])}.", [pg.day(days[-1])]))
-    line["support"].append(pg.say("Not in our notes: the client's file list doesn't name this file."))
+    line["said"].append(pg.p("line.unnamed_last", [pg.day(days[-1])], day=days[-1]))
+    line["support"].append(pg.p("line.unnamed"))
     return line
 
 
@@ -1770,41 +1519,42 @@ def _out_lines(pg, inputs, rec, ln, start, end, known, used, support) -> list[di
     if field == "error emails":
         s = inputs.get("settings") or {}
         n = s.get("error_email_recipient_count")
+        name = P.text("name.emails")
         if n is None:
-            line = _line("out", "Error emails", val.get("plain", ""), "Up to date")
+            line = _line("out", name, val.get("plain", ""), "Up to date")
             line["rests"].append(pg.fact(val.get("how") or val.get("what") or "error emails", kind="org", metric="known",
                                          source="context_record"))
-            line["said"].append(pg.say("These go out when a file or an order fails."))
-            line["unchecked"].append(pg.say("Who gets the error emails wasn't read."))
+            line["said"].append(pg.p("emails.unread_said"))
+            line["unchecked"].append(pg.p("emails.unread"))
             return [line]
         if n == 0:
-            line = _line("out", "Error emails", val.get("plain", ""), "Not set up")
+            line = _line("out", name, val.get("plain", ""), "Not set up")
             line["rests"].append(pg.num(0, "org", source="live_table", scope="recipients"))
             # Stop 1 ruling 3: support's to fix, never a client row; but the line itself says what it costs (the
             # orchestrator's ruling on v0.6): a failed file or an order that doesn't go out would be silent
             orders = next((v["value"] for v in _ctx_lines(rec, "data_out") if v["field"] == "orders"), {})
             sends = bool(inputs["orders"].get("by_type")) and orders.get("erp_name")
             auto = _automated_file(rec)
-            cost = ([f"if {'a nightly' if auto else 'an automated'} file fails"] if auto else []) + (
-                [f"when an order doesn't reach {orders['erp_name']}"] if sends else [])
+            cost = ([P.text("emails.cost_file", auto=True)] if auto else []) + (
+                [P.text("emails.cost_order", erp=orders["erp_name"])] if sends else [])
             if cost:
-                line["said"].append(pg.say(f"They go to no one, so no one is told {' or '.join(cost)}."))
+                line["said"].append(pg.p("emails.none_cost", cost=cost))
                 daily = [FILE_NAMES.get(ln["field"], ln["field"]).lower() for ln in _ctx_lines(rec, "data_in")
                          if (ln["value"].get("rhythm") or {}).get("kind") == "automated"]
-                line["support"].append(pg.say(
-                    (f"If a nightly file fails, the {_join(daily)} on the iPads would stop updating, and nobody would "
-                     "know. " if auto else "") + "Support adds a recipient the client names."))
+                line["support"].append(pg.p("emails.support", auto=auto, daily=daily))
             else:
-                line["said"].append(pg.say("They go to no one."))
+                line["said"].append(pg.p("emails.none"))
             return [line]
         fn = pg.num(n, "org", source="live_table")
-        line = _line("out", "Error emails", val.get("plain", ""), "Up to date")
-        line["said"].append(pg.say(f"They go to {n} {'person' if n == 1 else 'people'}.", [fn]))
+        line = _line("out", name, val.get("plain", ""), "Up to date")
+        line["said"].append(pg.p("emails.some", [fn], n=n))
         return [line]
     name = FILE_NAMES.get(field, field.capitalize())
     what = val.get("plain_what") or "Not counted on this page."
     if val.get("account") == "support":  # nothing the client would act on: a note for support, not a line
-        support.append(_record_says(pg, f"{name}: {val.get('plain', '')}. {what}"))
+        support.append(pg.p("record.file", [pg.fact(f"{name}: {val.get('plain', '')}. {what}", kind="org",
+                                                    metric="known", source="context_record")],
+                            file=name, plain=val.get("plain", ""), what=what))
         return []
     line = _line("out", name, val.get("plain", ""), "Not set up" if val.get("account") == "not_set_up" else "Up to date")
     line["product"] = PRODUCT_OF.get(field)
@@ -1816,7 +1566,7 @@ def _out_lines(pg, inputs, rec, ln, start, end, known, used, support) -> list[di
 
 def _record_says(pg, text: str) -> dict:
     """A sentence the client context record holds word for word: it cites the record line as its fact."""
-    return pg.say(text, [pg.fact(text, kind="org", metric="known", source="context_record")])
+    return pg.p("record.says", [pg.fact(text, kind="org", metric="known", source="context_record")], says=text)
 
 
 def _automated_file(rec: dict) -> bool:
@@ -1830,26 +1580,28 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
     o = inputs["orders"]
     sent = o.get("sent_stored")
     if not o.get("by_type"):  # no order goes on from eCat: a client whose system collects them, or none at all
-        line = _line("out", "Orders", val.get("plain", ""), "Up to date")
+        line = _line("out", P.text("name.orders"), val.get("plain", ""), "Up to date")
         if sent and sent.get("orders_sent"):
             _sent_stored(pg, sent, line, known, used, inputs)
         elif sent:
             line["status"] = "Not set up"
-            line["details"].append(pg.say("No orders were sent from the iPads.",
-                                          [pg.num(0, "order", source="audit_log", scope="sent")]))
+            line["details"].append(pg.p("orders.none_sent", [pg.num(0, "order", source="audit_log", scope="sent")]))
         else:
-            line["unchecked"].append(pg.say("Orders sent from the iPads weren't read."))
-        line["said"].append(_record_says(pg, val.get("plain_what") or _cap(val.get("plain", "")) + "."))
+            line["unchecked"].append(pg.p("orders.unread"))
+        said = val.get("plain_what")
+        line["said"].append(_record_says(pg, said) if said else
+                            pg.p("record.sentence", [pg.fact(val.get("plain", ""), kind="org", metric="known",
+                                                             source="context_record")], says=val.get("plain", "")))
         return [line]
     live = push.get("live_since")
     live_d = _d(live) if live and re.match(r"\d{4}", str(live)) else None
-    line = _line("out", f"Orders to {erp}", val.get("plain", ""), "Up to date")
+    line = _line("out", P.text("name.orders_to", erp=erp), val.get("plain", ""), "Up to date")
     if sent and sent.get("orders_sent") is not None:
         _sent_stored(pg, sent, line, known, used, inputs, erp, live_d)
     else:
-        line["said"].append(_record_says(pg, f"Orders go to {erp} as reps send them."))
-        line["unchecked"].append(pg.say("Whether each order sent from an iPad was saved in eCat couldn't be read on "
-                                        "the day."))
+        line["said"].append(pg.p("orders.go", [pg.fact(f"Orders go to {erp} as reps send them.", kind="org",
+                                                       metric="known", source="context_record")], erp=erp))
+        line["unchecked"].append(pg.p("orders.saved_unread"))
     waiting = [w for w in (o.get("waiting") or []) if live_d is None or _d(w["created_at"]) >= live_d]
     before = [w for w in (o.get("waiting") or []) if live_d and _d(w["created_at"]) < live_d]
     always = [w for w in waiting if refusal(_erp_message(w))[1] or is_resubmission(w, erp)]  # eCat refuses these every time
@@ -1869,12 +1621,20 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
     went = [f for f in failed if f.get("is_exported") and (live_d is None or _d(f["created_at"]) >= live_d)
             and _d(f["created_at"]) >= start]
     if not stuck and not older:
-        line["details"].append(pg.say(f"No order sent since {day_words(live_d or start)} is stuck on its way to {erp}.",
-                                      [pg.num(0, "order", source="live_table", scope="stuck"), pg.day(live_d or start)]))
+        line["details"].append(pg.p("orders.none_stuck", [pg.num(0, "order", source="live_table", scope="stuck"),
+                                                          pg.day(live_d or start)], since=live_d or start, erp=erp))
     notes = [_say_known(pg, k) for k in _match_known(known, "orders", "note", used)]
     for w in fresh:
+        k = _known_order(known, w, "done_after", used)
+        if k:  # Kylor, 2026-11-18 late (note 8): in the ERP since, by what tickets and emails say: a detail, not a row
+            head, hc = _order_head(pg, w)
+            why = _order_reason(pg, w, erp)[0]
+            line["details"].append(pg.p("orders.done_later", hc + [pg.fact(k["says"], kind="org", metric="known",
+                                                                            source="context_record")],
+                                        head=head, erp=erp, why=why, says=k["says"]))
+            continue
         _add_row(line, _stuck_row(pg, w, erp, inputs, line, known, used))
-    for r in _older_rows(pg, older, erp, known, used):
+    for r in _older_rows(pg, older, erp, known, used, o.get("by_type") or []):
         _add_row(line, r)
     if went:
         line["support"].append(_went_detail(pg, went, erp))
@@ -1884,46 +1644,36 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
         n = len(inside)
         stopped = sum(1 for w in inside if w.get("num_failures"))
         untried = n - stopped
-        rule = (f"eCat's own rule stopped {stopped}; {untried} {'hasn' if untried == 1 else 'haven'}'t been tried, and "
-                f"the same rule would stop {_them(untried)}" if stopped and untried else
-                f"eCat's own rule stopped {_them(n)}" if stopped else
-                f"{'it hasn' if n == 1 else 'they haven'}'t been tried, and eCat's own rule would stop {_them(n)}")
+        rule = (P.text("orders.resub_known.both", stopped=stopped, untried=untried) if stopped and untried else
+                P.text("orders.resub_known.stopped", n=n) if stopped else P.text("orders.resub_known.untried", n=n))
         cites = [pg.num(n, "order", source="live_table", scope="resub_known"), pg.day(first), pg.day(last)]
         if stopped and untried:
             cites += [pg.num(stopped, "order", source="live_table", scope="resub_known_stopped"),
                       pg.num(untried, "order", source="live_table", scope="resub_known_untried")]
         line["support"].append(_say_known(pg, k))
-        line["support"].append(pg.say(  # both sides (fourth-pass rulings 2 and 3): told they won't be sent; still here
-            f"{_n(n, 'resubmitted order')}, written {day_words(first)} to {day_words(last)}, "
-            f"{'falls' if n == 1 else 'fall'} in that time and still {'sits' if n == 1 else 'sit'} in eCat as waiting to "
-            f"send: {rule}. Clearing {_them(n)} is for support.", cites))
+        line["support"].append(pg.p("orders.resub_known", cites, n=n, first=first, last=last, rule=rule))
     types = push.get("types") or {}
     for bt in o.get("by_type") or []:
         if bt["order_type"] in (types.get("never_as_sales_order") or []) and bt.get("exported"):
             ks = _match_known(known, "orders", "order_type", used)
             fe = pg.num(bt["exported"], "order", source="live_table", scope="type")
-            text = f"{bt['exported']} {bt['order_type']} orders were sent to {erp} in the last six months."
             if ks:
-                line["support"].append(pg.say(text, [fe]))
+                line["support"].append(pg.p("orders.type_sent", [fe], n=bt["exported"], type=bt["order_type"], erp=erp))
                 line["support"].extend(_say_known(pg, k) for k in ks)
             else:
-                _add_row(line, row(pg, pg.say(text, [fe], part="row"), f"{_cap(erp)} gets them as the wrong kind of document.",
-                                   f"ask SuperCat support to set up how these orders go to {erp}.", conds="resend",
-                                   short=f"{bt['order_type']} orders going to {erp} as the wrong kind of document"))
+                _add_row(line, row7(pg, "attention", "row.wrong_type", {"n": bt["exported"], "type": bt["order_type"],
+                                                                         "erp": erp}, [fe], conds="resend",
+                                    record=_on_record(pg, known, used, "order_type")))
     if always:
         line["support"] += _always_notes(pg, always, erp)
     if before:
         fb = pg.num(len(before), "order", source="live_table", scope="before_live")
         first, last = min(w["created_at"] for w in before), max(w["created_at"] for w in before)
-        line["support"].append(pg.say(
-            f"{len(before)} orders written {day_words(first)} to {day_words(last)}, before {erp} went live, have not been "
-            f"sent to {erp}. Before {day_words(live_d)} orders waited for the client to collect them. Whether they were "
-            f"keyed into {erp} {'manually' if pg.v07 else 'by hand'} isn't something we can see.",
-            [fb, pg.day(first), pg.day(last), pg.day(live_d)]))
+        line["support"].append(pg.p("orders.before_live", [fb, pg.day(first), pg.day(last), pg.day(live_d)],
+                                    n=len(before), first=first, last=last, erp=erp, live=live_d))
     if young:
-        line["details"].append(pg.say(f"{_n(len(young), 'order')} from {day_words(end)} {'is' if len(young) == 1 else 'are'} "
-                                      "still on the way and will be judged on the next run.",
-                                      [pg.num(len(young), "order", source="live_table", scope="young"), pg.day(end)]))
+        line["details"].append(pg.p("orders.young", [pg.num(len(young), "order", source="live_table", scope="young"),
+                                                     pg.day(end)], n=len(young), end=end))
     return [line]
 
 
@@ -1939,16 +1689,6 @@ def _reasons(orders, erp) -> list[tuple[str, str, str, int]]:
     return [(who, msg, raw[(who, msg)], n) for (who, msg), n in c.most_common()]
 
 
-def _reason_words(who: str, msg: str, erp: str, n: int) -> str:
-    if who == "never":
-        return f"{n} {'wasn' if n == 1 else 'weren'}'t tried yet"
-    if who == "ecat":
-        return f'for {n}, eCat\'s own rule said "{msg}"'
-    if who == "ecat_code":
-        return f"for {n}, eCat's own export step failed (the order has no ship-to code)"
-    if who == "no_answer":
-        return f"for {n}, no answer came back from {erp} in time"
-    return f'for {n}, {erp} answered "{msg}"'
 
 
 def _order_head(pg, w, key=("total", "created_at", "bill_to_company_name"), written: str | None = None) -> tuple[str, list]:
@@ -1960,7 +1700,7 @@ def _order_head(pg, w, key=("total", "created_at", "bill_to_company_name"), writ
     cites = [pg.fact(total, kind="order", metric="amount", source="live_table"),
              pg.fact(str(_d(when)), kind="load", metric="date", source="context_record") if written else pg.day(when)] + \
             ([pg.code_(cust)] if cust else [])
-    return f"The {total} {_noun(w)}{' for ' + cust if cust else ''} from {day_words(when)}", cites
+    return P.text("orders.head", total=float(w[key[0]] or 0), noun=_noun(w), customer=cust, day=when), cites
 
 
 def _noun(w: dict) -> str:
@@ -1983,54 +1723,46 @@ def _written(known, w, used=None) -> str | None:
 def _order_detail(pg, w, said: str = "", said_cites=()) -> dict:
     """The order number and the rep, for the row's details."""
     rep_ = " ".join(x for x in (w.get("rep_first_name"), w.get("rep_last_name")) if x)
-    return pg.say(f"Order {w['order_number']}{', sent by ' + rep_ if rep_ else ''}.{' ' + said if said else ''}",
-                  [pg.code_(w["order_number"])] + [pg.code_(x) for x in (w.get("rep_first_name"), w.get("rep_last_name")) if x]
-                  + list(said_cites))
+    return pg.p("orders.detail", [pg.code_(w["order_number"])] +
+                [pg.code_(x) for x in (w.get("rep_first_name"), w.get("rep_last_name")) if x] + list(said_cites),
+                number=w["order_number"], type="", rep=rep_, said=said)
 
 
 OLDER_EACH = 3  # up to this many older orders get a row each; more are one row, each order in its details
 
 
-def _older_rows(pg, older, erp, known=(), used=None) -> list[dict]:
+def _older_rows(pg, older, erp, known=(), used=None, by_type=()) -> list[dict]:
     """Orders written before the page's window, after go-live, never sent: a row each when few; else one row that says
     how many, when and how much in one plain sentence (LOCKED 52(d)), with each order's own answer and its own fix on
-    its line in the details."""
+    its line in the details. Whether they came after the order integration went live is said (LOCKED 26: failures
+    before go-live are build noise)."""
     if not older:
         return []
     if len(older) <= OLDER_EACH:
         return [_older_one(pg, w, erp, known, used) for w in sorted(older, key=lambda w: w["created_at"])]
     fo = pg.num(len(older), "order", source="live_table", scope="stuck_older")
     first, last = min(w["created_at"] for w in older), max(w["created_at"] for w in older)
-    total = f"${sum(float(w['total'] or 0) for w in older):,.2f}"
+    total = sum(float(w["total"] or 0) for w in older)
     quotes = sum(1 for w in older if _noun(w) == "quote")
-    count = (f"{len(older)} orders" if not quotes else
-             f"{_n(len(older) - quotes, 'order')} and {_n(quotes, 'quote')}")
-    wrong = pg.say(f"{count} written {day_words(first)} to {day_words(last)}, {total} together, haven't got "
-                   f"into {erp}.", [fo, pg.day(first), pg.day(last),
-                                    pg.fact(total, kind="order", metric="amount", source="live_table")] +
-                   ([pg.num(len(older) - quotes, "order", source="live_table", scope="older_orders"),
-                     pg.num(quotes, "order", source="live_table", scope="older_quotes")] if quotes else []), part="row")
+    cites = [fo, pg.day(first), pg.day(last), pg.fact(f"${total:,.2f}", kind="order", metric="amount",
+                                                      source="live_table")] + \
+        ([pg.num(len(older) - quotes, "order", source="live_table", scope="older_orders"),
+          pg.num(quotes, "order", source="live_table", scope="older_quotes")] if quotes else [])
     details = []
+    sub = sum(int(b.get("submitted") or 0) for b in by_type)
+    exp = sum(int(b.get("exported") or 0) for b in by_type)
+    if exp:  # Kylor, 2026-11-18 late (note 7): they came after go-live, so they are real, not build noise
+        details.append(pg.p("older.after_live", [pg.num(exp, "order", source="live_table", scope="exported_6m")],
+                            erp=erp, exported=exp))
     for w in sorted(older, key=lambda w: w["created_at"]):
         head, hc = _order_head(pg, w, written=_written(known, w, used))
         why, _said, fix, fm, _left = _order_reason(pg, w, erp)
-        details.append(pg.say(f"{_noun(w).capitalize()} {w['order_number']}: {head[0].lower() + head[1:]}. {_cap(why)}. "
-                              f"To fix it: {fix}",
-                              [pg.code_(w["order_number"])] + hc + fm))
-    tried = [bool(w.get("num_failures")) and refusal(_erp_message(w))[0] == "erp" for w in older]
-    matters = (f"eCat sent each one and {erp} didn't accept it, so it isn't there unless someone entered it another way, "
-               "which can't be seen from eCat." if tried and min(tried) else
-               f"They aren't in {erp} unless someone entered them another way, which can't be seen from eCat.")
-    return [row(pg, wrong, matters, "decide which are still wanted; why each order didn't go and what to do for it is in "
-                "the details.", details=details, short=f"older orders that haven't got into {erp}",
-                about="older_orders", conds="older",
-                steps=["Decide which of these are still wanted; each one is listed in the details, with what its "
-                       f"answer from {erp} says.",
-                       "For each one still wanted: Admin Console → Orders → Orders, search for its order number, open "
-                       "it, and change what its answer names (for a PO number already used, click Edit and put a new "
-                       "number in Customer PO; for a promo code, ask SuperCat support, since the Admin Console can't "
-                       "edit it).",
-                       "Click Resend order at the top of the order. The Export status box then says whether it went."])]
+        details.append(pg.p("orders.older_detail", [pg.code_(w["order_number"])] + hc + fm, noun=_noun(w),
+                            number=w["order_number"], head=head, why=why, fix=fix))
+    count = P.text("older.count", orders=len(older) - quotes, quotes=quotes, all=len(older))
+    return [row7(pg, "attention", "row.older_many", {"count": count, "first": first, "last": last, "total": total,
+                                                     "erp": erp}, cites,
+                 record=_on_record(pg, known, used, "older_orders"), details=details, conds="older")]
 
 
 def _order_reason(pg, w, erp) -> tuple[str, str, str, list, str]:
@@ -2041,71 +1773,49 @@ def _order_reason(pg, w, erp) -> tuple[str, str, str, list, str]:
     msg = _norm(raw) if who != "never" else ""
     fm = [pg.fact(msg, kind="order", metric="export_error", source="live_table")] if msg else []
     said = ""
-    other = "unless someone entered it another way, which can't be seen from eCat"
     if who == "ecat_code":  # exporter X5 creates the order in the ERP (line 49) before the step that failed (line 58)
-        why, said = "the order has no ship-to code", "eCat's own step that sends the order failed on the blank ship-to code."
-        left = (f"eCat started creating it in {erp} and the step failed on the blank ship-to code, so part of it may be "
-                "there, but the order isn't complete.")
-        fix = (f"fill in the order's Ship to code (Admin Console → Orders → Edit) with a code {erp} has for that "
-               f"customer ({erp} answers that it can't find a code it doesn't have), then check {erp} first (eCat creates "
-               f"the order there before the step that failed): if part of the order is there, remove the partial order in "
-               f"{erp}; then click Resend. With a partial order left there, {erp} answers that the order already exists.")
-    elif who == "never":
-        why, fix = "eCat hasn't tried to send it", "click Resend (Admin Console → Orders)."
-        left = f"It isn't in {erp} {other}."
-    elif who == "ecat":
-        why = f"eCat's own rule stopped it with \"{msg}\""
-        fix = "correct on the order in eCat what eCat's rule names, then click Resend (Admin Console → Orders)."
-        left = f"eCat stopped it before sending, so it isn't in {erp} {other}."
-    elif who == "no_answer":
-        why = "eCat sent it once and no answer came back in time"
-        fix = f"look for the order in {erp} first; click Resend (Admin Console → Orders) only if it isn't there."
-        left = f"It may or may not be in {erp}; if it isn't, it won't ship or be invoiced from there."
+        why, said = P.text("reason.ship_to"), P.text("orders.said.code")
+        left, fix = P.text("left.ship_to", erp=erp), P.text("fixd.ship_to", erp=erp)
+    elif who in ("never", "ecat", "no_answer"):
+        why = P.text("reason." + who, msg=msg)
+        fix, left = P.text("fixd." + who, erp=erp), P.text("left." + who, erp=erp)
     else:
-        why = f"{erp} answered \"{msg}\""
-        left = f"eCat sent it and {erp} didn't accept it, so it isn't there {other}."
-        step = next((f(1, erp) for rx, f in ERP_FIXES if re.search(rx, msg)), None)
+        why, left = P.text("reason.erp", erp=erp, msg=msg), P.text("left.erp", erp=erp)
+        step = next((pid for rx, pid in ERP_FIXES if re.search(rx, msg)), None)
         if re.search(PO_EXISTS, msg) and (w.get("order_parts") or 0) > 3:  # a copy-shaped order (fourth-pass ruling 4)
-            fix = (f"this order is shaped like a copy of an earlier order, so check {erp} for the earlier order first: a "
-                   "new PO number would send it twice.")
+            fix = P.text("fixd.copy", erp=erp)
         else:
-            fix = (_cap_first_lower(step.split(", ", 1)[1]) + "." if step and ", " in step else
-                   f"correct what {erp}'s answer names, then click Resend (Admin Console → Orders).")
+            fix = P.text(step or "fixd.erp", erp=erp)
         if re.search(r"can't save your changes right now", msg):  # the busy record: part of the order may be there
-            left = (f"eCat sent it and {erp} answered with that error; part of it may be in {erp}, and whether anyone "
-                    "finished it there can't be seen from eCat.")
+            left = P.text("left.locked", erp=erp)
     return why, said, fix, fm, left
 
 
 def _older_one(pg, w, erp, known=(), used=None) -> dict:
-    """One older order as its own row: the customer, the amount, the date, and the one reason it didn't go."""
+    """One older order as its own row: the customer, the amount, the date, and the one reason it didn't go. An order the
+    client finished by hand in the ERP (a ticket says so) is a Confirm, not Needs attention (Kylor, 2026-11-18 late,
+    notes 2 and 6)."""
     written = _written(known, w, used)
     head, cites = _order_head(pg, w, written=written)
     why, said, fix, fm, left = _order_reason(pg, w, erp)
-    verb = "may not have got into" if why.startswith("eCat sent it once") else "hasn't got into"
     details = [_order_detail(pg, w, said)]
     if written:  # eCat's own date for it is the day it arrived
-        details.append(pg.say(f"It reached eCat on {day_words(w['created_at'])}.", [pg.day(w["created_at"])]))
+        details.append(pg.p("orders.reached", [pg.day(w["created_at"])], day=w["created_at"]))
     raw = _erp_message(w) if w.get("num_failures") or w.get("export_errors") else ""
     key = ("ship_to" if refusal(raw)[0] == "ecat_code" else "locked" if re.search(r"can't save your changes", raw)
            else "older" if re.search(PO_EXISTS + "|Invalid Promo Code|ShipTo", raw) else "resend")
-    open_ = "Admin Console → Orders → Orders, search for the order number and open it"
-    steps = {"locked": [f"Look in {erp} for the order by its number.",
-                        f"If part of it is there, remove that partial order in {erp}; with it left there, {erp} answers "
-                        "that the order already exists.",
-                        f"{open_}, and click Resend order at the top. The Export status box then says whether it went."],
-             "ship_to": [f"{open_}, click Edit beside Ship to, put a ship-to code {erp} has for that customer in Ship to "
-                         f"code, and click Save ({erp} answers that it can't find a code it doesn't have).",
-                         f"Look in {erp} for the order by its number: eCat creates it there before the step that failed. "
-                         f"If part of it is there, remove that partial order in {erp}.",
-                         "Click Resend order at the top of the order. The Export status box then says whether it went."]
-             }.get(key)
-    return row(pg, pg.say(f"{head} {verb} {erp}: {why}.", cites + fm, part="row"), left, fix, details=details, short=f"an older order that hasn't got into {erp}",
-               many=f"older orders that haven't got into {erp}", about="older_orders", conds=key, steps=steps)
+    slots = {"head": head, "erp": erp, "reason": why, "left": left, "fix": fix,
+             "maybe": why == P.text("reason.no_answer")}
+    by_hand = _known_order(known, w, "done_by_hand", used)
+    if by_hand:
+        pg.used_known.add(by_hand["id"])
+        return row7(pg, "confirm", "row.done_by_hand", slots, cites + fm, details=details, conds=key,
+                    record=_on_record(pg, known, used, "done_by_hand"))
+    pid = {"locked": "row.older_locked", "ship_to": "row.older_ship_to"}.get(key, "row.older_one")
+    return row7(pg, "attention", pid, slots, cites + fm, details=details, conds=key,
+                record=_on_record(pg, known, used, "older_orders"))
 
 
-def _cap_first_lower(s: str) -> str:
-    return s[:1].lower() + s[1:]
 
 
 def _went_detail(pg, went, erp) -> dict:
@@ -2116,15 +1826,11 @@ def _went_detail(pg, went, erp) -> dict:
     for i, (who, msg, _raw, n) in enumerate(reasons):
         cites += [pg.num(n, "order", source="live_table", scope=f"went{i}"),
                   pg.fact(msg, kind="order", metric="export_error", source="live_table")]
-        (theirs if who == "erp" else mine).append(f'"{msg}" ({n})' if who in ("ecat", "erp") else
-                                                  _reason_words(who, msg, erp, n))
-    text = (f"{len(went)} orders failed at least once and then went through (each counted once, by its last "
-            "answer).")
-    if mine:
-        text += " eCat's own rules stopped some before sending: " + "; ".join(mine) + "."
-    if theirs:
-        text += f" {_cap(erp)} answered: " + "; ".join(theirs) + "."
-    return pg.say(text, cites)
+        bit = (P.text("orders.went.quote", msg=msg, n=n) if who in ("ecat", "erp") else
+               P.text("orders.went.never", n=n) if who == "never" else
+               P.text("orders.went.code", n=n) if who == "ecat_code" else P.text("orders.went.no_answer", n=n, erp=erp))
+        (theirs if who == "erp" else mine).append(bit)
+    return pg.p("orders.went", cites, n=len(went), mine="; ".join(mine), theirs="; ".join(theirs), erp=erp)
 
 
 def _always_notes(pg, orders, erp) -> list[dict]:
@@ -2134,14 +1840,12 @@ def _always_notes(pg, orders, erp) -> list[dict]:
     n = len(orders)
     refused = sum(1 for w in orders if w.get("num_failures"))
     never = n - refused
-    split = (f"; {never} {'wasn' if never == 1 else 'weren'}'t tried yet" if never and refused else "")
-    s = pg.say(
-        f"{_n(n, 'order')}, written {day_words(first)} to {day_words(last)}, {'is a resubmission' if n == 1 else 'are resubmissions'}"
-        f" (a copy of an earlier order){split}. eCat's own rule doesn't send a resubmission to {erp}, so Resend can't "
-        f"clear {'it' if n == 1 else 'them'}. Whether each earlier order reached {erp} can't be seen.",
-        [pg.num(n, "order", source="live_table", scope="resubmissions"), pg.day(first), pg.day(last)] +
-        ([pg.num(refused, "order", source="live_table", scope="resub_refused"),
-          pg.num(never, "order", source="live_table", scope="resub_never")] if split else []))
+    split = bool(never and refused)
+    s = pg.p("orders.resub", [pg.num(n, "order", source="live_table", scope="resubmissions"), pg.day(first),
+                              pg.day(last)] +
+             ([pg.num(refused, "order", source="live_table", scope="resub_refused"),
+               pg.num(never, "order", source="live_table", scope="resub_never")] if split else []),
+             n=n, first=first, last=last, split=split, never=never, erp=erp)
     s["reads_to_ask"] = [{"read": "the earlier order of each resubmission", "what": f"for each of the {n} "
                           f"resubmitted orders, the earlier order it copies and whether that one was sent to "
                           f"{erp}, this client only", "waits_on": "Kylor's yes"}]
@@ -2149,27 +1853,26 @@ def _always_notes(pg, orders, erp) -> list[dict]:
 
 
 def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d=None) -> None:
+    """Orders sent from an iPad that eCat received and didn't save (support's tickets, Kylor's note 2 of 2026-11-18
+    late: the order email and the order travel separately; a failed send isn't retried on the next sync; the order
+    stays on the iPad until the rep submits it again, and the new number ends in -1; Order Recovery where a synced draft
+    exists)."""
     n, stored = sent["orders_sent"], sent["stored"]
     open_new = sent.get("open_nothing_stored") or 0
     fs, fst = pg.num(n, "order", "total", source="audit_log", scope="sent"), pg.num(stored + (sent.get(
         "repeats_same_total") or 0), "order", source="audit_log", scope="sent")
     if open_new == 0 and sent.get("open_changed_revisions", 0) == 0:
-        line["said"].append(pg.say(f"Reps sent {n} orders from their iPads, and all {n} are saved in eCat.", [fs, fst]))
+        line["said"].append(pg.p("orders.sent_all", [fs, fst], n=n))
         return
-    line["said"].append(pg.say(f"Reps sent {n} orders from their iPads.", [fs]))
+    line["said"].append(pg.p("orders.sent", [fs], n=n))
     ks = _match_known(known, "orders", "unsaved", used)
     by_order = (inputs or {}).get("unsaved")
     push = erp != "the ERP"
     rows = []
     if by_order is None:  # the by-order read isn't there: the count alone
-        one = open_new == 1
-        wrong = pg.say(f"{open_new} of them {'isn' if one else 'aren'}'t saved in eCat.",
-                       [pg.num(open_new, "order", source="audit_log", scope="unsaved")], part="row")
-        rows = [row(pg, wrong, f"{'It isn' if one else 'They aren'}'t in Admin Console → Orders and "
-                    f"{'wasn' if one else 'weren'}'t sent on, so unless someone entered "
-                    f"{'it' if one else 'them'} another way, {'it' if one else 'they'} won't ship.",
-                    "bring them back from Admin Console → Orders → Order Recovery.",
-                    short=f"{'an order' if one else 'orders'} sent from an iPad but not saved in eCat")]
+        rows = [row7(pg, "attention", "row.unsaved_count", {"n": open_new},
+                     [pg.num(open_new, "order", source="audit_log", scope="unsaved")], conds="recovery",
+                     record=_on_record(pg, known, used, "unsaved"))]
         line["reads_to_ask"].append({"read": "unsaved orders, by order", "what": "order number, type, customer, rep and "
                                      "total from the iPad's own copy, this client only", "waits_on": "Kylor's yes"})
     else:
@@ -2182,83 +1885,42 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
         leads = []
         for k in _match_known(known, "orders", "lead", used) if real else []:  # a ticket no saved read shows (ruling 5)
             fid = pg.fact(k["says"], kind="org", metric="lead", source="context_record")
-            leads.append(pg.say("A lead, not shown by any saved read: " + k["says"], [fid]))
+            leads.append(pg.p("lead.says", [fid], says=k["says"]))
         zero = [o for o in real if not float(o.get("sent_total") or 0)]
+        code = pg.fact(UNSAVED_WHY, kind="order", metric="code_behavior", source="server_code")
         for o in [o for o in real if o not in zero]:
             head, cites = _order_head(pg, o, ("sent_total", "last_sent", "customer"))
-            wrong = pg.say(f"{head} was sent from an iPad and isn't saved in eCat.", cites, part="row")
             rep_ = " ".join(v.strip() for v in (o.get("rep_first"), o.get("rep_last")) if v and v.strip())
-            det = [pg.say(f"Order {o['number']}{' (' + o['type'] + ')' if o.get('type') else ''}"
-                          f"{', sent by ' + rep_ if rep_ else ''}.",
-                          [pg.code_(v) for v in (o["number"], o.get("type"), rep_) if v])] + leads
-            if push:
-                rows.append(row(pg, wrong, f"It isn't in Admin Console → Orders and didn't go to {erp}, so unless "
-                                "someone entered it another way, it won't ship.",
-                                f"restore it from Admin Console → Orders → Order Recovery; it then goes to {erp} like "
-                                "any new order.", details=det, short="an order sent from an iPad but not saved in eCat",
-                                many="orders sent from an iPad but not saved in eCat", about="unsaved", conds="recovery",
-                                steps=[f"Check {erp} first: if someone already entered this order there, stop here.",
-                                       "Admin Console → Orders → Order Recovery (org admins see it), find the order by "
-                                       "its number, and restore it.",
-                                       f"It is then in Admin Console → Orders and goes to {erp} like any new order."]))
-            else:  # no push: the order email is the client's copy, and the iPad sends it either way
-                rows.append(row(pg, wrong, "It isn't in eCat's order history (Admin Console → Orders). The iPad sends "
-                                "the order email on its own, so the order email may have arrived; whether it did can't "
-                                "be seen from eCat.",
-                                "restore it from Admin Console → Orders → Order Recovery, and check that the order "
-                                "email for it arrived.", details=det,
-                                short="an order sent from an iPad but not saved in eCat",
-                                many="orders sent from an iPad but not saved in eCat", about="unsaved", conds="recovery",
-                                steps=["Admin Console → Orders → Order Recovery (org admins see it), find the order by "
-                                       "its number, and restore it. It is then in Admin Console → Orders.",
-                                       "Check that the order email for it arrived; if it didn't, the order is new to "
-                                       "whoever enters orders."]))
+            det = [pg.p("orders.detail", [pg.code_(v) for v in (o["number"], o.get("type"), rep_) if v],
+                        number=o["number"], type=o.get("type") or "", rep=rep_, said="")] + leads
+            resent = (o.get("order_parts") or len(str(o["number"]).split("-"))) > 3
+            rows.append(row7(pg, "attention", "row.unsaved", {"head": head, "erp": erp, "push": push, "resent": resent},
+                             cites + [code], details=det, conds="recovery",
+                             record=_on_record(pg, known, used, "unsaved")))
+            line["support"].append(pg.p("orders.unsaved_why", cites + [code], head=head))
         if zero:  # a $0.00 order may never have been meant as one: a yes or no, not a problem (charter: never flag
-            one = len(zero) == 1  # what may not be a problem)
+            # what may not be a problem)
             zc, zbits, zdet = [pg.num(len(zero), "order", source="audit_log", scope="zero"),
                                pg.fact("$0.00", kind="order", metric="amount", source="audit_log")], [], []
             for o in zero[:6]:
                 cust = (o.get("customer") or "").strip()
-                zbits.append(f"one{' for ' + cust if cust else ''} on {day_words(o['last_sent'])}")
+                zbits.append(P.text("zero.bit", customer=cust, day=o["last_sent"]))
                 zc += [pg.day(o["last_sent"])] + ([pg.code_(cust)] if cust else [])
                 rep_ = " ".join(v.strip() for v in (o.get("rep_first"), o.get("rep_last")) if v and v.strip())
-                zdet.append(pg.say(f"Order {o['number']}{' (' + o['type'] + ')' if o.get('type') else ''}"
-                                   f"{', sent by ' + rep_ if rep_ else ''}.",
-                                   [pg.code_(v) for v in (o["number"], o.get("type"), rep_) if v]))
-            see = pg.say(f"{_n(len(zero), 'order')} with no amount ($0.00) {'was' if one else 'were'} sent from an iPad "
-                         f"and {'isn' if one else 'aren'}'t saved in eCat: {_join(zbits)}.", zc, part="row")
-            goes = f"{'it then goes' if one else 'they then go'} to {erp} like any new order" if push else \
-                   f"{'it is' if one else 'they are'} then in eCat's order history"
-            if pg.v07:
-                them_ = "it" if one else "each one"
-                rows.append(row7(pg, "confirm", see["text"],
-                                 f"{'It isn' if one else 'They aren'}'t in Admin Console → Orders; with no amount, "
-                                 f"{'it' if one else 'they'} may not have been meant as {'an order' if one else 'orders'}.",
-                                 see["cites"], yes=f"{'It wasn' if one else 'They weren'}'t meant as "
-                                 f"{'an order' if one else 'orders'}, and {'it' if one else 'they'} won't be flagged again.",
-                                 steps=[f"Admin Console → Orders → Order Recovery (org admins see it), find {them_} by "
-                                        f"its number, and restore {'it' if one else 'it'}.",
-                                        f"It is then in Admin Console → Orders" + (f" and goes to {erp} like any new order."
-                                                                                  if push else ".")],
-                                 record=_on_record(pg, pg.known, None, "zero_orders"), details=zdet, conds="recovery",
-                                 short=f"whether {'an order' if one else 'orders'} with no amount, sent from an iPad "
-                                       f"but not saved, {'was' if one else 'were'} meant as {'a real order' if one else 'real orders'}"))
-            else:
-                rows.append(confirm(pg, see, f"{'was this' if one else 'were these'} meant to be {'a real order' if one else 'real orders'}?",
-                                  f"restore {'it' if one else 'each one'} from Admin Console → Orders → Order Recovery; {goes}.",
-                                  f"nothing to do; {'it stays' if one else 'they stay'} out of eCat.", details=zdet,
-                                  short=f"whether {'an order' if one else 'orders'} with no amount, sent from an iPad "
-                                        f"but not saved, {'was' if one else 'were'} meant as {'a real order' if one else 'real orders'}"))
+                zdet.append(pg.p("orders.detail", [pg.code_(v) for v in (o["number"], o.get("type"), rep_) if v],
+                                 number=o["number"], type=o.get("type") or "", rep=rep_, said=""))
+            rows.append(row7(pg, "confirm", "row.unsaved_zero", {"n": len(zero), "bits": zbits, "push": push,
+                                                                 "erp": erp},
+                             zc, record=_on_record(pg, pg.known, None, "zero_orders"), details=zdet, conds="recovery"))
         if build:
-            line["support"].append(_order_list(pg, build, f"{'was' if len(build) == 1 else 'were'} sent before {erp} "
-                                               f"went live on {day_words(live_d)} and {'isn' if len(build) == 1 else 'aren'}'t saved",
+            line["support"].append(_order_list(pg, build, P.text("orders.list.before", n=len(build), erp=erp, live=live_d),
                                                extra=[pg.day(live_d)]))
         if tests:
-            line["support"].append(_order_list(pg, tests, f"{'is a test order' if len(tests) == 1 else 'are test orders'}"
-                                               " by the customer's name and aren't saved"))
+            line["support"].append(_order_list(pg, tests, P.text("orders.list.test", n=len(tests))))
     if ks:
         line["details"].extend(_say_known(pg, k) for k in ks)
-        line["details"].extend({"text": r["text"], "cites": r["cites"]} for r in rows)
+        for r in rows:  # a row's sentences, each already rendered from its pattern and checked, as details
+            line["details"].append({"text": r["text"], "cites": r["cites"], "pattern": r["pattern"]})
     else:
         for r in rows:
             _add_row(line, r)
@@ -2267,19 +1929,17 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
 def _order_list(pg, orders, tail: str, extra=()) -> dict:
     """'Order A for X, $1.00 (Confirmed), sent by R on October 16, and ... <tail>.'"""
     bits, cites = [], list(extra)
-    for o in orders[:6]:
-        total = f"${float(o['sent_total'] or 0):,.2f}"
+    for i, o in enumerate(orders[:6]):
+        total = float(o["sent_total"] or 0)
         rep_ = " ".join(x.strip() for x in (o.get("rep_first"), o.get("rep_last")) if x and x.strip())
-        cites += [pg.code_(o["number"]), pg.fact(total, kind="order", metric="amount", source="audit_log"),
+        cites += [pg.code_(o["number"]), pg.fact(f"${total:,.2f}", kind="order", metric="amount", source="audit_log"),
                   pg.day(o["last_sent"])] + [pg.code_(x) for x in (o.get("customer"), o.get("type"), rep_) if x]
-        bits.append(f"order {o['number']}{' for ' + o['customer'] if o.get('customer') else ''}, {total}"
-                    f"{' (' + o['type'] + ')' if o.get('type') else ''}{', sent by ' + rep_ if rep_ else ''} on "
-                    f"{day_words(o['last_sent'])}")
-    more = f" and {len(orders) - 6} more" if len(orders) > 6 else ""
+        bits.append(P.text("orders.list.one", first=i == 0, number=o["number"], customer=o.get("customer") or "",
+                           total=total, type=o.get("type") or "", rep=rep_, day=o["last_sent"]))
+    more = len(orders) - 6 if len(orders) > 6 else 0
     if more:
-        cites.append(pg.num(len(orders) - 6, "order", source="audit_log", scope="more"))
-    text = _cap(_join(bits)) + more + " " + tail + "."
-    return pg.say(text, cites, part="row")
+        cites.append(pg.num(more, "order", source="audit_log", scope="more"))
+    return pg.p("orders.list", cites, part="row", orders=bits, more=more, tail=tail)
 
 
 def _erp_message(row: dict) -> str:
@@ -2313,35 +1973,14 @@ REFUSALS = [
 # pass, 2 and 3). The Customer PO is an input on the order's edit screen and is what exporter X1 sends as the PO
 # (orders/_form_order_info1_v2.html.erb:48-49; exporter X1's order exporter, line 80); the promo code is an order custom
 # field (line 82), which the Admin Console shows read-only, so support sets it (the client's Jul 31 ticket).
-def _them(n: int) -> str:
-    return "it" if n == 1 else "them"
 
 
-def _the(n: int) -> str:
-    return "the order" if n == 1 else f"the {n:,} orders"
 
 
 PO_EXISTS = r"Customer \w+# Already Exists"  # "PO#" in the reads; the scrub writes "CODE#"
-ERP_FIXES = [
-    (PO_EXISTS,  # "PO#" in the reads; the scrub writes "CODE#"
-     lambda n, erp: f"for {_the(n)} whose PO number already exists, put a new PO number in the order's "
-                    f"Customer PO (Admin Console → Orders → Edit), then click Resend"),
-    (r"Invalid Promo Code",
-     lambda n, erp: f"for {_the(n)} with an invalid promo code, ask SuperCat support to correct the code (the "
-                    f"Admin Console can't edit it) and send it again"),
-    (r"Credit Hold",  # "Customer On Credit Hold" in the reads; the scrub masks "On"
-     lambda n, erp: f"for {_the(n)} whose customer is on credit hold, release the hold in {erp}, then click "
-                    f"Resend"),
-    (r"can't save your changes right now",  # round 2, 7: a partial order is removed first (the Aug 27 ticket's step)
-     lambda n, erp: f"for {_the(n)} {erp} couldn't save while a record was busy, check {erp} for "
-                    f"{_them(n)} first: if {_them(n)} isn't there, click Resend (Admin Console → Orders); if part of "
-                    f"{_them(n)} is there, remove the partial order in {erp} first, then click Resend, or {erp} answers "
-                    f"that the order already exists"
-                    if n == 1 else
-                    f"for {_the(n)} {erp} couldn't save while a record was busy, check {erp} for each "
-                    f"first: where it isn't there, click Resend (Admin Console → Orders); where part of it is there, "
-                    f"remove the partial order in {erp} first, then click Resend, or {erp} answers that the order already "
-                    f"exists"),
+ERP_FIXES = [  # what changes before a Resend, per ERP answer whose fix is known (the third verifier pass, 2 and 3)
+    (PO_EXISTS, "fixd.po"), (r"Invalid Promo Code", "fixd.promo"), (r"Credit Hold", "fixd.hold"),
+    (r"can't save your changes right now", "fixd.locked"),
 ]
 
 
@@ -2389,15 +2028,6 @@ def _norm(msg: str) -> str:
     return msg.rstrip(" .")
 
 
-def _said(who: str, erp: str, msg: str) -> str:
-    """The words for who refused an order and what was said."""
-    if who == "ecat":
-        return f'eCat didn\'t send it: its own rule stopped it with "{msg}"'
-    if who == "ecat_code":
-        return "eCat's own export step failed on it (the order has no ship-to code)"
-    if who == "no_answer":
-        return f"eCat sent it to {erp}, and no answer came back in time"
-    return f'{erp} answered "{msg}"'
 
 
 def _cap(s: str) -> str:
@@ -2426,31 +2056,24 @@ def _warehouse_setting(pg, of) -> tuple[str, list, list]:
     (organizations/build_organization_hash.rb, order_custom_fields_attrs). From the order fields read of November 17."""
     where = "Admin Console → Orders → Custom Fields → Warehouse"  # the menu (the sidebar component, sidebar_component.rb:57)
     if not of:
-        return (f"make Warehouse a required order field and assign it to every rep user group ({where}). Whether it "
-                "already is wasn't checked.", [], [])
+        return P.text("setting.unread", where=where), [], []
     f = next((v for v in of["fields"] if v["key"] == "warehouse"), None)
     groups = of["groups"]
     without = [g for g in groups if "warehouse" not in g["fields"]]
     n, m = len(groups), len(without)
-    names = _join([g["name"] for g in without]) if without else ""
     cites = [pg.num(n - m, "org", source="live_table", scope="groups_with"), pg.num(n, "org", "total", source="live_table",
                                                                                    scope="groups")]
     if f is None:
-        return (f"there is no Warehouse order field to require; ask SuperCat support to add one ({where}).", [], [])
+        return P.text("setting.no_field", where=where), [], []
     if f["required"] and not without:
-        return ("Warehouse is already a required order field and is assigned to every user group, so no setting is left "
-                "to change.", [], [])
+        return P.text("setting.done"), [], []
     reps = sum(g["ipad_users"] for g in without)
     cites += [pg.num(m, "org", source="live_table", scope="groups_without"),
               pg.num(reps, "org", source="live_table", scope="reps_without")] + [pg.code_(g["name"]) for g in without]
-    tail = (f"assign it to the other {_n(m, 'group')} ({names}) in {where}, so the iPad asks {'that' if m == 1 else 'those'} "
-            f"{'group' if m == 1 else 'groups'} for it too; {_n(reps, 'user')} in {'it' if m == 1 else 'them'} "
-            f"{'has' if reps == 1 else 'have'} logged in on an iPad since {day_words(of.get('since') or pg.as_of)}.")
-    lead = ("Warehouse is already a required order field, and it is assigned to" if f["required"] else
-            f"tick Required on the Warehouse order field ({where}); it is assigned to")
-    unchecked = [pg.say("Which user group the rep who sent the order with no Warehouse is in wasn't read, so why that "
-                        "order came without one isn't known.")]
-    return f"{lead} {n - m} of the {n} user groups: {tail}", cites + [pg.day(of.get("since") or pg.as_of)], unchecked
+    since = of.get("since") or pg.as_of
+    text = P.text("setting.groups", required=bool(f["required"]), where=where, **{"with": n - m}, n=n, m=m,
+                  names=[g["name"] for g in without], reps=reps, since=since)
+    return text, cites + [pg.day(since)], [pg.p("orders.warehouse_group")]
 
 
 # Every condition a Resend to QuickBooks needs for an order that has no customer number, from supercat_server at
@@ -2576,38 +2199,6 @@ def _conds_fact(pg, key: str) -> str:
     return pg.fact("; ".join(f"{c} ({w})" for c, w in conds), kind="order", metric="code_behavior", source="server_code")
 
 
-def _no_customer_number_row7(pg, w, head, cites, said, known, used) -> dict:
-    """L1's stuck order as Kylor asked for it (2026-11-18): which it is, in the first sentence (the order has no
-    customer number on it; eCat stopped before it looked the customer up, so nothing here says the customer is missing
-    from QuickBooks or from the customers file); then why; then every condition Resend needs, as numbered steps."""
-    cites = cites + [pg.fact(20, kind="org", metric="limit", source="server_code"),
-                     pg.fact("; ".join(f"{a} ({b})" for a, b in QBO_RESEND_NEEDS), kind="order", metric="code_behavior",
-                             source="server_code")]
-    issue = f"{head} is not in QuickBooks."
-    more = ["The order has no customer number, so eCat couldn't send it.",
-            "This can happen when a rep adds a new customer on the iPad.",
-            "Whether the customer is in QuickBooks yet isn't something we can see."]
-    code_note = pg.say("eCat stopped before it looked the customer up, so it didn't check whether this customer is in "
-                       "QuickBooks or in the customers file.", cites)
-    steps = [
-        "In QuickBooks, find the customer, or create it. It has to be an active customer and not a sub-customer.",
-        "On that customer in QuickBooks, check that these are filled in: the Customer # field (20 characters or fewer, "
-        "and not a number another customer has); the name; the billing street, city, province or state, postal code "
-        "and country; a default sales tax code (GST/HST); and, if it has an email, that the email is a valid address.",
-        "Wait for the next nightly customers update, then look for the customer in Admin Console → Customers → "
-        "Customers. If it isn't there the next morning, something in the step before is still missing.",
-        "Open the order: Admin Console → Orders → Orders, search for the order number, open it, and click Edit beside Bill "
-        "to. Put the Customer # in Bill to code and click Save.",
-        "Click Resend order at the top of the order. The Export status box on the order then says whether it went.",
-    ]
-    return row7(pg, "attention", issue,
-                "QuickBooks has no estimate for this order, so it won't ship or be invoiced from QuickBooks until it is "
-                "sent.", cites, more=more, steps=steps,
-                again="there is no setting for this today. A new customer a rep adds on an iPad needs these steps "
-                      "before the order can go to QuickBooks.",
-                record=_on_record(pg, known, used, "no_customer_number"),
-                details=[_order_detail(pg, w, said, cites[-3:-2]), code_note], short="an order that isn't in QuickBooks",
-                many="orders that aren't in QuickBooks", conds="qbo_resend")
 
 
 def _stuck_row(pg, w, erp, inputs=None, line=None, known=(), used=None) -> dict:
@@ -2618,84 +2209,51 @@ def _stuck_row(pg, w, erp, inputs=None, line=None, known=(), used=None) -> dict:
     msg = _norm(raw) if who != "erp" else _short(raw)
     head, cites = _order_head(pg, w)
     fm = pg.fact(msg, kind="order", metric="export_error", source="live_table")
-    again, again_cites = None, []
+    record = _on_record(pg, known, used, "stuck_order")
     if who == "no_answer":
-        wrong = pg.say(f"{head} may not have reached {erp}: eCat sent it once, no answer came back in time, and nothing "
-                       "tries it again on its own.", cites, part="row")
-        return row(pg, wrong, f"It may or may not be in {erp}; if it isn't, it won't ship or be invoiced from there.",
-                   f"look for the order in {erp} first; click Resend (Admin Console → Orders) only if it isn't there.",
-                   details=[_order_detail(pg, w)], short=f"an order that may not have reached {erp}",
-                   about="stuck_order", conds="no_answer",
-                   steps=[f"Look for the order in {erp} first, by its order number.",
-                          "If it isn't there: Admin Console → Orders → Orders, search for the order number, open it, "
-                          "and click Resend order at the top.",
-                          "The Export status box on the order then says whether it went."])
-    said, key, steps = "", "resend", None
+        return row7(pg, "attention", "row.no_answer", {"head": head, "erp": erp}, cites,
+                    details=[_order_detail(pg, w)], conds="no_answer", record=record)
+    said = ""
     if who == "ecat":  # the cause is server code's: the check that writes this message (REFUSALS)
         src = next(v[3] for v in REFUSALS if re.search(v[0], raw))
         cites.append(pg.fact(f"eCat didn't send it: its own rule writes this message ({src})", kind="order",
                              metric="code_behavior", source="server_code"))
-        said = f'eCat didn\'t send it: its own rule stopped it with "{msg}".'
-    why = f"{_cap(erp)} doesn't have it, so it won't ship or be invoiced from there until it's sent again."
-    if "Customer number is required" in raw and erp == "QuickBooks" and pg.v07:
-        return _no_customer_number_row7(pg, w, head, cites + [fm], said, known, used)
-    if "Customer number is required" in raw:
-        wrong = (f"{head} didn't reach {erp}: the order has no customer number. This can happen when a rep adds a new "
-                 "customer on the iPad.")
-        fix = (f"set the customer up in {erp} (or find it there), put its {erp} customer number in the order's Bill to "
-               "code (Admin Console → Orders → Edit), then click Resend.")
-        if erp == "QuickBooks":  # Resend looks the Bill to code up in eCat's own customers and needs that customer's
-            # QuickBooks id there (quickbooks/order_exporter.rb:69; customer_lookup.rb:13-17, 31-36), which only the
-            # customers update from QuickBooks writes (quickbooks/customer_importer/transform.rb:115)
-            # The nightly file brings a QuickBooks customer only when its "Customer #" field is filled in there
-            # (customer_importer/transform.rb:54-59), and Resend also stops when the customer is without a default
-            # sales tax code there (quickbooks/estimate_tax.rb:19-25): the step says both before the wait (round 3, 1)
-            fix = ("set the customer up in QuickBooks (or find it there) and check two things on it in QuickBooks: its "
-                   "Customer # field is filled in, and it has a default sales tax code (GST/HST). Then wait for the "
-                   "next nightly customers update: it brings a customer into eCat, with its QuickBooks id, when the "
-                   "Customer # is filled in, and until eCat has the customer Resend fails. Then put that Customer # in "
-                   "the order's Bill to code (Admin Console → Orders → Edit) and click Resend.")
-            cites.append(pg.fact("Resend needs an eCat customer with that number carrying its QuickBooks id "
-                                 "(quickbooks/customer_lookup.rb:13-17, 31-36); the customers file from QuickBooks carries "
-                                 "the id and skips a customer with no Customer # (customer_importer/transform.rb:54-59, "
-                                 "115); Resend stops on a customer with no default tax code (estimate_tax.rb:19-25)",
-                                 kind="order", metric="code_behavior", source="server_code"))
-        again = (f"there is no setting for this today. A new customer a rep adds on an iPad always needs this step "
-                 f"before the order can go to {erp}.")
-    elif "Warehouse custom field is required" in raw:
-        wrong = f"{head} didn't reach {erp}: the order has no Warehouse."
-        fix = ("ask SuperCat support to set the Warehouse on this order and send it again; no Admin Console screen can "
-               "set it.")
-        key, steps = "warehouse", ["Ask SuperCat support to set the Warehouse on this order (Admin Console can't edit "
-                                   "it on an order already sent) and to click Resend order on it.",
-                                   "The Export status box on the order (Admin Console → Orders → Orders) then says "
-                                   "whether it went."]
+        said = P.text("orders.said.ecat", msg=msg)
+    details = [_order_detail(pg, w, said, [fm])]
+    if "Customer number is required" in raw and erp == "QuickBooks":
+        # Kylor, 2026-11-18 late (note 3): the fix is right, worded plainer; every condition Resend needs is in
+        # FIX_CONDITIONS["qbo_resend"], each with its file and line
+        cites = cites + [fm, pg.fact(20, kind="org", metric="limit", source="server_code"),
+                         pg.fact("; ".join(f"{a} ({b})" for a, b in QBO_RESEND_NEEDS), kind="order",
+                                 metric="code_behavior", source="server_code")]
+        details.append(pg.p("orders.no_customer_note", cites))
+        return row7(pg, "attention", "row.no_customer_number",
+                    {"head": head, "erp": erp, "customer": (w.get("bill_to_company_name") or "").strip()}, cites,
+                    details=details, conds="qbo_resend", record=_on_record(pg, known, used, "no_customer_number"))
+    if "Warehouse custom field is required" in raw:
         again, again_cites, unchecked = _warehouse_setting(pg, (inputs or {}).get("order_fields"))
         if line is not None:
-            line["unchecked"] += unchecked + [pg.say("Whether a rep can enter the Warehouse again on the iPad for an "
-                                                     "order already sent wasn't checked.")]
+            line["unchecked"] += unchecked + [pg.p("orders.warehouse_again")]
+        return row7(pg, "attention", "row.warehouse", {"head": head, "erp": erp, "setting": again}, cites + [fm],
+                    again_cites=again_cites, details=details, conds="warehouse", record=record)
+    key, again = "resend", ""
+    if "Customer number is required" in raw:
+        reason, fix, again = P.text("reason.no_customer"), P.text("fixd.no_customer", erp=erp), \
+            P.text("again.no_customer", erp=erp)
     elif who == "ecat":
-        wrong = f'{head} didn\'t reach {erp}: eCat\'s own rule stopped it with "{msg}".'
-        fix = "correct on the order in eCat what eCat's rule names, then click Resend (Admin Console → Orders)."
-        key = "resend"
+        reason, fix = P.text("reason.ecat", msg=msg), P.text("fixd.ecat", erp=erp)
     elif who == "ecat_code":
-        wrong = f"{head} didn't reach {erp}: the order has no ship-to code."
-        fix = (f"fill in the order's Ship to code (Admin Console → Orders → Edit), look in {erp} for a partial order "
-               "first, and click Resend only if it isn't there.")
-        key = "ship_to"
+        reason, fix, key = P.text("reason.ship_to"), P.text("fixd.ship_to", erp=erp), "ship_to"
     else:
-        wrong = f'{head} didn\'t get into {erp}: {erp} answered "{msg}".'
-        why = f"It isn't in {erp}, so it won't ship or be invoiced from there until it's sent again."
-        fix = f"correct what {erp}'s answer names, then click Resend (Admin Console → Orders)."
-        key = "resend"
-    return row(pg, pg.say(wrong, cites + [fm], part="row"), why, fix, again=again, again_cites=again_cites,
-               details=[_order_detail(pg, w, said, [fm])], short=f"an order that didn't reach {erp}",
-               many=f"orders that didn't reach {erp}", about="stuck_order", conds=key, steps=steps)
+        reason, fix = P.text("reason.erp", erp=erp, msg=msg), P.text("fixd.erp", erp=erp)
+    return row7(pg, "attention", "row.stuck", {"head": head, "erp": erp, "ecat": who != "erp", "reason": reason,
+                                               "fix": fix, "again": again}, cites + [fm],
+                details=details, conds=key, record=record)
 
 
 def _never_left_ipad(pg, known, used, support, unchecked) -> None:
     """Orders still on an iPad: not a line (nothing on the page can count them); said once for support."""
-    unchecked.append(pg.say("An order still on an iPad hasn't reached eCat yet, so this page can't count them."))
+    unchecked.append(pg.p("page.never_left"))
     for k in _match_known(known, "orders_never_reached", "note", used):
         support.append(_say_known(pg, k))
 
@@ -2712,28 +2270,17 @@ def _headline(pg, lines) -> list[dict]:
     att, conf = words("attention"), words("confirm")
     out = []
     if att and conf:
-        out.append(pg.say(f"Needs attention: {_join(att)}. To confirm: {_join(conf)}.", part="headline"))
+        out.append(pg.p("headline.both", part="headline", att=att, conf=conf))
     elif att:
-        out.append(pg.say(f"Needs attention: {_join(att)}.", part="headline"))
+        out.append(pg.p("headline.attention", part="headline", att=att))
     elif conf:
-        out.append(pg.say(f"Nothing needs attention. To confirm: {_join(conf)}.", part="headline"))
+        out.append(pg.p("headline.confirm", part="headline", conf=conf))
     else:
-        out.append(pg.say("Nothing needs attention.", part="headline"))
-    quiet = [ln for ln in lines if ln["status"] in ("Up to date", "Set at setup", "Live")]
-    unset = [ln["file"][:1].lower() + ln["file"][1:] for ln in lines if ln["status"] == "Not set up"]
-    ins, outs = [ln for ln in lines if ln["direction"] == "in"], [ln for ln in lines if ln["direction"] == "out"]
-    qi, qo = [ln for ln in quiet if ln["direction"] == "in"], [ln for ln in quiet if ln["direction"] == "out"]
-    cites = [pg.num(len(qi), "load", scope="quiet_in"), pg.num(len(ins), "load", "total", scope="quiet_in"),
-             pg.num(len(qo), "load", scope="quiet_out"), pg.num(len(outs), "load", "total", scope="quiet_out")]
-    if pg.v07:  # one short sentence, the page's own lines counted
-        ok = [ln for ln in lines if ln["status"] == "Up to date"]
-        out.append(pg.say(f"Up to date: {len(ok)} of the {len(lines)} files.",
-                          [pg.num(len(ok), "load", scope="ok_all"), pg.num(len(lines), "load", "total", scope="ok_all")],
-                          part="headline"))
-        return out
-    out.append(pg.say(f"Up to date or set at setup: {len(qi)} of the {len(ins)} files coming in and {len(qo)} of the "
-                      f"{len(outs)} going out." + (f" Not set up: {_join(unset)}." if unset else ""), cites,
-                      part="headline"))
+        out.append(pg.p("headline.none", part="headline"))
+    ok = [ln for ln in lines if ln["status"] == "Up to date"]  # one short sentence, the page's own lines counted
+    out.append(pg.p("headline.ok", [pg.num(len(ok), "load", scope="ok_all"), pg.num(len(lines), "load", "total",
+                                                                                    scope="ok_all")],
+                    part="headline", ok=len(ok), all=len(lines)))
     return out
 
 
@@ -2741,9 +2288,9 @@ def rest_heading(lines) -> str:
     """The heading over the lines with no row: counts by status word, never "need nothing" (a Not set up line can
     still matter)."""
     rest = [ln for ln in lines if not ln["rows"]]
-    bits = [f"{n} {w.lower()}" for w in ("Up to date", "Live", "Set at setup", "Not set up")
+    bits = [P.text("head.rest_bit", n=n, word=w) for w in ("Up to date", "Live", "Set at setup", "Not set up")
             if (n := sum(1 for ln in rest if ln["status"] == w))]
-    return W("rest") + ": " + ", ".join(bits)
+    return P.text("head.rest_counts", counts=bits)
 
 
 def _join(xs: list[str]) -> str:
@@ -2939,6 +2486,47 @@ def compact(d: dict) -> str:
     return "{\n " + ",\n ".join(out) + "\n}\n"
 
 
+def _file_name(field: str, inputs: dict) -> tuple[str, bool]:
+    """The file's name on the page (COMMUNICATION.md: the file by what's in it). A Sales Portal file for a client whose
+    plans don't name the Sales Portal is named by what it brings (Kylor, 2026-11-18 late, note 4)."""
+    if field in PORTAL_BY_USE and inputs.get("_portal") is not True:
+        return PORTAL_BY_USE[field], True
+    return FILE_NAMES.get(field, field), False
+
+
+PORTAL_BY_USE = {"Portal Orders": "Order history", "Portal Invoices": "Invoice history"}
+
+
+STALE_SHOWS = {"Inventory": "stock", "Customers": "the customer list", "Products": "the products"}
+
+
+def _file_row(pg, line, field, cites, **slots) -> dict:
+    """A file that didn't come in, or whose latest copy wasn't used: the row.file_missed situation."""
+    base = {"file": line["file"], "latest": "", "when": [], "unit": "", "nightly": False,
+            "shows": STALE_SHOWS.get(field, ""), "ours": line["ours"]}
+    return row7(pg, "attention", "row.file_missed", dict(base, **slots), cites, conds="file_again",
+                record=_on_record(pg, pg.known, None, "file_missed"))
+
+
+def _known_order(known, w, kind: str, used=None) -> dict | None:
+    """A known line that names this order by its amount and the day it was written (or reached eCat): what tickets and
+    emails say happened to it after the saved reads (kind: done_after, done_by_hand)."""
+    for k in known or ():
+        ow = (k.get("explains") or {}).get(kind)
+        if ow and abs(float(ow["total"]) - float(w.get("total") or 0)) < 0.005 and \
+                ow["date"] in (str(_d(w["created_at"])), (k.get("explains") or {}).get("order_written", {}).get("date")):
+            if used is not None:
+                used.add(k["id"])
+            return k
+    return None
+
+
+UNSAVED_WHY = ("eCat writes the submission to its audit log before it tries to save the order "
+               "(app/services/orders/create.rb:44-48, 74-76); when the save fails, the errors go back to the iPad in "
+               "the reply only (create.rb:50-62); a resubmission of the same order gets the next number, ending in -1 "
+               "(app/models/order.rb:197-212)")
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--as-of", default="2026-11-11")
@@ -2975,7 +2563,8 @@ def main(argv=None) -> int:
                 acc["context_read"] = read_first.get(acc["code"], "")
         page = page_html(accounts, names, "Import accounts",
                          f"Private. Built by rules/import_account.py v{VERSION} (LOCKED 52 and 53: each file judged "
-                         "against its own rhythm; the issue first; Kylor's calls of November 18 on all six pages). Every "
+                         "against its own rhythm; the issue first; Kylor's calls of November 18 on all six pages; LOCKED 54: every sentence "
+                         "from one pattern table). Every "
                          "number, date and code on it is a typed fact, every sentence passed the claim check and the "
                          "plain-words gate, and every status word cites the fact it rests on.")
         (out / f"import_account_{a.as_of}.html").write_text(page, encoding="utf-8")

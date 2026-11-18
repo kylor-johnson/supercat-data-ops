@@ -318,6 +318,39 @@
      }
     }
    }
+  },
+  {
+   "id": "L4-N5",
+   "section": "known",
+   "field": "Images",
+   "label": "Verified",
+   "source": [
+    "R-1118b-hubspot-L4"
+   ],
+   "value": {
+    "file": "Images",
+    "says": "SuperCat's email of October 27 told the client its 44 new products came without pictures (4 had links, to PNG files that won't display); nothing on them since (read November 18).",
+    "explains": {
+     "on_record": "pictures"
+    }
+   }
+  },
+  {
+   "id": "L4-N6",
+   "section": "known",
+   "field": "Products",
+   "label": "Verified",
+   "source": [
+    "R-1118b-hubspot-L4",
+    "R-1111-ledger_text-L4"
+   ],
+   "value": {
+    "file": "Products",
+    "says": "on November 5 the client marked six items to remove (five CFL/LED dimmers and a wall plate sample box).",
+    "explains": {
+     "removed_asked": true
+    }
+   }
   }
  ]
 }

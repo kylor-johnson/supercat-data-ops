@@ -406,14 +406,15 @@
    "value": {
     "what": "each order to the client's order API",
     "how": "pushed on submit, one try per submit or Re-send (nothing retries on its own); from the third failure each failed try emails the error recipients; held orders are not pushed",
-    "plain": "each order goes to the client's order system",
-    "erp_name": "the client's order system"
+    "plain": "each order goes to Infor through the client's order API",
+    "erp_name": "Infor"
    },
    "label": "Verified",
    "source": [
     "DOC-X1",
     "R-1106-a1_orders",
-    "CODE-ORDERS-OUT"
+    "CODE-ORDERS-OUT",
+    "T-L2-1116"
    ]
   },
   {
@@ -489,7 +490,7 @@
    "field": "orders",
    "value": {
     "file": "orders",
-    "says": "on August 3 support set the Warehouse on the client's stuck orders, and two of them still didn't go: the client's order system answered that their PO number already exists.",
+    "says": "on August 3 support set the Warehouse on the client's stuck orders, and two of them still didn't go: Infor answered that their PO number already exists.",
     "explains": {
      "note": true
     }
@@ -531,6 +532,25 @@
     "says": "tickets of July 31 and August 3 (both closed) covered some of these orders: support changed a promo code and set the Warehouse, and two still didn't go for a PO number already used; nothing newer on them in tickets or emails (read November 18).",
     "explains": {
      "on_record": "older_orders"
+    }
+   }
+  },
+  {
+   "id": "L2-N6",
+   "section": "known",
+   "field": "orders",
+   "label": "Verified",
+   "source": [
+    "R-1118-helpscout-L2",
+    "R-1118-hubspot-L2",
+    "R-1118b-hs-15444",
+    "T-L2-1116"
+   ],
+   "value": {
+    "file": "orders",
+    "says": "nothing on this order in tickets or emails (read November 18); support's call with the client on November 16 was about order history, not this order.",
+    "explains": {
+     "on_record": "unsaved"
     }
    }
   }

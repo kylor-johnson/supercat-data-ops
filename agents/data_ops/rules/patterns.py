@@ -1,0 +1,965 @@
+"""The one pattern table for the import account's v0.7 pages (plan/LOCKED.md item 54; plan/tasks/IMPORT_ACCOUNT.md,
+"Pattern round"). rules/import_account.py composes no sentence on a v0.7 page: it picks a situation's pattern and fills
+its named slots with facts. A sentence not rendered from a pattern fails the build (FreeSentence, in Page.say); a
+situation with no pattern fails the build (NoPattern) with the facts it would have used.
+
+Each entry is one situation, shared across clients: two that read the same are one. A row situation has parts (opener,
+more, why, steps, yes, again, short, many); a sentence situation has one part, text. Every entry cites the call of
+Kylor's it rests on (COMMUNICATION.md, "Kylor's wording calls", or the line of "The shape" / "Name things the way the
+client does"); rules/test_import_account.py checks each cite is there. COMMUNICATION.md's section "The pattern list" is
+generated from this table (python3 -I agents/data_ops/rules/patterns.py --write) and a test fails if they differ.
+
+A change to a pattern's words alone is a wording change (LOCKED 54(d)). A change to a slot's fact or a status rule is
+not.
+
+Slots, in a pattern's words:
+    {x}                 the value as it is (a name, a code, the ERP's name, a number as written)
+    {x:num}             a count with thousands commas: 5,778
+    {x:money}           an amount: $3,778.80
+    {x:day}             a date in words: November 3
+    {x:days}            dates in words, months shared: October 13, 15 and November 2
+    {x:month}           a month and year: June 2026
+    {x:list}            a list joined with commas and "and"
+    {x:comma}           a list joined with commas only
+    {x:or}              a list joined with commas and "or"
+    {x:your}            a record's "the client's ERP" as the client says it: "your ERP"
+    {x:lower}           lower case; {x:cap} first letter capital; {x:words} One, Two ... Ten
+    {x:n:order}         a count and its noun: 1 order, 2 orders; {x:n:person/people} for an irregular plural
+    {x?one|many}        the first branch when x is one (1, a one-item list, True), else the second
+    {x??yes|no}         the first branch when x is there at all (non-empty, non-zero, True), else the second
+Branches may hold slots of their own. Record text from the client context record ({says}) and an import or ERP message
+quoted word for word ({msg}) are slots like any other: their words are the record's or the message's, never composed
+here.
+"""
+
+from __future__ import annotations
+
+import re
+import sys
+from datetime import date, datetime
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+COMMUNICATION = HERE.parent / "COMMUNICATION.md"
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October",
+          "November", "December")
+WORDS = {1: "One", 2: "Two", 3: "Three", 4: "Four", 5: "Five", 6: "Six", 7: "Seven", 8: "Eight", 9: "Nine", 10: "Ten"}
+
+
+class FreeSentence(ValueError):
+    """A sentence on a v0.7 page that no pattern rendered."""
+
+
+class NoPattern(KeyError):
+    """A situation with no pattern: listed for Kylor with the facts it would use, never moved to What we couldn't check."""
+
+
+# ------------------------------------------------------------------------------------------------ slot formatting
+
+DATE = None  # the caller's day of a timestamp (rules/import_account.py sets the client's time zone)
+
+
+def _date(v) -> date:
+    if isinstance(v, date) and not isinstance(v, datetime):
+        return v
+    if DATE is not None:
+        return DATE(v)
+    return datetime.fromisoformat(str(v)[:19].replace(" ", "T")).date() if len(str(v)) > 10 else date.fromisoformat(str(v)[:10])
+
+
+def day(v) -> str:
+    d = _date(v)
+    return f"{MONTHS[d.month - 1]} {d.day}"
+
+
+def days(vs) -> str:
+    """Dates in words, the month said once per run of days in it: "October 13, 15 and November 2"."""
+    ds = sorted({_date(v) for v in vs})
+    bits, month = [], None
+    for d in ds:
+        bits.append(f"{MONTHS[d.month - 1]} {d.day}" if d.month != month else str(d.day))
+        month = d.month
+    return join(bits)
+
+
+def join(xs, last: str = "and") -> str:
+    xs = [str(x) for x in xs]
+    if not xs:
+        return ""
+    return xs[0] if len(xs) == 1 else ", ".join(xs[:-1]) + f" {last} " + xs[-1]
+
+
+def _one(v) -> bool:
+    if isinstance(v, bool):
+        return v
+    if isinstance(v, (int, float)):
+        return v == 1
+    if isinstance(v, (list, tuple, set, dict)):
+        return len(v) == 1
+    return bool(v)
+
+
+def _there(v) -> bool:
+    return bool(v)
+
+
+def _fmt(v, how: str, arg: str | None) -> str:
+    if how == "num":
+        return f"{int(v):,}"
+    if how == "money":
+        return f"${float(v):,.2f}"
+    if how == "day":
+        return day(v)
+    if how == "days":
+        return days(v)
+    if how == "month":
+        d = _date(v) if not isinstance(v, str) or re.match(r"\d{4}-\d{2}-\d{2}", v) else None
+        if d is None:
+            y, m = (int(x) for x in str(v).split("-")[:2])
+            return f"{MONTHS[m - 1]} {y}"
+        return f"{MONTHS[d.month - 1]} {d.year}"
+    if how == "list":
+        return join(v)
+    if how == "or":
+        return join(v, "or")
+    if how == "comma":
+        return ", ".join(str(x) for x in v)
+    if how == "lower":
+        return str(v).lower()
+    if how == "low1":
+        s = str(v)
+        return s[:1].lower() + s[1:]
+    if how == "cap":
+        s = str(v)
+        return s if s.startswith("eCat") else s[:1].upper() + s[1:]
+    if how == "your":  # the client's own system, as the client says it ("your ERP"; COMMUNICATION.md, "your")
+        s = str(v)
+        return "your " + s[len("the client's "):] if s.startswith("the client's ") else s
+    if how == "words":
+        return WORDS.get(int(v), str(v))
+    if how == "n":
+        one, _, many = (arg or "").partition("/")
+        n = int(v)
+        return f"{n:,} {one if n == 1 else (many or one + 's')}"
+    raise ValueError(f"unknown slot format {how!r}")
+
+
+def _split_top(s: str, sep: str) -> list[str]:
+    """Split s on sep where it isn't inside braces."""
+    out, depth, cur, i = [], 0, "", 0
+    while i < len(s):
+        ch = s[i]
+        if ch == "{":
+            depth += 1
+        elif ch == "}":
+            depth -= 1
+        if depth == 0 and s.startswith(sep, i):
+            out.append(cur)
+            cur, i = "", i + len(sep)
+            continue
+        cur += ch
+        i += 1
+    return out + [cur]
+
+
+def render(template: str, slots: dict) -> str:
+    """The template with its slots filled. A slot the template names and the caller didn't give raises."""
+    out, i = [], 0
+    while i < len(template):
+        ch = template[i]
+        if ch != "{":
+            out.append(ch)
+            i += 1
+            continue
+        depth, j = 0, i
+        while True:
+            if template[j] == "{":
+                depth += 1
+            elif template[j] == "}":
+                depth -= 1
+                if depth == 0:
+                    break
+            j += 1
+        body = template[i + 1:j]
+        i = j + 1
+        q2 = _split_top(body, "??")
+        if len(q2) == 2:
+            name, rest = q2
+            a, b = (_split_top(rest, "|") + [""])[:2]
+            out.append(render(a if _there(slots[name]) else b, slots))
+            continue
+        q1 = _split_top(body, "?")
+        if len(q1) == 2:
+            name, rest = q1
+            a, b = (_split_top(rest, "|") + [""])[:2]
+            out.append(render(a if _one(slots[name]) else b, slots))
+            continue
+        name, *fmt = body.split(":", 2)
+        if name not in slots:
+            raise KeyError(f"slot {name!r} not given")
+        v = slots[name]
+        out.append(_fmt(v, fmt[0], fmt[1] if len(fmt) > 1 else None) if fmt else (f"{v:,}" if isinstance(v, int) and not isinstance(v, bool) else str(v)))
+    return "".join(out)
+
+
+def slots_of(template: str) -> list[str]:
+    names = re.findall(r"\{([A-Za-z_][A-Za-z_0-9]*)", template)
+    return list(dict.fromkeys(names))
+
+
+# ------------------------------------------------------------------------------------------------ the table
+# Cites (the call each pattern rests on): short keys for lines of COMMUNICATION.md. Each value must appear there.
+CALLS = {
+    "lead": "**The issue leads.**",
+    "setting": "**Where a setting would stop it happening again,**",
+    "client": "**Written for the client,**",
+    "record": "**An open ticket on the same issue**",
+    "attention": "**Needs attention** only for what costs the client an order or data.",
+    "confirm": "**Confirm** for anything else that needs a yes",
+    "pictures": "Products without a main picture or a story are **Confirm**",
+    "status": "**Up to date** and **Not set up** stand.",
+    "rhythm": "Each file is judged by its own rhythm",
+    "manual": "**\"Manual import; last updated <day>\"**",
+    "live": "**\"Live\"** for a file loaded once",
+    "last": "a file that moves with products says when it last updated",
+    "window": "The read window is said once, in the footer.",
+    "your": "The client's own systems are \"your\"",
+    "noface": "A row's face never says what we can't see",
+    "named": "A file is named by what it does for the client",
+    "extras": "At most one neutral line in the details",
+    "subs": "A file is listed only for a product the client subscribes to",
+    "page": "Needs attention and Confirm rows lead",
+    "boxes": "A Confirm row draws its reply choices",
+    "weeds": "Too much detail on the face of the page loses the reader",
+    "support": "what couldn't be read goes in \"What we couldn't check\", for support",
+    "erp": "**The ERP by name:**",
+    "screen": "**The screen by its path:**",
+    "item": "**The item:**",
+    "counts": "**Counts that show how we checked stay in the proof:**",
+    "note": "**A support note talks about the client, not to them:**",
+}
+
+# fmt: off
+PATTERNS: dict[str, dict] = {
+    # ---------------------------------------------------------------- words: status, rhythm, headings, reply boxes
+    "word.attention": {"cites": "attention", "text": "Needs attention"},
+    "word.confirm": {"cites": "confirm", "text": "Confirm"},
+    "word.ok": {"cites": "status", "text": "Up to date"},
+    "word.unset": {"cites": "status", "text": "Not set up"},
+    "word.live": {"cites": "live", "text": "Live"},
+    "word.status": {"cites": "status", "text": "{word}."},
+    "head.lead": {"cites": "page", "text": "Needs attention or a yes or no"},
+    "head.rest": {"cites": "page", "text": "Everything else"},
+    "head.rest_counts": {"cites": "page", "text": "Everything else: {counts:comma}"},
+    "head.support": {"cites": "support", "text": "For SuperCat support"},
+    "head.unchecked": {"cites": "support", "text": "What we couldn't check"},
+    "head.rest_bit": {"cites": "page", "text": "{n} {word:lower}"},
+    "head.steps": {"cites": "lead", "text": "What to do:"},
+    "part.why": {"cites": "lead", "text": "Why it matters: {x}"},
+    "part.again": {"cites": "setting", "text": "To stop it happening again: {x}"},
+    "part.record": {"cites": "record", "text": "On record: {x}"},
+    "part.yes": {"cites": "boxes", "text": "Yes, this is right as it is. {x}"},
+    "box.no": {"cites": "boxes", "text": "No, fix it:"},
+    "box.notes": {"cites": "boxes", "text": "Notes: ________"},
+    "sender.manual": {"cites": "manual", "text": "manual import"},
+
+    # ---------------------------------------------------------------- the headline and the footer
+    "headline.both": {"cites": "page", "text": "Needs attention: {att:list}. To confirm: {conf:list}."},
+    "headline.attention": {"cites": "page", "text": "Needs attention: {att:list}."},
+    "headline.confirm": {"cites": "page", "text": "Nothing needs attention. To confirm: {conf:list}."},
+    "headline.none": {"cites": "page", "text": "Nothing needs attention."},
+    "headline.ok": {"cites": "page", "text": "Up to date: {ok} of the {all} files."},
+    "footer.window": {"cites": "window", "text": "This page covers {start:day} to {end:day}; a file's last update can be "
+                      "older, from the import history back to {first:day}."},
+    "footer.reads": {"cites": "window", "text": "Built from the saved reads of {as_of:day}{b13??, the reads of {b13_day} "
+                     "({b13:list})|}{b17?? and the reads of {b17_day} ({b17:list})|}{b18??, and the reads of {b18_day} "
+                     "({b18:list})|}{late??, and the reads of {late_day} ({late:list})|}. No reads since."},
+
+    # ---------------------------------------------------------------- a file's rhythm (the line's first words)
+    "rhythm.manual": {"cites": "manual", "text": "Manual import; last updated {day:day}."},
+    "rhythm.last": {"cites": "last", "text": "Last updated {day:day}."},
+    "rhythm.live": {"cites": "live", "text": "Live: it came in once, in {month}, and nothing has changed it since."},
+    "rhythm.nightly": {"cites": "rhythm", "text": "Automated, nightly; it came in on {got} of the last {of} days"
+                       "{gone?? (nothing came {gone:days}).|.}"},
+    "rhythm.every": {"cites": "rhythm", "text": "Automated, {every}; it came in on {got} of its last {of} {unit}s."},
+    "rhythm.daily_last": {"cites": "rhythm", "text": "Automated, {every}; it came in on {got} of the last {of} days, the "
+                          "last on {last:day}."},
+    "rhythm.bare": {"cites": "rhythm", "text": "Automated, {every}."},
+    "rhythm.none": {"cites": "rhythm", "text": "{how}."},
+    "line.no_last": {"cites": "support", "text": "When it was last updated isn't in the import history."},
+    "line.unnamed_last": {"cites": "last", "text": "Last update {day:day}."},
+    "line.unnamed": {"cites": "note", "text": "Not in our notes: the client's file list doesn't name this file."},
+
+    # ---------------------------------------------------------------- what is on the iPads (details)
+    "count.customers": {"cites": "counts", "text": "There are {n:num} customers on the iPads now."},
+    "count.products": {"cites": "counts", "text": "{n:num} products are on the iPads."},
+    "count.stock": {"cites": "counts", "text": "{have:num} of the {total:num} products get a stock number, and {none:num} "
+                    "don't."},
+    "count.pictures": {"cites": "counts", "text": "{have:num} of the {total:num} products show a main picture."
+                       "{named?? {missing:words} don't: {named:comma}.|{missing?? {missing:num} don't.|}}"},
+    "count.updates": {"cites": "counts", "text": "{loads:n:update} on {days:n:day} from {start:day} to {end:day}."},
+    "count.nights": {"cites": "rhythm", "text": "From {watch:day} to {end:day} it came in at its nightly hour on {got} of "
+                     "{of} nights.{bits?? {bits}.|}"},
+    "count.nights.nothing": {"cites": "rhythm", "text": "Nothing came {d:days}"},
+    "count.nights.other": {"cites": "rhythm", "text": "on {d:days} the nightly file didn't come, but updates came at other "
+                           "hours"},
+    "count.nights.later": {"cites": "rhythm", "text": "{d:day}'s {bundle?files|file} came in the {part} instead of "
+                           "overnight"},
+    "count.nights.join": {"cites": "rhythm", "text": "{bits:cap}"},
+    "count.next_night": {"cites": "rhythm", "text": "The next night's file came in after {d:days}, and each file replaces "
+                         "the whole set."},
+    "count.no_gap": {"cites": "last", "text": "No product added since then lacks {lacks}."},
+    "count.stock_gap": {"cites": "counts", "text": "{n:num} of the {total:num} products have no stock number."},
+    "count.stock_gap_since": {"cites": "counts", "text": "{n:num} products added or changed since the last {file} update "
+                              "({day:day}) have no stock number."},
+    "quiet.outside": {"cites": "extras", "text": "Lines for items that aren't products in eCat stay quiet (a SuperCat "
+                      "call, November 11). What would raise them: a product that is in eCat being skipped, or stock "
+                      "falling for a tenth of products."},
+    "quiet.harmless": {"cites": "client", "text": "eCat ignores these lines and the rest of the file comes in."},
+    "quiet.warning_only": {"cites": "support", "text": "eCat warns but the file comes in; what the warning changes on the "
+                           "Sales Portal wasn't checked."},
+    "quiet.sales": {"cites": "note", "text": "Sales history lines for item or customer codes eCat doesn't have stay quiet "
+                    "(a SuperCat call, November 12). What would raise them: a new kind of line, or the sales history "
+                    "shrinking by a tenth."},
+    "extras.inventory": {"cites": "extras", "text": "This file covers more products than are in eCat; stock comes in for "
+                         "the ones that are in eCat."},
+
+    # ---------------------------------------------------------------- the nightly run, for support
+    "night.known": {"cites": "record", "text": "Known: {cause}; this file's nightly run didn't come at its hour on "
+                    "{own:days} and came back on {back:day}."},
+    "night.unexplained": {"cites": "support", "text": "Why the nightly run of {d:days} was missed isn't shown by what we "
+                          "read."},
+    "night.late": {"cites": "rhythm", "text": "The nightly run of {d:day} didn't come at its hour; {n:n:update} came later "
+                   "that {daypart}, so the day counts as in."},
+    "night.extra": {"cites": "note", "text": "Not in our notes: since {watch:day} it also came in {n:n:time} outside the "
+                    "nightly run, on {d:days}. Who sends those isn't recorded."},
+
+    # ---------------------------------------------------------------- what tickets, emails and the record already say
+    "known.says": {"cites": "record", "text": "Known: {says}"},
+    "record.says": {"cites": "record", "text": "{says}"},
+    "record.cap": {"cites": "record", "text": "{says:cap}"},
+    "record.file": {"cites": "record", "text": "{file}: {plain}. {what}"},
+    "record.none": {"cites": "record", "text": "nothing on record in tickets or emails (read {day:day})."},
+    "record.unread": {"cites": "record", "text": "tickets and emails weren't read for this page."},
+    "lead.says": {"cites": "record", "text": "A lead, not shown by any saved read: {says}"},
+    "waits.on": {"cites": "live", "text": "A regular file is waiting on {what}."},
+
+    # ---------------------------------------------------------------- the page's own notes for support
+    "subs.active": {"cites": "subs", "text": "Subscriptions, read {day:day}: {n:n:active plan} ({plans:list})."},
+    "subs.none": {"cites": "subs", "text": "Subscriptions, read {day:day}: 0 plans on record, so which products the "
+                  "client has couldn't be read from them; its files are listed as they come in."},
+    "subs.no_portal": {"cites": "subs", "text": "The Sales Portal isn't among the client's plans (read {day:day}), so "
+                       "{files:list} {one?isn|aren}'t listed here."},
+    "subs.portal_named": {"cites": "named", "text": "{files:list}: eCat Online's Sales Portal pages show {one?it|them} "
+                          "(orders, invoices and each customer's sales) where the site has the Sales Portal turned on; the "
+                          "iPad's sales history comes from a separate sales history file, which this client doesn't send. "
+                          "No plan names the Sales Portal, so the {one?file is|files are} named by what {one?it brings|"
+                          "they bring}. Whether the site has the Sales Portal turned on wasn't read."},
+    "page.rows": {"cites": "counts", "text": "How many rows each file held isn't something eCat keeps, so what came in is "
+                  "counted in customers and products, not file size."},
+    "page.follows_read": {"cites": "support", "text": "eCat keeps the day a product last changed, not the day it was "
+                          "added, so \"added or changed\" is the closest this page can say; a product taken out and "
+                          "brought back counts as an old one. Products changed after {last:day} weren't part of that "
+                          "read. It ran on {read_on:day}, so a product that lacked something on {as_of:day} and got it "
+                          "by then reads as fine."},
+    "page.unseen": {"cites": "support", "text": "Whether there are products without {lacks:list} couldn't be checked. The "
+                    "one read that counts them (run {read_on:day}) looks only at products last changed by {last:day}, a "
+                    "products update here re-dates the whole set of products, and no saved read shows how many "
+                    "products that read looked at."},
+    "page.whole": {"cites": "support", "text": "The earliest last change among the products is {oldest:day}, after "
+                   "{one?that file's last update|those files' last updates}, so whether the products without "
+                   "{lacks:or} are new since then can't be told."},
+    "page.never_left": {"cites": "support", "text": "An order still on an iPad hasn't reached eCat yet, so this page can't "
+                        "count them."},
+    "page.read_not": {"cites": "support", "text": "Whether products added since its last update lack {lacks} wasn't "
+                      "read."},
+    "page.early": {"cites": "support", "text": "The products update earlier on {day:day}, before this file's last "
+                   "update, is counted in that number too."},
+    "page.removed_asked": {"cites": "record", "text": "Known: {says} They aren't products in eCat, so this page leaves "
+                           "them out, as asked."},
+
+    # ---------------------------------------------------------------- import messages (details, support, unchecked)
+    "msg.unread": {"cites": "support", "text": "{bits:cap}. {why?Why isn't known|What they say isn't known}: the import "
+                   "messages couldn't be read."},
+    "msg.unread.lines": {"cites": "support", "text": "{n:num} lines didn't come in"},
+    "msg.unread.whole": {"cites": "support", "text": "{n} files weren't used at all"},
+    "msg.unread.warn": {"cites": "support", "text": "eCat gave {n:num} {n?warning|warnings}"},
+    "msg.unread.join": {"cites": "support", "text": "{a} and {b}"},
+    "msg.column": {"cites": "client", "text": "A column eCat doesn't use ({cols:comma}) is skipped, and the rest of the "
+                   "file comes in ({lines:n:line} over {files:n:update})."},
+    "msg.quiet": {"cites": "client", "text": "{plain} ({lines:n:line} over {files:n:update}). {quiet}"},
+    "msg.stale": {"cites": "client", "text": "{plain}{named??: {named:comma}{others?? and others|}|} ({lines:n:line} over "
+                  "{files:n:update}, the last on {last:day}). Not in the latest update ({latest:day})."},
+    "msg.known": {"cites": "record", "text": "{plain}{named??: {named:comma}{others?? and others|}|} ({lines:n:line} over "
+                  "{files:n:update}, the last on {last:day})."},
+    "msg.count": {"cites": "counts", "text": "{files:n:file} had this, the last on {last:day} ({lines:n:line})."},
+    "msg.email_where": {"cites": "client", "text": "The email itself isn't in the import message and the customer isn't "
+                        "in eCat, so it has to be read from the customers file."},
+    "msg.unused": {"cites": "client", "text": "{files} {files?file|files}{when?? on {when:days}|} {empty??{many?were|was} "
+                   "empty|came without the columns eCat needs{cols?? ({ncols} of them: {cols:comma}{others?? and others|})|}}, "
+                   "so {files?it wasn|they weren}'t used and nothing changed. A good file came in within a day after "
+                   "{recovered} of the {files}."},
+    "msg.related_now": {"cites": "item", "text": "{owners:list} {one?lists|list} {target} as a related item. When that "
+                        "file came in it wasn't a product in eCat; it is now, so the link shows."},
+    "msg.related_stale": {"cites": "item", "text": "{owners:list} listed {target} as a related item, and it isn't a "
+                          "product in eCat (the last on {last:day}). Not in the latest update ({latest:day})."},
+    # the plain words for each import message (a phrase, used inside msg.* sentences and the rows below)
+    "plain.listed_twice": {"cites": "client", "text": "The file lists some items twice, and eCat warns this may break how "
+                           "stock shows"},
+    "plain.wrong_columns": {"cites": "client", "text": "Some lines had a different number of columns from the heading "
+                            "row, so they didn't come in"},
+    "plain.null_field": {"cites": "client", "text": "The file's heading row was just the word null"},
+    "plain.ended_early": {"cites": "client", "text": "eCat's clean-up step reported the file ended early"},
+    "plain.unknown_column": {"cites": "client", "text": "A column eCat doesn't use ({cols:comma}) is ignored"},
+    "plain.code_taken": {"cites": "client", "text": "A customer number was in the file twice, so the second copy was "
+                         "skipped"},
+    "plain.name_too_long": {"cites": "client", "text": "Customers whose buyer last name is longer than 25 characters "
+                            "didn't come in"},
+    "plain.email_invalid": {"cites": "client", "text": "Customers whose buyer email isn't a valid address didn't come in"},
+    "plain.state_blank": {"cites": "client", "text": "Customers with no billing state didn't come in"},
+    "plain.story_not_a_product": {"cites": "client", "text": "Stories for items that aren't products in eCat are "
+                                  "skipped"},
+    "plain.sale_not_a_product": {"cites": "client", "text": "Sales history lines for item codes that aren't products in "
+                                 "eCat are skipped"},
+    "plain.sale_customer_unknown": {"cites": "client", "text": "Sales history lines for customer codes eCat doesn't have "
+                                    "are skipped"},
+    "plain.sale_more": {"cites": "client", "text": "Past the lines it lists one by one, eCat adds a count of more rows "
+                        "with invalid products to each update; the latest, on {last:day}, said \"{msg}\""},
+    "plain.portal_complete": {"cites": "client", "text": "The {file} file has no column named complete, and eCat warns "
+                              "the Sales Portal needs it"},
+    "plain.header_blank": {"cites": "client", "text": "A products file had a blank column heading (eCat said \"{msg}\")"},
+    "plain.no_item_number": {"cites": "client", "text": "Lines with no item number didn't come in"},
+    "plain.no_category": {"cites": "client", "text": "Products came in with no category, so they show under Other"},
+    "plain.picture_name": {"cites": "client", "text": "Some lines had a blank or unusable picture name, and eCat skipped "
+                           "that picture"},
+    "plain.second_file_item": {"cites": "client", "text": "The second products file had lines for items the main file "
+                               "doesn't have, so those lines were skipped"},
+    "plain.columns_missing": {"cites": "client", "text": "The file came without a column eCat needs"},
+    "plain.custom_field_missing": {"cites": "client", "text": "The products file had no column for {n} of the custom "
+                                   "fields set up in eCat (eCat warns once for each, such as \"{msg}\")"},
+    "plain.empty_file": {"cites": "client", "text": "The file came with no rows"},
+    "plain.other_one": {"cites": "client", "text": "eCat said \"{msg}\""},
+    "plain.other_many": {"cites": "client", "text": "eCat gave {n} different messages, such as \"{msg}\""},
+
+    # ---------------------------------------------------------------- rows coming in: a file that didn't come
+    "row.file_missed": {
+        "cites": "lead",
+        "opener": "{latest??The latest {file:lower} file, on {latest:day}, wasn't used.|{when??The {nightly??nightly |}"
+                  "{file:lower} file didn't come in {unit??for the {unit}s starting|on} {when:days}.|The {file:lower} "
+                  "file hasn't come in.}}",
+        "why": "{shows??The iPads show {shows} as of the last file that came in.|What eCat shows for {file:lower} is as of "
+               "the last file that came in.}",
+        "steps": ["{ours??SuperCat runs this job: support finds why it stopped and runs it again.|Send the file again from "
+                  "where it comes from.}", "{ours??|The next good file brings everything in.}"],
+        "short": "the {file:lower} file didn't come in"},
+    "row.file_unused": {
+        "cites": "lead",
+        "opener": "{unused}",
+        "why": "While a file isn't used, the {file:lower} on the iPads stay as they were before it.",
+        "steps": ["Send the file again with its heading row and columns."],
+        "short": "{file:lower} files that weren't used"},
+    # ---------------------------------------------------------------- rows coming in: customers that didn't come in
+    "row.customer": {
+        "cites": "lead",
+        "opener": "{who:cap} {many?isn|aren}'t on the iPads: {many?its|their} {wrong}.",
+        "why": "Reps can't see or order for {many?that customer|those customers} on the iPad until {many?it comes|they "
+               "come} in.",
+        "steps": ["{ours??SuperCat builds this file, so the fix is SuperCat's: {fix} for {who}.|{auto??{fix:cap} for {who} "
+                  "in {source:your}: your system sends the {file:lower} file {every}, so it has to be corrected there.|{fix:cap} "
+                  "for {who} in the {file:lower} file, then send the file again.}}",
+                  "The next {file:lower} file brings {many?it|them} in; {many?it then shows|they then show} on the iPads."],
+        "short": "{short}"},
+    "wrong.email_invalid": {"cites": "client", "text": "buyer email in the customers file isn't a valid address"},
+    "wrong.name_too_long": {"cites": "client", "text": "buyer last name in the customers file is longer than 25 "
+                            "characters"},
+    "wrong.state_blank": {"cites": "client", "text": "billing state in the customers file is blank"},
+    "fix.email_invalid": {"cites": "client", "text": "correct the buyer email (it has to be a valid address)"},
+    "fix.name_too_long": {"cites": "client", "text": "shorten the buyer last name to 25 characters or fewer"},
+    "fix.state_blank": {"cites": "client", "text": "add the billing state and postal code"},
+    "short.email_invalid": {"cites": "page", "text": "a customer with an email that isn't valid"},
+    "short.name_too_long": {"cites": "page", "text": "a customer whose name is too long"},
+    "short.state_blank": {"cites": "page", "text": "a customer with no billing state"},
+    # ---------------------------------------------------------------- rows coming in: other lines that didn't come in
+    "row.lines": {
+        "cites": "lead",
+        "opener": "{plain}{named??: {named:comma}{others?? and others|}|}.",
+        "why": "{why}",
+        "steps": ["{ours??SuperCat builds this file, so the fix is SuperCat's: {fix}|{fix:cap}}"],
+        "short": "{short}"},
+    "why.code_taken": {"cites": "client", "text": "The second line for that customer number is skipped, so whatever it "
+                       "held (another ship-to) isn't on the iPad."},
+    "why.listed_twice": {"cites": "client", "text": "eCat warns the stock shown on the iPad may be wrong for those items."},
+    "why.no_item_number": {"cites": "client", "text": "Those lines bring nothing in."},
+    "why.second_file_item": {"cites": "client", "text": "Those lines bring nothing in, so what they carried for those "
+                             "items isn't on the iPad."},
+    "why.wrong_columns": {"cites": "client", "text": "Those lines bring nothing in."},
+    "why.header_blank": {"cites": "client", "text": "The column under the blank heading isn't read."},
+    "why.picture_name": {"cites": "client", "text": "Those products show without that picture on the iPad."},
+    "why.no_category": {"cites": "client", "text": "They show under Other on the iPad, not in their own category."},
+    "why.custom_field_missing": {"cites": "client", "text": "What eCat keeps for those custom fields on the products in "
+                                 "that file wasn't checked."},
+    "why.other": {"cites": "client", "text": "What this changes isn't something the import messages say."},
+    "fix.code_taken": {"cites": "client", "text": "take the repeated customer number out of the customers file, or give "
+                       "the second line its own number."},
+    "fix.listed_twice": {"cites": "client", "text": "take the repeated lines out of the inventory file."},
+    "fix.no_item_number": {"cites": "client", "text": "give each line its item number in the products file."},
+    "fix.second_file_item": {"cites": "client", "text": "add those items to the main products file, or take their lines "
+                             "out of the second file."},
+    "fix.wrong_columns": {"cites": "client", "text": "correct those lines so each has the same columns as the heading "
+                          "row."},
+    "fix.header_blank": {"cites": "client", "text": "give the column a heading in the file, or take it out."},
+    "fix.picture_name": {"cites": "client", "text": "correct the picture name in the products file."},
+    "fix.no_category": {"cites": "client", "text": "give each a category in the products file."},
+    "fix.custom_field_missing": {"cites": "client", "text": "add the custom field columns to the products file, or ask "
+                                 "SuperCat support to take out the custom fields no longer used."},
+    "fix.other": {"cites": "client", "text": "ask SuperCat support to read those lines in the file."},
+    "short.listed_twice": {"cites": "page", "text": "items listed twice in the inventory file"},
+    "short.no_item_number": {"cites": "page", "text": "lines with no item number"},
+    "short.second_file_item": {"cites": "page", "text": "items the second products file names that the main file "
+                               "doesn't"},
+    "short.lines": {"cites": "page", "text": "lines in the {file:lower} file that didn't come in"},
+    # ---------------------------------------------------------------- rows coming in: related items (Confirm)
+    "row.related": {
+        "cites": "confirm",
+        "opener": "{one?A product still links|{n} products still link} to a related item that {retired?was retired from "
+                  "eCat|isn't in eCat}.",
+        "more": ["{one?The product, still in eCat: {owners:comma}.|The products, still in eCat: {owners:comma}{others?? and "
+                 "others|}.}",
+                 "The related item {one?it links|they link} to, {retired?retired from eCat|not in eCat}: {target}{same?? "
+                 "(the same name, a different item number)|}."],
+        "why": "On the iPad the link doesn't show, so reps looking at {looking} aren't offered {target}.{ordered?? Reps "
+               "ordered {target} in the past year.|}",
+        "yes": "{right??{right}|{target} is {retired?retired|left out} on purpose, and this link won't be flagged again.}",
+        "steps": ["{steps??{s1}|{ours??Tell SuperCat to put {target} back in the products file; SuperCat builds this "
+                  "file.|Put {target} back in the products file.}}",
+                  "{steps??{s2}|{ours??The link shows on the iPad after that products update.|Send the products file and "
+                  "its go file by FTP. The link shows on the iPad after that update.}}"],
+        "short": "{short??{short}|whether a retired related item should come back}"},
+    # ---------------------------------------------------------------- rows coming in: products without a story or picture
+    "row.no_story": {
+        "cites": "pictures",
+        "opener": "{lead} on the iPad{named??: {named:comma}{more?? and {more:num} more|}|}.",
+        "why": "A rep who opens one of them on the iPad sees no story text for it.",
+        "yes": "These products won't be flagged again.",
+        "steps": ["{ours??Send SuperCat the story text for them, by item number; SuperCat builds the stories file and adds "
+                  "them. They show on the iPad after the next stories update.|Add them to the stories file, by item "
+                  "number, with their text.}",
+                  "{ours??|Send the stories file by FTP. They show on the iPad after that update.}"],
+        "short": "whether the products without a story should have one"},
+    "row.no_picture": {
+        "cites": "pictures",
+        "opener": "{lead} on the iPad{named??: {named:comma}{more?? and {more:num} more|}|}.",
+        "why": "A rep who opens one of them on the iPad sees it without a picture.",
+        "yes": "These products won't be flagged again.",
+        "steps": ["{ours??Send SuperCat the pictures for these products, as files or web links, named by item number.|"
+                  "Upload their pictures to the FTP pictures folder, each named the way the products file names it "
+                  "(capitals don't matter). They show on the iPad after the next pictures update.}",
+                  "{ours??SuperCat uploads them; they show on the iPad after the next pictures update.|}"],
+        "short": "whether the products without a main picture are right as they are"},
+    "row.no_price": {
+        "cites": "attention",
+        "opener": "{lead}{named??: {named:comma}{more?? and {more:num} more|}|}.",
+        "why": "Reps see no price for them on the iPad.",
+        "steps": ["Add them to the price list and upload it again.", "The next products update brings the prices in."],
+        "short": "products without a price"},
+    "lead.whole": {"cites": "counts", "text": "{n:num} of the {total:num} products are without {lacks}"},
+    "lead.since": {"cites": "counts", "text": "{n:num} products added or changed since the last {file:lower} update "
+                   "({day:day}) are without {lacks}"},
+    "lacks.story": {"cites": "client", "text": "a story"},
+    "lacks.picture": {"cites": "client", "text": "a main picture"},
+    "lacks.stock": {"cites": "client", "text": "a stock number"},
+    "lacks.price": {"cites": "client", "text": "a price"},
+
+    # ---------------------------------------------------------------- going out: error emails and other lines
+    "emails.unread_said": {"cites": "client", "text": "These go out when a file or an order fails."},
+    "emails.unread": {"cites": "support", "text": "Who gets the error emails wasn't read."},
+    "emails.none_cost": {"cites": "lead", "text": "They go to no one, so no one is told {cost:or}."},
+    "emails.cost_file": {"cites": "lead", "text": "if {auto?a nightly|an automated} file fails"},
+    "emails.cost_order": {"cites": "lead", "text": "when an order doesn't reach {erp}"},
+    "emails.none": {"cites": "lead", "text": "They go to no one."},
+    "emails.support": {"cites": "note", "text": "{auto??If a nightly file fails, the {daily:list} on the iPads would stop "
+                       "updating, and nobody would know. |}Support adds a recipient the client names."},
+    "emails.some": {"cites": "status", "text": "They go to {n} {n?person|people}."},
+
+    # ---------------------------------------------------------------- going out: orders, the line
+    "orders.none_sent": {"cites": "counts", "text": "No orders were sent from the iPads."},
+    "orders.unread": {"cites": "support", "text": "Orders sent from the iPads weren't read."},
+    "orders.go": {"cites": "erp", "text": "Orders go to {erp} as reps send them."},
+    "orders.saved_unread": {"cites": "support", "text": "Whether each order sent from an iPad was saved in eCat couldn't "
+                            "be read on the day."},
+    "orders.none_stuck": {"cites": "counts", "text": "No order sent since {since:day} is stuck on its way to {erp}."},
+    "orders.sent_all": {"cites": "counts", "text": "Reps sent {n} orders from their iPads, and all {n} are saved in eCat."},
+    "orders.sent": {"cites": "counts", "text": "Reps sent {n} orders from their iPads."},
+    "orders.young": {"cites": "counts", "text": "{n:n:order} from {end:day} {n?is|are} still on the way and will be judged "
+                     "on the next run."},
+    "orders.before_live": {"cites": "note", "text": "{n} orders written {first:day} to {last:day}, before {erp} went live, "
+                           "have not been sent to {erp}. Before {live:day} orders waited for the client to collect them. "
+                           "Whether they were keyed into {erp} manually isn't something we can see."},
+    "orders.type_sent": {"cites": "erp", "text": "{n} {type} orders were sent to {erp} in the last six months."},
+    "orders.went": {"cites": "note", "text": "{n} orders failed at least once and then went through (each counted once, "
+                    "by its last answer).{mine?? eCat's own rules stopped some before sending: {mine}.|}{theirs?? {erp:cap} "
+                    "answered: {theirs}.|}"},
+    "orders.went.quote": {"cites": "note", "text": "\"{msg}\" ({n})"},
+    "orders.went.never": {"cites": "note", "text": "{n} {n?wasn|weren}'t tried yet"},
+    "orders.went.code": {"cites": "note", "text": "for {n}, eCat's own export step failed (the order has no ship-to code)"},
+    "orders.went.no_answer": {"cites": "note", "text": "for {n}, no answer came back from {erp} in time"},
+    "orders.went.join": {"cites": "note", "text": "{a}; {b}"},
+    "orders.resub": {"cites": "note", "text": "{n:n:order}, written {first:day} to {last:day}, {n?is a resubmission|are "
+                     "resubmissions} (a copy of an earlier order){split??; {never} {never?wasn|weren}'t tried yet|}. eCat's "
+                     "own rule doesn't send a resubmission to {erp}, so Resend can't clear {n?it|them}. Whether each "
+                     "earlier order reached {erp} can't be seen."},
+    "orders.resub_known": {"cites": "note", "text": "{n:n:resubmitted order}, written {first:day} to {last:day}, {n?falls|"
+                           "fall} in that time and still {n?sits|sit} in eCat as waiting to send: {rule}. Clearing {n?it|"
+                           "them} is for support."},
+    "orders.resub_known.both": {"cites": "note", "text": "eCat's own rule stopped {stopped}; {untried} {untried?hasn|haven}'t "
+                                "been tried, and the same rule would stop {untried?it|them}"},
+    "orders.resub_known.stopped": {"cites": "note", "text": "eCat's own rule stopped {n?it|them}"},
+    "orders.resub_known.untried": {"cites": "note", "text": "{n?it hasn|they haven}'t been tried, and eCat's own rule "
+                                   "would stop {n?it|them}"},
+    "orders.list": {"cites": "item", "text": "{orders:list}{more?? and {more} more|} {tail}."},
+    "orders.list.one": {"cites": "item", "text": "{first?Order|order} {number}{customer?? for {customer}|}, {total:money}"
+                        "{type?? ({type})|}{rep??, sent by {rep}|} on {day:day}"},
+    "orders.list.before": {"cites": "note", "text": "{n?was|were} sent before {erp} went live on {live:day} and "
+                           "{n?isn|aren}'t saved"},
+    "orders.list.test": {"cites": "note", "text": "{n?is a test order|are test orders} by the customer's name and aren't "
+                         "saved"},
+    "orders.detail": {"cites": "client", "text": "Order {number}{type?? ({type})|}{rep??, sent by {rep}|}.{said?? {said}|}"},
+    "orders.head": {"cites": "item", "text": "The {total:money} {noun}{customer?? for {customer}|} from {day:day}"},
+    "orders.reached": {"cites": "client", "text": "It reached eCat on {day:day}."},
+    "orders.said.ecat": {"cites": "client", "text": "eCat didn't send it: its own rule stopped it with \"{msg}\"."},
+    "orders.said.code": {"cites": "client", "text": "eCat's own step that sends the order failed on the blank ship-to "
+                         "code."},
+    "orders.older_detail": {"cites": "item", "text": "{noun:cap} {number}: {head:low1}. {why:cap}. To fix it: {fix}"},
+    "orders.no_customer_note": {"cites": "client", "text": "eCat stopped before it looked the customer up, so it didn't "
+                                "check whether this customer is in QuickBooks or in the customers file."},
+    "orders.warehouse_group": {"cites": "support", "text": "Which user group the rep who sent the order with no Warehouse "
+                               "is in wasn't read, so why that order came without one isn't known."},
+    "orders.warehouse_again": {"cites": "support", "text": "Whether a rep can enter the Warehouse again on the iPad for an "
+                               "order already sent wasn't checked."},
+    "orders.done_later": {"cites": "record", "text": "{head} didn't reach {erp} at first: {why}. Known: {says}"},
+    "orders.unsaved_why": {"cites": "note", "text": "{head} reached eCat and wasn't saved. eCat keeps what the iPad sent, "
+                           "not why it wasn't saved: that answer goes back to the iPad alone, so support asks the rep what "
+                           "the iPad showed."},
+    # the reason one order didn't go (a phrase inside the rows below)
+    "reason.no_customer": {"cites": "client", "text": "the order has no customer number"},
+    "fixd.no_customer": {"cites": "client", "text": "set the customer up in {erp} (or find it there), put its {erp} "
+                         "customer number in the order's Bill to code (Admin Console → Orders → Edit), then click Resend."},
+    "again.no_customer": {"cites": "setting", "text": "there is no setting for this today. A new customer a rep adds on an "
+                          "iPad always needs this step before the order can go to {erp}."},
+    "setting.unread": {"cites": "setting", "text": "make Warehouse a required order field and assign it to every rep user "
+                       "group ({where}). Whether it already is wasn't checked."},
+    "setting.no_field": {"cites": "setting", "text": "there is no Warehouse order field to require; ask SuperCat support "
+                         "to add one ({where})."},
+    "setting.done": {"cites": "setting", "text": "Warehouse is already a required order field and is assigned to every "
+                     "user group, so no setting is left to change."},
+    "setting.groups": {"cites": "setting", "text": "{required??Warehouse is already a required order field, and it is "
+                       "assigned to|tick Required on the Warehouse order field ({where}); it is assigned to} {with} of the "
+                       "{n} user groups: assign it to the other {m:n:group} ({names:list}) in {where}, so the iPad asks "
+                       "{m?that group|those groups} for it too; {reps:n:user} in {m?it|them} {reps?has|have} logged in on "
+                       "an iPad since {since:day}."},
+    "name.orders_to": {"cites": "erp", "text": "Orders to {erp}"},
+    "name.orders": {"cites": "client", "text": "Orders"},
+    "name.emails": {"cites": "client", "text": "Error emails"},
+    "record.sentence": {"cites": "record", "text": "{says:cap}."},
+    "reason.ship_to": {"cites": "client", "text": "the order has no ship-to code"},
+    "reason.never": {"cites": "client", "text": "eCat hasn't tried to send it"},
+    "reason.ecat": {"cites": "client", "text": "eCat's own rule stopped it with \"{msg}\""},
+    "reason.no_answer": {"cites": "client", "text": "eCat sent it once and no answer came back in time"},
+    "reason.erp": {"cites": "erp", "text": "{erp} answered \"{msg}\""},
+    "left.ship_to": {"cites": "client", "text": "eCat started creating it in {erp} and the step failed on the blank "
+                     "ship-to code, so part of it may be there, but the order isn't complete."},
+    "left.never": {"cites": "client", "text": "It isn't in {erp} unless someone entered it another way."},
+    "left.ecat": {"cites": "client", "text": "eCat stopped it before sending, so it isn't in {erp} unless someone entered "
+                  "it another way."},
+    "left.no_answer": {"cites": "client", "text": "It may or may not be in {erp}; if it isn't, it won't ship or be "
+                       "invoiced from there."},
+    "left.erp": {"cites": "client", "text": "eCat sent it and {erp} didn't accept it, so it isn't there unless someone "
+                 "entered it another way."},
+    "left.locked": {"cites": "client", "text": "eCat sent it and {erp} answered with that error; part of it may be in "
+                    "{erp}."},
+    "fixd.ship_to": {"cites": "client", "text": "fill in the order's Ship to code (Admin Console → Orders → Edit) with a "
+                     "code {erp} has for that customer ({erp} answers that it can't find a code it doesn't have), then "
+                     "check {erp} first (eCat creates the order there before the step that failed): if part of the order "
+                     "is there, remove the partial order in {erp}; then click Resend. With a partial order left there, "
+                     "{erp} answers that the order already exists."},
+    "fixd.never": {"cites": "client", "text": "click Resend (Admin Console → Orders)."},
+    "fixd.ecat": {"cites": "client", "text": "correct on the order in eCat what eCat's rule names, then click Resend "
+                  "(Admin Console → Orders)."},
+    "fixd.no_answer": {"cites": "client", "text": "look for the order in {erp} first; click Resend (Admin Console → "
+                       "Orders) only if it isn't there."},
+    "fixd.copy": {"cites": "client", "text": "this order is shaped like a copy of an earlier order, so check {erp} for the "
+                  "earlier order first: a new PO number would send it twice."},
+    "fixd.erp": {"cites": "client", "text": "correct what {erp}'s answer names, then click Resend (Admin Console → "
+                 "Orders)."},
+    "fixd.po": {"cites": "client", "text": "put a new PO number in the order's Customer PO (Admin Console → Orders → "
+                "Edit), then click Resend."},
+    "fixd.promo": {"cites": "client", "text": "ask SuperCat support to correct the code (the Admin Console can't edit it) "
+                   "and send it again."},
+    "fixd.hold": {"cites": "client", "text": "release the hold in {erp}, then click Resend."},
+    "fixd.locked": {"cites": "client", "text": "check {erp} for it first: if it isn't there, click Resend (Admin Console "
+                    "→ Orders); if part of it is there, remove the partial order in {erp} first, then click Resend, or "
+                    "{erp} answers that the order already exists."},
+
+    # ---------------------------------------------------------------- going out: rows
+    "row.no_customer_number": {
+        "cites": "lead",
+        "opener": "{head} isn't in {erp}: the order has no customer number, so eCat couldn't send it.",
+        "more": ["This happens when a rep adds a new customer on the iPad that isn't in {erp} yet: your customers file "
+                 "comes from {erp} each night, so eCat has the customer's number only once the customer is set up "
+                 "there."],
+        "why": "{erp} has no estimate for this order, so it won't ship or be invoiced from {erp} until it is sent.",
+        "steps": ["In {erp}, find {customer??{customer}|the customer} or set it up as a customer: active, not a "
+                  "sub-customer, with its Customer # filled in (20 characters or fewer, and not a number another "
+                  "customer has), its name and billing address (street, city, province or state, postal code and "
+                  "country), a default sales tax code (GST/HST), and, if it has an email, a valid one.",
+                  "The next morning, after your nightly customers file from {erp}, look for the customer in Admin "
+                  "Console → Customers → Customers. If it isn't there, something in step 1 is still missing.",
+                  "Admin Console → Orders → Orders, search for the order number, open it, click Edit beside Bill to, put "
+                  "the Customer # in Bill to code, and click Save.",
+                  "Click Resend order at the top of the order. The Export status box on the order then says whether it "
+                  "went."],
+        "again": "there is no setting for this today. A new customer a rep adds on an iPad needs these steps before the "
+                 "order can go to {erp}.",
+        "short": "an order that isn't in {erp}", "many": "orders that aren't in {erp}"},
+    "row.no_answer": {
+        "cites": "lead",
+        "opener": "{head} may not have reached {erp}: eCat sent it once, no answer came back in time, and nothing tries "
+                  "it again on its own.",
+        "why": "It may or may not be in {erp}; if it isn't, it won't ship or be invoiced from there.",
+        "steps": ["Look for the order in {erp} first, by its order number.",
+                  "If it isn't there: Admin Console → Orders → Orders, search for the order number, open it, and click "
+                  "Resend order at the top.",
+                  "The Export status box on the order then says whether it went."],
+        "short": "an order that may not have reached {erp}"},
+    "row.warehouse": {
+        "cites": "setting",
+        "opener": "{head} is in eCat but wasn't sent to {erp}: it has no Warehouse, and eCat doesn't send an order to "
+                  "{erp} without one.",
+        "why": "{erp} doesn't have it, so it won't ship or be invoiced from there until it's sent again.",
+        "steps": ["Ask SuperCat support to set the Warehouse on this order (Admin Console can't edit it on an order "
+                  "already sent) and to click Resend order on it.",
+                  "The Export status box on the order (Admin Console → Orders → Orders) then says whether it went."],
+        "again": "{setting}",
+        "short": "an order that didn't reach {erp}", "many": "orders that didn't reach {erp}"},
+    "row.stuck": {
+        "cites": "lead",
+        "opener": "{head} didn't {ecat??reach|get into} {erp}: {reason}.",
+        "why": "{erp:cap} doesn't have it, so it won't ship or be invoiced from there until it's sent again.",
+        "steps": ["{fix:cap}"],
+        "again": "{again}",
+        "short": "an order that didn't reach {erp}", "many": "orders that didn't reach {erp}"},
+    "row.wrong_type": {
+        "cites": "erp",
+        "opener": "{n} {type} orders were sent to {erp} in the last six months.",
+        "why": "{erp:cap} gets them as the wrong kind of document.",
+        "steps": ["Ask SuperCat support to set up how these orders go to {erp}."],
+        "short": "{type} orders going to {erp} as the wrong kind of document"},
+    "row.older_one": {
+        "cites": "lead",
+        "opener": "{head} {maybe?may not have got into|hasn't got into} {erp}: {reason}.",
+        "why": "{left}",
+        "steps": ["{fix:cap}"],
+        "short": "an older order that hasn't got into {erp}", "many": "older orders that haven't got into {erp}"},
+    "row.older_locked": {
+        "cites": "lead",
+        "opener": "{head} hasn't got into {erp}: {reason}.",
+        "why": "{left}",
+        "steps": ["Look in {erp} for the order by its number.",
+                  "If part of it is there, remove that partial order in {erp}; with it left there, {erp} answers that "
+                  "the order already exists.",
+                  "Admin Console → Orders → Orders, search for the order number and open it, and click Resend order at "
+                  "the top. The Export status box then says whether it went."],
+        "short": "an older order that hasn't got into {erp}", "many": "older orders that haven't got into {erp}"},
+    "row.older_ship_to": {
+        "cites": "lead",
+        "opener": "{head} hasn't got into {erp}: {reason}.",
+        "why": "{left}",
+        "steps": ["Admin Console → Orders → Orders, search for the order number and open it, click Edit beside Ship to, "
+                  "put a ship-to code {erp} has for that customer in Ship to code, and click Save ({erp} answers that it "
+                  "can't find a code it doesn't have).",
+                  "Look in {erp} for the order by its number: eCat creates it there before the step that failed. If "
+                  "part of it is there, remove that partial order in {erp}.",
+                  "Click Resend order at the top of the order. The Export status box then says whether it went."],
+        "short": "an older order that hasn't got into {erp}", "many": "older orders that haven't got into {erp}"},
+    "row.done_by_hand": {
+        "cites": "confirm",
+        "opener": "{head} shows in eCat as not sent to {erp}, but your team finished it manually in {erp}.",
+        "why": "Sending it again from eCat could put it in {erp} twice; once it is confirmed complete there, there is "
+               "nothing more to do.",
+        "yes": "It is complete in {erp}; it stays unsent in eCat and won't be flagged again.",
+        "steps": ["Look in {erp} for the order by its number and check it is complete.",
+                  "If it isn't: Admin Console → Orders → Orders, search for the order number and open it, click Edit "
+                  "beside Ship to, put a ship-to code {erp} has for that customer in Ship to code, and click Save.",
+                  "Click Resend order at the top of the order only once any partial copy in {erp} is removed. The Export "
+                  "status box then says whether it went."],
+        "short": "whether an order finished manually in {erp} is complete there"},
+    "row.older_many": {
+        "cites": "lead",
+        "opener": "{count} from {first:day} to {last:day} ({total:money} together) are in eCat but didn't get into {erp}: "
+                  "{erp} sent each one back with an error.",
+        "why": "{erp} doesn't have them, so they won't ship or be invoiced from there unless someone entered them "
+               "another way.",
+        "steps": ["Decide which of these are still wanted; each one is listed in the details, with what {erp} answered.",
+                  "For each one still wanted: Admin Console → Orders → Orders, search for its order number, open it, and "
+                  "change what its answer names (for a PO number already used, click Edit and put a new number in "
+                  "Customer PO; for a promo code, ask SuperCat support, since the Admin Console can't edit it).",
+                  "Click Resend order at the top of the order. The Export status box then says whether it went."],
+        "short": "older orders that haven't got into {erp}"},
+    "older.after_live": {"cites": "note", "text": "These aren't from before {erp} went live: {erp} answered each one "
+                         "itself, and it took {exported} orders from eCat in the last six months."},
+    "older.count": {"cites": "counts", "text": "{quotes??{orders:n:order} and {quotes:n:quote}|{all} orders}"},
+    # orders received from an iPad that eCat didn't save (support's tickets: the order email and the order travel
+    # separately; a failed send is not retried on the next sync; the rep resubmits and the new number ends in -1)
+    "row.unsaved": {
+        "cites": "lead",
+        "opener": "{head} was sent from an iPad but isn't saved in eCat, so it {push??didn't reach {erp}|isn't in Admin "
+                  "Console → Orders}.",
+        "more": ["{resent??Its number ends in -1, so this was already the rep's second try.|}"],
+        "why": "{push??{erp} doesn't have it, so it won't ship unless someone entered it from the order email.|Orders reach "
+               "your office as order emails; if this one's email didn't arrive, no one has the order.}",
+        "steps": ["{push??Check {erp} first: if someone already entered this order there from the order email, stop "
+                  "here.|Check whether the order email for it reached your office: if someone already entered it from "
+                  "the email, stop here.}",
+                  "Admin Console → Orders → Order Recovery (org admins see it): find the order by its number and restore "
+                  "it. It is then in Admin Console → Orders{push?? and goes to {erp} like any new order|}.",
+                  "If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and "
+                  "submits it again. The new copy's number ends in -1; search Admin Console → Orders for that number to "
+                  "see it arrived."],
+        "short": "an order sent from an iPad but not saved in eCat",
+        "many": "orders sent from an iPad but not saved in eCat"},
+    "row.unsaved_zero": {
+        "cites": "confirm",
+        "opener": "{n:n:order} with no amount ($0.00) {n?was|were} sent from an iPad and {n?isn|aren}'t saved in eCat: "
+                  "{bits:list}.",
+        "why": "{n?It isn|They aren}'t in Admin Console → Orders; with no amount, {n?it|they} may not have been meant as "
+               "{n?an order|orders}.",
+        "yes": "{n?It wasn|They weren}'t meant as {n?an order|orders}, and {n?it|they} won't be flagged again.",
+        "steps": ["Admin Console → Orders → Order Recovery (org admins see it), find {n?it|each one} by its number, and "
+                  "restore it.",
+                  "It is then in Admin Console → Orders{push?? and goes to {erp} like any new order|}.",
+                  "If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and "
+                  "submits it again; the new copy's number ends in -1."],
+        "short": "whether {n?an order|orders} with no amount, sent from an iPad but not saved, {n?was|were} meant as "
+                 "{n?a real order|real orders}"},
+    "zero.bit": {"cites": "item", "text": "one{customer?? for {customer}|} on {day:day}"},
+    "row.unsaved_count": {
+        "cites": "lead",
+        "opener": "{n} of them {n?isn|aren}'t saved in eCat.",
+        "why": "{n?It isn|They aren}'t in Admin Console → Orders and {n?wasn|weren}'t sent on, so unless someone entered "
+               "{n?it|them} another way, {n?it|they} won't ship.",
+        "steps": ["Bring {n?it|them} back from Admin Console → Orders → Order Recovery."],
+        "short": "{n?an order|orders} sent from an iPad but not saved in eCat"},
+}
+# fmt: on
+
+PHRASES = ("word.", "head.", "part.", "box.", "sender.", "name.", "plain.", "lacks.", "reason.", "left.", "fixd.", "fix.",
+           "why.", "short.", "wrong.", "lead.whole", "lead.since", "msg.unread.", "count.nights.", "orders.went.",
+           "orders.list.", "orders.resub_known.", "emails.cost_", "setting.", "again.", "older.count", "zero.bit",
+           "quiet.")
+
+
+def kind_of(pid: str) -> str:
+    """'row' (a row situation with its parts), 'phrase' (a word, heading or phrase other patterns take as a slot) or
+    'sentence' (a sentence situation of its own)."""
+    if "text" not in PATTERNS[pid]:
+        return "row"
+    return "phrase" if pid.startswith(PHRASES) else "sentence"
+
+
+ROW_PARTS = ("opener", "more", "why", "yes", "steps", "again", "short", "many")
+
+
+def pattern(pid: str, facts: dict | None = None) -> dict:
+    try:
+        return PATTERNS[pid]
+    except KeyError:
+        raise NoPattern(f"no pattern for the situation {pid!r}; the facts it would use: "
+                        f"{sorted((facts or {}).items())}") from None
+
+
+def text(pid: str, **slots) -> str:
+    """A sentence situation's words, filled."""
+    p = pattern(pid, slots)
+    if "text" not in p:
+        raise NoPattern(f"{pid!r} is a row situation; it has no single sentence")
+    return render(p["text"], slots)
+
+
+def row_parts(pid: str, **slots) -> dict:
+    """A row situation's parts, filled; a step that renders empty is left out."""
+    p = pattern(pid, slots)
+    out = {}
+    for part in ROW_PARTS:
+        if part not in p:
+            continue
+        v = p[part]
+        if isinstance(v, list):
+            out[part] = [s for s in (render(t, slots).strip() for t in v) if s]
+        else:
+            out[part] = render(v, slots)
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ the readable copy
+
+START, END = "<!-- pattern list: generated by rules/patterns.py --write; do not edit by hand -->", "<!-- end of the pattern list -->"
+
+
+def section() -> str:
+    """COMMUNICATION.md's "The pattern list", generated from the table: one line per situation, its words with their
+    slots, and the call it rests on."""
+    groups: dict = {}
+    for pid, p in PATTERNS.items():
+        groups.setdefault(pid.split(".")[0], []).append((pid, p))
+    rows = ["## The pattern list (generated from `rules/patterns.py`; LOCKED 54)", "",
+            "Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern "
+            "fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.",
+            f"{len(PATTERNS)} patterns: {sum(1 for p in PATTERNS if kind_of(p) == 'row')} row situations (opener, why it "
+            f"matters, numbered steps, on record), {sum(1 for p in PATTERNS if kind_of(p) == 'sentence')} sentence "
+            f"situations, and {sum(1 for p in PATTERNS if kind_of(p) == 'phrase')} words, headings and phrases that "
+            "fill other patterns' slots.", ""]
+    for g, items in groups.items():
+        rows.append(f"**{g}**")
+        for pid, p in items:
+            call = CALLS[p["cites"]]
+            if "text" in p:
+                rows.append(f"- `{pid}`: {p['text']!s} (rests on: {call})")
+            else:
+                rows.append(f"- `{pid}` (rests on: {call})")
+                for part in ROW_PARTS:
+                    if part in p:
+                        v = p[part]
+                        if isinstance(v, list):
+                            for i, s in enumerate(v, 1):
+                                rows.append(f"  - {part} {i}: {s}")
+                        else:
+                            rows.append(f"  - {part}: {v}")
+        rows.append("")
+    return START + "\n" + "\n".join(rows).rstrip() + "\n" + END
+
+
+def write_section(path: Path = COMMUNICATION) -> bool:
+    doc = path.read_text(encoding="utf-8")
+    new = section()
+    if START in doc:
+        before, rest = doc.split(START, 1)
+        after = rest.split(END, 1)[1]
+        out = before + new + after
+    else:
+        raise SystemExit("COMMUNICATION.md has no pattern list markers")
+    changed = out != doc
+    path.write_text(out, encoding="utf-8")
+    return changed
+
+
+def in_sync(path: Path = COMMUNICATION) -> bool:
+    doc = path.read_text(encoding="utf-8")
+    return START in doc and doc.split(START, 1)[1].split(END, 1)[0] == section()[len(START):-len(END)]
+
+
+if __name__ == "__main__":
+    if "--write" in sys.argv:
+        print("COMMUNICATION.md pattern list", "rewritten" if write_section() else "unchanged")
+    else:
+        print("in sync" if in_sync() else "OUT OF SYNC: run python3 -I agents/data_ops/rules/patterns.py --write")

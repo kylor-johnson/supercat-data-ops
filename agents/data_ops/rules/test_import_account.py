@@ -144,11 +144,13 @@ def _v07_cases(fails: list[str], accs: dict) -> None:
     wording calls; every status cites the fact its rule rests on; every fix step rests on its full list of conditions
     in server code; subscriptions decide which files get a line. Each seeded wrong case names its page and layer, and
     its passing opposite runs on the same page."""
-    comm = (ia.DATA_OPS / "COMMUNICATION.md").read_text(encoding="utf-8")
-    calls = " ".join(comm.split("## Kylor's wording calls", 1)[1].split("\n## ", 1)[0].split())
-    for key, (_words, cite) in ia.WORDING.items():  # layer: wording table
-        if " ".join(cite.split()) not in calls:
-            fails.append(f"wording table {key!r}: its cite isn't a line of COMMUNICATION.md's Kylor's wording calls")
+    comm = " ".join((ia.DATA_OPS / "COMMUNICATION.md").read_text(encoding="utf-8").split())
+    for key, call in ia.P.CALLS.items():  # layer: the pattern table cites Kylor's calls (LOCKED 54(c))
+        if " ".join(call.split()) not in comm:
+            fails.append(f"pattern call {key!r}: its cite isn't a line of COMMUNICATION.md")
+    for pid, pat in ia.P.PATTERNS.items():
+        if pat.get("cites") not in ia.P.CALLS:
+            fails.append(f"pattern {pid!r}: cites no call of Kylor's")
     for code, acc in accs.items():  # layer: status (every page)
         for ln in acc["lines"]:
             if not ln.get("status_cites"):
@@ -181,7 +183,7 @@ def _v07_cases(fails: list[str], accs: dict) -> None:
     # seeded wrong, L3, layer status: a Not set up line going out that states nothing
     pg = ia.Page("L3", "2026-11-11")
     ln = ia._line("out", "Error emails", "", "Not set up")
-    ln["said"].append(pg.say("They go to no one."))
+    ln["said"].append(pg.p("emails.none"))
     try:
         ia.status_cite(pg, ln)
         fails.append("seeded wrong (L3, status): Error emails Not set up with no fact was let through")
@@ -236,14 +238,118 @@ def _v07_cases(fails: list[str], accs: dict) -> None:
         fails.append("L2, context record: the picture sync's rhythm doesn't rest on the products import's code line")
 
 
+# Lines whose cited facts Kylor's read of 2026-11-18 late changed (plan/tasks/IMPORT_ACCOUNT.md, that list): the
+# facts-unchanged test prints these and lets them differ; every other v0.7 line cites the same facts as before the
+# pattern round (evals/fixtures/import_account/facts_before_patterns.json, written from the fixtures at 3f4df5a5a).
+FACTS_CHANGED = {
+    ("L1", "(page)"): "notes 2 and 4: support's answer on the emailed order (ticket 15606); the portal files named by use",
+    ("L2", "out:Orders to the client's order system"): "notes 5 to 7: Infor by name; the unsaved order on record; after go-live",
+    ("L3", "out:Orders to NetSuite"): "note 8: the November 11 order in NetSuite since November 16 (ticket 15633)",
+    ("L4", "in:Pictures"): "note 9: SuperCat's email of October 27 on the 44 new products' pictures",
+    ("L4", "(page)"): "note 9: the client's list of November 5 of items to remove",
+    ("L5", "out:Orders to Business Central"): "note 2: ticket 15431 is the September 18 order, finished in Business Central",
+    ("L6", "out:Orders"): "notes 2 and 11: the $8,983.00 order on record; ticket 15595 is other orders",
+}
+RENAMED = {("L1", "in:Sales Portal orders"): "in:Order history", ("L1", "in:Sales Portal invoices"): "in:Invoice history",
+           ("L2", "out:Orders to the client's order system"): "out:Orders to Infor"}
+
+
+def _facts_by_line() -> dict:
+    """Each page's lines, each with the facts its sentences cite (kind, metric, source, value), built from the fixtures."""
+    cap = {}
+    orig = ia.Page
+
+    class Kept(orig):
+        def __init__(self, *a, **k):
+            super().__init__(*a, **k)
+            cap["pg"] = self
+
+    ia.Page = Kept
+    try:
+        out = {}
+        for code in ia.ORGS:
+            acc = ia.build(_fx(code), ia.load_record(code))
+            reg = cap["pg"].reg
+
+            def sig(c):
+                f = reg[c]
+                return f"{f.subject_kind}|{f.metric}|{f.source}|{f.value}"
+
+            page = {}
+            for ln in acc["lines"]:
+                cs = [c for s in ln["said"] + ln["details"] + ln["support"] + ln["unchecked"] for c in s.get("cites", [])]
+                for r in ln["rows"]:
+                    cs += r["cites"] + [c for d in r.get("details", []) for c in d.get("cites", [])]
+                page[ln["direction"] + ":" + ln["file"]] = sorted({sig(c) for c in cs if reg[c]})
+            page["(page)"] = sorted({sig(c) for s in acc["support"] + acc["unchecked"] if not s.get("file")
+                                     for c in s.get("cites", []) if reg[c]})
+            out[code] = page
+        return out
+    finally:
+        ia.Page = orig
+
+
+def _pattern_cases(fails: list[str], accs: dict) -> None:
+    """LOCKED 54: every v0.7 sentence comes from the pattern table; a free sentence or a situation with no pattern
+    fails the build; COMMUNICATION.md's pattern list is the table's; the facts each line cites are unchanged except
+    where Kylor's notes changed them (printed)."""
+    # seeded wrong, L1, layer patterns: a sentence no pattern rendered; its passing opposite through its pattern
+    pg = ia.Page("L1", "2026-11-11")
+    try:
+        pg.say("They go to no one.")
+        fails.append("seeded wrong (L1, patterns): a free sentence on a v0.7 page was let through")
+    except ia.P.FreeSentence:
+        pass
+    try:
+        pg.p("emails.none")
+    except ia.P.FreeSentence:
+        fails.append("passing opposite (L1, patterns): a sentence from its pattern was refused")
+    # seeded wrong, L2, layer patterns: a situation with no pattern names the facts it would use
+    try:
+        ia.row7(ia.Page("L2", "2026-11-11"), "attention", "row._seeded", {"head": "an order", "erp": "Infor"})
+        fails.append("seeded wrong (L2, patterns): a situation with no pattern was let through")
+    except ia.P.NoPattern as e:
+        if "Infor" not in str(e):
+            fails.append("seeded wrong (L2, patterns): the missing pattern doesn't list the facts it would use")
+    if not ia.P.in_sync():
+        fails.append("COMMUNICATION.md's pattern list differs from rules/patterns.py (run patterns.py --write)")
+    comm = (ia.DATA_OPS / "COMMUNICATION.md").read_text(encoding="utf-8")
+    if "## When a model writes or rewords" in comm:
+        fails.append("COMMUNICATION.md still has \"When a model writes or rewords\" (LOCKED 54(c))")
+    for code, acc in accs.items():  # every sentence on the page names the pattern that rendered it
+        said = acc["headline"] + acc["support"] + acc["unchecked"] + [ln["status_said"] for ln in acc["lines"]]
+        for ln in acc["lines"]:
+            said += ln["said"] + ln["details"] + ln["support"] + ln["unchecked"] + ln["rows"] + \
+                [d for r in ln["rows"] for d in r.get("details", [])]
+        free = [s["text"][:60] for s in said if not s.get("pattern")]
+        if free:
+            fails.append(f"{code}: sentences with no pattern: {free[:3]}")
+    before = json.loads((ia.FIXTURES / "facts_before_patterns.json").read_text(encoding="utf-8"))
+    after = _facts_by_line()
+    for code, page in before.items():
+        for key, facts in page.items():
+            now = after[code].get(RENAMED.get((code, key), key))
+            if now is None:
+                fails.append(f"{code} {key}: the line is gone")
+                continue
+            if set(now) != set(facts):
+                if (code, key) in FACTS_CHANGED:
+                    print(f"IMPORT ACCOUNT facts changed by Kylor's notes: {code} {key}: {FACTS_CHANGED[(code, key)]}; "
+                          f"{len(set(facts) - set(now))} out, {len(set(now) - set(facts))} in")
+                else:
+                    fails.append(f"{code} {key}: its facts changed with no note of Kylor's behind it: "
+                                 f"out {sorted(set(facts) - set(now))[:2]}, in {sorted(set(now) - set(facts))[:2]}")
+
+
 def main() -> int:
     fails: list[str] = []
     accs = _accounts()
+    _pattern_cases(fails, accs)
     for code, acc in accs.items():
         rec = ia.load_record(code)
         names = {ln["file"] for ln in acc["lines"]}
         for ln in rec["lines"]:
-            if ln["section"] == "data_in" and ia.FILE_NAMES.get(ln["field"], ln["field"]) not in names:
+            if ln["section"] == "data_in" and ln["field"] not in {x.get("field") for x in acc["lines"]}:
                 fails.append(f"{code}: no line for incoming file {ln['field']}")
             if ln["section"] == "data_in" and (ln["value"].get("rhythm") or {}).get("kind") not in ia.RHYTHMS:
                 fails.append(f"{code}: incoming file {ln['field']} has no rhythm in its record line")
@@ -252,8 +358,7 @@ def main() -> int:
                 and not (ia.PRODUCT_OF.get(ln["field"]) and ia.has_product(subs, ia.PRODUCT_OF[ln["field"]]) is False)]
         if sum(1 for ln in acc["lines"] if ln["direction"] == "out") < len(outs):
             fails.append(f"{code}: fewer outgoing lines than the record names")
-        order = [ia.ORDER_IN.index(f) for f in (
-            next(k for k, v in ia.FILE_NAMES.items() if v == ln["file"]) for ln in acc["lines"] if ln["direction"] == "in")]
+        order = [ia.ORDER_IN.index(ln["field"]) for ln in acc["lines"] if ln["direction"] == "in"]
         if order != sorted(order):
             fails.append(f"{code}: incoming files out of their fixed order")
         for ln in acc["lines"]:
@@ -296,6 +401,8 @@ def main() -> int:
             for s in ln["said"] + ln["rows"] + ln["details"] + ln["support"] + ln["unchecked"] + [
                     d for r in ln["rows"] for d in r["details"]]:
                 hits = ia.plain_words.hits(s["text"], reader="note")
+                if s in ln["rows"]:  # a row is written to the client: its own systems are "your" (Kylor, Nov 18 late)
+                    hits = [h for h in hits if h.lower() != "second person: 'your'"]
                 if hits:
                     fails.append(f"{code} {ln['file']}: plain words {hits}")
         if len(acc["headline"]) != 2:
@@ -351,11 +458,15 @@ def main() -> int:
         # round 3 (the seventh verifier), 1: the two QuickBooks fields the steps depend on, before the wait
         # v0.7 sample (L1; Kylor's read of 2026-11-18): the issue first, numbered steps, Confirm with drawn choices
         ("L1", "Going out: Orders to QuickBooks [Needs attention]\n  attention: The $8,800.00 order for NAME-"),
-        ("L1", "from October 27 is not in QuickBooks.\nThe order has no customer number, so eCat couldn't send it.\nThis can happen when a rep adds a new customer on the iPad.\nWhether the customer is in QuickBooks yet isn't something we can see.\nWhy it matters: "),
+        # Kylor, 2026-11-18 late (note 3): the same fix, worded plainer; the customers file is his daily QuickBooks import
+        ("L1", "from October 27 isn't in QuickBooks: the order has no customer number, so eCat couldn't send it.\nThis happens when a rep adds a new customer on the iPad that isn't in QuickBooks yet: your customers file comes from QuickBooks each night, so eCat has the customer's number only once the customer is set up there.\nWhy it matters: "),
         ("L1", "To confirm: whether a retired related item should come back and whether the products without a main picture are right as they are. Up to date: 6 of the 9 files.\nNEEDS ATTENTION OR A YES OR NO\nGoing out: Orders to QuickBooks [Needs attention]\n"),
-        ("L1", "support: The plans are named by tier, not by product"),
-        ("L1", "\nWhat to do:\n1. In QuickBooks, find the customer, or create it. It has to be an active customer and not a sub-customer.\n2. On that customer in QuickBooks, check that these are filled in: the Customer # field (20 characters or fewer, and not a number another customer has); the name; the billing street, city, province or state, postal code and country; a default sales tax code (GST/HST); and, if it has an email, that the email is a valid address.\n3. Wait for the next nightly customers update, then look for the customer in Admin Console → Customers → Customers."),
-        ("L1", "4. Open the order: Admin Console → Orders → Orders, search for the order number, open it, and click Edit beside Bill to. Put the Customer # in Bill to code and click Save.\n5. Click Resend order at the top of the order."),
+        # note 4: the portal files named by what they do; the iPad's sales history is another file
+        ("L1", "Coming in: Order history [Up to date]"), ("L1", "Coming in: Invoice history [Up to date]"),
+        ("L1", "support: Order history and Invoice history: eCat Online's Sales Portal pages show them"),
+        ("L1", "\nWhat to do:\n1. In QuickBooks, find NAME-"),
+        ("L1", "or set it up as a customer: active, not a sub-customer, with its Customer # filled in (20 characters or fewer, and not a number another customer has), its name and billing address (street, city, province or state, postal code and country), a default sales tax code (GST/HST), and, if it has an email, a valid one.\n2. The next morning, after your nightly customers file from QuickBooks, look for the customer in Admin Console → Customers → Customers."),
+        ("L1", "3. Admin Console → Orders → Orders, search for the order number, open it, click Edit beside Bill to, put the Customer # in Bill to code, and click Save.\n4. Click Resend order at the top of the order."),
         ("L1", "On record: nothing with the client about this order in tickets or emails (read November 18); a SuperCat note of November 13"),
         ("L1", "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."),
         ("L1", "Coming in: Pictures [Confirm]\n  confirm: 4 of the 5,778 products are without a main picture on the iPad: "),
@@ -394,30 +505,41 @@ def main() -> int:
         ("L2", "not checked: Products: 346 lines didn't come in and eCat gave 346,145 warnings. Why isn't known: the import messages couldn't be read."),
         ("L2", "not checked: Inventory: eCat gave 522 warnings. What they say isn't known"),
         ("L2", "not checked: Customers: 593 lines didn't come in."),
-        ("L2", "didn't reach the client's order system: the order has no Warehouse."),
+        # notes 5 and 6: the ERP by name (Infor, the client's call of November 16); why each order went no further
+        ("L2", "Going out: Orders to Infor [Needs attention]"),
+        ("L2", "is in eCat but wasn't sent to Infor: it has no Warehouse, and eCat doesn't send an order to Infor without one."),
+        ("L2", "was sent from an iPad but isn't saved in eCat, so it didn't reach Infor.\nIts number ends in -1, so this was already the rep's second try."),
+        ("L2", "3. If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again. The new copy's number ends in -1"),
+        ("L2", "On record: nothing on this order in tickets or emails (read November 18); support's call with the client on November 16 was about order history, not this order."),
+        ("L2", "support: Orders to Infor: The $3,778.80 order for NAME-"),
         ("L2", "1. Ask SuperCat support to set the Warehouse on this order (Admin Console can't edit it on an order already sent) and to click Resend order on it."),
         ("L2", "To stop it happening again: Warehouse is already a required order field, and it is assigned to 12 of the 14 user groups: assign it to the other 2 groups"),
         ("L2", "in Admin Console → Orders → Custom Fields → Warehouse"),
-        ("L2", "Why it matters: eCat sent each one and the client's order system didn't accept it, so it isn't there unless someone entered it another way, which can't be seen from eCat."),
+        ("L2", "Why it matters: Infor doesn't have them, so they won't ship or be invoiced from there unless someone entered them another way."),
         ("L2", "3 users in them have logged in on an iPad since October 12."),
         ("L2", "its own rule stopped it with \"Warehouse custom field is required\""),
         ("L2", "it also came in 18 times outside the nightly run, on October 13, 15, 16, 17, 18, 19, 21, 22, 23, November 2 and 9"),
         # the orchestrator's ruling on v0.6 (1): one plain sentence; each order's own answer and fix in the details
-        ("L2", "attention: 8 orders and 1 quote written June 3 to August 7, $112,710.23 together, haven't got into the client's order system.\n"),
+        # note 7: after go-live (LOCKED 26 doesn't apply), said plainly
+        ("L2", "attention: 8 orders and 1 quote from June 3 to August 7 ($112,710.23 together) are in eCat but didn't get into Infor: Infor sent each one back with an error.\n"),
+        ("L2", "row details: These aren't from before Infor went live: Infor answered each one itself"),
         ("L2", "1. Decide which of these are still wanted; each one is listed in the details"), ("L2", "On record: tickets of July 31 and August 3 (both closed)"),
-        ("L2", ". The client's order system answered \"The system couldn't capture the order. ... Customer "),
+        ("L2", ". Infor answered \"The system couldn't capture the order. ... Customer "),
         ("L2", "Invalid Promo Code\". To fix it: ask SuperCat support to correct the code"),
-        ("L2", "Credit Hold\". To fix it: release the hold in the client's order system, then click Resend."),
+        ("L2", "Credit Hold\". To fix it: release the hold in Infor, then click Resend."),
         ("L2", "To fix it: put a new PO number in the order's Customer PO (Admin Console → Orders → Edit), then click Resend."),
-        ("L2", "To fix it: this order is shaped like a copy of an earlier order, so check the client's order system for the earlier order first: a new PO number would send it twice."),
+        ("L2", "To fix it: this order is shaped like a copy of an earlier order, so check Infor for the earlier order first: a new PO number would send it twice."),
         ("L2", "Known: on July 31 the client asked support to change the promo code"),
         ("L2", "Known: on August 3 support set the Warehouse"),
         ("L2", "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."), ("L2", "Coming in: Picture sync [Up to date]: Last updated September 29."), ("L2", "not checked: Picture sync: Why the picture sync hasn't run since September 29 isn't shown: it runs only after a products update whose file names pictures by web link"),
         ("L2", "Coming in: Customers [Up to date]: Manual import; last updated November 9."),
         ("L2", "support: The Sales Portal isn't among the client's plans (read November 18), so portal history isn't listed here."), ("L2", "support: Known: on November 6 the client asked to bring its order and invoice history into SuperCat"),
         # L3: the same treatment
-        ("L3", "may not have reached NetSuite: eCat sent it once, no answer came back in time, and nothing tries it again on its own."),
-        ("L3", "1. Look for the order in NetSuite first, by its order number."), ("L3", "On record: the client raised this order by email on November 13"),
+        # note 8: in NetSuite since November 16 by the client's word (ticket 15633): a detail, not Needs attention
+        ("L3", "Nothing needs attention. To confirm: whether orders with no amount"),
+        ("L3", "Going out: Orders to NetSuite [Confirm]"),
+        ("L3", "details: The $5,300.00 order for NAME-"),
+        ("L3", "didn't reach NetSuite at first: eCat sent it once and no answer came back in time. Known: the client raised it by email on November 13;"),
         ("L3", "2 orders with no amount ($0.00) were sent from an iPad and aren't saved in eCat"),
         ("L3", "[ ] Yes, this is right as it is. They weren't meant as orders, and they won't be flagged again."),
         ("L3", "Coming in: Inventory [Live]: Live: it came in once, in August 2026, and nothing has changed it since."),
@@ -457,11 +579,11 @@ def main() -> int:
         ("L5", "hasn't got into Business Central: Business Central answered \"We can't save your changes right now\"."),
         ("L5", "1. Look in Business Central for the order by its number.\n2. If part of it is there, remove that partial order in Business Central; with it left there, Business Central answers that the order already exists.\n3. Admin Console → Orders → Orders, search for the order number and open it, and click Resend order at the top."),
         ("L5", "Why it matters: eCat sent it and Business Central answered with that error; part of it may be in Business Central"),
-        ("L5", "Why it matters: eCat started creating it in Business Central and the step failed on the blank ship-to code, so part of it may be there, but the order isn't complete."),
-        ("L5", "from September 18 hasn't got into Business Central: the order has no ship-to code."),
+        # note 2 (ticket 15431 is this order): the client finished it in Business Central, so a Confirm
+        ("L5", "from September 18 shows in eCat as not sent to Business Central, but your team finished it manually in Business Central."),
+        ("L5", "On record: support recovered this order into eCat on October 6"),
         ("L5", "row details: It reached eCat on October 6."),
-        ("L5", "click Edit beside Ship to, put a ship-to code Business Central has for that customer in Ship to code, and click Save (Business Central answers that it can't find a code it doesn't have)."),
-        ("L5", "2. Look in Business Central for the order by its number: eCat creates it there before the step that failed. If part of it is there, remove that partial order in Business Central."),
+        ("L5", "1. Look in Business Central for the order by its number and check it is complete."),
         ("L5", "support: Orders to Business Central: 2 orders, written May 20 to June 25, are resubmissions (a copy of an earlier order)."),
         ("L5", "Resend can't clear them"),
         ("L5", "5 resubmitted orders, written August 4 to August 7, fall in that time"),
@@ -477,7 +599,11 @@ def main() -> int:
         ("L6", "Coming in: Products [Up to date]"),
         ("L6", "support thought they were still on the rep's iPad"),
         ("L6", "A lead, not shown by any saved read: on August 13 support told the client"),
-        ("L6", "2. Check that the order email for it arrived"),
+        # notes 10 and 11: the customers file comes nightly from the client's ERP; ticket 15595 is other orders
+        ("L6", "1. Correct the buyer email (it has to be a valid address) for customer "),
+        ("L6", "in your ERP: your system sends the customers file nightly, so it has to be corrected there."),
+        ("L6", "1. Check whether the order email for it reached your office"),
+        ("L6", "On record: nothing on this order in tickets or emails (read November 18); a ticket of November 6 (closed November 11) was about two other orders"),
     ]
     for code, s in want:
         if s not in text[code]:

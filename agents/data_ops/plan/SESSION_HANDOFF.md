@@ -9,7 +9,8 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
 1. **Date and title.** 2026-11-18. The process review's document edits are applied (step A); one fresh builder rolls
    the L1 v0.7 pattern to L2 to L6 next.
 2. **Where.** Branch `do/import-account`, worktree `~/repos/supercat-data-ops-import-account`, at the commit that carries
-   this block (pushed, not merged): v0.7 on all six pages. Main is `f86be8ada`, untouched until a merge Kylor has seen.
+   this block (pushed, not merged): the pattern round (every v0.7 sentence from `rules/patterns.py`, LOCKED 54) and
+   Kylor's eleven notes of 2026-11-18 late. Main is `f86be8ada`, untouched until a merge Kylor has seen.
 3. **The frozen page.** None yet. Pass sentence: none written. Until he freezes one, the reference is his written
    calls in `COMMUNICATION.md` ("Kylor's wording calls") and the L1 section of the private page
    `runs/import_account_2026-11-11/import_account_2026-11-11.html`, which he read as "it looks fine". Each time he
@@ -27,21 +28,26 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
    item.
 7. **The round's one review question.** Does each row lead with the issue in one plain sentence, is each file judged
    by its own rhythm (automated, Manual import, Live), and does each page lead with what L1's page leads with?
-8. **Reads he allowed and not yet run.** None: the November 18 reads for L2 to L6 ran (subscriptions through the read
-   guard; HelpScout; HubSpot), saved under private `raw/live_2026-11-18/import_account/`. One slip, said here and in the
-   evidence record: one HelpScout query covered L3 and L4 together.
-9. **Rounds and tokens.** Checks used: 0 of 2. Spent: the v0.7 builder about 500k (metered; its own count 560k).
-   Next: the pattern-round builder 350k to 500k, then one check 400k to 500k, one fix pass about 150k; about 1.4M to
-   1.65M for the round in all, against the 1.2M to 1.6M stated with the pattern list. A second check only if a lead
-   row or fix step is wrong.
-10. **Still open on the pages** (detail in `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`, "v0.7 on all six pages"):
+8. **Reads he allowed and not yet run.** None: the pattern round's reads ran (HelpScout 15595, 15606, 15431, 15444 and
+   15633, one ticket per query; HubSpot again for L3 and L4; Fathom, support's November 16 call with L2), saved under
+   private `raw/live_2026-11-18/import_account/late/`. Not read: HelpScout 15629 (L1), a shape Kylor said to ignore.
+9. **Rounds and tokens.** Checks used: 0 of 2. Spent: the v0.7 builder about 500k; the pattern-round builder about
+   430k (its own count). Next: one check 400k to 500k, one fix pass about 150k. A second check only if a lead row or fix
+   step is wrong.
+10. **Still open on the pages** (detail in `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`, "The pattern round"):
     - Binding figures to metric and period isn't built: the next session's first item (`plan/KNOWN_LIMITS.md` row 21).
-    - No page verified for v0.7: the one check is next; its first question is whether each fix step's conditions list
-      (`FIX_CONDITIONS`) is complete.
-    - L3's November 11 order: the client wrote on November 16 that it is now in NetSuite; the row stays (no saved read
-      shows it) and its On record line says so. L2's picture sync: why it stopped after September 29 isn't shown.
-    - "Live" says what a regular file waits on only where the record holds it (none does yet).
-    - L3, L4: no subscription on record, so which products they have couldn't be read; every file keeps its line.
+    - No page verified since v0.7: the one check is next; its questions are whether each fix step's conditions list
+      (`FIX_CONDITIONS`) is complete and whether each lead row reads as Kylor's notes asked.
+    - Every situation on the six pages has a pattern (258 in the table; 87 rendered on the pages); none is missing.
+      Record text and quoted ERP messages are slots, their words the record's or the message's.
+    - L2's ERP is named Infor from the client's own words on the November 16 call; orders reach it through the
+      client's API, so "Infor answered" is the API's answer. Why eCat didn't save L2's and L6's unsaved orders isn't
+      kept by eCat (the reply goes to the iPad only): said for support.
+    - L1's portal files are named "Order history" and "Invoice history"; whether L1's site has the Sales Portal turned
+      on wasn't read (no read allowed for it).
+    - L2's picture sync: why it stopped after September 29 isn't shown. "Live" says what a regular file waits on only
+      where the record holds it (none does yet). L3, L4: no subscription on record; every file keeps its line.
+
 11. **His open decisions.** `PATH.md` §3, "Open decisions that are Kylor's". After the check: the fleet line runs
     (279 count-only reads, `evals/FLEET_LINE_DESIGN.md`; his yes of 2026-11-18 moved its gate off the re-grade); the
     page reads for the about eight unlike clients it names wait on his yes.
