@@ -62,6 +62,10 @@ TABLES: dict[str, str | None] = {
     "org_setting_definitions": "organization_id",
     "inbound_emails": "organization_id",  # step 4: counts by status and dates only; never bodies or senders
     "sales_data": "organization_id",  # step 5 (LOCKED 39): counts of what loaded only (loaded_count_reads.py)
+    # the import account v0.6 (LOCKED 52; Kylor's yes to read 1, 2026-11-17): an org's order custom fields (key, label,
+    # required) and the user groups each is assigned to (import_account_reads.ORDER_FIELDS_SQL)
+    "order_custom_fields": "organization_id",
+    "order_custom_fields_user_types": None,
     "audit_log_entries": None,
     "users": None,
 }
@@ -71,6 +75,8 @@ PATHS = {
     "audit_log_entries": [r"\b{a}\.parent_type = 'orguser'",
                           r"\b{a}\.parent_id in \(select id from org_users where organization_id = {org}\)"],
     "users": [r"exists \(select 1 from org_users ou where ou\.user_id = {a}\.id and ou\.organization_id = {org}\)"],
+    "order_custom_fields_user_types": [
+        r"\b{a}\.order_custom_field_id in \(select id from order_custom_fields where organization_id = {org}\)"],
 }
 FUNCTIONS = {"unnest", "json_array_elements", "jsonb_array_elements"}
 AGGREGATES = ("count(", "sum(", "min(", "max(", "avg(", "bool_and(", "bool_or(", "string_agg(", "array_agg(",

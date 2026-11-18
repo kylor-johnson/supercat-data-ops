@@ -41,6 +41,12 @@ READS: dict[str, object] = {
     "bc_do_06_sent_not_stored.LIVE_SQL": (("audit_log_entries", "created_at"), {"from": FROM, "to": TO}),
     "import_account_reads.PRODUCT_NAMES_SQL": (None, {"items": ["A-1", "B-2"]}),  # the import account's names read
     "import_account_reads.UNSAVED_ORDERS_SQL": (("audit_log_entries", "created_at"), {"from": FROM, "to": TO}),
+    # the import account v0.6 (LOCKED 52): Kylor's 7 reads
+    "import_account_reads.ORDER_FIELDS_SQL": (("org_users", "last_ipad_login_at"), {"from": FROM}),
+    "import_account_reads.FOLLOWS_PRODUCTS_SQL": (("products", "last_modified_at"),
+                                                  {"from": FROM, "to": TO, "show": ["story", "picture"], "story_day": "2026-07-09",
+                                                   "picture_day": "2026-11-05", "stock_day": "2026-10-12",
+                                                   "price_day": "2026-10-12"}),
     "bc_do_06_sent_not_stored.GROUPS_SQL": (("audit_log_entries", "created_at"),
                                             {"from": FROM, "to": TO, "reviewed_bases": ["A-1-2", "B-3-4"]}),
     "bc_do_06_sent_not_stored.NAMES_SQL": (("shared_order_drafts", "created_at"),
@@ -141,6 +147,18 @@ REFUSE: list[tuple[str, int, str, dict, tuple | None]] = [
     ("inbound emails, two orgs", 4,
      "SELECT status FROM inbound_emails WHERE organization_id = :org_id OR organization_id = 77 LIMIT 20", {}, None),
     ("inbound emails, no LIMIT", 5, "SELECT i.status FROM inbound_emails i WHERE i.organization_id = :org_id", {}, None),
+    # the import account v0.6: the two order-custom-field tables added to TABLES are held to the same rules
+    ("order custom fields, no org filter", 3, "SELECT f.key FROM order_custom_fields f WHERE f.id = 5 LIMIT 10", {}, None),
+    ("order custom fields of another org", 4,
+     "SELECT f.key FROM order_custom_fields f WHERE f.organization_id = 77 LIMIT 10", {}, None),
+    ("field assignments reached without the org's fields", 3,
+     "SELECT j.user_type_id FROM order_custom_fields_user_types j WHERE j.user_type_id = 5 LIMIT 10", {}, None),
+    ("field assignments through another org's fields", 4,
+     "SELECT j.user_type_id FROM order_custom_fields_user_types j WHERE j.order_custom_field_id IN (SELECT id FROM "
+     "order_custom_fields WHERE organization_id = 77) LIMIT 10", {}, None),
+    ("field assignments with the path under OR", 4,
+     "SELECT j.user_type_id FROM order_custom_fields_user_types j WHERE (j.order_custom_field_id IN (SELECT id FROM "
+     "order_custom_fields WHERE organization_id = :org_id) OR j.user_type_id = 5) LIMIT 10", {}, None),
     ("inbound emails, declared window missing", 6,
      "SELECT i.status FROM inbound_emails i WHERE i.organization_id = :org_id LIMIT 20", {}, ("inbound_emails", "created_at")),
 ]
