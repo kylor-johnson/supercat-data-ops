@@ -115,6 +115,8 @@ Answer each from the repo, not from a summary. Any "no" is a FIX FIRST, said to 
 0. **North star.** Which stage does this move (1.0, 2.0a, 2.0b, 3.0; `CHARTER.md` "Where this is going")? For 1.0:
    which line of which client's import account gets truer or clearer? If the answer is "one card reads better" and no
    line moves, it is the Nov 11 to 13 loop: stop and say so (LOCKED 51).
+0b. **The same sample again?** (LOCKED 55) Is this the same sample being reviewed again, or a step without a
+   stated budget? If yes, stop and say so to Kylor. Each sample gets one build, one check and one read by him.
 1. **Who reads it.** Every output the change creates or edits is a run record, a support note, or a client card as a
    design only Kylor reads, and the charter allows it (`plan/LOCKED.md` items 1 to 3, 16). A clean run is one
    run-record line. Nothing reaches a client; no alert channel of any kind.

@@ -23,6 +23,8 @@ file, the line and the kind of name, never the name. Its test: evals/extract/tes
 from __future__ import annotations
 
 import csv
+import hashlib
+import json
 import os
 import re
 import subprocess
@@ -119,22 +121,73 @@ def tracked_files() -> list[Path]:
     return sorted(Path(p) for p in out.splitlines() if p)
 
 
+CACHE = Path(os.environ.get("DATAOPS_NAME_SCAN_CACHE", "~/scratch/dataops/private/.name_scan_cache.json")).expanduser()
+
+
+def fingerprint(pats: list[tuple[str, re.Pattern]]) -> str:
+    """One hash over every name pattern and allowed context: a change to the private name list empties the cache."""
+    h = hashlib.sha256()
+    for label, pat in pats:
+        h.update(f"{label}\0{pat.pattern}\0{pat.flags}\n".encode())
+    for ctx in ALLOWED_CONTEXTS:
+        h.update(f"ctx\0{ctx.pattern}\n".encode())
+    return h.hexdigest()
+
+
+def load_cache(fp: str) -> set[str]:
+    try:
+        d = json.loads(CACHE.read_text(encoding="utf-8"))
+        return set(d["clean"]) if d.get("fingerprint") == fp else set()
+    except (OSError, ValueError, KeyError):
+        return set()
+
+
+def save_cache(fp: str, clean: set[str]) -> None:
+    try:
+        CACHE.write_text(json.dumps({"fingerprint": fp, "clean": sorted(clean)}), encoding="utf-8")
+    except OSError:
+        pass
+
+
 def main(argv: list[str]) -> int:
+    no_cache = "--no-cache" in argv
+    argv = [a for a in argv if a != "--no-cache"]
     files = tracked_files() if argv == ["--all"] else [Path(a) for a in argv] or changed_files()
     pats = load_names()
+    fp = fingerprint(pats)
+    clean = set() if no_cache else load_cache(fp)
+    # One pass first: a file no pattern matches is clean; only a file with some match is scanned pattern by pattern,
+    # so every hit is still reported with its label and line.
+    groups: dict[int, list[str]] = {}
+    for _, pat in pats:
+        groups.setdefault(pat.flags, []).append(f"(?:{pat.pattern})")
+    combined = [re.compile("|".join(v), flags) for flags, v in groups.items()]
     hits = 0
     for f in files:
         if not f.is_file() or f.suffix in SKIP_SUFFIXES:
             continue
-        text = f.read_text(encoding="utf-8", errors="replace")
+        raw = f.read_bytes()
+        key = hashlib.sha256(raw).hexdigest()
+        if key in clean:
+            continue
+        text = raw.decode("utf-8", errors="replace")
         for ctx in ALLOWED_CONTEXTS:
             text = ctx.sub(lambda m: " " * len(m.group(0)), text)
+        if not any(c.search(text) for c in combined):
+            clean.add(key)
+            continue
+        found = 0
         for label, pat in pats:
             m = pat.search(text)
             if m:
                 line = text.count("\n", 0, m.start()) + 1
                 print(f"{f}:{line}: {label}")
-                hits += 1
+                found += 1
+        hits += found
+        if not found:
+            clean.add(key)
+    if not no_cache:
+        save_cache(fp, clean)
     print(f"name scan: {len(files)} files, {hits} hits -> {'FAIL' if hits else 'clean'}")
     return 1 if hits else 0
 

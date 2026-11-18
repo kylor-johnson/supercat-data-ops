@@ -508,3 +508,16 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     (e) Left alone: `plain_words.py`, `banned_claims.json`, the old card statuses in `templates.json` and their golden
     cases. Changing a saved answer for this is edit class 49.
 
+55. **A step ends by count, not by feel** (Kylor, 2026-11-18, late: "feel like we're doing the same thing again where
+    we loop and loop and loop without using the charter ... we've been reviewing these same things for like 5 days
+    straight now"; "yes agreed, last round on the six then fleet line"; "yes" to the four rules below).
+    (a) **Each sample gets one build, one check and one read by Kylor; then the work moves on.** Step 5b ends when the
+    pattern list exists, the six pages are checked once and Kylor has read them once. "Reads as is" is judged at the
+    end of 1.0, across the fleet, on the pattern list, not on one sample.
+    (b) **Feedback builds up instead of being re-litigated:** each note of Kylor's becomes a line in the pattern list
+    (item 54) and applies to every client from then on; nothing is fixed page by page.
+    (c) **Every step states its budget up front** in sessions and tokens; reaching it means stop and bring Kylor the
+    choice, never "one more round".
+    (d) **The drift check asks at every start: "Is this the same sample being reviewed again?"** If yes, stop and say
+    so. No step reopens the six pages after this round; wording goes to the pattern list, facts through one check.
+
