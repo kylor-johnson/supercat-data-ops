@@ -137,7 +137,7 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-258 patterns: 21 row situations (opener, why it matters, numbered steps, on record), 96 sentence situations, and 141 words, headings and phrases that fill other patterns' slots.
+262 patterns: 21 row situations (opener, why it matters, numbered steps, on record), 100 sentence situations, and 141 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -376,7 +376,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `row.warehouse` (rests on: **Where a setting would stop it happening again,**)
   - opener: {head} is in eCat but wasn't sent to {erp}: it has no Warehouse, and eCat doesn't send an order to {erp} without one.
   - why: {erp} doesn't have it, so it won't ship or be invoiced from there until it's sent again.
-  - steps 1: Ask SuperCat support to set the Warehouse on this order (Admin Console can't edit it on an order already sent) and to click Resend order on it.
+  - steps 1: Ask SuperCat support to set the Warehouse on this order (the Admin Console shows it on the order but can't edit it) and to click Resend order on it.
   - steps 2: The Export status box on the order (Admin Console → Orders → Orders) then says whether it went.
   - again: {setting}
   - short: an order that didn't reach {erp}
@@ -416,7 +416,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - short: an older order that hasn't got into {erp}
   - many: older orders that haven't got into {erp}
 - `row.done_by_hand` (rests on: **Confirm** for anything else that needs a yes)
-  - opener: {head} shows in eCat as not sent to {erp}, but your team finished it manually in {erp}.
+  - opener: {head} shows in eCat as not sent to {erp}, but it was finished manually in {erp}.
   - why: Sending it again from eCat could put it in {erp} twice; once it is confirmed complete there, there is nothing more to do.
   - yes: It is complete in {erp}; it stays unsent in eCat and won't be flagged again.
   - steps 1: Look in {erp} for the order by its number and check it is complete.
@@ -432,11 +432,10 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - short: older orders that haven't got into {erp}
 - `row.unsaved` (rests on: **The issue leads.**)
   - opener: {head} was sent from an iPad but isn't saved in eCat, so it {push??didn't reach {erp}|isn't in Admin Console → Orders}.
-  - more 1: {resent??Its number ends in -1, so this was already the rep's second try.|}
-  - why: {push??{erp} doesn't have it, so it won't ship unless someone entered it from the order email.|Orders reach your office as order emails; if this one's email didn't arrive, no one has the order.}
-  - steps 1: {push??Check {erp} first: if someone already entered this order there from the order email, stop here.|Check whether the order email for it reached your office: if someone already entered it from the email, stop here.}
+  - why: {push??{erp} doesn't have it, so it won't ship unless someone entered it from the order email.|Orders reach the office as order emails; if this one's email didn't arrive, no one has the order.}
+  - steps 1: {push??Check {erp} first: if someone already entered this order there from the order email, stop here.|Check whether the order email for it reached the office: if someone already entered it from the email, stop here.}
   - steps 2: Admin Console → Orders → Order Recovery (org admins see it): find the order by its number and restore it. It is then in Admin Console → Orders{push?? and goes to {erp} like any new order|}.
-  - steps 3: If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again. The new copy's number ends in -1; search Admin Console → Orders for that number to see it arrived.
+  - steps 3: If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again. The new copy comes in under the next number (-1 added, or one more if it already ends in -1) or under the same number; search Admin Console → Orders for it to see it arrived.
   - short: an order sent from an iPad but not saved in eCat
   - many: orders sent from an iPad but not saved in eCat
 - `row.unsaved_zero` (rests on: **Confirm** for anything else that needs a yes)
@@ -445,7 +444,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - yes: {n?It wasn|They weren}'t meant as {n?an order|orders}, and {n?it|they} won't be flagged again.
   - steps 1: Admin Console → Orders → Order Recovery (org admins see it), find {n?it|each one} by its number, and restore it.
   - steps 2: It is then in Admin Console → Orders{push?? and goes to {erp} like any new order|}.
-  - steps 3: If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again; the new copy's number ends in -1.
+  - steps 3: If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again; the new copy comes in under the next number (-1 added, or one more if it already ends in -1) or under the same number.
   - short: whether {n?an order|orders} with no amount, sent from an iPad but not saved, {n?was|were} meant as {n?a real order|real orders}
 - `row.unsaved_count` (rests on: **The issue leads.**)
   - opener: {n} of them {n?isn|aren}'t saved in eCat.
@@ -546,7 +545,13 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `orders.warehouse_group`: Which user group the rep who sent the order with no Warehouse is in wasn't read, so why that order came without one isn't known. (rests on: what couldn't be read goes in "What we couldn't check", for support)
 - `orders.warehouse_again`: Whether a rep can enter the Warehouse again on the iPad for an order already sent wasn't checked. (rests on: what couldn't be read goes in "What we couldn't check", for support)
 - `orders.done_later`: {head} didn't reach {erp} at first: {why}. Known: {says} (rests on: **An open ticket on the same issue**)
+- `orders.resent_open`: Order {number} has one more part on its number than a first submission, which would make it the rep's second try; no saved read shows an earlier submission of it. (rests on: what couldn't be read goes in "What we couldn't check", for support)
 - `orders.unsaved_why`: {head} reached eCat and wasn't saved. eCat keeps what the iPad sent, not why it wasn't saved: that answer goes back to the iPad alone, so support asks the rep what the iPad showed. (rests on: **A support note talks about the client, not to them:**)
+
+**read**
+- `read.product_names`: product names: products: item number, name and short description for the items named on this page, for this client alone (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `read.resub_earlier`: the earlier order of each resubmission: for each of the {n} resubmitted orders, the earlier order it copies and whether that one was sent to {erp}, for this client alone (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `read.unsaved_by_order`: unsaved orders, by order: order number, type, customer, rep and total from the iPad's own copy, for this client alone (rests on: what couldn't be read goes in "What we couldn't check", for support)
 
 **reason**
 - `reason.no_customer`: the order has no customer number (rests on: **Written for the client,**)

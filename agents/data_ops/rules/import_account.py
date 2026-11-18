@@ -720,14 +720,14 @@ def build(inputs: dict, rec: dict) -> dict:
         status_cite(pg, line)
     headline = _headline(pg, lines)
     names = sorted({it for line in lines for it in line.get("items_named", [])})
-    reads = [{"read": "product names", "what": "products: item number, name and short description for the items "
-                                              "named on this page, this client only", "items": len(names),
-              "waits_on": "Kylor's yes"}] if names and inputs.get("item_names") is None else []
+    reads = [dict(pg.p("read.product_names"), read="product names", items=len(names), waits_on="Kylor's yes")
+             ] if names and inputs.get("item_names") is None else []
     reads += [r for line in lines for r in line.get("reads_to_ask", [])] + [r for s in support for r in s.get("reads_to_ask", [])]
     footer = pg.p("footer.window", [pg.day(start), pg.day(end), pg.day(_history_start(inputs))], start=start, end=end,
                   first=_history_start(inputs))
     return {"code": inputs["code"], "as_of": as_of, "from": str(start), "version": VERSION,
             "read_from": reads_used(inputs), "footer": footer["text"],
+            "footer_said": [footer, {"text": reads_used(inputs), "pattern": "footer.reads"}],
             "v07": pg.v07,
             "verified": None,  # set by the verifier: {"by": ..., "on": ..., "record": ...} (LOCKED 45(c))
             "scrubbed": bool(inputs.get("scrubbed")), "headline": headline, "lines": lines,
@@ -1846,16 +1846,15 @@ def _always_notes(pg, orders, erp) -> list[dict]:
              ([pg.num(refused, "order", source="live_table", scope="resub_refused"),
                pg.num(never, "order", source="live_table", scope="resub_never")] if split else []),
              n=n, first=first, last=last, split=split, never=never, erp=erp)
-    s["reads_to_ask"] = [{"read": "the earlier order of each resubmission", "what": f"for each of the {n} "
-                          f"resubmitted orders, the earlier order it copies and whether that one was sent to "
-                          f"{erp}, this client only", "waits_on": "Kylor's yes"}]
+    s["reads_to_ask"] = [dict(pg.p("read.resub_earlier", [pg.num(n, "order", source="live_table", scope="resubmissions")],
+                                   n=n, erp=erp), read="the earlier order of each resubmission", waits_on="Kylor's yes")]
     return [s]
 
 
 def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d=None) -> None:
     """Orders sent from an iPad that eCat received and didn't save (support's tickets, Kylor's note 2 of 2026-11-18
     late: the order email and the order travel separately; a failed send isn't retried on the next sync; the order
-    stays on the iPad until the rep submits it again, and the new number ends in -1; Order Recovery where a synced draft
+    stays on the iPad until the rep submits it again, under the next number or its same one; Order Recovery where a synced draft
     exists)."""
     n, stored = sent["orders_sent"], sent["stored"]
     open_new = sent.get("open_nothing_stored") or 0
@@ -1873,8 +1872,8 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
         rows = [row7(pg, "attention", "row.unsaved_count", {"n": open_new},
                      [pg.num(open_new, "order", source="audit_log", scope="unsaved")], conds="recovery",
                      record=_on_record(pg, known, used, "unsaved"))]
-        line["reads_to_ask"].append({"read": "unsaved orders, by order", "what": "order number, type, customer, rep and "
-                                     "total from the iPad's own copy, this client only", "waits_on": "Kylor's yes"})
+        line["reads_to_ask"].append(dict(pg.p("read.unsaved_by_order"), read="unsaved orders, by order",
+                                         waits_on="Kylor's yes"))
     else:
         def is_test(o):
             return "test" in f"{o.get('customer') or ''} {o.get('customer_num') or ''}".lower()
@@ -1893,8 +1892,10 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
             rep_ = " ".join(v.strip() for v in (o.get("rep_first"), o.get("rep_last")) if v and v.strip())
             det = [pg.p("orders.detail", [pg.code_(v) for v in (o["number"], o.get("type"), rep_) if v],
                         number=o["number"], type=o.get("type") or "", rep=rep_, said="")] + leads
-            resent = (o.get("order_parts") or len(str(o["number"]).split("-"))) > 3
-            rows.append(row7(pg, "attention", "row.unsaved", {"head": head, "erp": erp, "push": push, "resent": resent},
+            if (o.get("order_parts") or len(str(o["number"]).split("-"))) > 3:  # a resubmission suffix: no saved read
+                # shows the earlier submission, so it goes on the still-open list, not the row (check round 1, fix now 3)
+                line["unchecked"].append(pg.p("orders.resent_open", [pg.code_(o["number"])], number=o["number"]))
+            rows.append(row7(pg, "attention", "row.unsaved", {"head": head, "erp": erp, "push": push},
                              cites + [code], details=det, conds="recovery",
                              record=_on_record(pg, known, used, "unsaved")))
             line["support"].append(pg.p("orders.unsaved_why", cites + [code], head=head))
@@ -2095,6 +2096,10 @@ QBO_RESEND_NEEDS = (
     ("the nightly file carries the QuickBooks id as its last column", "quickbooks/customer_importer/transform.rb:82, 115"),
     ("QuickBooks still has the customer when the order is sent", "quickbooks/customer_lookup.rb:19-20"),
     ("the QuickBooks customer has a default sales tax code", "quickbooks/estimate_tax.rb:19-25"),
+    ("QuickBooks accepts the estimate number eCat sends (the order's Customer PO or its eCat order number, by the "
+     "client's setting): 21 characters at most and not one already used, by QuickBooks' own answers on 4 orders in the "
+     "saved failed-orders read; the setting was changed to the eCat order number on November 13 (email), not read since "
+     "November 10", "app/services/quickbooks/order_exporter.rb:92, 154-156"),
 )
 
 
@@ -2108,16 +2113,56 @@ RESEND = (
     ("Resend marks the order not sent and queues it to send again; nothing else retries it",
      "app/controllers/orders_controller.rb:221-236"),
 )
-RECOVERY = (
-    ("an org admin opens Admin Console → Orders → Order Recovery", "the sidebar component, sidebar_component.rb:56"),
-    ("the order is listed there: sent from an iPad on or after January 1, with no order in eCat of that number",
-     "app/models/shared_order_draft.rb:2, 38-44"),
-    ("restoring it saves it as an order in eCat", "app/services/shared_order_drafts/promote_to_order.rb:62"),
-    ("a restored order goes on to the client's order system like any new order, where eCat sends orders on",
-     "app/services/shared_order_drafts/promote_to_order.rb:67, 120-123"),
+# The lost-order steps' whole list, read in one pass at d7ba05930 and the iPad snapshot 5b8d712 (check round 1 of the
+# pattern round, evals/VERIFY_2026-11-18b.md, fix now 1): step 1 (the order email), step 2 (Order Recovery), step 3
+# (the rep resubmits). iPad files are under eCatalog/Classes/.
+ORDER_EMAIL = (
+    ("an order email exists only if the client's eCat has \"send order email on submit\" on and the rep's iPad has an "
+     "email account set up; the iPad composes it itself, to the recipients in the client's settings, and the rep sends "
+     "it", "OrderPreviewViewController.m:1607-1624"),
+    ("the iPad composes it once the order is queued to send in the background, before eCat answers, so an email can "
+     "arrive for an order eCat never saved (tickets 15595 and 15606)",
+     "OrderSubmissionFlow.m:34-35, 51-56; OrderPreviewViewController.m:1406-1412"),
+)
+RECOVERY = ORDER_EMAIL + (
+    ("an org admin opens Admin Console → Orders → Order Recovery, in the new Admin layout's sidebar",
+     "app/controllers/admin_controller.rb:102-103; app/controllers/shared_order_draft_recoveries_controller.rb:11; "
+     "the sidebar component, sidebar_component.rb:56"),
+    ("the order is listed only if the iPad synced a draft of it whose latest copy is marked submitted and has an order "
+     "number, created on or after the Since date (January 1 by default), with no order in eCat of that number or that "
+     "UUID", "app/models/shared_order_draft.rb:2, 12, 17-44; app/controllers/shared_order_draft_recoveries_controller.rb:47-60"),
+    ("the list shows the order number, customer number, rep, type, total, submitted date and line count, and searches "
+     "by order number, customer number or UUID",
+     "app/views/shared_order_draft_recoveries/index_v2.html.erb:83-116; app/models/shared_order_draft.rb:46-55"),
+    ("restoring needs the draft to have content and its rep still in eCat",
+     "app/services/shared_order_drafts/promote_to_order.rb:29-32, 74-78"),
+    ("restoring re-runs eCat's own order save; if it fails, nothing is saved and the error shows on the draft",
+     "app/services/shared_order_drafts/promote_to_order.rb:62-64, 84-87; "
+     "app/controllers/shared_order_draft_recoveries_controller.rb:75-84"),
+    ("a restored order goes on to the client's order system where eCat sends orders on, the account isn't a sandbox, "
+     "and the order is confirmed or the client sends every order type (a client that requires an order type gets "
+     "Confirmed on a restored order with none)",
+     "app/services/shared_order_drafts/promote_to_order.rb:67, 97-102, 120-123; app/services/order_exporting.rb:14-21, "
+     "110-118"),
+    ("the resubmit step needs the order still on that iPad, marked submitted, and the rep's account allowing "
+     "resubmission (on unless turned off)", "OrderPreviewViewController.m:505-508, 526-527; OrgUser.m:283-284"),
+    ("the iPad is online and the order still passes the iPad's own submit checks (order type, PO number where "
+     "required, required fields, ship and cancel dates)", "OrderPreviewViewController.m:455-503"),
+    ("the resubmitted copy takes the next number on the iPad (-1 added, or one more on the last part)",
+     "OrderSubmissionFlow.m:75-77; GeneratesOrderNumber.swift:18-42; OrderPreviewViewController.m:1367"),
+    ("eCat keeps that number when no order with the same UUID is in eCat; if one is, it refuses any number but the "
+     "next one and sends that back to the iPad", "app/models/order.rb:197-212, 818-833; app/services/orders/create.rb:60, "
+     "106-108"),
+    ("the rep is allowed to send orders", "app/services/orders/create.rb:45-50, 70-72"),
+    ("the order has an order type where the client requires one", "app/services/orders/create.rb:110-112, 262-267"),
+    ("whatever stopped eCat saving it the first time no longer holds: the resubmit runs the same save",
+     "app/services/orders/create.rb:121-130"),
+    ("a copy whose submit date is more than 90 days old is saved but held back from the order system, and Resend "
+     "doesn't send a held order", "app/services/orders/create.rb:13, 119, 245-247, 253-254; "
+     "app/services/order_exporting.rb:110-113"),
 )
 FIX_CONDITIONS = {
-    "qbo_resend": QBO_RESEND_NEEDS,
+    "qbo_resend": QBO_RESEND_NEEDS + RESEND,
     "resend": RESEND,
     "recovery": RECOVERY,
     "warehouse": (
@@ -2126,12 +2171,16 @@ FIX_CONDITIONS = {
         ("the iPad asks for an order field only in the user groups it is assigned to",
          "app/services/organizations/build_organization_hash.rb:338-348"),
         ("the field's settings are under Admin Console → Orders → Custom Fields", "the sidebar component, sidebar_component.rb:57"),
+        ("the order's edit screen shows its custom fields read-only, so the Admin Console can't change the Warehouse "
+         "on it", "app/views/orders/_form_order_info1_v2.html.erb:120-127"),
     ) + RESEND,
     "older": (
         ("the order system takes the order's Customer PO as its PO number", "exporter X1's order exporter, line 80"),
         ("the Customer PO is on the order's edit screen", "app/views/orders/_form_order_info1_v2.html.erb:48-49"),
         ("the promo code goes as an order custom field", "exporter X1's order exporter, line 82"),
         ("the ship-to goes as the order's ship-to code", "exporter X1's order exporter, line 83"),
+        ("the order's edit screen shows its custom fields read-only, so the Admin Console can't change the promo code",
+         "app/views/orders/_form_order_info1_v2.html.erb:120-127"),
     ) + RESEND,
     "no_answer": (
         ("eCat sent the order once and had no answer, so it isn't marked sent", "app/services/order_exporting.rb:43-47"),
@@ -2439,7 +2488,7 @@ def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
             f"<p class='small'>{e((s['file'] + ': ') if s.get('file') else '')}{e(s['text'])}</p>" for s in acc["unchecked"]))
         if acc["reads_to_ask"]:
             parts.append("<p class='small'><b>Reads that would add to it (none run; each waits on Kylor's yes):</b> "
-                         + e("; ".join(f"{r['read']}: {r['what']}" for r in acc["reads_to_ask"])) + "</p>")
+                         + e("; ".join(r["text"] for r in acc["reads_to_ask"])) + "</p>")
         if acc.get("context_read"):
             parts.append("<p class='small'><b>Context read first:</b> " + e(acc["context_read"]) + "</p>")
         parts.append("</details>")
@@ -2523,8 +2572,9 @@ def _known_order(known, w, kind: str, used=None) -> dict | None:
 
 UNSAVED_WHY = ("eCat writes the submission to its audit log before it tries to save the order "
                "(app/services/orders/create.rb:44-48, 74-76); when the save fails, the errors go back to the iPad in "
-               "the reply only (create.rb:50-62); a resubmission of the same order gets the next number, ending in -1 "
-               "(app/models/order.rb:197-212)")
+               "the reply only (create.rb:50-62); a resubmission from the order screen takes the next number on the iPad "
+               "(GeneratesOrderNumber.swift:18-42), and eCat asks for the next one only when an order with its UUID is "
+               "already saved (app/models/order.rb:197-212, 818-833)")
 
 
 def main(argv=None) -> int:

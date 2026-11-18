@@ -9,8 +9,9 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
 1. **Date and title.** 2026-11-18. The process review's document edits are applied (step A); one fresh builder rolls
    the L1 v0.7 pattern to L2 to L6 next.
 2. **Where.** Branch `do/import-account`, worktree `~/repos/supercat-data-ops-import-account`, at the commit that carries
-   this block (pushed, not merged): the pattern round (every v0.7 sentence from `rules/patterns.py`, LOCKED 54) and
-   Kylor's eleven notes of 2026-11-18 late. Main is `f86be8ada`, untouched until a merge Kylor has seen.
+   this block (pushed, not merged): the check's round 1 record merged (`evals/VERIFY_2026-11-18b.md`, L4 marked), then
+   one fix pass on its seven "fix now" items (golden set v0.58). Main is `f86be8ada`, untouched until a merge Kylor has
+   seen.
 3. **The frozen page.** None yet. Pass sentence: none written. Until he freezes one, the reference is his written
    calls in `COMMUNICATION.md` ("Kylor's wording calls") and the L1 section of the private page
    `runs/import_account_2026-11-11/import_account_2026-11-11.html`, which he read as "it looks fine". Each time he
@@ -31,13 +32,24 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
 8. **Reads he allowed and not yet run.** None: the pattern round's reads ran (HelpScout 15595, 15606, 15431, 15444 and
    15633, one ticket per query; HubSpot again for L3 and L4; Fathom, support's November 16 call with L2), saved under
    private `raw/live_2026-11-18/import_account/late/`. Not read: HelpScout 15629 (L1), a shape Kylor said to ignore.
-9. **Rounds and tokens.** Checks used: 0 of 2. Spent: the v0.7 builder about 500k; the pattern-round builder about
-   430k (its own count). Next: one check 400k to 500k, one fix pass about 150k. A second check only if a lead row or fix
-   step is wrong.
+9. **Rounds and tokens.** Checks used: 1 of 2 (`evals/VERIFY_2026-11-18b.md`: 6 pages read, 1 marked, L4). Spent: the
+   v0.7 builder about 500k; the pattern-round builder about 430k; the check its own count; the fix pass about 150k.
+   Next: the second and last check, on the fix rows only (LOCKED 55).
 10. **Still open on the pages** (detail in `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`, "The pattern round"):
+    - The fix pass (check round 1, items 1 to 7) is done; the second check reads the fix rows: the lost-order list
+      (`RECOVERY` with `ORDER_EMAIL`, `rules/import_account.py`), the next-number wording, L2's "second try" now under
+      What we couldn't check, the custom-field line on `warehouse` and `older`, `qbo_resend` with Resend and the
+      QuickBooks estimate number, L1's November 10 line, the reads lines from patterns. Found in the code, not in the
+      check: the Order Recovery list shows number, customer, rep, type, total, submitted date and line count (not date
+      and number only, `index_v2.html.erb:83-116`); a resubmit from the order screen takes the next number on the iPad
+      itself (`GeneratesOrderNumber.swift:18-42`); a copy more than 90 days old is saved but held back from the order
+      system (`create.rb:13, 119, 245-254`).
+    - Next-step items from the check (task note, by name): the page's lead-ins (intro, "Not yet verified.", the reads
+      heading, "Context read first") aren't patterns; seeded wrong cases for `done_after`, `done_by_hand`,
+      `removed_asked`; L1's portal-files line and the iPad's portal view; Order Recovery is in the new Admin sidebar
+      only. Defers: `plan/KNOWN_LIMITS.md` rows 24 to 26.
     - Binding figures to metric and period isn't built: the next session's first item (`plan/KNOWN_LIMITS.md` row 21).
-    - No page verified since v0.7: the one check is next; its questions are whether each fix step's conditions list
-      (`FIX_CONDITIONS`) is complete and whether each lead row reads as Kylor's notes asked.
+    - Verified since v0.7: L4 only (check round 1).
     - Every situation on the six pages has a pattern (258 in the table; 87 rendered on the pages); none is missing.
       Record text and quoted ERP messages are slots, their words the record's or the message's.
     - L2's ERP is named Infor from the client's own words on the November 16 call; orders reach it through the

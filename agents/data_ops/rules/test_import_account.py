@@ -250,6 +250,15 @@ FACTS_CHANGED = {
     ("L5", "out:Orders to Business Central"): "note 2: ticket 15431 is the September 18 order, finished in Business Central",
     ("L6", "out:Orders"): "notes 2 and 11: the $8,983.00 order on record; ticket 15595 is other orders",
 }
+# Lines whose facts this pass changed: the check's round 1 fix list (evals/VERIFY_2026-11-18b.md, "Fix now"), printed
+CHECK_FIXES = {
+    ("L1", "(page)"): "fix now 6: support's November 10 answer (-1, Wi-Fi resubmit) apart from November 12's",
+    ("L1", "out:Orders to QuickBooks"): "fix now 5: Resend's two conditions and QuickBooks accepting the estimate number",
+    ("L2", "out:Orders to Infor"): "fix now 1 to 4: the lost-order list whole, the next-number fact, the second try "
+                                   "to the still-open list, the custom-field line",
+    ("L3", "out:Orders to NetSuite"): "fix now 1 and 2: the lost-order list whole",
+    ("L6", "out:Orders"): "fix now 1 and 2: the lost-order list whole, the next-number fact",
+}
 RENAMED = {("L1", "in:Sales Portal orders"): "in:Order history", ("L1", "in:Sales Portal invoices"): "in:Invoice history",
            ("L2", "out:Orders to the client's order system"): "out:Orders to Infor"}
 
@@ -289,6 +298,17 @@ def _facts_by_line() -> dict:
         ia.Page = orig
 
 
+def _free(acc: dict) -> list[str]:
+    """The sentences on a page that no pattern rendered: every part of the page, the reads lines and the footer
+    included (check round 1 of the pattern round, LOCKED 54(a))."""
+    said = acc["headline"] + acc["support"] + acc["unchecked"] + [ln["status_said"] for ln in acc["lines"]] + \
+        acc["reads_to_ask"] + acc.get("footer_said", [])
+    for ln in acc["lines"]:
+        said += ln["said"] + ln["details"] + ln["support"] + ln["unchecked"] + ln["rows"] + \
+            [d for r in ln["rows"] for d in r.get("details", [])]
+    return [s["text"][:60] for s in said if not s.get("pattern")]
+
+
 def _pattern_cases(fails: list[str], accs: dict) -> None:
     """LOCKED 54: every v0.7 sentence comes from the pattern table; a free sentence or a situation with no pattern
     fails the build; COMMUNICATION.md's pattern list is the table's; the facts each line cites are unchanged except
@@ -311,17 +331,17 @@ def _pattern_cases(fails: list[str], accs: dict) -> None:
     except ia.P.NoPattern as e:
         if "Infor" not in str(e):
             fails.append("seeded wrong (L2, patterns): the missing pattern doesn't list the facts it would use")
+    # seeded wrong, L2, layer patterns: a "Reads that would add to it" line composed in place is caught by the sweep
+    l2 = accs["L2"]
+    if not _free(dict(l2, reads_to_ask=l2["reads_to_ask"] + [{"read": "x", "what": "y", "text": "x: y"}])):
+        fails.append("seeded wrong (L2, patterns): a reads line with no pattern was let through")
     if not ia.P.in_sync():
         fails.append("COMMUNICATION.md's pattern list differs from rules/patterns.py (run patterns.py --write)")
     comm = (ia.DATA_OPS / "COMMUNICATION.md").read_text(encoding="utf-8")
     if "## When a model writes or rewords" in comm:
         fails.append("COMMUNICATION.md still has \"When a model writes or rewords\" (LOCKED 54(c))")
     for code, acc in accs.items():  # every sentence on the page names the pattern that rendered it
-        said = acc["headline"] + acc["support"] + acc["unchecked"] + [ln["status_said"] for ln in acc["lines"]]
-        for ln in acc["lines"]:
-            said += ln["said"] + ln["details"] + ln["support"] + ln["unchecked"] + ln["rows"] + \
-                [d for r in ln["rows"] for d in r.get("details", [])]
-        free = [s["text"][:60] for s in said if not s.get("pattern")]
+        free = _free(acc)
         if free:
             fails.append(f"{code}: sentences with no pattern: {free[:3]}")
     before = json.loads((ia.FIXTURES / "facts_before_patterns.json").read_text(encoding="utf-8"))
@@ -332,7 +352,12 @@ def _pattern_cases(fails: list[str], accs: dict) -> None:
             if now is None:
                 fails.append(f"{code} {key}: the line is gone")
                 continue
+            fixed = CHECK_FIXES.get((code, RENAMED.get((code, key), key)))
+            if fixed:
+                print(f"IMPORT ACCOUNT facts changed by check round 1: {code} {RENAMED.get((code, key), key)}: {fixed}")
             if set(now) != set(facts):
+                if fixed and (code, key) not in FACTS_CHANGED:
+                    continue
                 if (code, key) in FACTS_CHANGED:
                     print(f"IMPORT ACCOUNT facts changed by Kylor's notes: {code} {key}: {FACTS_CHANGED[(code, key)]}; "
                           f"{len(set(facts) - set(now))} out, {len(set(now) - set(facts))} in")
@@ -508,11 +533,12 @@ def main() -> int:
         # notes 5 and 6: the ERP by name (Infor, the client's call of November 16); why each order went no further
         ("L2", "Going out: Orders to Infor [Needs attention]"),
         ("L2", "is in eCat but wasn't sent to Infor: it has no Warehouse, and eCat doesn't send an order to Infor without one."),
-        ("L2", "was sent from an iPad but isn't saved in eCat, so it didn't reach Infor.\nIts number ends in -1, so this was already the rep's second try."),
-        ("L2", "3. If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again. The new copy's number ends in -1"),
+        ("L2", "was sent from an iPad but isn't saved in eCat, so it didn't reach Infor."),
+        ("L2", "has one more part on its number than a first submission, which would make it the rep's second try; no saved read shows an earlier submission of it."),
+        ("L2", "3. If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again. The new copy comes in under the next number (-1 added, or one more if it already ends in -1) or under the same number"),
         ("L2", "On record: nothing on this order in tickets or emails (read November 18); support's call with the client on November 16 was about order history, not this order."),
         ("L2", "support: Orders to Infor: The $3,778.80 order for NAME-"),
-        ("L2", "1. Ask SuperCat support to set the Warehouse on this order (Admin Console can't edit it on an order already sent) and to click Resend order on it."),
+        ("L2", "1. Ask SuperCat support to set the Warehouse on this order (the Admin Console shows it on the order but can't edit it) and to click Resend order on it."),
         ("L2", "To stop it happening again: Warehouse is already a required order field, and it is assigned to 12 of the 14 user groups: assign it to the other 2 groups"),
         ("L2", "in Admin Console → Orders → Custom Fields → Warehouse"),
         ("L2", "Why it matters: Infor doesn't have them, so they won't ship or be invoiced from there unless someone entered them another way."),
@@ -580,7 +606,7 @@ def main() -> int:
         ("L5", "1. Look in Business Central for the order by its number.\n2. If part of it is there, remove that partial order in Business Central; with it left there, Business Central answers that the order already exists.\n3. Admin Console → Orders → Orders, search for the order number and open it, and click Resend order at the top."),
         ("L5", "Why it matters: eCat sent it and Business Central answered with that error; part of it may be in Business Central"),
         # note 2 (ticket 15431 is this order): the client finished it in Business Central, so a Confirm
-        ("L5", "from September 18 shows in eCat as not sent to Business Central, but your team finished it manually in Business Central."),
+        ("L5", "from September 18 shows in eCat as not sent to Business Central, but it was finished manually in Business Central."),
         ("L5", "On record: support recovered this order into eCat on October 6"),
         ("L5", "row details: It reached eCat on October 6."),
         ("L5", "1. Look in Business Central for the order by its number and check it is complete."),
@@ -602,7 +628,7 @@ def main() -> int:
         # notes 10 and 11: the customers file comes nightly from the client's ERP; ticket 15595 is other orders
         ("L6", "1. Correct the buyer email (it has to be a valid address) for customer "),
         ("L6", "in your ERP: your system sends the customers file nightly, so it has to be corrected there."),
-        ("L6", "1. Check whether the order email for it reached your office"),
+        ("L6", "1. Check whether the order email for it reached the office"),
         ("L6", "On record: nothing on this order in tickets or emails (read November 18); a ticket of November 6 (closed November 11) was about two other orders"),
     ]
     for code, s in want:

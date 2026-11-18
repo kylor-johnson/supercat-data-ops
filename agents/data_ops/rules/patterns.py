@@ -638,6 +638,16 @@ PATTERNS: dict[str, dict] = {
     "orders.warehouse_again": {"cites": "support", "text": "Whether a rep can enter the Warehouse again on the iPad for an "
                                "order already sent wasn't checked."},
     "orders.done_later": {"cites": "record", "text": "{head} didn't reach {erp} at first: {why}. Known: {says}"},
+    "orders.resent_open": {"cites": "support", "text": "Order {number} has one more part on its number than a first "
+                           "submission, which would make it the rep's second try; no saved read shows an earlier "
+                           "submission of it."},
+    "read.product_names": {"cites": "support", "text": "product names: products: item number, name and short description "
+                           "for the items named on this page, for this client alone"},
+    "read.resub_earlier": {"cites": "support", "text": "the earlier order of each resubmission: for each of the {n} "
+                           "resubmitted orders, the earlier order it copies and whether that one was sent to {erp}, for this "
+                           "client alone"},
+    "read.unsaved_by_order": {"cites": "support", "text": "unsaved orders, by order: order number, type, customer, rep and "
+                              "total from the iPad's own copy, for this client alone"},
     "orders.unsaved_why": {"cites": "note", "text": "{head} reached eCat and wasn't saved. eCat keeps what the iPad sent, "
                            "not why it wasn't saved: that answer goes back to the iPad alone, so support asks the rep what "
                            "the iPad showed."},
@@ -737,8 +747,8 @@ PATTERNS: dict[str, dict] = {
         "opener": "{head} is in eCat but wasn't sent to {erp}: it has no Warehouse, and eCat doesn't send an order to "
                   "{erp} without one.",
         "why": "{erp} doesn't have it, so it won't ship or be invoiced from there until it's sent again.",
-        "steps": ["Ask SuperCat support to set the Warehouse on this order (Admin Console can't edit it on an order "
-                  "already sent) and to click Resend order on it.",
+        "steps": ["Ask SuperCat support to set the Warehouse on this order (the Admin Console shows it on the order "
+                  "but can't edit it) and to click Resend order on it.",
                   "The Export status box on the order (Admin Console → Orders → Orders) then says whether it went."],
         "again": "{setting}",
         "short": "an order that didn't reach {erp}", "many": "orders that didn't reach {erp}"},
@@ -784,7 +794,7 @@ PATTERNS: dict[str, dict] = {
         "short": "an older order that hasn't got into {erp}", "many": "older orders that haven't got into {erp}"},
     "row.done_by_hand": {
         "cites": "confirm",
-        "opener": "{head} shows in eCat as not sent to {erp}, but your team finished it manually in {erp}.",
+        "opener": "{head} shows in eCat as not sent to {erp}, but it was finished manually in {erp}.",
         "why": "Sending it again from eCat could put it in {erp} twice; once it is confirmed complete there, there is "
                "nothing more to do.",
         "yes": "It is complete in {erp}; it stays unsent in eCat and won't be flagged again.",
@@ -810,22 +820,22 @@ PATTERNS: dict[str, dict] = {
                          "itself, and it took {exported} orders from eCat in the last six months."},
     "older.count": {"cites": "counts", "text": "{quotes??{orders:n:order} and {quotes:n:quote}|{all} orders}"},
     # orders received from an iPad that eCat didn't save (support's tickets: the order email and the order travel
-    # separately; a failed send is not retried on the next sync; the rep resubmits and the new number ends in -1)
+    # separately; a failed send is not retried on the next sync; a resubmit from the order screen takes the next number
+    # on the iPad, GeneratesOrderNumber.swift:18-42, and ticket 15595 shows one arriving under its same number)
     "row.unsaved": {
         "cites": "lead",
         "opener": "{head} was sent from an iPad but isn't saved in eCat, so it {push??didn't reach {erp}|isn't in Admin "
                   "Console → Orders}.",
-        "more": ["{resent??Its number ends in -1, so this was already the rep's second try.|}"],
         "why": "{push??{erp} doesn't have it, so it won't ship unless someone entered it from the order email.|Orders reach "
-               "your office as order emails; if this one's email didn't arrive, no one has the order.}",
+               "the office as order emails; if this one's email didn't arrive, no one has the order.}",
         "steps": ["{push??Check {erp} first: if someone already entered this order there from the order email, stop "
-                  "here.|Check whether the order email for it reached your office: if someone already entered it from "
+                  "here.|Check whether the order email for it reached the office: if someone already entered it from "
                   "the email, stop here.}",
                   "Admin Console → Orders → Order Recovery (org admins see it): find the order by its number and restore "
                   "it. It is then in Admin Console → Orders{push?? and goes to {erp} like any new order|}.",
                   "If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and "
-                  "submits it again. The new copy's number ends in -1; search Admin Console → Orders for that number to "
-                  "see it arrived."],
+                  "submits it again. The new copy comes in under the next number (-1 added, or one more if it already "
+                  "ends in -1) or under the same number; search Admin Console → Orders for it to see it arrived."],
         "short": "an order sent from an iPad but not saved in eCat",
         "many": "orders sent from an iPad but not saved in eCat"},
     "row.unsaved_zero": {
@@ -839,7 +849,8 @@ PATTERNS: dict[str, dict] = {
                   "restore it.",
                   "It is then in Admin Console → Orders{push?? and goes to {erp} like any new order|}.",
                   "If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and "
-                  "submits it again; the new copy's number ends in -1."],
+                  "submits it again; the new copy comes in under the next number (-1 added, or one more if it already "
+                  "ends in -1) or under the same number."],
         "short": "whether {n?an order|orders} with no amount, sent from an iPad but not saved, {n?was|were} meant as "
                  "{n?a real order|real orders}"},
     "zero.bit": {"cites": "item", "text": "one{customer?? for {customer}|} on {day:day}"},
