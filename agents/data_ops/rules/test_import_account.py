@@ -90,13 +90,13 @@ def _rhythm_cases(fails: list[str]) -> None:
         ("a missed night outside the last seven", None, "Inventory", "Up to date", "it came in on 7 of the last 7 days.",
          "\n  attention: "),
         ("the latest file not used", last_fatal, "Customers", "Needs attention", "wasn't used.", None),
-        ("a by-hand file with no update in the window", no_products, "Products", "Up to date", "Sent by hand; last update",
+        ("a by-hand file with no update in the window", no_products, "Products", "Up to date", "Manual import; last updated",
          "didn't come in"),
         ("products since the last stories update without a story", gaps, "Product stories", "Confirm",
          "3 products added or changed since the last product stories update (November 2) are without a story", None),
-        ("products since the last pictures update without a picture", gaps, "Pictures", "Needs attention",
+        ("products since the last pictures update without a picture", gaps, "Pictures", "Confirm",
          "2 products added or changed since the last pictures update", None),
-        ("the follows-products read missing", unread, "Pictures", "Up to date", "Follows products; last update", "\n  attention: "),
+        ("the follows-products read missing", unread, "Pictures", "Up to date", "Last updated", "\n  attention: "),
     ]
     for what, change, name, status, must, must_not in cases:
         acc = built(change)
@@ -139,6 +139,103 @@ def _rhythm_cases(fails: list[str]) -> None:
             pass
 
 
+def _v07_cases(fails: list[str], accs: dict) -> None:
+    """The v0.7 roll-out (plan/tasks/IMPORT_ACCOUNT.md, "Next round", items 2 to 5): the wording table cites Kylor's
+    wording calls; every status cites the fact its rule rests on; every fix step rests on its full list of conditions
+    in server code; subscriptions decide which files get a line. Each seeded wrong case names its page and layer, and
+    its passing opposite runs on the same page."""
+    comm = (ia.DATA_OPS / "COMMUNICATION.md").read_text(encoding="utf-8")
+    calls = " ".join(comm.split("## Kylor's wording calls", 1)[1].split("\n## ", 1)[0].split())
+    for key, (_words, cite) in ia.WORDING.items():  # layer: wording table
+        if " ".join(cite.split()) not in calls:
+            fails.append(f"wording table {key!r}: its cite isn't a line of COMMUNICATION.md's Kylor's wording calls")
+    for code, acc in accs.items():  # layer: status (every page)
+        for ln in acc["lines"]:
+            if not ln.get("status_cites"):
+                fails.append(f"{code} {ln['file']}: status {ln['status']!r} with no cite")
+            elif ln["direction"] == "in" and ln["status"] in ("Up to date", "Live") and not any(
+                    c["metric"] == "rhythm" for c in ln["status_cites"]):
+                fails.append(f"{code} {ln['file']}: {ln['status']} doesn't cite its rhythm")
+            for r in ln["rows"]:  # layer: fix steps
+                if not r.get("conds") or r["conds"] not in ia.FIX_CONDITIONS:
+                    fails.append(f"{code} {ln['file']}: a row whose steps name no list of conditions")
+    for key, conds in ia.FIX_CONDITIONS.items():
+        for c, where in conds:
+            if not ia.CODE_LINE.search(where):
+                fails.append(f"fix {key!r}: condition {c!r} has no file and line")
+    # seeded wrong, L2, layer status: Picture sync with its rhythm fact taken away must fail the build
+    pg = ia.Page("L2", "2026-11-11")
+    ln = ia._line("in", "Picture sync", "", "Up to date", "follows_products")
+    ln["rests"].append(pg.day("2026-09-29"))  # a date, but no rhythm
+    try:
+        ia.status_cite(pg, ln)
+        fails.append("seeded wrong (L2, status): Picture sync Up to date with no rhythm fact was let through")
+    except ia.StatusUncited:
+        pass
+    ln["rests"].append(pg.fact("the products import queues it (cdn_images.rb:16-30)", kind="feed", metric="rhythm",
+                               source="server_code"))  # the passing opposite: with its rhythm from server code
+    try:
+        ia.status_cite(pg, ln)
+    except ia.StatusUncited:
+        fails.append("passing opposite (L2, status): Picture sync with its rhythm fact was refused")
+    # seeded wrong, L3, layer status: a Not set up line going out that states nothing
+    pg = ia.Page("L3", "2026-11-11")
+    ln = ia._line("out", "Error emails", "", "Not set up")
+    ln["said"].append(pg.say("They go to no one."))
+    try:
+        ia.status_cite(pg, ln)
+        fails.append("seeded wrong (L3, status): Error emails Not set up with no fact was let through")
+    except ia.StatusUncited:
+        pass
+    ln["rests"].append(pg.num(0, "org", source="live_table", scope="recipients"))
+    try:
+        ia.status_cite(pg, ln)
+    except ia.StatusUncited:
+        fails.append("passing opposite (L3, status): Error emails with its recipient count was refused")
+    # seeded wrong, L5, layer status: a Needs attention line whose row cites nothing
+    pg = ia.Page("L5", "2026-11-11")
+    ln = ia._line("out", "Orders to Business Central", "", "Needs attention")
+    ln["rows"].append({"kind": "attention", "cites": [], "text": "x"})
+    try:
+        ia.status_cite(pg, ln)
+        fails.append("seeded wrong (L5, status): Needs attention with an uncited row was let through")
+    except ia.StatusUncited:
+        pass
+    # seeded wrong, L4, layer fix steps: a condition with no file and line; and a v0.7 row naming no list
+    ia.FIX_CONDITIONS["_seeded"] = (("the pictures are uploaded", "the picture import"),)
+    try:
+        ia._conds_fact(ia.Page("L4", "2026-11-11"), "_seeded")
+        fails.append("seeded wrong (L4, fix steps): a condition with no file and line was let through")
+    except ValueError:
+        pass
+    ia.FIX_CONDITIONS["_seeded"] = (("the pictures are uploaded", "app/models/images.rb:46-58"),)
+    try:
+        ia._conds_fact(ia.Page("L4", "2026-11-11"), "_seeded")
+    except ValueError:
+        fails.append("passing opposite (L4, fix steps): a condition with its file and line was refused")
+    del ia.FIX_CONDITIONS["_seeded"]
+    try:
+        ia._add_row(ia._line("in", "Pictures", "", "Up to date"), {"v07": True, "kind": "confirm", "text": "x", "conds": None})
+        fails.append("seeded wrong (L4, fix steps): a v0.7 row with no list of conditions was let through")
+    except ValueError:
+        pass
+    # layer subscriptions: L2 has no Sales Portal (no line); L1's tier plans can't tell (lines stay); L6 has it
+    want = {"L1": None, "L2": False, "L3": None, "L6": True}
+    for code, exp in want.items():
+        got = ia.has_product(_fx(code).get("subscriptions"), "portal")
+        if got is not exp:
+            fails.append(f"{code}, subscriptions: Sales Portal is {got!r}, expected {exp!r}")
+    if any(ln.get("product") == "portal" for ln in accs["L2"]["lines"]):
+        fails.append("L2, subscriptions: a Sales Portal line on a client without the Sales Portal")
+    if not any(ln.get("product") == "portal" for ln in accs["L6"]["lines"]):
+        fails.append("L6, subscriptions (passing opposite): the Sales Portal lines are gone on a client that has it")
+    # L2, layer context record: the picture sync's rhythm rests on server code, never "by hand"
+    m8 = next(ln for ln in ia.load_record("L2")["lines"] if ln["id"] == "L2-M8")
+    r = m8["value"]["rhythm"]
+    if r["kind"] == "by_hand" or "cdn_images.rb:16-30" not in r["rests_on"] or r.get("source") != "server_code":
+        fails.append("L2, context record: the picture sync's rhythm doesn't rest on the products import's code line")
+
+
 def main() -> int:
     fails: list[str] = []
     accs = _accounts()
@@ -150,7 +247,9 @@ def main() -> int:
                 fails.append(f"{code}: no line for incoming file {ln['field']}")
             if ln["section"] == "data_in" and (ln["value"].get("rhythm") or {}).get("kind") not in ia.RHYTHMS:
                 fails.append(f"{code}: incoming file {ln['field']} has no rhythm in its record line")
-        outs = [ln for ln in rec["lines"] if ln["section"] == "data_out" and ln["value"].get("account") != "support"]
+        subs = _fx(code).get("subscriptions")  # a product the client doesn't have never gets a line (LOCKED 53(f))
+        outs = [ln for ln in rec["lines"] if ln["section"] == "data_out" and ln["value"].get("account") != "support"
+                and not (ia.PRODUCT_OF.get(ln["field"]) and ia.has_product(subs, ia.PRODUCT_OF[ln["field"]]) is False)]
         if sum(1 for ln in acc["lines"] if ln["direction"] == "out") < len(outs):
             fails.append(f"{code}: fewer outgoing lines than the record names")
         order = [ia.ORDER_IN.index(f) for f in (
@@ -255,7 +354,7 @@ def main() -> int:
         ("L1", "from October 27 is not in QuickBooks.\nThe order has no customer number, so eCat couldn't send it.\nThis can happen when a rep adds a new customer on the iPad.\nWhether the customer is in QuickBooks yet isn't something we can see.\nWhy it matters: "),
         ("L1", "To confirm: whether a retired related item should come back and whether the products without a main picture are right as they are. Up to date: 6 of the 9 files.\nNEEDS ATTENTION OR A YES OR NO\nGoing out: Orders to QuickBooks [Needs attention]\n"),
         ("L1", "support: The plans are named by tier, not by product"),
-        ("L1", "\nWhat to do:\n1. In QuickBooks, find the customer, or create it. It has to be an active customer and not a sub-customer.\n2. On that customer in QuickBooks, check that these are filled in: the Customer # field (20 characters or fewer, and not a number another customer has); the name; the billing street, city, province or state and postal code; a default sales tax code (GST/HST); and, if it has an email, that the email is a valid address.\n3. Wait for the next nightly customers update, then look for the customer in Admin Console → Customers → Customers."),
+        ("L1", "\nWhat to do:\n1. In QuickBooks, find the customer, or create it. It has to be an active customer and not a sub-customer.\n2. On that customer in QuickBooks, check that these are filled in: the Customer # field (20 characters or fewer, and not a number another customer has); the name; the billing street, city, province or state, postal code and country; a default sales tax code (GST/HST); and, if it has an email, that the email is a valid address.\n3. Wait for the next nightly customers update, then look for the customer in Admin Console → Customers → Customers."),
         ("L1", "4. Open the order: Admin Console → Orders → Orders, search for the order number, open it, and click Edit beside Bill to. Put the Customer # in Bill to code and click Save.\n5. Click Resend order at the top of the order."),
         ("L1", "On record: nothing with the client about this order in tickets or emails (read November 18); a SuperCat note of November 13"),
         ("L1", "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."),
@@ -271,17 +370,17 @@ def main() -> int:
         ("L1", "support: Subscriptions, read November 18: 2 active plans"),
         ("L1", "and the reads of November 18 (subscriptions and tickets and emails)"),
         # round 3, 3 and 4: a plain count where a second read gives one; only what is seen where none does
-        ("L5", "Coming in: Pictures [Needs attention]: Follows products; last update October 15.\n  attention: What's wrong: 17 of the 2,145 products are without a main picture: "),
-        ("L6", "Coming in: Product stories [Up to date]: Follows products; last update November 2.\n"),
+        ("L5", "Coming in: Pictures [Confirm]\n  confirm: 17 of the 2,145 products are without a main picture on the iPad: "),
+        ("L6", "Coming in: Product stories [Up to date]: Last updated November 2.\n"),
         ("L1", "not checked: Whether there are products without a story couldn't be checked. The one read that counts them (run November 17) looks only at products last changed by November 11"),
         ("L6", "not checked: Whether there are products without a story couldn't be checked."),
-        ("L6", "Coming in: Pictures [Up to date]: Follows products; last update November 4. No product added since then lacks a main picture."),
-        ("L3", "Coming in: Pictures [Up to date]: Follows products; last update October 12. No product added since then lacks a main picture."),
-        ("L2", "Coming in: Pictures [Up to date]: Follows products; last update November 11. No product added since then lacks a main picture."),
+        ("L6", "Coming in: Pictures [Up to date]: Last updated November 4. No product added since then lacks a main picture."),
+        ("L3", "Coming in: Pictures [Up to date]: Last updated October 12. No product added since then lacks a main picture."),
+        ("L2", "Coming in: Pictures [Confirm]\n  confirm: 41 of the 5,649 products are without a main picture on the iPad: "),
         ("L1", "support: Inventory: The nightly run of November 11 didn't come at its hour; 2 updates came later that morning, so the day counts as in."),
         ("L3", "after that file's last update, so whether the products without a stock number are new since then can't be told."),
-        ("L4", "after those files' last updates, so whether the products without a story or a main picture are new since then can't be told."),
-        ("L4", "To confirm: whether a related item that isn't in eCat is sold in the US and"),
+        ("L4", "after that file's last update, so whether the products without a story are new since then can't be told."),
+        ("L4", "To confirm: whether a related item that isn't in eCat is sold in the US,"),
         ("L1", "To stop it happening again: there is no setting for this today."),
         ("L1", "row details: Order NAME-"),
         ("L1", "eCat didn't send it: its own rule stopped it with \"Customer number is required\""),
@@ -296,7 +395,7 @@ def main() -> int:
         ("L2", "not checked: Inventory: eCat gave 522 warnings. What they say isn't known"),
         ("L2", "not checked: Customers: 593 lines didn't come in."),
         ("L2", "didn't reach the client's order system: the order has no Warehouse."),
-        ("L2", "ask SuperCat support to set the Warehouse on this order and send it again; no Admin Console screen can set it."),
+        ("L2", "1. Ask SuperCat support to set the Warehouse on this order (Admin Console can't edit it on an order already sent) and to click Resend order on it."),
         ("L2", "To stop it happening again: Warehouse is already a required order field, and it is assigned to 12 of the 14 user groups: assign it to the other 2 groups"),
         ("L2", "in Admin Console → Orders → Custom Fields → Warehouse"),
         ("L2", "Why it matters: eCat sent each one and the client's order system didn't accept it, so it isn't there unless someone entered it another way, which can't be seen from eCat."),
@@ -304,8 +403,8 @@ def main() -> int:
         ("L2", "its own rule stopped it with \"Warehouse custom field is required\""),
         ("L2", "it also came in 18 times outside the nightly run, on October 13, 15, 16, 17, 18, 19, 21, 22, 23, November 2 and 9"),
         # the orchestrator's ruling on v0.6 (1): one plain sentence; each order's own answer and fix in the details
-        ("L2", "What's wrong: 8 orders and 1 quote written June 3 to August 7, $112,710.23 together, haven't got into the client's order system.\n"),
-        ("L2", "How to fix it: decide which are still wanted; why each order didn't go and what to do for it is in the details."),
+        ("L2", "attention: 8 orders and 1 quote written June 3 to August 7, $112,710.23 together, haven't got into the client's order system.\n"),
+        ("L2", "1. Decide which of these are still wanted; each one is listed in the details"), ("L2", "On record: tickets of July 31 and August 3 (both closed)"),
         ("L2", ". The client's order system answered \"The system couldn't capture the order. ... Customer "),
         ("L2", "Invalid Promo Code\". To fix it: ask SuperCat support to correct the code"),
         ("L2", "Credit Hold\". To fix it: release the hold in the client's order system, then click Resend."),
@@ -313,26 +412,26 @@ def main() -> int:
         ("L2", "To fix it: this order is shaped like a copy of an earlier order, so check the client's order system for the earlier order first: a new PO number would send it twice."),
         ("L2", "Known: on July 31 the client asked support to change the promo code"),
         ("L2", "Known: on August 3 support set the Warehouse"),
-        ("L2", "Coming in: Price list [Up to date]: Follows products; last update November 2. No product added since then lacks a price."),
-        ("L2", "Coming in: Customers [Up to date]: Sent by hand; last update November 9."),
-        ("L2", "Going out: Portal history [Not set up]"),
+        ("L2", "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."), ("L2", "Coming in: Picture sync [Up to date]: Last updated September 29."), ("L2", "not checked: Picture sync: Why the picture sync hasn't run since September 29 isn't shown: it runs only after a products update whose file names pictures by web link"),
+        ("L2", "Coming in: Customers [Up to date]: Manual import; last updated November 9."),
+        ("L2", "support: The Sales Portal isn't among the client's plans (read November 18), so portal history isn't listed here."), ("L2", "support: Known: on November 6 the client asked to bring its order and invoice history into SuperCat"),
         # L3: the same treatment
         ("L3", "may not have reached NetSuite: eCat sent it once, no answer came back in time, and nothing tries it again on its own."),
-        ("L3", "How to fix it: look for the order in NetSuite first"),
+        ("L3", "1. Look for the order in NetSuite first, by its order number."), ("L3", "On record: the client raised this order by email on November 13"),
         ("L3", "2 orders with no amount ($0.00) were sent from an iPad and aren't saved in eCat"),
-        ("L3", "\nConfirm: Were these meant to be real orders?"),
-        ("L3", "Coming in: Inventory [Set at setup]: Set at setup in August 2026; nothing has changed it since."),
+        ("L3", "[ ] Yes, this is right as it is. They weren't meant as orders, and they won't be flagged again."),
+        ("L3", "Coming in: Inventory [Live]: Live: it came in once, in August 2026, and nothing has changed it since."),
         ("L3", "Going out: Error emails [Not set up]: They go to no one, so no one is told when an order doesn't reach NetSuite."),
-        ("L3", "EVERYTHING ELSE (3 up to date, 1 set at setup, 1 not set up)"),
-        ("L3", "Up to date or set at setup: 4 of the 4 files coming in and 0 of the 2 going out. Not set up: error emails."),
+        ("L3", "EVERYTHING ELSE (3 up to date, 1 live, 1 not set up)"),
+        ("L3", "Up to date: 3 of the 6 files."), ("L3", "not checked: Subscriptions, read November 18: 0 plans on record"),
         ("L3", "support: Orders to NetSuite: Known: on the October 29 call, a Hold for Confirmation order had gone into NetSuite as a sales order, and sending them as NetSuite Quotes was agreed; on the October 30 call, the fix was to go in that day; on November 13, SuperCat said the order-type mapping isn't configured yet and is being built."),
         # L4 per Kylor: the related item is a Confirm with what the build notes hold; the follows-products files
         ("L4", "Coming in: Products [Confirm]"),
-        ("L4", "sold in the US?"), ("L4", "If yes: send its US price; SuperCat builds this file and puts ITEM-"),
-        ("L4", "Coming in: Pictures [Needs attention]: Follows products; last update November 5."),
-        ("L4", "What's wrong: 7 of the 1,033 products are without a main picture: "),
-        ("L4", "Coming in: Product stories [Confirm]: Follows products; last update September 24."),
-        ("L4", "What we see: 156 of the 1,033 products are without a story on the iPad: "),
+        ("L4", "isn't sold in the US, so it stays out of eCat, and these links won't be flagged again."), ("L4", "1. Send SuperCat the US price for ITEM-"),
+        ("L4", "Coming in: Pictures [Confirm]\n  confirm: 7 of the 1,033 products are without a main picture on the iPad: "),
+        ("L4", "1. Send SuperCat the pictures for these products, as files or web links, named by item number."),
+        ("L4", "  details: Last updated September 24."),
+        ("L4", "Coming in: Product stories [Confirm]\n  confirm: 156 of the 1,033 products are without a story on the iPad: "),
         ("L4", "support: Products: A follow-up asking the client for a US price list that includes the related item is drafted in SuperCat's build notes (July 27); whether it was sent isn't in what we read."),
         ("L3", "details: 58 of the 154 products have no stock number."),
         ("L3", "were sent before NetSuite went live on October 30 and aren't saved."),
@@ -340,29 +439,29 @@ def main() -> int:
         ("L2", "It ran on November 17, so a product that lacked something on November 11 and got it by then reads as fine."),
         ("L4", "Going out: Error emails [Not set up]: They go to no one, so no one is told if a nightly file fails."),
         ("L4", "support: Error emails: If a nightly file fails, the inventory on the iPads would stop updating, and nobody would know. Support adds a recipient the client names."),
-        ("L4", "so the iPad doesn't show the link.\nConfirm: Is ITEM-"),
+        ("L4", "confirm: 9 products still link to a related item that was retired from eCat.\nThe products, still in eCat: "),
         ("L4", "row details: SuperCat's build notes from July record it as a new item"),
         ("L4", "Going out: Orders [Not set up]"),
         ("L4", "one inventory file comes in a night"),
-        ("L4", "Each full update since October 15 has listed 896 to 936 of them"),
+        ("L4", "details: This file covers more products than are in eCat; stock comes in for the ones that are in eCat."),
         ("L4", '"Product ITEM-'),  # products by name: the frozen names are tokens
         ("L4", "it came in at its nightly hour on 31 of 31 nights."),
         # L5 per Kylor: the option files are set at setup; orders by customer, amount and date
-        ("L5", "Coming in: Options [Set at setup]: Set at setup in June 2026; nothing has changed it since."),
-        ("L5", "Coming in: Option groups [Set at setup]: Set at setup in June 2026"),
-        ("L5", "Coming in: Matrix options [Set at setup]: Set at setup in June 2026"),
-        ("L5", "Coming in: Option pictures [Set at setup]: Set at setup in May 2026"),
+        ("L5", "Coming in: Options [Live]: Live: it came in once, in June 2026, and nothing has changed it since."),
+        ("L5", "Coming in: Option groups [Live]: Live: it came in once, in June 2026"),
+        ("L5", "Coming in: Matrix options [Live]: Live: it came in once, in June 2026"),
+        ("L5", "Coming in: Option pictures [Live]: Live: it came in once, in May 2026"),
         ("L5", "Coming in: Products [Up to date]: Automated, through the day; it came in on 7 of the last 7 days, the last on November 11."),
         ("L5", "(3 of them: baseitemcode, collectioncodes, tradenamecode)"),
         ("L5", "were empty, so they weren't used"),
         ("L5", "hasn't got into Business Central: Business Central answered \"We can't save your changes right now\"."),
-        ("L5", "How to fix it: check Business Central for it first: if it isn't there, click Resend (Admin Console → Orders); if part of it is there, remove the partial order in Business Central first, then click Resend, or Business Central answers that the order already exists."),
+        ("L5", "1. Look in Business Central for the order by its number.\n2. If part of it is there, remove that partial order in Business Central; with it left there, Business Central answers that the order already exists.\n3. Admin Console → Orders → Orders, search for the order number and open it, and click Resend order at the top."),
         ("L5", "Why it matters: eCat sent it and Business Central answered with that error; part of it may be in Business Central"),
         ("L5", "Why it matters: eCat started creating it in Business Central and the step failed on the blank ship-to code, so part of it may be there, but the order isn't complete."),
         ("L5", "from September 18 hasn't got into Business Central: the order has no ship-to code."),
         ("L5", "row details: It reached eCat on October 6."),
-        ("L5", "fill in the order's Ship to code (Admin Console → Orders → Edit) with a code Business Central has for that customer (Business Central answers that it can't find a code it doesn't have), then check Business Central first"),
-        ("L5", "if part of the order is there, remove the partial order in Business Central; then click Resend."),
+        ("L5", "click Edit beside Ship to, put a ship-to code Business Central has for that customer in Ship to code, and click Save (Business Central answers that it can't find a code it doesn't have)."),
+        ("L5", "2. Look in Business Central for the order by its number: eCat creates it there before the step that failed. If part of it is there, remove that partial order in Business Central."),
         ("L5", "support: Orders to Business Central: 2 orders, written May 20 to June 25, are resubmissions (a copy of an earlier order)."),
         ("L5", "Resend can't clear them"),
         ("L5", "5 resubmitted orders, written August 4 to August 7, fall in that time"),
@@ -371,14 +470,14 @@ def main() -> int:
         ("L5", "support tracked it down in October; it is in eCat now but needs a ship-to code"),
         ("L5", "not checked: Orders to Business Central: Whether each order sent from an iPad was saved in eCat couldn't be read"),
         # L6 per Kylor: customers and the daily bundle are judged by the last seven days; October 18 and 19 are details
-        ("L6", "Coming in: Customers [Needs attention]: Automated, nightly; it came in on 7 of the last 7 days."),
+        ("L6", "Coming in: Customers [Needs attention]\n  attention: Customer "), ("L6", "  details: Automated, nightly; it came in on 7 of the last 7 days."),
         ("L6", "Coming in: Inventory [Up to date]: Automated, nightly; it came in on 7 of the last 7 days."),
         ("L6", "details: From October 12 to November 11 it came in at its nightly hour on 29 of 31 nights. Nothing came October 18; October 19's files came in the afternoon instead of overnight."),
         ("L6", "isn't on the iPads: its buyer email in the customers file isn't a valid address."),
         ("L6", "Coming in: Products [Up to date]"),
         ("L6", "support thought they were still on the rep's iPad"),
         ("L6", "A lead, not shown by any saved read: on August 13 support told the client"),
-        ("L6", "check that the order email for it arrived"),
+        ("L6", "2. Check that the order email for it arrived"),
     ]
     for code, s in want:
         if s not in text[code]:
@@ -421,7 +520,14 @@ def main() -> int:
               ("L1", "lines are skipped"), ("L1", "What we see:"), ("L1", "lists ITEM-"),
               ("L1", "check two things on it in QuickBooks"), ("L1", "So the gap is on the order"),
               ("L1", "eCat didn't send it, since the order itself"), ("L1", "or set at setup"),
-              ("L1", "not checked: The plans are named by tier")]
+              ("L1", "not checked: The plans are named by tier"),
+              # v0.7 to L2 to L6 (2026-11-18, evening): inventory extras never flagged or skipped; no Portal line for L2;
+              # the picture sync is never "run by hand"; "Set at setup" is "Live"
+              ("L4", "lines are skipped"), ("L5", "lines are skipped"), ("L6", "lines are skipped"),
+              ("L4", "skipped them"), ("L5", "skipped them"), ("L6", "skipped them"),
+              ("L2", "Portal history ["), ("L2", "Run by hand"), ("L2", "now and then"),
+              ("L3", "[Set at setup]"), ("L5", "[Set at setup]"), ("L4", "Pictures [Needs attention]"),
+              ("L5", "Pictures [Needs attention]"), ("L2", "No product added since then lacks a main picture")]
     for code in ia.ORGS:  # C: what support thought is never written as found
         for k in ia._known(ia.load_record(code)):
             if re.search(r"\bsupport found\b", k["says"]):
@@ -437,13 +543,14 @@ def main() -> int:
     rec3 = ia.load_record("L3")
     bare = dict(rec3, lines=[ln for ln in rec3["lines"] if ln["section"] != "known"])
     acc = ia.build(_fx("L3"), bare)
-    if "attention: What's wrong: 2 Hold for Confirmation" not in ia.page_text(acc):
+    if "attention: 2 Hold for Confirmation" not in ia.page_text(acc):
         fails.append("L3 without its known line: the order-type row is missing")
     rec4 = ia.load_record("L4")  # and L4's related item without the build notes asks the plain question
     bare = dict(rec4, lines=[ln for ln in rec4["lines"] if ln["id"] != "L4-N3"])
-    if "still sold?" not in ia.page_text(ia.build(_fx("L4"), bare)):
-        fails.append("L4 without its build-notes line: the related item should ask whether it is still sold")
+    if "is retired on purpose, and this link won't be flagged again." not in ia.page_text(ia.build(_fx("L4"), bare)):
+        fails.append("L4 without its build-notes line: the related item should take the plain yes (retired on purpose)")
     _rhythm_cases(fails)
+    _v07_cases(fails, accs)
     # A, on every refusal the six clients' orders carry: an eCat rule is never written as the ERP's answer.
     for code in ia.ORGS:
         inputs = json.loads((ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8"))

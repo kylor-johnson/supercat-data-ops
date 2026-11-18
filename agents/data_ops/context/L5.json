@@ -236,7 +236,8 @@
      "kind": "set_at_setup",
      "setup_month": "2026-06",
      "rests_on": "5 updates from May 26 to June 4 and none since"
-    }
+    },
+    "plain_v07": "live: brought in during setup in June"
    },
    "label": "Inferred",
    "source": [
@@ -258,7 +259,8 @@
      "kind": "set_at_setup",
      "setup_month": "2026-06",
      "rests_on": "7 updates from May 27 to June 4 and none since"
-    }
+    },
+    "plain_v07": "live: brought in during setup in June"
    },
    "label": "Inferred",
    "source": [
@@ -279,7 +281,8 @@
      "kind": "set_at_setup",
      "setup_month": "2026-06",
      "rests_on": "6 updates from May 28 to June 4 and none since"
-    }
+    },
+    "plain_v07": "live: brought in during setup in June"
    },
    "label": "Inferred",
    "source": [
@@ -300,7 +303,8 @@
      "kind": "set_at_setup",
      "setup_month": "2026-05",
      "rests_on": "8 updates on May 29 and none since"
-    }
+    },
+    "plain_v07": "live: brought in during setup in May"
    },
    "label": "Inferred",
    "source": [

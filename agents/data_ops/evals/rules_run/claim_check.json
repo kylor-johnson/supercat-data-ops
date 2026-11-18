@@ -5875,8 +5875,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
+  "parts": 87,
+  "kept": 87,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5897,8 +5897,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
+  "parts": 87,
+  "kept": 87,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5919,8 +5919,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 34,
-  "kept": 34,
+  "parts": 44,
+  "kept": 44,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5933,7 +5933,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update October 12. No product added since then lacks a main picture."
+   "Coming in: Pictures [Up to date]: Last updated October 12. No product added since then lacks a main picture."
   ]
  },
  {
@@ -5941,8 +5941,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 35,
-  "kept": 35,
+  "parts": 47,
+  "kept": 47,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5955,7 +5955,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update October 12. No product added since then lacks a main picture."
+   "Coming in: Pictures [Up to date]: Last updated October 12. No product added since then lacks a main picture."
   ]
  },
  {
@@ -5963,8 +5963,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 43,
-  "kept": 43,
+  "parts": 58,
+  "kept": 58,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5985,8 +5985,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 34,
-  "kept": 34,
+  "parts": 44,
+  "kept": 44,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5999,7 +5999,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update October 12. No product added since then lacks a main picture."
+   "Coming in: Pictures [Up to date]: Last updated October 12. No product added since then lacks a main picture."
   ]
  },
  {
@@ -6007,8 +6007,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 43,
-  "kept": 43,
+  "parts": 58,
+  "kept": 58,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6029,8 +6029,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 62,
-  "kept": 62,
+  "parts": 85,
+  "kept": 85,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6043,8 +6043,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update November 11. No product added since then lacks a main picture.",
-   "Coming in: Price list [Up to date]: Follows products; last update November 2. No product added since then lacks a price."
+   "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
  {
@@ -6052,8 +6051,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 63,
-  "kept": 63,
+  "parts": 72,
+  "kept": 72,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6066,7 +6065,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update November 4. No product added since then lacks a main picture."
+   "Coming in: Pictures [Up to date]: Last updated November 4. No product added since then lacks a main picture."
   ]
  },
  {
@@ -6074,8 +6073,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 55,
-  "kept": 55,
+  "parts": 67,
+  "kept": 67,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6093,8 +6092,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
+  "parts": 87,
+  "kept": 87,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6115,8 +6114,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 63,
-  "kept": 63,
+  "parts": 72,
+  "kept": 72,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6129,7 +6128,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update November 4. No product added since then lacks a main picture."
+   "Coming in: Pictures [Up to date]: Last updated November 4. No product added since then lacks a main picture."
   ]
  },
  {
@@ -6137,8 +6136,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 62,
-  "kept": 62,
+  "parts": 85,
+  "kept": 85,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6151,8 +6150,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update November 11. No product added since then lacks a main picture.",
-   "Coming in: Price list [Up to date]: Follows products; last update November 2. No product added since then lacks a price."
+   "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
  {
@@ -6160,8 +6158,8 @@
   "check": "IA-52-rhythm",
   "output": "card",
   "typed": false,
-  "parts": 63,
-  "kept": 63,
+  "parts": 72,
+  "kept": 72,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6174,7 +6172,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update November 4. No product added since then lacks a main picture."
+   "Coming in: Pictures [Up to date]: Last updated November 4. No product added since then lacks a main picture."
   ]
  },
  {
@@ -6182,8 +6180,8 @@
   "check": "IA-52-status-words",
   "output": "card",
   "typed": false,
-  "parts": 62,
-  "kept": 62,
+  "parts": 85,
+  "kept": 85,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6196,8 +6194,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update November 11. No product added since then lacks a main picture.",
-   "Coming in: Price list [Up to date]: Follows products; last update November 2. No product added since then lacks a price."
+   "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
  {
@@ -6205,8 +6202,8 @@
   "check": "IA-52-set-at-setup",
   "output": "card",
   "typed": false,
-  "parts": 55,
-  "kept": 55,
+  "parts": 67,
+  "kept": 67,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6224,8 +6221,8 @@
   "check": "IA-52-follows-products",
   "output": "card",
   "typed": false,
-  "parts": 43,
-  "kept": 43,
+  "parts": 58,
+  "kept": 58,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6246,8 +6243,8 @@
   "check": "IA-52-two-fixes",
   "output": "card",
   "typed": false,
-  "parts": 62,
-  "kept": 62,
+  "parts": 85,
+  "kept": 85,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6260,8 +6257,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update November 11. No product added since then lacks a main picture.",
-   "Coming in: Price list [Up to date]: Follows products; last update November 2. No product added since then lacks a price."
+   "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
  {
@@ -6269,8 +6265,8 @@
   "check": "IA-52-attention-first",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
+  "parts": 87,
+  "kept": 87,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6291,8 +6287,8 @@
   "check": "IA-52-confirm",
   "output": "card",
   "typed": false,
-  "parts": 34,
-  "kept": 34,
+  "parts": 44,
+  "kept": 44,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6305,7 +6301,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update October 12. No product added since then lacks a main picture."
+   "Coming in: Pictures [Up to date]: Last updated October 12. No product added since then lacks a main picture."
   ]
  }
 ]

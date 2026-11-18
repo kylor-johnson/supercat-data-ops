@@ -702,3 +702,68 @@ case's assertion values changed, logged. Rebuild: `python3 -I agents/data_ops/ru
 
 Path: step 5b (import account). Moved: six fixes to the L1 v0.7 sample, golden set v0.55, the private page rebuilt.
 Not touched: the other five pages, any verifier pass, Kylor's grades, main.
+
+
+## v0.7 on all six pages (2026-11-18, evening; the task note's "Next round")
+
+Built by one fresh builder on `do/import-account`. Built and checked on saved reads; not verified, not graded.
+
+**Reads (Kylor's yes of 2026-11-18; read-only; saved privately under `raw/live_2026-11-18/import_account/` with their
+SQL or tool calls).** Subscriptions for L2 to L6 through `rules/read_guard.py` (one org, `LIMIT 50`; bound files
+`bound_subscriptions_<org>.sql`): L2 two active plans, both named for products (iPad, extra users), no Sales Portal;
+L3 and L4 no plan on record; L5 one active plan named by tier; L6 six active plans, the Sales Portal among them.
+HelpScout tickets (BigQuery, dataset `helpscout`, `LIMIT 50`, from 2026-08-20 or open): one query each for L2, L5 and
+L6; **one query covered L3 and L4 together** (a slip against one client at a time; rows split by domain into each
+client's file, no other client in it); three threads read (L2 two, L3 one). HubSpot (read-only connector): one company
+lookup by domain for the five; then per client the emails list (L2 to L6), notes and calls (L2 to L4), and three email
+bodies (L3 two, L4 one). Nothing written anywhere.
+
+**Subscriptions decide which files get a line.** Server code ties no plan to a product: a plan is a name, a description
+and prices (`app/models/subscription_plan.rb:4-35`, `app/models/subscription.rb:36-43` at `d7ba05930`). So the table
+(`PLAN_PRODUCTS`, `has_product()`) goes by the plan's own name: named for a product, that product; an add-on, none;
+named by tier, can't tell, and every file keeps its line. L2: no Sales Portal, its Portal line comes off (a support line
+says so, with the November 6 request as a Known line). L3, L4: no plan on record (under What we couldn't check).
+
+**Every fix step's full list of conditions in server code** (`FIX_CONDITIONS`; every v0.7 row names its list and the
+build refuses one without, or a condition without a file and line):
+- `qbo_resend`: the order has a customer number (its Bill to code) (quickbooks/order_exporter.rb:36); eCat has a customer with that number, carrying its QuickBooks id (quickbooks/customer_lookup.rb:13-17, 31-36); the QuickBooks customer is active and not a sub-customer, or the nightly job doesn't fetch it (quickbooks/customer_importer/download.rb:11-12); its Customer # field is filled in, or the nightly job leaves it out (quickbooks/customer_importer/transform.rb:54-59); the Customer # is 20 characters or fewer and not another customer's (app/models/customer.rb:20, 66); it has a name, billing address line 1 and city (app/models/customer.rb:55-57); it has a billing state or province and a postal code (app/models/customer.rb:58-59); its email, if it has one, is a valid address (app/models/customer.rb:51-52); if eCat checks countries for this client, its billing country is a two-letter country code, and a state and postal code are needed only for a US address (app/models/customer.rb:62-64, 82, 460-462, 473-478); the default price code the nightly job writes on every row (quickbooks/customer_importer/transform.rb:76; app/models/customer.rb:60); the nightly file carries the QuickBooks id as its last column (quickbooks/customer_importer/transform.rb:82, 115); QuickBooks still has the customer when the order is sent (quickbooks/customer_lookup.rb:19-20); the QuickBooks customer has a default sales tax code (quickbooks/estimate_tax.rb:19-25).
+- `resend`: the client's eCat sends orders on, so the order shows a Resend order button (app/views/orders/edit_v2.html.erb:12-14); Resend marks the order not sent and queues it to send again; nothing else retries it (app/controllers/orders_controller.rb:221-236).
+- `recovery`: an org admin opens Admin Console → Orders → Order Recovery (the sidebar component, sidebar_component.rb:56); the order is listed there: sent from an iPad on or after January 1, with no order in eCat of that number (app/models/shared_order_draft.rb:2, 38-44); restoring it saves it as an order in eCat (app/services/shared_order_drafts/promote_to_order.rb:62); a restored order goes on to the client's order system like any new order, where eCat sends orders on (app/services/shared_order_drafts/promote_to_order.rb:67, 120-123).
+- `warehouse`: the order has a Warehouse, or eCat's own rule stops it before it is sent (exporter X1's order exporter, line 67); support sets the Warehouse on the order (an order custom field) (exporter X1's order exporter, line 65); the iPad asks for an order field only in the user groups it is assigned to (app/services/organizations/build_organization_hash.rb:338-348); the field's settings are under Admin Console → Orders → Custom Fields (the sidebar component, sidebar_component.rb:57); the client's eCat sends orders on, so the order shows a Resend order button (app/views/orders/edit_v2.html.erb:12-14); Resend marks the order not sent and queues it to send again; nothing else retries it (app/controllers/orders_controller.rb:221-236).
+- `older`: the order system takes the order's Customer PO as its PO number (exporter X1's order exporter, line 80); the Customer PO is on the order's edit screen (app/views/orders/_form_order_info1_v2.html.erb:48-49); the promo code goes as an order custom field (exporter X1's order exporter, line 82); the ship-to goes as the order's ship-to code (exporter X1's order exporter, line 83); the client's eCat sends orders on, so the order shows a Resend order button (app/views/orders/edit_v2.html.erb:12-14); Resend marks the order not sent and queues it to send again; nothing else retries it (app/controllers/orders_controller.rb:221-236).
+- `no_answer`: eCat sent the order once and had no answer, so it isn't marked sent (app/services/order_exporting.rb:43-47); the client's eCat sends orders on, so the order shows a Resend order button (app/views/orders/edit_v2.html.erb:12-14); Resend marks the order not sent and queues it to send again; nothing else retries it (app/controllers/orders_controller.rb:221-236).
+- `locked`: eCat creates the order in Business Central, then adds to it, so a failed send can leave part of it there (exporter X5's order exporting file, lines 49 and 58); the client's eCat sends orders on, so the order shows a Resend order button (app/views/orders/edit_v2.html.erb:12-14); Resend marks the order not sent and queues it to send again; nothing else retries it (app/controllers/orders_controller.rb:221-236).
+- `ship_to`: the order has a ship-to code: eCat's own step fails on a blank one (exporter X5's order exporting file, line 58); eCat creates the order in Business Central before that step, so part of it may be there (exporter X5's order exporting file, line 49); the client's eCat sends orders on, so the order shows a Resend order button (app/views/orders/edit_v2.html.erb:12-14); Resend marks the order not sent and queues it to send again; nothing else retries it (app/controllers/orders_controller.rb:221-236).
+- `pictures`: a picture file whose name matches the products file's picture name, ignoring capitals (app/models/images.rb:46-58); in the FTP pictures folder, which the picture import reads after the other files (app/models/importer/org_importer.rb:1727-1752).
+- `pictures_link`: a products file that names pictures by web link starts a picture sync after it comes in (app/services/importer/concerns/cdn_images.rb:16-30); a picture file whose name matches the products file's picture name, ignoring capitals (app/models/images.rb:46-58).
+- `related`: the related item is a product in eCat when the products file comes in, or the link is dropped with a warning (app/services/importer/product_importer_lib/transforms.rb:26; app/models/importer/product_importer_orig.rb:470).
+- `stories`: the stories file names the product by its item number (app/models/importer.rb:222); the stories file comes in with the other files (app/models/importer/org_importer.rb:1223-1240, 1733).
+- `customer_email`: a customer's buyer email, if there is one, is a valid address, or the customer doesn't come in (app/models/customer.rb:51-52); each customers file replaces the whole set, so the next good file brings it in (app/models/importer/customer_importer.rb:169-173).
+- `customer_state`: a US customer has a billing state and postal code (app/models/customer.rb:58-59, 460-468); each customers file replaces the whole set, so the next good file brings it in (app/models/importer/customer_importer.rb:169-173).
+- `customer_name`: a buyer last name is 25 characters or fewer (app/models/customer.rb:18); each customers file replaces the whole set, so the next good file brings it in (app/models/importer/customer_importer.rb:169-173).
+- `customer_code`: each customer number is used once (app/models/customer.rb:66).
+- `file_again`: the next good file of the same kind comes in on the next run (app/models/importer/org_importer.rb:1727-1752).
+
+**Status words cite their fact** (`status_cite()`): Needs attention and Confirm cite their rows' facts; a file coming in
+that is Up to date or Live cites its rhythm fact (the record's rhythm line with its source, `server_code` for L2's
+picture sync) and what came in against it; a line going out cites a fact it states. A status with no cite raises
+`StatusUncited`. Seeded wrong cases and passing opposites, each naming page and layer, in `test_import_account.py`
+(`_v07_cases`). Binding figures to metric and period was not built (`plan/KNOWN_LIMITS.md` row 21: the next session's
+first item).
+
+**The wording table** (`WORDING`, `W()`): status words, rhythm labels, the sender label, section headings, row openers,
+the "nothing on record" line, the reply boxes and the inventory line, each citing its line of `COMMUNICATION.md`
+"Kylor's wording calls" (tested).
+
+**L2's picture sync** (`context/L2.json` L2-M8): started by the products import after an update whose file names
+pictures by web link (`app/services/importer/concerns/cdn_images.rb:16-30`); the page says "Last updated September 29"
+and, under What we couldn't check, why it hasn't run since isn't shown. L2's 41 products without a main picture are a
+Confirm row.
+
+Golden set v0.56 (class 49; history copy `evals/history/golden_set.v0.55.json`;
+`evals/extract/import_account_v07_all_build.py`): 20 IA answers regenerated, 13 cases' assertion values changed, logged
+in `evals/REGROUND_CHANGES.md`. Rebuild: `python3 -I agents/data_ops/rules/import_account.py --as-of 2026-11-11`.
+
+Path: step 5b (import account). Moved: v0.7 on L2 to L6, the wording table, status cites, fix-step conditions,
+subscriptions, L2's picture sync, "Live". Not touched: binding to metric and period, any verifier pass, Kylor's grades,
+main, any company repo, any client org.

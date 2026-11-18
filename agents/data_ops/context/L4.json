@@ -146,7 +146,8 @@
     "rhythm": {
      "kind": "by_hand",
      "rests_on": "SuperCat builds it by hand from the client's spreadsheet: 26 updates on 12 days in six months"
-    }
+    },
+    "plain_v07": "manual import: SuperCat builds it from the client's spreadsheet"
    },
    "label": "Verified",
    "source": [
@@ -170,7 +171,8 @@
     "rhythm": {
      "kind": "follows_products",
      "rests_on": "by hand, 8 updates on 5 days in six months; LOCKED 52(a): stories follow products"
-    }
+    },
+    "plain_v07": "SuperCat builds it from the client's spreadsheet"
    },
    "label": "Inferred",
    "source": [
@@ -191,7 +193,8 @@
     "rhythm": {
      "kind": "by_hand",
      "rests_on": "by hand: 3 updates in six months, the last on August 28"
-    }
+    },
+    "plain_v07": "manual import, a few times a year"
    },
    "label": "Inferred",
    "source": [
@@ -211,7 +214,8 @@
     "rhythm": {
      "kind": "follows_products",
      "rests_on": "SuperCat uploads them by hand with product updates; LOCKED 52(a): pictures follow products"
-    }
+    },
+    "plain_v07": "SuperCat uploads them with each products update"
    },
    "label": "Verified",
    "source": [
@@ -305,7 +309,12 @@
       "yes": "send its US price; SuperCat builds this file and puts {item} back in it.",
       "no": "SuperCat takes {item} out of {whose} related items in the products file.",
       "support": "A follow-up asking the client for a US price list that includes the related item is drafted in SuperCat's build notes (July 27); whether it was sent isn't in what we read.",
-      "short": "whether a related item that isn't in eCat is sold in the US"
+      "short": "whether a related item that isn't in eCat is sold in the US",
+      "right7": "{item} isn't sold in the US, so it stays out of eCat, and these links won't be flagged again.",
+      "steps7": [
+       "Send SuperCat the US price for {item}.",
+       "SuperCat puts {item} back in the products file; the links show on the iPad after that products update."
+      ]
      }
     }
    }

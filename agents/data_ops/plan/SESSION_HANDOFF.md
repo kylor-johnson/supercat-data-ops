@@ -8,8 +8,8 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
 
 1. **Date and title.** 2026-11-18. The process review's document edits are applied (step A); one fresh builder rolls
    the L1 v0.7 pattern to L2 to L6 next.
-2. **Where.** Branch `do/import-account`, worktree `~/repos/supercat-data-ops-import-account`, at the commit that adds
-   this block (pushed, not merged). Main is `f86be8ada`, untouched until a merge Kylor has seen.
+2. **Where.** Branch `do/import-account`, worktree `~/repos/supercat-data-ops-import-account`, at the commit that carries
+   this block (pushed, not merged): v0.7 on all six pages. Main is `f86be8ada`, untouched until a merge Kylor has seen.
 3. **The frozen page.** None yet. Pass sentence: none written. Until he freezes one, the reference is his written
    calls in `COMMUNICATION.md` ("Kylor's wording calls") and the L1 section of the private page
    `runs/import_account_2026-11-11/import_account_2026-11-11.html`, which he read as "it looks fine". Each time he
@@ -26,21 +26,19 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
    item.
 7. **The round's one review question.** Does each row lead with the issue in one plain sentence, is each file judged
    by its own rhythm (automated, Manual import, Live), and does each page lead with what L1's page leads with?
-8. **Reads he allowed and not yet run.** For L2 to L6, one client at a time, read-only: HelpScout tickets, HubSpot
-   activity, subscriptions (about 15 reads; saved under private `raw/live_2026-11-18/import_account/`).
-9. **Rounds and tokens.** Checks used: 0 of 2. Estimate for this round (stated to Kylor before the builder starts):
-   builder 600k to 700k, one check 400k to 500k, one fix pass about 150k; about 1.0M to 1.3M in all; a second check
-   only if a lead row or a fix step is wrong (150k to 250k more). Spent so far: the orchestrator's own session only.
-10. **Still open on the pages** (detail in the task note, "Next round"):
-    - L2: the Sales Portal line comes off (no Sales Portal); picture sync is started by the products import, not by
-      hand (page and `context/L2.json`).
-    - "Live" is not built yet (first needed on L3).
-    - L2 to L6 still render as v0.6 (`V07_PAGES = ("L1",)`).
-    - The eighth pass's notes (`evals/VERIFY_2026-11-18a.md`): inventory lines called "skipped" are saved by the code
-      (L4, L5, L6); L2's Portal history listed as going out; L2 Pictures "Up to date" with 41 products without a main
-      picture.
-    - The harness change (status words cite their fact; figures bound to metric and period): status words with the
-      rollout; binding only if the builder is under its estimate, else the next session's first item (KNOWN_LIMITS 21).
+8. **Reads he allowed and not yet run.** None: the November 18 reads for L2 to L6 ran (subscriptions through the read
+   guard; HelpScout; HubSpot), saved under private `raw/live_2026-11-18/import_account/`. One slip, said here and in the
+   evidence record: one HelpScout query covered L3 and L4 together.
+9. **Rounds and tokens.** Checks used: 0 of 2. Estimate for this round: builder 600k to 700k, one check 400k to 500k,
+   one fix pass about 150k. The builder spent about 560k (its own count, not metered), under its estimate.
+10. **Still open on the pages** (detail in `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`, "v0.7 on all six pages"):
+    - Binding figures to metric and period isn't built: the next session's first item (`plan/KNOWN_LIMITS.md` row 21).
+    - No page verified for v0.7: the one check is next; its first question is whether each fix step's conditions list
+      (`FIX_CONDITIONS`) is complete.
+    - L3's November 11 order: the client wrote on November 16 that it is now in NetSuite; the row stays (no saved read
+      shows it) and its On record line says so. L2's picture sync: why it stopped after September 29 isn't shown.
+    - "Live" says what a regular file waits on only where the record holds it (none does yet).
+    - L3, L4: no subscription on record, so which products they have couldn't be read; every file keeps its line.
 11. **His open decisions.** `PATH.md` §3, "Open decisions that are Kylor's". After the check: the fleet line runs
     (279 count-only reads, `evals/FLEET_LINE_DESIGN.md`; his yes of 2026-11-18 moved its gate off the re-grade); the
     page reads for the about eight unlike clients it names wait on his yes.

@@ -1,7 +1,7 @@
 {
  "code": "L1",
  "as_of": "2026-11-11",
- "version": "0.6",
+ "version": "0.7",
  "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","px1_files":"ok","a1_orders":"ok","a1_waiting":"ok","a1_failed":"ok","ot6_sent":"ok","recipients":"ok","l4_held":"ok","product_names":"ok","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"ok","subscriptions":"ok"},
  "text_from": "2026-09-28",
  "messages": [

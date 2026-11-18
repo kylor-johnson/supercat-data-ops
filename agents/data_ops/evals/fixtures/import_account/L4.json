@@ -1,8 +1,8 @@
 {
  "code": "L4",
  "as_of": "2026-11-11",
- "version": "0.6",
- "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","product_names":"ok","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"ok","subscriptions":"not read"},
+ "version": "0.7",
+ "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","product_names":"ok","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"ok","subscriptions":"ok"},
  "text_from": "2026-09-27",
  "messages": [
   ["warning","Product not found, record ignored., BaseItemCode=ITEM-4498"],
@@ -2142,6 +2142,8 @@
  "unsaved": null,
  "follows": {"read_on":"2026-11-17","days":{"story":"2026-09-24","picture":"2026-11-05","stock":"2026-10-12","price":"2026-10-12"},"to":"2026-11-12","active":1033,"gaps":{"story":156,"picture":7,"stock":43,"price":0},"rows":[{"item":"ITEM-6092","name":"Product ITEM-6092","lacks":["picture"]},{"item":"ITEM-8839","name":"Product ITEM-8839","lacks":["story"]},{"item":"ITEM-4677","name":"Product ITEM-4677","lacks":["story"]},{"item":"ITEM-6326","name":"Product ITEM-6326","lacks":["story"]},{"item":"ITEM-9693","name":"Product ITEM-9693","lacks":["story"]},{"item":"ITEM-5990","name":"Product ITEM-5990","lacks":["story","stock"]},{"item":"ITEM-5540","name":"Product ITEM-5540","lacks":["story"]},{"item":"ITEM-2794","name":"Product ITEM-2794","lacks":["story"]},{"item":"ITEM-8289","name":"Product ITEM-8289","lacks":["story"]},{"item":"ITEM-7915","name":"Product ITEM-7915","lacks":["story"]},{"item":"ITEM-8693","name":"Product ITEM-8693","lacks":["story"]},{"item":"ITEM-1890","name":"Product ITEM-1890","lacks":["story"]}]},
  "order_fields": null,
+ "subscriptions": [],
+ "context_read_on": "2026-11-18",
  "settings": {"export_type":"Pull","skip_nonconfirmed":false,"error_email_recipient_count":0,"order_email_recipient_count":1,"backup_order_email_recipient_count":1},
  "orders": {"by_type":null,"waiting":null,"failed":null,"sent_stored":{"orders_sent":0,"stored":0,"repeats_same_total":0,"open_changed_revisions":0,"open_nothing_stored":0,"open_with_draft":0,"open_restorable_from_admin":0},"held":null},
  "scrubbed": true

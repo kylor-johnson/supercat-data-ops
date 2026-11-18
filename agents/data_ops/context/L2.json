@@ -316,7 +316,8 @@
      "kind": "follows_products",
      "last": "2026-11-02",
      "rests_on": "uploaded by hand as a setting and merged into each day's products file, so it is tied to new products; last upload November 2 (the saved settings read)"
-    }
+    },
+    "plain_v07": "manual import: the client's price list, uploaded as a setting"
    },
    "label": "Verified",
    "source": [
@@ -340,7 +341,8 @@
     "rhythm": {
      "kind": "by_hand",
      "rests_on": "uploaded by hand: 18 updates on 14 days in six months"
-    }
+    },
+    "plain_v07": "manual import: the client's customer file"
    },
    "label": "Verified",
    "source": [
@@ -377,20 +379,25 @@
    "field": "Product Image Downloads",
    "value": {
     "source": "a picture sync",
-    "mover": "SuperCat (not a file type)",
-    "schedule": "irregular; last on 2026-09-29",
+    "mover": "the products import, after an update whose file names pictures by web link (not a file type)",
+    "schedule": "after a products update whose file names pictures by web link; last on 2026-09-29",
     "effect": "not_a_feed",
-    "plain": "a picture sync SuperCat runs now and then",
+    "plain": "a picture sync the products update starts",
     "rhythm": {
-     "kind": "by_hand",
-     "rests_on": "a picture sync SuperCat runs now and then; none since September 29"
-    }
+     "kind": "follows_products",
+     "source": "server_code",
+     "rests_on": "the products import queues the picture sync after an update whose file names pictures by web link (supercat_server d7ba05930 app/services/importer/concerns/cdn_images.rb:16-30; included by app/services/importer/product_importer.rb:7); 116 runs on 97 days from May 10 to September 29 (census)"
+    },
+    "plain_v07": "started by the products update when its file names pictures by web link",
+    "unchecked": "Why the picture sync hasn't run since September 29 isn't shown: it runs only after a products update whose file names pictures by web link, and whether the products file still names any that way wasn't read."
    },
    "label": "Verified",
    "source": [
     "CODE-CDN",
+    "CODE-CDN-QUEUE",
     "R-1110-census"
-   ]
+   ],
+   "note": "v0.7 (2026-11-18): the eighth verifier pass found 'run by hand' rests on nothing; the code queues it from the products import"
   },
   {
    "id": "L2-T1",
@@ -433,7 +440,8 @@
     "how": "not built",
     "plain": "Sales Portal order and invoice history",
     "plain_what": "Not built yet: the client asked for it on November 6.",
-    "account": "not_set_up"
+    "account": "not_set_up",
+    "product": "portal"
    },
    "label": "Verified",
    "source": [
@@ -491,6 +499,40 @@
     "HS-14877"
    ],
    "note": "import account (LOCKED 49(c)): the census pull read back to its start, third-pass ruling 5, 2026-11-17"
+  },
+  {
+   "id": "L2-N4",
+   "section": "known",
+   "field": "portal history",
+   "label": "Verified",
+   "source": [
+    "R-1118-helpscout-L2",
+    "R-1118-hubspot-L2"
+   ],
+   "value": {
+    "file": "portal history",
+    "says": "on November 6 the client asked to bring its order and invoice history into SuperCat; SuperCat answered that the history lives in the Sales Portal and set a call for November 16 to plan it (ticket, pending on November 18).",
+    "explains": {
+     "note": true
+    }
+   }
+  },
+  {
+   "id": "L2-N5",
+   "section": "known",
+   "field": "orders",
+   "label": "Verified",
+   "source": [
+    "R-1118-helpscout-L2",
+    "R-1118-hubspot-L2"
+   ],
+   "value": {
+    "file": "orders",
+    "says": "tickets of July 31 and August 3 (both closed) covered some of these orders: support changed a promo code and set the Warehouse, and two still didn't go for a PO number already used; nothing newer on them in tickets or emails (read November 18).",
+    "explains": {
+     "on_record": "older_orders"
+    }
+   }
   }
  ]
 }

@@ -432,6 +432,74 @@
   "R-1118-subscriptions": {
    "kind": "read",
    "what": "L1's subscriptions, read 2026-11-18 through rules/read_guard.py (plan names and states only; saved privately): 6 rows, 2 active plans"
+  },
+  "CODE-CDN-QUEUE": {
+   "kind": "code",
+   "what": "supercat_server d7ba05930 app/services/importer/concerns/cdn_images.rb:16-30 (after_import queues CdnImageSync when the file named pictures by https link), included by app/services/importer/product_importer.rb:7 and option_importer.rb:6; its only caller (the eighth verifier pass, evals/VERIFY_2026-11-18a.md)"
+  },
+  "CODE-PLANS": {
+   "kind": "code",
+   "what": "supercat_server d7ba05930 app/models/subscription_plan.rb:4-35 and app/models/subscription.rb:36-43: a plan is a name, a description and prices; nothing in the code ties a plan to a product"
+  },
+  "R-1118-subscriptions-L2": {
+   "kind": "read",
+   "what": "L2's subscriptions, read 2026-11-18 through rules/read_guard.py (plan names and states only; saved privately)"
+  },
+  "R-1118-helpscout-L2": {
+   "kind": "read",
+   "what": "HelpScout tickets for L2, read 2026-11-18 (BigQuery, dataset helpscout, SELECT with a LIMIT; saved privately in raw/live_2026-11-18/import_account/)"
+  },
+  "R-1118-hubspot-L2": {
+   "kind": "read",
+   "what": "HubSpot activity on L2's company record, read 2026-11-18 (the HubSpot connector, read-only; saved privately)"
+  },
+  "R-1118-subscriptions-L3": {
+   "kind": "read",
+   "what": "L3's subscriptions, read 2026-11-18 through rules/read_guard.py (plan names and states only; saved privately)"
+  },
+  "R-1118-helpscout-L3": {
+   "kind": "read",
+   "what": "HelpScout tickets for L3, read 2026-11-18 (BigQuery, dataset helpscout, SELECT with a LIMIT; saved privately in raw/live_2026-11-18/import_account/)"
+  },
+  "R-1118-hubspot-L3": {
+   "kind": "read",
+   "what": "HubSpot activity on L3's company record, read 2026-11-18 (the HubSpot connector, read-only; saved privately)"
+  },
+  "R-1118-subscriptions-L4": {
+   "kind": "read",
+   "what": "L4's subscriptions, read 2026-11-18 through rules/read_guard.py (plan names and states only; saved privately)"
+  },
+  "R-1118-helpscout-L4": {
+   "kind": "read",
+   "what": "HelpScout tickets for L4, read 2026-11-18 (BigQuery, dataset helpscout, SELECT with a LIMIT; saved privately in raw/live_2026-11-18/import_account/)"
+  },
+  "R-1118-hubspot-L4": {
+   "kind": "read",
+   "what": "HubSpot activity on L4's company record, read 2026-11-18 (the HubSpot connector, read-only; saved privately)"
+  },
+  "R-1118-subscriptions-L5": {
+   "kind": "read",
+   "what": "L5's subscriptions, read 2026-11-18 through rules/read_guard.py (plan names and states only; saved privately)"
+  },
+  "R-1118-helpscout-L5": {
+   "kind": "read",
+   "what": "HelpScout tickets for L5, read 2026-11-18 (BigQuery, dataset helpscout, SELECT with a LIMIT; saved privately in raw/live_2026-11-18/import_account/)"
+  },
+  "R-1118-hubspot-L5": {
+   "kind": "read",
+   "what": "HubSpot activity on L5's company record, read 2026-11-18 (the HubSpot connector, read-only; saved privately)"
+  },
+  "R-1118-subscriptions-L6": {
+   "kind": "read",
+   "what": "L6's subscriptions, read 2026-11-18 through rules/read_guard.py (plan names and states only; saved privately)"
+  },
+  "R-1118-helpscout-L6": {
+   "kind": "read",
+   "what": "HelpScout tickets for L6, read 2026-11-18 (BigQuery, dataset helpscout, SELECT with a LIMIT; saved privately in raw/live_2026-11-18/import_account/)"
+  },
+  "R-1118-hubspot-L6": {
+   "kind": "read",
+   "what": "HubSpot activity on L6's company record, read 2026-11-18 (the HubSpot connector, read-only; saved privately)"
   }
  }
 }
