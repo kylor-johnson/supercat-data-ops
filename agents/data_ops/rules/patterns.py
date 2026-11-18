@@ -232,13 +232,24 @@ CALLS = {
     "page": "Needs attention and Confirm rows lead",
     "boxes": "A Confirm row draws its reply choices",
     "weeds": "Too much detail on the face of the page loses the reader",
-    "support": "what couldn't be read goes in \"What we couldn't check\", for support",
+    "support": "what couldn't be read goes in \"What we couldn't check\", in the support file",
     "erp": "**The ERP by name:**",
     "screen": "**The screen by its path:**",
     "item": "**The item:**",
     "counts": "**Counts that show how we checked stay in the proof:**",
     "note": "**A support note talks about the client, not to them:**",
+    "length": "**The client page is short:**",
 }
+
+# The page's length rules (Kylor, 2026-11-18: the pages are "still so ungodly long"; COMMUNICATION.md, "Kylor's wording
+# calls", "The client page is short"). FACE_WORDS: the most words a client's lead (the headline) plus its visible rows
+# may hold; rules/test_face_budget.py fails a page over it and names the pattern lines that took it over.
+# MORE_ON_FILE: the most "More on this file" lines a file shows on the client page, and the only patterns that may show
+# there (a line the client acts on); every other line detail goes to the support file (the client page carries no
+# support section; Kylor, 2026-11-18, LOCKED 49). Today no detail pattern is one the client acts on, so none shows.
+FACE_WORDS = 250
+MORE_ON_FILE = 3
+MORE_ON_FILE_ACTS: tuple[str, ...] = ()
 
 # fmt: off
 PATTERNS: dict[str, dict] = {
@@ -260,9 +271,27 @@ PATTERNS: dict[str, dict] = {
     "part.again": {"cites": "setting", "text": "To stop it happening again: {x}"},
     "part.record": {"cites": "record", "text": "On record: {x}"},
     "part.yes": {"cites": "boxes", "text": "Yes, this is right as it is. {x}"},
+    "part.conds": {"cites": "length", "text": "Before this works: {conds:list}."},
     "box.no": {"cites": "boxes", "text": "No, fix it:"},
     "box.notes": {"cites": "boxes", "text": "Notes: ________"},
     "sender.manual": {"cites": "manual", "text": "manual import"},
+
+    # ---------------------------------------------------------------- a fix step's conditions that fail or aren't known
+    # for this order (the full list, with file and line, is in the support file; conditions that hold are not printed)
+    "cond.qbo_estimate": {"cites": "length", "text": "QuickBooks accepts the estimate number eCat sends (21 characters at "
+                          "most, and not one used before)"},
+    "cond.restore_content": {"cites": "length", "text": "the copy in Order Recovery has at least one item and its rep is "
+                             "still in eCat"},
+    "cond.still_on_ipad": {"cites": "length", "text": "the order is still on the rep's iPad (for a resubmit)"},
+    "cond.ipad_checks": {"cites": "length", "text": "the iPad still takes the order as complete (order type, PO "
+                         "number, required fields, dates)"},
+    "cond.save_cause": {"cites": "length", "text": "whatever stopped eCat saving it the first time is gone"},
+    "cond.ninety": {"cites": "length", "text": "the copy is sent within 90 days of the order, or eCat holds it back"},
+
+    # ---------------------------------------------------------------- the support file: what is still open
+    "open.head": {"cites": "length", "text": "Still open after the last check ({record}):"},
+    "open.item": {"cites": "length", "text": "{says}"},
+    "open.none": {"cites": "length", "text": "Nothing on this page is still open from the last check."},
 
     # ---------------------------------------------------------------- the headline and the footer
     "headline.both": {"cites": "page", "text": "Needs attention: {att:list}. To confirm: {conf:list}."},
@@ -864,7 +893,7 @@ PATTERNS: dict[str, dict] = {
 }
 # fmt: on
 
-PHRASES = ("word.", "head.", "part.", "box.", "sender.", "name.", "plain.", "lacks.", "reason.", "left.", "fixd.", "fix.",
+PHRASES = ("word.", "head.", "part.", "cond.", "box.", "sender.", "name.", "plain.", "lacks.", "reason.", "left.", "fixd.", "fix.",
            "why.", "short.", "wrong.", "lead.whole", "lead.since", "msg.unread.", "count.nights.", "orders.went.",
            "orders.list.", "orders.resub_known.", "emails.cost_", "setting.", "again.", "older.count", "zero.bit",
            "quiet.")

@@ -34,9 +34,15 @@ change to a company repo). **No live reads.** If a claim needs a read we don't h
 
 ## What to check, in this order
 
-1. **Fix steps first: is each list of conditions complete?** Every numbered fix step a client would follow carries its
-   full list of conditions from server code, each with a file and line. Ask first whether that list is complete. A
-   missing condition is one wrong claim; name every missing one you find, not only the first.
+1. **Fix steps first: are the conditions shown the right ones?** (Kylor, 2026-11-18: a fix step shows only the
+   conditions that fail or aren't known for this order.) Each fix row's full list of conditions from server code, each
+   with a file and line and its state for the row's order (how eCat works, said in the steps, holds, not known,
+   fails), is in the run's private support file (`import_account_<day>_support.html`), from `FIX_CONDITIONS` and
+   `COND_STATES` in `rules/import_account.py`. Check that the list is complete, that each state is right for the
+   order (a "holds" re-derived from the saved reads), and that the row's "Before this works" line prints exactly the
+   conditions that fail or aren't known. A condition that holds is not printed on the client page and is never a
+   finding for being absent there; a failing or unknown condition missing from the row is one wrong claim. A row
+   cleared by deleting its steps or its lead sentence has failed.
 2. **The round's one question** (handoff field 7), answered per page, yes or no with the row that shows it. Judge the
    shape (what leads, what stays quiet, what the reader does), never whether a sentence matches the reference's words.
 3. **Every claim, per output** (lead rows first, then the rest, then support lines):

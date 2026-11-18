@@ -88,7 +88,7 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
 - Products without a main picture or a story are **Confirm**, never Needs attention; "these are right as they are"
   stops the flag for those products. (Nov 18)
 - **Up to date** and **Not set up** stand. "Can't see" is never a status: "what does 'cant see' even mean?" (Nov 17);
-  what couldn't be read goes in "What we couldn't check", for support.
+  what couldn't be read goes in "What we couldn't check", in the support file.
 
 **How a file's rhythm is said**
 - Each file is judged by its own rhythm, not one window for all: "not all of our clients have an automated pipeline
@@ -123,6 +123,17 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
   collapses into one list below (Nov 17). A Confirm row draws its reply choices (yes, stop flagging it; no, fix it;
   notes): drawn only, nothing is wired or sent (Nov 18).
 - Too much detail on the face of the page loses the reader: the L1 sample was "too in the weeds" (Nov 18).
+- **The client page is short:** the pages were "still so ungodly long" (Nov 18). A client's headline plus its visible
+  rows hold at most 250 words (`rules/patterns.py` FACE_WORDS; `rules/test_face_budget.py` fails a page over it and
+  names the pattern lines that took it over; wording is never trimmed to pass). A fix step shows only the conditions
+  that fail or aren't known for this order ("Before this works: ..."); conditions that hold are not printed. "More on
+  this file" shows at most 3 lines, only lines the client acts on (`MORE_ON_FILE`). (Nov 18)
+- **The client page carries no support section** (Kylor, 2026-11-18, LOCKED 49): no "For SuperCat support", no "What
+  we couldn't check", no code conditions. They go to a separate private support file per run, one section per client
+  (`import_account_<day>_support.html`, beside the page): support lines, what couldn't be checked, each fix step's
+  full list of conditions with file and line and whether each holds for this order, the reads that would add to the
+  page, the still-open list from the last check, and the line details. Each client page keeps only what the client
+  reads and acts on: the issue, what it means, and what to do. (Nov 18)
 
 ## Two rewrites, from the rerun page
 
@@ -137,7 +148,7 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-262 patterns: 21 row situations (opener, why it matters, numbered steps, on record), 100 sentence situations, and 141 words, headings and phrases that fill other patterns' slots.
+272 patterns: 21 row situations (opener, why it matters, numbered steps, on record), 103 sentence situations, and 148 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -151,8 +162,8 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `head.lead`: Needs attention or a yes or no (rests on: Needs attention and Confirm rows lead)
 - `head.rest`: Everything else (rests on: Needs attention and Confirm rows lead)
 - `head.rest_counts`: Everything else: {counts:comma} (rests on: Needs attention and Confirm rows lead)
-- `head.support`: For SuperCat support (rests on: what couldn't be read goes in "What we couldn't check", for support)
-- `head.unchecked`: What we couldn't check (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `head.support`: For SuperCat support (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `head.unchecked`: What we couldn't check (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `head.rest_bit`: {n} {word:lower} (rests on: Needs attention and Confirm rows lead)
 - `head.steps`: What to do: (rests on: **The issue leads.**)
 
@@ -161,6 +172,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `part.again`: To stop it happening again: {x} (rests on: **Where a setting would stop it happening again,**)
 - `part.record`: On record: {x} (rests on: **An open ticket on the same issue**)
 - `part.yes`: Yes, this is right as it is. {x} (rests on: A Confirm row draws its reply choices)
+- `part.conds`: Before this works: {conds:list}. (rests on: **The client page is short:**)
 
 **box**
 - `box.no`: No, fix it: (rests on: A Confirm row draws its reply choices)
@@ -168,6 +180,19 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 
 **sender**
 - `sender.manual`: manual import (rests on: **"Manual import; last updated <day>"**)
+
+**cond**
+- `cond.qbo_estimate`: QuickBooks accepts the estimate number eCat sends (21 characters at most, and not one used before) (rests on: **The client page is short:**)
+- `cond.restore_content`: the copy in Order Recovery has at least one item and its rep is still in eCat (rests on: **The client page is short:**)
+- `cond.still_on_ipad`: the order is still on the rep's iPad (for a resubmit) (rests on: **The client page is short:**)
+- `cond.ipad_checks`: the iPad still takes the order as complete (order type, PO number, required fields, dates) (rests on: **The client page is short:**)
+- `cond.save_cause`: whatever stopped eCat saving it the first time is gone (rests on: **The client page is short:**)
+- `cond.ninety`: the copy is sent within 90 days of the order, or eCat holds it back (rests on: **The client page is short:**)
+
+**open**
+- `open.head`: Still open after the last check ({record}): (rests on: **The client page is short:**)
+- `open.item`: {says} (rests on: **The client page is short:**)
+- `open.none`: Nothing on this page is still open from the last check. (rests on: **The client page is short:**)
 
 **headline**
 - `headline.both`: Needs attention: {att:list}. To confirm: {conf:list}. (rests on: Needs attention and Confirm rows lead)
@@ -191,7 +216,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `rhythm.none`: {how}. (rests on: Each file is judged by its own rhythm)
 
 **line**
-- `line.no_last`: When it was last updated isn't in the import history. (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `line.no_last`: When it was last updated isn't in the import history. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `line.unnamed_last`: Last update {day:day}. (rests on: a file that moves with products says when it last updated)
 - `line.unnamed`: Not in our notes: the client's file list doesn't name this file. (rests on: **A support note talks about the client, not to them:**)
 
@@ -214,7 +239,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 **quiet**
 - `quiet.outside`: Lines for items that aren't products in eCat stay quiet (a SuperCat call, November 11). What would raise them: a product that is in eCat being skipped, or stock falling for a tenth of products. (rests on: At most one neutral line in the details)
 - `quiet.harmless`: eCat ignores these lines and the rest of the file comes in. (rests on: **Written for the client,**)
-- `quiet.warning_only`: eCat warns but the file comes in; what the warning changes on the Sales Portal wasn't checked. (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `quiet.warning_only`: eCat warns but the file comes in; what the warning changes on the Sales Portal wasn't checked. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `quiet.sales`: Sales history lines for item or customer codes eCat doesn't have stay quiet (a SuperCat call, November 12). What would raise them: a new kind of line, or the sales history shrinking by a tenth. (rests on: **A support note talks about the client, not to them:**)
 
 **extras**
@@ -222,7 +247,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 
 **night**
 - `night.known`: Known: {cause}; this file's nightly run didn't come at its hour on {own:days} and came back on {back:day}. (rests on: **An open ticket on the same issue**)
-- `night.unexplained`: Why the nightly run of {d:days} was missed isn't shown by what we read. (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `night.unexplained`: Why the nightly run of {d:days} was missed isn't shown by what we read. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `night.late`: The nightly run of {d:day} didn't come at its hour; {n:n:update} came later that {daypart}, so the day counts as in. (rests on: Each file is judged by its own rhythm)
 - `night.extra`: Not in our notes: since {watch:day} it also came in {n:n:time} outside the nightly run, on {d:days}. Who sends those isn't recorded. (rests on: **A support note talks about the client, not to them:**)
 
@@ -253,20 +278,20 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 
 **page**
 - `page.rows`: How many rows each file held isn't something eCat keeps, so what came in is counted in customers and products, not file size. (rests on: **Counts that show how we checked stay in the proof:**)
-- `page.follows_read`: eCat keeps the day a product last changed, not the day it was added, so "added or changed" is the closest this page can say; a product taken out and brought back counts as an old one. Products changed after {last:day} weren't part of that read. It ran on {read_on:day}, so a product that lacked something on {as_of:day} and got it by then reads as fine. (rests on: what couldn't be read goes in "What we couldn't check", for support)
-- `page.unseen`: Whether there are products without {lacks:list} couldn't be checked. The one read that counts them (run {read_on:day}) looks only at products last changed by {last:day}, a products update here re-dates the whole set of products, and no saved read shows how many products that read looked at. (rests on: what couldn't be read goes in "What we couldn't check", for support)
-- `page.whole`: The earliest last change among the products is {oldest:day}, after {one?that file's last update|those files' last updates}, so whether the products without {lacks:or} are new since then can't be told. (rests on: what couldn't be read goes in "What we couldn't check", for support)
-- `page.never_left`: An order still on an iPad hasn't reached eCat yet, so this page can't count them. (rests on: what couldn't be read goes in "What we couldn't check", for support)
-- `page.read_not`: Whether products added since its last update lack {lacks} wasn't read. (rests on: what couldn't be read goes in "What we couldn't check", for support)
-- `page.early`: The products update earlier on {day:day}, before this file's last update, is counted in that number too. (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `page.follows_read`: eCat keeps the day a product last changed, not the day it was added, so "added or changed" is the closest this page can say; a product taken out and brought back counts as an old one. Products changed after {last:day} weren't part of that read. It ran on {read_on:day}, so a product that lacked something on {as_of:day} and got it by then reads as fine. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `page.unseen`: Whether there are products without {lacks:list} couldn't be checked. The one read that counts them (run {read_on:day}) looks only at products last changed by {last:day}, a products update here re-dates the whole set of products, and no saved read shows how many products that read looked at. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `page.whole`: The earliest last change among the products is {oldest:day}, after {one?that file's last update|those files' last updates}, so whether the products without {lacks:or} are new since then can't be told. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `page.never_left`: An order still on an iPad hasn't reached eCat yet, so this page can't count them. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `page.read_not`: Whether products added since its last update lack {lacks} wasn't read. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `page.early`: The products update earlier on {day:day}, before this file's last update, is counted in that number too. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `page.removed_asked`: Known: {says} They aren't products in eCat, so this page leaves them out, as asked. (rests on: **An open ticket on the same issue**)
 
 **msg**
-- `msg.unread`: {bits:cap}. {why?Why isn't known|What they say isn't known}: the import messages couldn't be read. (rests on: what couldn't be read goes in "What we couldn't check", for support)
-- `msg.unread.lines`: {n:num} lines didn't come in (rests on: what couldn't be read goes in "What we couldn't check", for support)
-- `msg.unread.whole`: {n} files weren't used at all (rests on: what couldn't be read goes in "What we couldn't check", for support)
-- `msg.unread.warn`: eCat gave {n:num} {n?warning|warnings} (rests on: what couldn't be read goes in "What we couldn't check", for support)
-- `msg.unread.join`: {a} and {b} (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `msg.unread`: {bits:cap}. {why?Why isn't known|What they say isn't known}: the import messages couldn't be read. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `msg.unread.lines`: {n:num} lines didn't come in (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `msg.unread.whole`: {n} files weren't used at all (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `msg.unread.warn`: eCat gave {n:num} {n?warning|warnings} (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `msg.unread.join`: {a} and {b} (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `msg.column`: A column eCat doesn't use ({cols:comma}) is skipped, and the rest of the file comes in ({lines:n:line} over {files:n:update}). (rests on: **Written for the client,**)
 - `msg.quiet`: {plain} ({lines:n:line} over {files:n:update}). {quiet} (rests on: **Written for the client,**)
 - `msg.stale`: {plain}{named??: {named:comma}{others?? and others|}|} ({lines:n:line} over {files:n:update}, the last on {last:day}). Not in the latest update ({latest:day}). (rests on: **Written for the client,**)
@@ -501,7 +526,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 
 **emails**
 - `emails.unread_said`: These go out when a file or an order fails. (rests on: **Written for the client,**)
-- `emails.unread`: Who gets the error emails wasn't read. (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `emails.unread`: Who gets the error emails wasn't read. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `emails.none_cost`: They go to no one, so no one is told {cost:or}. (rests on: **The issue leads.**)
 - `emails.cost_file`: if {auto?a nightly|an automated} file fails (rests on: **The issue leads.**)
 - `emails.cost_order`: when an order doesn't reach {erp} (rests on: **The issue leads.**)
@@ -511,9 +536,9 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 
 **orders**
 - `orders.none_sent`: No orders were sent from the iPads. (rests on: **Counts that show how we checked stay in the proof:**)
-- `orders.unread`: Orders sent from the iPads weren't read. (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `orders.unread`: Orders sent from the iPads weren't read. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `orders.go`: Orders go to {erp} as reps send them. (rests on: **The ERP by name:**)
-- `orders.saved_unread`: Whether each order sent from an iPad was saved in eCat couldn't be read on the day. (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `orders.saved_unread`: Whether each order sent from an iPad was saved in eCat couldn't be read on the day. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `orders.none_stuck`: No order sent since {since:day} is stuck on its way to {erp}. (rests on: **Counts that show how we checked stay in the proof:**)
 - `orders.sent_all`: Reps sent {n} orders from their iPads, and all {n} are saved in eCat. (rests on: **Counts that show how we checked stay in the proof:**)
 - `orders.sent`: Reps sent {n} orders from their iPads. (rests on: **Counts that show how we checked stay in the proof:**)
@@ -542,16 +567,16 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `orders.said.code`: eCat's own step that sends the order failed on the blank ship-to code. (rests on: **Written for the client,**)
 - `orders.older_detail`: {noun:cap} {number}: {head:low1}. {why:cap}. To fix it: {fix} (rests on: **The item:**)
 - `orders.no_customer_note`: eCat stopped before it looked the customer up, so it didn't check whether this customer is in QuickBooks or in the customers file. (rests on: **Written for the client,**)
-- `orders.warehouse_group`: Which user group the rep who sent the order with no Warehouse is in wasn't read, so why that order came without one isn't known. (rests on: what couldn't be read goes in "What we couldn't check", for support)
-- `orders.warehouse_again`: Whether a rep can enter the Warehouse again on the iPad for an order already sent wasn't checked. (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `orders.warehouse_group`: Which user group the rep who sent the order with no Warehouse is in wasn't read, so why that order came without one isn't known. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `orders.warehouse_again`: Whether a rep can enter the Warehouse again on the iPad for an order already sent wasn't checked. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `orders.done_later`: {head} didn't reach {erp} at first: {why}. Known: {says} (rests on: **An open ticket on the same issue**)
-- `orders.resent_open`: Order {number} has one more part on its number than a first submission, which would make it the rep's second try; no saved read shows an earlier submission of it. (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `orders.resent_open`: Order {number} has one more part on its number than a first submission, which would make it the rep's second try; no saved read shows an earlier submission of it. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `orders.unsaved_why`: {head} reached eCat and wasn't saved. eCat keeps what the iPad sent, not why it wasn't saved: that answer goes back to the iPad alone, so support asks the rep what the iPad showed. (rests on: **A support note talks about the client, not to them:**)
 
 **read**
-- `read.product_names`: product names: products: item number, name and short description for the items named on this page, for this client alone (rests on: what couldn't be read goes in "What we couldn't check", for support)
-- `read.resub_earlier`: the earlier order of each resubmission: for each of the {n} resubmitted orders, the earlier order it copies and whether that one was sent to {erp}, for this client alone (rests on: what couldn't be read goes in "What we couldn't check", for support)
-- `read.unsaved_by_order`: unsaved orders, by order: order number, type, customer, rep and total from the iPad's own copy, for this client alone (rests on: what couldn't be read goes in "What we couldn't check", for support)
+- `read.product_names`: product names: products: item number, name and short description for the items named on this page, for this client alone (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `read.resub_earlier`: the earlier order of each resubmission: for each of the {n} resubmitted orders, the earlier order it copies and whether that one was sent to {erp}, for this client alone (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `read.unsaved_by_order`: unsaved orders, by order: order number, type, customer, rep and total from the iPad's own copy, for this client alone (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 
 **reason**
 - `reason.no_customer`: the order has no customer number (rests on: **Written for the client,**)

@@ -816,15 +816,18 @@ def _on_record(pg, known, used, about: str) -> tuple[str, list]:
 
 
 def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), details=(), conds: str | None = None,
-         again_cites=()) -> dict:
+         again_cites=(), cond_days=None) -> dict:
     """A v0.7 row from its situation's pattern (Kylor, 2026-11-18; LOCKED 54): the issue itself in the first sentence,
     then why it matters, then the fix as numbered steps that say where to click. A Confirm row draws its reply choices:
     a box for "yes, this is right, stop flagging it", a box for "no, fix it" with its steps, and a notes box. Drawn only:
     nothing is wired or sent. An open ticket on the same issue is named on the row, or "nothing on record". Every
     sentence is checked."""
     cites = list(cites)
+    states = []
     if conds is not None:  # the fix's full list of conditions in server code, each with its file and line
         cites.append(_conds_fact(pg, conds))
+        states = cond_states(conds, pg.as_of, cond_days)
+    shown = list(dict.fromkeys(s["pattern"] for s in states if s["state"] in ("fails", "unknown") and s["pattern"]))
     pp = P.row_parts(pid, **slots)
 
     def s(text, part):
@@ -843,6 +846,9 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
         out += ["[ ] " + pg.p("part.yes", cites, part="row", x=pp["yes"])["text"], "[ ] " + W("no")] + numbered + \
                [W("notes")]
         parts += ["yes", "no", "notes"]
+    if shown:  # only the conditions that fail or aren't known for this order; the rest are in the support file
+        out.append(pg.p("part.conds", cites, part="row", conds=[P.text(c) for c in shown])["text"])
+        parts.append("conds")
     if pp.get("again"):
         out.append(pg.p("part.again", cites + list(again_cites), part="row", x=pp["again"])["text"])
         parts.append("again")
@@ -852,7 +858,8 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
     parts.append("record")
     short = pp.get("short", "")
     return {"kind": kind, "text": "\n".join(out), "cites": cites, "parts": parts, "details": list(details),
-            "short": short, "many": pp.get("many") or short, "v07": True, "conds": conds, "pattern": pid}
+            "short": short, "many": pp.get("many") or short, "v07": True, "conds": conds, "pattern": pid,
+            "conditions": states, "shown_conditions": shown}
 
 
 def _add_row(line: dict, r: dict) -> None:
@@ -1896,7 +1903,7 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
                 # shows the earlier submission, so it goes on the still-open list, not the row (check round 1, fix now 3)
                 line["unchecked"].append(pg.p("orders.resent_open", [pg.code_(o["number"])], number=o["number"]))
             rows.append(row7(pg, "attention", "row.unsaved", {"head": head, "erp": erp, "push": push},
-                             cites + [code], details=det, conds="recovery",
+                             cites + [code], details=det, conds="recovery", cond_days=[o["last_sent"]],
                              record=_on_record(pg, known, used, "unsaved")))
             line["support"].append(pg.p("orders.unsaved_why", cites + [code], head=head))
         if zero:  # a $0.00 order may never have been meant as one: a yes or no, not a problem (charter: never flag
@@ -1912,7 +1919,8 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
                                  number=o["number"], type=o.get("type") or "", rep=rep_, said=""))
             rows.append(row7(pg, "confirm", "row.unsaved_zero", {"n": len(zero), "bits": zbits, "push": push,
                                                                  "erp": erp},
-                             zc, record=_on_record(pg, pg.known, None, "zero_orders"), details=zdet, conds="recovery"))
+                             zc, record=_on_record(pg, pg.known, None, "zero_orders"), details=zdet, conds="recovery",
+                             cond_days=[o["last_sent"] for o in zero]))
         if build:
             line["support"].append(_order_list(pg, build, P.text("orders.list.before", n=len(build), erp=erp, live=live_d),
                                                extra=[pg.day(live_d)]))
@@ -2112,6 +2120,8 @@ RESEND = (
     ("the client's eCat sends orders on, so the order shows a Resend order button", "app/views/orders/edit_v2.html.erb:12-14"),
     ("Resend marks the order not sent and queues it to send again; nothing else retries it",
      "app/controllers/orders_controller.rb:221-236"),
+    ("Resend sends the order only when it isn't held back, it is confirmed or the client sends every order type, eCat "
+     "sends orders on, and the account isn't a sandbox", "app/services/order_exporting.rb:14-21, 110-118"),
 )
 # The lost-order steps' whole list, read in one pass at d7ba05930 and the iPad snapshot 5b8d712 (check round 1 of the
 # pattern round, evals/VERIFY_2026-11-18b.md, fix now 1): step 1 (the order email), step 2 (Order Recovery), step 3
@@ -2237,6 +2247,53 @@ FIX_CONDITIONS = {
         ("the next good file of the same kind comes in on the next run", "app/models/importer/org_importer.rb:1727-1752"),
     ),
 }
+# Each condition's state for the order on its row, in the same order as FIX_CONDITIONS (Kylor, 2026-11-18: a fix step
+# shows only the conditions that fail or aren't known for this order; the full list goes to the support file):
+#   "how"   how eCat works, not a condition the reader meets: support file only;
+#   "step"  the row's own steps tell the reader to make it hold (or check it): said in the steps, not again;
+#   "holds" true for the orders on these pages on the day of the reads (the check of November 18 re-derived each
+#           one, evals/VERIFY_2026-11-18c.md): support file only;
+#   "unknown:<pattern>"  not read for this order: printed on the row ("Before this works: ...") from its pattern;
+#   "ninety" the 90-day hold: holds when every order on the row is under 90 days old on the page's day, else it fails
+#           and is printed (cond.ninety).
+RESEND_ST = ("holds", "how", "holds")
+QBO_ST = ("step",) * 9 + ("how", "how", "step", "step", "unknown:cond.qbo_estimate")
+ORDER_EMAIL_ST = ("how", "how")
+RECOVERY_ST = ORDER_EMAIL_ST + ("step", "step", "how", "unknown:cond.restore_content", "how", "holds",
+                                "step", "unknown:cond.ipad_checks", "how", "how",
+                                "unknown:cond.save_cause", "unknown:cond.save_cause", "unknown:cond.save_cause", "ninety")
+COND_STATES = {
+    "qbo_resend": QBO_ST + RESEND_ST, "resend": RESEND_ST, "recovery": RECOVERY_ST,
+    "warehouse": ("step", "step", "how", "step", "step") + RESEND_ST,
+    "older": ("how", "step", "how", "how", "step") + RESEND_ST,
+    "no_answer": ("how",) + RESEND_ST, "locked": ("step",) + RESEND_ST, "ship_to": ("step", "step") + RESEND_ST,
+    "pictures": ("step", "step"), "pictures_link": ("how", "step"), "related": ("step",), "stories": ("step", "step"),
+    "customer_email": ("step", "how"), "customer_state": ("step", "how"), "customer_name": ("step", "how"),
+    "customer_code": ("step",), "file_again": ("how",),
+}
+STATE_WORDS = {"how": "how eCat works", "step": "the row's steps say it", "holds": "holds for this order",
+               "unknown": "not known for this order: printed on the row", "fails": "fails for this order: printed on the row"}
+
+
+def cond_states(key: str, as_of: str, days=None) -> list[dict]:
+    """Each of a fix's conditions with its state for this row (COND_STATES) and, for one printed on the row, its
+    pattern. The full list, file and line included, goes to the support file; the row prints only fails and unknown."""
+    conds, states = FIX_CONDITIONS[key], COND_STATES[key]
+    if len(conds) != len(states):
+        raise ValueError(f"fix {key!r}: {len(conds)} conditions but {len(states)} states")
+    out = []
+    for (c, where), state in zip(conds, states):
+        pid = None
+        if state == "ninety":
+            old = days is None or any((_d(as_of) - _d(x)).days >= 90 for x in days)
+            state, pid = ("fails", "cond.ninety") if days is not None and old else (
+                ("unknown", "cond.ninety") if days is None else ("holds", None))
+        elif ":" in state:
+            state, pid = state.split(":", 1)
+        out.append({"condition": c, "where": where, "state": state, "pattern": pid})
+    return out
+
+
 CODE_LINE = re.compile(r"(\.rb|\.erb|line)\S*\s*:?\s*\d+|:\d+")
 
 
@@ -2445,7 +2502,42 @@ def _row7_html(r: dict) -> str:
     return "".join(out)
 
 
+def _row_line_part(r: dict, line: str) -> str:
+    """Which pattern line of a row a line of its text came from (for the face budget's report)."""
+    pid = r.get("pattern") or "row"
+    for prefix, part in (("Why it matters:", "part.why"), ("What to do:", "head.steps"), ("[ ] Yes", "part.yes"),
+                         ("[ ] No", "box.no"), ("Notes:", "box.notes"), ("Before this works:", "part.conds"),
+                         ("To stop it happening again:", "part.again"), ("On record:", "part.record")):
+        if line.startswith(prefix):
+            return part
+    if re.match(r"^\d+\. ", line):
+        return f"{pid}:steps {line.split('.', 1)[0]}"
+    return f"{pid}:opener" if line == r["text"].split("\n", 1)[0] else f"{pid}:more"
+
+
+def face_words(acc: dict) -> tuple[int, list[tuple[str, int]]]:
+    """The words a client's page shows without expanding anything, as the face budget counts them (P.FACE_WORDS): the
+    headline (its lead) plus the visible rows (each lead line's own sentences and its rows' text; details folded are
+    not counted). Returns the total and each pattern line's words, largest first."""
+    parts: list[tuple[str, int]] = [(s.get("pattern") or "headline", len(s["text"].split())) for s in acc["headline"]]
+    for ln in _lead(acc):
+        parts += [(s.get("pattern") or "said", len(s["text"].split())) for s in ln["said"]]
+        for r in ln["rows"]:
+            parts += [(f"{ln['file']} | {_row_line_part(r, x)}", len(x.split())) for x in r["text"].split("\n")]
+    parts += [(s.get("pattern") or "more", len(s["text"].split())) for ln in acc["lines"] for s in more_on_file(ln)]
+    return sum(n for _p, n in parts), sorted(parts, key=lambda x: -x[1])
+
+
+def more_on_file(ln: dict) -> list[dict]:
+    """The "More on this file" lines the client page shows: only lines the client acts on (P.MORE_ON_FILE_ACTS), at most
+    P.MORE_ON_FILE of them. Every other line detail is in the support file (Kylor, 2026-11-18)."""
+    return [s for s in ln["details"] if (s.get("pattern") or "") in P.MORE_ON_FILE_ACTS][:P.MORE_ON_FILE]
+
+
 def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
+    """The client page: only what the client reads and acts on (the issue, what it means, what to do). No support
+    section, no "What we couldn't check", no code conditions (Kylor, 2026-11-18, LOCKED 49): those are in the support
+    file (support_html)."""
     e = html.escape
 
     def table(lines, lead: bool) -> str:
@@ -2458,9 +2550,10 @@ def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
                     cell += ("<details><summary>Details</summary>" +
                              "".join(f"<p class='small'>{e(s['text'])}</p>" for s in r["details"]) + "</details>")
                 cell += "</div>"
-            if ln["details"]:
+            more = more_on_file(ln)
+            if more:
                 cell += ("<details><summary>More on this file</summary>" +
-                         "".join(f"<p class='small'>{e(s['text'])}</p>" for s in ln["details"]) + "</details>")
+                         "".join(f"<p class='small'>{e(s['text'])}</p>" for s in more) + "</details>")
             sender = f"<br><span class='small'>{e(ln['sender'])}</span>" if ln["sender"] else ""
             t.append(f"<tr><td><span class='tag'>{DIRECTION[ln['direction']]}</span><br>{e(ln['file'])}{sender}</td>"
                      f"<td class='{_cls(ln['status'])}'>{e(ln['status'])}</td><td>{cell}</td></tr>")
@@ -2472,9 +2565,6 @@ def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
     for acc in accounts:
         who = names.get(acc["code"], acc["code"])
         parts.append(f"<h2>{e(who)} ({acc['code']})</h2>")
-        v = acc.get("verified")
-        parts.append("<p class='sub'>" + (e(f"Verified by {v['by']} on {v['on']} ({v['record']}).") if v else
-                                          "Not yet verified.") + "</p>")
         parts.append("<div class='head'>" + e(" ".join(s["text"] for s in acc["headline"])) + "</div>")
         lead = _lead(acc)
         rest = [ln for ln in acc["lines"] if not ln["rows"]]
@@ -2482,16 +2572,75 @@ def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
             parts.append(f"<h3>{e(W('lead'))}</h3>" + table(lead, True))
         parts.append(f"<details class='all'><summary>{e(rest_heading(acc['lines']))}</summary>"
                      + table(rest, False) + "</details>")
-        parts.append(f"<details><summary>{e(W('support'))}</summary>" + "".join(
-            f"<p class='small'>{e((s['file'] + ': ') if s.get('file') else '')}{e(s['text'])}</p>" for s in acc["support"])
-            + f"<p class='small'><b>{e(W('unchecked'))}</b></p>" + "".join(
+        parts.append(f"<p class='small'>{e(acc['footer'])}</p>")
+    parts.append("</body></html>")
+    return "\n".join(parts)
+
+
+# What is still open on each page after the last check (evals/VERIFY_2026-11-18c.md; SESSION_HANDOFF field 10), as it
+# stands after the length pass of 2026-11-18: the condition items it listed are settled by the rule that a fix step
+# prints only the conditions that fail or aren't known (each now has a state in COND_STATES, its file and line in the
+# support file). Printed in the support file through the open.* patterns, never on the client page.
+STILL_OPEN_RECORD = "evals/VERIFY_2026-11-18c.md, as settled by the length pass of November 18"
+CARRIED = ("Figures aren't yet bound to their metric and period (plan/KNOWN_LIMITS.md 21).",
+           "The page's lead-ins aren't patterns yet; seeded wrong cases for the three new known-line kinds aren't built.",
+           "Order Recovery is only in the new Admin layout's sidebar (KNOWN_LIMITS 24 to 26).",
+           "The page's headline and visible rows are over the 250-word budget (rules/test_face_budget.py lists the "
+           "pattern lines).")
+STILL_OPEN = {
+    "L1": (),
+    "L2": ("The Warehouse step's \"the Admin Console shows it on the order but can't edit it\" rests on the edit "
+           "screen's code (app/views/orders/_form_order_info1_v2.html.erb:120-127); no live screen was looked at.",),
+    "L3": (), "L4": (), "L5": (), "L6": (),
+}
+
+
+def _support_file_lines(acc: dict) -> list[tuple[str, str]]:
+    """One client's section of the support file, as (heading or "", text) pairs, every sentence a pattern's."""
+    out = [("open", P.text("open.head", record=STILL_OPEN_RECORD))]
+    items = list(STILL_OPEN.get(acc["code"], ())) + list(CARRIED)
+    out += [("open_item", P.text("open.item", says=s)) for s in items] or [("open_item", P.text("open.none"))]
+    return out
+
+
+def support_html(accounts: list[dict], names: dict, title: str) -> str:
+    """The support file beside the client page (private, one section per client): the still-open list, what is for
+    support, what we couldn't check, each fix step's full list of conditions with file and line and its state for the
+    row's order, the line details, the reads that would add to the page, what was read first, and the footer's read
+    line (Kylor, 2026-11-18: the client page carries no support section; LOCKED 49)."""
+    e = html.escape
+    parts = [f"<!doctype html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' "
+             f"content='width=device-width,initial-scale=1'><title>{e(title)}</title><style>{CSS}</style></head><body>",
+             f"<h1>{e(title)}</h1><p class='sub'>Private, for SuperCat support and Kylor. Never shown to a client. "
+             "Beside the client page of the same run.</p>"]
+    for acc in accounts:
+        who = names.get(acc["code"], acc["code"])
+        parts.append(f"<h2>{e(who)} ({acc['code']})</h2>")
+        v = acc.get("verified")
+        parts.append("<p class='sub'>" + (e(f"Verified by {v['by']} on {v['on']} ({v['record']}).") if v else
+                                          "Not yet verified.") + "</p>")
+        lines = _support_file_lines(acc)
+        parts.append(f"<p><b>{e(lines[0][1])}</b></p><ul>" + "".join(f"<li>{e(x)}</li>" for _k, x in lines[1:]) + "</ul>")
+        parts.append(f"<h3>{e(W('support'))}</h3>" + "".join(
+            f"<p class='small'>{e((s['file'] + ': ') if s.get('file') else '')}{e(s['text'])}</p>" for s in acc["support"]))
+        parts.append(f"<h3>{e(W('unchecked'))}</h3>" + "".join(
             f"<p class='small'>{e((s['file'] + ': ') if s.get('file') else '')}{e(s['text'])}</p>" for s in acc["unchecked"]))
+        parts.append("<h3>Each fix step's conditions</h3>")
+        for ln in acc["lines"]:
+            for r in ln["rows"]:
+                if not r.get("conditions"):
+                    continue
+                first = r["text"].split("\n", 1)[0]
+                parts.append(f"<p class='small'><b>{e(ln['file'])}: {e(first)}</b> ({e(r['conds'])})</p><ol class='small'>"
+                             + "".join(f"<li>{e(c['condition'])} ({e(c['where'])}): {e(STATE_WORDS[c['state']])}</li>"
+                                       for c in r["conditions"]) + "</ol>")
+        parts.append("<h3>More on each file</h3>" + "".join(
+            f"<p class='small'>{e(ln['file'])}: {e(s['text'])}</p>" for ln in acc["lines"] for s in ln["details"]))
         if acc["reads_to_ask"]:
             parts.append("<p class='small'><b>Reads that would add to it (none run; each waits on Kylor's yes):</b> "
                          + e("; ".join(r["text"] for r in acc["reads_to_ask"])) + "</p>")
         if acc.get("context_read"):
             parts.append("<p class='small'><b>Context read first:</b> " + e(acc["context_read"]) + "</p>")
-        parts.append("</details>")
         parts.append(f"<p class='small'>{e(acc['footer'])} {e(acc['read_from'])}</p>")
     parts.append("</body></html>")
     return "\n".join(parts)
@@ -2612,12 +2761,12 @@ def main(argv=None) -> int:
             for acc in accounts:
                 acc["context_read"] = read_first.get(acc["code"], "")
         page = page_html(accounts, names, "Import accounts",
-                         f"Private. Built by rules/import_account.py v{VERSION} (LOCKED 52 and 53: each file judged "
-                         "against its own rhythm; the issue first; Kylor's calls of November 18 on all six pages; LOCKED 54: every sentence "
-                         "from one pattern table). Every "
-                         "number, date and code on it is a typed fact, every sentence passed the claim check and the "
-                         "plain-words gate, and every status word cites the fact it rests on.")
+                         f"Private: one page per client, only what the client reads and acts on. Built by "
+                         f"rules/import_account.py v{VERSION}. Everything for support is in import_account_{a.as_of}_support.html "
+                         "beside this page.")
         (out / f"import_account_{a.as_of}.html").write_text(page, encoding="utf-8")
+        (out / f"import_account_{a.as_of}_support.html").write_text(
+            support_html(accounts, names, "Import accounts: for support"), encoding="utf-8")
     return 0
 
 

@@ -822,3 +822,41 @@ in `evals/REGROUND_CHANGES.md`.
 
 Path: step 5b (import account). Moved: the pattern table, Kylor's eleven notes. Not touched: binding to metric and
 period, any verifier pass, Kylor's grades, main, any company repo, any client org.
+
+## The length pass (2026-11-18, night; Kylor: the pages are "still so ungodly long")
+
+Built by one fresh builder on `do/import-account`, on the saved reads (no new read for Part 1). No check and no review
+round on the six (LOCKED 55). Built on saved reads and fixtures; not verified, not graded.
+
+- **The client page carries no support section** (Kylor, 2026-11-18; dated line under LOCKED 49). `page_html()` keeps
+  the headline, the lead rows with their folded order details, the "Everything else" list and the footer's window.
+  "For SuperCat support", "What we couldn't check", the reads to ask, what was read first, the verified mark and the
+  footer's reads line moved to `support_html()`, written beside the page as `import_account_<day>_support.html`, one
+  section per client, which also carries each fix row's full list of conditions with file and line and its state, the
+  line details, and the still-open list (`STILL_OPEN`, `CARRIED`, through the `open.*` patterns). The still-open list
+  is in the support file, not above the rows: the client page is client-facing only.
+- **A fix step prints only the conditions that fail or aren't known for its order.** `COND_STATES` gives each
+  condition of `FIX_CONDITIONS` (still the source) a state: how eCat works, said in the steps, holds (re-derived for
+  these orders by `evals/VERIFY_2026-11-18c.md`), not known (printed through a `cond.*` pattern), or the 90-day hold
+  (holds or fails by the row's order days). The row's "Before this works: ..." line prints the not-known and failing
+  ones; nothing else of a row changed (its lead sentence and steps stay). Resend gained its "when it sends" condition
+  (`app/services/order_exporting.rb:14-21, 110-118`), state holds. Shown now: L1's QuickBooks estimate number; on the
+  lost-order rows (L2, L3, L6) the Order Recovery copy's item and rep, the iPad's own completeness checks, and whatever
+  stopped the first save.
+- **"More on this file"** shows on the client page only lines in `MORE_ON_FILE_ACTS` (none today), at most
+  `MORE_ON_FILE` (3); every line detail is in the support file.
+- **The face budget** (`FACE_WORDS` 250, `face_words()`, `rules/test_face_budget.py`): **fails on all six pages**, by
+  design reporting the pattern lines over it rather than trimming wording. On the real pages, headline plus visible
+  rows, before and after: L1 587 to 606, L2 729 to 775, L3 208 to 254, L4 514 to 514, L5 498 to 498, L6 321 to 367 (the
+  "Before this works" lines add words; the support blocks leave). The whole page went from 10,853 words to 5,146; the
+  support file holds 9,894 (every condition with its file and line).
+- Golden set v0.59 (class 49; `evals/extract/import_account_length_build.py`, history copy
+  `evals/history/golden_set.v0.58.json`): 15 IA answers regenerated, no assertion value changed; the fix pass's
+  unlogged edit of `IA-52-two-fixes-wrong` logged late in `evals/REGROUND_CHANGES.md`.
+
+Rebuild: `python3 -I agents/data_ops/rules/import_account.py --as-of 2026-11-11` writes the client page
+`import_account_2026-11-11.html` and the support file `import_account_2026-11-11_support.html` in
+`~/scratch/dataops/private/runs/import_account_2026-11-11/`.
+
+Path: step 5b (import account). Moved: the client page split from the support file, conditions by state, the face
+budget. Not touched: the six pages' facts, any check round, Kylor's grades, main, any company repo, any client org.

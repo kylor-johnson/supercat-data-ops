@@ -414,6 +414,14 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     because one client card asked for it.
     (f) A fresh verifier re-derives every page before Kylor sees it (item 45(c)); Kylor grades readability and send
     only.
+    *2026-11-18, night (Kylor, through the orchestrator): the client page carries no support section; support file
+    instead.* No "For SuperCat support", no "What we couldn't check", no code conditions with file and line, and no
+    "More on this file" unless a line tells the client something they act on: each client page keeps only the issue,
+    what it means and what to do. Those lines go to a separate private support file per run, one section per client
+    (`import_account_<day>_support.html`, beside the page), so the LOCKED lines that send what wasn't checked to
+    support still hold: support gets them there. The same night: a fix step prints only the conditions that fail or
+    aren't known for its order, and a client's headline plus visible rows hold at most 250 words
+    (`rules/test_face_budget.py`; COMMUNICATION.md, "The client page is short").
 
 50. **Three branch and census calls** (the orchestrator, 2026-11-13, on Kylor's "Decide what happens" and "You make
     the census's two counting calls").
