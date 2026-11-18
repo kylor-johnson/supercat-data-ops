@@ -422,3 +422,12 @@ the sixth pass found wrong now holds. Left: 1 wrong claim (L1), one kind of sent
 
 Each of 1, 3, 4, 7, 9, 10 and 11 becomes a test that refuses the old wording. This is the third round: if the next
 verifier does not mark all six, the orchestrator stops and tells Kylor what keeps failing.
+
+**After the fixes** (`bc965aa79`, re-run by the orchestrator in a throwaway worktree: the same gates pass; golden set
+472/472 twice; import account test 331 sentences, 0 failures; name scan clean). Two wordings differ from the ruling
+and both stand:
+- Ruling 4's reason doesn't say "every product has been" updated since November 11: no saved read shows a products
+  update between November 12 and 17. The page says what holds: the read looks only at products last changed by
+  November 11, a products update re-dates the whole set, and no saved read shows how many products it looked at.
+- "Whether every product has a story" reads "Whether there are products without a story couldn't be checked": the
+  claim check refuses "every" without a count, and the gate wins.
