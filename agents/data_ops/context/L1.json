@@ -454,14 +454,15 @@
    "field": "Customers",
    "value": {
     "file": "Customers",
-    "says": "the nightly QuickBooks jobs stopped on November 2 until the change of November 4 went in (an update earlier that day came before it); this file's nightly run came back on November 6.",
+    "says": "the nightly QuickBooks jobs stopped until the change of November 4 went in (an update earlier that day came before it).",
     "explains": {
      "missed": [
       "2026-11-02",
       "2026-11-03",
       "2026-11-04"
      ]
-    }
+    },
+    "cause": "the nightly QuickBooks jobs stopped until the change of November 4 went in (an update earlier that day came before it)"
    },
    "label": "Verified",
    "source": [
@@ -476,13 +477,14 @@
    "field": "Inventory",
    "value": {
     "file": "Inventory",
-    "says": "the nightly QuickBooks jobs stopped on November 2 until the change of November 4 went in (an update earlier that day came before it); this file's nightly run came back on November 5.",
+    "says": "the nightly QuickBooks jobs stopped until the change of November 4 went in (an update earlier that day came before it).",
     "explains": {
      "missed": [
       "2026-11-03",
       "2026-11-04"
      ]
-    }
+    },
+    "cause": "the nightly QuickBooks jobs stopped until the change of November 4 went in (an update earlier that day came before it)"
    },
    "label": "Verified",
    "source": [
@@ -497,13 +499,14 @@
    "field": "Portal Invoices",
    "value": {
     "file": "Portal Invoices",
-    "says": "the nightly QuickBooks jobs stopped on November 2 until the change of November 4 went in (an update earlier that day came before it); this file's nightly run came back on November 5.",
+    "says": "the nightly QuickBooks jobs stopped until the change of November 4 went in (an update earlier that day came before it).",
     "explains": {
      "missed": [
       "2026-11-03",
       "2026-11-04"
      ]
-    }
+    },
+    "cause": "the nightly QuickBooks jobs stopped until the change of November 4 went in (an update earlier that day came before it)"
    },
    "label": "Verified",
    "source": [
@@ -518,13 +521,14 @@
    "field": "Portal Orders",
    "value": {
     "file": "Portal Orders",
-    "says": "the nightly QuickBooks jobs stopped on November 2 until the change of November 4 went in (an update earlier that day came before it); this file's nightly run came back on November 5.",
+    "says": "the nightly QuickBooks jobs stopped until the change of November 4 went in (an update earlier that day came before it).",
     "explains": {
      "missed": [
       "2026-11-03",
       "2026-11-04"
      ]
-    }
+    },
+    "cause": "the nightly QuickBooks jobs stopped until the change of November 4 went in (an update earlier that day came before it)"
    },
    "label": "Verified",
    "source": [

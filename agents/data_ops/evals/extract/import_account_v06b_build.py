@@ -12,6 +12,9 @@ right answer takes the rule's output; the assertion values that changed are logg
 other assertion must still hold or the build stops; every wrong answer must still trip.
 
     python3 -I agents/data_ops/evals/extract/import_account_v06b_build.py      # from the repo root
+
+History since round 2 (the sixth verifier): it wrote v0.51; import_account_v06c_build.py takes that to v0.52. Run
+against today's rules it stops on the values round 2 changed.
 """
 from __future__ import annotations
 

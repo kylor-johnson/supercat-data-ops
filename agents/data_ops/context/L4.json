@@ -298,12 +298,13 @@
    ],
    "value": {
     "file": "Products",
-    "says": "SuperCat's build notes from July record it as a new item with a Canadian price and no US price yet, and SuperCat's follow-up asked the client for a US price list that includes it; it isn't in the products file SuperCat built on October 28.",
+    "says": "SuperCat's build notes from July record it as a new item with a Canadian price and no US price yet; it isn't in the products file SuperCat built on October 28.",
     "explains": {
      "related_item": {
       "ask": "is {item} sold in the US?",
       "yes": "send its US price; SuperCat builds this file and puts {item} back in it.",
-      "no": "SuperCat takes {item} out of {whose} related items in the products file."
+      "no": "SuperCat takes {item} out of {whose} related items in the products file.",
+      "support": "A follow-up asking the client for a US price list that includes the related item is drafted in SuperCat's build notes (July 27); whether it was sent isn't in what we read."
      }
     }
    }

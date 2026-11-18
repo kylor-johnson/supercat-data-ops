@@ -482,3 +482,47 @@ The private page is rebuilt at its path. Built and checked on saved reads; not r
 
 Path: step 5b (import account). Moved: the four rulings on v0.6, golden set v0.51, the private page rebuilt. Not
 touched: the verifier pass, Kylor's grades, any read, the fleet line, main, any company repo, any client org.
+
+
+## v0.6, round 2: the sixth verifier (2026-11-17; `evals/VERIFY_2026-11-17e.md`, 0 of 6 marked)
+
+8 wrong claims, 1 can't-check and 6 notes, fixed under the orchestrator's rulings. No new read. The verifier's branch is
+merged in. Each wrong claim is now a test (`test_import_account.py`, the `unwant` list) and a golden value the answer
+must not contain.
+
+| # | Page | What it says now | What it rests on |
+|---|---|---|---|
+| 1 | L1, the order with no customer number, the fix | set the customer up in QuickBooks; wait for the next nightly customers update, which brings that customer into eCat with its QuickBooks id (until then Resend fails); then the Bill to code and Resend | `quickbooks/order_exporter.rb:69`; `quickbooks/customer_lookup.rb:13-17, 31-36` (Resend looks the Bill to code up in eCat's customers and needs the QuickBooks id there); `quickbooks/customer_importer/transform.rb:115` (the customers file from QuickBooks carries that id); L1's customers file is nightly |
+| 2 | L1 inventory | "118 to 125 of them": different items, not lines | counted in `collect()` on the real item numbers (`outside_items` on each update), since the scrubbed tokens can collide; L4's 896 to 936 is unchanged by the same count |
+| 3 | L2, the nine older orders, why it matters | eCat sent each one and the order system didn't accept it, so it isn't there unless someone entered it another way | every one of the nine has a failed try and the order system's answer (`a1_waiting`); the sentence is only written when that holds for all |
+| 4 | L2 Warehouse | Admin Console → Orders → Custom Fields → Warehouse | the sidebar component, `sidebar_component.rb:57`. The other paths on the six pages (Orders; Orders → Edit; Orders → Order Recovery) are the ones the verifier checked against the same menu (lines 54 to 56 and the edit screen) |
+| 5 | L3 support | the four unsaved orders "were sent before NetSuite went live on October 30" | their dates (October 14, 15) and the record's go-live; "during the build" is gone |
+| 6 | L5, both rows, why it matters | June: eCat sent it and Business Central answered with that error; part of it may be there. September 18: eCat started creating it in Business Central and the step failed on the blank ship-to code, so part of it may be there, but the order isn't complete | one try each (`a1_waiting`); exporter X5 creates the order (line 49) before the step that failed (58); L5-N5 |
+| 7 | L5, both rows, the fix | check Business Central first; if part of the order is there, remove the partial order there, then Resend; otherwise Business Central answers that the order already exists | the August 27 ticket behind L5-N6 |
+| 8 | L6 sales history | the latest update's own message, dated: on November 11 it said "-32545 more rows ..." | the last update's text in `ledger_text` (each update has its own number) |
+| 9 | L4 related item (can't check) | the clause about the follow-up left the row and its details; the support section says a follow-up asking for a US price list is drafted in the build notes (July 27) and whether it was sent isn't in what we read | the build notes hold it as text to send |
+
+Rulings on the notes:
+- **11, 12.** When the earliest "last changed" among a client's products (the November 11 picture read) is later than
+  a file's last update, every product changed since and the read's id test proves none old, so the row says the plain
+  fact: L4 "7 of the 1,033 products are without a main picture" (names and count both from the November 11 picture
+  read; the November 17 read is not cited there), L4 "156 of the 1,033 products are without a story" (the November 17
+  read's count and its product count), L3 "58 of the 154 products have no stock number". One line under "What we
+  couldn't check" says whether they are new since the last update can't be told. Where the id test can prove products
+  old, "added or changed since" stays (the test's changed-fixture cases). The ruling's words "have no story / main
+  picture" trip the claim check's quantifier rule on "no" (it wants a zero count), so the rows say "are without".
+- **13.** The line under "What we couldn't check" now says the read ran on November 17, so a gap filled between November
+  11 and 17 reads as fine.
+- **14.** A Known line on missed nights is built from that file's own missed nights and the night it came back (the
+  record lines L1-N1 to N4 gained `cause`): customers November 2, 3 and 4, back November 6; inventory and the two Sales
+  Portal files November 3 and 4, back November 5.
+- **10, 15.** No change.
+
+Also fixed: a block of `import_account.py` that had been duplicated by an earlier edit (same text twice; no behaviour
+changed). Golden set v0.52 (class 49; history copy `evals/history/golden_set.v0.51.json`;
+`evals/extract/import_account_v06c_build.py`): 20 IA answers regenerated, 9 cases' assertion values changed, each
+logged; no case added or removed. The private page is rebuilt at its path. Not re-verified, not graded.
+
+Path: step 5b (import account). Moved: round 2 on v0.6 (the sixth verifier's 8 wrong claims and 1 can't-check fixed, 5
+rulings on its notes applied), golden set v0.52, the private page rebuilt. Not touched: the next verifier pass, Kylor's
+grades, any read, the fleet line, main, any company repo, any client org.
