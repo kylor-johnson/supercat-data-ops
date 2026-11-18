@@ -543,7 +543,7 @@
    "field": "orders",
    "value": {
     "file": "orders",
-    "says": "nothing retries a failed order on its own today; a change to retry short-lived QuickBooks failures is still open.",
+    "says": "as of November 10, the day these notes were read, nothing retried a failed order on its own, and a change to retry short-lived QuickBooks failures was still open.",
     "explains": {
      "note": true
     }

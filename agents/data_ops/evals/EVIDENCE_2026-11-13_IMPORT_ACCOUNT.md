@@ -526,3 +526,61 @@ logged; no case added or removed. The private page is rebuilt at its path. Not r
 Path: step 5b (import account). Moved: round 2 on v0.6 (the sixth verifier's 8 wrong claims and 1 can't-check fixed, 5
 rulings on its notes applied), golden set v0.52, the private page rebuilt. Not touched: the next verifier pass, Kylor's
 grades, any read, the fleet line, main, any company repo, any client org.
+
+
+## v0.6, round 3 (the last): the seventh verifier (2026-11-18; `evals/VERIFY_2026-11-17f.md`, 3 of 6 marked)
+
+L2, L3 and L4 were marked; 1 wrong claim (L1), one kind of sentence it couldn't check on four lines, 7 notes. Built to
+the orchestrator's twelve rulings (`plan/tasks/IMPORT_ACCOUNT.md`, its last section). **No live read:** saved reads and
+`git show` of server code only.
+
+| Ruling | Page | What it says now | What it rests on |
+|---|---|---|---|
+| 1 | L1, the stuck order's fix | check two things on the customer in QuickBooks, its Customer # field and a default sales tax code, before waiting for the nightly customers update; then that Customer # goes in Bill to code | `quickbooks/customer_importer/transform.rb:54-59` (a customer with no Customer # is skipped) and `:115`; `quickbooks/estimate_tax.rb:19-25`; `customer_lookup.rb:13-17, 31-36` |
+| 2, 3 | L1 Pictures, L5 Pictures | Needs attention, a row with the plain count: 4 of the 5,778 and 17 of the 2,145 products are without a main picture | the November 11 picture read (names and count); `_follow()` tests "every product changed since" before the zero |
+| 2, 4 | L1 and L6 Product stories | the line keeps the file's rhythm and last update; one line under "What we couldn't check" says whether products are without a story couldn't be checked, and why | no second saved read counts stories |
+| 5 | L6 and L3 Pictures | unchanged ("No product added since then lacks a main picture"), now cited to the November 11 picture read alone | 996 of 996 and 154 of 154 show one |
+| 2 | L2 Pictures and Price list | unchanged | the November 17 read returned rows for L2, so it looked at L2's products |
+| 6 | L1 Inventory | still Up to date; a support note says the November 11 nightly run didn't come at its hour and 2 updates came later that morning | `ledger_counts` |
+| 7 | L1 | "This can happen when a rep adds a new customer on the iPad." | not shown for this order, so not stated of it |
+| 8 | L3, L4 | the last "What we couldn't check" line names only the files it is true of: L3 a stock number; L4 a story or a main picture | which lines carry a plain count |
+| 9 | L4 headline | "whether a related item that isn't in eCat is sold in the US" | the row's own question (the record line's `short`) |
+| 10 | L2 | "8 orders and 1 quote written June 3 to August 7"; the quote's line in the details says quote | the saved read's order type |
+| 11 | L5 | the Ship to code is filled in "with a code Business Central has for that customer" | three other orders answered that a ship-to code couldn't be found (`a1_failed`) |
+| 12 | L1 | the retry line in the support section says "as of November 10, the day these notes were read"; the private page's context footer dates its PR states the same way | the context record's date |
+
+The rule for the zero sentence, applied to every line on all six pages that used it: it stays where every product
+shows a main picture in the November 11 picture read (L3, L6 Pictures), or where the November 17 read returned rows for
+that client and the client's products are not all re-dated after the file's last update (L2 Pictures, L2 Price list).
+Everywhere else it is gone (L1 Pictures and stories, L5 Pictures, L6 stories). The line about that read's limits
+("eCat keeps the day a product last changed ...") is now only on the pages that rest something on it (L2, L3, L4).
+
+Two wordings differ from the ruling's own words, and why:
+- Ruling 4's reason was "the check looks only at products not updated since November 11, and every product has been".
+  No saved read shows a products update between November 12 and 17 (the verifier's own point), so the page says what
+  holds: the read looks only at products last changed by November 11, a products update re-dates the whole set, and no
+  saved read shows how many products that read looked at.
+- "Whether every product has a story": the claim check's quantifier rule refuses "every" without a count, so the line
+  reads "Whether there are products without a story couldn't be checked."
+
+L2, L3 and L4 differ from the build the seventh pass marked only in what rulings 8, 9 and 10 name (diffed line by
+line against that build's text): L2 the count and the quote's line; L3 and L4 the last couldn't-check line; L4 the
+headline. A rebuild resets every `verified` mark to `null`, as it always does.
+
+Each of rulings 1, 3, 4, 7, 9, 10 and 11 is a test (`test_import_account.py`, the `unwant` list) and a golden value the
+answer must not contain. Golden set v0.53 (class 49; history copy `evals/history/golden_set.v0.52.json`;
+`evals/extract/import_account_v06d_build.py`): 20 IA answers regenerated, 5 cases' assertion values changed, each
+logged; no case added or removed.
+
+Rebuild (from the repo root, on the machine that holds the private folder; no database connection):
+
+```
+python3 -I agents/data_ops/rules/import_account.py --as-of 2026-11-11
+```
+
+It writes `~/scratch/dataops/private/runs/import_account_2026-11-11/` (`L1.json` to `L6.json`, each with its
+`verified` field, and `import_account_2026-11-11.html`). Not re-verified, not graded.
+
+Path: step 5b (import account). Moved: round 3 on v0.6 (the twelve rulings on the seventh verifier pass), golden set
+v0.53, the private page rebuilt. Not touched: the next verifier pass, Kylor's grades, any read, the fleet line, main,
+any company repo, any client org.

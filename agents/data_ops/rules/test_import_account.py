@@ -224,15 +224,29 @@ def main() -> int:
         ("L1", "support: Customers: Not in our notes: since October 20 it also came in 10 times outside the nightly run"),
         # L1 per Kylor: the stuck order leads, in the client's words; the rest is the summary or for support
         ("L1", "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."),
-        ("L1", "didn't reach QuickBooks: the order has no customer number. That is how an order looks when a rep adds a new customer on the iPad."),
-        ("L1", "wait for the next nightly customers update, which brings that customer into eCat with its QuickBooks id (until eCat has it, Resend fails); then put the customer's number in the order's Bill to code (Admin Console → Orders → Edit) and click Resend."),
+        ("L1", "didn't reach QuickBooks: the order has no customer number. This can happen when a rep adds a new customer on the iPad."),
+        # round 3 (the seventh verifier), 1: the two QuickBooks fields the steps depend on, before the wait
+        ("L1", "How to fix it: set the customer up in QuickBooks (or find it there) and check two things on it in QuickBooks: its Customer # field is filled in, and it has a default sales tax code (GST/HST). Then wait for the next nightly customers update: it brings a customer into eCat, with its QuickBooks id, when the Customer # is filled in, and until eCat has the customer Resend fails. Then put that Customer # in the order's Bill to code (Admin Console → Orders → Edit) and click Resend."),
+        # round 3, 3 and 4: a plain count where a second read gives one; only what is seen where none does
+        ("L1", "Coming in: Pictures [Needs attention]: Follows products; last update November 11.\n  attention: What's wrong: 4 of the 5,778 products are without a main picture: "),
+        ("L5", "Coming in: Pictures [Needs attention]: Follows products; last update October 15.\n  attention: What's wrong: 17 of the 2,145 products are without a main picture: "),
+        ("L1", "Coming in: Product stories [Up to date]: Follows products; last update July 9.\n"),
+        ("L6", "Coming in: Product stories [Up to date]: Follows products; last update November 2.\n"),
+        ("L1", "not checked: Whether there are products without a story couldn't be checked. The one read that counts them (run November 17) looks only at products last changed by November 11"),
+        ("L6", "not checked: Whether there are products without a story couldn't be checked."),
+        ("L6", "Coming in: Pictures [Up to date]: Follows products; last update November 4. No product added since then lacks a main picture."),
+        ("L3", "Coming in: Pictures [Up to date]: Follows products; last update October 12. No product added since then lacks a main picture."),
+        ("L2", "Coming in: Pictures [Up to date]: Follows products; last update November 11. No product added since then lacks a main picture."),
+        ("L1", "support: Inventory: The nightly run of November 11 didn't come at its hour; 2 updates came later that morning, so the day counts as in."),
+        ("L3", "after that file's last update, so whether the products without a stock number are new since then can't be told."),
+        ("L4", "after those files' last updates, so whether the products without a story or a main picture are new since then can't be told."),
+        ("L4", "To confirm: whether a related item that isn't in eCat is sold in the US and"),
         ("L1", "To stop it happening again: there is no setting for this today."),
         ("L1", "row details: Order NAME-"),
         ("L1", "eCat didn't send it: its own rule stopped it with \"Customer number is required\""),
-        ("L1", "support: Orders to QuickBooks: Known: nothing retries a failed order on its own today"),
+        ("L1", "support: Orders to QuickBooks: Known: as of November 10, the day these notes were read, nothing retried a failed order on its own"),
         ("L1", "before QuickBooks went live, have not been sent to QuickBooks"),
         ("L1", "support: Reports folder:"),
-        ("L1", "Coming in: Product stories [Up to date]: Follows products; last update July 9. No product added since then lacks a story."),
         ("L1", "Coming in: Products [Confirm]: Sent by hand; last update November 11."),
         ("L1", "\nConfirm: Is ITEM-"),
         # L2 per Kylor: files that came in are up to date; the unread messages are what we couldn't check; two fixes
@@ -251,7 +265,7 @@ def main() -> int:
         ("L2", "its own rule stopped it with \"Warehouse custom field is required\""),
         ("L2", "it also came in 18 times outside the nightly run, on October 13, 15, 16, 17, 18, 19, 21, 22, 23, November 2 and 9"),
         # the orchestrator's ruling on v0.6 (1): one plain sentence; each order's own answer and fix in the details
-        ("L2", "What's wrong: 9 orders written June 3 to August 7, $112,710.23 together, haven't got into the client's order system.\n"),
+        ("L2", "What's wrong: 8 orders and 1 quote written June 3 to August 7, $112,710.23 together, haven't got into the client's order system.\n"),
         ("L2", "How to fix it: decide which are still wanted; why each order didn't go and what to do for it is in the details."),
         ("L2", ". The client's order system answered \"The system couldn't capture the order. ... Customer "),
         ("L2", "Invalid Promo Code\". To fix it: ask SuperCat support to correct the code"),
@@ -281,11 +295,10 @@ def main() -> int:
         ("L4", "Coming in: Product stories [Confirm]: Follows products; last update September 24."),
         ("L4", "What we see: 156 of the 1,033 products are without a story on the iPad: "),
         ("L4", "support: Products: A follow-up asking the client for a US price list that includes the related item is drafted in SuperCat's build notes (July 27); whether it was sent isn't in what we read."),
-        ("L4", "so whether the products without a story, a main picture or a stock number are new since then can't be told."),
         ("L3", "details: 58 of the 154 products have no stock number."),
         ("L3", "were sent before NetSuite went live on October 30 and aren't saved."),
         ("L6", 'the latest, on November 11, said "-32545 more rows with invalid products"'),
-        ("L6", "It ran on November 17, so a product that lacked something on November 11 and got it by then reads as fine."),
+        ("L2", "It ran on November 17, so a product that lacked something on November 11 and got it by then reads as fine."),
         ("L4", "Going out: Error emails [Not set up]: They go to no one, so no one is told if a nightly file fails."),
         ("L4", "support: Error emails: If a nightly file fails, the inventory on the iPads would stop updating, and nobody would know. Support adds a recipient the client names."),
         ("L4", "so the iPad doesn't show the link.\nConfirm: Is ITEM-"),
@@ -309,7 +322,8 @@ def main() -> int:
         ("L5", "Why it matters: eCat started creating it in Business Central and the step failed on the blank ship-to code, so part of it may be there, but the order isn't complete."),
         ("L5", "from September 18 hasn't got into Business Central: the order has no ship-to code."),
         ("L5", "row details: It reached eCat on October 6."),
-        ("L5", "fill in the order's Ship to code (Admin Console → Orders → Edit), then check Business Central first (eCat creates the order there before the step that failed): if part of the order is there, remove the partial order in Business Central; then click Resend."),
+        ("L5", "fill in the order's Ship to code (Admin Console → Orders → Edit) with a code Business Central has for that customer (Business Central answers that it can't find a code it doesn't have), then check Business Central first"),
+        ("L5", "if part of the order is there, remove the partial order in Business Central; then click Resend."),
         ("L5", "support: Orders to Business Central: 2 orders, written May 20 to June 25, are resubmissions (a copy of an earlier order)."),
         ("L5", "Resend can't clear them"),
         ("L5", "5 resubmitted orders, written August 4 to August 7, fall in that time"),
@@ -352,7 +366,15 @@ def main() -> int:
               ("L3", "during the NetSuite build"), ("L5", "eCat hasn't sent it"),
               ("L5", "click Resend only if it isn't there"), ("L6", "-31747"),
               ("L4", "follow-up asked the client"), ("L1", "jobs stopped on November 2"),
-              ("L4", "added or changed since the last"), ("L3", "added or changed since the setup file")]
+              ("L4", "added or changed since the last"), ("L3", "added or changed since the setup file"),
+              # the seventh verifier (round 3): rulings 1, 3, 4, 7, 9, 10 and 11, each as it read before
+              ("L1", "(or find it there); wait for the next nightly customers update"),
+              ("L1", "Pictures [Up to date]"), ("L5", "Pictures [Up to date]"),
+              ("L1", "lacks a main picture"), ("L5", "lacks a main picture"),
+              ("L1", "lacks a story"), ("L6", "lacks a story"),
+              ("L1", "That is how an order looks"), ("L4", "is still sold"), ("L2", "9 orders written"),
+              ("L5", "(Admin Console → Orders → Edit), then check Business Central first"),
+              ("L3", "a story, a main picture or a stock number"), ("L4", "a story, a main picture or a stock number")]
     for code in ia.ORGS:  # C: what support thought is never written as found
         for k in ia._known(ia.load_record(code)):
             if re.search(r"\bsupport found\b", k["says"]):

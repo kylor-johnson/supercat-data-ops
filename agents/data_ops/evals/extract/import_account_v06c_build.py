@@ -9,6 +9,9 @@ rule's output; every changed assertion value is logged before and after, in full
 hold or the build stops; every wrong answer must still trip.
 
     python3 -I agents/data_ops/evals/extract/import_account_v06c_build.py      # from the repo root
+
+History since round 3 (the seventh verifier): it wrote v0.52; import_account_v06d_build.py takes that to v0.53. Run
+against today's rules it stops on the values round 3 changed.
 """
 from __future__ import annotations
 

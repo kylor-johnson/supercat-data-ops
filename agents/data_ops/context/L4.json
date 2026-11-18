@@ -304,7 +304,8 @@
       "ask": "is {item} sold in the US?",
       "yes": "send its US price; SuperCat builds this file and puts {item} back in it.",
       "no": "SuperCat takes {item} out of {whose} related items in the products file.",
-      "support": "A follow-up asking the client for a US price list that includes the related item is drafted in SuperCat's build notes (July 27); whether it was sent isn't in what we read."
+      "support": "A follow-up asking the client for a US price list that includes the related item is drafted in SuperCat's build notes (July 27); whether it was sent isn't in what we read.",
+      "short": "whether a related item that isn't in eCat is sold in the US"
      }
     }
    }

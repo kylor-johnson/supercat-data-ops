@@ -569,18 +569,29 @@ def build(inputs: dict, rec: dict) -> dict:
                             "customers and products, not file size."))
     fr = inputs.get("follows")
     if fr:
-        f_to = pg.day(str(_d(fr["to"]) - timedelta(days=1)))
-        unchecked.append(pg.say(
-            "eCat keeps the day a product last changed, not the day it was added, so \"added or changed\" is the closest "
-            "this page can say; a product taken out and brought back counts as an old one. Products changed after "
-            f"{day_words(str(_d(fr['to']) - timedelta(days=1)))} weren't part of that read. It ran on "
-            f"{day_words(fr['read_on'])}, so a product that lacked something on {day_words(inputs['as_of'])} and got it by "
-            "then reads as fine.", [f_to, pg.day(fr["read_on"]), pg.day(inputs["as_of"])]))
-        if any(ln.get("whole") for ln in lines):
+        last_day = str(_d(fr["to"]) - timedelta(days=1))
+        if any(ln.get("used_follow") for ln in lines):  # only where the page rests something on that read
+            unchecked.append(pg.say(
+                "eCat keeps the day a product last changed, not the day it was added, so \"added or changed\" is the "
+                "closest this page can say; a product taken out and brought back counts as an old one. Products changed "
+                f"after {day_words(last_day)} weren't part of that read. It ran on {day_words(fr['read_on'])}, so a "
+                f"product that lacked something on {day_words(inputs['as_of'])} and got it by then reads as fine.",
+                [pg.day(last_day), pg.day(fr["read_on"]), pg.day(inputs["as_of"])]))
+        unseen = [LACKS[ln["unseen"]] for ln in lines if ln.get("unseen")]
+        if unseen:  # round 3, 4: no second saved read counts these, and the one read's window may hold no product
+            unchecked.append(pg.say(
+                f"Whether there are products without {_join(unseen)} couldn't be checked. The one read that counts them "
+                f"(run {day_words(fr['read_on'])}) looks only at products last changed by {day_words(last_day)}, a "
+                "products update here re-dates the whole set of products, and no saved read shows how many products that "
+                "read looked at.", [pg.day(fr["read_on"]), pg.day(last_day)]))
+        whole = [LACKS[ln["whole"]] for ln in lines if ln.get("whole")]
+        if whole:  # round 3, 8: only the files it is true of
             oldest = inputs["products_changed_from"]
-            unchecked.append(pg.say(f"The earliest last change among the products is {day_words(oldest)}, after these "
-                                    "files' last updates, so whether the products without a story, a main picture or a "
-                                    "stock number are new since then can't be told.", [pg.day(oldest)]))
+            unchecked.append(pg.say(f"The earliest last change among the products is {day_words(oldest)}, after "
+                                    f"{'that file' if len(whole) == 1 else 'those files'}'s last "
+                                    f"update{'' if len(whole) == 1 else 's'}, so whether the products without "
+                                    f"{' or '.join(whole)} are new since then can't be told.".replace("files's", "files'"),
+                                    [pg.day(oldest)]))
     headline = _headline(pg, lines)
     names = sorted({it for line in lines for it in line.get("items_named", [])})
     reads = [{"read": "product names", "what": "products: item number, name and short description for the items "
@@ -900,6 +911,12 @@ def _automated(pg, inputs, rec, ln, mine, line, r, start, end, known, used) -> N
     if unexplained:
         line["unchecked"].append(pg.say(f"Why the nightly run of {dates_words(unexplained)} was missed isn't shown by "
                                         "what we read.", pg.days_fact(unexplained)))
+    if end in missed and end in off:  # the day counts as in (stock was updated); how it came in is for support
+        hours = [_local(ld["at"]).hour for ld in off[end]]
+        part = "morning" if max(hours) < 12 else "afternoon" if max(hours) < 18 else "day"
+        line["support"].append(pg.say(
+            f"The nightly run of {day_words(end)} didn't come at its hour; {_n(len(off[end]), 'update')} came later that "
+            f"{part}, so the day counts as in.", [pg.day(end), pg.num(len(off[end]), "load", scope="latest_off")]))
     if usual:
         extra = [ld for ld in mine if _d(ld["at"]) >= watch and _off_schedule(ld["at"], usual) and _d(ld["at"]) not in later]
         if extra:
@@ -921,13 +938,25 @@ def _follow(pg, inputs, field, line, last) -> None:
         line["unchecked"].append(pg.say(f"Whether products added since its last update lack {LACKS[what]} wasn't read."))
         return
     n, day = fr["gaps"][what], fr["days"][what]
-    if n == 0:
-        line["said"].append(pg.say(f"No product added since then lacks {LACKS[what]}.",
-                                   [pg.num(0, "item", source="live_table", scope=f"gap_{what}")]))
-        return
-    rows = [r for r in fr["rows"] if what in r["lacks"]]
     oldest = inputs.get("products_changed_from")
     whole = bool(oldest and last and oldest > last[:19])  # every product changed since: the id test proves none old
+    if whole and what == "picture" and not (inputs.get("no_main_picture") or []) and inputs.get("products"):
+        # the picture read of the as-of day alone: every product shows a main picture (round 3, 5)
+        line["said"].append(pg.say(f"No product added since then lacks {LACKS[what]}.",
+                                   [pg.num(0, "item", source="live_table", scope="no_picture")]))
+        return
+    if n == 0 and not (whole and what == "picture"):
+        # The November 17 read looks only at products last changed by the saved reads' last day. Where every products
+        # update re-dates every product, its zero is forced by that window and says nothing (round 3, 2 to 4): the
+        # sentence stays only where the read returned something for this client, so it did look at its products.
+        if not whole and sum(fr["gaps"].values()) > 0:
+            line["said"].append(pg.say(f"No product added since then lacks {LACKS[what]}.",
+                                       [pg.num(0, "item", source="live_table", scope=f"gap_{what}")]))
+            line["used_follow"] = True
+        else:
+            line["unseen"] = what  # said once per page under What we couldn't check; never a status of its own
+        return
+    rows = [r for r in fr["rows"] if what in r["lacks"]]
     ours = line.get("ours")
     since = f"since the last {line['file'].lower()} update ({day_words(day)})"
     if whole and what == "picture":  # the names and the count from one read: the picture read of the as-of day
@@ -953,7 +982,9 @@ def _follow(pg, inputs, field, line, last) -> None:
                 line["unchecked"].append(pg.say(f"The products update earlier on {day_words(day)}, before this file's "
                                                 "last update, is counted in that number too.", [pg.day(day)]))
     if whole:
-        line["whole"] = True  # said once per page, under What we couldn't check (build())
+        line["whole"] = what  # said once per page, under What we couldn't check (build())
+    if not (whole and what == "picture"):
+        line["used_follow"] = True  # the count is the November 17 read's
     names = (": " + ", ".join(shown) + (f" and {n - len(shown):,} more" if n > len(shown) else "")) if shown else ""
     cites += [pg.code_(c) for c in codes + shown] + (
         [pg.num(n - len(shown), "item", source="live_table", scope=f"gap_more_{what}")] if shown and n > len(shown) else [])
@@ -1372,7 +1403,8 @@ def _related(pg, inputs, g, line, latest, known=(), used=None) -> list[dict]:
                 no = f"SuperCat builds this file and takes {target} out of {whose} related items."
         see = pg.say(text, cites, part="row")
         rows.append(confirm(pg, see, ask, yes, no, code, details=details,
-                            short="whether a related item that isn't in eCat is still sold"))
+                            short=(k["explains"]["related_item"].get("short") if k else None)
+                            or "whether a related item that isn't in eCat is still sold"))
         line["items_named"] += owners[:3] + [target]
     return rows
 
@@ -1575,7 +1607,12 @@ def _order_head(pg, w, key=("total", "created_at", "bill_to_company_name"), writ
     cites = [pg.fact(total, kind="order", metric="amount", source="live_table"),
              pg.fact(str(_d(when)), kind="load", metric="date", source="context_record") if written else pg.day(when)] + \
             ([pg.code_(cust)] if cust else [])
-    return f"The {total} order{' for ' + cust if cust else ''} from {day_words(when)}", cites
+    return f"The {total} {_noun(w)}{' for ' + cust if cust else ''} from {day_words(when)}", cites
+
+
+def _noun(w: dict) -> str:
+    """An order by its own type's word: a Quote is a quote (round 3, 10)."""
+    return "quote" if str(w.get("order_type") or w.get("type") or "").lower() == "quote" else "order"
 
 
 def _written(known, w, used=None) -> str | None:
@@ -1612,14 +1649,20 @@ def _older_rows(pg, older, erp, known=(), used=None) -> list[dict]:
     fo = pg.num(len(older), "order", source="live_table", scope="stuck_older")
     first, last = min(w["created_at"] for w in older), max(w["created_at"] for w in older)
     total = f"${sum(float(w['total'] or 0) for w in older):,.2f}"
-    wrong = pg.say(f"{len(older)} orders written {day_words(first)} to {day_words(last)}, {total} together, haven't got "
+    quotes = sum(1 for w in older if _noun(w) == "quote")
+    count = (f"{len(older)} orders" if not quotes else
+             f"{_n(len(older) - quotes, 'order')} and {_n(quotes, 'quote')}")
+    wrong = pg.say(f"{count} written {day_words(first)} to {day_words(last)}, {total} together, haven't got "
                    f"into {erp}.", [fo, pg.day(first), pg.day(last),
-                                    pg.fact(total, kind="order", metric="amount", source="live_table")], part="row")
+                                    pg.fact(total, kind="order", metric="amount", source="live_table")] +
+                   ([pg.num(len(older) - quotes, "order", source="live_table", scope="older_orders"),
+                     pg.num(quotes, "order", source="live_table", scope="older_quotes")] if quotes else []), part="row")
     details = []
     for w in sorted(older, key=lambda w: w["created_at"]):
         head, hc = _order_head(pg, w, written=_written(known, w, used))
         why, _said, fix, fm, _left = _order_reason(pg, w, erp)
-        details.append(pg.say(f"Order {w['order_number']}: {head[0].lower() + head[1:]}. {_cap(why)}. To fix it: {fix}",
+        details.append(pg.say(f"{_noun(w).capitalize()} {w['order_number']}: {head[0].lower() + head[1:]}. {_cap(why)}. "
+                              f"To fix it: {fix}",
                               [pg.code_(w["order_number"])] + hc + fm))
     tried = [bool(w.get("num_failures")) and refusal(_erp_message(w))[0] == "erp" for w in older]
     matters = (f"eCat sent each one and {erp} didn't accept it, so it isn't there unless someone entered it another way, "
@@ -1642,7 +1685,8 @@ def _order_reason(pg, w, erp) -> tuple[str, str, str, list, str]:
         why, said = "the order has no ship-to code", "eCat's own step that sends the order failed on the blank ship-to code."
         left = (f"eCat started creating it in {erp} and the step failed on the blank ship-to code, so part of it may be "
                 "there, but the order isn't complete.")
-        fix = (f"fill in the order's Ship to code (Admin Console → Orders → Edit), then check {erp} first (eCat creates "
+        fix = (f"fill in the order's Ship to code (Admin Console → Orders → Edit) with a code {erp} has for that "
+               f"customer ({erp} answers that it can't find a code it doesn't have), then check {erp} first (eCat creates "
                f"the order there before the step that failed): if part of the order is there, remove the partial order in "
                f"{erp}; then click Resend. With a partial order left there, {erp} answers that the order already exists.")
     elif who == "never":
@@ -2034,19 +2078,25 @@ def _stuck_row(pg, w, erp, inputs=None, line=None) -> dict:
         said = f'eCat didn\'t send it: its own rule stopped it with "{msg}".'
     why = f"{_cap(erp)} doesn't have it, so it won't ship or be invoiced from there until it's sent again."
     if "Customer number is required" in raw:
-        wrong = (f"{head} didn't reach {erp}: the order has no customer number. That is how an order looks when a rep "
-                 "adds a new customer on the iPad.")
+        wrong = (f"{head} didn't reach {erp}: the order has no customer number. This can happen when a rep adds a new "
+                 "customer on the iPad.")
         fix = (f"set the customer up in {erp} (or find it there), put its {erp} customer number in the order's Bill to "
                "code (Admin Console → Orders → Edit), then click Resend.")
         if erp == "QuickBooks":  # Resend looks the Bill to code up in eCat's own customers and needs that customer's
             # QuickBooks id there (quickbooks/order_exporter.rb:69; customer_lookup.rb:13-17, 31-36), which only the
             # customers update from QuickBooks writes (quickbooks/customer_importer/transform.rb:115)
-            fix = ("set the customer up in QuickBooks (or find it there); wait for the next nightly customers update, "
-                   "which brings that customer into eCat with its QuickBooks id (until eCat has it, Resend fails); then "
-                   "put the customer's number in the order's Bill to code (Admin Console → Orders → Edit) and click "
-                   "Resend.")
+            # The nightly file brings a QuickBooks customer only when its "Customer #" field is filled in there
+            # (customer_importer/transform.rb:54-59), and Resend also stops when the customer is without a default
+            # sales tax code there (quickbooks/estimate_tax.rb:19-25): the step says both before the wait (round 3, 1)
+            fix = ("set the customer up in QuickBooks (or find it there) and check two things on it in QuickBooks: its "
+                   "Customer # field is filled in, and it has a default sales tax code (GST/HST). Then wait for the "
+                   "next nightly customers update: it brings a customer into eCat, with its QuickBooks id, when the "
+                   "Customer # is filled in, and until eCat has the customer Resend fails. Then put that Customer # in "
+                   "the order's Bill to code (Admin Console → Orders → Edit) and click Resend.")
             cites.append(pg.fact("Resend needs an eCat customer with that number carrying its QuickBooks id "
-                                 "(quickbooks/customer_lookup.rb:13-17, 31-36; customer_importer/transform.rb:115)",
+                                 "(quickbooks/customer_lookup.rb:13-17, 31-36); the customers file from QuickBooks carries "
+                                 "the id and skips a customer with no Customer # (customer_importer/transform.rb:54-59, "
+                                 "115); Resend stops on a customer with no default tax code (estimate_tax.rb:19-25)",
                                  kind="order", metric="code_behavior", source="server_code"))
         again = (f"there is no setting for this today. A new customer a rep adds on an iPad always needs this step "
                  f"before the order can go to {erp}.")

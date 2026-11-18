@@ -5875,8 +5875,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 60,
-  "kept": 60,
+  "parts": 65,
+  "kept": 65,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5889,9 +5889,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
-   "Coming in: Product stories [Up to date]: Follows products; last update July 9. No product added since then lacks a story.",
-   "Coming in: Pictures [Up to date]: Follows products; last update November 11. No product added since then lacks a main picture."
+   "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  },
  {
@@ -5899,8 +5897,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 60,
-  "kept": 60,
+  "parts": 65,
+  "kept": 65,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5913,9 +5911,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
-   "Coming in: Product stories [Up to date]: Follows products; last update July 9. No product added since then lacks a story.",
-   "Coming in: Pictures [Up to date]: Follows products; last update November 11. No product added since then lacks a main picture."
+   "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  },
  {
@@ -6070,7 +6066,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Product stories [Up to date]: Follows products; last update November 2. No product added since then lacks a story.",
    "Coming in: Pictures [Up to date]: Follows products; last update November 4. No product added since then lacks a main picture."
   ]
  },
@@ -6079,8 +6074,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 52,
-  "kept": 52,
+  "parts": 55,
+  "kept": 55,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6091,9 +6086,6 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update October 15. No product added since then lacks a main picture."
   ]
  },
  {
@@ -6101,8 +6093,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 60,
-  "kept": 60,
+  "parts": 65,
+  "kept": 65,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6115,9 +6107,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
-   "Coming in: Product stories [Up to date]: Follows products; last update July 9. No product added since then lacks a story.",
-   "Coming in: Pictures [Up to date]: Follows products; last update November 11. No product added since then lacks a main picture."
+   "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  },
  {
@@ -6139,7 +6129,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Product stories [Up to date]: Follows products; last update November 2. No product added since then lacks a story.",
    "Coming in: Pictures [Up to date]: Follows products; last update November 4. No product added since then lacks a main picture."
   ]
  },
@@ -6185,7 +6174,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Product stories [Up to date]: Follows products; last update November 2. No product added since then lacks a story.",
    "Coming in: Pictures [Up to date]: Follows products; last update November 4. No product added since then lacks a main picture."
   ]
  },
@@ -6217,8 +6205,8 @@
   "check": "IA-52-set-at-setup",
   "output": "card",
   "typed": false,
-  "parts": 52,
-  "kept": 52,
+  "parts": 55,
+  "kept": 55,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6229,9 +6217,6 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update October 15. No product added since then lacks a main picture."
   ]
  },
  {
@@ -6284,8 +6269,8 @@
   "check": "IA-52-attention-first",
   "output": "card",
   "typed": false,
-  "parts": 60,
-  "kept": 60,
+  "parts": 65,
+  "kept": 65,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6298,9 +6283,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
-   "Coming in: Product stories [Up to date]: Follows products; last update July 9. No product added since then lacks a story.",
-   "Coming in: Pictures [Up to date]: Follows products; last update November 11. No product added since then lacks a main picture."
+   "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  },
  {
