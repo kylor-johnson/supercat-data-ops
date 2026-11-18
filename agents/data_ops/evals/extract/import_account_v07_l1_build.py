@@ -10,6 +10,8 @@ BASE. Every IA right answer takes the rule's output; every changed assertion val
 full; every other assertion must still hold or the build stops; every wrong answer must still trip.
 
     python3 -I agents/data_ops/evals/extract/import_account_v07_l1_build.py      # from the repo root
+
+History since the six fixes to the sample: it wrote v0.54; import_account_v07_l1b_build.py takes that to v0.55.
 """
 from __future__ import annotations
 

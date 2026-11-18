@@ -224,6 +224,17 @@ def main() -> int:
                 f"[{w}]" for w in ia.OLD_STATUS):
             if gone in t:
                 fails.append(f"{code}: {gone!r} is still on the page")
+        if code in ia.V07_PAGES:  # v0.7: these words mean nothing to a client, anywhere on the page or under a file name
+            seen = (t + "\n" + "\n".join(ln["sender"] for ln in accs[code]["lines"])).lower()
+            for gone in ("by hand", "set at setup", "sent by hand", "follows products"):
+                if gone in seen:
+                    fails.append(f"{code}: {gone!r} is on a v0.7 page")
+            lead_ = [ln for ln in t.split("EVERYTHING ELSE")[0].split("\n") if ln.startswith(("Coming in: ", "Going out: "))]
+            kinds = ["[Needs attention]" in ln for ln in lead_]
+            if kinds != sorted(kinds, reverse=True):
+                fails.append(f"{code}: a Confirm line sits above a Needs attention line")
+            if not re.search(r"Up to date: \d+ of the \d+ files\.\n", t):
+                fails.append(f"{code}: the headline doesn't end with the plain count of files up to date")
         if t.count("This page covers") != 1:
             fails.append(f"{code}: the window is said once, in the footer")
     want = [  # (client, must appear)
@@ -241,7 +252,9 @@ def main() -> int:
         # round 3 (the seventh verifier), 1: the two QuickBooks fields the steps depend on, before the wait
         # v0.7 sample (L1; Kylor's read of 2026-11-18): the issue first, numbered steps, Confirm with drawn choices
         ("L1", "Going out: Orders to QuickBooks [Needs attention]\n  attention: The $8,800.00 order for NAME-"),
-        ("L1", "is not in QuickBooks: eCat didn't send it, since the order itself has no customer number on it.\nSo the gap is on the order, not in the customers file."),
+        ("L1", "from October 27 is not in QuickBooks.\nThe order has no customer number, so eCat couldn't send it.\nThis can happen when a rep adds a new customer on the iPad.\nWhether the customer is in QuickBooks yet isn't something we can see.\nWhy it matters: "),
+        ("L1", "To confirm: whether a retired related item should come back and whether the products without a main picture are right as they are. Up to date: 6 of the 9 files.\nNEEDS ATTENTION OR A YES OR NO\nGoing out: Orders to QuickBooks [Needs attention]\n"),
+        ("L1", "support: The plans are named by tier, not by product"),
         ("L1", "\nWhat to do:\n1. In QuickBooks, find the customer, or create it. It has to be an active customer and not a sub-customer.\n2. On that customer in QuickBooks, check that these are filled in: the Customer # field (20 characters or fewer, and not a number another customer has); the name; the billing street, city, province or state and postal code; a default sales tax code (GST/HST); and, if it has an email, that the email is a valid address.\n3. Wait for the next nightly customers update, then look for the customer in Admin Console → Customers → Customers."),
         ("L1", "4. Open the order: Admin Console → Orders → Orders, search for the order number, open it, and click Edit beside Bill to. Put the Customer # in Bill to code and click Save.\n5. Click Resend order at the top of the order."),
         ("L1", "On record: nothing with the client about this order in tickets or emails (read November 18); a SuperCat note of November 13"),
@@ -406,7 +419,9 @@ def main() -> int:
               ("L1", "[Needs attention]: Reps sent"), ("L1", "What's wrong:"), ("L1", "How to fix it:"),
               ("L1", "Pictures [Needs attention]"), ("L1", "skipped ("), ("L1", "aren't products in eCat"),
               ("L1", "lines are skipped"), ("L1", "What we see:"), ("L1", "lists ITEM-"),
-              ("L1", "check two things on it in QuickBooks")]
+              ("L1", "check two things on it in QuickBooks"), ("L1", "So the gap is on the order"),
+              ("L1", "eCat didn't send it, since the order itself"), ("L1", "or set at setup"),
+              ("L1", "not checked: The plans are named by tier")]
     for code in ia.ORGS:  # C: what support thought is never written as found
         for k in ia._known(ia.load_record(code)):
             if re.search(r"\bsupport found\b", k["says"]):

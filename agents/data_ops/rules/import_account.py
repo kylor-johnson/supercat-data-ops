@@ -602,7 +602,7 @@ def build(inputs: dict, rec: dict) -> dict:
                                   f"({_join(active) if active else 'none'}).",
                                   [pg.day(V07_DAY), pg.num(len(active), "org", source="live_table", scope="plans"), f]))
             if any(ln["file"].startswith("Sales Portal") for ln in lines):
-                unchecked.append(pg.say("The plans are named by tier, not by product, so the plan list doesn't say "
+                support.append(pg.say("The plans are named by tier, not by product, so the plan list doesn't say "
                                         "whether the Sales Portal is part of them; its two files are listed since they "
                                         "update nightly."))
     for line in lines:  # each line's notes for support and what couldn't be read, said under the file's name
@@ -646,6 +646,7 @@ def build(inputs: dict, rec: dict) -> dict:
                     [pg.day(start), pg.day(end), pg.day(_history_start(inputs))])
     return {"code": inputs["code"], "as_of": as_of, "from": str(start), "version": VERSION,
             "read_from": reads_used(inputs), "footer": footer["text"],
+            "v07": pg.v07,
             "verified": None,  # set by the verifier: {"by": ..., "on": ..., "record": ...} (LOCKED 45(c))
             "scrubbed": bool(inputs.get("scrubbed")), "headline": headline, "lines": lines,
             "support": support, "unchecked": unchecked,
@@ -837,7 +838,7 @@ def _in_line(pg, inputs, rec, ln, loads, start, end, known, used) -> dict:
     assert kind in RHYTHMS, kind
     mine = sorted((ld for ld in loads if ld["feed"] == field), key=lambda x: x["at"])
     last = r.get("last") or file_last(inputs, field)
-    line = _line("in", name, val.get("plain") or val["schedule"], "Up to date", kind)
+    line = _line("in", name, (pg.v07 and val.get("plain_v07")) or val.get("plain") or val["schedule"], "Up to date", kind)
     mover = str(val.get("mover", ""))
     line["ours"] = "SuperCat" in mover and "client" not in mover.split("SuperCat")[0]
     if kind == "set_at_setup" and not mine:
@@ -1696,7 +1697,8 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
         line["support"].append(pg.say(
             f"{len(before)} orders written {day_words(first)} to {day_words(last)}, before {erp} went live, have not been "
             f"sent to {erp}. Before {day_words(live_d)} orders waited for the client to collect them. Whether they were "
-            f"keyed into {erp} by hand isn't something we can see.", [fb, pg.day(first), pg.day(last), pg.day(live_d)]))
+            f"keyed into {erp} {'manually' if pg.v07 else 'by hand'} isn't something we can see.",
+            [fb, pg.day(first), pg.day(last), pg.day(live_d)]))
     if young:
         line["details"].append(pg.say(f"{_n(len(young), 'order')} from {day_words(end)} {'is' if len(young) == 1 else 'are'} "
                                       "still on the way and will be judged on the next run.",
@@ -2210,10 +2212,12 @@ def _no_customer_number_row7(pg, w, head, cites, said, known, used) -> dict:
     cites = cites + [pg.fact(20, kind="org", metric="limit", source="server_code"),
                      pg.fact("; ".join(f"{a} ({b})" for a, b in QBO_RESEND_NEEDS), kind="order", metric="code_behavior",
                              source="server_code")]
-    issue = (f"{head} is not in QuickBooks: eCat didn't send it, since the order itself has no customer number on it.")
-    more = ["So the gap is on the order, not in the customers file. eCat stopped before it looked the customer up, so "
-            "it didn't check whether this customer is in QuickBooks.",
-            "This can happen when a rep adds a new customer on the iPad."]
+    issue = f"{head} is not in QuickBooks."
+    more = ["The order has no customer number, so eCat couldn't send it.",
+            "This can happen when a rep adds a new customer on the iPad.",
+            "Whether the customer is in QuickBooks yet isn't something we can see."]
+    code_note = pg.say("eCat stopped before it looked the customer up, so it didn't check whether this customer is in "
+                       "QuickBooks or in the customers file.", cites)
     steps = [
         "In QuickBooks, find the customer, or create it. It has to be an active customer and not a sub-customer.",
         "On that customer in QuickBooks, check that these are filled in: the Customer # field (20 characters or fewer, "
@@ -2231,7 +2235,7 @@ def _no_customer_number_row7(pg, w, head, cites, said, known, used) -> dict:
                 again="there is no setting for this today. A new customer a rep adds on an iPad needs these steps "
                       "before the order can go to QuickBooks.",
                 record=_on_record(pg, known, used, "no_customer_number"),
-                details=[_order_detail(pg, w, said, cites[-3:-2])], short="an order that isn't in QuickBooks",
+                details=[_order_detail(pg, w, said, cites[-3:-2]), code_note], short="an order that isn't in QuickBooks",
                 many="orders that aren't in QuickBooks")
 
 
@@ -2338,6 +2342,12 @@ def _headline(pg, lines) -> list[dict]:
     qi, qo = [ln for ln in quiet if ln["direction"] == "in"], [ln for ln in quiet if ln["direction"] == "out"]
     cites = [pg.num(len(qi), "load", scope="quiet_in"), pg.num(len(ins), "load", "total", scope="quiet_in"),
              pg.num(len(qo), "load", scope="quiet_out"), pg.num(len(outs), "load", "total", scope="quiet_out")]
+    if pg.v07:  # one short sentence, the page's own lines counted
+        ok = [ln for ln in lines if ln["status"] == "Up to date"]
+        out.append(pg.say(f"Up to date: {len(ok)} of the {len(lines)} files.",
+                          [pg.num(len(ok), "load", scope="ok_all"), pg.num(len(lines), "load", "total", scope="ok_all")],
+                          part="headline"))
+        return out
     out.append(pg.say(f"Up to date or set at setup: {len(qi)} of the {len(ins)} files coming in and {len(qo)} of the "
                       f"{len(outs)} going out." + (f" Not set up: {_join(unset)}." if unset else ""), cites,
                       part="headline"))
@@ -2362,6 +2372,13 @@ def _join(xs: list[str]) -> str:
 DIRECTION = {"in": "Coming in", "out": "Going out"}
 
 
+def _lead(acc: dict) -> list[dict]:
+    """The lines with a row, in the files' fixed order; on a v0.7 page Needs attention comes before Confirm, and the
+    file order only breaks ties (the orchestrator's read of the L1 sample, 2026-11-18)."""
+    rows = [ln for ln in acc["lines"] if ln["rows"]]
+    return sorted(rows, key=lambda ln: ln["status"] != "Needs attention") if acc.get("v07") else rows
+
+
 def page_text(acc: dict) -> str:
     """The page as plain text (the golden set's answer and the run record's line): the headline; the lines with a
     Needs attention or Confirm row first, each saying whether it is coming in or going out; everything else in one
@@ -2378,7 +2395,7 @@ def page_text(acc: dict) -> str:
         for s in ln["details"]:
             out.append(f"  details: {s['text']}")
 
-    lead = [ln for ln in acc["lines"] if ln["rows"]]
+    lead = _lead(acc)
     if lead:
         out.append("NEEDS ATTENTION OR A YES OR NO")
         for ln in lead:
@@ -2480,7 +2497,7 @@ def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
         parts.append("<p class='sub'>" + (e(f"Verified by {v['by']} on {v['on']} ({v['record']}).") if v else
                                           "Not yet verified.") + "</p>")
         parts.append("<div class='head'>" + e(" ".join(s["text"] for s in acc["headline"])) + "</div>")
-        lead = [ln for ln in acc["lines"] if ln["rows"]]
+        lead = _lead(acc)
         rest = [ln for ln in acc["lines"] if not ln["rows"]]
         if lead:
             parts.append("<h3>Needs attention or a yes or no</h3>" + table(lead, True))

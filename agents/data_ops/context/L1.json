@@ -342,7 +342,8 @@
     "rhythm": {
      "kind": "by_hand",
      "rests_on": "the client sends it by FTP when they choose: 35 updates on 18 days in the six months to November 10"
-    }
+    },
+    "plain_v07": "manual import: the client sends it by FTP when they choose"
    },
    "label": "Verified",
    "source": [
@@ -390,7 +391,8 @@
     "rhythm": {
      "kind": "follows_products",
      "rests_on": "one update in six months (July 9); LOCKED 52(a): stories follow products"
-    }
+    },
+    "plain_v07": "manual import, rarely"
    },
    "label": "Inferred",
    "source": [

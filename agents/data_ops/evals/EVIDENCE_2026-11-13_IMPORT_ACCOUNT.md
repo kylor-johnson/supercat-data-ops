@@ -680,3 +680,25 @@ Path: step 5b (import account). Moved: the v0.7 sample for L1 (the page pattern,
 three reads for L1, golden set v0.54, the private page rebuilt). Not touched: the other five pages' text, "Live" for
 set-at-setup files, L2's picture sync and Sales Portal line, any verifier pass, Kylor's grades, main, any company repo,
 any client org.
+
+
+## v0.7 sample (L1): six fixes from the orchestrator's read as the client's admin (2026-11-18)
+
+L1 only; the other five pages' text is unchanged (compared whole against the committed answers).
+1. At the top of a v0.7 page Needs attention comes before Confirm; the files' order only breaks ties (`_lead()`).
+2. The headline ends "Up to date: 6 of the 9 files." (the page's own lines; no "or set at setup").
+3. The order row opens: the order is not in QuickBooks; it has no customer number, so eCat couldn't send it; this can
+   happen when a rep adds a new customer on the iPad; whether the customer is in QuickBooks yet isn't something we can
+   see. That eCat stopped before it looked the customer up is in the row's details.
+4. The words under a file's name: "manual import: the client sends it by FTP when they choose" (Products) and "manual
+   import, rarely" (Product stories), from a `plain_v07` on the two record lines, so no other check's text moves.
+5. The line about plans being named by tier is in the support section.
+6. "by hand", "set at setup", "sent by hand" and "follows products" are refused anywhere on a v0.7 page or under its
+   file names (tested, any case); the one left ("keyed into QuickBooks by hand") reads "manually" on a v0.7 page.
+
+Tests for 1 to 4 and 6 in `test_import_account.py`. Golden set v0.55 (class 49; history copy
+`evals/history/golden_set.v0.54.json`; `evals/extract/import_account_v07_l1b_build.py`): 4 IA answers regenerated, 1
+case's assertion values changed, logged. Rebuild: `python3 -I agents/data_ops/rules/import_account.py --as-of 2026-11-11`.
+
+Path: step 5b (import account). Moved: six fixes to the L1 v0.7 sample, golden set v0.55, the private page rebuilt.
+Not touched: the other five pages, any verifier pass, Kylor's grades, main.
