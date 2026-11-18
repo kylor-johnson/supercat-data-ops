@@ -416,6 +416,22 @@
   "NOTES-L4-PRICE": {
    "kind": "doc",
    "what": "SuperCat's own build notes for this client (private, the implementation folder): the pricing review of 2026-07-16 (a new item, priced in Canada, not yet on the US price list), the client follow-up of 2026-07-27 (asks for a US price list that includes it), and the products file built 2026-10-28, which leaves it out"
+  },
+  "HS-15629": {
+   "kind": "ticket",
+   "what": "HelpScout 15629 (2026-11-13), read 2026-11-18 through BigQuery (private): another order not accepted by QuickBooks for an estimate number over 21 characters; the staff reply's steps (Orders > Orders, Edit, Save, Resend order, Export status); an internal note lists the October 27 order as still not sent"
+  },
+  "R-1118-helpscout": {
+   "kind": "read",
+   "what": "HelpScout tickets for L1, read 2026-11-18 (BigQuery, dataset helpscout, SELECT with a LIMIT; saved privately in raw/live_2026-11-18/import_account/): 4 tickets created since 2026-08-20, none open"
+  },
+  "R-1118-hubspot": {
+   "kind": "read",
+   "what": "HubSpot activity on L1's company record, read 2026-11-18 (the HubSpot connector, read-only; saved privately): since 2026-08-20, 0 notes, 1 call, 173 emails; the 25 newest listed by subject (October 20 to November 13), 6 bodies read; the 148 older emails and the call not read"
+  },
+  "R-1118-subscriptions": {
+   "kind": "read",
+   "what": "L1's subscriptions, read 2026-11-18 through rules/read_guard.py (plan names and states only; saved privately): 6 rows, 2 active plans"
   }
  }
 }

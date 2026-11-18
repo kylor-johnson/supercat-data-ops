@@ -66,6 +66,11 @@ TABLES: dict[str, str | None] = {
     # required) and the user groups each is assigned to (import_account_reads.ORDER_FIELDS_SQL)
     "order_custom_fields": "organization_id",
     "order_custom_fields_user_types": None,
+    # the import account v0.7 (Kylor's yes, 2026-11-18): which products a client subscribes to, so no file line is
+    # written for a product it doesn't have (import_account_reads.SUBSCRIPTIONS_SQL). Plan names only: no prices, no
+    # payment ids.
+    "subscriptions": "organization_id",
+    "subscription_plans": None,
     "audit_log_entries": None,
     "users": None,
 }
@@ -77,6 +82,8 @@ PATHS = {
     "users": [r"exists \(select 1 from org_users ou where ou\.user_id = {a}\.id and ou\.organization_id = {org}\)"],
     "order_custom_fields_user_types": [
         r"\b{a}\.order_custom_field_id in \(select id from order_custom_fields where organization_id = {org}\)"],
+    "subscription_plans": [
+        r"\b{a}\.id in \(select subscription_plan_id from subscriptions where organization_id = {org}\)"],
 }
 FUNCTIONS = {"unnest", "json_array_elements", "jsonb_array_elements"}
 AGGREGATES = ("count(", "sum(", "min(", "max(", "avg(", "bool_and(", "bool_or(", "string_agg(", "array_agg(",

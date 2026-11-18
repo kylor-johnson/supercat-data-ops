@@ -136,9 +136,22 @@ ORDER BY g.id
 LIMIT 12
 """
 
+# v0.7 (Kylor's yes, 2026-11-18; L1 only for the sample): the client's subscriptions by plan name, so the page lists
+# no file for a product the client doesn't have. No prices and no payment ids are read.
+SUBSCRIPTIONS_SQL = """
+SELECT s.status, s.start_date, s.end_date, p.name AS plan, p.description AS plan_description, p.active AS plan_active
+FROM subscriptions s
+JOIN subscription_plans p ON p.id = s.subscription_plan_id
+WHERE s.organization_id = :org_id
+  AND p.id IN (SELECT subscription_plan_id FROM subscriptions WHERE organization_id = :org_id)
+ORDER BY s.start_date
+LIMIT 50
+"""
+
 MESSAGES_ONLY = ("FROM b WHERE block_no > 1 AND (b.blk LIKE '%:error%' OR b.blk LIKE '%:fatal%' "
                  "OR b.blk LIKE '%:warning%')")
 PLAN = {"product_names": ["L1", "L4", "L5", "L6"], "unsaved_orders": ["L2", "L3", "L6"], "ledger_text": ["L2"]}
+PLAN_V07 = {"subscriptions": ["L1"]}  # the v0.7 sample: one client
 PLAN_V06 = {"order_fields": ["L2"], "follows_products": ["L1", "L2", "L3", "L4", "L5", "L6"]}  # Kylor's 7
 ITEM_OK = read_guard.SAFE_STR
 
@@ -154,6 +167,8 @@ def bound(read: str, code: str, runs: Path) -> tuple[str, dict]:
     org = ORGS[code]
     if read == "product_names":
         return read_guard.bind(PRODUCT_NAMES_SQL, org, binds={"items": items_named(code, runs)})
+    if read == "subscriptions":
+        return read_guard.bind(SUBSCRIPTIONS_SQL, org)
     if read == "order_fields":  # a rep group: one whose users logged in on an iPad since the period began
         return read_guard.bind(ORDER_FIELDS_SQL, org, window=("org_users", "last_ipad_login_at"),
                                binds={"from": WINDOW[0]})
@@ -181,21 +196,21 @@ def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--bind-dir", type=Path, required=True)
     p.add_argument("--runs", type=Path, default=Path("~/scratch/dataops/private/runs/import_account_2026-11-11"))
-    p.add_argument("--batch", default="v05", choices=("v05", "v06"))
+    p.add_argument("--batch", default="v05", choices=("v05", "v06", "v07"))
     a = p.parse_args(argv)
     if HERE.parent.parent.parent in a.bind_dir.resolve().parents:
         print("refused: bound reads go to the private folder, never the repo")
         return 2
     a.bind_dir.mkdir(parents=True, exist_ok=True)
     n = 0
-    for read, codes in (PLAN if a.batch == "v05" else PLAN_V06).items():
+    for read, codes in {"v05": PLAN, "v06": PLAN_V06, "v07": PLAN_V07}[a.batch].items():
         for code in codes:
             sql, rc = bound(read, code, a.runs.expanduser())
             (a.bind_dir / f"bound_{read}_{ORGS[code]}.sql").write_text(
                 read_guard.receipt_line(rc) + "\n" + sql.strip() + "\n", encoding="utf-8")
             print(f"{read:15} {code}  sha256 {rc['sha256']}")
             n += 1
-    print(f"TOTAL {n} reads (Kylor's yes: {'the small batch' if a.batch == 'v05' else 'the 7 reads of v0.6'})")
+    print(f"TOTAL {n} reads (Kylor's yes: { {'v05': 'the small batch', 'v06': 'the 7 reads of v0.6', 'v07': 'the v0.7 sample'}[a.batch] })")
     return 0
 
 

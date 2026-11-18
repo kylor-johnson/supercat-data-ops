@@ -9,6 +9,9 @@ value is logged before and after, in full; every other assertion must still hold
 answer must still trip.
 
     python3 -I agents/data_ops/evals/extract/import_account_v06d_build.py      # from the repo root
+
+History since the v0.7 sample (L1): it wrote v0.53; import_account_v07_l1_build.py takes that to v0.54. Run against
+today's rules it stops on the values the sample changed.
 """
 from __future__ import annotations
 

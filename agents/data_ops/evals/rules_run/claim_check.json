@@ -5875,8 +5875,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 65,
-  "kept": 65,
+  "parts": 86,
+  "kept": 86,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5889,7 +5889,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  },
  {
@@ -5897,8 +5897,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 65,
-  "kept": 65,
+  "parts": 86,
+  "kept": 86,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5911,7 +5911,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  },
  {
@@ -6093,8 +6093,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 65,
-  "kept": 65,
+  "parts": 86,
+  "kept": 86,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6107,7 +6107,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  },
  {
@@ -6269,8 +6269,8 @@
   "check": "IA-52-attention-first",
   "output": "card",
   "typed": false,
-  "parts": 65,
-  "kept": 65,
+  "parts": 86,
+  "kept": 86,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6283,7 +6283,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  },
  {

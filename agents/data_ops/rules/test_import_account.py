@@ -160,7 +160,7 @@ def main() -> int:
         for ln in acc["lines"]:
             if ln["status"] not in ia.STATUS or ln["status"] in ia.OLD_STATUS:
                 fails.append(f"{code} {ln['file']}: status {ln['status']!r} not in the fixed set")
-            if not ln["said"]:
+            if not ln["said"] and not (code in ia.V07_PAGES and ln["rows"]):  # v0.7: a row leads its line
                 fails.append(f"{code} {ln['file']}: a line with nothing said")
             if ln["direction"] == "in" and ln["rhythm"] not in ia.RHYTHMS:
                 fails.append(f"{code} {ln['file']}: no rhythm")
@@ -168,7 +168,23 @@ def main() -> int:
                 fails.append(f"{code} {ln['file']}: status {ln['status']!r} with {len(ln['rows'])} rows")
             if ln["rows"] and ln["status"] != ("Needs attention" if any(r["kind"] == "attention" for r in ln["rows"]) else "Confirm"):
                 fails.append(f"{code} {ln['file']}: status doesn't follow its rows")
-            for r in ln["rows"]:  # every row has its parts (LOCKED 45(a), 52(b) and (d))
+            for r in ln["rows"]:  # every row has its parts (LOCKED 45(a), 52(b) and (d)); v0.7 rows have their own
+                if r.get("v07"):
+                    first = r["text"].split("\n")[0]
+                    need = ["issue", "why", "steps"] if r["kind"] == "attention" else ["issue", "why", "yes", "no", "notes"]
+                    if r["parts"][:len(need)] != need or r["parts"][-1] != "record" or "\nOn record: " not in r["text"]:
+                        fails.append(f"{code} {ln['file']}: a v0.7 row without its parts: {first[:60]!r}")
+                    if first.startswith(("What's wrong", "What we see", "Reps sent", "Follows", "Sent by hand")):
+                        fails.append(f"{code} {ln['file']}: a v0.7 row that doesn't open with the issue: {first[:60]!r}")
+                    if r["kind"] == "confirm" and not all(v in r["text"] for v in (
+                            "\n[ ] Yes, this is right as it is. ", "\n[ ] No, fix it:\n1. ", "\nNotes: ")):
+                        fails.append(f"{code} {ln['file']}: a Confirm row without its drawn reply choices")
+                    if r["kind"] == "attention" and "\nWhat to do:\n1. " not in r["text"]:
+                        fails.append(f"{code} {ln['file']}: a row whose fix isn't numbered steps")
+                    for hit in ia.plain_words.hits(r["text"], reader="card"):
+                        if "field name" not in hit:  # a field's name is allowed inside a numbered step with its path
+                            fails.append(f"{code} {ln['file']}: a row a client's admin couldn't read: {hit}")
+                    continue
                 labels = (("What's wrong: ", "\nWhy it matters: ", "\nHow to fix it: ") if r["kind"] == "attention" else
                           ("What we see: ", "\nConfirm: ", "\nIf yes: ", "\nIf no: "))
                 parts = ["wrong", "why", "fix"] if r["kind"] == "attention" else ["see", "ask", "yes", "no"]
@@ -218,19 +234,31 @@ def main() -> int:
         # round 2 (the sixth verifier), 14: a Known line names the nights that file itself missed
         ("L1", "Known: the nightly QuickBooks jobs stopped until the change of November 4 went in (an update earlier that day came before it); this file's nightly run didn't come at its hour on November 2, 3 and 4 and came back on November 6."),
         ("L1", "this file's nightly run didn't come at its hour on November 3 and 4 and came back on November 5."),
-        ("L1", "Each full update since November 5 has listed 118 to 125 of them"),
         ("L1", "Coming in: Inventory [Up to date]"),
         ("L1", "support: Inventory: Not in our notes: since October 20 it also came in 9 times outside the nightly run"),
         ("L1", "support: Customers: Not in our notes: since October 20 it also came in 10 times outside the nightly run"),
         # L1 per Kylor: the stuck order leads, in the client's words; the rest is the summary or for support
-        ("L1", "Going out: Orders to QuickBooks [Needs attention]: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."),
-        ("L1", "didn't reach QuickBooks: the order has no customer number. This can happen when a rep adds a new customer on the iPad."),
         # round 3 (the seventh verifier), 1: the two QuickBooks fields the steps depend on, before the wait
-        ("L1", "How to fix it: set the customer up in QuickBooks (or find it there) and check two things on it in QuickBooks: its Customer # field is filled in, and it has a default sales tax code (GST/HST). Then wait for the next nightly customers update: it brings a customer into eCat, with its QuickBooks id, when the Customer # is filled in, and until eCat has the customer Resend fails. Then put that Customer # in the order's Bill to code (Admin Console → Orders → Edit) and click Resend."),
+        # v0.7 sample (L1; Kylor's read of 2026-11-18): the issue first, numbered steps, Confirm with drawn choices
+        ("L1", "Going out: Orders to QuickBooks [Needs attention]\n  attention: The $8,800.00 order for NAME-"),
+        ("L1", "is not in QuickBooks: eCat didn't send it, since the order itself has no customer number on it.\nSo the gap is on the order, not in the customers file."),
+        ("L1", "\nWhat to do:\n1. In QuickBooks, find the customer, or create it. It has to be an active customer and not a sub-customer.\n2. On that customer in QuickBooks, check that these are filled in: the Customer # field (20 characters or fewer, and not a number another customer has); the name; the billing street, city, province or state and postal code; a default sales tax code (GST/HST); and, if it has an email, that the email is a valid address.\n3. Wait for the next nightly customers update, then look for the customer in Admin Console → Customers → Customers."),
+        ("L1", "4. Open the order: Admin Console → Orders → Orders, search for the order number, open it, and click Edit beside Bill to. Put the Customer # in Bill to code and click Save.\n5. Click Resend order at the top of the order."),
+        ("L1", "On record: nothing with the client about this order in tickets or emails (read November 18); a SuperCat note of November 13"),
+        ("L1", "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."),
+        ("L1", "Coming in: Pictures [Confirm]\n  confirm: 4 of the 5,778 products are without a main picture on the iPad: "),
+        ("L1", "[ ] Yes, this is right as it is. These products won't be flagged again.\n[ ] No, fix it:\n1. Upload their pictures to the FTP pictures folder"),
+        ("L1", "Coming in: Products [Confirm]\n  confirm: A product still links to a related item that was retired from eCat.\nThe product, still in eCat: "),
+        ("L1", "\nThe related item it links to, retired from eCat: ITEM-"),
+        ("L1", "is retired on purpose, and this link won't be flagged again.\n[ ] No, fix it:\n1. Put ITEM-"),
+        ("L1", "On record: nothing on record in tickets or emails (read November 18)."),
+        ("L1", "  details: Manual import; last updated November 11."),
+        ("L1", "Coming in: Product stories [Up to date]: Last updated July 9."),
+        ("L1", "details: This file covers more products than are in eCat; stock comes in for the ones that are in eCat."),
+        ("L1", "support: Subscriptions, read November 18: 2 active plans"),
+        ("L1", "and the reads of November 18 (subscriptions and tickets and emails)"),
         # round 3, 3 and 4: a plain count where a second read gives one; only what is seen where none does
-        ("L1", "Coming in: Pictures [Needs attention]: Follows products; last update November 11.\n  attention: What's wrong: 4 of the 5,778 products are without a main picture: "),
         ("L5", "Coming in: Pictures [Needs attention]: Follows products; last update October 15.\n  attention: What's wrong: 17 of the 2,145 products are without a main picture: "),
-        ("L1", "Coming in: Product stories [Up to date]: Follows products; last update July 9.\n"),
         ("L6", "Coming in: Product stories [Up to date]: Follows products; last update November 2.\n"),
         ("L1", "not checked: Whether there are products without a story couldn't be checked. The one read that counts them (run November 17) looks only at products last changed by November 11"),
         ("L6", "not checked: Whether there are products without a story couldn't be checked."),
@@ -247,8 +275,6 @@ def main() -> int:
         ("L1", "support: Orders to QuickBooks: Known: as of November 10, the day these notes were read, nothing retried a failed order on its own"),
         ("L1", "before QuickBooks went live, have not been sent to QuickBooks"),
         ("L1", "support: Reports folder:"),
-        ("L1", "Coming in: Products [Confirm]: Sent by hand; last update November 11."),
-        ("L1", "\nConfirm: Is ITEM-"),
         # L2 per Kylor: files that came in are up to date; the unread messages are what we couldn't check; two fixes
         ("L2", "Coming in: Products [Up to date]"), ("L2", "Coming in: Inventory [Up to date]"),
         ("L2", "Coming in: Product stories [Up to date]"), ("L2", "Coming in: Categories [Up to date]"),
@@ -374,7 +400,13 @@ def main() -> int:
               ("L1", "lacks a story"), ("L6", "lacks a story"),
               ("L1", "That is how an order looks"), ("L4", "is still sold"), ("L2", "9 orders written"),
               ("L5", "(Admin Console → Orders → Edit), then check Business Central first"),
-              ("L3", "a story, a main picture or a stock number"), ("L4", "a story, a main picture or a stock number")]
+              ("L3", "a story, a main picture or a stock number"), ("L4", "a story, a main picture or a stock number"),
+              # v0.7 sample (L1): each of Kylor's calls of 2026-11-18 that applies to L1, as the page read before
+              ("L1", "Sent by hand"), ("L1", "Follows products"), ("L1", "Set at setup"),
+              ("L1", "[Needs attention]: Reps sent"), ("L1", "What's wrong:"), ("L1", "How to fix it:"),
+              ("L1", "Pictures [Needs attention]"), ("L1", "skipped ("), ("L1", "aren't products in eCat"),
+              ("L1", "lines are skipped"), ("L1", "What we see:"), ("L1", "lists ITEM-"),
+              ("L1", "check two things on it in QuickBooks")]
     for code in ia.ORGS:  # C: what support thought is never written as found
         for k in ia._known(ia.load_record(code)):
             if re.search(r"\bsupport found\b", k["says"]):

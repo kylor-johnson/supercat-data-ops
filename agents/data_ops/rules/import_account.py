@@ -64,6 +64,9 @@ OLD_STATUS = ("Flowing", "Needs a look", "Missed", "Expected", "Not sent", "Can'
 # A file's rhythm (LOCKED 52(a)), from its data_in line's "rhythm" in the client context record.
 RHYTHMS = ("automated", "by_hand", "set_at_setup", "follows_products")
 EVERY = ("day", "twice_a_day", "week", "month", "hour")
+# v0.7 (Kylor's read of 2026-11-18; plan/tasks/IMPORT_ACCOUNT.md, its last section; LOCKED 53): one page first. Only
+# the clients named here are built to v0.7; every other page keeps its v0.6 text until Kylor has read the sample.
+V07_PAGES = ("L1",)
 LAST_EXPECTED = 7  # an automated file needs attention when more than one of its last seven expected updates was missed
 # Files keep a fixed order by kind, never by status (LOCKED 52(c)).
 ORDER_IN = ["Products", "Taxonomies", "Product Stories", "Images", "Product Image Downloads",
@@ -224,6 +227,24 @@ def _order_fields(batch: Path, org: int):
                        for r in rows if r["kind"] == "group"]}, state
 
 
+V07_DAY = "2026-11-18"
+
+
+def _v07_reads(raw: Path, org: int, status: dict) -> dict:
+    """The reads Kylor allowed on 2026-11-18, where they were run for this client: its subscriptions (plan names and
+    states only), and the day its HelpScout tickets and HubSpot activity were read. The ticket and email text itself
+    stays private; what it showed is in the client context record as sourced known lines."""
+    d = raw.parent.parent / f"live_{V07_DAY}" / "import_account"
+    rows, status["subscriptions"] = _read(d, "subscriptions", org)
+    out = {}
+    if rows is not None:
+        out["subscriptions"] = [{"plan": r["plan"].strip(), "status": r["status"], "from": r["start_date"],
+                                 "to": r.get("end_date")} for r in rows]
+    if (d / f"helpscout_tickets_{org}.json").is_file() and (d / f"hubspot_activity_{org}.json").is_file():
+        out["context_read_on"] = V07_DAY
+    return out
+
+
 def collect(raw: Path, code: str, as_of: str) -> dict:
     """The account's inputs for one client from the saved reads. No network, no database."""
     org = ORGS[code]
@@ -293,6 +314,7 @@ def collect(raw: Path, code: str, as_of: str) -> dict:
         "with_stock_row": inv["active_products_with_stock_row"] if inv else None,
         "item_names": names if status["product_names"] == "ok" else None,
         "unsaved": unsaved, "follows": follows, "order_fields": fields,
+        **_v07_reads(raw, org, status),
         "settings": settings,
         "orders": {"by_type": reads["a1_orders"], "waiting": reads["a1_waiting"], "failed": reads["a1_failed"],
                    "sent_stored": (reads["ot6_sent"] or [None])[0], "held": (reads["l4_held"] or [None])[0]},
@@ -453,6 +475,8 @@ class Page:
 
     def __init__(self, code: str, as_of: str):
         self.code, self.as_of, self.reg, self.n, self.checked = code, as_of, Registry(), 0, []
+        self.v07 = code in V07_PAGES
+        self.context_day = None  # the day tickets and emails were read for this client (v0.7), when they were
 
     def fact(self, value, *, kind="feed", metric="count", scope="all", source="import_log", as_of=None, frm=None,
              name=None) -> str:
@@ -483,7 +507,7 @@ class Page:
             name = name[:60].rsplit(" ", 1)[0] + " ..."
         return f'"{name}" ({code})'
 
-    def say(self, text: str, cites=(), part: str = "line") -> dict:
+    def say(self, text: str, cites=(), part: str = "line", gate_as: str | None = None) -> dict:
         """A sentence with its facts, checked now. Dates in the text cite their date facts. A row (part "row") is
         written so a client's admin could read it (LOCKED 52(d)): it passes the support reader's gate and the client
         card's too, so it holds neither a second person nor "because", UTC or the import log."""
@@ -495,7 +519,9 @@ class Page:
         card = Card(CHECK_ID, "internal", self.as_of, [Part(part, [claim], required=True)])
         out = claim_check.check(card, self.reg)
         q = claim_check.quantifier_covers_set(claim, self.reg, card)
-        gate = plain_words.hits(text, reader="note") + (plain_words.hits(text, reader="card") if part == "row" else [])
+        seen = gate_as or text  # a numbered step is gated as the reader sees it, with its number (the claim check
+        # reads the sentence without it: a step's number is not a fact)
+        gate = plain_words.hits(seen, reader="note") + (plain_words.hits(seen, reader="card") if part == "row" else [])
         problems = [d["rule"] + ": " + d["detail"] for d in out.dropped] + ([f"quantifier: {q}"] if q else []) + \
                    [f"plain words: {g}" for g in gate]
         if problems:
@@ -549,7 +575,9 @@ def build(inputs: dict, rec: dict) -> dict:
     start = end - timedelta(days=PERIOD_DAYS)
     pg = Page(inputs["code"], as_of)
     pg.names = inputs.get("item_names") or {}
+    pg.context_day = inputs.get("context_read_on")
     known = _known(rec)
+    inputs = dict(inputs, _known=known)
     period_loads = [ld for ld in inputs["loads"] if _d(ld["at"]) >= start]
     lines, used_known = [], set()
     ins = sorted(_ctx_lines(rec, "data_in"), key=lambda ln: ORDER_IN.index(ln["field"]) if ln["field"] in ORDER_IN else 99)
@@ -562,6 +590,21 @@ def build(inputs: dict, rec: dict) -> dict:
     for ln in _ctx_lines(rec, "data_out"):
         lines.extend(_out_lines(pg, inputs, rec, ln, start, end, known, used_known, support))
     _never_left_ipad(pg, known, used_known, support, unchecked)
+    if pg.v07:
+        for line in lines:  # a count that names no issue is never the opener: it goes in the details
+            if line["rows"]:
+                line["details"], line["said"] = line["said"] + line["details"], []
+        subs = inputs.get("subscriptions")
+        if subs is not None:
+            active = [s_["plan"] for s_ in subs if s_["status"] == "active"]
+            f = pg.fact(", ".join(active), kind="org", metric="known", source="live_table")
+            support.append(pg.say(f"Subscriptions, read {day_words(V07_DAY)}: {_n(len(active), 'active plan')} "
+                                  f"({_join(active) if active else 'none'}).",
+                                  [pg.day(V07_DAY), pg.num(len(active), "org", source="live_table", scope="plans"), f]))
+            if any(ln["file"].startswith("Sales Portal") for ln in lines):
+                unchecked.append(pg.say("The plans are named by tier, not by product, so the plan list doesn't say "
+                                        "whether the Sales Portal is part of them; its two files are listed since they "
+                                        "update nightly."))
     for line in lines:  # each line's notes for support and what couldn't be read, said under the file's name
         support += [dict(s, file=line["file"]) for s in line["support"]]
         unchecked += [dict(s, file=line["file"]) for s in line["unchecked"]]
@@ -631,6 +674,10 @@ def reads_used(inputs: dict) -> str:
         text += f", the reads of {BATCH_DAY} ({_join(b13)})"
     if b17:
         text += f" and the reads of {V06_DAY} ({_join(b17)})"
+    if r.get("subscriptions") == "ok" or inputs.get("context_read_on"):  # the v0.7 reads, where they were run
+        b18 = (["subscriptions"] if r.get("subscriptions") == "ok" else []) + (
+            ["tickets and emails"] if inputs.get("context_read_on") else [])
+        text += f", and the reads of {day_words(V07_DAY)} ({_join(b18)})"
     return text + ". No reads since."
 
 
@@ -658,6 +705,53 @@ def confirm(pg, see: dict, ask: str, yes: str, no: str, cites=(), *, details=(),
     return {"kind": "confirm", "text": "What we see: " + see["text"] + "\n" + q["text"] + "\n" + y["text"] + "\n" + n["text"],
             "cites": see["cites"] + list(cites), "parts": ["see", "ask", "yes", "no"], "details": list(details),
             "short": short}
+
+
+def _on_record(pg, known, used, about: str) -> tuple[str, list]:
+    """What tickets and emails hold on a row's issue (v0.7, call 7 and 9): the sourced known line for it, or "nothing
+    on record"; never that nobody asked. When they weren't read for this client, it says so."""
+    if not pg.context_day:
+        return "tickets and emails weren't read for this page.", []
+    day = pg.day(pg.context_day)
+    for k in known or ():
+        if (k.get("explains") or {}).get("on_record") == about:
+            if used is not None:
+                used.add(k["id"])
+            return k["says"], [day, pg.fact(k["says"], kind="org", metric="known", source="context_record")]
+    return f"nothing on record in tickets or emails (read {day_words(pg.context_day)}).", [day]
+
+
+def row7(pg, kind: str, issue: str, why: str, cites=(), *, more=(), steps=(), again: str | None = None,
+         yes: str | None = None, record=("", ()), details=(), short: str = "", many: str = "") -> dict:
+    """A v0.7 row (Kylor, 2026-11-18): the issue itself in the first sentence, then why it matters, then the fix as
+    numbered steps that say where to click. A Confirm row draws its reply choices: a box for "yes, this is right, stop
+    flagging it", a box for "no, fix it" with its steps, and a notes box. Drawn only: nothing is wired or sent. An
+    open ticket on the same issue is named on the row, or "nothing on record". Every sentence is checked."""
+    cites = list(cites)
+
+    def s(text):
+        return pg.say(text, cites, part="row")["text"]
+
+    out, parts = [s(issue)] + [s(m) for m in more], ["issue"]
+    out.append(s("Why it matters: " + why))
+    parts.append("why")
+    numbered = [f"{i}. " + pg.say(t, cites, part="row", gate_as=f"{i}. {t}")["text"] for i, t in enumerate(steps, 1)]
+    if kind == "attention":
+        out += ["What to do:"] + numbered
+        parts.append("steps")
+    else:
+        # the drawn box is not part of the checked sentence (the claim check reads "[ ]" as a status tag)
+        out += ["[ ] " + s("Yes, this is right as it is. " + yes), "[ ] No, fix it:"] + numbered + ["Notes: ________"]
+        parts += ["yes", "no", "notes"]
+    if again:
+        out.append(s("To stop it happening again: " + again))
+        parts.append("again")
+    text, rc = record
+    cites += list(rc)
+    out.append(s("On record: " + text))
+    parts.append("record")
+    return {"kind": kind, "text": "\n".join(out), "cites": cites, "parts": parts, "details": list(details),
+            "short": short, "many": many, "v07": True}
 
 
 def _add_row(line: dict, r: dict) -> None:
@@ -758,7 +852,10 @@ def _in_line(pg, inputs, rec, ln, loads, start, end, known, used) -> dict:
         how = "Follows products" if kind == "follows_products" else "Sent by hand"
         if val.get("effect") == "not_a_feed":
             how = "Run by hand"
-        if last:
+        if last and pg.v07:  # Kylor, 2026-11-18: "sent by hand" means nothing to a client; "follows products" goes
+            line["said"].append(pg.say(f"Manual import; last updated {day_words(last)}." if kind == "by_hand" else
+                                       f"Last updated {day_words(last)}.", [pg.day(last)]))
+        elif last:
             line["said"].append(pg.say(f"{how}; last update {day_words(last)}.", [pg.day(last)]))
         else:
             line["said"].append(pg.say(f"{how}."))
@@ -1007,6 +1104,16 @@ def _follow(pg, inputs, field, line, last) -> None:
                 if ours else "upload their pictures to the FTP pictures folder, each named the way the products file "
                              "names it.") if what == "picture" else
                "add them to the price list and upload it again; the next products update brings the prices in.")
+        if pg.v07 and what == "picture":  # Kylor, 2026-11-18: a yes or no; "right as they are" stops the flag
+            _add_row(line, row7(pg, "confirm", f"{lead} on the iPad{names}.",
+                                "A rep who opens one of them on the iPad sees it without a picture.", cites,
+                                yes="These products won't be flagged again.",
+                                steps=["Upload their pictures to the FTP pictures folder, each named the way the "
+                                       "products file names it. They show on the iPad after the next pictures "
+                                       "update."],
+                                record=_on_record(pg, inputs.get("_known"), None, "pictures"),
+                                short="whether the products without a main picture are right as they are"))
+            return
         _add_row(line, row(pg, wrong, why, fix, short=f"products without a {thing}"))
 
 
@@ -1178,6 +1285,10 @@ def _say_group(pg, inputs, field, key, g, latest, mine, products, line, known, u
     if g["quiet"] == "harmless" and g["files"] <= whole_files:  # part of a file that wasn't used at all: said there
         return
     if g["quiet"]:
+        if key == "not_a_product" and pg.v07:
+            line["details"].append(pg.say("This file covers more products than are in eCat; stock comes in for the ones "
+                                          "that are in eCat."))
+            return
         if key == "not_a_product":
             on = sorted(i for i in g["items"] if i in products)
             items = len(g["items"])
@@ -1401,6 +1512,25 @@ def _related(pg, inputs, g, line, latest, known=(), used=None) -> list[dict]:
             if line.get("ours"):
                 yes = f"SuperCat builds this file and puts {target} back in it."
                 no = f"SuperCat builds this file and takes {target} out of {whose} related items."
+        if pg.v07 and len(owners) == 1 and not k:
+            same = (known_names.get(owners[0]) or {}).get("name") and \
+                (known_names.get(owners[0]) or {}).get("name") == info.get("name")
+            more = [f"The product, still in eCat: {shown[0]}.",
+                    f"The related item it links to, {'retired from eCat' if info.get('retired') else 'not in eCat'}: "
+                    f"{target}{' (the same name, a different item number)' if same else ''}."]
+            why7 = (f"On the iPad the link doesn't show, so reps looking at {owners[0]} aren't offered {target}."
+                    + (f" Reps ordered {target} in the past year." if target in ordered else ""))
+            rows.append(row7(pg, "confirm", "A product still links to a related item that was retired from eCat."
+                             if info.get("retired") else "A product links to a related item that isn't in eCat.",
+                             why7, cites, more=more,
+                             yes=f"{target} is retired on purpose, and this link won't be flagged again.",
+                             steps=[f"Put {target} back in the products file.",
+                                    "Send the products file and its go file by FTP. The link shows on the iPad after "
+                                    "that update."],
+                             record=_on_record(pg, known, used, "related_item"),
+                             short="whether a retired related item should come back"))
+            line["items_named"] += owners[:3] + [target]
+            continue
         see = pg.say(text, cites, part="row")
         rows.append(confirm(pg, see, ask, yes, no, code, details=details,
                             short=(k["explains"]["related_item"].get("short") if k else None)
@@ -1521,7 +1651,7 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
                                       [pg.num(0, "order", source="live_table", scope="stuck"), pg.day(live_d or start)]))
     notes = [_say_known(pg, k) for k in _match_known(known, "orders", "note", used)]
     for w in fresh:
-        _add_row(line, _stuck_row(pg, w, erp, inputs, line))
+        _add_row(line, _stuck_row(pg, w, erp, inputs, line, known, used))
     for r in _older_rows(pg, older, erp, known, used):
         _add_row(line, r)
     if went:
@@ -2055,7 +2185,57 @@ def _warehouse_setting(pg, of) -> tuple[str, list, list]:
     return f"{lead} {n - m} of the {n} user groups: {tail}", cites + [pg.day(of.get("since") or pg.as_of)], unchecked
 
 
-def _stuck_row(pg, w, erp, inputs=None, line=None) -> dict:
+# Every condition a Resend to QuickBooks needs for an order that has no customer number, from supercat_server at
+# d7ba05930 in one pass (v0.7; the full list with what each is for is in the evidence record, "v0.7 sample (L1)"):
+QBO_RESEND_NEEDS = (
+    ("the order has a customer number (its Bill to code)", "quickbooks/order_exporter.rb:36"),
+    ("eCat has a customer with that number, carrying its QuickBooks id", "quickbooks/customer_lookup.rb:13-17, 31-36"),
+    ("the QuickBooks customer is active and not a sub-customer, or the nightly job doesn't fetch it",
+     "quickbooks/customer_importer/download.rb:11-12"),
+    ("its Customer # field is filled in, or the nightly job leaves it out", "quickbooks/customer_importer/transform.rb:54-59"),
+    ("the Customer # is 20 characters or fewer and not another customer's", "app/models/customer.rb:20, 66"),
+    ("it has a name, billing address line 1 and city", "app/models/customer.rb:55-57"),
+    ("it has a billing state or province and a postal code", "app/models/customer.rb:58-59"),
+    ("its email, if it has one, is a valid address", "app/models/customer.rb:51-52"),
+    ("the nightly file carries the QuickBooks id as its last column", "quickbooks/customer_importer/transform.rb:82, 115"),
+    ("QuickBooks still has the customer when the order is sent", "quickbooks/customer_lookup.rb:19-20"),
+    ("the QuickBooks customer has a default sales tax code", "quickbooks/estimate_tax.rb:19-25"),
+)
+
+
+def _no_customer_number_row7(pg, w, head, cites, said, known, used) -> dict:
+    """L1's stuck order as Kylor asked for it (2026-11-18): which it is, in the first sentence (the order has no
+    customer number on it; eCat stopped before it looked the customer up, so nothing here says the customer is missing
+    from QuickBooks or from the customers file); then why; then every condition Resend needs, as numbered steps."""
+    cites = cites + [pg.fact(20, kind="org", metric="limit", source="server_code"),
+                     pg.fact("; ".join(f"{a} ({b})" for a, b in QBO_RESEND_NEEDS), kind="order", metric="code_behavior",
+                             source="server_code")]
+    issue = (f"{head} is not in QuickBooks: eCat didn't send it, since the order itself has no customer number on it.")
+    more = ["So the gap is on the order, not in the customers file. eCat stopped before it looked the customer up, so "
+            "it didn't check whether this customer is in QuickBooks.",
+            "This can happen when a rep adds a new customer on the iPad."]
+    steps = [
+        "In QuickBooks, find the customer, or create it. It has to be an active customer and not a sub-customer.",
+        "On that customer in QuickBooks, check that these are filled in: the Customer # field (20 characters or fewer, "
+        "and not a number another customer has); the name; the billing street, city, province or state and postal "
+        "code; a default sales tax code (GST/HST); and, if it has an email, that the email is a valid address.",
+        "Wait for the next nightly customers update, then look for the customer in Admin Console → Customers → "
+        "Customers. If it isn't there the next morning, something in the step before is still missing.",
+        "Open the order: Admin Console → Orders → Orders, search for the order number, open it, and click Edit beside Bill "
+        "to. Put the Customer # in Bill to code and click Save.",
+        "Click Resend order at the top of the order. The Export status box on the order then says whether it went.",
+    ]
+    return row7(pg, "attention", issue,
+                "QuickBooks has no estimate for this order, so it won't ship or be invoiced from QuickBooks until it is "
+                "sent.", cites, more=more, steps=steps,
+                again="there is no setting for this today. A new customer a rep adds on an iPad needs these steps "
+                      "before the order can go to QuickBooks.",
+                record=_on_record(pg, known, used, "no_customer_number"),
+                details=[_order_detail(pg, w, said, cites[-3:-2])], short="an order that isn't in QuickBooks",
+                many="orders that aren't in QuickBooks")
+
+
+def _stuck_row(pg, w, erp, inputs=None, line=None, known=(), used=None) -> dict:
     """An order sent in the page's window that failed and is still waiting: the customer, the amount and the date, why
     it didn't go (eCat's own rule from server code, or the ERP's answer), this fix, and the setting if there is one."""
     raw = _erp_message(w)
@@ -2077,6 +2257,8 @@ def _stuck_row(pg, w, erp, inputs=None, line=None) -> dict:
                              metric="code_behavior", source="server_code"))
         said = f'eCat didn\'t send it: its own rule stopped it with "{msg}".'
     why = f"{_cap(erp)} doesn't have it, so it won't ship or be invoiced from there until it's sent again."
+    if "Customer number is required" in raw and erp == "QuickBooks" and pg.v07:
+        return _no_customer_number_row7(pg, w, head, cites + [fm], said, known, used)
     if "Customer number is required" in raw:
         wrong = (f"{head} didn't reach {erp}: the order has no customer number. This can happen when a rep adds a new "
                  "customer on the iPad.")
@@ -2187,7 +2369,8 @@ def page_text(acc: dict) -> str:
     out = [" ".join(s["text"] for s in acc["headline"])]
 
     def show(ln):
-        out.append(f"{DIRECTION[ln['direction']]}: {ln['file']} [{ln['status']}]: " + " ".join(s["text"] for s in ln["said"]))
+        head = f"{DIRECTION[ln['direction']]}: {ln['file']} [{ln['status']}]"
+        out.append(head + (": " + " ".join(s["text"] for s in ln["said"]) if ln["said"] else ""))
         for r in ln["rows"]:
             out.append(f"  {r['kind']}: {r['text']}")
             for s in r.get("details", []):
@@ -2237,6 +2420,35 @@ def _cls(status: str) -> str:
             "Confirm": "s-ask"}[status]
 
 
+def _row7_html(r: dict) -> str:
+    """A v0.7 row as a wireframe: the issue in bold, numbered steps as a list, and a Confirm row's reply choices drawn
+    as two boxes and a notes box. Every control is disabled and sits in no form: nothing is wired and nothing is sent."""
+    e = html.escape
+    out, in_list = [], False
+    lines = r["text"].split("\n")
+    for i, ln in enumerate(lines):
+        step = re.match(r"^\d+\. ", ln)
+        if step and not in_list:
+            out.append("<ol>")
+            in_list = True
+        if not step and in_list:
+            out.append("</ol>")
+            in_list = False
+        if step:
+            out.append(f"<li>{e(ln[step.end():])}</li>")
+        elif ln.startswith("[ ] "):
+            out.append(f"<div><label><input type='checkbox' disabled> {e(ln[4:])}</label></div>")
+        elif ln.startswith("Notes:"):
+            out.append("<div><label>Notes<br><textarea rows='2' cols='60' disabled></textarea></label></div>")
+        else:
+            out.append(f"<div>{'<b>' + e(ln) + '</b>' if i == 0 else e(ln)}</div>")
+    if in_list:
+        out.append("</ol>")
+    if r["kind"] == "confirm":
+        out.append("<div class='small'>A drawing of the reply to come: nothing here is sent.</div>")
+    return "".join(out)
+
+
 def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
     e = html.escape
 
@@ -2245,7 +2457,7 @@ def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
         for ln in lines:
             cell = e(" ".join(s["text"] for s in ln["said"]))
             for r in ln["rows"]:
-                cell += f"<div class='row {r['kind']}'>{_h(r['text'])}"
+                cell += f"<div class='row {r['kind']}'>{_row7_html(r) if r.get('v07') else _h(r['text'])}"
                 if r.get("details"):
                     cell += ("<details><summary>Details</summary>" +
                              "".join(f"<p class='small'>{e(s['text'])}</p>" for s in r["details"]) + "</details>")

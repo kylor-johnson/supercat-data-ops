@@ -584,3 +584,99 @@ It writes `~/scratch/dataops/private/runs/import_account_2026-11-11/` (`L1.json`
 Path: step 5b (import account). Moved: round 3 on v0.6 (the twelve rulings on the seventh verifier pass), golden set
 v0.53, the private page rebuilt. Not touched: the next verifier pass, Kylor's grades, any read, the fleet line, main,
 any company repo, any client org.
+
+
+## v0.7 sample (L1) (2026-11-18; Kylor's read of the pages; LOCKED 53)
+
+One page only, L1, for Kylor to read before the other five are touched (`plan/tasks/IMPORT_ACCOUNT.md`, "v0.7: Kylor's
+read of 2026-11-18"). `rules/import_account.py` builds the clients in `V07_PAGES` (L1) to v0.7; **the other five pages'
+text is the same as the build before** (compared whole, page text against the committed golden answers). How it is
+fenced: every v0.7 branch sits behind `pg.v07` (the client is in `V07_PAGES`); the shared functions keep their v0.6
+path; the three reads below exist only for L1.
+
+### What changed on L1
+
+- **A row opens with the issue itself** (no "What's wrong:" label), then "Why it matters:", then "What to do:" as
+  numbered steps that say where to click, then "On record:". A count that names no issue (orders sent and saved; the
+  file's last update) is the line's detail, not its opener.
+- **The stuck order** says which it is in its first sentence: eCat didn't send the order since the order itself has no
+  customer number; eCat stopped before it looked the customer up, so nothing says the customer is missing from
+  QuickBooks or from the customers file (`a1_waiting`: the order's customer number is empty, one failure, "Customer
+  number is required"; `quickbooks/order_exporter.rb:36` is checked before the lookup at `:69`).
+- **The related item** is three short sentences: a product still links to a retired related item; the product; the
+  item it links to (and, on the private page, that the two have the same name and different item numbers); then the
+  two choices.
+- **Pictures** (4 of 5,778 without a main picture) is a Confirm, with "these products won't be flagged again".
+- **Inventory items eCat doesn't have:** one neutral detail ("This file covers more products than are in eCat; stock
+  comes in for the ones that are in eCat."); the counts of such items and the support note about them are gone from L1.
+- **Rhythm words:** "Manual import; last updated <day>" and "Last updated <day>". L1 has no file that was set at
+  setup, so "Live" is not on this page; it is not built yet for the pages that have one.
+- **Confirm rows draw their reply choices:** a box "Yes, this is right as it is ...", a box "No, fix it:" with its
+  steps, and a notes box. On the page they are disabled controls in no form; no script, no action, nothing sent.
+
+### Every condition a Resend to QuickBooks needs for this order (supercat_server `d7ba05930`, read in one pass)
+
+| # | Condition | Where in code | In the row's steps |
+|---|---|---|---|
+| 1 | The order has a customer number (its Bill to code) | `quickbooks/order_exporter.rb:36` | step 4 |
+| 2 | eCat has a customer whose code is that number, carrying its QuickBooks id | `quickbooks/customer_lookup.rb:13-17, 31-36`; called at `order_exporter.rb:69` | steps 3 and 4 |
+| 3 | That customer comes into eCat only through the nightly customers job from QuickBooks, which fetches active customers and leaves out sub-customers ("Job") | `quickbooks/customer_importer/download.rb:11-12` | step 1 |
+| 4 | The job leaves out a QuickBooks customer whose "Customer #" field is blank | `quickbooks/customer_importer/transform.rb:54-59` (the field's name is the client profile's) | step 2 |
+| 5 | The Customer # becomes the customer's code in eCat: 20 characters at most, and not the same as another customer's (the second line with a number already taken is not brought in) | `transform.rb:54, 68`; `app/models/customer.rb:20` (length), `:66` (one per number) | step 2 |
+| 6 | The customer needs a name and billing address line 1 and city; the job copies QuickBooks' billing cells as they are and fills nothing in | `app/models/customer.rb:55-57`; `transform.rb:67-80` | step 2 |
+| 7 | It needs a billing state or province and a postal code (unless the country is outside the US and the client checks countries) | `app/models/customer.rb:58-59, 460-468` | step 2 |
+| 8 | Its email, if it has one, must be a valid address | `app/models/customer.rb:51-52` | step 2 |
+| 9 | The file carries the QuickBooks id as its last column, which is what condition 2 reads | `transform.rb:82, 115` | (the job's own; nothing for the client) |
+| 10 | The price level every customer in the file gets must be one of the client's price levels | `app/models/customer.rb:60, 73-80`; `transform.rb:78`; the client's setting (saved settings read, November 10) | (set once for the client; every nightly file in the window came in with it) |
+| 11 | When the order is sent, QuickBooks must still have the customer by that id | `quickbooks/customer_lookup.rb:19-20` | step 1 |
+| 12 | The QuickBooks customer needs a default sales tax code | `quickbooks/estimate_tax.rb:19-25` | step 2 |
+| 13 | QuickBooks must accept the estimate. Its number was the order's Customer PO until November 13: QuickBooks didn't accept one longer than 21 characters or one already used | QuickBooks' own answers (the November 13 ticket; 4 orders in `a1_failed`); the setting was changed to the eCat order number on November 13 (email) | not a step: said in the support section, with the date |
+
+Not conditions for this order: the order must be one eCat sends at all (it is in the saved read of orders waiting to
+be sent); a ship-to is always written by the job from the billing address or as "-" (`transform.rb:87-109`).
+What the code doesn't settle and the row doesn't claim: whether this customer is in QuickBooks or in eCat today (no
+saved read lists customers by name).
+
+### The three reads of November 18 (L1 only; saved privately in `raw/live_2026-11-18/import_account/`)
+
+| Read | How | What it found |
+|---|---|---|
+| Subscriptions | Postgres through `rules/read_guard.py`, one org, LIMIT 50, plan names and states only (`import_account_reads.SUBSCRIPTIONS_SQL`, `--batch v07`). The guard gained `subscriptions` (by its org column) and `subscription_plans` (reached only through the org's own subscriptions), with four refusals in `test_read_guard.py` | 6 rows: 4 plans ended June 30, 2 active since (a tier plan and managed integration hosting). No line was taken off L1: the plans are named by tier, not by product, so the list doesn't say whether the Sales Portal is part of them; its two files stay, and the page says so under "What we couldn't check" |
+| HelpScout tickets | BigQuery, dataset `helpscout`, SELECT with LIMIT 50: tickets from the client's email domain created since August 20, or open; then the threads of one ticket (LIMIT 6) | 4 tickets, none open. None is about the October 27 order. An internal note of November 13 on a ticket about another order lists the October 27 order as still not sent. That ticket also gives the order screen's own words (Orders, Orders; Edit; Save; Resend order; Export status) and QuickBooks' 21-character limit on the estimate number |
+| HubSpot activity | the HubSpot connector, read-only tools only (search and get; no write): the company record, then notes, emails and calls on it since August 20 | 0 notes, 1 call (August 20, not read), 173 emails. The 25 newest (October 20 to November 13) were listed by subject and 6 bodies read; the 148 older ones were not read. Nothing on the October 27 order, the related item or pictures. One thread bears on orders: on November 4 the client asked for the eCat order number as the QuickBooks estimate number, and on November 13 SuperCat wrote that the setting was now that. Two of the bodies read were about billing, not imports; nothing from them is used |
+
+The ticket and email text is private. In the repo: two known lines on `context/L1.json` (L1-N7, what is on record for
+the stuck order; L1-N8, the estimate-number change) and four sources in `context/SOURCES.json`.
+
+### Wording the gates changed
+
+- The issue sentence can't name the field: "(its Bill to code is blank)" trips the plain-words gate outside a numbered
+  step, so the sentence says "the order itself has no customer number on it" and the field is named in step 4.
+- The last step can't quote the screen's "Exported?: Yes" (the gate's word list has "exported"); it says "The Export
+  status box on the order then says whether it went."
+- "have no main picture" trips the claim check's rule on "no", as before: "are without a main picture".
+- "HubSpot" reads as a field name to the gate: the row says "tickets or emails".
+
+### Tests, golden set, rebuild
+
+`test_import_account.py`: a v0.7 row has its parts (issue, why, steps or drawn choices, "On record"), never opens with a
+label or a count, and each of Kylor's calls that applies to L1 is refused in its old wording ("Sent by hand", "Follows
+products", "[Needs attention]: Reps sent", "What's wrong:", "How to fix it:", "Pictures [Needs attention]", the
+skipped-items lines, the old fix). Golden set v0.54 (class 49; history copy `evals/history/golden_set.v0.53.json`;
+`evals/extract/import_account_v07_l1_build.py`): 4 IA answers regenerated (the four cases on L1's inputs), 2 cases'
+assertion values changed, each logged; no case added or removed.
+
+Rebuild (from the repo root, on the machine that holds the private folder; no database connection, no connector):
+
+```
+python3 -I agents/data_ops/rules/import_account.py --as-of 2026-11-11
+```
+
+It reads the saved reads of November 11, 13, 17 and 18 and writes
+`~/scratch/dataops/private/runs/import_account_2026-11-11/` (`L1.json` to `L6.json`, each with its `verified` field, and
+`import_account_2026-11-11.html`). Not verified, not graded.
+
+Path: step 5b (import account). Moved: the v0.7 sample for L1 (the page pattern, every Resend condition in one pass,
+three reads for L1, golden set v0.54, the private page rebuilt). Not touched: the other five pages' text, "Live" for
+set-at-setup files, L2's picture sync and Sales Portal line, any verifier pass, Kylor's grades, main, any company repo,
+any client org.

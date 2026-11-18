@@ -462,3 +462,24 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     change still open, what we can't count) go to the support section.
     (e) The finer layout of coming in and going out is parked (Kylor: "no need to focus on niche little ui/ux things
     for now").
+
+## Added 2026-11-18 (Kylor's read of the import account pages; added by the builder on the orchestrator's instruction)
+
+53. **Where Kylor's words of 2026-11-18 differ from item 52's, his words win** (`plan/tasks/IMPORT_ACCOUNT.md`, "v0.7:
+    Kylor's read of 2026-11-18", which holds his nine calls in full). What changes against 52:
+    (a) 52(a)'s rhythm words for the reader: "sent by hand" is "Manual import; last updated <day>"; "Set at setup" is
+    "Live", with when it was loaded; "follows products" is not said, the line says when it last updated.
+    (b) 52(a)'s "a follows-products file needs attention ... when products added since its last update lack it":
+    products without a main picture or a story are Confirm, never Needs attention; "these are right as they are" stops
+    the flag for those products. Needs attention is kept for what costs the client an order or data.
+    (c) 52(d): a row opens with the issue itself in one plain sentence, then why it matters, then the fix as numbered
+    steps that say where to click; a count that names no issue is a detail. An open ticket on the issue is named on
+    the row; otherwise "nothing on record".
+    (d) Item 44 for the reader: an inventory file that lists items eCat doesn't have is never flagged and never called
+    skipped; at most one neutral line in the details.
+    (e) A Confirm row draws its reply choices (yes and stop flagging; no and fix it; notes). Drawn only: nothing is
+    wired and nothing is sent, so bar condition 6 and the charter's "nothing reaches a client" are unchanged.
+    (f) A file is listed only for a product the client subscribes to; tickets and HubSpot activity are read before
+    anything is flagged.
+    Built one page first (L1, `rules/import_account.py` `V07_PAGES`); the other five keep item 52's words until Kylor
+    has read the sample. Changing a saved answer for this is edit class 49.

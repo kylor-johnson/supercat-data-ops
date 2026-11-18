@@ -39,7 +39,7 @@ SECTIONS = ("order_push", "order_rule", "feed", "intent", "error_email", "known_
 # is {"file": a data_in or data_out field (or "orders", "orders_never_reached"), "says": one plain sentence, pseudonymous,
 # dated, "explains": {kind: ...}}; kind is one of KNOWN_EXPLAINS. A line it explains says "Known: ..." and raises no row.
 KNOWN_EXPLAINS = ("missed", "message", "order_type", "unsaved", "note", "resubmissions", "lead", "related_item",
-                  "order_written")
+                  "order_written", "on_record")
 # A data_in line's rhythm in the import account (LOCKED 52(a)): {"kind": one of ACCOUNT_RHYTHMS, "rests_on": what it
 # rests on, in plain words}; an automated file also says "every" (ACCOUNT_EVERY); a set-at-setup file its
 # "setup_month" (YYYY-MM); "last" (YYYY-MM-DD) dates a file the import history can't show (a price list kept as a

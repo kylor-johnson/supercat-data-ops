@@ -42,6 +42,7 @@ READS: dict[str, object] = {
     "import_account_reads.PRODUCT_NAMES_SQL": (None, {"items": ["A-1", "B-2"]}),  # the import account's names read
     "import_account_reads.UNSAVED_ORDERS_SQL": (("audit_log_entries", "created_at"), {"from": FROM, "to": TO}),
     # the import account v0.6 (LOCKED 52): Kylor's 7 reads
+    "import_account_reads.SUBSCRIPTIONS_SQL": (None, {}),  # v0.7: the client's subscriptions by plan name
     "import_account_reads.ORDER_FIELDS_SQL": (("org_users", "last_ipad_login_at"), {"from": FROM}),
     "import_account_reads.FOLLOWS_PRODUCTS_SQL": (("products", "last_modified_at"),
                                                   {"from": FROM, "to": TO, "show": ["story", "picture"], "story_day": "2026-07-09",
@@ -159,6 +160,13 @@ REFUSE: list[tuple[str, int, str, dict, tuple | None]] = [
     ("field assignments with the path under OR", 4,
      "SELECT j.user_type_id FROM order_custom_fields_user_types j WHERE (j.order_custom_field_id IN (SELECT id FROM "
      "order_custom_fields WHERE organization_id = :org_id) OR j.user_type_id = 5) LIMIT 10", {}, None),
+    # the import account v0.7: subscriptions and their plans
+    ("subscriptions, no org filter", 3, "SELECT s.status FROM subscriptions s WHERE s.id = 5 LIMIT 10", {}, None),
+    ("subscriptions of another org", 4, "SELECT s.status FROM subscriptions s WHERE s.organization_id = 77 LIMIT 10", {}, None),
+    ("plans read on their own (every client's plan list)", 3, "SELECT p.name FROM subscription_plans p LIMIT 50", {}, None),
+    ("plans through another org's subscriptions", 4,
+     "SELECT p.name FROM subscription_plans p WHERE p.id IN (SELECT subscription_plan_id FROM subscriptions WHERE "
+     "organization_id = 77) LIMIT 10", {}, None),
     ("inbound emails, declared window missing", 6,
      "SELECT i.status FROM inbound_emails i WHERE i.organization_id = :org_id LIMIT 20", {}, ("inbound_emails", "created_at")),
 ]

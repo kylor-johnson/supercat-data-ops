@@ -572,6 +572,41 @@
     "HS-15606"
    ],
    "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
+  },
+  {
+   "id": "L1-N7",
+   "section": "known",
+   "field": "orders",
+   "label": "Verified",
+   "source": [
+    "HS-15629",
+    "R-1118-helpscout",
+    "R-1118-hubspot"
+   ],
+   "value": {
+    "file": "orders",
+    "says": "nothing with the client about this order in tickets or emails (read November 18); a SuperCat note of November 13, on a ticket about another order, lists it as still not sent.",
+    "explains": {
+     "on_record": "no_customer_number"
+    }
+   }
+  },
+  {
+   "id": "L1-N8",
+   "section": "known",
+   "field": "orders",
+   "label": "Verified",
+   "source": [
+    "R-1118-hubspot",
+    "HS-15629"
+   ],
+   "value": {
+    "file": "orders",
+    "says": "on November 4 the client asked for the eCat order number, not the customer's PO number, as the estimate number in QuickBooks, since QuickBooks didn't take a second order with a PO number already used; on November 13 SuperCat wrote that the setting was now the eCat order number. Before that, QuickBooks didn't accept an estimate number longer than 21 characters or one already used (the November 13 ticket). The setting itself hasn't been read since November 10.",
+    "explains": {
+     "note": true
+    }
+   }
   }
  ]
 }
