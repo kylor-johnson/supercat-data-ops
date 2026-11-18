@@ -489,3 +489,22 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     sample" is retired: the next round builds L2 to L6 to this item. No freeze is required first; he is asked to freeze
     a page each time he reads, never waited on. This item also authorises adding his wording calls of 2026-11-17 and
     2026-11-18 to `COMMUNICATION.md` ("Kylor's wording calls"), which the builder and the check read from now on.*
+
+54. **Sentences come from one pattern list, not composed in place** (Kylor, 2026-11-18, evening, on an approach he
+    proposed: "we could implement this approach (similar to felix) instead of relying on a communications standards
+    doc (this will likely need to be tuned based on future edits and feedback i have)"; then "should we wait to apply
+    the above until the builder finishes and i provide feedback so you can encorporate that"). Measured then: the six
+    v0.7 pages held 313 distinct sentence shapes.
+    (a) `rules/import_account.py` stops composing sentences on a v0.7 page. Each situation has one pattern with
+    named slots for its facts (date, count, amount, ERP name, customer, file), in one table; the status words and
+    rhythm labels of the wording table are part of it. A v0.7 sentence not rendered from a pattern fails the build.
+    (b) A situation with no pattern fails the build and is listed for Kylor with the facts it would use; it is never
+    moved to "What we couldn't check" (that section means a read we couldn't make).
+    (c) `COMMUNICATION.md` carries the readable copy of the pattern list, generated from the table; a test fails if
+    the two differ. Its section "When a model writes or rewords" comes out: no model rewords a page. "Kylor's wording
+    calls" stays as the record of his calls the patterns cite.
+    (d) A change to a pattern's words alone is a wording change (the fast path, `plan/PROCESS_REVIEW_PLAN.md` §14 B).
+    A change to a slot's fact or a status rule is not.
+    (e) Left alone: `plain_words.py`, `banned_claims.json`, the old card statuses in `templates.json` and their golden
+    cases. Changing a saved answer for this is edit class 49.
+

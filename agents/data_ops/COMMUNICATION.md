@@ -102,6 +102,14 @@ table in `rules/import_account.py` cites a line here. Where a call of Nov 18 dif
 - Never **"this period"**, **"since at least"** or **"as far back as we read"**: "why does it say things like 'this
   period'" (Nov 17). The read window is said once, in the footer.
 
+**Naming (2026-11-18, late)**
+- The client's own systems are "your": "didn't reach your order system" (Nov 18). The ERP by its name wherever we know
+  it; "order system" alone is "worded weird".
+- A row's face never says what we can't see ("isn't something we can see", "can't be seen from eCat"); that goes to
+  the support section.
+- A file is named by what it does for the client, not by a surface they don't have ("Sales Portal invoices" for a
+  client without the Sales Portal is "a bit misleading", Nov 18).
+
 **Inventory**
 - An inventory file that lists items eCat doesn't have is normal and is never flagged and never called **"skipped"**.
   At most one neutral line in the details: the file covers more products than are in eCat, and stock loads only for

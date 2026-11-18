@@ -1,6 +1,6 @@
 # Task note: the per-client import account (1.0's lead output, LOCKED 49)
 
-**Status (2026-11-18, evening): the process review is applied; the next round is below ("Next round"): one fresh builder rolls the L1 v0.7 pattern to L2 to L6, then one check. Branch `do/import-account`, not merged. No page is frozen yet.**
+**Status (2026-11-18, late): v0.7 on all six pages (`c2d9ef4ff`); Kylor read them ("much better"); his notes and the pattern list (LOCKED 54) are the next builder's round, below ("Pattern round"); then one check. Branch `do/import-account`, not merged. No page is frozen yet.**
 
 Written 2026-11-13 by the orchestrator after Kylor's north star (top of `CHARTER.md`). Not started. **No new reads**:
 the rerun's saved reads (`~/scratch/dataops/private/raw/live_2026-11-11/rerun/`) are the data. One read is listed for
@@ -540,4 +540,72 @@ what each page now leads with, the conditions list per fix step, what was not bu
 
 **Bounds:** no reads beyond item 1; nothing to a client or org; never touch agent-factory, supercat_server or
 supercat-4.0 (`git show` only); no subagents; don't touch Notion; never merge.
+
+## Kylor's read of the six v0.7 pages (2026-11-18, late), one numbered list
+
+Pseudonyms here; his words and screenshots are in the private `reports/kylor_read_2026-11-18_late.md`. Each item says
+whether it is wording (a pattern's words) or a fact (a read, a status or a fix step).
+
+1. **Overall:** "much better". The look of the page "could use a TON of work", saved for later (52(e) stands).
+2. **Orders sent from an iPad that never reached Admin** (fact and pattern). From support's tickets (summary in the
+   private file): the rep submits, the office gets the order email, and the order never reaches Admin. The email and the
+   server send are separate; a failed send is not retried on the next sync; the order stays on that iPad until the rep
+   submits it again, and the new number ends in -1. Support's fix is operational: resubmit on Wi-Fi, or re-enter it if
+   it is gone from the device; one was recovered into Admin by hand. Tickets he named for our six: L6 #15595, L1
+   #15606, L5 #15431 (shape: email arrived, order didn't); and to ignore as different shapes: L1 #15629 (QuickBooks PO
+   too long), L3 #15633 (NetSuite permission), L2 #15444 (cart cleared). Every "sent from an iPad and isn't saved" row
+   (L2, L3, L6) is checked against this: the fix steps say what the rep and the admin do in that order (Order Recovery
+   where a synced draft exists, else resubmit on Wi-Fi, and how to tell a -1 resubmit already happened), each from
+   server code; the ticket is named on its row where it is the same order.
+3. **L1, the stuck order** (wording): the fix is right ("either the order doesnt have a customer number ... or it
+   doesnt correspond to a customer in quickbooks (which is likely bc they dont exisit in quickbooks)"), "maybe a tad
+   confusingly worded still". The customers file is the client's daily QuickBooks import.
+4. **L1, "Sales Portal orders" and "Sales Portal invoices"** (fact, then wording): he believes L1 has eCat iPad and eCat
+   Online, not the Sales Portal, and the sales data is there so reps see sales history on the iPad. Settle from the
+   org's settings and server code which surface reads these files; name the files by what they do for the client.
+5. **L2, the order sent but not saved** (wording and fact): "makes ZERO sense": the row doesn't say why the order went
+   no further than eCat; "didn't go to the client's order system" should read "didn't reach your order system", and
+   "order system" is "worded weird": name L2's ERP. Check it against item 2 and the HelpScout tickets; support met the
+   client this week: read Fathom for that meeting.
+6. **L2, the order with no Warehouse** (fact): "equally as confusing": same checks as item 5.
+7. **L2, the 8 orders and 1 quote of June 3 to August 7** (fact and wording): "confusing as hell". Settle whether they
+   fall before L2's order integration went live (LOCKED 26: failures before go-live are build noise, not a row).
+8. **L3, the $5,300 order** (fact): he logged support's emailed answer to HubSpot; re-read L3's HubSpot activity and
+   make the row pointed (if it shows the order is in NetSuite, the row isn't Needs attention).
+9. **L4** (fact): he logged internal emails to HubSpot, including the client's list of products that can be removed (a
+   sheet with the client's comments, "Remove" on several items). Re-read L4's HubSpot activity; a product or link the
+   client asked to remove is intended, not a Confirm.
+10. **L6, customer AJ55** (fact, then wording): settle from the context record whether the customers file comes
+    automated from the client's ERP or is updated by hand; the fix says where to correct it accordingly ("if so, then
+    the fix is they need to update that on their end").
+11. **L6, the $8,983 order** (fact): check against item 2 and ticket #15595.
+
+**Reads these need** (Kylor's words count as his yes; one client at a time, read-only, saved with receipts under
+private `raw/live_2026-11-18/import_account/`): HubSpot activity again for L3 and L4; the HelpScout threads named in item
+2 for the six; Fathom for support's meeting with L2 this week. Nothing else.
+
+## Pattern round (2026-11-18, late; LOCKED 54 with the list above)
+
+One fresh builder on `do/import-account`. Estimate 350k to 500k tokens. Read first: this list, LOCKED 53 and 54,
+`COMMUNICATION.md`, the private page, the builder's last stop (`c2d9ef4ff`, handoff fields 8 to 10).
+
+1. **The reads above,** then the facts in items 2, 4 and 6 to 11, settled from reads, server code, the context record
+   and the client build notes. Never ask Kylor what those settle.
+2. **The pattern table** (LOCKED 54): one entry per situation, each with its parts (opener; why it matters; numbered
+   steps saying where to click; on record) and named slots; slot formatting handles one and many, lists, money and
+   dates. Status words and rhythm labels join it. Situations are shared across clients: two that read the same are
+   one. Write the patterns to Kylor's calls in `COMMUNICATION.md` and this list (items 3, 5, the ERP by name, "your" for
+   the client's own systems, nothing that reads "can't be seen" or "isn't something we can see" on a row's face).
+3. **Every v0.7 sentence rendered from the table;** a free sentence on a v0.7 page fails the build; a situation with no
+   pattern fails the build and is listed at Stop 2 with the facts it would use.
+4. **`COMMUNICATION.md`'s pattern section generated from the table,** with a test that fails if they differ; remove
+   "When a model writes or rewords".
+5. **A facts-unchanged test:** each v0.7 line cites the same facts before and after, except lines this list changed;
+   print the changed ones.
+6. Every gate, as in "Next round" item 10; golden set under class 49, logged, history copy; the private page rebuilt;
+   the name scan and the hand grep.
+
+**Stop 2:** pushed, not merged; handoff fields 2, 8, 9, 10. Report: per numbered item above, what changed and its
+source; the number of patterns and situations; any situation without a pattern; tokens spent. "Path: step 5b. Moved:
+... Not touched: ...".
 

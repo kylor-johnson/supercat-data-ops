@@ -19,9 +19,10 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
    anything"; the L1 sample "too in the weeds"; the client reviews "kept going in circles ... nothing was really getting
    fixed and TAKING FOREVER to re-run each one"; "overall the data is right but still being surface[d] in a bit of a
    weird way".
-5. **Next action (one).** A fresh builder works `plan/tasks/IMPORT_ACCOUNT.md` "Next round": the five clients' allowed
-   reads, the wording table, the L1 pattern on L2 to L6, status words citing their fact, every gate. Then one check.
-6. **LOCKED items it may touch.** 29 (sorting findings), 44 (inventory extras quiet), 45 (three parts), 49 (the import
+5. **Next action (one).** Kylor read the six v0.7 pages on 2026-11-18 late ("much better"; notes in the task note,
+   "Kylor's read of the six v0.7 pages"). A fresh builder works the task note's "Pattern round" (his eleven notes and
+   the pattern list, LOCKED 54). Then one check. Asked at his read: freeze a page? Not answered.
+6. **LOCKED items it may touch.** 29 (sorting findings), 54 (the pattern list), 44 (inventory extras quiet), 45 (three parts), 49 (the import
    account; edit class 49 for saved answers), 52 and 53 (rhythm and status words; 53 wins where they differ). No new
    item.
 7. **The round's one review question.** Does each row lead with the issue in one plain sentence, is each file judged
@@ -29,8 +30,10 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
 8. **Reads he allowed and not yet run.** None: the November 18 reads for L2 to L6 ran (subscriptions through the read
    guard; HelpScout; HubSpot), saved under private `raw/live_2026-11-18/import_account/`. One slip, said here and in the
    evidence record: one HelpScout query covered L3 and L4 together.
-9. **Rounds and tokens.** Checks used: 0 of 2. Estimate for this round: builder 600k to 700k, one check 400k to 500k,
-   one fix pass about 150k. The builder spent about 560k (its own count, not metered), under its estimate.
+9. **Rounds and tokens.** Checks used: 0 of 2. Spent: the v0.7 builder about 500k (metered; its own count 560k).
+   Next: the pattern-round builder 350k to 500k, then one check 400k to 500k, one fix pass about 150k; about 1.4M to
+   1.65M for the round in all, against the 1.2M to 1.6M stated with the pattern list. A second check only if a lead
+   row or fix step is wrong.
 10. **Still open on the pages** (detail in `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`, "v0.7 on all six pages"):
     - Binding figures to metric and period isn't built: the next session's first item (`plan/KNOWN_LIMITS.md` row 21).
     - No page verified for v0.7: the one check is next; its first question is whether each fix step's conditions list
