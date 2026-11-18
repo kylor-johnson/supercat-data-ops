@@ -1,8 +1,8 @@
 {
  "code": "L6",
  "as_of": "2026-11-11",
- "version": "0.5",
- "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","product_names":"ok","unsaved_orders":"ok"},
+ "version": "0.6",
+ "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","product_names":"ok","unsaved_orders":"ok","follows_products":"ok","order_fields":"not read","census":"ok"},
  "text_from": "2026-09-27",
  "messages": [
   ["warning","Product not found, record ignored., BaseItemCode=ITEM-3805"],
@@ -2045,6 +2045,7 @@
   {"at":"2026-11-11 08:16:50","feed":"Portal Orders","fatal":0,"lines":0,"warnings":1,"msgs":[250]},
   {"at":"2026-11-11 08:16:50","feed":"Portal Invoices","fatal":0,"lines":0,"warnings":0,"msgs":[]}
  ],
+ "older": {"Customers":{"updates":191,"days":184,"first":"2026-05-10 07:10","last":"2026-11-10 08:16"},"Images":{"updates":49,"days":25,"first":"2026-05-13 20:12","last":"2026-11-05 01:26"},"Inventory":{"updates":190,"days":184,"first":"2026-05-10 07:10","last":"2026-11-10 08:16"},"Portal Invoices":{"updates":191,"days":184,"first":"2026-05-10 07:10","last":"2026-11-10 08:16"},"Portal Orders":{"updates":190,"days":184,"first":"2026-05-10 07:10","last":"2026-11-10 08:16"},"Product Stories":{"updates":18,"days":8,"first":"2026-05-13 21:48","last":"2026-11-02 21:02"},"Products":{"updates":225,"days":88,"first":"2026-05-11 17:32","last":"2026-11-10 00:45"},"Sales Data":{"updates":190,"days":184,"first":"2026-05-10 07:10","last":"2026-11-10 08:16"}},
  "customers_now": 3479,
  "products": [
   "ITEM-6439",
@@ -4178,6 +4179,8 @@
  "with_stock_row": 991,
  "item_names": {"ITEM-7380":{"name":"Product ITEM-7380","retired":true},"ITEM-3096":{"name":"Product ITEM-3096","retired":false},"ITEM-7764":{"name":"Product ITEM-7764","retired":false},"ITEM-2151":{"name":"Product ITEM-2151","retired":false},"ITEM-6439":{"name":"Product ITEM-6439","retired":false},"ITEM-4872":{"name":"Product ITEM-4872","retired":false},"ITEM-4348":{"name":"Product ITEM-4348","retired":false},"ITEM-7344":{"name":"Product ITEM-7344","retired":false},"ITEM-6523":{"name":"Product ITEM-6523","retired":false},"ITEM-4204":{"name":"Product ITEM-4204","retired":false},"ITEM-2232":{"name":"Product ITEM-2232","retired":false}},
  "unsaved": [{"number":"NAME-8831","last_sent":"2026-10-16 14:29:54","sent_total":"1232","type":"Quote","customer":"Test498","customer_num":null,"rep_first":"NAME-1931 ","rep_last":"NAME-6391","items":0},{"number":"NAME-5648","last_sent":"2026-10-16 14:45:09","sent_total":"3538","type":"HFC","customer":"TEST STORE1","customer_num":"TEST1","rep_first":"NAME-1931 ","rep_last":"NAME-6391","items":5},{"number":"NAME-3302","last_sent":"2026-10-16 20:25:39","sent_total":"8983","type":"Confirmed","customer":"NAME-2198","customer_num":"NAME-7744","rep_first":"NAME-1931 ","rep_last":"NAME-6391","items":25}],
+ "follows": {"read_on":"2026-11-17","days":{"story":"2026-11-02","picture":"2026-11-05","stock":"2026-10-12","price":"2026-10-12"},"to":"2026-11-12","gaps":{"story":0,"picture":0,"stock":0,"price":0},"rows":[]},
+ "order_fields": null,
  "settings": {"export_type":"","skip_nonconfirmed":false,"error_email_recipient_count":4,"order_email_recipient_count":1,"backup_order_email_recipient_count":0},
  "orders": {"by_type":null,"waiting":null,"failed":null,"sent_stored":{"orders_sent":427,"stored":420,"repeats_same_total":4,"open_changed_revisions":0,"open_nothing_stored":3,"open_with_draft":3,"open_restorable_from_admin":2},"held":null},
  "scrubbed": true

@@ -233,7 +233,12 @@
     "schedule": "daily 06:00 UTC",
     "effect": "replace",
     "since": "2026-10-20",
-    "plain": "nightly from QuickBooks (SuperCat's job)"
+    "plain": "nightly from QuickBooks (SuperCat's job)",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "SuperCat's nightly job from QuickBooks (deploy schedule); it came in at its nightly hour on 19 of the 23 nights since October 20"
+    }
    },
    "label": "Verified",
    "source": [
@@ -255,7 +260,12 @@
     "schedule": "daily 07:00 UTC",
     "effect": "replace",
     "since": "2026-10-20",
-    "plain": "nightly, built from QuickBooks stock (SuperCat's job)"
+    "plain": "nightly, built from QuickBooks stock (SuperCat's job)",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "SuperCat's nightly job from QuickBooks (deploy schedule); the import history since October 20"
+    }
    },
    "label": "Verified",
    "source": [
@@ -276,7 +286,12 @@
     "schedule": "daily 07:30 UTC",
     "effect": "replace_unless_delta",
     "since": "2026-10-20",
-    "plain": "nightly from QuickBooks invoices (SuperCat's job)"
+    "plain": "nightly from QuickBooks invoices (SuperCat's job)",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "SuperCat's nightly job from QuickBooks (deploy schedule); 23 updates on 23 days since October 8"
+    }
    },
    "label": "Verified",
    "source": [
@@ -298,7 +313,12 @@
     "schedule": "daily 07:30 UTC",
     "effect": "replace_unless_delta",
     "since": "2026-10-20",
-    "plain": "nightly, one per QuickBooks invoice (SuperCat's job)"
+    "plain": "nightly, one per QuickBooks invoice (SuperCat's job)",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "SuperCat's nightly job from QuickBooks (deploy schedule); 23 updates on 23 days since October 8"
+    }
    },
    "label": "Verified",
    "source": [
@@ -318,7 +338,11 @@
     "mover": "the client by FTP; a QuickBooks catalog file goes to the reports folder for a person to move",
     "schedule": "by hand (the QuickBooks catalog job runs daily 06:30 UTC; its file waits in reports)",
     "effect": "delta_if_clean",
-    "plain": "sent by the client by FTP when they choose (a products file plus a go file)"
+    "plain": "sent by the client by FTP when they choose (a products file plus a go file)",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "the client sends it by FTP when they choose: 35 updates on 18 days in the six months to November 10"
+    }
    },
    "label": "Verified",
    "source": [
@@ -340,7 +364,11 @@
     "mover": "a picture in the FTP images folder; who puts it there: NOT CHECKED",
     "schedule": "picked up every 3 minutes by the image import (the KB says within 15)",
     "effect": "add",
-    "plain": "the FTP pictures folder"
+    "plain": "the FTP pictures folder",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "the FTP pictures folder; 43 updates on 16 days in six months, on or next to products update days"
+    }
    },
    "label": "Inferred",
    "source": [
@@ -358,7 +386,11 @@
     "mover": "by hand (one load in six months)",
     "schedule": "by hand",
     "effect": "replace",
-    "plain": "by hand, rarely"
+    "plain": "by hand, rarely",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "one update in six months (July 9); LOCKED 52(a): stories follow products"
+    }
    },
    "label": "Inferred",
    "source": [
@@ -406,7 +438,8 @@
     "what": "the QuickBooks catalog file",
     "how": "left in the client's FTP reports folder daily",
     "plain": "the QuickBooks catalog file, left in the client's FTP reports folder each day",
-    "plain_what": "Not counted here: nothing in what we read shows whether the client picks it up."
+    "plain_what": "Not counted here: nothing in what we read shows whether the client picks it up.",
+    "account": "support"
    },
    "label": "Verified",
    "source": [

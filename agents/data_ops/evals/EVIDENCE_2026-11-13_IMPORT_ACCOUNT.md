@@ -143,10 +143,17 @@ private folder:
 python3 -I agents/data_ops/rules/import_account.py --as-of 2026-11-11
 ```
 
-It reads only saved files (`~/scratch/dataops/private/raw/live_2026-11-11/rerun/` and `.../import_account/`, plus the
-context records) and writes `~/scratch/dataops/private/runs/import_account_2026-11-11/` (`L1.json` to `L6.json` and
+It reads only saved files (`~/scratch/dataops/private/raw/live_2026-11-11/rerun/` and `.../import_account/`, the saved
+six-month census in `raw/every_load_2026-11-10/results/`, plus the context records) and writes
+`~/scratch/dataops/private/runs/import_account_2026-11-11/` (`L1.json` to `L6.json` and
 `import_account_2026-11-11.html`). No database connection. `--freeze` refreshes the scrubbed fixtures in
 `evals/fixtures/import_account/`; `--from-fixtures` builds from them (no real names).
+
+**Where each output's verified mark lives (since v0.6):** each run record (`L1.json` to `L6.json`) has a top-level
+`"verified"` field. The builder writes `null`; the verifier sets `{"by": ..., "on": ..., "record": "evals/VERIFY_<date>.md"}`
+for a page it checked right (LOCKED 45(c)). The private page prints "Not yet verified." or the mark under each client's
+name. A rebuild resets every mark to `null`, so a mark always belongs to the build it sits on. The v0.5 page the fifth
+pass verified is kept privately in `reports/import_account_v05_723856d66/`.
 
 ## The first verifier pass, fixed (2026-11-17; `evals/VERIFY_2026-11-13.md`, the orchestrator's rulings)
 
@@ -271,3 +278,174 @@ the fourth pass. `rules/import_account.py` v0.5, `rules/context_record.py`, the 
 - Page text against v0.4: only those lines and the page footer changed.
 
 Gates after the rebuild: see the commit's report.
+
+
+## v0.6: each file against its own rhythm, what needs the reader first (2026-11-17; LOCKED 52)
+
+Kylor read the six verified v0.5 pages and they were not sendable (`plan/LOCKED.md` item 52; `plan/tasks/IMPORT_ACCOUNT.md`,
+"Kylor on the six pages (2026-11-17), and v0.6"). Built to that section. `rules/import_account.py` v0.6,
+`rules/import_account_reads.py`, `rules/read_guard.py`, `rules/context_record.py`, the six context records, `context/SOURCES.json`.
+Built and checked on saved reads and the 7 reads below; **not re-verified, not graded.**
+
+### What changed
+
+- **Rhythm (52(a)).** Every incoming file's record line carries a `rhythm`: automated (with how often), by hand, set at
+  setup (with its month) or follows products, and what that rests on. An automated file needs a row only when its latest
+  expected update is missing or wasn't used, or more than one of its last seven was missed; the older misses, each still
+  dated at the nightly hour, are the file's details. A by-hand file says its last update and is never missed. A
+  set-at-setup file says its month. A follows-products file says its last update and needs a row only when products added
+  or changed since then lack what it brings.
+- **Status words (52(b)).** Up to date, Needs attention, Confirm, Set at setup, Not set up. The old seven fail as
+  statuses (`_line()` asserts; the test tries each). Unread import messages no longer change a status: the file is
+  judged by what came in and the unread part is said under "What we couldn't check".
+- **Layout (52(c)).** The lines with a row lead, each saying coming in or going out; everything else is one list, in a
+  fixed order by kind (`ORDER_IN`); then "For SuperCat support" and "What we couldn't check"; the window is said once, in
+  the footer. "This period", "since at least" and "as far back as we read" are nowhere on a page (tested).
+- **Rows (52(d)).** One plain sentence with the customer, the amount and the date; the order number, the rep and the
+  import message sit in the row's details. A row passes the client card's word list as well as support's (no second
+  person, no "because", no import-log words), so it reads the same to a client's admin and to support. Where a setting
+  would stop it happening again the row has a fourth part, "To stop it happening again". A Confirm row has four parts:
+  what we see, the question, what happens on yes, what happens on no. Known lines no longer lead: they sit in a file's
+  details or in the support section.
+- **What moved to the support section:** updates outside the nightly run ("Not in our notes"), the quiet-lines calls, the
+  retry change still open (L1), orders from before go-live (L1), the reports folder (L1), resubmitted orders and the
+  read listed for them (L5), orders that failed and then went through, build-time and test orders, Hold for Confirmation
+  with its Known line (L3), no one getting error emails where a file is automated (L4; Stop 1 ruling 3 keeps it off the
+  client's rows), and what tickets say about orders. "Orders that never left an iPad" is no longer a line.
+
+### Each file's rhythm per client, and what it rests on
+
+The words after each file are the record line's `rests_on`; counts are from the saved six-month census (May 10 to
+November 10) and the saved import history (August to November 11).
+
+| Client | Automated | By hand | Follows products | Set at setup |
+|---|---|---|---|---|
+| L1 | Customers, Inventory, Sales Portal orders and invoices: nightly, SuperCat's jobs from QuickBooks (deploy schedule; the nightly hour is the feed line's) | Products (the client by FTP when they choose: 35 updates on 18 days in six months) | Pictures (43 updates on 16 days); Product stories (one update in six months, July 9) | none |
+| L2 | Products, Categories, Product stories, Inventory: nightly, one SuperCat job (deploy schedule; 230 updates on 183 days) | Customers (18 updates on 14 days); Picture sync (SuperCat runs it now and then; last September 29) | Pictures (the FTP folder); Price list (a setting merged into each day's products file; last upload November 2, the saved settings read) | none |
+| L3 | none | Products (21 updates on 13 days since August 12); Customers (6 on 4 days) | Pictures | Inventory (one setup file, August 12; Kylor, November 10) |
+| L4 | Inventory: nightly (99 days of six months; 31 of 31 nights to November 11) | Products (SuperCat builds it: 26 updates on 12 days); Customers (3 updates, last August 28) | Product stories (8 updates on 5 days, last September 24); Pictures | none |
+| L5 | Products, Inventory, Customers: through the day (7,467, 4,004 and 2,233 updates in six months), judged by day | none | Pictures (77 updates on 21 days, last October 15) | Options, Option groups, Matrix options (May 26 to June 4): June; Option pictures (May 29): May |
+| L6 | Customers, Inventory, Sales history, Sales Portal orders and invoices: nightly, the client's daily bundle (184 of 184 days) | Products (225 updates on 88 days) | Product stories (18 updates on 8 days, last November 2); Pictures (49 on 25 days, last November 4 Eastern) | none |
+
+Weekly, monthly and twice-daily files are built and tested (`_slots()`, the weekly case in the test) but none of the six
+has one. "Through the day" (L5) is not one of 52(a)'s four named speeds; it is judged by day (see calls below).
+
+### The 7 reads (Kylor's yes, 2026-11-17)
+
+Each bound by `rules/read_guard.py` (`import_account_reads.py --batch v06`), one org, SELECT only, a LIMIT and a date
+window, run once through the Postgres MCP, saved with its receipt and the SQL that ran in the private folder
+`raw/live_2026-11-11/import_account/` (`order_fields_<org>.json`, `follows_products_<org>.json`; a private note there
+says how each was saved). All 7 returned. None failed, none was retried, none is NOT CHECKED.
+
+| # | Read | Org | Rows | What it showed |
+|---|---|---|---|---|
+| 1 | order fields and the user groups each is assigned to | L2 | 39 | 2 order fields: Warehouse (key `warehouse`, Required: yes) and a promo code field (not required). 14 user groups. Warehouse is assigned to 12 of the 14; the 2 without it hold 3 users, each of whom logged in on an iPad since October 12 |
+| 2 | products added or changed since each file's last update that lack a story, picture, stock row or price | L1 | 1 | none lacks a story (since July 9) or a main picture (since November 11) |
+| 3 | the same | L2 | 1 | none lacks a main picture (since November 11) or a price (since November 2); 4 lack a story since October 12 (stories are automated for L2, so not on the page) |
+| 4 | the same | L3 | 40 | none lacks a main picture; 58 lack a stock row since the August 12 setup file; all 154 lack a story (L3 has no stories file, so not on the page) |
+| 5 | the same | L4 | 12 | 7 lack a main picture since November 5; 156 lack a story since September 24; 43 lack a stock row (the nightly file's own count; not a follows-products file) |
+| 6 | the same | L5 | 1 | none lacks a main picture (since October 15) |
+| 7 | the same | L6 | 1 | none lacks a story (since November 2) or a main picture (since November 5 UTC) |
+
+- **The guard gained two tables**, declared the way the others are: `order_custom_fields` (by its org column) and
+  `order_custom_fields_user_types` (no org column; reached only through the org's own fields, `PATHS`). Five refusals
+  added to `test_read_guard.py` (no org filter, another org, the join table without the path, through another org's
+  fields, the path under OR). No SQL the guard refused was run.
+- **"Added since" is not a column.** `products` has no created date (`db/structure.sql`, supercat_server `d7ba05930`).
+  The read uses `last_modified_at`, which the products import sets on a new or changed product
+  (`product_importer_lib/callbacks.rb:58`; `product_importer_orig.rb:928`) and the stories import when a story changes
+  (`models/importer.rb:366-368`), with an id test: a product whose id is lower than one last changed before the file's
+  day existed before that day, so it is not new. What comes back is "may be new since": the page says "added or
+  changed", and a count of zero is "no product added since then lacks it".
+- **The read's days** are the UTC day of each file's last update (from the saved history), and the period's first day
+  for a kind the client has no follows-products file for. Its upper bound is the saved reads' last day (November 11), so
+  a product changed after that isn't in it.
+- **Read 4 ran on the read's first shape** (the counts on every row, 40 rows, all four kinds listed). The other five ran
+  on a narrower shape of the same read (the counts once, up to 12 products of the kinds the client's files bring),
+  changed before any of them ran, to keep the reply small. `FOLLOWS_PRODUCTS_SQL` is the narrower shape; L3's saved
+  file holds the SQL it ran.
+
+### What read 1 settled for L2's Warehouse row
+
+Required: yes. Assigned to every rep user group: no, 12 of 14. So the second fix is concrete: assign Warehouse to the
+other two groups (Admin Console, Order Custom Fields, Warehouse; the field's edit form lists the user groups,
+`order_custom_fields/_form_assign_user_types.html.erb:14`), since the iPad gets the field only for the groups it is
+assigned to (`organizations/build_organization_hash.rb:338-348`). Not settled: which group the rep who sent the stuck
+order is in (not in the read), so the row does not say why that order came without a Warehouse; that is in "What we
+couldn't check".
+
+### The six pages
+
+| Client | Lines | Needs attention / Confirm rows | Up to date | Set at setup | Not set up |
+|---|---|---|---|---|---|
+| L1 | 9 | Orders to QuickBooks: one order with no customer number (attention, with the setting line: none today). Products: a retired related item, still sold? (confirm) | 7 | 0 | 0 |
+| L2 | 11 | Orders: one unsaved order; one order with no Warehouse (this fix and the setting); 9 older orders, their total, each reason (attention) | 9 | 0 | 1 (Portal history) |
+| L3 | 6 | Orders to NetSuite: one order with no answer back (attention); 2 orders with no amount, meant as real orders? (confirm) | 3 | 1 (Inventory, August) | 1 (Error emails) |
+| L4 | 7 | Pictures: 7 products without a main picture (attention). Products: the related item SuperCat's notes hold as new and priced only in Canada, sold in the US? (confirm). Product stories: 156 products without a story, should they have one? (confirm) | 2 | 0 | 2 (Orders, Error emails) |
+| L5 | 10 | Orders to Business Central: two older orders, a row each (attention) | 5 | 4 (three option files June, option pictures May) | 0 |
+| L6 | 10 | Customers: one customer left out, an email that isn't valid (attention). Orders: one unsaved order (attention) | 8 | 0 | 0 |
+
+L4's related item: the Known line `L4-N3` rests on a new source, `NOTES-L4-PRICE` (SuperCat's build notes for the
+client, private: the pricing review of July 16 and the client follow-up of July 27 record a new item priced in Canada
+and not yet on the US list, and ask for a US price list; the products file built October 28 leaves it out). The line
+says only that; it does not say why the October 28 file left it out, which no note states.
+
+### What stays in "What we couldn't check", per client
+
+- Every client: orders still on an iPad; how many rows a file held; that eCat keeps the day a product last changed and
+  not the day it was added, that a product taken out and brought back counts as old, and that products changed after
+  November 11 weren't in the read.
+- L1: why the nightly runs of November 5 (customers), October 21, 29 and November 11 (inventory) and October 29 (Sales
+  Portal) were missed.
+- L2: the import messages (the read failed twice), so why 346 product lines, 12 category lines and 593 customer lines
+  didn't come in and what 346,145, 8 and 522 warnings say; which user group the stuck order's rep is in; whether a rep
+  can enter the Warehouse again on the iPad for an order already sent.
+- L3: whether the 58 products with no stock row were added after the August setup file or were there before and
+  changed since (the October 12 products update changed every product, so the id test proves none old).
+- L4: nothing beyond the three common lines.
+- L5: whether each order sent from an iPad was saved in eCat (the saved read failed on November 11).
+- L6: why the nightly bundle of October 18 and 19 was missed; what the Sales Portal "complete" warning changes.
+
+### Calls made in the build (for the orchestrator and the verifier)
+
+- **Voice.** A row is written with no person at all ("set the customer up in QuickBooks ..."), held to both word lists,
+  so it would read the same on a client card; the support section stays in the third person. Not second person: the
+  page's readers today are Kylor and support, and the note gate refuses "your".
+- **A related item that isn't in eCat is a Confirm** on L1 too, not only L4: "is it still sold?" is a yes or no.
+- **Orders with no amount that aren't saved are a Confirm** (L3's two $0.00 orders): the charter says never flag what
+  may not be a problem, and whether a $0.00 order was meant as one is the client's to say.
+- **Stories without a row for 156 products is a Confirm** (L4), pictures an attention row: the read can't tell added
+  from changed, and no saved read says whether this client's older products all have stories.
+- **Up to three older orders get a row each** (L5); more are one row with the total and every order in its details (L2).
+- **No one getting error emails is "Not set up"**, with the risk as a support note where a file is automated (L4):
+  Stop 1 ruling 3 stands (never a client row), and 52(d) sends internal facts to support.
+- **A by-hand file with nothing new in the window is "Up to date"** with its last update (L4 customers, August 28): 52(a)
+  says it is never missed, and the five words have no other place for it.
+- **"Through the day" (L5)** is judged by day over the last seven days, and by whether its latest file was used.
+- **An order's date is the day eCat got it.** L5's order that support tracked down in October shows October 6; its
+  order number, in the row's details, carries September 18.
+- **`OLDER_EACH`, `LAST_EXPECTED`** are constants in the module (3 and 7).
+
+### Gates
+
+- Rule output (`run_rules.py`): exit 0; read guard pass (33 reads declared, 62 refusals); the import account test 6
+  pages, 53 lines, 322 sentences checked, 0 failures; golden subset 185/185; claim check 326 outputs, 0 dropped;
+  charter lint 0.
+- Golden set v0.50: 472/472 plain and `--strict` (458 at v0.49; 14 new: seven pass cases and their wrong answers).
+  Class 49, logged before and after in `REGROUND_CHANGES.md`; history copy `evals/history/golden_set.v0.49.json`;
+  written by `evals/extract/import_account_v06_build.py`; release record regenerated by `releases/build_record.py`.
+- Path gate pass. Name scan `--all` run with `set -o pipefail` before each commit, and the staged diff and message
+  grepped by hand for every client, customer, rep, staff and exporter name in the private page and the reads used.
+
+### Evidence kind and state
+
+Fixture: the six frozen inputs (now with the census, the order fields and the follows-products read, scrubbed: user
+group names and product names are tokens) and the IA golden cases on them (20 right answers, 7 wrong ones). Real output: the six private pages,
+rebuilt at the path above. Built: yes. Validated on real output: no (no verifier has re-derived v0.6; no person has
+read it). Accepted: no.
+
+Path: step 5b (import account). Moved: six import account pages rebuilt to LOCKED 52 (each file against its own rhythm,
+the five status words, rows first and in the client's words, the support and couldn't-check sections), the 7 reads run
+and saved, the guard's two new tables, golden set v0.50, the private page rebuilt. Not touched: the verifier pass on
+v0.6, Kylor's grades, the fleet line, any new check, the finer coming-in/going-out layout (parked, 52(e)), main, any
+company repo, any client org.

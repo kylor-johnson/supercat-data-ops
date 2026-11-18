@@ -412,6 +412,10 @@
   "HS-15129": {
    "kind": "ticket",
    "what": "HelpScout 15129, 2026-08-13, census pull (support's order cleanup notice)"
+  },
+  "NOTES-L4-PRICE": {
+   "kind": "doc",
+   "what": "SuperCat's own build notes for this client (private, the implementation folder): the pricing review of 2026-07-16 (a new item, priced in Canada, not yet on the US price list), the client follow-up of 2026-07-27 (asks for a US price list that includes it), and the products file built 2026-10-28, which leaves it out"
   }
  }
 }

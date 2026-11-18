@@ -216,7 +216,12 @@
     "mover": "SuperCat pull job (X1 catalog import, flat items on)",
     "schedule": "daily 04:00 on the job host's clock",
     "effect": "delta",
-    "plain": "daily from the client's catalog system (SuperCat's job), with the client's price list merged in"
+    "plain": "daily from the client's catalog system (SuperCat's job), with the client's price list merged in",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "SuperCat's daily job from the client's catalog system (deploy schedule); 230 updates on 183 days in six months"
+    }
    },
    "label": "Verified",
    "source": [
@@ -237,7 +242,12 @@
     "mover": "SuperCat pull job (X1 catalog import)",
     "schedule": "daily 04:00 on the job host's clock",
     "effect": "replace",
-    "plain": "daily, the same job"
+    "plain": "daily, the same job",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "the same daily job as products"
+    }
    },
    "label": "Verified",
    "source": [
@@ -255,7 +265,12 @@
     "mover": "SuperCat pull job (X1 catalog import)",
     "schedule": "daily 04:00 on the job host's clock",
     "effect": "replace",
-    "plain": "daily, the same job"
+    "plain": "daily, the same job",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "the same daily job as products"
+    }
    },
    "label": "Verified",
    "source": [
@@ -273,7 +288,12 @@
     "mover": "SuperCat pull job (X1 catalog import)",
     "schedule": "daily 04:00 on the job host's clock",
     "effect": "replace",
-    "plain": "daily, the same job"
+    "plain": "daily, the same job",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "the same daily job as products"
+    }
    },
    "label": "Verified",
    "source": [
@@ -291,7 +311,12 @@
     "mover": "uploaded by hand as an org setting (by the client's admin or SuperCat); merged into each day's products file",
     "schedule": "by hand (last upload 2026-11-02)",
     "effect": "rides_products",
-    "plain": "the client's price list, uploaded by hand as a setting"
+    "plain": "the client's price list, uploaded by hand as a setting",
+    "rhythm": {
+     "kind": "follows_products",
+     "last": "2026-11-02",
+     "rests_on": "uploaded by hand as a setting and merged into each day's products file, so it is tied to new products; last upload November 2 (the saved settings read)"
+    }
    },
    "label": "Verified",
    "source": [
@@ -311,7 +336,11 @@
     "mover": "the client sends the file; it is uploaded by hand",
     "schedule": "by hand (18 loads in six months)",
     "effect": "replace",
-    "plain": "the client's customer file, uploaded by hand"
+    "plain": "the client's customer file, uploaded by hand",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "uploaded by hand: 18 updates on 14 days in six months"
+    }
    },
    "label": "Verified",
    "source": [
@@ -329,7 +358,11 @@
     "mover": "a picture in the FTP images folder; who puts it there: NOT CHECKED",
     "schedule": "picked up every 3 minutes by the image import (the KB says within 15)",
     "effect": "add",
-    "plain": "the FTP pictures folder"
+    "plain": "the FTP pictures folder",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "the FTP pictures folder; LOCKED 52(a): pictures follow products"
+    }
    },
    "label": "Inferred",
    "source": [
@@ -347,7 +380,11 @@
     "mover": "SuperCat (not a file type)",
     "schedule": "irregular; last on 2026-09-29",
     "effect": "not_a_feed",
-    "plain": "a picture sync SuperCat runs now and then"
+    "plain": "a picture sync SuperCat runs now and then",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "a picture sync SuperCat runs now and then; none since September 29"
+    }
    },
    "label": "Verified",
    "source": [
@@ -395,7 +432,8 @@
     "what": "none yet: order and invoice history was asked for on 2026-11-06",
     "how": "not built",
     "plain": "Sales Portal order and invoice history",
-    "plain_what": "Not built yet: the client asked for it on November 6."
+    "plain_what": "Not built yet: the client asked for it on November 6.",
+    "account": "not_set_up"
    },
    "label": "Verified",
    "source": [

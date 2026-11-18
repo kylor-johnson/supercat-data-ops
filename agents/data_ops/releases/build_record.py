@@ -22,13 +22,15 @@ RULES = [f"{D}/rules/{f}" for f in ("a1_push_not_resent.py", "a2_rejected_no_rec
                                      "bc_do_08_inventory_overwrite.py", "bc_do_11_customers_refused.py",
                                      "facts.py", "claim_check.py", "load_ledger.py", "checks.py", "read_guard.py", "typed.py",
                                      "context_record.py", "every_load.py", "confirm_once.py", "data_map_reads.py",
-                                     "loaded_count_reads.py")]
+                                     "loaded_count_reads.py", "import_account.py", "import_account_reads.py",
+                                     "plain_words.py")]
 CONTEXT = [f"{D}/context/{f}" for f in ("SOURCES.json", "L1.json", "L2.json", "L3.json", "L4.json", "L5.json",
                                         "L6.json")]
 DATA = [f"{D}/rules/{f}" for f in ("templates.json", "banned_claims.json", "build_defect_map.json", "rubric.json")]
 RUNNERS = [f"{D}/rules/run_rules.py", f"{D}/rules/run_live.py", f"{D}/rules/run_order_truth.py",
            f"{D}/rules/test_foundation.py", f"{D}/rules/test_ledger.py", f"{D}/rules/test_read_guard.py",
            f"{D}/rules/test_outputs.py", f"{D}/rules/test_context.py", f"{D}/rules/test_live_run.py",
+           f"{D}/rules/test_import_account.py",
            f"{D}/plan/check_path.py"]
 EVALS = [f"{D}/evals/golden_set.json", f"{D}/evals/rules_run/golden_set.rules.json", f"{D}/evals/RESULT_v0.26.md",
          f"{D}/evals/claim_cases.json", f"{D}/evals/rules_run/claim_check.json",
@@ -61,6 +63,7 @@ SPEC = {
             "Missing: a field-meaning contract per read in one place (started: plan/history/HARNESS_INVENTORY_ORDER_TRUTH.md, facts), and a service credential (live reads run in Kylor's session).",
         ]),
         "R2": ("implemented", "client context record v0.1", CONTEXT + [f"{D}/rules/context_record.py"], [
+            "2026-11-17 (step 5b, LOCKED 52(a)): every data_in line carries the file's rhythm for the import account (automated with how often, by hand, set at setup with its month, or follows products) and what that rests on; the loader refuses a rhythm it can't judge. A known line can hold what SuperCat's build notes say about a missing related item, with its yes-or-no question.",
             "2026-11-10 (main track step 3, do/context-record): one record per client (context/L1.json to L6.json, live codes only), every line Verified, Inferred or Unknown with its source ids (context/SOURCES.json); rules/context_record.py refuses a line with no source, a Verified line on a summary or the board alone, an Unknown line with a value, and an intent mark without who, when and source (LOCKED 34). The order check (A1 v0.7) reads go-live dates and order-type rules from it; the feed check (FS1 v0.3) reads each feed's rhythm. Only a Verified line can clear or change a finding; an Unknown line is a NOT CHECKED line. No check reads intent marks yet (none recorded).",
             "Before step 3: no written recipe. Inputs are implicit per rule: org id, window, as_of, the RV1 approved-pattern list, the active-org list. For order truth the window is set by code and frozen; the reviewed-period input is built for OT6 v0.3 (reviewed orders from the tickets, set-aside periods by decision; the real briefing is private).",
         ]),
@@ -85,7 +88,8 @@ SPEC = {
             "2026-11-06 (re-grounding fix): the run record is the main output (plan/LOCKED.md items 1 and 2). common.finish() gives every run its run-record line, clean or not, and writes only that line for a clean run; run_rules.py, run_order_truth.py and run_live.py all call it; run_record() carries the line. The golden set asserts it (turn field run_record_line) on every right answer. One line per load for every feed in the run record is Skill 1's next item.",
             "common.run_record(): one JSON per run with contract and template version, rule version, inputs, N of M, the sentence, the support note, the facts it used, banned hits for both and gaps; written by run_order_truth.py to the private folder only (44 current records on 2026-11-03: 26 order-truth, 18 L4; two August records superseded by the briefing runs). Fixture provenance stays in each fixture header.",
         ]),
-        "C2": ("implemented", "golden set v0.41; baseline v4; charter lint", EVALS + FIXTURES, [
+        "C2": ("implemented", "golden set v0.50; baseline v4; charter lint", EVALS + FIXTURES, [
+            "2026-11-17 (step 5b, do/import-account): golden set v0.50 (class 49, LOCKED 52: the import account v0.6). The 13 IA cases take the rule's output under the new status words (Up to date, Needs attention, Confirm, Set at setup, Not set up), each file judged against its own rhythm, rows first; seven new cases, one per behaviour item 52 adds, each with its wrong answer (the same client's v0.5 page). Written by evals/extract/import_account_v06_build.py; every changed value logged in evals/REGROUND_CHANGES.md; 472/472 plain and --strict; rule output 185/185. Fixture evidence; the six private pages are not yet re-verified or graded.",
             "2026-11-10 (main track step 5, do/readable-findings): golden set v0.40 (class M, LOCKED 39: CO1's 19 cases; RV1 and EL1 answers whose lines moved to CO1), a class M follow-up (four saved answers that followed the rule output), and v0.41 (class N, LOCKED 40: every finding that fires on the six rerun clients in five parts). Every changed field logged in full in evals/REGROUND_CHANGES.md; every wrong answer still fails on the same assertions as before. 362/362 plain and --strict; rule output 143/143; claim check 0 dropped.",
             "2026-11-10 (main track step 4, do/every-load): golden set v0.38 and v0.39 (EL1's LOAD-* cases; MS-S1b class L, LOCKED 35); 343/343 plain and --strict; rule output 133/133.",
             "2026-11-10 (do/context-record review round 2): golden set v0.37; one excluded set for the card and the run-record line (an order is not counted only when a record line excludes it; with the order-type rule Unknown it stays counted, NOT CHECKED said). Only CR and SWEEP cases rebuilt; 282/282 plain and --strict; rule output 103/103.",

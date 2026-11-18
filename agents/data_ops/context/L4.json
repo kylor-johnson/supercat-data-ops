@@ -118,7 +118,12 @@
     "mover": "the client's data owner (how the file reaches us: NOT CHECKED; the inbound-email read was refused)",
     "schedule": "daily (119 loads on 99 days since 2026-07-14)",
     "effect": "replace",
-    "plain": "nightly, from the client"
+    "plain": "nightly, from the client",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "it came in on 99 days of the six months to November 10 and every night of the 31 to November 11"
+    }
    },
    "label": "Verified",
    "source": [
@@ -137,7 +142,11 @@
     "mover": "SuperCat builds and loads the file by hand",
     "schedule": "by hand",
     "effect": "delta_if_clean",
-    "plain": "SuperCat builds it by hand from the client's spreadsheet"
+    "plain": "SuperCat builds it by hand from the client's spreadsheet",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "SuperCat builds it by hand from the client's spreadsheet: 26 updates on 12 days in six months"
+    }
    },
    "label": "Verified",
    "source": [
@@ -157,7 +166,11 @@
     "mover": "SuperCat by hand",
     "schedule": "by hand",
     "effect": "replace",
-    "plain": "SuperCat, by hand"
+    "plain": "SuperCat, by hand",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "by hand, 8 updates on 5 days in six months; LOCKED 52(a): stories follow products"
+    }
    },
    "label": "Inferred",
    "source": [
@@ -174,7 +187,11 @@
     "mover": "by hand (3 loads in six months)",
     "schedule": "by hand",
     "effect": "replace",
-    "plain": "by hand, a few times a year"
+    "plain": "by hand, a few times a year",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "by hand: 3 updates in six months, the last on August 28"
+    }
    },
    "label": "Inferred",
    "source": [
@@ -190,7 +207,11 @@
     "mover": "SuperCat loads them by hand",
     "schedule": "by hand",
     "effect": "add",
-    "plain": "SuperCat uploads them by hand"
+    "plain": "SuperCat uploads them by hand",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "SuperCat uploads them by hand with product updates; LOCKED 52(a): pictures follow products"
+    }
    },
    "label": "Verified",
    "source": [
@@ -266,6 +287,26 @@
     "HS-15583"
    ],
    "note": "import account (LOCKED 49(c)): read from tickets and calls before anything is flagged, 2026-11-13"
+  },
+  {
+   "id": "L4-N3",
+   "section": "known",
+   "field": "Products",
+   "label": "Verified",
+   "source": [
+    "NOTES-L4-PRICE"
+   ],
+   "value": {
+    "file": "Products",
+    "says": "SuperCat's build notes from July record it as a new item with a Canadian price and no US price yet, and SuperCat's follow-up asked the client for a US price list that includes it; it isn't in the products file SuperCat built on October 28.",
+    "explains": {
+     "related_item": {
+      "ask": "is {item} sold in the US?",
+      "yes": "send its US price; SuperCat builds this file and puts {item} back in it.",
+      "no": "SuperCat takes {item} out of {whose} related items in the products file."
+     }
+    }
+   }
   }
  ]
 }

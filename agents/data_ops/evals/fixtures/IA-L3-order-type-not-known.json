@@ -169,7 +169,11 @@
      "mover": "SuperCat builds and loads the file by hand",
      "schedule": "by hand",
      "effect": "delta",
-     "plain": "SuperCat builds it by hand from the client's spreadsheets"
+     "plain": "SuperCat builds it by hand from the client's spreadsheets",
+     "rhythm": {
+      "kind": "by_hand",
+      "rests_on": "SuperCat builds and uploads it by hand: 21 updates on 13 days since August 12"
+     }
     },
     "label": "Verified",
     "source": [
@@ -188,7 +192,11 @@
      "mover": "SuperCat loads it by hand",
      "schedule": "by hand",
      "effect": "replace",
-     "plain": "SuperCat uploads the client's list by hand"
+     "plain": "SuperCat uploads the client's list by hand",
+     "rhythm": {
+      "kind": "by_hand",
+      "rests_on": "SuperCat uploads the client's list by hand: 6 updates on 4 days since September 16"
+     }
     },
     "label": "Verified",
     "source": [
@@ -206,7 +214,11 @@
      "mover": "SuperCat loads them by hand",
      "schedule": "by hand",
      "effect": "add",
-     "plain": "SuperCat uploads them by hand"
+     "plain": "SuperCat uploads them by hand",
+     "rhythm": {
+      "kind": "follows_products",
+      "rests_on": "uploaded by hand on products update days; LOCKED 52(a): pictures follow products"
+     }
     },
     "label": "Verified",
     "source": [
@@ -223,7 +235,12 @@
      "mover": "SuperCat, once (2026-08-12)",
      "schedule": "none (no live feed)",
      "effect": "replace",
-     "plain": "no live file yet; one setup file in August"
+     "plain": "no live file yet; one setup file in August",
+     "rhythm": {
+      "kind": "set_at_setup",
+      "setup_month": "2026-08",
+      "rests_on": "one setup file on August 12 and no live inventory file yet (Kylor, November 10)"
+     }
     },
     "label": "Verified",
     "source": [

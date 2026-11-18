@@ -158,7 +158,12 @@
     "mover": "two senders of the same file: the client's ERP partner pushes products.csv by SFTP, and SuperCat's X5 job pulls products and inventory from Business Central",
     "schedule": "the partner every 2 hours (its words); SuperCat's job at minute 0 of hours 0-16, 19-21 and 23",
     "effect": "delta_if_clean",
-    "plain": "two senders: the client's Business Central partner by SFTP, and SuperCat's job from Business Central"
+    "plain": "two senders: the client's Business Central partner by SFTP, and SuperCat's job from Business Central",
+    "rhythm": {
+     "kind": "automated",
+     "every": "hour",
+     "rests_on": "two senders through the day (the partner by SFTP, SuperCat's job most hours): 7,467 updates on 174 days in six months"
+    }
    },
    "label": "Verified",
    "source": [
@@ -179,7 +184,12 @@
     "mover": "SuperCat's X5 job (whether the partner also sends one: NOT CHECKED)",
     "schedule": "minute 0 of hours 0-16, 19-21 and 23",
     "effect": "replace",
-    "plain": "SuperCat's job from Business Central, most hours"
+    "plain": "SuperCat's job from Business Central, most hours",
+    "rhythm": {
+     "kind": "automated",
+     "every": "hour",
+     "rests_on": "SuperCat's job most hours of the day: 4,004 updates on 185 days in six months"
+    }
    },
    "label": "Verified",
    "source": [
@@ -197,7 +207,12 @@
     "mover": "the client's ERP partner by SFTP; SuperCat's own customer load is off (its full process is commented out of the schedule)",
     "schedule": "about 12 loads a day (2,233 in six months)",
     "effect": "replace",
-    "plain": "the client's Business Central partner by SFTP, about 12 a day"
+    "plain": "the client's Business Central partner by SFTP, about 12 a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "hour",
+     "rests_on": "the client's Business Central partner by SFTP, about 12 a day: 2,233 updates on 184 days in six months"
+    }
    },
    "label": "Verified",
    "source": [
@@ -216,7 +231,12 @@
     "mover": "by hand during setup (May 26 to June 4)",
     "schedule": "none since June 4",
     "effect": "replace",
-    "plain": "by hand during setup in June"
+    "plain": "by hand during setup in June",
+    "rhythm": {
+     "kind": "set_at_setup",
+     "setup_month": "2026-06",
+     "rests_on": "5 updates from May 26 to June 4 and none since"
+    }
    },
    "label": "Inferred",
    "source": [
@@ -233,7 +253,12 @@
     "mover": "by hand during setup",
     "schedule": "none since June 4",
     "effect": "replace",
-    "plain": "by hand during setup in June"
+    "plain": "by hand during setup in June",
+    "rhythm": {
+     "kind": "set_at_setup",
+     "setup_month": "2026-06",
+     "rests_on": "7 updates from May 27 to June 4 and none since"
+    }
    },
    "label": "Inferred",
    "source": [
@@ -249,7 +274,12 @@
     "mover": "by hand during setup",
     "schedule": "none since June 4",
     "effect": "replace",
-    "plain": "by hand during setup in June"
+    "plain": "by hand during setup in June",
+    "rhythm": {
+     "kind": "set_at_setup",
+     "setup_month": "2026-06",
+     "rests_on": "6 updates from May 28 to June 4 and none since"
+    }
    },
    "label": "Inferred",
    "source": [
@@ -265,7 +295,12 @@
     "mover": "by hand, once (May 29)",
     "schedule": "none since",
     "effect": "add",
-    "plain": "by hand during setup in May"
+    "plain": "by hand during setup in May",
+    "rhythm": {
+     "kind": "set_at_setup",
+     "setup_month": "2026-05",
+     "rests_on": "8 updates on May 29 and none since"
+    }
    },
    "label": "Inferred",
    "source": [
@@ -281,7 +316,11 @@
     "mover": "a picture in the FTP images folder; who puts it there: NOT CHECKED",
     "schedule": "picked up every 3 minutes by the image import (the KB says within 15)",
     "effect": "add",
-    "plain": "the FTP pictures folder"
+    "plain": "the FTP pictures folder",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "the FTP pictures folder: 77 updates on 21 days in six months; LOCKED 52(a): pictures follow products"
+    }
    },
    "label": "Inferred",
    "source": [

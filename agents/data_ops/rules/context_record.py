@@ -38,7 +38,13 @@ SECTIONS = ("order_push", "order_rule", "feed", "intent", "error_email", "known_
 # known (the import account, LOCKED 49(c)): what a client's tickets and calls already explain, one line each. Its value
 # is {"file": a data_in or data_out field (or "orders", "orders_never_reached"), "says": one plain sentence, pseudonymous,
 # dated, "explains": {kind: ...}}; kind is one of KNOWN_EXPLAINS. A line it explains says "Known: ..." and raises no row.
-KNOWN_EXPLAINS = ("missed", "message", "order_type", "unsaved", "note", "resubmissions", "lead")
+KNOWN_EXPLAINS = ("missed", "message", "order_type", "unsaved", "note", "resubmissions", "lead", "related_item")
+# A data_in line's rhythm in the import account (LOCKED 52(a)): {"kind": one of ACCOUNT_RHYTHMS, "rests_on": what it
+# rests on, in plain words}; an automated file also says "every" (ACCOUNT_EVERY); a set-at-setup file its
+# "setup_month" (YYYY-MM); "last" (YYYY-MM-DD) dates a file the import history can't show (a price list kept as a
+# setting). Not the feed section's rhythm, which the stopped-file check reads.
+ACCOUNT_RHYTHMS = ("automated", "by_hand", "set_at_setup", "follows_products")
+ACCOUNT_EVERY = ("day", "twice_a_day", "week", "month", "hour")
 # "lead": {"lead": "<what it may bear on>"} is a ticket worth knowing that no saved read shows; it goes in the details,
 # never as "Known", and never removes a row or becomes its cause (fourth-pass ruling 5).
 # The client data map (main track step 4, LOCKED 37 and 38): every file type in, with who moves it, when and what a
@@ -133,6 +139,8 @@ def _check_value(where: str, ln: dict) -> None:
             raise RecordError(f"{where}: effect must be one of {EFFECTS}")
         if val.get("since") is not None and not DATE.match(str(val["since"])):
             raise RecordError(f"{where}: since (the day this mover took over) is YYYY-MM-DD")
+        if val.get("rhythm") is not None:
+            _check_rhythm(where, val["rhythm"])
     if sec == "data_out":
         if not isinstance(val, dict) or not val.get("what") or not val.get("how"):
             raise RecordError(f"{where}: a data_out line names what goes out and how")
@@ -233,6 +241,17 @@ def _check_tests(where: str, val) -> None:
 QUIET_FEEDS = ("Inventory",)
 
 
+def _check_rhythm(where: str, r) -> None:
+    if not isinstance(r, dict) or r.get("kind") not in ACCOUNT_RHYTHMS or not r.get("rests_on"):
+        raise RecordError(f"{where}: a rhythm is {{kind: one of {ACCOUNT_RHYTHMS}, rests_on: what it rests on}}")
+    if (r["kind"] == "automated") != ("every" in r) or r.get("every", "day") not in ACCOUNT_EVERY:
+        raise RecordError(f"{where}: an automated file, and only one, says every: one of {ACCOUNT_EVERY}")
+    if (r["kind"] == "set_at_setup") != ("setup_month" in r) or not re.match(r"^\d{4}-\d{2}$", r.get("setup_month", "2026-01")):
+        raise RecordError(f"{where}: a set-at-setup file, and only one, says its setup_month (YYYY-MM)")
+    if r.get("last") is not None and not DATE.match(str(r["last"])):
+        raise RecordError(f"{where}: a rhythm's last is YYYY-MM-DD")
+
+
 def _check_known(where: str, ln: dict) -> None:
     val = ln.get("value")
     if not isinstance(val, dict) or not val.get("file") or not val.get("says") or not isinstance(val.get("explains"), dict):
@@ -249,6 +268,10 @@ def _check_known(where: str, ln: dict) -> None:
         w = val["explains"]["resubmissions"]
         if not isinstance(w, dict) or not all(DATE.match(str(w.get(k, ""))) for k in ("from", "to")):
             raise RecordError(f"{where}: a resubmissions window is {{from, to}}, each YYYY-MM-DD")
+    if "related_item" in val["explains"]:  # what SuperCat's notes hold about a missing related item, and its question
+        q = val["explains"]["related_item"]
+        if not isinstance(q, dict) or not all(isinstance(q.get(k), str) and q.get(k) for k in ("ask", "yes", "no")):
+            raise RecordError(f"{where}: a related_item line gives its question and what happens on yes and on no")
     if ln["label"] != "Verified":
         raise RecordError(f"{where}: a known line clears a row, so it must be Verified (LOCKED 49(c))")
 
