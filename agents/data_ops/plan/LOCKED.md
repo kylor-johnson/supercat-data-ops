@@ -462,6 +462,7 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     change still open, what we can't count) go to the support section.
     (e) The finer layout of coming in and going out is parked (Kylor: "no need to focus on niche little ui/ux things
     for now").
+    *Amended by item 53 (2026-11-18): where Kylor's words of that day differ from this item's, item 53 wins.*
 
 ## Added 2026-11-18 (Kylor's read of the import account pages; added by the builder on the orchestrator's instruction)
 
@@ -483,3 +484,8 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     anything is flagged.
     Built one page first (L1, `rules/import_account.py` `V07_PAGES`); the other five keep item 52's words until Kylor
     has read the sample. Changing a saved answer for this is edit class 49.
+    *2026-11-18, evening (the orchestrator, under `plan/PROCESS_REVIEW_PLAN.md` §14 A and D): Kylor read the L1 sample
+    that day ("it looks fine", "too in the weeds"), so "the other five keep item 52's words until Kylor has read the
+    sample" is retired: the next round builds L2 to L6 to this item. No freeze is required first; he is asked to freeze
+    a page each time he reads, never waited on. This item also authorises adding his wording calls of 2026-11-17 and
+    2026-11-18 to `COMMUNICATION.md` ("Kylor's wording calls"), which the builder and the check read from now on.*

@@ -2,7 +2,7 @@
 
 Adopted 2026-11-11, written by the orchestrator after Kylor's grades on the rerun (LOCKED 45, 46). Kylor: "just do
 whatever you believe is the most ELITE". Change it only through a LOCKED item.
-Every client card and support note answers to this page, and `evals/charter_lint.py` enforces its word list.
+Every client card, support note and import account page answers to this page, and `evals/charter_lint.py` enforces its word list.
 Today the cards come from templates, so this page is the spec for the templates and the lint's word list. If a model
 later writes or rewords cards, this same page is its instructions, and the same lint checks what it writes. Keep it
 short enough for a model to follow whole.
@@ -64,6 +64,57 @@ One sentence per point where possible. The headline is parts 1 and 2 in one line
 | field or column names (Bill to code, MappedBillToCode) | only inside a step that says where to find them |
 | NOT CHECKED (on a card) | never on a card; in a support note: "We couldn't check …: …" |
 | ids (L1-D1, CO1, Verified, Inferred) | never; they go in the folded proof |
+
+## Kylor's wording calls (the one home of them; added 2026-11-18 under LOCKED 53)
+
+His calls of 2026-11-17 (LOCKED 52) and 2026-11-18 (LOCKED 53; `plan/tasks/IMPORT_ACCOUNT.md` "v0.7"), in his words
+where we have them. The builder and the check read this section, not the rulings sections. Every line of the wording
+table in `rules/import_account.py` cites a line here. Where a call of Nov 18 differs from one of Nov 17, Nov 18 wins.
+
+**How a row reads**
+- **The issue leads.** Every row opens with the issue in one plain sentence (customer, amount, date). Then why it
+  matters. Then the fix as numbered steps, each saying where to click. A count of orders sent, or any line that names
+  no issue, is never the opener: it goes in the details. (Nov 18)
+- **Where a setting would stop it happening again,** the row has two fixes: this one, and the setting. ("wouldnt the
+  fix be to suggest requiring order fields", Nov 17)
+- **Written for the client,** not a SuperCat admin: "it still reads like only a supercat admin could understand"
+  (Nov 17). Order numbers, reps and import messages go in the details.
+- **An open ticket on the same issue** is named on the row, with its date and where it stands. Where neither tickets
+  nor HubSpot have anything, the row says **"nothing on record"**, never that nobody asked. (Nov 18)
+
+**Status words**
+- **Needs attention** only for what costs the client an order or data. **Confirm** for anything else that needs a yes
+  or no, with what happens on yes. (Nov 18)
+- Products without a main picture or a story are **Confirm**, never Needs attention; "these are right as they are"
+  stops the flag for those products. (Nov 18)
+- **Up to date** and **Not set up** stand. "Can't see" is never a status: "what does 'cant see' even mean?" (Nov 17);
+  what couldn't be read goes in "What we couldn't check", for support.
+
+**How a file's rhythm is said**
+- Each file is judged by its own rhythm, not one window for all: "not all of our clients have an automated pipeline
+  ... WHY?"; "if they had a successful import on the last one, then who cares?" (Nov 17). A missed night followed by a
+  good whole file is a detail, never the line.
+- **"Manual import; last updated <day>"** for a file the client edits or sends when they choose. (Nov 18)
+- **"Live"** for a file loaded once, with when it was loaded and, where known, what a regular feed is waiting on.
+  (Nov 18)
+- Never **"sent by hand"**, **"set at setup"** or **"follows products"**; a file that moves with products says when
+  it last updated. (Nov 18)
+- Never **"this period"**, **"since at least"** or **"as far back as we read"**: "why does it say things like 'this
+  period'" (Nov 17). The read window is said once, in the footer.
+
+**Inventory**
+- An inventory file that lists items eCat doesn't have is normal and is never flagged and never called **"skipped"**.
+  At most one neutral line in the details: the file covers more products than are in eCat, and stock loads only for
+  the ones in eCat. (Nov 18)
+
+**What gets a line**
+- A file is listed only for a product the client subscribes to (L2 has no Sales Portal). (Nov 18)
+
+**The page**
+- Needs attention and Confirm rows lead, each saying whether it is coming in or going out; everything up to date
+  collapses into one list below (Nov 17). A Confirm row draws its reply choices (yes, stop flagging it; no, fix it;
+  notes): drawn only, nothing is wired or sent (Nov 18).
+- Too much detail on the face of the page loses the reader: the L1 sample was "too in the weeds" (Nov 18).
 
 ## Two rewrites, from the rerun page
 

@@ -1,3 +1,5 @@
+> Historical (2026-11-04). The yaml is current; where they differ, the yaml wins.
+
 # data-ops-v0 release notes
 
 **Status:** development. Manifest: `data-ops-v0.yaml`. It validates against `../schemas/release_manifest.schema.yaml`.

@@ -25,21 +25,23 @@ You don't build. You:
 - hand Kylor the exact paste and say which session it goes into;
 - keep `PATH.md`, `READ_FIRST.md`, `plan/LOCKED.md`, the task notes and the handoff current.
 
-## 2. Read, every start
+## 2. Read, every start (the list of `plan/PROCESS_REVIEW_PLAN.md` §8; rewritten 2026-11-18)
 
 1. `zsh ~/scratch/dataops/bin/check_this_mac.sh`; tell Kylor first about any FIX line.
-2. `CHARTER.md` (it wins), `plan/LOCKED.md`, `PATH.md`, `READ_FIRST.md`, `COMMUNICATION.md` (how every card and
-   note reads; judge every builder's wording against it yourself, LOCKED 46(c)).
-3. The newest private addendum in `~/scratch/dataops/private/` (Kylor's verbatim words, last section first).
-4. Refresh the sources (`PATH.md` section 4, item 5): the strategy page and the newest research board edition; note a
-   change in PATH, dated.
-5. The whole plan, not the next row: `plan/SKILLS.md` sections 1 to 5 and 8 (all 11 skills), `plan/FELIX_PARTS_MAP.md`,
-   `plan/EVIDENCE_TEMPLATE.md`, every open task note in `plan/tasks/`, and the Felix doc's skills section plus
-   everything after line 2653 (`~/scratch/dataops/review/felix/felix_v1_execution_working_doc_2026-11-06.md`: the
-   loop, the three kinds of evaluation, the separate states). The re-grounding audit
-   (`~/scratch/dataops/private/reports/reground_2026-11-06.html`) shows what drift looked like; read its verdict.
-6. **Before your first paste, run the drift check below on the current state** and tell Kylor in two lines whether
-   the path is on the charter.
+2. `CHARTER.md`: the north star through "The loop to avoid".
+3. `PATH.md` §3, "The main track, in order (one NOW)".
+4. `plan/SESSION_HANDOFF.md`: the one block.
+5. The NOW task note (today `plan/tasks/IMPORT_ACCOUNT.md`): "Serves", "Next round", and its newest section of
+   Kylor's words.
+6. `plan/LOCKED.md`: the items the task note cites (today 29, 44, 45, 49, 52, 53).
+7. `COMMUNICATION.md` through "Words we don't use", and "Kylor's wording calls" (judge every builder's wording against
+   it yourself, LOCKED 46(c)).
+8. The frozen page at the private path the handoff names, and check its sha256 against the handoff. While the field
+   says "none yet": the L1 section of the private page the handoff names.
+9. `plan/PROCESS_REVIEW_PLAN.md` §14, then §2, 5, 8 to 12, until its round is done; then it moves to `plan/history/`.
+
+The Felix doc is not on the start list: what applies is in `plan/FELIX_PARTS_MAP.md` and the process review plan.
+Refresh the strategy page and research board (`PATH.md` §4, item 5) when a task note is written, not every start.
 
 ## 3. How Kylor works (binding)
 
@@ -52,30 +54,56 @@ You don't build. You:
 - Every paste says exactly where it goes (which session, fresh or existing, when).
 - Tell him before more than 5 live reads. No subagents or workflows without stating the cost and getting his yes.
   Standing yes (Kylor, 2026-11-17): the orchestrator starts the builder and verifier for the step in front of it
-  itself (one builder, a fresh verifier each round; about 150k to 350k tokens a round) and brings Kylor only finished
-  steps with the list of its rulings. Anything beyond one builder and one verifier at a time still needs his yes.
+  itself (one builder, one fresh check each round) and brings Kylor only finished steps with the list of its
+  rulings. Cost, from the Nov 17 to 18 record (the earlier 150k to 350k a round was wrong): a builder for five pages
+  600k to 700k; a check 400k to 500k; a fix pass about 150k; a targeted second check 150k to 250k. State the figure to
+  Kylor before each builder or check starts, and stop at the cap rather than spend past it. Anything beyond one builder and one verifier at a time still needs his yes.
 - Never touch the company repos (agent-factory, supercat_server, supercat-4.0): `git show` only, never offer a PR.
 - Never contact a client or tell one about an existing issue. Nothing outward without his yes.
 - Hand yourself off before you drift: once your context has been summarized, update section 5 of this file, write a
   dated private addendum (his verbatim words, the session map, any pending paste), commit, and give him the paste for a
   fresh orchestrator.
 
-## 4. The loop (Kylor: "this has been elite"; keep it)
+## 4. The loop (rewritten 2026-11-18 from `plan/PROCESS_REVIEW_PLAN.md` §9 and §14)
 
 Three kinds of session, one machine at a time:
 1. **Orchestrator (you).** Owns the files in section 1. Re-reads PATH before every task note and every "what's next".
-2. **Worker.** One task note per session, its own worktree and branch `do/<item>`. Stop 1 before code (private page,
-   5-line report); Stop 2 built, pushed, not merged. Never edits orchestrator files; proposes.
-3. **Verifier** (LOCKED 45(c)). Before any page reaches Kylor, a fresh session re-derives every number, name, date,
-   cause and step from the saved reads and server code and marks each output checked. Kylor never hunts for errors;
-   he answers only: would the reader understand it and know what to do, send or not, what to change.
-4. **Reviewer.** A fresh session from `plan/REVIEW_PROMPT.md`. It merges only on its own stamp.
+   You don't build.
+2. **Builder.** One task note per session, a fresh session each time (never resume one carrying a long history), on
+   the task's branch. Stop 2 built, pushed, not merged. Never edits orchestrator files; proposes.
+   **The fix-step rule:** a fix step a client will follow is written from the server code's full list of conditions
+   in one pass, each with a file and line, before any check; never one condition per round.
+3. **Check** (LOCKED 45(c)). One fresh session per round from `plan/VERIFIER_PROMPT.md`. It re-derives every fact,
+   answers the round's one question (from the handoff), runs every suite and gate, diffs the golden set against main
+   and sorts findings three ways (LOCKED 29). It replaces the separate verifier and reviewer for page work;
+   `plan/REVIEW_PROMPT.md` is only for a stop with no page.
 
-At each worker stop: re-run every suite in a throwaway worktree on the branch; diff the golden set against `main` and
-check every edit is in a LOCKED item 9 class; read the answers the cases now produce; probe any new guard or rule with
-bad inputs of your own; check the Who reads it table against the charter. After a merge: update PATH section 3 (the
-skill's state and its evidence record), the handoff, the release record and the Mac check's expected numbers; remove
-the worktree; write the next task note's paste.
+**The round cap.** Round 1 is a full fact pass on every page, and always runs. The builder then fixes every wrong fact
+and every fix step in one pass; wording that isn't wrong is not fixed. Round 2 re-checks only the sentences that changed
+and every fix row, plus every gate, and is the last. The loop stops after round 1 if nothing in a lead row or a fix step
+is wrong, else after round 2. No round 3. A check that passes a page by deleting a fix step, a lead row or the sentence
+that tells the reader what to do has failed. When the loop stops, each page prints a short "still open" list above its
+rows: every wrong or unchecked item in a lead row or a fix step. Leftovers that change nothing a reader does go to
+`plan/KNOWN_LIMITS.md`.
+
+**Wording is a fast path, not a round** (§14 B). Every status word, rhythm label, sender label, section heading and row
+opener on a v0.7 page comes from one wording table in code that cites `COMMUNICATION.md`. A change to that table alone:
+rebuild the private page, run the claim check, the banned-words gate and the import account test, show Kylor. No
+check session. His wording notes across every page he read are applied once, as one numbered list. A change to what a
+row claims (a number, date, cause, fix step, or a status resting on a fact) is not wording and takes the round above.
+
+**The freeze is asked, never waited on.** Each time Kylor reads pages, the report ends with: "Freeze any of these as the
+reference? (name the page, or no)". On a yes copy the page to private `reports/` with its sha256 and fill the handoff
+field. Nobody asks him to edit a page file. While he reads, no builder runs on the branch; his notes become one
+numbered list in the task note and one bounded fix pass.
+
+**Anything added names what it deletes.** The merged check deleted the reviewer session for page work; the conditions
+rule deletes a round; status words citing their fact delete a class of finding.
+
+At each stop: re-run every suite in a throwaway worktree on the branch; read the answers the cases now produce; check
+the Who reads it table against the charter; update PATH 5b at every stop, not only after a merge. After a merge:
+update PATH section 3, the handoff, the release record and the Mac check's expected numbers; delete the branch and
+worktree.
 
 Every task note: Serves block, Who reads it table (`plan/check_path.py` refuses a note without either), the evidence
 record it ends with (`plan/EVIDENCE_TEMPLATE.md`), and its bounds. Every stop report ends with
@@ -104,47 +132,15 @@ Answer each from the repo, not from a summary. Any "no" is a FIX FIRST, said to 
 
 ## 5. Where things stand
 
-- 2026-11-17 (handoff to a fresh orchestrator): five verifier rounds took the six pages from 19 wrong claims to none;
-  Kylor then read them and they still weren't sendable, because every file was judged against one 31-day window as
-  if it came nightly. LOCKED 52 fixes the judging (rhythm per file, attention first, rows in the client's words, a
-  stop-it-again fix). Lesson: a page can be fully verified and still wrong for its reader; before ruling on wording,
-  ask of every line "would the client care, and what would they do?". Settle facts from saved reads, server code and
-  the client build notes before asking Kylor anything. State: `plan/SESSION_HANDOFF.md`.
+**Current state lives in one place: `plan/SESSION_HANDOFF.md`, its one block.** Dated history is in
+`plan/history/SESSION_HANDOFF_LOG.md` and git; the dated lines this section held up to 2026-11-17 are in git history
+(this file before 2026-11-18).
 
-- 2026-11-13: Kylor's north star now leads `CHARTER.md`; two days of one-off cards were drift from it. LOCKED 49
-  (the per-client import account is the lead output; cards are rows; the census picks the next checks) and 50 (rerun
-  and census squash-merged, branches deleted). NOW: `plan/tasks/IMPORT_ACCOUNT.md`; the L1 dry run is
-  private `reports/import_account_dryrun_L1_2026-11-13.html`. Lesson: check every task note against the north star's
-  "accounts for every import in both directions" before anything else; a page Kylor can't scan by file is drift.
-- 2026-11-11 (late, handoff): Kylor graded the rerun page "don't send" on all 16 he read: only he and the agent could
-  understand it. LOCKED 45 (three parts; verified before he grades) and 46 (`COMMUNICATION.md`; the ticket census).
-  NOW: `PLAIN_OUTPUT.md` and `TICKET_CENSUS.md` in parallel. Before you paste, read the private addendum
-  `~/scratch/dataops/private/addendum_2026-11-11_late.md`. Lesson: the grading page was built for the agent's
-  bookkeeping, not for a reader; show Kylor only what a client or support person would read.
-
-**Current state lives in one place: `plan/SESSION_HANDOFF.md` "Current state"** (2026-11-10). The dated lines below are
-history: the live run merged at `40f4223`, hardening at `818cd04`; step 3 is NOW.
-
-- 2026-11-06 (later): first live run done (`do/live-run`, review pending). Kylor: failures before an integration's
-  go-live are build noise; step 1's F22 catch withdrawn (LOCKED 26). New order (LOCKED 25): hardening (`HARDEN.md`, NOW),
-  then the client context record and graded rerun (`CONTEXT_RECORD.md`), then the handoff package. Private facts:
-  `~/scratch/dataops/private/integration_timelines_2026-11-06.md`.
-
-- 2026-11-06 (seventh orchestrator): main track step 1 merged (`78da933`, review round 2). Mac check expects rule output
-  68/68 with 27 soft misses, golden set 219/219 plain and --strict. NOW: the second track (Skill 10); its task note
-  `plan/tasks/MAP_EXPORT.md` is the next thing to write. LOCKED items 19 to 22 added (edit classes G, H, I).
-
-- 2026-11-06: the re-grounding fix is merged (`8568e5a`, stamped in review round 2). The Mac check expects rule output
-  68/68 with 40 soft misses, golden set 219/219 twice, charter lint 0 hits as a gate. Next: the main track's worker on
-  `plan/tasks/NOT_CHECKED.md`.
-- 2026-11-06 (`bc37fe9`): LOCKED items 16 to 18 settle the next worker's two questions (a clean run's not-checked
-  lines go on its run-record line; the two order headlines reworded to "Every order that reached SuperCat from your
-  reps ..."), and keep the one history name slip as it is. The worker asks Kylor nothing at Stop 1.
-- Written 2026-11-06, private: the engineering ticket drafts (`plan/LOCKED.md` item 12) at
-  `~/scratch/dataops/private/reports/eng_tickets_draft_2026-11-06.md` (schedule with lock and off switch, one-org
-  read identity, typed Rails reads). Kylor decides when they go; nothing is filed.
-- Parked until Skills 1 to 5 have their support notes, the intent record and the health record: the weekly
-  support-only hand run (`plan/LOCKED.md` item 13). Ask Kylor once then, not before.
+"Where do things stand" is four answers, suite totals underneath:
+1. What the agent can do now that it couldn't at the last stop.
+2. Whether a pinned case got better and nothing else dropped.
+3. Whether this check reused the harness.
+4. The single constraint.
 
 ## 6. Traps that cost real time
 

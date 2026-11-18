@@ -1,5 +1,7 @@
 # Review prompt: stamp a worker or orchestrator stop
 
+**Since 2026-11-18 this prompt is used only for a stop with no page (orchestrator-only changes). Page work uses the one check prompt, `plan/VERIFIER_PROMPT.md` (`plan/PROCESS_REVIEW_PLAN.md` §9).**
+
 Paste this into a **fresh** Claude Code session, followed by the stop's report. The reviewer starts fresh on purpose:
 it isn't anchored on the author's choices. It reviews; it never builds.
 

@@ -1,6 +1,6 @@
 # Task note: the per-client import account (1.0's lead output, LOCKED 49)
 
-**Status (2026-11-13, evening): Stop 2 pushed on `do/import-account`, not merged. Waiting on a fresh verifier (`plan/VERIFIER_PROMPT.md`), then Kylor's grades. Evidence: `evals/EVIDENCE_2026-11-13_IMPORT_ACCOUNT.md`.**
+**Status (2026-11-18, evening): the process review is applied; the next round is below ("Next round"): one fresh builder rolls the L1 v0.7 pattern to L2 to L6, then one check. Branch `do/import-account`, not merged. No page is frozen yet.**
 
 Written 2026-11-13 by the orchestrator after Kylor's north star (top of `CHARTER.md`). Not started. **No new reads**:
 the rerun's saved reads (`~/scratch/dataops/private/raw/live_2026-11-11/rerun/`) are the data. One read is listed for
@@ -11,9 +11,11 @@ commit that adds this note. Read `CHARTER.md` (the north star first), `plan/LOCK
 `READ_FIRST.md`, `COMMUNICATION.md` (it wins on wording), `IMPORT_BEHAVIOR.md`, the six client context records
 (`context/L1.json` to `L6.json`: their `data_in`, `data_out` and `feed` lines are the list of files per client), the
 run records the rerun wrote (private `runs/rerun_2026-11-11_plain/`), and Kylor's grades in the private
-`reports/rerun_grades_2026-11-13.md`. **The dry run is the target:** the private page
-`reports/import_account_dryrun_L1_2026-11-13.html` (L1) is the shape, wording and level of detail to
-reproduce from code, with Kylor's changes to it, which the orchestrator adds below under "Kylor on the dry run".
+`reports/rerun_grades_2026-11-13.md`. **The reference (2026-11-18; replaces the Nov 13 dry run as the target):** frozen page: none yet (private path,
+sha256, day and Kylor's pass sentence go here when he freezes one; he is asked each time he reads pages, never waited
+on). Until then the reference is his written calls in `COMMUNICATION.md` ("Kylor's wording calls") and the L1 section
+of the private page `runs/import_account_2026-11-11/import_account_2026-11-11.html`, which he read as "it looks fine".
+It is a reference, not a template: aim at what leads, what stays quiet and what the reader does, never its sentences.
 
 **Serves**
 - North star stage: 1.0 Identify, its lead output: every client's imports accounted for, both ways, one page each.
@@ -100,7 +102,8 @@ Moved: … Not touched: …".
 
 ## Kylor on the dry run
 
-(Added by the orchestrator when Kylor answers. Build to it.)
+Superseded 2026-11-18: he never answered on the Nov 13 dry run; the reference is now the one above (process review §2,
+claim 4, and §14 A).
 
 ## The orchestrator's rulings at Stop 1 (2026-11-13; LOCKED 46(c))
 
@@ -489,3 +492,52 @@ one pass (not one more condition per round); L2's picture sync is started by the
 client's subscriptions. For the L1 sample only L1's are run.
 
 **Verification adds one test:** from a row's first sentence alone, can the issue be named?
+
+
+## Next round (2026-11-18, evening; `plan/PROCESS_REVIEW_PLAN.md` §12 step 2 as amended by §14 A to E)
+
+One fresh builder (not a resumed session) on `do/import-account`, in its worktree. Estimate 600k to 700k tokens; say at
+Stop 2 what was spent. Read first: this note's "Serves", "Stopped after three rounds", "v0.7" and this section;
+`COMMUNICATION.md` whole (it wins on wording; "Kylor's wording calls" are his); LOCKED 29, 44, 45, 49, 52, 53;
+`IMPORT_BEHAVIOR.md`; the L1 section of the private page (the reference); `evals/VERIFY_2026-11-18a.md`;
+`plan/PROCESS_REVIEW_PLAN.md` §11 and §14.
+
+**Build, in this order:**
+1. **The allowed reads for L2 to L6** (Kylor's yes of 2026-11-18): HelpScout tickets (BigQuery, dataset `helpscout`),
+   HubSpot activity, and subscriptions, one client at a time, read-only, Postgres reads through `rules/read_guard.py`
+   with a LIMIT, saved with receipts under private `raw/live_2026-11-18/import_account/`, the same way L1's were.
+   About 15 reads; no other read. Never read or print a secret.
+2. **Subscriptions decide which files get a line.** Settle the tier-to-product table from server code (plans are named
+   by tier); a product the client doesn't have never gets a line. L2 has no Sales Portal: its Portal lines come off
+   (this also settles the eighth pass's note on L2's Portal history going out).
+3. **The wording table** (§14 B): every status word, rhythm label, sender label, section heading and row opener on a
+   v0.7 page comes from one table in code, one line each, each citing its `COMMUNICATION.md` line. After this, a change
+   to that table alone is a wording change (rebuild, claim check, banned-words gate, import account test; no check).
+4. **Status words cite their fact** (§11, lesson 4): each status on a v0.7 line goes through `say()` citing the fact
+   its rule rests on (the rhythm fact with its source, `server_code` or a context line with a code line, or the row's
+   fact). A status with no cite fails the build. Seeded wrong cases and their passing opposites, each naming its page
+   and layer. Binding figures to metric and period (§11) only if you are under the estimate after the six pages;
+   otherwise say so at Stop 2 and add it to KNOWN_LIMITS row 21 as the next session's first item.
+5. **Every fix step from the full list of conditions in code,** each with a file and line, in one pass, before any
+   check. L1's stuck-order fix is built (`f826612ed`, `4b7b26629`): add the file and line to each of its conditions if
+   any is missing; do every L2 to L6 fix step the same way.
+6. **L2's picture sync** is started by the products import (an update whose file names pictures by web link), not by
+   hand: in the page and in `context/L2.json`, with the code line. L2's 41 products without a main picture are Confirm
+   (53(b)).
+7. **"Live"** built: when the file was loaded and, where known, what a regular feed is waiting on (53(a)).
+8. **Inventory extras** never flagged and never "skipped" (53(d), L4 to L6): at most one neutral line in the details.
+9. **`V07_PAGES` set to all six;** build L2 to L6 to the reference's shape: each row opens with the issue, then why it
+   matters, then numbered steps saying where to click; Needs attention only for what costs an order or data, Confirm
+   for any other yes or no, with the reply boxes drawn; an open ticket on its row, else "nothing on record".
+10. **Every gate:** the suites in `AGENTS.md`, `--strict`, the read guard and foundation tests, the import account
+    test, the claim check, the banned-words gate, the charter lint, the path gate; golden-set edits under class 49,
+    logged with a history copy; the release record regenerated; the name scan `--all` with `set -o pipefail` (read its
+    last line), then a hand grep of the diff and commit messages against the private keys. Rebuild the private page.
+
+**Stop 2:** built, pushed, not merged; update the handoff block's fields 2, 8, 9 and 10 only. Report in plain words:
+what each page now leads with, the conditions list per fix step, what was not built and why, tokens spent. End with
+"Path: step 5b. Moved: … Not touched: …".
+
+**Bounds:** no reads beyond item 1; nothing to a client or org; never touch agent-factory, supercat_server or
+supercat-4.0 (`git show` only); no subagents; don't touch Notion; never merge.
+
