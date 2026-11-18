@@ -451,3 +451,41 @@ Kylor decides what happens next. Nothing below is ruled.
   code (L4, L5, L6 were marked on eCat's own message); L2's Portal history is listed as going out where L1 and L6
   list the same files as coming in; L2 Pictures is Up to date with 41 products without a main picture while L1, L4
   and L5 are Needs attention for 4, 7 and 17.
+
+
+## v0.7: Kylor's read of 2026-11-18 (his words win over LOCKED 52's status words where they differ)
+
+Kylor read the pages after the eighth pass: the facts mostly hold, the pages still lose a client. His calls, then the
+build. **One page first (L1), which Kylor reads before the other five are touched.**
+
+**His calls:**
+1. An inventory file that lists items eCat doesn't have is normal (a client sends its whole ERP inventory; only some
+   collections are in eCat). Never flagged, never called skipped. At most one neutral line in the details: the file
+   covers more products than are in eCat, and stock loads only for the ones in eCat.
+2. Products without a main picture or a story are **Confirm**, never Needs attention, on every page. The row offers
+   "these are right as they are"; once confirmed, those products are not flagged again.
+3. L2 has no Sales Portal. The line comes off. Before any file is listed, the build checks the client's
+   subscriptions; a product the client doesn't have never gets a line.
+4. "Sent by hand" becomes "Manual import; last updated <day>" (clients edit products themselves, or send data that
+   SuperCat loads). "Set at setup" becomes "Live", with when it was loaded and, where known, what a regular feed is
+   waiting on. "Follows products" is dropped; the line says when it last updated.
+5. Every row opens with the issue in one plain sentence. Then why it matters. Then the fix as numbered steps, each
+   saying where to click. A count of orders sent, or any line that names no issue, is never the opener: it goes in
+   the details.
+6. Needs attention is kept for what costs the client an order or data. Anything else that needs a yes or no is
+   Confirm.
+7. An open ticket on the same issue is named on the row, with its date and where it stands.
+8. The page is a wireframe of the later stage: each Confirm row draws its reply choices (a box for "yes, this is
+   right, stop flagging it", a box for "no, fix it", a notes box). Drawn only: nothing is wired and nothing is sent.
+9. Context is read before anything is flagged: HelpScout tickets and HubSpot activity (clients often write to Kylor
+   directly, and those are logged in HubSpot only sometimes). Where neither has anything the page says "nothing on
+   record", never that nobody asked.
+
+**Still owed from the eighth pass:** L1's stuck-order fix lists every condition Resend needs, from the server code in
+one pass (not one more condition per round); L2's picture sync is started by the products import, not by hand.
+
+**Reads Kylor allowed on 2026-11-18** (read-only, one client at a time, saved privately under
+`raw/live_2026-11-18/import_account/`): HelpScout tickets and HubSpot activity for the six clients, and each
+client's subscriptions. For the L1 sample only L1's are run.
+
+**Verification adds one test:** from a row's first sentence alone, can the issue be named?
