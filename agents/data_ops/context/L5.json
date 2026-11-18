@@ -388,7 +388,11 @@
     "file": "orders_never_reached",
     "says": "an order a rep sent on September 18 didn't reach eCat; support tracked it down in October; it is in eCat now but needs a ship-to code before it can go to Business Central (ticket, October 5).",
     "explains": {
-     "note": true
+     "note": true,
+     "order_written": {
+      "total": 3204.0,
+      "date": "2026-09-18"
+     }
     }
    },
    "label": "Verified",

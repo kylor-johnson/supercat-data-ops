@@ -200,7 +200,10 @@ def main() -> int:
         for ln in t.split("\n"):
             if re.match(r"^(?!Coming in: |Going out: )[A-Z][^:\n]* \[", ln):
                 fails.append(f"{code}: a line that doesn't say coming in or going out: {ln[:60]!r}")
-        for gone in ("this period", "since at least", "as far back as we read", "Can't see", "can't be fully seen") + tuple(
+        if "EVERYTHING ELSE (" not in t:
+            fails.append(f"{code}: the list below the rows doesn't count its lines by status word")
+        for gone in ("this period", "since at least", "as far back as we read", "Can't see", "can't be fully seen",
+                     "need nothing", "needs nothing") + tuple(
                 f"[{w}]" for w in ia.OLD_STATUS):
             if gone in t:
                 fails.append(f"{code}: {gone!r} is still on the page")
@@ -243,10 +246,14 @@ def main() -> int:
         ("L2", "3 users in them have logged in on an iPad since October 12."),
         ("L2", "its own rule stopped it with \"Warehouse custom field is required\""),
         ("L2", "it also came in 18 times outside the nightly run, on October 13, 15, 16, 17, 18, 19, 21, 22, 23, November 2 and 9"),
-        ("L2", "for 5, the client's order system answered \"The system couldn't capture the order. ... Customer "),
-        ("L2", "Invalid Promo Code\""), ("L2", "Credit Hold\""), ("L2", "whose customer is on credit hold"),
-        ("L2", "for the 4 orders whose PO number already exists, put a new PO number in the order's Customer PO (Admin Console → Orders → Edit)"),
-        ("L2", "for the order shaped like a copy of an earlier order, check the client's order system for the earlier order first"),
+        # the orchestrator's ruling on v0.6 (1): one plain sentence; each order's own answer and fix in the details
+        ("L2", "What's wrong: 9 orders written June 3 to August 7, $112,710.23 together, haven't got into the client's order system.\n"),
+        ("L2", "How to fix it: decide which are still wanted; why each order didn't go and what to do for it is in the details."),
+        ("L2", ". The client's order system answered \"The system couldn't capture the order. ... Customer "),
+        ("L2", "Invalid Promo Code\". To fix it: ask SuperCat support to correct the code"),
+        ("L2", "Credit Hold\". To fix it: release the hold in the client's order system, then click Resend."),
+        ("L2", "To fix it: put a new PO number in the order's Customer PO (Admin Console → Orders → Edit), then click Resend."),
+        ("L2", "To fix it: this order is shaped like a copy of an earlier order, so check the client's order system for the earlier order first: a new PO number would send it twice."),
         ("L2", "Known: on July 31 the client asked support to change the promo code"),
         ("L2", "Known: on August 3 support set the Warehouse"),
         ("L2", "Coming in: Price list [Up to date]: Follows products; last update November 2. No product added since then lacks a price."),
@@ -258,18 +265,21 @@ def main() -> int:
         ("L3", "2 orders with no amount ($0.00) were sent from an iPad and aren't saved in eCat"),
         ("L3", "\nConfirm: Were these meant to be real orders?"),
         ("L3", "Coming in: Inventory [Set at setup]: Set at setup in August 2026; nothing has changed it since."),
-        ("L3", "Going out: Error emails [Not set up]: They go to no one."),
+        ("L3", "Going out: Error emails [Not set up]: They go to no one, so no one is told when an order doesn't reach NetSuite."),
+        ("L3", "EVERYTHING ELSE (3 up to date, 1 set at setup, 1 not set up)"),
+        ("L3", "Up to date or set at setup: 4 of the 4 files coming in and 0 of the 2 going out. Not set up: error emails."),
         ("L3", "support: Orders to NetSuite: Known: on the October 29 call, a Hold for Confirmation order had gone into NetSuite as a sales order, and sending them as NetSuite Quotes was agreed; on the October 30 call, the fix was to go in that day; on November 13, SuperCat said the order-type mapping isn't configured yet and is being built."),
         # L4 per Kylor: the related item is a Confirm with what the build notes hold; the follows-products files
         ("L4", "Coming in: Products [Confirm]"),
-        ("L4", "SuperCat's build notes from July record it as a new item with a Canadian price and no US price yet"),
         ("L4", "sold in the US?"), ("L4", "If yes: send its US price; SuperCat builds this file and puts ITEM-"),
         ("L4", "Coming in: Pictures [Needs attention]: Follows products; last update November 5."),
         ("L4", "7 products added or changed since the last pictures update (November 5) are without a main picture"),
         ("L4", "Coming in: Product stories [Confirm]: Follows products; last update September 24."),
         ("L4", "156 products added or changed since the last product stories update (September 24) are without a story on the iPad"),
-        ("L4", "Going out: Error emails [Not set up]: They go to no one."),
-        ("L4", "support: Error emails: If a nightly file fails, no one is told:"),
+        ("L4", "Going out: Error emails [Not set up]: They go to no one, so no one is told if a nightly file fails."),
+        ("L4", "support: Error emails: If a nightly file fails, the inventory on the iPads would stop updating, and nobody would know. Support adds a recipient the client names."),
+        ("L4", "so the iPad doesn't show the link.\nConfirm: Is ITEM-"),
+        ("L4", "row details: SuperCat's build notes from July record it as a new item"),
         ("L4", "Going out: Orders [Not set up]"),
         ("L4", "one inventory file comes in a night"),
         ("L4", "Each full update since October 15 has listed 896 to 936 of them"),
@@ -285,7 +295,8 @@ def main() -> int:
         ("L5", "were empty, so they weren't used"),
         ("L5", "hasn't got into Business Central: Business Central answered \"We can't save your changes right now\"."),
         ("L5", "check Business Central for it first (it may be partly there); click Resend only if it isn't there"),
-        ("L5", "hasn't got into Business Central: the order has no ship-to code."),
+        ("L5", "from September 18 hasn't got into Business Central: the order has no ship-to code."),
+        ("L5", "row details: It reached eCat on October 6."),
         ("L5", "fill in the order's Ship to code (Admin Console → Orders → Edit), look in Business Central for a partial order first"),
         ("L5", "support: Orders to Business Central: 2 orders, written May 20 to June 25, are resubmissions (a copy of an earlier order)."),
         ("L5", "Resend can't clear them"),
@@ -319,7 +330,10 @@ def main() -> int:
               ("L6", "It missed October"), ("L6", "attention: What's wrong: The nightly"),
               ("L2", "wasn't checked.\n    row details"), ("L1", "[Up to date]: Known:"), ("L2", "the client releases"),
               ("L5", "Resubmitted orders (for support) ["), ("L1", "Orders that never left an iPad ["),
-              ("L1", "Reports folder ["), ("L1", "Orders from before QuickBooks went live [")]
+              ("L1", "Reports folder ["), ("L1", "Orders from before QuickBooks went live ["),
+              ("L2", "for 5, the client's order system answered"), ("L2", "for the 4 orders whose PO number"),
+              ("L5", "from October 6 hasn't got into"), ("L4", "doesn't show the link. SuperCat's build notes"),
+              ("L3", "[Not set up]: They go to no one.")]
     for code in ia.ORGS:  # C: what support thought is never written as found
         for k in ia._known(ia.load_record(code)):
             if re.search(r"\bsupport found\b", k["says"]):

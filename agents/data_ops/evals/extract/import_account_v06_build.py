@@ -15,6 +15,9 @@ branch before v0.6), so running it twice gives the same files.
    gained a rhythm on every file).
 
     python3 -I agents/data_ops/evals/extract/import_account_v06_build.py      # from the repo root
+
+History since the orchestrator's four rulings on v0.6: it wrote golden set v0.50; import_account_v06b_build.py takes
+that to v0.51. Run against today's rules it stops on the values those rulings changed.
 """
 from __future__ import annotations
 

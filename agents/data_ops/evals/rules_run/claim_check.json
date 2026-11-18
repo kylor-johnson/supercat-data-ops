@@ -5923,8 +5923,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 33,
-  "kept": 33,
+  "parts": 34,
+  "kept": 34,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5942,6 +5942,50 @@
  },
  {
   "case": "IA-L3-order-type-not-known",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 35,
+  "kept": 35,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Coming in: Pictures [Up to date]: Follows products; last update October 12. No product added since then lacks a main picture."
+  ]
+ },
+ {
+  "case": "IA-L4-errors-silent",
+  "check": "IA",
+  "output": "card",
+  "typed": false,
+  "parts": 41,
+  "kept": 41,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  details: No orders were sent from the iPads."
+  ]
+ },
+ {
+  "case": "IA-L3-errors-not-raised",
   "check": "IA",
   "output": "card",
   "typed": false,
@@ -5963,56 +6007,12 @@
   ]
  },
  {
-  "case": "IA-L4-errors-silent",
-  "check": "IA",
-  "output": "card",
-  "typed": false,
-  "parts": 40,
-  "kept": 40,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "  details: No orders were sent from the iPads."
-  ]
- },
- {
-  "case": "IA-L3-errors-not-raised",
-  "check": "IA",
-  "output": "card",
-  "typed": false,
-  "parts": 33,
-  "kept": 33,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Follows products; last update October 12. No product added since then lacks a main picture."
-  ]
- },
- {
   "case": "IA-L4-quiet-outside",
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 40,
-  "kept": 40,
+  "parts": 41,
+  "kept": 41,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6079,8 +6079,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 51,
-  "kept": 51,
+  "parts": 52,
+  "kept": 52,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6217,8 +6217,8 @@
   "check": "IA-52-set-at-setup",
   "output": "card",
   "typed": false,
-  "parts": 51,
-  "kept": 51,
+  "parts": 52,
+  "kept": 52,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6239,8 +6239,8 @@
   "check": "IA-52-follows-products",
   "output": "card",
   "typed": false,
-  "parts": 40,
-  "kept": 40,
+  "parts": 41,
+  "kept": 41,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6308,8 +6308,8 @@
   "check": "IA-52-confirm",
   "output": "card",
   "typed": false,
-  "parts": 33,
-  "kept": 33,
+  "parts": 34,
+  "kept": 34,
   "dropped": [],
   "required_dropped": [],
   "failed": false,

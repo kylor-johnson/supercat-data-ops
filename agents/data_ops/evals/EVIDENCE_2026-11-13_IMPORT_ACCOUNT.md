@@ -449,3 +449,36 @@ the five status words, rows first and in the client's words, the support and cou
 and saved, the guard's two new tables, golden set v0.50, the private page rebuilt. Not touched: the verifier pass on
 v0.6, Kylor's grades, the fleet line, any new check, the finer coming-in/going-out layout (parked, 52(e)), main, any
 company repo, any client org.
+
+
+## v0.6, the orchestrator's four rulings on `921cc6900` (2026-11-17)
+
+Gates re-run by the orchestrator and passing; the build's calls stand; four fixes before the verifier. No new read.
+
+1. **A row for several older orders is one plain sentence** (L2's nine): how many, when, how much; the fix is "decide
+   which are still wanted; why each order didn't go and what to do for it is in the details". Each order's line in the
+   details has its own answer from the order system and its own fix (`_order_reason()`, shared with the one-order
+   row). The per-reason counts (5, 2, 1, 1) left the row; every order still shows its answer. The ruling's own words, "each
+   order's reason", trip the claim check's banned word "reason" (a cause the data doesn't show), so the fix reads "why
+   each order didn't go".
+2. **Error emails that go to no one.** Still "Not set up", still support's, never a row. (a) The list below the rows is
+   headed by its counts per status word ("Everything else: 3 up to date, 1 set at setup, 1 not set up"); "need nothing"
+   is nowhere on a page (tested). (b) The headline counts only Up to date and Set at setup lines and names what isn't set
+   up. (c) The line says what it costs: L4 "no one is told if a nightly file fails" (an automated file, the record's
+   rhythm line), L3 "no one is told when an order doesn't reach NetSuite" (orders go to NetSuite, the record's orders
+   line; error emails carry order errors, the record's error-emails line). Both keep a support note.
+3. **L5's $3,204.00 order is "from September 18".** The saved read has no order-date field (its columns: order number,
+   type, total, created, failures, answers, customer, rep), so the date is the ticket fact behind the Known line
+   `L5-N3` (HelpScout 15431, October 5: the rep's September 18 order, $3,204.00), now on that line as
+   `order_written: {total, date}`; the row is matched by its amount and by eCat's date being later. "It reached eCat on
+   October 6." is in the row's details. The order number's own date part agrees but is not what the row rests on. The
+   match between the ticket's order and this one is by amount (the ticket gives no order number), as the fifth verifier
+   noted.
+4. **L4's related item:** the sentence on SuperCat's build notes and the October 28 file is in the row's details.
+
+Golden set v0.51 (class 49; history copy `evals/history/golden_set.v0.50.json`; `evals/extract/import_account_v06b_build.py`):
+20 IA answers regenerated, 7 cases' assertion values changed, each logged; no case added or removed; 472/472.
+The private page is rebuilt at its path. Built and checked on saved reads; not re-verified, not graded.
+
+Path: step 5b (import account). Moved: the four rulings on v0.6, golden set v0.51, the private page rebuilt. Not
+touched: the verifier pass, Kylor's grades, any read, the fleet line, main, any company repo, any client org.

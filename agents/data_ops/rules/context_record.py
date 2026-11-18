@@ -38,7 +38,8 @@ SECTIONS = ("order_push", "order_rule", "feed", "intent", "error_email", "known_
 # known (the import account, LOCKED 49(c)): what a client's tickets and calls already explain, one line each. Its value
 # is {"file": a data_in or data_out field (or "orders", "orders_never_reached"), "says": one plain sentence, pseudonymous,
 # dated, "explains": {kind: ...}}; kind is one of KNOWN_EXPLAINS. A line it explains says "Known: ..." and raises no row.
-KNOWN_EXPLAINS = ("missed", "message", "order_type", "unsaved", "note", "resubmissions", "lead", "related_item")
+KNOWN_EXPLAINS = ("missed", "message", "order_type", "unsaved", "note", "resubmissions", "lead", "related_item",
+                  "order_written")
 # A data_in line's rhythm in the import account (LOCKED 52(a)): {"kind": one of ACCOUNT_RHYTHMS, "rests_on": what it
 # rests on, in plain words}; an automated file also says "every" (ACCOUNT_EVERY); a set-at-setup file its
 # "setup_month" (YYYY-MM); "last" (YYYY-MM-DD) dates a file the import history can't show (a price list kept as a
@@ -268,6 +269,10 @@ def _check_known(where: str, ln: dict) -> None:
         w = val["explains"]["resubmissions"]
         if not isinstance(w, dict) or not all(DATE.match(str(w.get(k, ""))) for k in ("from", "to")):
             raise RecordError(f"{where}: a resubmissions window is {{from, to}}, each YYYY-MM-DD")
+    if "order_written" in val["explains"]:  # the day a rep wrote an order eCat got later, named by its amount (a ticket)
+        ow = val["explains"]["order_written"]
+        if not isinstance(ow, dict) or not isinstance(ow.get("total"), (int, float)) or not DATE.match(str(ow.get("date", ""))):
+            raise RecordError(f"{where}: order_written is {{total: the order's amount, date: YYYY-MM-DD}}")
     if "related_item" in val["explains"]:  # what SuperCat's notes hold about a missing related item, and its question
         q = val["explains"]["related_item"]
         if not isinstance(q, dict) or not all(isinstance(q.get(k), str) and q.get(k) for k in ("ask", "yes", "no")):
