@@ -21,17 +21,12 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
    stuck testing these 5 clients for like a week"; the client page is client-facing only (no support sections); clients
    don't know admin terms; "On record" is for support; an iPad-created customer's order can't be stopped, so the agent
    flags it; related items ask one question; a lost order is confirm, check the ERP, recover.
-5. **Next action (one).** The new orchestrator's first four jobs, in order (Kylor, 2026-11-19):
-   (1) get full context from the reading list; (2) **audit today's work** (the commits in field 2). Look above all at
-   the LOCKED 53(c) amendment and the dated line under LOCKED 49 (both made by builders on Kylor's word: check the
-   wording matches his), the 22 changed golden-set expectations and reference answers logged as class 49, the fleet
-   line's 93 combined reads against `evals/FLEET_LINE_DESIGN.md` (designed as 279) and `rules/read_guard.py`, and that
-   no real name reached the repo; (3) the drift check (§4b) against `CHARTER.md` and `PATH.md`, including "Is this the
-   same sample being reviewed again?"; the answer for the six must be no; (4) keep executing: Kylor named his own eight
-   clients on 2026-11-19 (private `reports/eight_clients_2026-11-19.md`; it replaces the fleet line's proposal), and
-   that list is his yes on their page reads. Build them as drafts from the pattern list (gates
-   run, no check, marked "draft, facts not checked"). A situation with no pattern fails the build and goes to Kylor as
-   one line per situation.
+5. **Next action (one).** (Updated 2026-11-19 by the new orchestrator.) Context read, audit done and fixed (task note,
+   "The orchestrator's audit of Nov 18 to 19": golden set recorded as v0.60 with its history copy and the release record
+   regenerated; two attribution lines under LOCKED 49 and 53(c) corrected; fleet docstring; names clean). Drift check:
+   no on "same sample again"; PATH 5b row was stale, now current. Now running: **Builder A** (reads and context records
+   for the eight, about 500k), then **Builder B** (eight draft pages, about 600k), per the task note's "The eight new
+   clients, as drafts". No check. Then Kylor reads the drafts; a situation with no pattern comes to him as one line.
 6. **LOCKED items it may touch.** 44, 45, 47, 49 (dated line 2026-11-18: the client page carries no support section),
    52, 53 (53(c) amended 2026-11-19), 54, 55. No new item without Kylor's yes.
 7. **The round's one review question.** On each new client's draft page: can the client's admin act on every visible

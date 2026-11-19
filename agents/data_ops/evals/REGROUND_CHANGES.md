@@ -2225,3 +2225,7 @@ asks one question with no "why"; a lost or unsaved order's steps are confirm, ch
 | IA-52-attention-first (and its -wrong pair) | plain-words pass | turn_must_contain answer | "To stop it happening again: there is no setting for this today."; "confirm: A product still links to a related item that was retired from eCat.\nThe product, still in eCat: " | "From now on: reps will keep adding new customers on the iPad, so this will come up again; this page flags each new one"; "confirm: A product still links to ITEM-" |
 | IA-52-confirm (and its -wrong pair) | plain-words pass | turn_must_contain answer | "1. Admin Console → Orders → Order Recovery (org admins see it), find each one by its number, and restore it."; "2. It is then in Admin Console → Orders and goes to NetSuite like any new order." | "1. Check whether they're already in NetSuite. If so, there's nothing more to do."; "2. If not, recover each one: Admin Console → Orders → Order Recovery, find each one by its number and restore it (it then goes to NetSuite like any new order)." |
 | 20 IA right answers | plain-words pass, regenerated | answer, run_record_line | the page text at 107aeda36 | the six pages' text after the plain-words pass |
+
+Golden set v0.60 (history copy `evals/history/golden_set.v0.59.json`), recorded after the fact by the orchestrator's audit
+of 2026-11-19 with `evals/extract/import_account_plainwords_record.py`: the pass had left the version at v0.59, with no
+history copy and the release record not regenerated. No case changed in the recording.

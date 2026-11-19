@@ -419,9 +419,11 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     "More on this file" unless a line tells the client something they act on: each client page keeps only the issue,
     what it means and what to do. Those lines go to a separate private support file per run, one section per client
     (`import_account_<day>_support.html`, beside the page), so the LOCKED lines that send what wasn't checked to
-    support still hold: support gets them there. The same night: a fix step prints only the conditions that fail or
-    aren't known for its order, and a client's headline plus visible rows hold at most 250 words
-    (`rules/test_face_budget.py`; COMMUNICATION.md, "The client page is short").
+    support still hold: support gets them there. His words: "so why are there support subsections? like isnt this meant
+    to be client facing". The same night, the orchestrator's measures for his "still so ungodly long" (the number is
+    ours, not his): a fix step prints only the conditions that fail or aren't known for its order, and a client's
+    headline plus visible rows hold at most 250 words (`rules/test_face_budget.py`; COMMUNICATION.md, "The client page
+    is short"). *Attribution corrected 2026-11-19 by the orchestrator's audit.*
 
 50. **Three branch and census calls** (the orchestrator, 2026-11-13, on Kylor's "Decide what happens" and "You make
     the census's two counting calls").
@@ -484,8 +486,9 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     (c) 52(d): a row opens with the issue itself in one plain sentence, then why it matters, then the fix as numbered
     steps that say where to click; a count that names no issue is a detail. An open ticket on the issue is named on
     the row; otherwise "nothing on record". Changed 2026-11-19 (Kylor, "overall so much
-    better"; COMMUNICATION.md "Plain words"): the "On record" line goes to the support file unless the record changes
-    what the client does.
+    better", naming an "On record" line among the "client-facing things" clients won't follow; COMMUNICATION.md "Plain
+    words"): the "On record" line goes to the support file. The exception (it stays where the record changes what the
+    client does) is the builder's, not his words.
     (d) Item 44 for the reader: an inventory file that lists items eCat doesn't have is never flagged and never called
     skipped; at most one neutral line in the details.
     (e) A Confirm row draws its reply choices (yes and stop flagging; no and fix it; notes). Drawn only: nothing is

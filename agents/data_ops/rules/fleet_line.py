@@ -3,7 +3,8 @@
 `ttfv/active_orgs.csv` (read at run time, never copied into the repo), and every per-client row stays in the private
 folder. The repo holds the method and the counts of lines by status (evals/FLEET_LINE_2026-11-18.md).
 
-Three reads per client, each one org, through rules/read_guard.py, each with a LIMIT and a date window:
+Designed as three reads per client; run (2026-11-18) as one statement per client holding all three parts (FLEET_ALL_SQL;
+evals/FLEET_LINE_2026-11-18.md says why), each one org, through rules/read_guard.py, with a LIMIT and a date window:
   1. fleet_loads    the import log's counts per file kind over 90 days (no message text);
   2. fleet_orders   orders over 30 days (submitted, sent, stuck after a failed try and over a day old) plus the client's
                     settings on the same organizations row (export type as a class only: push, pull or blank; error-email

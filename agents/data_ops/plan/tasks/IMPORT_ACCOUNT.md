@@ -670,3 +670,55 @@ Visible words (headline plus rows, saved reads), before → after: L1 606 → 50
 Kylor's call). Golden set: 2 expectations and 20 right answers changed (`evals/REGROUND_CHANGES.md`, class 49).
 
 **Next:** Kylor's one read of the six pages beside their support files. Open: who L1's one error email recipient is.
+
+## The orchestrator's audit of Nov 18 to 19 (2026-11-19, new orchestrator)
+
+Checked in the repo, not from summaries. Fixed in one commit:
+1. **The golden set changed without a version.** The plain-words pass changed 2 expectations and 20 right answers (logged,
+   class 49) but left the set at v0.59 with no history copy and a stale release record (5 source hashes off). Recorded
+   as v0.60 with `evals/history/golden_set.v0.59.json` (`evals/extract/import_account_plainwords_record.py`); release
+   record regenerated; golden set 472/472 plain and `--strict`, rule output and path gate pass.
+2. **Attribution under LOCKED 49 and 53(c).** The dated line under 49 credited the 250-word limit and the conditions rule
+   to Kylor; his words were "isnt this meant to be client facing" and "still so ungodly long", the number is ours. Now
+   says so. 53(c): his Nov 19 note named an "On record" line as confusing to clients; the exception (it stays when the
+   record changes what the client does) is the builder's, now marked as such. Neither changes a rule.
+3. **The fleet line's 93 reads** (designed as 279): one statement per client with the design's three parts, through
+   `read_guard.bind`, one org, LIMIT and window; disclosed in `evals/FLEET_LINE_2026-11-18.md`. Holds bar condition 4.
+   `rules/fleet_line.py`'s docstring still said "three reads": corrected.
+4. **Names:** name scan `--all` clean (769 files); the eight new shortnames appear nowhere in the branch diff or messages.
+
+## The eight new clients, as drafts (2026-11-19; Kylor's own eight, private `reports/eight_clients_2026-11-19.md`)
+
+Kylor: "we HAVE to move on to other clients"; he named eight (his list is his yes on their page reads). This is not a
+round on the six (LOCKED 55(d)): the six stay closed. Pseudonyms L7 to L14, in his order, added to the private key
+(`fixture_orgs.md`) by the first builder; codes only in the repo.
+
+**Serves** (the block above holds): 1.0 Identify; step 5b's widening; Skill 1 as the frame, 2 to 5 as rows. **Who reads
+it:** the eight draft pages and their support file are private pages (Kylor); the run records and context records are
+run record and support, as above. Nothing reaches a client.
+
+**Budget (LOCKED 55(c)): two builders, one after the other, about 1.1M tokens in all; no check.**
+- **Builder A, reads and records (about 500k).** For each of the eight, one at a time: the org id (read #0), then the
+  rerun's base reads and the import account's reads (`rules/rerun_reads.py` PLAN shape, `rules/import_account_reads.py`
+  subscriptions, product names, unsaved orders, follows products), each through `rules/read_guard.py`, one org,
+  SELECT only, LIMIT and window, saved with receipts under private `raw/live_2026-11-19/eight/`. About 15 Postgres reads
+  a client, about 120 in all; HelpScout tickets by the client's domain (BigQuery `helpscout`), HubSpot activity, and
+  Fathom summaries where a call exists. Then a context record per client (`context/L7.json` to `L14.json`, the six's
+  shape: data in, data out, rhythm, known lines, each sourced) and a frozen fixture per client. Off-list reads go in
+  `OFF` with the record line that says why. A client whose events exceed the guard's cap is read in windows, never cut
+  silently. **One client is multi-currency** (private list): no currency column; no dollar figure for it is one number
+  (derive per currency or leave amounts out, say which).
+- **Builder B, pages (about 600k).** `V07_PAGES` gains L7 to L14 marked `draft`: each page and its support section print
+  "Draft, facts not checked" at the top. Every sentence from the pattern list; **a situation with no pattern fails the
+  build and is listed for Kylor as one line per situation with the facts it would use** (LOCKED 54(b)); none is
+  written free. Face budget runs and its result is reported, never trimmed to pass. Golden set: one case per new
+  behaviour only (class 49, logged, history copy, version bump, release record regenerated).
+
+**Gates, both builders:** every suite in `AGENTS.md`, `--strict`, read guard and foundation tests, the import account
+test, the claim check, banned words, charter lint, path gate; name scan `--all` with `set -o pipefail` and a hand grep of
+the diff and commit messages for the eight shortnames and names. Push, never merge. **Stop (each builder):** what was
+read (count per client) and saved; per client, its files and their status words; situations with no pattern; face
+budget per page; tokens spent. "Path: step 5b. Moved: ... Not touched: ...".
+
+**The review question for Kylor's read** (handoff field 7): can the client's admin act on every visible line without
+an admin term, within 250 words, with every support-only line in the support file?
