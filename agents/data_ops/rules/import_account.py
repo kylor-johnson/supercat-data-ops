@@ -72,7 +72,14 @@ OLD_STATUS = ("Flowing", "Needs a look", "Missed", "Expected", "Not sent", "Can'
 RHYTHMS = ("automated", "by_hand", "set_at_setup", "follows_products")
 EVERY = ("day", "twice_a_day", "week", "month", "hour")
 # v0.7 (Kylor's read of 2026-11-18; plan/tasks/IMPORT_ACCOUNT.md, "v0.7" and "Next round"; LOCKED 53): all six pages.
-V07_PAGES = ("L1", "L2", "L3", "L4", "L5", "L6")
+# Kylor's eight (2026-11-19) are drafts (plan/tasks/IMPORT_ACCOUNT.md, "The eight new clients, as drafts"): each page
+# and its support section print "Draft, facts not checked" at the top; a situation with no pattern prints the
+# placeholder "Not written yet: <situation>" and is listed for Kylor (the rulings on Builder A's stop, 6). A page that
+# isn't a draft still fails the build on a situation with no pattern (LOCKED 54(b)).
+DRAFTS = ("L7", "L8", "L9", "L10", "L11", "L12", "L13", "L14")
+DRAFT_MARK = "Draft, facts not checked"  # printed at the top of a draft's page and its support section
+EIGHT_AS_OF = "2026-11-19"
+V07_PAGES = SIX + DRAFTS
 
 # ------------------------------------------------------------------------------------------------ the wording table
 # The one wording table (plan/PROCESS_REVIEW_PLAN.md §14 B): every status word, rhythm label, sender label, section
@@ -141,7 +148,11 @@ MESSAGES = [
     ("picture_name", ("Products",), r"ImageFileName:.*is not valid", None, False),
     ("second_file_item", ("Products",), r"Item not found: \S+", None, False),
     ("custom_field_missing", ("Products",), r"Custom field '.+' is missing", None, False),
+    # a picture that comes in but isn't in the sRGB colour space: eCat warns the colours may show wrong on the iPad. No
+    # plain words yet: on a draft it is a placeholder row and goes on the list for Kylor (the eight, L12)
+    ("not_srgb", ("Images",), r"is not in the sRGB colorspace", None, False),
 ]
+NO_PLAIN_YET = {"not_srgb": "confirm"}  # message kinds with no pattern yet, and the row kind their placeholder takes
 
 
 def classify(feed: str, text: str) -> tuple[str, str | None, bool]:
@@ -246,6 +257,7 @@ def _order_fields(batch: Path, org: int):
 
 
 V07_DAY = "2026-11-18"
+PX1_FILES_CAP = 40000  # the picture read's LIMIT (rules/rerun_reads.py)
 
 
 def _v07_reads(raw: Path, org: int, status: dict) -> dict:
@@ -320,11 +332,26 @@ def collect(raw: Path, code: str, as_of: str) -> dict:
     settings = (reads["recipients"] or [None])[0]
     older, status["census"] = _census(raw, code)
     changed = [r["t"] for r in reads["px1_files"] or [] if r["kind"] == "prod" and r.get("t")]
+    notes = {}
+    if raw.name == EIGHT_DIR:  # how the eight's reads were made, where it matters to a number (Builder A's notes)
+        for rd in ("ledger_counts", "ledger_text", "a1_failed"):
+            p = raw / f"{rd}_{org}.json"
+            if p.is_file() and json.loads(p.read_text(encoding="utf-8")).get("windows"):
+                notes[rd] = ("read in windows: the first came back at its cap; the days it hadn't reached were read "
+                             "again with their own cap; nothing cut")
+        if len(reads["px1_files"] or []) >= PX1_FILES_CAP:  # the products part may be cut: no earliest change
+            notes["px1_files"] = ("came back at its LIMIT of 40,000 rows: the products part may be cut, so "
+                                  "products_changed_from is left out")
+            changed = []
+        p = raw / f"ot6_sent_{org}.json"
+        if p.is_file() and "note" in json.loads(p.read_text(encoding="utf-8")):
+            notes["ot6_sent"] = "the first try timed out at 30 seconds; the one retry ran"
     reads["px1_files"] = None  # only the one date is kept
     return {
         "code": code, "as_of": as_of, "version": VERSION,
+        **({"reads_on": as_of} if raw.name == EIGHT_DIR else {}),
         "reads": status, "text_from": text_from[:10] if text_from else None,
-        "messages": table, "loads": loads, "older": older,
+        "messages": table, "loads": loads, "older": older, **({"read_notes": notes} if notes else {}),
         # the earliest "last changed" among the products (the picture read of the as-of day): when it is later than a
         # file's last update, every product changed since, and "added or changed since" says nothing (round 2, 11)
         "products_changed_from": min(changed)[:19] if changed else None,
@@ -412,11 +439,31 @@ def _token(prefix: str, value: str, salt: str) -> str:
     return f"{prefix}{int(hashlib.sha256((salt + value).encode()).hexdigest()[:6], 16) % 9000 + 1000}"
 
 
-def scrub(inputs: dict) -> dict:
+GENERIC_EXPORTERS = ("Pull", "QuickBooks", "NetSuite", "EXPORTER")
+
+
+def _exporter_names(d: dict) -> set[str]:
+    """The names of the client's custom order exporter, as the reads carry them (an order type row's export type, the
+    org setting's): a custom exporter's name can name its maker, so it never reaches the repo."""
+    rows = (d.get("orders") or {}).get("by_type") or []
+    return {str(r["export_type"]) for r in rows + [d.get("settings") or {}]
+            if r.get("export_type") and str(r["export_type"]) not in GENERIC_EXPORTERS}
+
+
+def scrub(inputs: dict, erp_code: str | None = None) -> dict:
     """The inputs with every item number, customer number and name, order number, rep and email made a token (the
     same value always gets the same token), for the repo's frozen copies. Only string values change, and only at
-    token boundaries, so counts and dates stay as read."""
+    token boundaries, so counts and dates stay as read.
+
+    Since the eight (the rulings on Builder A's stop, 8; it was a private script before): in the import messages a
+    value in single quotes, a BaseItemCode value, a list of option codes and a customer number after "Customer # ="
+    become tokens too (a value can be a company name or another org's code); and a custom order exporter's name, read
+    from the inputs themselves, becomes the client context record's code for it (erp_code, e.g. "X3"), with any web
+    address that carries it written as "the ERP's address". Nothing here names an exporter. The six's frozen copies
+    predate these steps and are closed (LOCKED 55(d)): re-frozen under them, L5's page would change, so the six keep
+    the scrub they were frozen with (rules/test_import_account.py checks both)."""
     salt = inputs["code"]
+    exporters = _exporter_names(inputs)
     d = json.loads(json.dumps(inputs))
     items = set(d.get("products") or []) | set(d.get("no_main_picture") or []) | set(d.get("ordered_last_year") or [])
     feed_of = {}
@@ -464,6 +511,31 @@ def scrub(inputs: dict) -> dict:
         return fix(x) if isinstance(x, str) and not re.fullmatch(r"\d{4}-\d{2}-\d{2}[ T]?[\d:.]*", x) else x
 
     d = walk(d)
+    if inputs["code"] in SIX:
+        exporters = set()
+
+    def tok(v: str) -> str:
+        return v if re.fullmatch(r"(ITEM|NAME|CODE)-\d+|EMAIL|CODE", v) else _token("ITEM-" if re.search(r"\d", v) else "CODE-", v, salt)
+
+    def fix_msg(t: str) -> str:
+        # a value in single quotes; an apostrophe inside a word (can't) is not a quote
+        t = re.sub(r"(?<![A-Za-z])'([^']{1,80})'(?![A-Za-z])", lambda m: "'" + tok(m.group(1)) + "'", t)
+        t = re.sub(r"(BaseItemCode[=:] ?)([^\s,:]+)", lambda m: m.group(1) + tok(m.group(2)), t)
+        t = re.sub(r"(Invalid option codes?: )(.+)$", lambda m: m.group(1) + ", ".join(tok(x.strip()) for x in
+                                                                                     m.group(2).split(",")), t)
+        return re.sub(r"(Customer # ?= ?)([^\s,:'\"]+)", lambda m: m.group(1) + tok(m.group(2)), t)
+
+    if inputs["code"] not in SIX:
+        d["messages"] = [[k, fix_msg(t)] for k, t in d.get("messages") or []]
+        for row in (d["orders"].get("waiting") or []) + (d["orders"].get("failed") or []):
+            if row.get("export_errors"):
+                row["export_errors"] = fix_msg(row["export_errors"])
+    if exporters:  # the exporter's name, wherever the reads carry it, becomes the record's code for it
+        out = json.dumps(d, ensure_ascii=False)
+        for name in sorted(exporters, key=len, reverse=True):
+            out = re.sub(r"(?i)https?://[^\s\"\\]*" + re.escape(name) + r"[^\s\"\\]*", "the ERP's address", out)
+            out = re.sub(r"(?i)" + re.escape(name), erp_code or "EXPORTER", out)
+        d = json.loads(out)
     for r in (d.get("follows") or {}).get("rows") or []:  # "Product <item>" follows the item's token
         if r.get("name"):
             r["name"] = "Product " + r["item"]
@@ -475,7 +547,7 @@ def scrub(inputs: dict) -> dict:
                                           lambda m: m.group(1) + (m.group(2) if m.group(2).startswith(("ITEM-", "NAME-"))
                                                                   else "CODE"), row["export_errors"])
     for row in (d["orders"]["by_type"] or []) + [d.get("settings") or {}]:  # an export type can name the client
-        if row.get("export_type") and row["export_type"] not in ("Pull", "QuickBooks", "NetSuite"):
+        if row.get("export_type") and row["export_type"] not in GENERIC_EXPORTERS:
             row["export_type"] = "EXPORTER"
     d["scrubbed"] = True
     return d
@@ -533,6 +605,11 @@ class Page:
     def __init__(self, code: str, as_of: str):
         self.code, self.as_of, self.reg, self.n, self.checked = code, as_of, Registry(), 0, []
         self.v07 = code in V07_PAGES
+        self.draft = code in DRAFTS
+        self.multi_currency = False  # the record says amounts come in more than one currency: no amount is printed
+        self.unwritten = []  # a draft's situations with no pattern: listed for Kylor with their facts (rulings, 6)
+        self.name_codes = []  # (name, fact id): a name with a digit in it (an ERP called "exporter X3"), cited as a code
+        # wherever a sentence says it, so its digit is never read as a bare number
         self.context_day = None  # the day tickets and emails were read for this client (v0.7), when they were
         self.known = []  # the client context record's known lines (v0.7 rows look up what is on record)
         self.used_known = set()
@@ -577,7 +654,7 @@ class Page:
         card's too, so it holds neither a second person nor "because", UTC or the import log."""
         if self.v07 and _pid is None:
             raise P.FreeSentence(f"{self.code}: a sentence no pattern rendered: {text!r}")
-        cites = list(dict.fromkeys(cites))
+        cites = list(dict.fromkeys(list(cites) + [fid for nm, fid in self.name_codes if nm.lower() in text.lower()]))
         kinds = {self.reg[c].subject_kind for c in cites
                  if self.reg[c] and self.reg[c].numeric and self.reg[c].subject_kind not in claim_check.CONTEXT_KINDS}
         about = {"kind": sorted(kinds)[0] if kinds else "feed"}
@@ -588,11 +665,18 @@ class Page:
         seen = gate_as or text  # a numbered step is gated as the reader sees it, with its number (the claim check
         # reads the sentence without it: a step's number is not a fact)
         gate = plain_words.hits(seen, reader="note") + (plain_words.hits(seen, reader="card") if part == "row" else [])
+        names = [str(self.reg[c].value) for c in cites if self.reg[c] and self.reg[c].metric == "code"
+                 and " " in str(self.reg[c].value)]  # a cited name of several words: a rep, a customer, a product
+        if names:  # its words are the client's own, not a field name of ours (a rep named McSomething)
+            gate = [g for g in gate if not (g.startswith("field name: ") and any(
+                g.split(": ", 1)[1].strip("'") in n.split() for n in names))]
         if part == "row":  # a row is written to the client: its own systems are "your" (Kylor, 2026-11-18 late;
             # COMMUNICATION.md, "Naming"); every other second-person word still fails
             gate = [g for g in gate if g.lower() != "second person: 'your'"]
         problems = [d["rule"] + ": " + d["detail"] for d in out.dropped] + ([f"quantifier: {q}"] if q else []) + \
                    [f"plain words: {g}" for g in gate]
+        if self.multi_currency and re.search(r"\$\d", text):  # no dollar figure is one number for this client
+            problems.append("an amount on a page whose client keeps more than one currency (amounts are left out)")
         if problems:
             raise ValueError(f"{self.code}: sentence failed: {text!r}: {problems}")
         self.checked.append(text)
@@ -649,8 +733,14 @@ def build(inputs: dict, rec: dict) -> dict:
     pg.context_day = inputs.get("context_read_on")
     known = _known(rec)
     pg.known = known
+    for ln in _ctx_lines(rec, "data_out"):  # an ERP whose name carries a digit is a name, not a number
+        erp_name = str(ln["value"].get("erp_name") or "") if isinstance(ln["value"], dict) else ""
+        if re.search(r"\d", erp_name):
+            pg.name_codes.append((erp_name, pg.code_(erp_name)))
+    cur = next((ln["value"] for ln in rec["lines"] if ln["field"] == "currency" and isinstance(ln["value"], dict)), {})
+    pg.multi_currency = bool(cur.get("multi_currency"))
     subs = inputs.get("subscriptions")
-    inputs = dict(inputs, _known=known, _portal=has_product(subs, "portal") if subs is not None else None,
+    inputs = dict(inputs, _multi_currency=pg.multi_currency, _known=known, _portal=has_product(subs, "portal") if subs is not None else None,
                   _data_in={ln["field"]: ln["value"] for ln in _ctx_lines(rec, "data_in")})
     period_loads = [ld for ld in inputs["loads"] if _d(ld["at"]) >= start]
     lines, used_known = [], set()
@@ -671,6 +761,7 @@ def build(inputs: dict, rec: dict) -> dict:
     for line in lines:  # a count that names no issue is never the opener: it goes in the details
         if line["rows"]:
             line["details"], line["said"] = line["said"] + line["details"], []
+    subs_day = inputs.get("reads_on") or V07_DAY  # the eight's reads were all made on their as-of day
     if subs is not None:
         active = [s_["plan"] for s_ in subs if s_["status"] == "active"]
         if active:
@@ -678,15 +769,22 @@ def build(inputs: dict, rec: dict) -> dict:
             shown = [a for a in active if not plain_words.hits(a, reader="note")]  # a plan named in a code word
             more = len(active) - len(shown)
             fm = [pg.num(more, "org", source="live_table", scope="plans_more")] if more else []
-            support.append(pg.p("subs.active", [pg.day(V07_DAY), pg.num(len(active), "org", source="live_table",
+            support.append(pg.p("subs.active", [pg.day(subs_day), pg.num(len(active), "org", source="live_table",
                                                                          scope="plans"), f] + fm,
-                                day=V07_DAY, n=len(active), plans=shown + ([f"{more} more"] if more else [])))
+                                day=subs_day, n=len(active), plans=shown + ([f"{more} more"] if more else [])))
         else:
-            unchecked.append(pg.p("subs.none", [pg.day(V07_DAY), pg.num(0, "org", source="live_table", scope="plans")],
-                                  day=V07_DAY))
+            unchecked.append(pg.p("subs.none", [pg.day(subs_day), pg.num(0, "org", source="live_table", scope="plans")],
+                                  day=subs_day))
         portal = inputs["_portal"]
-        named_by_use = [ln for ln in lines if ln.get("product") == "portal" and ln.get("named_by_use")]
-        if portal is None and active and named_by_use:  # Kylor, 2026-11-18 late: named by what they do (note 4)
+        loaded = {ld["feed"] for ld in inputs["loads"]}
+        named_by_use = [ln for ln in lines if ln.get("product") == "portal" and ln.get("named_by_use")
+                        and (portal is None or ln.get("field") in loaded)]
+        sends_sales = "Sales Data" in inputs["_data_in"]
+        if portal in (None, False) and active and named_by_use and sends_sales:
+            # the pattern says the client sends no sales history file; for one that does, there is no pattern yet
+            support.append(_unwritten_note(pg, "portal_named_sales", {
+                "files": [ln["file"] for ln in named_by_use], "plans": active, "sales history file": "comes in"}))
+        elif portal in (None, False) and active and named_by_use:  # Kylor, 2026-11-18 late: named by what they do (note 4)
             support.append(pg.p("subs.portal_named", [pg.fact(", ".join(active), kind="org", metric="known",
                                                               source="live_table"),
                                                       pg.fact("eCat Online's Sales Portal pages read the portal order "
@@ -696,11 +794,13 @@ def build(inputs: dict, rec: dict) -> dict:
                                                               "(app/models/sales_data.rb:31-40)", kind="org",
                                                               metric="code_behavior", source="server_code")],
                                 files=[ln["file"] for ln in named_by_use], one=len(named_by_use)))
-        if portal is False:  # Kylor, 2026-11-18: a product the client doesn't have never gets a line
-            gone = [ln for ln in lines if ln.get("product") == "portal"]
+        if portal is False:  # Kylor, 2026-11-18: a product the client doesn't have never gets a line, unless its file
+            # comes in: a file that comes in always gets a line, named by what it does (the rulings on Builder A's
+            # stop, 1; 53(f) keeps off only files for a product the client doesn't have that don't come in)
+            gone = [ln for ln in lines if ln.get("product") == "portal" and ln.get("field") not in loaded]
             lines = [ln for ln in lines if ln not in gone]
             if gone:
-                support.append(pg.p("subs.no_portal", [pg.day(V07_DAY)], day=V07_DAY,
+                support.append(pg.p("subs.no_portal", [pg.day(subs_day)], day=subs_day,
                                     files=[ln["file"].lower() for ln in gone], one=len(gone)))
                 for k in _match_known(known, "portal history", "note", used_known):
                     support.append(_say_known(pg, k))
@@ -739,7 +839,8 @@ def build(inputs: dict, rec: dict) -> dict:
             "scrubbed": bool(inputs.get("scrubbed")), "headline": headline, "lines": lines,
             "support": support, "unchecked": unchecked,
             "reads_to_ask": reads, "known_used": sorted(used_known | pg.used_known), "facts": len(pg.reg),
-            "sentences_checked": len(pg.checked), "patterns_used": dict(sorted(pg.patterns_used.items()))}
+            "sentences_checked": len(pg.checked), "patterns_used": dict(sorted(pg.patterns_used.items())),
+            "draft": pg.draft, "unwritten": pg.unwritten}
 
 
 class StatusUncited(ValueError):
@@ -788,6 +889,9 @@ V06_DAY = "November 17"  # the seven reads of Kylor's yes for v0.6 (LOCKED 52)
 def reads_used(inputs: dict) -> str:
     """The footer's line on what the page is built from: the saved reads, and which of the later reads this client has."""
     r = inputs.get("reads") or {}
+    if inputs.get("reads_on") == inputs["as_of"]:  # the eight: every read was made on the as-of day, in one batch
+        return P.text("footer.reads", as_of=inputs["as_of"], b13=[], b13_day="", b17=[], b17_day="", b18=[], b18_day="",
+                      late=[], late_day="")
     b13 = [w for k, w in (("product_names", "product names"), ("unsaved_orders", "unsaved orders, by order")) if r.get(k) == "ok"]
     b17 = [w for k, w in (("order_fields", "the order fields and the user groups they are assigned to"),
                           ("follows_products", "products added or changed since each file's last update")) if r.get(k) == "ok"]
@@ -877,10 +981,36 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
             "conditions": states, "shown_conditions": shown, "on_record": on_record}
 
 
+def _unwritten(pg, kind: str, key: str, facts: dict, cites=(), **slots) -> dict:
+    """A situation with no pattern (LOCKED 54(b)). On a page that isn't a draft it fails the build, with the facts it
+    would use. On a draft page (the rulings on Builder A's stop, 6) it is one placeholder row, "Not written yet:
+    <situation>", from the pattern table (no free sentence); the situation and its facts go on the list for Kylor.
+    kind: "attention" when the situation costs the client an order or data, else "confirm"."""
+    if not pg.draft:
+        raise P.NoPattern(f"{pg.code}: no pattern for the situation {key!r}; the facts it would use: {sorted(facts.items())}")
+    situation = P.text("unwritten." + key, **slots)
+    said = pg.p("draft.unwritten", cites, part="row", situation=situation)
+    pg.unwritten.append({"key": key, "situation": situation, "facts": facts})
+    return {"kind": kind, "text": said["text"], "cites": said["cites"], "parts": ["unwritten"], "details": [],
+            "short": situation, "many": situation, "v07": True, "conds": None, "placeholder": True,
+            "pattern": "draft.unwritten", "conditions": [], "shown_conditions": [], "on_record": ""}
+
+
+def _unwritten_note(pg, key: str, facts: dict, **slots) -> dict:
+    """A support-file line with no pattern: on a draft, the placeholder sentence and a line on the list for Kylor; on a
+    page that isn't a draft, the build fails (LOCKED 54(b))."""
+    if not pg.draft:
+        raise P.NoPattern(f"{pg.code}: no pattern for the situation {key!r}; the facts it would use: {sorted(facts.items())}")
+    situation = P.text("unwritten." + key, **slots)
+    pg.unwritten.append({"key": key, "situation": situation, "facts": facts})
+    return pg.p("draft.unwritten", situation=situation)
+
+
 def _add_row(line: dict, r: dict) -> None:
     """A row under its line; the line's status follows its rows (Needs attention before Confirm). A v0.7 row's fix
-    steps rest on their full list of conditions in server code (FIX_CONDITIONS): a row without one is refused."""
-    if r.get("v07") and not r.get("conds"):
+    steps rest on their full list of conditions in server code (FIX_CONDITIONS): a row without one is refused. A draft's
+    placeholder row has no steps, so no conditions."""
+    if r.get("v07") and not r.get("conds") and not r.get("placeholder"):
         raise ValueError(f"{line['file']}: a v0.7 row whose fix steps name no list of conditions: {r['text'][:80]!r}")
     line["rows"].append(r)
     line["rows"].sort(key=lambda v: v["kind"] != "attention")  # what's wrong before what's asked
@@ -1009,17 +1139,23 @@ def _automated(pg, inputs, rec, ln, mine, line, r, start, end, known, used) -> N
             _add_row(line, _file_row(pg, line, field, pg.days_fact([s[0] for s in missed]),
                                      when=[s[0] for s in missed], unit=every))
         return
-    if every in ("hour", "twice_a_day"):
-        days = [end - timedelta(days=i) for i in range(LAST_EXPECTED)][::-1]
+    weekdays = bool(r.get("weekdays_only") or rule.get("weekdays_only"))
+    if every in ("hour", "twice_a_day") or _many_a_day(val, rule):
+        # judged per day (the rulings on Builder A's stop, 4): any good update that day means the day's file arrived; a
+        # weekday-only file (ruling 3) is expected on weekdays alone, so a weekend is never a miss
+        if every == "day":
+            every = "hour"
+        days = _expected_days(end, LAST_EXPECTED, weekdays)
         have = {_d(ld["at"]) for ld in good}
         missed = [d for d in days if d not in have]
-        failed_now = bool(mine) and mine[-1]["fatal"]
+        failed_now = bool(mine) and mine[-1]["fatal"] and _d(mine[-1]["at"]) not in have
         all_days = sorted({_d(ld["at"]) for ld in mine})
         if mine:
             hc = [pg.num(len(days) - len(missed), "load"), pg.num(len(days), "load", "total"), pg.day(mine[-1]["at"])]
             line["rests"] += hc
-            line["said"].append(pg.p("rhythm.daily_last", hc, every=RHYTHM_WORDS[every], got=len(days) - len(missed),
-                                     of=len(days), last=mine[-1]["at"]))
+            line["said"].append(pg.p("rhythm.weekdays" if weekdays else "rhythm.daily_last", hc,
+                                     every=RHYTHM_WORDS[every], got=len(days) - len(missed), of=len(days),
+                                     last=mine[-1]["at"]))
             line["details"].append(pg.p("count.updates", [pg.num(len(mine), "load"),
                                                           pg.num(len(all_days), "load", scope="days"), pg.day(start),
                                                           pg.day(end)],
@@ -1036,6 +1172,8 @@ def _automated(pg, inputs, rec, ln, mine, line, r, start, end, known, used) -> N
     # brings the whole file, so the night is a detail, not a miss (rulings B, Nov 17; LOCKED 52(a))
     watch = max(_d(rule["watch_from"]), start) if rule.get("watch_from") else start
     expect = [watch + timedelta(days=i) for i in range((end - watch).days + 1)]
+    if weekdays:  # a weekday-only file is never expected on a Saturday or a Sunday (the rulings on Builder A's stop, 3)
+        expect = [d for d in expect if d.weekday() < 5]
     usual = rule.get("usual_time_utc") if rule.get("label") == "Verified" else None
     on_time = {_night(ld["at"]) for ld in good if not usual or not _off_schedule(ld["at"], usual)}
     off = {}
@@ -1050,7 +1188,14 @@ def _automated(pg, inputs, rec, ln, mine, line, r, start, end, known, used) -> N
     got7 = len(last7) - len(gone7)
     f7, a7 = pg.num(got7, "load", scope="last7"), pg.num(len(last7), "load", "total", scope="last7")
     line["rests"] += [f7, a7]
-    line["said"].append(pg.p("rhythm.nightly", [f7, a7] + pg.days_fact(gone7), got=got7, of=len(last7), gone=gone7))
+    if weekdays and good:
+        lf = pg.day(good[-1]["at"])
+        line["rests"].append(lf)
+        line["said"].append(pg.p("rhythm.weekdays", [f7, a7, lf], every=RHYTHM_WORDS[every], got=got7, of=len(last7),
+                                 last=good[-1]["at"]))
+    else:
+        line["said"].append(pg.p("rhythm.nightly", [f7, a7] + pg.days_fact(gone7), got=got7, of=len(last7),
+                                 gone=gone7))
     failed_now = bool(mine) and mine[-1]["fatal"]
     if end in nothing or len(gone7) > 1 or failed_now:
         if failed_now:
@@ -1187,6 +1332,23 @@ def _follow(pg, inputs, field, line, last) -> None:
     else:
         _add_row(line, row7(pg, "attention", "row.no_price", slots, cites,
                             record=_on_record(pg, pg.known, None, "prices"), conds="file_again"))
+
+
+def _expected_days(end: date, n: int, weekdays: bool) -> list[date]:
+    """The last n days a file is expected, oldest first: every day, or weekdays only (Monday to Friday)."""
+    out, d = [], end
+    while len(out) < n:
+        if not weekdays or d.weekday() < 5:
+            out.append(d)
+        d -= timedelta(days=1)
+    return out[::-1]
+
+
+def _many_a_day(val: dict, rule: dict) -> bool:
+    """A daily file that comes in many times a day with no nightly hour (the record's schedule says "times a day"): it
+    is judged per day, not per night (the rulings on Builder A's stop, 4)."""
+    sched = " ".join(str(x) for x in (val.get("schedule"), (val.get("rhythm") or {}).get("rests_on")) if x)
+    return not rule.get("usual_time_utc") and bool(re.search(r"\btimes a day\b", sched))
 
 
 def _rule_from_schedule(ln: dict) -> dict:
@@ -1353,7 +1515,7 @@ def _say_group(pg, inputs, field, key, g, latest, mine, products, line, known, u
             line["details"].append(pg.p("extras.inventory"))
             return
         if key == "unknown_column":
-            cols = sorted(g["items"])
+            cols = _heading_words(sorted(g["items"]))
             line["details"].append(pg.p("msg.column", [fl, ff] + [pg.code_(c) for c in cols], cols=cols, lines=n_lines,
                                         files=n_files))
         else:
@@ -1387,6 +1549,12 @@ def _say_group(pg, inputs, field, key, g, latest, mine, products, line, known, u
         else:
             _add_row(line, row7(pg, "attention", "row.file_unused", {"unused": said["text"], "file": line["file"]},
                                 said["cites"], conds="file_again", record=_on_record(pg, known, used, "file_unused")))
+        return
+    if key in NO_PLAIN_YET:  # a kind of message with no plain words yet (LOCKED 54(b); drafts: the rulings, 6)
+        _add_row(line, _unwritten(pg, NO_PLAIN_YET[key], "message", {
+            "file": line["file"], "message": g.get("last_text") or next(iter(g["texts"])), "lines": n_lines,
+            "updates": n_files, "different messages": len(g["texts"]), "last": day_words(g["last_at"]),
+            "still in the latest update": still}, [fl, ff], file=line["file"]))
         return
     # lines that didn't come in, or warnings with an effect
     what = _plain(key, g, line["file"])
@@ -1454,10 +1622,17 @@ def _say_group(pg, inputs, field, key, g, latest, mine, products, line, known, u
 CUSTOMER_KEYS = ("code_taken", "name_too_long", "email_invalid", "state_blank")
 
 
+def _heading_words(cols: list[str]) -> list[str]:
+    """A file's column headings as the file has them. A heading that reads as a code word (RowKey, i.qty_available) is
+    quoted, as the file's own words, so the page never says it as ours (the rulings on Builder A's stop: L9 and L11);
+    a plain heading stays as it is, so the six's pages are unchanged."""
+    return [f'"{c}"' if plain_words.hits(c, reader="note") else c for c in cols]
+
+
 def _plain(key: str, g: dict, file: str = "") -> str:
     """The plain words for an import message (a phrase from the pattern table: plain.<key>)."""
     one = next(iter(g["texts"]))
-    slots = {"cols": sorted(g["items"]), "last": g["last_at"], "msg": g.get("last_text") or one, "n": len(g["items"]),
+    slots = {"cols": _heading_words(sorted(g["items"])), "last": g["last_at"], "msg": g.get("last_text") or one, "n": len(g["items"]),
              "file": file}
     if key in ("header_blank", "custom_field_missing"):
         slots["msg"] = one
@@ -1646,6 +1821,14 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
         line["details"].append(pg.p("orders.none_stuck", [pg.num(0, "order", source="live_table", scope="stuck"),
                                                           pg.day(live_d or start)], since=live_d or start, erp=erp))
     notes = [_say_known(pg, k) for k in _match_known(known, "orders", "note", used)]
+    if pg.draft and len(older) > OLDER_EACH and any(_who(w) != "erp" for w in older):
+        # older orders not all answered by the ERP: row.older_many says the ERP sent each one back, so there is no
+        # pattern for them. On a draft the waiting orders, older and newer, are one placeholder row with their facts
+        # (the rulings on Builder A's stop, 6 and 9); a page that isn't a draft fails in _older_rows
+        group = sorted(older + [w for w in fresh if not _known_order(known, w, "done_after")], key=lambda w: w["created_at"])
+        _add_row(line, _unwritten(pg, "attention", "waiting_orders", _waiting_facts(group, erp, inputs, push),
+                                  [pg.num(len(group), "order", source="live_table", scope="waiting")], erp=erp))
+        fresh, older = [], []
     for w in fresh:
         k = _known_order(known, w, "done_after", used)
         if k:  # Kylor, 2026-11-18 late (note 8): in the ERP since, by what tickets and emails say: a detail, not a row
@@ -1762,6 +1945,9 @@ def _older_rows(pg, older, erp, known=(), used=None, by_type=()) -> list[dict]:
         return []
     if len(older) <= OLDER_EACH:
         return [_older_one(pg, w, erp, known, used) for w in sorted(older, key=lambda w: w["created_at"])]
+    if any(_who(w) != "erp" for w in older):  # the pattern says the ERP sent each one back (LOCKED 54(b))
+        raise P.NoPattern(f"{pg.code}: no pattern for older orders not all answered by {erp}: "
+                          f"{sorted(Counter(_who(w) for w in older).items())}")
     fo = pg.num(len(older), "order", source="live_table", scope="stuck_older")
     first, last = min(w["created_at"] for w in older), max(w["created_at"] for w in older)
     total = sum(float(w["total"] or 0) for w in older)
@@ -1785,6 +1971,36 @@ def _older_rows(pg, older, erp, known=(), used=None, by_type=()) -> list[dict]:
     return [row7(pg, "attention", "row.older_many", {"count": count, "first": first, "last": last, "total": total,
                                                      "erp": erp}, cites,
                  record=_on_record(pg, known, used, "older_orders"), details=details, conds="older")]
+
+
+def _who(w: dict) -> str:
+    """Who stopped a waiting order: "never" (not tried), or refusal()'s answer for its last message."""
+    raw = _erp_message(w) if w.get("num_failures") or w.get("export_errors") else ""
+    return refusal(raw)[0] if raw and raw != "no message" else "never"
+
+
+def _waiting_facts(group: list[dict], erp: str, inputs: dict, push: dict) -> dict:
+    """The facts a placeholder row for waiting orders would use, for Kylor's list: how many orders and quotes, when,
+    who stopped each kind, and whether quotes are meant to go (the record's order rule)."""
+    quotes = [w for w in group if _noun(w) == "quote"]
+    by = Counter()
+    for w in group:
+        who = _who(w)
+        by[(who, _norm(_erp_message(w)) if who != "never" else "")] += 1
+    facts = {"orders": len(group) - len(quotes), "quotes": len(quotes),
+             "written": f"{day_words(min(w['created_at'] for w in group))} to {day_words(max(w['created_at'] for w in group))}",
+             "stopped by": "; ".join(f"{n}: {'eCat itself' if who in ('ecat', 'ecat_code') else erp if who == 'erp' else who}"
+                                     f"{' (' + msg + ')' if msg else ''}" for (who, msg), n in by.most_common())}
+    if not inputs.get("_multi_currency"):
+        facts["together"] = f"${sum(float(w['total'] or 0) for w in group):,.2f}"
+    types = push.get("types") or {}
+    if "skip_nonconfirmed" in types:
+        facts["quotes meant to go"] = "yes: skip non-confirmed orders is off" if not types["skip_nonconfirmed"] else \
+            "no: skip non-confirmed orders is on"
+    sent = {b["order_type"]: (b.get("submitted"), b.get("exported")) for b in (inputs["orders"].get("by_type") or [])}
+    if sent:
+        facts["sent in six months, by type (submitted, sent)"] = "; ".join(f"{t} {a}, {b}" for t, (a, b) in sent.items())
+    return facts
 
 
 def _order_reason(pg, w, erp) -> tuple[str, str, str, list, str]:
@@ -1982,6 +2198,8 @@ def _erp_message(row: dict) -> str:
 REFUSALS = [
     # regex, who, always, the server code that writes it
     (r"^Customer number is required", "ecat", False, "quickbooks/order_exporter.rb:36 (and one other exporter)"),
+    (r"^\[?\"?Customer number is blank", "ecat", False, "exporter X3's order exporter, validate_order (line 27): an "
+     "order whose customer has no customer number isn't sent"),
     (r"^Warehouse custom field is required", "ecat", False, "exporter X1's order exporter, validate_order (line 67)"),
     (r"^Order is a resubmission", "ecat", True, "exporter X5's order exporting file, validate_order (line 94)"),
     (r"^QuickBooks customer has no default GST/HST tax code", "ecat", False, "quickbooks/estimate_tax.rb:25"),
@@ -2445,7 +2663,7 @@ def page_text(acc: dict) -> str:
     """The page as plain text (the golden set's answer and the run record's line): the headline; the lines with a
     Needs attention or Confirm row first, each saying whether it is coming in or going out; everything else in one
     list, in the files' fixed order; what is for support; what we couldn't check; the footer with the read window."""
-    out = [" ".join(s["text"] for s in acc["headline"])]
+    out = ([DRAFT_MARK] if acc.get("draft") else []) + [" ".join(s["text"] for s in acc["headline"])]
 
     def show(ln):
         head = f"{DIRECTION[ln['direction']]}: {ln['file']} [{ln['status']}]"
@@ -2488,7 +2706,7 @@ table{width:100%;border-collapse:collapse}td,th{border-bottom:1px solid var(--li
 th{font-size:12px;color:var(--mute)}td:first-child{width:22%}td:nth-child(2){width:12%;font-weight:600}
 .s-ok{color:var(--ok)}.s-mute{color:var(--mute)}.s-bad{color:var(--bad)}.s-ask{color:var(--warn)}
 .row{border-left:3px solid var(--bad);padding:4px 10px;margin:8px 0}.row.confirm{border-left-color:var(--warn)}
-.tag{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+.draft{color:var(--warn);margin:4px 0}.tag{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
 details{margin:6px 0}summary{cursor:pointer;color:var(--mute);font-size:13px}details.all>summary{font-size:15px;color:var(--fg);font-weight:600}"""
 
 
@@ -2594,6 +2812,8 @@ def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
     for acc in accounts:
         who = names.get(acc["code"], acc["code"])
         parts.append(f"<h2>{e(who)} ({acc['code']})</h2>")
+        if acc.get("draft"):
+            parts.append(f"<p class='draft'><b>{e(DRAFT_MARK)}</b></p>")
         parts.append("<div class='head'>" + e(" ".join(s["text"] for s in acc["headline"])) + "</div>")
         lead = _lead(acc)
         rest = [ln for ln in acc["lines"] if not ln["rows"]]
@@ -2648,11 +2868,19 @@ def support_html(accounts: list[dict], names: dict, title: str) -> str:
     for acc in accounts:
         who = names.get(acc["code"], acc["code"])
         parts.append(f"<h2>{e(who)} ({acc['code']})</h2>")
+        if acc.get("draft"):
+            parts.append(f"<p class='draft'><b>{e(DRAFT_MARK)}</b></p>")
+            if acc.get("unwritten"):  # LOCKED 54(b): each situation with no pattern, with the facts it would use
+                parts.append("<h3>Not written yet: situations with no pattern, for Kylor</h3><ul>" + "".join(
+                    f"<li class='small'><b>{e(u['situation'])}</b>: " + e("; ".join(f"{k}: {v}" for k, v in u["facts"].items()))
+                    + "</li>" for u in acc["unwritten"]) + "</ul>")
         v = acc.get("verified")
         parts.append("<p class='sub'>" + (e(f"Verified by {v['by']} on {v['on']} ({v['record']}).") if v else
                                           "Not yet verified.") + "</p>")
-        lines = _support_file_lines(acc)
-        parts.append(f"<p><b>{e(lines[0][1])}</b></p><ul>" + "".join(f"<li>{e(x)}</li>" for _k, x in lines[1:]) + "</ul>")
+        if not acc.get("draft"):  # a draft was never checked, so it has no still-open list
+            lines = _support_file_lines(acc)
+            parts.append(f"<p><b>{e(lines[0][1])}</b></p><ul>" + "".join(f"<li>{e(x)}</li>" for _k, x in lines[1:])
+                         + "</ul>")
         parts.append(f"<h3>{e(W('support'))}</h3>" + "".join(
             f"<p class='small'>{e((s['file'] + ': ') if s.get('file') else '')}{e(s['text'])}</p>" for s in acc["support"]))
         parts.append(f"<h3>{e(W('unchecked'))}</h3>" + "".join(
@@ -2769,18 +2997,25 @@ def main(argv=None) -> int:
     parser.add_argument("--from-fixtures", action="store_true", help="build from the scrubbed fixtures, not the reads")
     parser.add_argument("--out", help="folder for the run records and the private page")
     parser.add_argument("--codes", default=",".join(SIX))
+    parser.add_argument("--day", help="the run's day in the page's file names (default: --as-of)")
     a = parser.parse_args(argv)
+    day = a.day or a.as_of
     raw = Path(a.raw).expanduser() if a.raw else PRIVATE / f"live_{a.as_of}" / "rerun"
     out = Path(a.out).expanduser() if a.out else RUNS / f"import_account_{a.as_of}"
     accounts = []
     for code in a.codes.split(","):
         if a.from_fixtures:
             inputs = json.loads((FIXTURES / f"{code}.json").read_text(encoding="utf-8"))
+        elif code in DRAFTS and not a.raw:  # the eight's own reads and day, whatever the six's run is
+            inputs = collect(PRIVATE / f"live_{EIGHT_AS_OF}" / EIGHT_DIR, code, EIGHT_AS_OF)
         else:
             inputs = collect(raw, code, a.as_of)
         if a.freeze:
             FIXTURES.mkdir(parents=True, exist_ok=True)
-            (FIXTURES / f"{code}.json").write_text(compact(scrub(inputs)), encoding="utf-8")
+            erp = next((str(ln["value"].get("erp_name")) for ln in load_record(code)["lines"]
+                        if ln["section"] == "data_out" and isinstance(ln["value"], dict) and ln["value"].get("erp_name")), "")
+            x = re.search(r"\bX\d+\b", erp)  # a custom exporter's code in the record (e.g. "Exporter X3")
+            (FIXTURES / f"{code}.json").write_text(compact(scrub(inputs, x.group(0) if x else None)), encoding="utf-8")
         acc = build(inputs, load_record(code))
         accounts.append(acc)
         print(f"{code}: {len(acc['lines'])} lines; " + ", ".join(f"{ln['file']} {ln['status']}" for ln in acc["lines"]))
@@ -2797,10 +3032,10 @@ def main(argv=None) -> int:
                 acc["context_read"] = read_first.get(acc["code"], "")
         page = page_html(accounts, names, "Import accounts",
                          f"Private: one page per client, only what the client reads and acts on. Built by "
-                         f"rules/import_account.py v{VERSION}. Everything for support is in import_account_{a.as_of}_support.html "
+                         f"rules/import_account.py v{VERSION}. Everything for support is in import_account_{day}_support.html "
                          "beside this page.")
-        (out / f"import_account_{a.as_of}.html").write_text(page, encoding="utf-8")
-        (out / f"import_account_{a.as_of}_support.html").write_text(
+        (out / f"import_account_{day}.html").write_text(page, encoding="utf-8")
+        (out / f"import_account_{day}_support.html").write_text(
             support_html(accounts, names, "Import accounts: for support"), encoding="utf-8")
     return 0
 

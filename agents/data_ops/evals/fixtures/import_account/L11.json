@@ -2,7 +2,8 @@
  "code": "L11",
  "as_of": "2026-11-19",
  "version": "0.7",
- "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","product_names":"not read","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"not read","subscriptions":"ok"},
+ "reads_on": "2026-11-19",
+ "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","product_names":"ok","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"not read","subscriptions":"ok"},
  "text_from": "2026-10-05",
  "messages": [
   ["warning","Field name i.qty_available is unknown."],
@@ -3862,6 +3863,7 @@
   {"at":"2026-11-19 19:24:23","feed":"Inventory","fatal":0,"lines":0,"warnings":0,"msgs":[]}
  ],
  "older": null,
+ "read_notes": {"ledger_counts":"read in windows: the first came back at its cap; the days it hadn't reached were read again with their own cap; nothing cut","ledger_text":"read in windows: the first came back at its cap; the days it hadn't reached were read again with their own cap; nothing cut"},
  "products_changed_from": "2026-11-18 14:09:38",
  "customers_now": 5211,
  "products": [
@@ -7877,7 +7879,7 @@
   "ITEM-9336"
  ],
  "with_stock_row": null,
- "item_names": null,
+ "item_names": {"ITEM-9282":{"name":"Product ITEM-9282","retired":false},"ITEM-5930":{"name":"Product ITEM-5930","retired":false},"ITEM-6914":{"name":"Product ITEM-6914","retired":false},"ITEM-2975":{"name":"Product ITEM-2975","retired":false},"ITEM-7098":{"name":"Product ITEM-7098","retired":false},"ITEM-1626":{"name":"Product ITEM-1626","retired":false},"ITEM-8524":{"name":"Product ITEM-8524","retired":false},"ITEM-1905":{"name":"Product ITEM-1905","retired":false},"ITEM-8494":{"name":"Product ITEM-8494","retired":false}},
  "unsaved": null,
  "follows": {"read_on":"2026-11-19","days":{"story":"2026-10-20","picture":"2026-11-12","stock":"2026-10-20","price":"2026-10-20"},"to":"2026-11-20","active":2825,"gaps":{"story":420,"picture":191,"stock":88,"price":2825},"rows":[{"item":"ITEM-9282","name":"Product ITEM-9282","lacks":["picture","price"]},{"item":"ITEM-7098","name":"Product ITEM-7098","lacks":["picture","price"]},{"item":"ITEM-1626","name":"Product ITEM-1626","lacks":["picture","price"]},{"item":"ITEM-8524","name":"Product ITEM-8524","lacks":["picture","price"]},{"item":"ITEM-1905","name":"Product ITEM-1905","lacks":["picture","price"]},{"item":"ITEM-5964","name":"Product ITEM-5964","lacks":["picture","price"]},{"item":"ITEM-7780","name":"Product ITEM-7780","lacks":["picture","price"]},{"item":"ITEM-8844","name":"Product ITEM-8844","lacks":["picture","price"]},{"item":"ITEM-5057","name":"Product ITEM-5057","lacks":["picture","price"]},{"item":"ITEM-6502","name":"Product ITEM-6502","lacks":["picture","price"]},{"item":"ITEM-4526","name":"Product ITEM-4526","lacks":["picture","price"]},{"item":"ITEM-9467","name":"Product ITEM-9467","lacks":["picture","price"]}]},
  "order_fields": null,
@@ -7890,6 +7892,5 @@
  "context_read_on": "2026-11-19",
  "settings": {"export_type":"","skip_nonconfirmed":false,"error_email_recipient_count":1,"order_email_recipient_count":1,"backup_order_email_recipient_count":0},
  "orders": {"by_type":null,"waiting":null,"failed":null,"sent_stored":{"orders_sent":2,"stored":2,"repeats_same_total":0,"open_changed_revisions":0,"open_nothing_stored":0,"open_with_draft":0,"open_restorable_from_admin":0},"held":null},
- "read_notes": {"ledger_counts":"read in windows: the first came back at its cap; the days it hadn't reached were read again with their own cap; nothing cut","ledger_text":"read in windows: the first came back at its cap; the days it hadn't reached were read again with their own cap; nothing cut","scrub":"after the shared scrub, quoted values and option codes in import messages are tokens and the exporter is named by its X-code"},
  "scrubbed": true
 }

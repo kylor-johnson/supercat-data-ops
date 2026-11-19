@@ -244,6 +244,9 @@ CALLS = {
     "ongoing": "**A change that can't be stopped says so:**",
     "related": "**A related item asks one question:**",
     "lost": "**A lost or unsaved order: confirm, check, recover:**",
+    # LOCKED 54(b), as the generated pattern list states it: the draft pages' placeholder for a situation with no
+    # pattern (the orchestrator's rulings on Builder A's stop, 6) rests on it
+    "nopattern": "A situation with no pattern fails the build and is listed for Kylor.",
 }
 
 # The page's length rules (Kylor, 2026-11-18: the pages are "still so ungodly long"; COMMUNICATION.md, "Kylor's wording
@@ -322,6 +325,10 @@ PATTERNS: dict[str, dict] = {
     "rhythm.daily_last": {"cites": "rhythm", "text": "Automated, {every}; it came in on {got} of the last {of} days, the "
                           "last on {last:day}."},
     "rhythm.bare": {"cites": "rhythm", "text": "Automated, {every}."},
+    # a file that comes in on weekdays only (the rulings on Builder A's stop, 3): a weekend is never a miss. New line,
+    # shown to Kylor on the no-pattern list for his words
+    "rhythm.weekdays": {"cites": "rhythm", "text": "Automated, {every} on weekdays; it came in on {got} of the last {of} "
+                        "weekdays, the last on {last:day}."},
     "rhythm.none": {"cites": "rhythm", "text": "{how}."},
     "line.no_last": {"cites": "support", "text": "When it was last updated isn't in the import history."},
     "line.unnamed_last": {"cites": "last", "text": "Last update {day:day}."},
@@ -889,6 +896,16 @@ PATTERNS: dict[str, dict] = {
         "short": "whether {n?an order|orders} with no amount, sent from an iPad but not saved, {n?was|were} meant as "
                  "{n?a real order|real orders}"},
     "zero.bit": {"cites": "item", "text": "one{customer?? for {customer}|} on {day:day}"},
+
+    # ---------------------------------------------------------------- drafts: a situation with no pattern yet
+    # (the rulings on Builder A's stop, 6): on a draft page only, the row says "Not written yet" and names the situation;
+    # the situation and the facts it would use are listed for Kylor. A page that isn't a draft fails the build instead.
+    "draft.unwritten": {"cites": "nopattern", "text": "Not written yet: {situation}."},
+    "unwritten.waiting_orders": {"cites": "nopattern", "text": "orders and quotes eCat didn't send to {erp}"},
+    "unwritten.portal_named_sales": {"cites": "nopattern", "text": "what the order and invoice history files do for a "
+                                     "client that also sends a sales history file"},
+    "unwritten.message": {"cites": "nopattern", "text": "a message eCat gave on the {file:lower} file that has no plain "
+                          "words yet"},
     "row.unsaved_count": {
         "cites": "lost",
         "opener": "{n} of them {n?isn|aren}'t saved in eCat.",
@@ -905,6 +922,7 @@ PATTERNS: dict[str, dict] = {
 PHRASES = ("word.", "head.", "part.", "cond.", "box.", "sender.", "name.", "plain.", "lacks.", "reason.", "left.", "fixd.", "fix.",
            "why.", "short.", "wrong.", "lead.whole", "lead.since", "msg.unread.", "count.nights.", "orders.went.",
            "orders.list.", "orders.resub_known.", "emails.cost_", "setting.", "again.", "ongoing.", "older.count", "zero.bit",
+           "unwritten.",
            "quiet.")
 
 

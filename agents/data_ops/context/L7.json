@@ -24,7 +24,7 @@
    "source": [
     "R-1119-orders"
    ],
-   "note": "orders were exported to exporter X3 across the whole 180-day read; the go-live day isn't in what we read"
+   "note": "orders were exported to exporter X3 across the whole 180-day read; the go-live day isn't in what we read. Settled by Builder B (the rulings on Builder A's stop, 9): the earliest order in the failed-orders read that then went to exporter X3 was written May 27, before the first waiting order (June 9), so the 70 waiting orders and quotes are after go-live, not build noise (LOCKED 26); quotes are meant to go (L7-R1; the export rule sends every order type while skip non-confirmed orders is off, CODE-EXPORT); 64 of the 70 were stopped by eCat's own rule before sending (no customer number, CODE-X3-OUT) and 6 got an HTTP error from exporter X3's address"
   },
   {
    "id": "L7-R1",
@@ -453,7 +453,7 @@
     "what": "each order to the client's exporter X3 ERP",
     "how": "pushed on submit, one try per submit or Re-send; an order for a customer with no customer number is refused before it is sent",
     "plain": "each order goes to exporter X3",
-    "erp_name": "exporter X3"
+    "erp_name": "Exporter X3"
    },
    "label": "Verified",
    "source": [

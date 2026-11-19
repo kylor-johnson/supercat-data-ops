@@ -366,6 +366,136 @@ def _pattern_cases(fails: list[str], accs: dict) -> None:
                                  f"out {sorted(set(facts) - set(now))[:2]}, in {sorted(set(now) - set(facts))[:2]}")
 
 
+def _draft_cases(fails: list[str]) -> list:
+    """Kylor's eight as drafts (plan/tasks/IMPORT_ACCOUNT.md, "The eight new clients, as drafts", and the orchestrator's
+    rulings on Builder A's stop): every draft builds with every sentence from the pattern table and prints the draft
+    mark; each new behaviour has a seeded wrong case and its passing opposite. Fixture evidence only."""
+    import copy
+
+    def build(code, change=None, rec_change=None):
+        fx = copy.deepcopy(_fx(code))
+        rec = copy.deepcopy(ia.load_record(code))
+        if change:
+            change(fx)
+        if rec_change:
+            rec_change(rec)
+        return ia.build(fx, rec)
+
+    def status(acc, name):
+        return _line_of(acc, name)["status"]
+
+    accs = []
+    for code in ia.DRAFTS:  # every draft builds, from patterns alone, and says it is a draft at the top
+        try:
+            acc = build(code)
+        except Exception as e:  # noqa: BLE001
+            fails.append(f"{code}: the draft didn't build: {e}")
+            continue
+        accs.append(acc)
+        if not ia.page_text(acc).startswith(ia.DRAFT_MARK + "\n"):
+            fails.append(f"{code}: the draft page doesn't open with {ia.DRAFT_MARK!r}")
+        free = _free(acc)
+        if free:
+            fails.append(f"{code}: sentences no pattern rendered: {free[:2]}")
+    if ia.page_text(ia.build(_fx("L1"), ia.load_record("L1"))).startswith(ia.DRAFT_MARK):
+        fails.append("L1: a page that isn't a draft carries the draft mark")
+
+    # ruling 3: a weekday-only file never counts a weekend as a miss (L10, sent twice each weekday)
+    if status(build("L10"), "Inventory") != "Up to date":
+        fails.append("L10 Inventory: a weekday-only file came in every weekday and isn't Up to date")
+    def no_flag(rec):
+        for ln in rec["lines"]:
+            if isinstance(ln["value"], dict) and isinstance(ln["value"].get("rhythm"), dict):
+                ln["value"]["rhythm"].pop("weekdays_only", None)
+    if status(build("L10", rec_change=no_flag), "Inventory") != "Needs attention":
+        fails.append("L10 Inventory: seeded wrong case: without weekdays_only, the weekend should read as missed")
+    def drop_weekdays(fx):
+        fx["loads"] = [ld for ld in fx["loads"] if not (ld["feed"] == "Inventory" and ld["at"][:10] in
+                                                       ("2026-11-18", "2026-11-19"))]
+    if status(build("L10", drop_weekdays), "Inventory") != "Needs attention":
+        fails.append("L10 Inventory: seeded wrong case: two weekdays with nothing still read as Up to date")
+    if "weekdays" not in " ".join(s["text"] for s in _line_of(build("L10"), "Inventory")["said"]):
+        fails.append("L10 Inventory: the weekday rhythm line isn't said")
+
+    # ruling 4: a many-times-a-day file is judged per day: a failed last update after a good one that day is in
+    def last_fails(fx, same_day=True):
+        mine = [ld for ld in fx["loads"] if ld["feed"] == "Inventory"]
+        last = max(mine, key=lambda ld: ld["at"])
+        last["fatal"] = True
+        if not same_day:
+            for ld in mine:
+                if ld["at"][:10] == last["at"][:10]:
+                    ld["fatal"] = True
+    if status(build("L7", last_fails), "Inventory") != "Up to date":
+        fails.append("L7 Inventory: a good update earlier the same day didn't count the day as in")
+    if status(build("L7", lambda fx: last_fails(fx, False)), "Inventory") != "Needs attention":
+        fails.append("L7 Inventory: seeded wrong case: a day whose every update failed read as Up to date")
+
+    # ruling 5: products refreshed daily: the pictures count is the current catalog's, a Confirm
+    l7 = build("L7")
+    pic = _line_of(l7, "Pictures")
+    n = len(_fx("L7")["no_main_picture"])
+    if pic["status"] != "Confirm" or f"{n:,} of the" not in pic["rows"][0]["text"]:
+        fails.append("L7 Pictures: not one Confirm count from the current catalog")
+
+    # ruling 1: a file that comes in always gets a line, even for a product the client's plans don't name (L9)
+    l9 = build("L9")
+    if "Order history" not in {ln["file"] for ln in l9["lines"]}:
+        fails.append("L9: the order history file comes in but has no line")
+    gone = build("L9", lambda fx: fx.update(loads=[ld for ld in fx["loads"] if ld["feed"] != "Portal Orders"]))
+    if "Order history" in {ln["file"] for ln in gone["lines"]}:
+        fails.append("L9: seeded: an order history file that doesn't come in, for a product not held, still has a line")
+
+    # rulings 6 and 9: a situation with no pattern is one placeholder row on a draft and fails a page that isn't one
+    waiting = [r for r in _line_of(l7, "Orders to Exporter X3")["rows"] if r.get("placeholder")]
+    if len(waiting) != 1 or not waiting[0]["text"].startswith("Not written yet: "):
+        fails.append("L7: the waiting orders and quotes aren't one placeholder row")
+    if not any(u["key"] == "waiting_orders" and u["facts"].get("quotes") for u in l7["unwritten"]):
+        fails.append("L7: the waiting orders' facts aren't on the list for Kylor")
+    if not any(r.get("placeholder") for r in _line_of(build("L12"), "Pictures")["rows"]):
+        fails.append("L12 Pictures: the colour-space warning isn't a placeholder row")
+    saved = ia.DRAFTS
+    try:
+        ia.DRAFTS = tuple(c for c in saved if c != "L12")
+        try:
+            build("L12")
+            fails.append("L12 as a page that isn't a draft: a situation with no pattern didn't fail the build")
+        except ia.P.NoPattern:
+            pass
+    finally:
+        ia.DRAFTS = saved
+
+    # the record's multi-currency line (L12): no amount is printed; the seeded case puts it on a client with amounts
+    def multi(rec):
+        rec["lines"].append({"id": "L7-K9", "section": "known_pattern", "field": "currency", "label": "Verified",
+                             "source": ["seeded"], "value": {"multi_currency": True}})
+    try:
+        build("L7", rec_change=multi)
+        fails.append("L7 seeded multi-currency: an amount was printed")
+    except ValueError as e:
+        if "currency" not in str(e):
+            fails.append(f"L7 seeded multi-currency: failed for another reason: {e}")
+    if "$" in ia.page_text(build("L12")):
+        fails.append("L12: an amount on a multi-currency client's page")
+
+    # ruling 8: the scrub (it was a private script)
+    raw = {"code": "LX", "loads": [], "messages": [
+        ["error", "error=Validation failed: Billing city can't be blank: Customer # = ZZTOP"],
+        ["error", "BaseItemCode: AB1: Invalid collection code: 'PROMOS'"], ["error", "Acmeerp didn't answer"]],
+        "orders": {"waiting": [{"order_number": "1-2-3", "export_errors": "[HTTP error sending to http://erp.Acmeerp.com:9/svc]"}],
+                   "failed": [], "by_type": [{"export_type": "Acmeerp", "order_type": "Confirmed"}]}, "settings": None}
+    out = json.dumps(ia.scrub(raw, "X9"))
+    for bad in ("ZZTOP", "PROMOS", "cmeerp", "AB1"):
+        if bad in out:
+            fails.append(f"scrub: {bad!r} survived")
+    for good in ("can't be blank", "the ERP's address", "X9"):
+        if good not in out:
+            fails.append(f"scrub: {good!r} missing")
+    if "PROMOS" not in json.dumps(ia.scrub(dict(raw, code="L6"))):  # the six keep the scrub they were frozen with
+        fails.append("scrub: the six's frozen copies would change under the new steps")
+    return accs
+
+
 def main() -> int:
     fails: list[str] = []
     accs = _accounts()
@@ -771,10 +901,12 @@ def main() -> int:
             fresh = ia.compact(ia.scrub(ia.collect(raw_dir, code, "2026-11-11")))
             if fresh != (ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8"):
                 fails.append(f"{code}: frozen inputs differ from the saved reads (run --freeze)")
+    drafts = _draft_cases(fails)
     for f in fails:
         print(f"IMPORT ACCOUNT FAIL: {f}")
     print(f"IMPORT ACCOUNT: {len(accs)} pages, {sum(len(a['lines']) for a in accs.values())} lines, "
-          f"{sum(a['sentences_checked'] for a in accs.values())} sentences checked; {len(fails)} failures")
+          f"{sum(a['sentences_checked'] for a in accs.values())} sentences checked; {len(drafts)} drafts, "
+          f"{sum(len(a['unwritten']) for a in drafts)} situations not written yet; {len(fails)} failures")
     return 1 if fails else 0
 
 

@@ -2,7 +2,8 @@
  "code": "L13",
  "as_of": "2026-11-19",
  "version": "0.7",
- "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","product_names":"not read","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"not read","subscriptions":"ok"},
+ "reads_on": "2026-11-19",
+ "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","product_names":"ok","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"not read","subscriptions":"ok"},
  "text_from": "2026-10-05",
  "messages": [
   ["warning","Error running cleancsv: 2026/10/05 10:01:09 parse error on line 11796, column 39: extraneous or missing \" in quoted-field"],
@@ -2930,7 +2931,7 @@
   "ITEM-9327"
  ],
  "with_stock_row": null,
- "item_names": null,
+ "item_names": {"ITEM-5150":{"name":"Product ITEM-5150","retired":false},"ITEM-1228":{"name":"Product ITEM-1228","retired":false},"ITEM-8612":{"name":"","retired":false},"ITEM-9260":{"name":"","retired":false},"ITEM-3002":{"name":"","retired":false},"ITEM-7443":{"name":"Product ITEM-7443","retired":false},"ITEM-8992":{"name":"Product ITEM-8992","retired":false},"ITEM-3638":{"name":"","retired":false}},
  "unsaved": null,
  "follows": {"read_on":"2026-11-19","days":{"story":"2026-11-18","picture":"2026-10-06","stock":"2026-10-20","price":"2026-10-20"},"to":"2026-11-20","active":1179,"gaps":{"story":0,"picture":139,"stock":225,"price":225},"rows":[{"item":"ITEM-5993","name":"Product ITEM-5993","lacks":["picture"]},{"item":"ITEM-1948","name":"Product ITEM-1948","lacks":["picture"]},{"item":"ITEM-4685","name":"Product ITEM-4685","lacks":["picture"]},{"item":"ITEM-8803","name":"Product ITEM-8803","lacks":["picture"]},{"item":"ITEM-4321","name":"Product ITEM-4321","lacks":["picture"]},{"item":"ITEM-9327","name":"Product ITEM-9327","lacks":["picture"]},{"item":"ITEM-3159","name":"Product ITEM-3159","lacks":["picture"]},{"item":"ITEM-5150","name":"Product ITEM-5150","lacks":["picture"]},{"item":"ITEM-1228","name":"Product ITEM-1228","lacks":["picture"]},{"item":"ITEM-4543","name":"Product ITEM-4543","lacks":["picture"]},{"item":"ITEM-8612","name":"","lacks":["picture"]},{"item":"ITEM-9260","name":"","lacks":["picture"]}]},
  "order_fields": null,
@@ -2943,6 +2944,5 @@
  "context_read_on": "2026-11-19",
  "settings": {"export_type":"","skip_nonconfirmed":false,"error_email_recipient_count":0,"order_email_recipient_count":1,"backup_order_email_recipient_count":0},
  "orders": {"by_type":null,"waiting":null,"failed":null,"sent_stored":{"orders_sent":131,"stored":131,"repeats_same_total":0,"open_changed_revisions":0,"open_nothing_stored":0,"open_with_draft":0,"open_restorable_from_admin":0},"held":null},
- "read_notes": {"scrub":"after the shared scrub, quoted values and option codes in import messages are tokens and the exporter is named by its X-code"},
  "scrubbed": true
 }

@@ -2229,3 +2229,13 @@ asks one question with no "why"; a lost or unsaved order's steps are confirm, ch
 Golden set v0.60 (history copy `evals/history/golden_set.v0.59.json`), recorded after the fact by the orchestrator's audit
 of 2026-11-19 with `evals/extract/import_account_plainwords_record.py`: the pass had left the version at v0.59, with no
 history copy and the release record not regenerated. No case changed in the recording.
+
+Class 49, Kylor's eight as drafts (2026-11-19; plan/tasks/IMPORT_ACCOUNT.md, "The eight new clients, as drafts", Builder B, and the orchestrator's rulings on Builder A's stop): one case per new behaviour, on the eight's frozen inputs. Golden set v0.61 (history copy `evals/history/golden_set.v0.60.json`), written by `evals/extract/import_account_drafts_build.py`. Five cases added; none changed or taken out; the six's answers rerun unchanged. Before and after:
+
+| Case | Change | Field | Before | After |
+|---|---|---|---|---|
+| IA-D-weekdays | added (drafts) | turn_must_contain / turn_must_not_contain answer | (no case) | ["Coming in: Inventory [Up to date]: Automated, twice a day on weekdays; it came in on 7 of the last 7 weekdays, the last on November 19."] / ["Coming in: Inventory [Needs attention]"] |
+| IA-D-per-day | added (drafts) | turn_must_contain / turn_must_not_contain answer | (no case) | ["Coming in: Inventory [Up to date]: Automated, through the day; it came in on 7 of the last 7 days, the last on November 19."] / ["Coming in: Inventory [Up to date]: Automated, nightly"] |
+| IA-D-loads-get-a-line | added (drafts) | turn_must_contain / turn_must_not_contain answer | (no case) | ["Coming in: Order history [Up to date]: Manual import; last updated November 18.", "support: Order history and Invoice history: eCat Online's Sales Portal pages show them"] / ["aren't listed here"] |
+| IA-D-draft-placeholder | added (drafts) | turn_must_contain / turn_must_not_contain answer | (no case) | ["Draft, facts not checked\n", "  attention: Not written yet: orders and quotes eCat didn't send to Exporter X3."] / ["Exporter X3 answered \"Customer number is blank"] |
+| IA-D-multi-currency | added (drafts) | turn_must_contain / turn_must_not_contain answer | (no case) | ["Draft, facts not checked\n"] / ["$"] |

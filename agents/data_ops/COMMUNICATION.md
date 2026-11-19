@@ -167,7 +167,7 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-273 patterns: 21 row situations (opener, why it matters, numbered steps, on record), 103 sentence situations, and 149 words, headings and phrases that fill other patterns' slots.
+278 patterns: 21 row situations (opener, why it matters, numbered steps, on record), 105 sentence situations, and 152 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -233,6 +233,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `rhythm.every`: Automated, {every}; it came in on {got} of its last {of} {unit}s. (rests on: Each file is judged by its own rhythm)
 - `rhythm.daily_last`: Automated, {every}; it came in on {got} of the last {of} days, the last on {last:day}. (rests on: Each file is judged by its own rhythm)
 - `rhythm.bare`: Automated, {every}. (rests on: Each file is judged by its own rhythm)
+- `rhythm.weekdays`: Automated, {every} on weekdays; it came in on {got} of the last {of} weekdays, the last on {last:day}. (rests on: Each file is judged by its own rhythm)
 - `rhythm.none`: {how}. (rests on: Each file is judged by its own rhythm)
 
 **line**
@@ -647,6 +648,14 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 
 **zero**
 - `zero.bit`: one{customer?? for {customer}|} on {day:day} (rests on: **The item:**)
+
+**draft**
+- `draft.unwritten`: Not written yet: {situation}. (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+
+**unwritten**
+- `unwritten.waiting_orders`: orders and quotes eCat didn't send to {erp} (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.portal_named_sales`: what the order and invoice history files do for a client that also sends a sales history file (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.message`: a message eCat gave on the {file:lower} file that has no plain words yet (rests on: A situation with no pattern fails the build and is listed for Kylor.)
 <!-- end of the pattern list -->
 
 ## What never changes

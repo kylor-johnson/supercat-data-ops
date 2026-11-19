@@ -58,7 +58,10 @@ WINDOW_EIGHT = ("2026-10-20", "2026-11-20")  # the eight's ot6_sent window
 # subscriptions for all eight; unsaved orders where the client's ot6_sent read found an order the iPad sent with
 # nothing saved; product names for the items a row would name (from the saved import messages and orders); follows
 # products once the context record says which files follow products. Each list is set as the client's reads come in.
-PLAN_EIGHT = {"subscriptions": list(EIGHT), "unsaved_orders": ["L7"], "product_names": [],
+PLAN_EIGHT = {"subscriptions": list(EIGHT), "unsaved_orders": ["L7"],
+              # Builder B (the rulings on Builder A's stop, 7): the items each draft page names, from its build on the
+              # saved reads (a private list per client, raw/live_2026-11-19/eight/items/)
+              "product_names": ["L7", "L8", "L9", "L10", "L11", "L12", "L13"],
               "follows_products": ["L7", "L8", "L9", "L10", "L11", "L12", "L13"]}
 # off the eight's list, with why: unsaved orders where the client's ot6_sent read found none open (L8 to L14);
 # follows products for L14 (no file of its follows products); product names for all eight: not run within Builder A's
@@ -66,8 +69,7 @@ PLAN_EIGHT = {"subscriptions": list(EIGHT), "unsaved_orders": ["L7"], "product_n
 # has no name, LOCKED 49(d))
 OFF_EIGHT = {"unsaved_orders": {c: "ot6_sent: no order sent from an iPad was left unsaved" for c in EIGHT if c != "L7"},
              "follows_products": {"L14": "no file of L14's follows products (its data_in lines)"},
-             "product_names": {c: "not run (Builder A's budget); the follows-products read names the products it lists"
-                               for c in EIGHT}}
+             "product_names": {"L14": "its draft page names no product"}}
 
 PRODUCT_NAMES_SQL = """
 SELECT p.item_number, p.short_description, p.long_description, p.deleted

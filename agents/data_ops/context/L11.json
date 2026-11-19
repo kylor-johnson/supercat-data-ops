@@ -332,7 +332,7 @@
    "field": "Portal Invoices",
    "value": {
     "file": "Portal Invoices",
-    "says": "on September 11 SuperCat told the client its invoices file held commas inside values without quotes, so that day's file didn't load.",
+    "says": "on September 11 SuperCat told the client its invoices file held commas inside values without quotes, and that day's file didn't come in.",
     "explains": {
      "note": true
     }

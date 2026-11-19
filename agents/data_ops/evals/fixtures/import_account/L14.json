@@ -2,6 +2,7 @@
  "code": "L14",
  "as_of": "2026-11-19",
  "version": "0.7",
+ "reads_on": "2026-11-19",
  "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","product_names":"not read","unsaved_orders":"not read","follows_products":"not read","order_fields":"not read","census":"not read","subscriptions":"ok"},
  "text_from": "2026-10-05",
  "messages": [],
@@ -8022,6 +8023,5 @@
  "context_read_on": "2026-11-19",
  "settings": {"export_type":"","skip_nonconfirmed":false,"error_email_recipient_count":1,"order_email_recipient_count":1,"backup_order_email_recipient_count":0},
  "orders": {"by_type":null,"waiting":null,"failed":null,"sent_stored":{"orders_sent":1,"stored":1,"repeats_same_total":0,"open_changed_revisions":0,"open_nothing_stored":0,"open_with_draft":0,"open_restorable_from_admin":0},"held":null},
- "read_notes": {"scrub":"after the shared scrub, quoted values and option codes in import messages are tokens and the exporter is named by its X-code"},
  "scrubbed": true
 }

@@ -2,7 +2,8 @@
  "code": "L12",
  "as_of": "2026-11-19",
  "version": "0.7",
- "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","product_names":"not read","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"not read","subscriptions":"ok"},
+ "reads_on": "2026-11-19",
+ "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","product_names":"ok","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"not read","subscriptions":"ok"},
  "text_from": "2026-10-05",
  "messages": [
   ["warning","The image ITEM-2643_linedrawing.jpg is not in the sRGB colorspace. This may lead to colors appearing incorrect on the iPad. Please upload an image in the sRGB colorspace."],
@@ -4677,6 +4678,7 @@
   {"at":"2026-11-19 19:58:22","feed":"Images","fatal":0,"lines":0,"warnings":3,"msgs":[686,688,690]}
  ],
  "older": null,
+ "read_notes": {"ledger_counts":"read in windows: the first came back at its cap; the days it hadn't reached were read again with their own cap; nothing cut","ledger_text":"read in windows: the first came back at its cap; the days it hadn't reached were read again with their own cap; nothing cut","px1_files":"came back at its LIMIT of 40,000 rows: the products part may be cut, so products_changed_from is left out"},
  "products_changed_from": null,
  "customers_now": 1999,
  "products": [
@@ -19918,7 +19920,7 @@
   "ITEM-1000"
  ],
  "with_stock_row": null,
- "item_names": null,
+ "item_names": {"ITEM-1139":{"name":"Product ITEM-1139","retired":false},"ITEM-4803":{"name":"Product ITEM-4803","retired":false},"ITEM-3970":{"name":"Product ITEM-3970","retired":false},"ITEM-3065":{"name":"Product ITEM-3065","retired":false},"ITEM-9623":{"name":"Product ITEM-9623","retired":false},"ITEM-4421":{"name":"Product ITEM-4421","retired":false},"ITEM-6575":{"name":"Product ITEM-6575","retired":false},"ITEM-4921":{"name":"Product ITEM-4921","retired":false}},
  "unsaved": null,
  "follows": {"read_on":"2026-11-19","days":{"story":"2026-10-20","picture":"2026-11-19","stock":"2026-10-20","price":"2026-10-20"},"to":"2026-11-20","active":8380,"gaps":{"story":6450,"picture":6249,"stock":6228,"price":0},"rows":[{"item":"ITEM-3128","name":"Product ITEM-3128","lacks":["story","picture","stock"]},{"item":"ITEM-8657","name":"Product ITEM-8657","lacks":["story","picture","stock"]},{"item":"ITEM-7290","name":"Product ITEM-7290","lacks":["story","picture","stock"]},{"item":"ITEM-4511","name":"Product ITEM-4511","lacks":["story","picture","stock"]},{"item":"ITEM-4380","name":"Product ITEM-4380","lacks":["story","picture","stock"]},{"item":"ITEM-4216","name":"Product ITEM-4216","lacks":["story","picture","stock"]},{"item":"ITEM-5513","name":"Product ITEM-5513","lacks":["story","picture","stock"]},{"item":"ITEM-4994","name":"Product ITEM-4994","lacks":["story","picture","stock"]},{"item":"ITEM-2686","name":"Product ITEM-2686","lacks":["story","picture","stock"]},{"item":"ITEM-8010","name":"Product ITEM-8010","lacks":["story","picture","stock"]},{"item":"ITEM-8706","name":"Product ITEM-8706","lacks":["story","picture","stock"]},{"item":"ITEM-8956","name":"Product ITEM-8956","lacks":["story","picture","stock"]}]},
  "order_fields": null,
@@ -19931,6 +19933,5 @@
  "context_read_on": "2026-11-19",
  "settings": {"export_type":"","skip_nonconfirmed":false,"error_email_recipient_count":1,"order_email_recipient_count":1,"backup_order_email_recipient_count":0},
  "orders": {"by_type":null,"waiting":null,"failed":null,"sent_stored":{"orders_sent":2,"stored":2,"repeats_same_total":0,"open_changed_revisions":0,"open_nothing_stored":0,"open_with_draft":0,"open_restorable_from_admin":0},"held":null},
- "read_notes": {"ledger_counts":"read in windows: the first came back at its cap; the days it hadn't reached were read again with their own cap; nothing cut","ledger_text":"read in windows: the first came back at its cap; the days it hadn't reached were read again with their own cap; nothing cut","px1_files":"came back at its LIMIT of 40,000 rows: the products part may be cut, so products_changed_from is left out","amounts":"multi-currency: no amount is carried for this client (context record L12-K2)","scrub":"after the shared scrub, quoted values and option codes in import messages are tokens and the exporter is named by its X-code"},
  "scrubbed": true
 }
