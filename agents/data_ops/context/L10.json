@@ -1,0 +1,561 @@
+{
+ "org": "L10",
+ "as_of": "2026-11-19",
+ "note": "Kylor's eight (2026-11-19), drafts: built from the saved reads of 2026-11-19 by Builder A; facts not checked by a verifier",
+ "lines": [
+  {
+   "id": "L10-P1",
+   "section": "order_push",
+   "field": "erp",
+   "value": "none: no order export of any kind (export type blank)",
+   "label": "Verified",
+   "source": [
+    "R-1119-org0",
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L10-T1",
+   "section": "data_out",
+   "field": "orders",
+   "value": {
+    "what": "no order goes to an ERP; each order is emailed when it is submitted",
+    "how": "the order email (1 recipient); no export, so nothing is held, failed or waiting",
+    "plain": "orders are emailed, not sent to an ERP"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "R-1119-ot6_sent",
+    "CODE-ORDERS-OUT"
+   ],
+   "note": "139 of 139 orders sent from iPads October 20 to November 19 were saved"
+  },
+  {
+   "id": "L10-D1",
+   "section": "feed",
+   "field": "Inventory",
+   "value": {
+    "how": "the client's ERP, twice each weekday",
+    "rhythm": "irregular"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15390"
+   ],
+   "note": "twice a weekday near 16 and 22 UTC; no load on any Saturday or Sunday in 91 days and none missed on a weekday (a weekday rhythm has no word in RHYTHMS: read as irregular)"
+  },
+  {
+   "id": "L10-D2",
+   "section": "feed",
+   "field": "Customers",
+   "value": {
+    "how": "the client's ERP, twice each weekday",
+    "rhythm": "irregular"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15390"
+   ],
+   "note": "twice a weekday near 16 and 22 UTC; no load on any Saturday or Sunday in 91 days and none missed on a weekday (a weekday rhythm has no word in RHYTHMS: read as irregular)"
+  },
+  {
+   "id": "L10-D3",
+   "section": "feed",
+   "field": "Portal Orders",
+   "value": {
+    "how": "the client's ERP, twice each weekday",
+    "rhythm": "irregular"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15390"
+   ],
+   "note": "twice a weekday near 16 and 22 UTC; no load on any Saturday or Sunday in 91 days and none missed on a weekday (a weekday rhythm has no word in RHYTHMS: read as irregular)"
+  },
+  {
+   "id": "L10-D4",
+   "section": "feed",
+   "field": "Portal Invoices",
+   "value": {
+    "how": "the client's ERP, twice each weekday",
+    "rhythm": "irregular"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15390"
+   ],
+   "note": "twice a weekday near 16 and 22 UTC; no load on any Saturday or Sunday in 91 days and none missed on a weekday (a weekday rhythm has no word in RHYTHMS: read as irregular)"
+  },
+  {
+   "id": "L10-D5",
+   "section": "feed",
+   "field": "Sales Data",
+   "value": {
+    "how": "the client's ERP, twice each weekday",
+    "rhythm": "irregular"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15390"
+   ],
+   "note": "twice a weekday near 16 and 22 UTC; no load on any Saturday or Sunday in 91 days and none missed on a weekday (a weekday rhythm has no word in RHYTHMS: read as irregular)"
+  },
+  {
+   "id": "L10-D6",
+   "section": "feed",
+   "field": "Products",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-D7",
+   "section": "feed",
+   "field": "Images",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-D8",
+   "section": "feed",
+   "field": "Options",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-D9",
+   "section": "feed",
+   "field": "Option Groups",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-D10",
+   "section": "feed",
+   "field": "Option Images",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-D11",
+   "section": "feed",
+   "field": "Product Stories",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-D12",
+   "section": "feed",
+   "field": "Riser Prices",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-D13",
+   "section": "feed",
+   "field": "Kit Items",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-K1",
+   "section": "known_pattern",
+   "field": "outside_catalog",
+   "value": {
+    "quiet_feeds": [
+     "Inventory"
+    ],
+    "ours_to_support": false
+   },
+   "label": "Verified",
+   "source": [
+    "LOCKED-44"
+   ],
+   "note": "LOCKED 44: inventory lines for items that aren't active products in eCat are expected without a mark, for every client"
+  },
+  {
+   "id": "L10-M1",
+   "section": "data_in",
+   "field": "Inventory",
+   "value": {
+    "source": "the client's ERP",
+    "mover": "the client's ERP sends it automatically",
+    "schedule": "twice each weekday; never on weekends",
+    "effect": "replace",
+    "plain": "sent by the client's ERP twice each weekday",
+    "rhythm": {
+     "kind": "automated",
+     "every": "twice_a_day",
+     "rests_on": "twice a weekday near 16 and 22 UTC on 65 of 65 weekdays from August 21; never on a Saturday or Sunday",
+     "weekdays_only": true
+    },
+    "plain_v07": "sent twice each weekday"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15390"
+   ]
+  },
+  {
+   "id": "L10-M2",
+   "section": "data_in",
+   "field": "Customers",
+   "value": {
+    "source": "the client's ERP",
+    "mover": "the client's ERP sends it automatically",
+    "schedule": "twice each weekday; never on weekends",
+    "effect": "replace",
+    "plain": "sent by the client's ERP twice each weekday",
+    "rhythm": {
+     "kind": "automated",
+     "every": "twice_a_day",
+     "rests_on": "twice a weekday near 16 and 22 UTC on 65 of 65 weekdays from August 21; never on a Saturday or Sunday",
+     "weekdays_only": true
+    },
+    "plain_v07": "sent twice each weekday"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15390"
+   ]
+  },
+  {
+   "id": "L10-M3",
+   "section": "data_in",
+   "field": "Portal Orders",
+   "value": {
+    "source": "the client's ERP",
+    "mover": "the client's ERP sends it automatically",
+    "schedule": "twice each weekday; never on weekends",
+    "effect": "replace_unless_delta",
+    "plain": "sent by the client's ERP twice each weekday",
+    "rhythm": {
+     "kind": "automated",
+     "every": "twice_a_day",
+     "rests_on": "twice a weekday near 16 and 22 UTC on 65 of 65 weekdays from August 21; never on a Saturday or Sunday",
+     "weekdays_only": true
+    },
+    "plain_v07": "sent twice each weekday"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15390"
+   ]
+  },
+  {
+   "id": "L10-M4",
+   "section": "data_in",
+   "field": "Portal Invoices",
+   "value": {
+    "source": "the client's ERP",
+    "mover": "the client's ERP sends it automatically",
+    "schedule": "twice each weekday; never on weekends",
+    "effect": "replace_unless_delta",
+    "plain": "sent by the client's ERP twice each weekday",
+    "rhythm": {
+     "kind": "automated",
+     "every": "twice_a_day",
+     "rests_on": "twice a weekday near 16 and 22 UTC on 65 of 65 weekdays from August 21; never on a Saturday or Sunday",
+     "weekdays_only": true
+    },
+    "plain_v07": "sent twice each weekday"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15390"
+   ]
+  },
+  {
+   "id": "L10-M5",
+   "section": "data_in",
+   "field": "Sales Data",
+   "value": {
+    "source": "the client's ERP",
+    "mover": "the client's ERP sends it automatically",
+    "schedule": "twice each weekday; never on weekends",
+    "effect": "replace",
+    "plain": "sent by the client's ERP twice each weekday",
+    "rhythm": {
+     "kind": "automated",
+     "every": "twice_a_day",
+     "rests_on": "twice a weekday near 16 and 22 UTC on 65 of 65 weekdays from August 21; never on a Saturday or Sunday",
+     "weekdays_only": true
+    },
+    "plain_v07": "sent twice each weekday"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15390"
+   ]
+  },
+  {
+   "id": "L10-M6",
+   "section": "data_in",
+   "field": "Products",
+   "value": {
+    "source": "the client's product spreadsheet",
+    "mover": "uploads by hand (who: NOT CHECKED)",
+    "schedule": "by hand: 93 loads on 36 days",
+    "effect": "delta",
+    "plain": "the products file, by hand",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "93 updates on 36 days in 90 days, the last November 19"
+    },
+    "plain_v07": "manual import"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "effect: the importer setting wasn't read; delta is the default"
+  },
+  {
+   "id": "L10-M7",
+   "section": "data_in",
+   "field": "Options",
+   "value": {
+    "source": "the client's options file",
+    "mover": "by hand",
+    "schedule": "by hand",
+    "effect": "replace",
+    "plain": "options, by hand",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "27 updates on 20 days in 90 days, the last 2026-11-16"
+    },
+    "plain_v07": "manual import"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-M8",
+   "section": "data_in",
+   "field": "Option Groups",
+   "value": {
+    "source": "the client's option groups file",
+    "mover": "by hand",
+    "schedule": "by hand",
+    "effect": "replace",
+    "plain": "option groups, by hand",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "26 updates on 19 days in 90 days, the last 2026-11-16"
+    },
+    "plain_v07": "manual import"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-M9",
+   "section": "data_in",
+   "field": "Product Stories",
+   "value": {
+    "source": "the client's product stories file",
+    "mover": "by hand",
+    "schedule": "by hand",
+    "effect": "replace",
+    "plain": "product stories, by hand",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "8 updates on 6 days in 90 days, the last 2026-11-05"
+    },
+    "plain_v07": "manual import"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-M10",
+   "section": "data_in",
+   "field": "Riser Prices",
+   "value": {
+    "source": "the client's riser prices file",
+    "mover": "by hand",
+    "schedule": "by hand",
+    "effect": "replace",
+    "plain": "riser prices, by hand",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "5 updates on 3 days in 90 days, the last 2026-10-26"
+    },
+    "plain_v07": "manual import"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-M11",
+   "section": "data_in",
+   "field": "Kit Items",
+   "value": {
+    "source": "the client's kit items file",
+    "mover": "by hand",
+    "schedule": "by hand",
+    "effect": "replace",
+    "plain": "kit items, by hand",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "3 updates on 3 days in 90 days, the last 2026-11-16"
+    },
+    "plain_v07": "manual import"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-M12",
+   "section": "data_in",
+   "field": "Images",
+   "value": {
+    "source": "pictures",
+    "mover": "by hand",
+    "schedule": "by hand",
+    "effect": "add",
+    "plain": "pictures, uploaded when there are new ones",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "75 updates on 17 days in 90 days; LOCKED 52(a)"
+    },
+    "plain_v07": "uploaded with new products"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-M13",
+   "section": "data_in",
+   "field": "Option Images",
+   "value": {
+    "source": "option pictures",
+    "mover": "by hand",
+    "schedule": "by hand",
+    "effect": "add",
+    "plain": "option pictures, by hand",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "18 updates on 9 days in 90 days"
+    },
+    "plain_v07": "uploaded with new options"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L10-X1",
+   "section": "error_email",
+   "field": "recipients",
+   "value": 1,
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L10-T2",
+   "section": "data_out",
+   "field": "error emails",
+   "value": {
+    "what": "import errors",
+    "how": "to 1 recipient",
+    "plain": "import errors"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "CODE-ERRMAIL"
+   ]
+  },
+  {
+   "id": "L10-N1",
+   "section": "known",
+   "field": "Inventory",
+   "value": {
+    "file": "Inventory",
+    "says": "on September 29 SuperCat explained to the client that its ERP sends two files each day, inventory and open orders, and why one item showed as available on an order but not in stock.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15390",
+    "R-1119-hs-threads"
+   ]
+  }
+ ]
+}

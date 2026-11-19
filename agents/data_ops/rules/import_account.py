@@ -55,7 +55,12 @@ FIXTURES = DATA_OPS / "evals" / "fixtures" / "import_account"
 PRIVATE = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser()
 RUNS = PRIVATE.parent / "runs"
 REPORTS = PRIVATE.parent / "reports"
-ORGS = {"L1": 227, "L2": 287, "L3": 302, "L4": 273, "L5": 124, "L6": 76}  # live codes; the key to names is private
+ORGS = {"L1": 227, "L2": 287, "L3": 302, "L4": 273, "L5": 124, "L6": 76,  # live codes; the key to names is private
+        # Kylor's eight (2026-11-19; plan/tasks/IMPORT_ACCOUNT.md, "The eight new clients, as drafts"): their saved
+        # reads are one folder, raw/live_2026-11-19/eight/, base reads and the import account's reads together
+        "L7": 120, "L8": 164, "L9": 121, "L10": 171, "L11": 149, "L12": 152, "L13": 165, "L14": 166}
+EIGHT_DIR = "eight"  # the folder name that marks the eight's one-folder layout
+SIX = ("L1", "L2", "L3", "L4", "L5", "L6")  # the default run: the eight are drafts, built by --codes and --raw
 PERIOD_DAYS = 30
 
 # The fixed status words (LOCKED 52(b), replacing the Stop 1 set; "Live" replaces "Set at setup" on a v0.7 page,
@@ -198,7 +203,7 @@ def _census(raw: Path, code: str):
     """Each file's first and last update and how many, over the six months to November 10 (the saved step 4 census
     read, counts only): the load history behind a file's rhythm when the import messages read starts later."""
     p = raw.parent.parent.joinpath(*CENSUS)
-    if not p.is_file():
+    if not p.is_file() or raw.name == EIGHT_DIR:  # the eight weren't in the six-month census; their 90-day log is the history
         return None, "not read"
     rows = json.loads(p.read_text(encoding="utf-8"))[CENSUS_KEY].get(code) or []
     return ({r[0]: {"updates": r[1], "days": r[2], "first": r[3].replace("T", " "), "last": r[4].replace("T", " ")}
@@ -247,14 +252,15 @@ def _v07_reads(raw: Path, org: int, status: dict) -> dict:
     """The reads Kylor allowed on 2026-11-18, where they were run for this client: its subscriptions (plan names and
     states only), and the day its HelpScout tickets and HubSpot activity were read. The ticket and email text itself
     stays private; what it showed is in the client context record as sourced known lines."""
-    d = raw.parent.parent / f"live_{V07_DAY}" / "import_account"
+    d = raw if raw.name == EIGHT_DIR else raw.parent.parent / f"live_{V07_DAY}" / "import_account"
     rows, status["subscriptions"] = _read(d, "subscriptions", org)
     out = {}
     if rows is not None:
         out["subscriptions"] = [{"plan": r["plan"].strip(), "status": r["status"], "from": r["start_date"],
                                  "to": r.get("end_date")} for r in rows]
     if (d / f"helpscout_tickets_{org}.json").is_file() and (d / f"hubspot_activity_{org}.json").is_file():
-        out["context_read_on"] = V07_DAY
+        out["context_read_on"] = json.loads((d / f"helpscout_tickets_{org}.json").read_text(encoding="utf-8")).get(
+            "as_of", V07_DAY) if raw.name == EIGHT_DIR else V07_DAY
     return out
 
 
@@ -297,7 +303,7 @@ def collect(raw: Path, code: str, as_of: str) -> dict:
     for r in ctx:
         if r["kind"] == "ordered" and r["v"]:
             ordered |= set(r["v"].split("\n"))
-    batch = raw.parent / "import_account"  # Kylor's yes, 2026-11-13: names and unsaved orders
+    batch = raw if raw.name == EIGHT_DIR else raw.parent / "import_account"  # Kylor's yes, 2026-11-13: names and unsaved orders
     names = {}
     nrows, status["product_names"] = _read(batch, "product_names", org)
     for r in nrows or []:
@@ -2762,7 +2768,7 @@ def main(argv=None) -> int:
     parser.add_argument("--freeze", action="store_true", help="write the scrubbed inputs to the repo fixtures")
     parser.add_argument("--from-fixtures", action="store_true", help="build from the scrubbed fixtures, not the reads")
     parser.add_argument("--out", help="folder for the run records and the private page")
-    parser.add_argument("--codes", default=",".join(ORGS))
+    parser.add_argument("--codes", default=",".join(SIX))
     a = parser.parse_args(argv)
     raw = Path(a.raw).expanduser() if a.raw else PRIVATE / f"live_{a.as_of}" / "rerun"
     out = Path(a.out).expanduser() if a.out else RUNS / f"import_account_{a.as_of}"

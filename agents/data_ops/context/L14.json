@@ -1,0 +1,278 @@
+{
+ "org": "L14",
+ "as_of": "2026-11-19",
+ "note": "Kylor's eight (2026-11-19), drafts: built from the saved reads of 2026-11-19 by Builder A; facts not checked by a verifier",
+ "lines": [
+  {
+   "id": "L14-P1",
+   "section": "order_push",
+   "field": "erp",
+   "value": "none: no order export of any kind (export type blank)",
+   "label": "Verified",
+   "source": [
+    "R-1119-org0",
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L14-T1",
+   "section": "data_out",
+   "field": "orders",
+   "value": {
+    "what": "no order goes to an ERP; each order is emailed when it is submitted",
+    "how": "the order email (1 recipient); no export, so nothing is held, failed or waiting",
+    "plain": "orders are emailed, not sent to an ERP"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "R-1119-ot6_sent",
+    "CODE-ORDERS-OUT"
+   ],
+   "note": "1 of 1 order sent from an iPad October 20 to November 19 was saved"
+  },
+  {
+   "id": "L14-D1",
+   "section": "feed",
+   "field": "Inventory",
+   "value": {
+    "how": "three times a day (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:05"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "near 05, 11 and 20 UTC on 91 of 91 days"
+  },
+  {
+   "id": "L14-D2",
+   "section": "feed",
+   "field": "Portal Orders",
+   "value": {
+    "how": "daily near 12:00 UTC (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "12:10"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L14-D3",
+   "section": "feed",
+   "field": "Portal Invoices",
+   "value": {
+    "how": "daily near 13:00 UTC (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "13:05"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L14-D4",
+   "section": "feed",
+   "field": "Customers",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L14-D5",
+   "section": "feed",
+   "field": "Products",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L14-K1",
+   "section": "known_pattern",
+   "field": "outside_catalog",
+   "value": {
+    "quiet_feeds": [
+     "Inventory"
+    ],
+    "ours_to_support": false
+   },
+   "label": "Verified",
+   "source": [
+    "LOCKED-44"
+   ],
+   "note": "LOCKED 44: inventory lines for items that aren't active products in eCat are expected without a mark, for every client"
+  },
+  {
+   "id": "L14-M1",
+   "section": "data_in",
+   "field": "Inventory",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload three times a day (Inferred); who runs it: NOT CHECKED",
+    "schedule": "three times a day",
+    "effect": "replace",
+    "plain": "sent automatically three times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "near 05, 11 and 20 UTC on 91 of 91 days"
+    },
+    "plain_v07": "sent three times a day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L14-M2",
+   "section": "data_in",
+   "field": "Portal Orders",
+   "value": {
+    "source": "the client's order export",
+    "mover": "an automatic daily upload (Inferred)",
+    "schedule": "daily near 12:00 UTC",
+    "effect": "replace_unless_delta",
+    "plain": "sent automatically each day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "91 of 91 days"
+    },
+    "plain_v07": "sent each day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "R-1119-subscriptions"
+   ]
+  },
+  {
+   "id": "L14-M3",
+   "section": "data_in",
+   "field": "Portal Invoices",
+   "value": {
+    "source": "the client's invoice export",
+    "mover": "an automatic daily upload (Inferred)",
+    "schedule": "daily near 13:00 UTC",
+    "effect": "replace_unless_delta",
+    "plain": "sent automatically each day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "91 of 91 days from August 22"
+    },
+    "plain_v07": "sent each day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "R-1119-subscriptions"
+   ]
+  },
+  {
+   "id": "L14-M4",
+   "section": "data_in",
+   "field": "Customers",
+   "value": {
+    "source": "the client's customer list",
+    "mover": "by hand (who: NOT CHECKED)",
+    "schedule": "by hand: 5 loads on 4 days, October 6 to 30",
+    "effect": "replace",
+    "plain": "the customer list, by hand",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "5 updates on 4 days, October 6 to 30",
+     "last": "2026-10-30"
+    },
+    "plain_v07": "manual import; last updated October 30"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L14-M5",
+   "section": "data_in",
+   "field": "Products",
+   "value": {
+    "source": "the client's product file",
+    "mover": "by hand (who: NOT CHECKED)",
+    "schedule": "by hand: one load, October 30",
+    "effect": "delta",
+    "plain": "the products file, by hand",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "one update in 90 days, October 30",
+     "last": "2026-10-30"
+    },
+    "plain_v07": "manual import; last updated October 30"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "effect: the importer setting wasn't read; delta is the default"
+  },
+  {
+   "id": "L14-X1",
+   "section": "error_email",
+   "field": "recipients",
+   "value": 1,
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L14-T2",
+   "section": "data_out",
+   "field": "error emails",
+   "value": {
+    "what": "import errors",
+    "how": "to 1 recipient",
+    "plain": "import errors"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "CODE-ERRMAIL"
+   ]
+  },
+  {
+   "id": "L14-N1",
+   "section": "known",
+   "field": "Inventory",
+   "value": {
+    "file": "Inventory",
+    "says": "in October the client sent an on-hand stock list and asked about items to sell; SuperCat answered on October 14 that items that aren't products in eCat can't show on a product page.",
+    "explains": {
+     "lead": "items in the stock file that aren't products in eCat"
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15448",
+    "R-1119-hs-threads"
+   ]
+  }
+ ]
+}

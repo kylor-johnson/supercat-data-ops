@@ -1,0 +1,509 @@
+{
+ "org": "L13",
+ "as_of": "2026-11-19",
+ "note": "Kylor's eight (2026-11-19), drafts: built from the saved reads of 2026-11-19 by Builder A; facts not checked by a verifier",
+ "lines": [
+  {
+   "id": "L13-P1",
+   "section": "order_push",
+   "field": "erp",
+   "value": "none: no order export of any kind (export type blank)",
+   "label": "Verified",
+   "source": [
+    "R-1119-org0",
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L13-T1",
+   "section": "data_out",
+   "field": "orders",
+   "value": {
+    "what": "no order goes to an ERP; each order is emailed when it is submitted",
+    "how": "the order email (1 recipient); no export, so nothing is held, failed or waiting",
+    "plain": "orders are emailed, not sent to an ERP"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "R-1119-ot6_sent",
+    "CODE-ORDERS-OUT"
+   ],
+   "note": "131 of 131 orders sent from iPads October 20 to November 19 were saved"
+  },
+  {
+   "id": "L13-D1",
+   "section": "feed",
+   "field": "Portal Invoices",
+   "value": {
+    "how": "a daily bundle near 10:00 UTC (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "10:06"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "91 of 91 days"
+  },
+  {
+   "id": "L13-D2",
+   "section": "feed",
+   "field": "Customers",
+   "value": {
+    "how": "a daily bundle near 10:00 UTC (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "10:06"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "91 of 91 days"
+  },
+  {
+   "id": "L13-D3",
+   "section": "feed",
+   "field": "Portal Orders",
+   "value": {
+    "how": "a daily bundle near 10:00 UTC (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "10:06"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "91 of 91 days"
+  },
+  {
+   "id": "L13-D4",
+   "section": "feed",
+   "field": "Portal Invoice Tracking Data",
+   "value": {
+    "how": "a daily bundle near 10:00 UTC (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "10:06"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "91 of 91 days"
+  },
+  {
+   "id": "L13-D5",
+   "section": "feed",
+   "field": "Territories",
+   "value": {
+    "how": "a daily bundle near 10:00 UTC (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "10:06"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "91 of 91 days"
+  },
+  {
+   "id": "L13-D6",
+   "section": "feed",
+   "field": "Sales Data",
+   "value": {
+    "how": "daily near 12:00 UTC (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "12:06"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-D7",
+   "section": "feed",
+   "field": "Products",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-D8",
+   "section": "feed",
+   "field": "Options",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-D9",
+   "section": "feed",
+   "field": "Option Groups",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-D10",
+   "section": "feed",
+   "field": "Product Stories",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-D11",
+   "section": "feed",
+   "field": "Images",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-D12",
+   "section": "feed",
+   "field": "Option Images",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-K1",
+   "section": "known_pattern",
+   "field": "outside_catalog",
+   "value": {
+    "quiet_feeds": [
+     "Inventory"
+    ],
+    "ours_to_support": false
+   },
+   "label": "Verified",
+   "source": [
+    "LOCKED-44"
+   ],
+   "note": "LOCKED 44: inventory lines for items that aren't active products in eCat are expected without a mark, for every client"
+  },
+  {
+   "id": "L13-M1",
+   "section": "data_in",
+   "field": "Portal Invoices",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic daily upload (Inferred); who runs it: NOT CHECKED",
+    "schedule": "daily near 10:00 UTC",
+    "effect": "replace_unless_delta",
+    "plain": "sent automatically each day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "91 of 91 days near 10:00 UTC"
+    },
+    "plain_v07": "sent each day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-M2",
+   "section": "data_in",
+   "field": "Customers",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic daily upload (Inferred); who runs it: NOT CHECKED",
+    "schedule": "daily near 10:00 UTC",
+    "effect": "replace",
+    "plain": "sent automatically each day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "91 of 91 days near 10:00 UTC"
+    },
+    "plain_v07": "sent each day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-M3",
+   "section": "data_in",
+   "field": "Portal Orders",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic daily upload (Inferred); who runs it: NOT CHECKED",
+    "schedule": "daily near 10:00 UTC",
+    "effect": "replace_unless_delta",
+    "plain": "sent automatically each day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "91 of 91 days near 10:00 UTC"
+    },
+    "plain_v07": "sent each day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-M4",
+   "section": "data_in",
+   "field": "Portal Invoice Tracking Data",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic daily upload (Inferred); who runs it: NOT CHECKED",
+    "schedule": "daily near 10:00 UTC",
+    "effect": "replace_unless_delta",
+    "plain": "sent automatically each day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "91 of 91 days near 10:00 UTC"
+    },
+    "plain_v07": "sent each day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-M5",
+   "section": "data_in",
+   "field": "Territories",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic daily upload (Inferred); who runs it: NOT CHECKED",
+    "schedule": "daily near 10:00 UTC",
+    "effect": "replace",
+    "plain": "sent automatically each day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "91 of 91 days near 10:00 UTC"
+    },
+    "plain_v07": "sent each day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-M6",
+   "section": "data_in",
+   "field": "Sales Data",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic daily upload (Inferred)",
+    "schedule": "daily near 12:00 UTC",
+    "effect": "replace",
+    "plain": "sent automatically each day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "91 of 91 days near 12:00 UTC"
+    },
+    "plain_v07": "sent each day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-M7",
+   "section": "data_in",
+   "field": "Products",
+   "value": {
+    "source": "the client's product file",
+    "mover": "by hand, with its options, option groups and stories (who: NOT CHECKED)",
+    "schedule": "by hand: 14 loads on 11 days since October 6",
+    "effect": "delta",
+    "plain": "the products file, by hand",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "14 updates on 11 days, October 6 to November 18, each with options, option groups and stories"
+    },
+    "plain_v07": "manual import"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "effect: the importer setting wasn't read; delta is the default"
+  },
+  {
+   "id": "L13-M8",
+   "section": "data_in",
+   "field": "Options",
+   "value": {
+    "source": "the client's options file",
+    "mover": "by hand, with the products file",
+    "schedule": "by hand",
+    "effect": "replace",
+    "plain": "options, with the products file",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "14 updates on 11 days since October 6, with products"
+    },
+    "plain_v07": "manual import"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-M9",
+   "section": "data_in",
+   "field": "Option Groups",
+   "value": {
+    "source": "the client's option groups file",
+    "mover": "by hand, with the products file",
+    "schedule": "by hand",
+    "effect": "replace",
+    "plain": "option groups, with the products file",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "14 updates on 11 days since October 6, with products"
+    },
+    "plain_v07": "manual import"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-M10",
+   "section": "data_in",
+   "field": "Product Stories",
+   "value": {
+    "source": "the client's stories file",
+    "mover": "by hand, with the products file",
+    "schedule": "by hand",
+    "effect": "replace",
+    "plain": "stories, with the products file",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "14 updates on 11 days since October 6, with products; LOCKED 52(a)"
+    },
+    "plain_v07": "updated with products"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-M11",
+   "section": "data_in",
+   "field": "Images",
+   "value": {
+    "source": "pictures",
+    "mover": "by hand",
+    "schedule": "by hand (October 6)",
+    "effect": "add",
+    "plain": "pictures, by hand",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "4 updates on October 6 only"
+    },
+    "plain_v07": "uploaded with new products"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-M12",
+   "section": "data_in",
+   "field": "Option Images",
+   "value": {
+    "source": "option pictures",
+    "mover": "by hand",
+    "schedule": "by hand (October 20)",
+    "effect": "add",
+    "plain": "option pictures, by hand",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "one update, October 20",
+     "last": "2026-10-20"
+    },
+    "plain_v07": "manual import; last updated October 20"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L13-X1",
+   "section": "error_email",
+   "field": "recipients",
+   "value": 0,
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L13-T2",
+   "section": "data_out",
+   "field": "error emails",
+   "value": {
+    "what": "import errors",
+    "how": "to nobody (0 recipients)",
+    "plain": "import errors"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "CODE-ERRMAIL"
+   ]
+  }
+ ]
+}

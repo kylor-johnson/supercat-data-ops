@@ -1,0 +1,464 @@
+{
+ "org": "L12",
+ "as_of": "2026-11-19",
+ "note": "Kylor's eight (2026-11-19), drafts: built from the saved reads of 2026-11-19 by Builder A; facts not checked by a verifier",
+ "lines": [
+  {
+   "id": "L12-P1",
+   "section": "order_push",
+   "field": "erp",
+   "value": "none: no order export of any kind (export type blank)",
+   "label": "Verified",
+   "source": [
+    "R-1119-org0",
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L12-T1",
+   "section": "data_out",
+   "field": "orders",
+   "value": {
+    "what": "no order goes to an ERP; each order is emailed when it is submitted",
+    "how": "the order email (1 recipient); no export, so nothing is held, failed or waiting",
+    "plain": "orders are emailed, not sent to an ERP"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "R-1119-ot6_sent",
+    "CODE-ORDERS-OUT"
+   ],
+   "note": "2 of 2 orders sent from iPads October 20 to November 19 were saved"
+  },
+  {
+   "id": "L12-D1",
+   "section": "feed",
+   "field": "Products",
+   "value": {
+    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:45"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
+  },
+  {
+   "id": "L12-D2",
+   "section": "feed",
+   "field": "Inventory",
+   "value": {
+    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:45"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
+  },
+  {
+   "id": "L12-D3",
+   "section": "feed",
+   "field": "Customers",
+   "value": {
+    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:45"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
+  },
+  {
+   "id": "L12-D4",
+   "section": "feed",
+   "field": "Product Stories",
+   "value": {
+    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:45"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
+  },
+  {
+   "id": "L12-D5",
+   "section": "feed",
+   "field": "Contract Prices",
+   "value": {
+    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:45"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
+  },
+  {
+   "id": "L12-D6",
+   "section": "feed",
+   "field": "Sales Data",
+   "value": {
+    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:45"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
+  },
+  {
+   "id": "L12-D7",
+   "section": "feed",
+   "field": "Portal Orders",
+   "value": {
+    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:45"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
+  },
+  {
+   "id": "L12-D8",
+   "section": "feed",
+   "field": "Portal Invoices",
+   "value": {
+    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:45"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
+  },
+  {
+   "id": "L12-D9",
+   "section": "feed",
+   "field": "Images",
+   "value": {
+    "how": "pictures, near 04:00 to 07:00 UTC most days",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:00"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "3,258 picture updates on 90 of 91 days"
+  },
+  {
+   "id": "L12-K1",
+   "section": "known_pattern",
+   "field": "outside_catalog",
+   "value": {
+    "quiet_feeds": [
+     "Inventory"
+    ],
+    "ours_to_support": false
+   },
+   "label": "Verified",
+   "source": [
+    "LOCKED-44"
+   ],
+   "note": "LOCKED 44: inventory lines for items that aren't active products in eCat are expected without a mark, for every client"
+  },
+  {
+   "id": "L12-M1",
+   "section": "data_in",
+   "field": "Products",
+   "value": {
+    "source": "the client's ERP",
+    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "schedule": "daily near 05:00 to 07:00 UTC",
+    "effect": "delta",
+    "plain": "the daily bundle",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "69 of 91 days from August 21; in the 30 days to November 19 only October 23 had none"
+    },
+    "plain_v07": "sent each morning"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "K-1104-pulls"
+   ],
+   "note": "effect for Products: the importer setting wasn't read; delta is the default"
+  },
+  {
+   "id": "L12-M2",
+   "section": "data_in",
+   "field": "Inventory",
+   "value": {
+    "source": "the client's ERP",
+    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "schedule": "daily near 05:00 to 07:00 UTC",
+    "effect": "replace",
+    "plain": "the daily bundle",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "69 of 91 days from August 21; in the 30 days to November 19 only October 23 had none"
+    },
+    "plain_v07": "sent each morning"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "K-1104-pulls"
+   ]
+  },
+  {
+   "id": "L12-M3",
+   "section": "data_in",
+   "field": "Customers",
+   "value": {
+    "source": "the client's ERP",
+    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "schedule": "daily near 05:00 to 07:00 UTC",
+    "effect": "replace",
+    "plain": "the daily bundle",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "69 of 91 days from August 21; in the 30 days to November 19 only October 23 had none"
+    },
+    "plain_v07": "sent each morning"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "K-1104-pulls"
+   ]
+  },
+  {
+   "id": "L12-M4",
+   "section": "data_in",
+   "field": "Product Stories",
+   "value": {
+    "source": "the client's ERP",
+    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "schedule": "daily near 05:00 to 07:00 UTC",
+    "effect": "replace",
+    "plain": "the daily bundle",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "69 of 91 days from August 21; in the 30 days to November 19 only October 23 had none"
+    },
+    "plain_v07": "sent each morning"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "K-1104-pulls"
+   ]
+  },
+  {
+   "id": "L12-M5",
+   "section": "data_in",
+   "field": "Contract Prices",
+   "value": {
+    "source": "the client's ERP",
+    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "schedule": "daily near 05:00 to 07:00 UTC",
+    "effect": "replace",
+    "plain": "the daily bundle",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "69 of 91 days from August 21; in the 30 days to November 19 only October 23 had none"
+    },
+    "plain_v07": "sent each morning"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "K-1104-pulls"
+   ]
+  },
+  {
+   "id": "L12-M6",
+   "section": "data_in",
+   "field": "Sales Data",
+   "value": {
+    "source": "the client's ERP",
+    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "schedule": "daily near 05:00 to 07:00 UTC",
+    "effect": "replace",
+    "plain": "the daily bundle",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "69 of 91 days from August 21; in the 30 days to November 19 only October 23 had none"
+    },
+    "plain_v07": "sent each morning"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "K-1104-pulls"
+   ]
+  },
+  {
+   "id": "L12-M7",
+   "section": "data_in",
+   "field": "Portal Orders",
+   "value": {
+    "source": "the client's ERP",
+    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "schedule": "daily near 05:00 to 07:00 UTC",
+    "effect": "replace_unless_delta",
+    "plain": "the daily bundle",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "69 of 91 days from August 21; in the 30 days to November 19 only October 23 had none"
+    },
+    "plain_v07": "sent each morning"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "K-1104-pulls"
+   ]
+  },
+  {
+   "id": "L12-M8",
+   "section": "data_in",
+   "field": "Portal Invoices",
+   "value": {
+    "source": "the client's ERP",
+    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "schedule": "daily near 05:00 to 07:00 UTC",
+    "effect": "replace_unless_delta",
+    "plain": "the daily bundle",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "69 of 91 days from August 21; in the 30 days to November 19 only October 23 had none"
+    },
+    "plain_v07": "sent each morning"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "K-1104-pulls"
+   ]
+  },
+  {
+   "id": "L12-M9",
+   "section": "data_in",
+   "field": "Images",
+   "value": {
+    "source": "pictures and line drawings",
+    "mover": "uploaded to the FTP pictures folder through the day (who: NOT CHECKED)",
+    "schedule": "most days",
+    "effect": "add",
+    "plain": "pictures, through the day",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "3,258 updates on 90 of 91 days; LOCKED 52(a): pictures follow products"
+    },
+    "plain_v07": "uploaded with new products"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L12-K2",
+   "section": "known_pattern",
+   "field": "currency",
+   "value": {
+    "multi_currency": true,
+    "currencies": [
+     "USD",
+     "CAD"
+    ],
+    "column": null,
+    "derive": "customers.default_price_code -> price_levels.code -> price_levels.currency_code",
+    "amounts_in_draft": "left out"
+   },
+   "label": "Verified",
+   "source": [
+    "K-1119-currency",
+    "R-1119-ot6_sent"
+   ],
+   "note": "multi-currency: no order, invoice or customer row carries a currency. A dollar figure for this client is never one number: derive each amount's currency from the customer's default price code (customers.default_price_code -> price_levels.code -> price_levels.currency_code; the client keeps USD and CAD price levels) and state USD and CAD apart, or leave amounts out. The eight's draft reads hold no amounts for this client (no order export, no unsaved order), so the fixture and pages carry none"
+  },
+  {
+   "id": "L12-X1",
+   "section": "error_email",
+   "field": "recipients",
+   "value": 1,
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L12-T2",
+   "section": "data_out",
+   "field": "error emails",
+   "value": {
+    "what": "import errors",
+    "how": "to 1 recipient",
+    "plain": "import errors"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "CODE-ERRMAIL"
+   ]
+  },
+  {
+   "id": "L12-N1",
+   "section": "known",
+   "field": "Products",
+   "value": {
+    "file": "Products",
+    "says": "a pricing thread with the client ran October 23 to 30 (subject read only, November 19).",
+    "explains": {
+     "lead": "prices carried in the daily products file"
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15539",
+    "R-1119-hubspot"
+   ]
+  }
+ ]
+}

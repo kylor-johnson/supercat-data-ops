@@ -77,6 +77,7 @@ READS: dict[str, object] = {
     "loaded_count_reads.SALES_LOADED_SQL": (None, {}),
     # step 5, the graded rerun (plan/tasks/RERUN.md): the recipients read as counts only, declared at Stop 1
     "rerun_reads.RECIPIENTS_SQL": (None, {}),
+    "rerun_reads.ORG0_SQL": (None, {}),  # read #0 for the eight (organizations by id)
 }
 # load_ledger.sql(ORG, FROM, TO) as it was before the guard (main 664e70c); the guard must not change a byte.
 LEDGER_SHA = {False: "e9d8c3c6f278b7d82ebcf47167826d743b1bb6239bd6b741ac2fa96c4b6e96ff",
@@ -294,16 +295,18 @@ def rerun_plan() -> list[str]:
     bad = []
     if R.plan_count() > R.CEILING:
         bad.append(f"rerun: {R.plan_count()} reads is over the ceiling of {R.CEILING}")
-    kinds = set(R.READS)
+    if R.plan_count(R.EIGHT) > R.CEILING_EIGHT:
+        bad.append(f"rerun: the eight's {R.plan_count(R.EIGHT)} reads are over their ceiling of {R.CEILING_EIGHT}")
+    kinds = set(R.READS) - {"org0"}  # read #0 (the org id's shortname) is the eight's only; never off a list
     for code, reads in R.PLAN.items():
-        if set(reads) | set(R.OFF.get(code, {})) != kinds:
+        if (set(reads) - {"org0"}) | set(R.OFF.get(code, {})) != kinds:
             bad.append(f"rerun: {code}'s reads and off-list reads don't cover the {len(kinds)} kinds exactly")
         if set(reads) & set(R.OFF.get(code, {})):
             bad.append(f"rerun: {code} has a read both on and off its list")
         rec = json.loads((HERE.parent / "context" / f"{code}.json").read_text(encoding="utf-8"))
         ids = {x["id"] for x in rec["lines"]}
         for read, why in R.OFF.get(code, {}).items():
-            named = re.findall(r"\bL[1-6]-[A-Z]\d+\b", why)
+            named = re.findall(r"\bL\d+-[A-Z]\d+\b", why)
             if not named and "LOCKED 41(c)" not in why:
                 bad.append(f"rerun: {code} {read} is off with no context line or LOCKED item named")
             for line_id in named:

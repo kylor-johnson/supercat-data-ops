@@ -1,0 +1,387 @@
+{
+ "org": "L9",
+ "as_of": "2026-11-19",
+ "note": "Kylor's eight (2026-11-19), drafts: built from the saved reads of 2026-11-19 by Builder A; facts not checked by a verifier",
+ "lines": [
+  {
+   "id": "L9-P1",
+   "section": "order_push",
+   "field": "erp",
+   "value": "none: no order export of any kind (export type blank)",
+   "label": "Verified",
+   "source": [
+    "R-1119-org0",
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L9-T1",
+   "section": "data_out",
+   "field": "orders",
+   "value": {
+    "what": "no order goes to an ERP; each order is emailed when it is submitted",
+    "how": "the order email (1 recipient); no export, so nothing is held, failed or waiting",
+    "plain": "orders are emailed, not sent to an ERP"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "R-1119-ot6_sent",
+    "CODE-ORDERS-OUT"
+   ],
+   "note": "62 of 62 orders sent from iPads October 20 to November 19 were saved"
+  },
+  {
+   "id": "L9-D1",
+   "section": "feed",
+   "field": "Products",
+   "value": {
+    "how": "daily near 06:50 UTC (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "06:48"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "73 of 91 days; none November 3 to 8"
+  },
+  {
+   "id": "L9-D2",
+   "section": "feed",
+   "field": "Product Stories",
+   "value": {
+    "how": "with the products file",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "06:48"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L9-D3",
+   "section": "feed",
+   "field": "Portal Orders",
+   "value": {
+    "how": "irregular uploads while the Sales Portal and inventory dates are set up",
+    "rhythm": "irregular"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15283",
+    "HS-15427"
+   ]
+  },
+  {
+   "id": "L9-D4",
+   "section": "feed",
+   "field": "Customers",
+   "value": {
+    "how": "irregular uploads while the Sales Portal and inventory dates are set up",
+    "rhythm": "irregular"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15283",
+    "HS-15427"
+   ]
+  },
+  {
+   "id": "L9-D5",
+   "section": "feed",
+   "field": "Inventory",
+   "value": {
+    "how": "irregular uploads while the Sales Portal and inventory dates are set up",
+    "rhythm": "irregular"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15283",
+    "HS-15427"
+   ]
+  },
+  {
+   "id": "L9-D6",
+   "section": "feed",
+   "field": "Portal Invoices",
+   "value": {
+    "how": "no load since September 30",
+    "rhythm": "irregular"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L9-D7",
+   "section": "feed",
+   "field": "Images",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L9-K1",
+   "section": "known_pattern",
+   "field": "outside_catalog",
+   "value": {
+    "quiet_feeds": [
+     "Inventory"
+    ],
+    "ours_to_support": false
+   },
+   "label": "Verified",
+   "source": [
+    "LOCKED-44"
+   ],
+   "note": "LOCKED 44: inventory lines for items that aren't active products in eCat are expected without a mark, for every client"
+  },
+  {
+   "id": "L9-M1",
+   "section": "data_in",
+   "field": "Products",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload each morning (Inferred); who runs it: NOT CHECKED",
+    "schedule": "daily near 06:50 UTC",
+    "effect": "delta",
+    "plain": "sent automatically each morning",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "73 of 91 days; none November 3 to 8, then every day since November 9"
+    },
+    "plain_v07": "sent each morning"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "effect: the products importer setting wasn't read; delta is the default"
+  },
+  {
+   "id": "L9-M2",
+   "section": "data_in",
+   "field": "Product Stories",
+   "value": {
+    "source": "the client's own system",
+    "mover": "with the products file",
+    "schedule": "daily near 06:50 UTC",
+    "effect": "replace",
+    "plain": "sent with the products file",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "with the products file, 73 of 91 days"
+    },
+    "plain_v07": "sent each morning with products"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L9-M3",
+   "section": "data_in",
+   "field": "Portal Orders",
+   "value": {
+    "source": "the client's order export",
+    "mover": "uploads while the Sales Portal is set up (Inferred)",
+    "schedule": "irregular: 105 loads on 73 days",
+    "effect": "replace_unless_delta",
+    "plain": "the order history file, uploaded while the portal is set up",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "105 updates on 73 days; the Sales Portal was being set up in September (tickets)"
+    },
+    "plain_v07": "manual import while the portal is set up"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15283"
+   ]
+  },
+  {
+   "id": "L9-M4",
+   "section": "data_in",
+   "field": "Portal Invoices",
+   "value": {
+    "source": "the client's invoice export",
+    "mover": "uploads while the Sales Portal is set up (Inferred)",
+    "schedule": "none since September 30",
+    "effect": "replace_unless_delta",
+    "plain": "the invoice file; none since September 30",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "49 updates on 41 days, the last September 30",
+     "last": "2026-09-30"
+    },
+    "plain_v07": "manual import; last updated September 30"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L9-M5",
+   "section": "data_in",
+   "field": "Inventory",
+   "value": {
+    "source": "the client's inventory export with next-available dates",
+    "mover": "uploads (who sends it: NOT CHECKED)",
+    "schedule": "irregular: 31 loads on 21 days since October 6",
+    "effect": "replace",
+    "plain": "stock and next-available dates",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "31 updates on 21 days since October 6, the first; the date fields were set up October 7 to 12 (ticket)"
+    },
+    "plain_v07": "manual import"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15427"
+   ]
+  },
+  {
+   "id": "L9-M6",
+   "section": "data_in",
+   "field": "Customers",
+   "value": {
+    "source": "the client's customer list",
+    "mover": "uploads (who sends it: NOT CHECKED)",
+    "schedule": "irregular: 56 loads on 48 days",
+    "effect": "replace",
+    "plain": "the customer list",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "56 updates on 48 days in 90 days"
+    },
+    "plain_v07": "manual import"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L9-M7",
+   "section": "data_in",
+   "field": "Images",
+   "value": {
+    "source": "pictures",
+    "mover": "by hand",
+    "schedule": "by hand",
+    "effect": "add",
+    "plain": "pictures, uploaded when there are new ones",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "86 updates on 17 days in 90 days; LOCKED 52(a)"
+    },
+    "plain_v07": "uploaded with new products"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L9-K2",
+   "section": "known_pattern",
+   "field": "plan_vs_files",
+   "value": {
+    "active_plans": [
+     "eCat (iPad) Service with CPQ"
+    ],
+    "files_beyond_plan": [
+     "Portal Orders",
+     "Portal Invoices"
+    ]
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-subscriptions",
+    "R-1119-ledger_counts"
+   ],
+   "note": "the only active plan is the iPad with CPQ; the Sales Portal files load anyway and tickets of September describe the portal being set up, so a plan-based file list would drop the portal lines (open question for the orchestrator)"
+  },
+  {
+   "id": "L9-X1",
+   "section": "error_email",
+   "field": "recipients",
+   "value": 1,
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L9-T2",
+   "section": "data_out",
+   "field": "error emails",
+   "value": {
+    "what": "import errors",
+    "how": "to 1 recipient",
+    "plain": "import errors"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "CODE-ERRMAIL"
+   ]
+  },
+  {
+   "id": "L9-N1",
+   "section": "known",
+   "field": "Inventory",
+   "value": {
+    "file": "Inventory",
+    "says": "on October 12 SuperCat set up the next-available dates from the inventory file and told the client that errors on component-level items are expected.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15427",
+    "R-1119-hs-threads"
+   ]
+  },
+  {
+   "id": "L9-N2",
+   "section": "known",
+   "field": "Portal Orders",
+   "value": {
+    "file": "Portal Orders",
+    "says": "in September SuperCat and the client worked through the order history file for the Sales Portal, and on September 28 agreed custom fields so imported order data shows.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15283",
+    "R-1119-helpscout",
+    "CALL-187360659",
+    "R-1119-fathom"
+   ]
+  }
+ ]
+}

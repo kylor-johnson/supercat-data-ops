@@ -1,0 +1,429 @@
+{
+ "org": "L8",
+ "as_of": "2026-11-19",
+ "note": "Kylor's eight (2026-11-19), drafts: built from the saved reads of 2026-11-19 by Builder A; facts not checked by a verifier",
+ "lines": [
+  {
+   "id": "L8-P1",
+   "section": "order_push",
+   "field": "erp",
+   "value": "none: no order export of any kind (export type blank)",
+   "label": "Verified",
+   "source": [
+    "R-1119-org0",
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L8-T1",
+   "section": "data_out",
+   "field": "orders",
+   "value": {
+    "what": "no order goes to an ERP; each order is emailed when it is submitted",
+    "how": "the order email (1 recipient); no export, so nothing is held, failed or waiting",
+    "plain": "orders are emailed, not sent to an ERP"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "R-1119-ot6_sent",
+    "CODE-ORDERS-OUT"
+   ],
+   "note": "skip non-confirmed orders is on but means nothing without an export; 418 of 418 orders sent from iPads October 20 to November 19 were saved"
+  },
+  {
+   "id": "L8-D1",
+   "section": "feed",
+   "field": "Customers",
+   "value": {
+    "how": "the client's bundle, four times a day (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "04:10"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "near 04, 10, 16 and 22 UTC on 91 of 91 days"
+  },
+  {
+   "id": "L8-D2",
+   "section": "feed",
+   "field": "Inventory",
+   "value": {
+    "how": "the client's bundle, four times a day (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "04:10"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "near 04, 10, 16 and 22 UTC on 91 of 91 days"
+  },
+  {
+   "id": "L8-D3",
+   "section": "feed",
+   "field": "Products",
+   "value": {
+    "how": "the client's bundle, four times a day (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "04:10"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "near 04, 10, 16 and 22 UTC on 91 of 91 days"
+  },
+  {
+   "id": "L8-D4",
+   "section": "feed",
+   "field": "Product Stories",
+   "value": {
+    "how": "the client's bundle, four times a day (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "04:10"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "near 04, 10, 16 and 22 UTC on 91 of 91 days"
+  },
+  {
+   "id": "L8-D5",
+   "section": "feed",
+   "field": "Portal Orders",
+   "value": {
+    "how": "the client's bundle, four times a day (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "04:10"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "near 04, 10, 16 and 22 UTC on 91 of 91 days"
+  },
+  {
+   "id": "L8-D6",
+   "section": "feed",
+   "field": "Portal Invoices",
+   "value": {
+    "how": "the client's bundle, four times a day (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "04:10"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "near 04, 10, 16 and 22 UTC on 91 of 91 days"
+  },
+  {
+   "id": "L8-D7",
+   "section": "feed",
+   "field": "Sales Data",
+   "value": {
+    "how": "three times a day (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "04:10"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L8-D8",
+   "section": "feed",
+   "field": "Territories",
+   "value": {
+    "how": "weekly, Mondays (who sends it: NOT CHECKED)",
+    "rhythm": "irregular"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "13 loads on 13 Mondays, August 24 to November 16"
+  },
+  {
+   "id": "L8-D9",
+   "section": "feed",
+   "field": "Images",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L8-K1",
+   "section": "known_pattern",
+   "field": "outside_catalog",
+   "value": {
+    "quiet_feeds": [
+     "Inventory"
+    ],
+    "ours_to_support": false
+   },
+   "label": "Verified",
+   "source": [
+    "LOCKED-44"
+   ],
+   "note": "LOCKED 44: inventory lines for items that aren't active products in eCat are expected without a mark, for every client"
+  },
+  {
+   "id": "L8-M1",
+   "section": "data_in",
+   "field": "Customers",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload four times a day (by FTP, Inferred); who runs it: NOT CHECKED",
+    "schedule": "four times a day",
+    "effect": "replace",
+    "plain": "sent automatically four times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "near 04, 10, 16 and 22 UTC on 91 of 91 days"
+    },
+    "plain_v07": "sent four times a day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L8-M2",
+   "section": "data_in",
+   "field": "Inventory",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload four times a day (by FTP, Inferred); who runs it: NOT CHECKED",
+    "schedule": "four times a day",
+    "effect": "replace",
+    "plain": "sent automatically four times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "near 04, 10, 16 and 22 UTC on 91 of 91 days"
+    },
+    "plain_v07": "sent four times a day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L8-M3",
+   "section": "data_in",
+   "field": "Products",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload four times a day (by FTP, Inferred); who runs it: NOT CHECKED",
+    "schedule": "four times a day",
+    "effect": "delta",
+    "plain": "sent automatically four times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "near 04, 10, 16 and 22 UTC on 91 of 91 days"
+    },
+    "plain_v07": "sent four times a day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "effect for Products: the importer setting wasn't read; delta is the default"
+  },
+  {
+   "id": "L8-M4",
+   "section": "data_in",
+   "field": "Product Stories",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload four times a day (by FTP, Inferred); who runs it: NOT CHECKED",
+    "schedule": "four times a day",
+    "effect": "replace",
+    "plain": "sent automatically four times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "near 04, 10, 16 and 22 UTC on 91 of 91 days"
+    },
+    "plain_v07": "sent four times a day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L8-M5",
+   "section": "data_in",
+   "field": "Portal Orders",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload four times a day (by FTP, Inferred); who runs it: NOT CHECKED",
+    "schedule": "four times a day",
+    "effect": "replace_unless_delta",
+    "plain": "sent automatically four times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "near 04, 10, 16 and 22 UTC on 91 of 91 days"
+    },
+    "plain_v07": "sent four times a day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L8-M6",
+   "section": "data_in",
+   "field": "Portal Invoices",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload four times a day (by FTP, Inferred); who runs it: NOT CHECKED",
+    "schedule": "four times a day",
+    "effect": "replace_unless_delta",
+    "plain": "sent automatically four times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "near 04, 10, 16 and 22 UTC on 91 of 91 days"
+    },
+    "plain_v07": "sent four times a day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L8-M7",
+   "section": "data_in",
+   "field": "Sales Data",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload three times a day (Inferred)",
+    "schedule": "three times a day",
+    "effect": "replace",
+    "plain": "sent automatically three times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "near 04, 12 and 20 UTC on 91 of 91 days"
+    },
+    "plain_v07": "sent three times a day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L8-M8",
+   "section": "data_in",
+   "field": "Territories",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an upload on Mondays (Inferred)",
+    "schedule": "weekly",
+    "effect": "replace",
+    "plain": "sent each Monday",
+    "rhythm": {
+     "kind": "automated",
+     "every": "week",
+     "rests_on": "13 loads, one each Monday, August 24 to November 16"
+    },
+    "plain_v07": "sent each week"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L8-M9",
+   "section": "data_in",
+   "field": "Images",
+   "value": {
+    "source": "pictures",
+    "mover": "by hand",
+    "schedule": "by hand",
+    "effect": "add",
+    "plain": "pictures, uploaded when there are new ones",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "7 updates on 2 days (September 10, October 9) in 90 days; LOCKED 52(a)"
+    },
+    "plain_v07": "uploaded with new products"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L8-X1",
+   "section": "error_email",
+   "field": "recipients",
+   "value": 2,
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L8-T2",
+   "section": "data_out",
+   "field": "error emails",
+   "value": {
+    "what": "import errors",
+    "how": "to 2 recipients",
+    "plain": "import errors"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "CODE-ERRMAIL"
+   ]
+  },
+  {
+   "id": "L8-N1",
+   "section": "known",
+   "field": "orders_never_reached",
+   "value": {
+    "file": "orders_never_reached",
+    "says": "on September 29 the client raised an order that did not arrive as submitted; eCat held it as a synced draft, and the rep was asked to submit it again.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15394",
+    "R-1119-hs-threads"
+   ]
+  }
+ ]
+}

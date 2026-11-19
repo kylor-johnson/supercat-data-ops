@@ -48,7 +48,26 @@ import read_guard  # noqa: E402
 
 AS_OF = "2026-11-11"
 WINDOW = ("2026-10-12", "2026-11-12")  # the rerun's ot6_sent window: the period, through the run day
-ORGS = {"L1": 227, "L2": 287, "L3": 302, "L4": 273, "L5": 124, "L6": 76}
+ORGS = {"L1": 227, "L2": 287, "L3": 302, "L4": 273, "L5": 124, "L6": 76,
+        "L7": 120, "L8": 164, "L9": 121, "L10": 171, "L11": 149, "L12": 152, "L13": 165, "L14": 166}
+# Kylor's eight (2026-11-19; plan/tasks/IMPORT_ACCOUNT.md, "The eight new clients, as drafts"; his list is his yes on
+# their page reads): one folder, raw/live_2026-11-19/eight/, with the base reads (rules/rerun_reads.py --batch eight).
+EIGHT = ("L7", "L8", "L9", "L10", "L11", "L12", "L13", "L14")
+AS_OF_EIGHT = "2026-11-19"
+WINDOW_EIGHT = ("2026-10-20", "2026-11-20")  # the eight's ot6_sent window
+# subscriptions for all eight; unsaved orders where the client's ot6_sent read found an order the iPad sent with
+# nothing saved; product names for the items a row would name (from the saved import messages and orders); follows
+# products once the context record says which files follow products. Each list is set as the client's reads come in.
+PLAN_EIGHT = {"subscriptions": list(EIGHT), "unsaved_orders": ["L7"], "product_names": [],
+              "follows_products": ["L7", "L8", "L9", "L10", "L11", "L12", "L13"]}
+# off the eight's list, with why: unsaved orders where the client's ot6_sent read found none open (L8 to L14);
+# follows products for L14 (no file of its follows products); product names for all eight: not run within Builder A's
+# budget (the follows-products read carries the names of the products it lists; a row naming another item says it
+# has no name, LOCKED 49(d))
+OFF_EIGHT = {"unsaved_orders": {c: "ot6_sent: no order sent from an iPad was left unsaved" for c in EIGHT if c != "L7"},
+             "follows_products": {"L14": "no file of L14's follows products (its data_in lines)"},
+             "product_names": {c: "not run (Builder A's budget); the follows-products read names the products it lists"
+                               for c in EIGHT}}
 
 PRODUCT_NAMES_SQL = """
 SELECT p.item_number, p.short_description, p.long_description, p.deleted
@@ -163,8 +182,10 @@ def items_named(code: str, runs: Path) -> list[str]:
     return [x for x in names if ITEM_OK.match(x)]
 
 
-def bound(read: str, code: str, runs: Path) -> tuple[str, dict]:
+def bound(read: str, code: str, runs: Path, items: list[str] | None = None) -> tuple[str, dict]:
     org = ORGS[code]
+    if code in EIGHT:
+        return bound_eight(read, code, items)
     if read == "product_names":
         return read_guard.bind(PRODUCT_NAMES_SQL, org, binds={"items": items_named(code, runs)})
     if read == "subscriptions":
@@ -192,17 +213,51 @@ def bound(read: str, code: str, runs: Path) -> tuple[str, dict]:
     return sql, read_guard.receipt(sql, org)
 
 
+def bound_eight(read: str, code: str, items: list[str] | None = None) -> tuple[str, dict]:
+    """The eight's import account reads: the same SQL as the six's, with the eight's as-of day and window."""
+    org = ORGS[code]
+    if read == "subscriptions":
+        return read_guard.bind(SUBSCRIPTIONS_SQL, org)
+    if read == "unsaved_orders":
+        return read_guard.bind(UNSAVED_ORDERS_SQL, org, window=("audit_log_entries", "created_at"),
+                               binds={"from": WINDOW_EIGHT[0], "to": WINDOW_EIGHT[1]})
+    if read == "product_names":
+        its = [x for x in items or [] if ITEM_OK.match(x)]
+        return read_guard.bind(PRODUCT_NAMES_SQL, org, binds={"items": its})
+    if read == "follows_products":
+        import import_account as ia
+
+        inputs = ia.collect(ia.PRIVATE / f"live_{AS_OF_EIGHT}" / ia.EIGHT_DIR, code, AS_OF_EIGHT)
+        rec = ia.load_record(code)
+        days = ia.follow_days(inputs, rec)
+        show = ia.follow_files(rec)
+        return read_guard.bind(FOLLOWS_PRODUCTS_SQL, org, window=("products", "last_modified_at"),
+                               binds={"from": min(days.values()), "to": WINDOW_EIGHT[1], "show": show,
+                                      **{f"{k}_day": v for k, v in days.items()}})
+    raise ValueError(f"{read} is not one of the eight's reads")
+
+
 def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--bind-dir", type=Path, required=True)
     p.add_argument("--runs", type=Path, default=Path("~/scratch/dataops/private/runs/import_account_2026-11-11"))
-    p.add_argument("--batch", default="v05", choices=("v05", "v06", "v07"))
+    p.add_argument("--batch", default="v05", choices=("v05", "v06", "v07", "eight"))
+    p.add_argument("--code", help="the eight: one client")
+    p.add_argument("--read", help="the eight: one read")
+    p.add_argument("--items", type=Path, help="the eight's product_names: a private JSON list of item numbers")
     a = p.parse_args(argv)
     if HERE.parent.parent.parent in a.bind_dir.resolve().parents:
         print("refused: bound reads go to the private folder, never the repo")
         return 2
     a.bind_dir.mkdir(parents=True, exist_ok=True)
     n = 0
+    if a.batch == "eight":
+        items = json.loads(a.items.expanduser().read_text(encoding="utf-8")) if a.items else None
+        sql, rc = bound_eight(a.read, a.code, items)
+        (a.bind_dir / f"bound_{a.read}_{ORGS[a.code]}.sql").write_text(
+            read_guard.receipt_line(rc) + "\n" + sql.strip() + "\n", encoding="utf-8")
+        print(sql.strip())
+        return 0
     for read, codes in {"v05": PLAN, "v06": PLAN_V06, "v07": PLAN_V07}[a.batch].items():
         for code in codes:
             sql, rc = bound(read, code, a.runs.expanduser())

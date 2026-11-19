@@ -37,7 +37,7 @@ import import_account as ia  # noqa: E402
 
 def _accounts() -> dict:
     out = {}
-    for code in ia.ORGS:
+    for code in ia.SIX:
         out[code] = ia.build(json.loads((ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8")), ia.load_record(code))
     return out
 
@@ -276,7 +276,7 @@ def _facts_by_line() -> dict:
     ia.Page = Kept
     try:
         out = {}
-        for code in ia.ORGS:
+        for code in ia.SIX:
             acc = ia.build(_fx(code), ia.load_record(code))
             reg = cap["pg"].reg
 
@@ -685,7 +685,7 @@ def main() -> int:
               ("L2", "Portal history ["), ("L2", "Run by hand"), ("L2", "now and then"),
               ("L3", "[Set at setup]"), ("L5", "[Set at setup]"), ("L4", "Pictures [Needs attention]"),
               ("L5", "Pictures [Needs attention]"), ("L2", "No product added since then lacks a main picture")]
-    for code in ia.ORGS:  # C: what support thought is never written as found
+    for code in ia.SIX:  # C: what support thought is never written as found
         for k in ia._known(ia.load_record(code)):
             if re.search(r"\bsupport found\b", k["says"]):
                 fails.append(f"{code}: a known line says support found what it only thought: {k['id']}")
@@ -709,7 +709,7 @@ def main() -> int:
     _rhythm_cases(fails)
     _v07_cases(fails, accs)
     # A, on every refusal the six clients' orders carry: an eCat rule is never written as the ERP's answer.
-    for code in ia.ORGS:
+    for code in ia.SIX:
         inputs = json.loads((ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8"))
         for w in (inputs["orders"]["waiting"] or []) + (inputs["orders"]["failed"] or []):
             m = ia._erp_message(w)
@@ -758,7 +758,7 @@ def main() -> int:
                 if r.get("pattern") == "row.no_customer_number" and "To stop it happening again" in r["text"]:
                     fails.append(f"{code}: an iPad-created customer's order can't be stopped; the row says we flag it")
     # The frozen inputs: nothing that names a client or a customer.
-    for code in ia.ORGS:
+    for code in ia.SIX:
         raw = (ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8")
         if re.search(r"[\w.+-]+@[\w.-]+\.\w+", raw):
             fails.append(f"{code}: an email in the frozen inputs")
@@ -767,7 +767,7 @@ def main() -> int:
     # Freshness: with the private reads present, the frozen copies are what the reads give today.
     raw_dir = ia.PRIVATE / "live_2026-11-11" / "rerun"
     if raw_dir.is_dir():
-        for code in ia.ORGS:
+        for code in ia.SIX:
             fresh = ia.compact(ia.scrub(ia.collect(raw_dir, code, "2026-11-11")))
             if fresh != (ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8"):
                 fails.append(f"{code}: frozen inputs differ from the saved reads (run --freeze)")

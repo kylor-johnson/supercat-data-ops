@@ -1,0 +1,347 @@
+{
+ "org": "L11",
+ "as_of": "2026-11-19",
+ "note": "Kylor's eight (2026-11-19), drafts: built from the saved reads of 2026-11-19 by Builder A; facts not checked by a verifier",
+ "lines": [
+  {
+   "id": "L11-P1",
+   "section": "order_push",
+   "field": "erp",
+   "value": "none: no order export of any kind (export type blank)",
+   "label": "Verified",
+   "source": [
+    "R-1119-org0",
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L11-T1",
+   "section": "data_out",
+   "field": "orders",
+   "value": {
+    "what": "no order goes to an ERP; each order is emailed when it is submitted",
+    "how": "the order email (1 recipient); no export, so nothing is held, failed or waiting",
+    "plain": "orders are emailed, not sent to an ERP"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "R-1119-ot6_sent",
+    "CODE-ORDERS-OUT"
+   ],
+   "note": "2 of 2 orders sent from iPads October 20 to November 19 were saved"
+  },
+  {
+   "id": "L11-D1",
+   "section": "feed",
+   "field": "Inventory",
+   "value": {
+    "how": "about every hour (who sends it: NOT CHECKED)",
+    "rhythm": "hourly"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "2,170 loads on 91 of 91 days"
+  },
+  {
+   "id": "L11-D2",
+   "section": "feed",
+   "field": "Portal Orders",
+   "value": {
+    "how": "about 7 times a day (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "91 of 91 days"
+  },
+  {
+   "id": "L11-D3",
+   "section": "feed",
+   "field": "Portal Invoice Tracking Data",
+   "value": {
+    "how": "4 times a day (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "91 of 91 days"
+  },
+  {
+   "id": "L11-D4",
+   "section": "feed",
+   "field": "Customers",
+   "value": {
+    "how": "3 times a day (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "91 of 91 days"
+  },
+  {
+   "id": "L11-D5",
+   "section": "feed",
+   "field": "Portal Invoices",
+   "value": {
+    "how": "about 3 times a day (who sends it: NOT CHECKED)",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "91 of 91 days"
+  },
+  {
+   "id": "L11-D6",
+   "section": "feed",
+   "field": "Products",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L11-D7",
+   "section": "feed",
+   "field": "Images",
+   "value": {
+    "how": "unknown",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L11-K1",
+   "section": "known_pattern",
+   "field": "outside_catalog",
+   "value": {
+    "quiet_feeds": [
+     "Inventory"
+    ],
+    "ours_to_support": false
+   },
+   "label": "Verified",
+   "source": [
+    "LOCKED-44"
+   ],
+   "note": "LOCKED 44: inventory lines for items that aren't active products in eCat are expected without a mark, for every client"
+  },
+  {
+   "id": "L11-M1",
+   "section": "data_in",
+   "field": "Inventory",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload about every hour (Inferred); who runs it: NOT CHECKED",
+    "schedule": "about every hour",
+    "effect": "replace",
+    "plain": "sent automatically about every hour",
+    "rhythm": {
+     "kind": "automated",
+     "every": "hour",
+     "rests_on": "2,170 loads on 91 of 91 days"
+    },
+    "plain_v07": "sent about every hour"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L11-M2",
+   "section": "data_in",
+   "field": "Portal Orders",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload (Inferred); who runs it: NOT CHECKED",
+    "schedule": "about 7 times a day",
+    "effect": "replace_unless_delta",
+    "plain": "sent automatically about 7 times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "630 loads on 91 of 91 days"
+    },
+    "plain_v07": "sent about 7 times a day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L11-M3",
+   "section": "data_in",
+   "field": "Portal Invoice Tracking Data",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload (Inferred); who runs it: NOT CHECKED",
+    "schedule": "4 times a day",
+    "effect": "replace_unless_delta",
+    "plain": "sent automatically 4 times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "361 loads on 91 of 91 days"
+    },
+    "plain_v07": "sent 4 times a day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L11-M4",
+   "section": "data_in",
+   "field": "Customers",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload (Inferred); who runs it: NOT CHECKED",
+    "schedule": "3 times a day",
+    "effect": "replace",
+    "plain": "sent automatically 3 times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "273 loads on 91 of 91 days"
+    },
+    "plain_v07": "sent 3 times a day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L11-M5",
+   "section": "data_in",
+   "field": "Portal Invoices",
+   "value": {
+    "source": "the client's own system",
+    "mover": "an automatic upload (Inferred); who runs it: NOT CHECKED",
+    "schedule": "about 3 times a day",
+    "effect": "replace_unless_delta",
+    "plain": "sent automatically about 3 times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "266 loads on 91 of 91 days"
+    },
+    "plain_v07": "sent about 3 times a day"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "HS-15278"
+   ]
+  },
+  {
+   "id": "L11-M6",
+   "section": "data_in",
+   "field": "Products",
+   "value": {
+    "source": "the client's product file",
+    "mover": "by hand (who: NOT CHECKED)",
+    "schedule": "by hand: 38 loads on 27 days",
+    "effect": "delta",
+    "plain": "the products file, by hand",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "38 updates on 27 days in 90 days, the last November 18"
+    },
+    "plain_v07": "manual import"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ],
+   "note": "effect: the importer setting wasn't read; delta is the default"
+  },
+  {
+   "id": "L11-M7",
+   "section": "data_in",
+   "field": "Images",
+   "value": {
+    "source": "pictures",
+    "mover": "by hand",
+    "schedule": "by hand (one load, November 12)",
+    "effect": "add",
+    "plain": "pictures, by hand",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "one update in 90 days, November 12"
+    },
+    "plain_v07": "uploaded with new products"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L11-X1",
+   "section": "error_email",
+   "field": "recipients",
+   "value": 1,
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L11-T2",
+   "section": "data_out",
+   "field": "error emails",
+   "value": {
+    "what": "import errors",
+    "how": "to 1 recipient",
+    "plain": "import errors"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "CODE-ERRMAIL"
+   ]
+  },
+  {
+   "id": "L11-N1",
+   "section": "known",
+   "field": "Portal Invoices",
+   "value": {
+    "file": "Portal Invoices",
+    "says": "on September 11 SuperCat told the client its invoices file held commas inside values without quotes, so that day's file didn't load.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15278",
+    "R-1119-hs-threads"
+   ]
+  }
+ ]
+}

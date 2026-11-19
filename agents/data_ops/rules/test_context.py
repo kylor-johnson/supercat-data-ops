@@ -76,10 +76,10 @@ def _refused(mutate, why: str, fails: list) -> None:
 
 def main() -> int:
     fails: list[str] = []
-    # the opposite of every refusal: the six real records and the good test record load
+    # the opposite of every refusal: the six real records, the eight drafts (2026-11-19) and the good test record load
     real = cr.load_all()
-    if sorted(real) != ["L1", "L2", "L3", "L4", "L5", "L6"]:
-        fails.append(f"six records expected, got {sorted(real)}")
+    if sorted(real, key=lambda c: int(c[1:])) != [f"L{n}" for n in range(1, 15)]:
+        fails.append(f"fourteen records expected (the six and the eight drafts), got {sorted(real)}")
     d = _folder(GOOD)
     if cr.load("L9", d) is None:
         fails.append("the good record didn't load")
@@ -199,7 +199,7 @@ def main() -> int:
         fails.append(f"CODE-X5-BUILD doesn't name the header write at line 394: {x5[:160]}")
     for f in fails:
         print("CONTEXT RECORD TEST FAIL:", f)
-    print(f"CONTEXT RECORD TEST: {'PASS' if not fails else 'FAIL'} (6 records loaded; 35 refusals; apply, the feed "
+    print(f"CONTEXT RECORD TEST: {'PASS' if not fails else 'FAIL'} ({len(real)} records loaded, the six and the eight drafts; 35 refusals; apply, the feed "
           f"check and the data map; {len(fails)} failures)")
     return 1 if fails else 0
 

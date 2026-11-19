@@ -532,6 +532,122 @@
   "T-L2-1116": {
    "kind": "transcript",
    "what": "L2 order and invoice history kickoff call, 2026-11-16 (Fathom, read 2026-11-18 late; private): the client's ERP is Infor, hosted by the client; eCat sends each order to the client's API; the client uploads the customers file by hand"
+  },
+  "R-1119-org0": {
+   "kind": "read",
+   "what": "read #0, saved read of 2026-11-19 for the eight (private raw/live_2026-11-19/eight/), through rules/read_guard.py, one org, SELECT only: the org id's shortname and export type (organizations by id; the id from supercat-4.0 ttfv/active_orgs.csv)"
+  },
+  "R-1119-recipients": {
+   "kind": "read",
+   "what": "saved read of 2026-11-19 for the eight (private raw/live_2026-11-19/eight/), through rules/read_guard.py, one org, SELECT only: export type, skip non-confirmed orders, how many receive the order and error emails (counts only)"
+  },
+  "R-1119-ledger_counts": {
+   "kind": "read",
+   "what": "saved read of 2026-11-19 for the eight (private raw/live_2026-11-19/eight/), through rules/read_guard.py, one org, SELECT only: every import event 2026-08-21 to 2026-11-19, counts per file block; read in windows where the first came back at its event cap (each window's receipt kept)"
+  },
+  "R-1119-ledger_text": {
+   "kind": "read",
+   "what": "saved read of 2026-11-19 for the eight (private raw/live_2026-11-19/eight/), through rules/read_guard.py, one org, SELECT only: the import log's words per file block, 2026-10-05 to 2026-11-19 (windows as above)"
+  },
+  "R-1119-cr1_count": {
+   "kind": "read",
+   "what": "saved read of 2026-11-19 for the eight (private raw/live_2026-11-19/eight/), through rules/read_guard.py, one org, SELECT only: customers now"
+  },
+  "R-1119-px1": {
+   "kind": "read",
+   "what": "saved read of 2026-11-19 for the eight (private raw/live_2026-11-19/eight/), through rules/read_guard.py, one org, SELECT only: picture files, each active product's picture names, the require-photos setting and items ordered in a year"
+  },
+  "R-1119-ot6_sent": {
+   "kind": "read",
+   "what": "saved read of 2026-11-19 for the eight (private raw/live_2026-11-19/eight/), through rules/read_guard.py, one org, SELECT only: orders the iPad sent 2026-10-20 to 2026-11-19 and whether SuperCat saved them"
+  },
+  "R-1119-unsaved": {
+   "kind": "read",
+   "what": "saved read of 2026-11-19 for the eight (private raw/live_2026-11-19/eight/), through rules/read_guard.py, one org, SELECT only: each order the iPad sent with nothing saved, with its synced draft"
+  },
+  "R-1119-orders": {
+   "kind": "read",
+   "what": "saved read of 2026-11-19 for the eight (private raw/live_2026-11-19/eight/), through rules/read_guard.py, one org, SELECT only: orders sent to the ERP by type, failed tries, still waiting, held (push orgs only)"
+  },
+  "R-1119-subscriptions": {
+   "kind": "read",
+   "what": "saved read of 2026-11-19 for the eight (private raw/live_2026-11-19/eight/), through rules/read_guard.py, one org, SELECT only: subscription plan names and states (no prices, no payment ids)"
+  },
+  "R-1119-helpscout": {
+   "kind": "read",
+   "what": "HelpScout tickets by the client's email domain, created since 2026-08-20 or still open (BigQuery dataset helpscout, read 2026-11-19; private raw/live_2026-11-19/eight/helpscout_tickets_<org>.json)"
+  },
+  "R-1119-hs-threads": {
+   "kind": "read",
+   "what": "the message threads of eight tickets (BigQuery helpscout, read 2026-11-19; private helpscout_threads_8tickets.json)"
+  },
+  "R-1119-hubspot": {
+   "kind": "read",
+   "what": "HubSpot emails on the client's company record since 2026-10-01, subject and date only (read-only connector, 2026-11-19; private hubspot_activity_<org>.json)"
+  },
+  "R-1119-fathom": {
+   "kind": "summary",
+   "what": "Fathom search of 100 recorded meetings, 2026-09-25 to 2026-11-19, for the client's name (2026-11-19; private fathom_meetings_<org>.json): titles and machine summaries only"
+  },
+  "CODE-X3-JOB": {
+   "kind": "code",
+   "what": "supercat_server origin/master 77d65e340 exporter X3's importer (app/models/importer/, the file named for X3): SuperCat's X3 import for one client (its org hard-coded at line 20): a full process (customers, order history, files queued) and a product-and-inventory update (lines 30-58); app/models/cron_task.rb:454-462 queue both"
+  },
+  "CODE-X3-OUT": {
+   "kind": "code",
+   "what": "supercat_server origin/master 77d65e340 exporter X3's order exporter (app/services/order_exporting/, the file named for X3) line 27: an order whose customer has no customer number is refused before it is sent ('Customer number is blank. This means the customer is an iPad-created customer.')"
+  },
+  "CODE-PORTAL-SORT": {
+   "kind": "code",
+   "what": "supercat_server origin/master 77d65e340 app/models/importer/portal_order_importer.rb:201: an order file not sorted by order number is refused whole"
+  },
+  "LOCKED-44": {
+   "kind": "kylor",
+   "what": "plan/LOCKED.md item 44 (Kylor, 2026-11-11): inventory lines for items that aren't active products in eCat are quiet for every client"
+  },
+  "K-1104-pulls": {
+   "kind": "kylor",
+   "what": "Kylor's words in the private pseudonym key (fixture_orgs.md, 2026-11-04): one of the orgs SuperCat runs an ERP pull for"
+  },
+  "HS-15390": {
+   "kind": "ticket",
+   "what": "HelpScout 15390 (2026-09-29): staff reply: two data files the client's ERP sends to eCat every day, inventory and open orders"
+  },
+  "HS-15427": {
+   "kind": "ticket",
+   "what": "HelpScout 15427 (2026-10-05 to 10-12): the inventory file's next-available dates set up as new fields; staff: the component-level item errors are expected"
+  },
+  "HS-15485": {
+   "kind": "ticket",
+   "what": "HelpScout 15485 (2026-10-14): pictures are matched by item number; two products never got a picture file"
+  },
+  "HS-15394": {
+   "kind": "ticket",
+   "what": "HelpScout 15394 (2026-09-29): an order never arrived as submitted; it existed only as a synced draft; the rep was asked to submit again"
+  },
+  "HS-15278": {
+   "kind": "ticket",
+   "what": "HelpScout 15278 (2026-09-11): the invoices file's values held commas without quotes, so the file didn't load"
+  },
+  "HS-15283": {
+   "kind": "ticket",
+   "what": "HelpScout 15281/15283 (2026-09-11 to 09-29): Sales Portal setup: two order lists, files, test login"
+  },
+  "HS-15539": {
+   "kind": "ticket",
+   "what": "HelpScout 15539 (2026-10-26 to 10-29): eCat pricing (subject only read)"
+  },
+  "HS-15448": {
+   "kind": "ticket",
+   "what": "HelpScout 15448 (2026-10-08 to 10-28): an on-hand stock list from the client and spec sheet links; items not in eCat have no product to show"
+  },
+  "K-1119-currency": {
+   "kind": "kylor",
+   "what": "Kylor's note on the private list of the eight (reports/eight_clients_2026-11-19.md): this client is multi-currency, no currency column; derive it; no dollar figure for it is a single number"
+  },
+  "CALL-187360659": {
+   "kind": "summary",
+   "what": "Fathom machine summary of a call with one client, 2026-09-28: custom fields so imported order data shows; the iPad for order entry"
   }
  }
 }

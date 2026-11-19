@@ -24,7 +24,7 @@ import patterns as P  # noqa: E402
 
 def main() -> int:
     over = []
-    for code in ia.ORGS:
+    for code in ia.SIX:
         acc = ia.build(json.loads((ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8")), ia.load_record(code))
         n, parts = ia.face_words(acc)
         print(f"{code}: {n} words on the face (budget {P.FACE_WORDS})")
@@ -33,7 +33,7 @@ def main() -> int:
             for pid, w in parts[:8]:
                 print(f"    {w:4} {pid}")
     # the rule's opposite: a page under the budget passes (the headline alone of each page)
-    for code in ia.ORGS:
+    for code in ia.SIX:
         acc = ia.build(json.loads((ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8")), ia.load_record(code))
         bare = dict(acc, lines=[dict(ln, rows=[], said=[]) for ln in acc["lines"]])
         assert ia.face_words(bare)[0] <= P.FACE_WORDS, code

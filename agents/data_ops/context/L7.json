@@ -1,0 +1,525 @@
+{
+ "org": "L7",
+ "as_of": "2026-11-19",
+ "note": "Kylor's eight (2026-11-19), drafts: built from the saved reads of 2026-11-19 by Builder A; facts not checked by a verifier",
+ "lines": [
+  {
+   "id": "L7-P1",
+   "section": "order_push",
+   "field": "erp",
+   "value": "exporter X3: each order is pushed to the client's exporter X3 ERP on submit",
+   "label": "Verified",
+   "source": [
+    "R-1119-org0",
+    "R-1119-orders",
+    "CODE-X3-OUT"
+   ]
+  },
+  {
+   "id": "L7-P2",
+   "section": "order_push",
+   "field": "live_since",
+   "value": "before 2026-05-23",
+   "label": "Inferred",
+   "source": [
+    "R-1119-orders"
+   ],
+   "note": "orders were exported to exporter X3 across the whole 180-day read; the go-live day isn't in what we read"
+  },
+  {
+   "id": "L7-R1",
+   "section": "order_rule",
+   "field": "types",
+   "value": {
+    "follows_skip_setting": true,
+    "skip_nonconfirmed": false
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-EXPORT",
+    "R-1119-recipients"
+   ],
+   "note": "skip non-confirmed orders is off, so every order type is meant to go, Quotes included (93 of 154 Quotes in 180 days were exported)"
+  },
+  {
+   "id": "L7-R2",
+   "section": "order_rule",
+   "field": "needs",
+   "value": "a customer number on the order: an order for a customer made on the iPad (no customer number) is refused before it is sent",
+   "label": "Verified",
+   "source": [
+    "CODE-X3-OUT",
+    "R-1119-orders"
+   ]
+  },
+  {
+   "id": "L7-D1",
+   "section": "feed",
+   "field": "Products",
+   "value": {
+    "how": "SuperCat's exporter X3 product-and-inventory update",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ],
+   "note": "about 9 updates a day, on 91 of 91 days from August 21 to November 19"
+  },
+  {
+   "id": "L7-D2",
+   "section": "feed",
+   "field": "Inventory",
+   "value": {
+    "how": "SuperCat's exporter X3 product-and-inventory update",
+    "rhythm": "daily",
+    "watch_from": "2026-08-21"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ],
+   "note": "about 9 updates a day, on 91 of 91 days from August 21 to November 19"
+  },
+  {
+   "id": "L7-D3",
+   "section": "feed",
+   "field": "Customers",
+   "value": {
+    "how": "SuperCat's exporter X3 full process",
+    "rhythm": "nightly",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:15"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ],
+   "note": "one load a night near 05:00 UTC on 89 of 91 days; none on November 12"
+  },
+  {
+   "id": "L7-D4",
+   "section": "feed",
+   "field": "Product Stories",
+   "value": {
+    "how": "SuperCat's exporter X3 full process",
+    "rhythm": "nightly",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:15"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ],
+   "note": "one load a night near 05:00 UTC on 89 of 91 days; none on November 12"
+  },
+  {
+   "id": "L7-D5",
+   "section": "feed",
+   "field": "Sales Data",
+   "value": {
+    "how": "SuperCat's exporter X3 full process",
+    "rhythm": "nightly",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:15"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ],
+   "note": "one load a night near 05:00 UTC on 89 of 91 days; none on November 12"
+  },
+  {
+   "id": "L7-D6",
+   "section": "feed",
+   "field": "Portal Orders",
+   "value": {
+    "how": "SuperCat's exporter X3 full process",
+    "rhythm": "nightly",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:15"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ],
+   "note": "one load a night near 05:00 UTC on 89 of 91 days; none on November 12"
+  },
+  {
+   "id": "L7-D7",
+   "section": "feed",
+   "field": "Portal Invoices",
+   "value": {
+    "how": "SuperCat's exporter X3 full process",
+    "rhythm": "nightly",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:15"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ],
+   "note": "one load a night near 05:00 UTC on 89 of 91 days; none on November 12"
+  },
+  {
+   "id": "L7-D8",
+   "section": "feed",
+   "field": "Territories",
+   "value": {
+    "how": "SuperCat's exporter X3 full process",
+    "rhythm": "nightly",
+    "watch_from": "2026-08-21",
+    "usual_time_utc": "05:15"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ],
+   "note": "one load a night near 05:00 UTC on 89 of 91 days; none on November 12"
+  },
+  {
+   "id": "L7-D9",
+   "section": "feed",
+   "field": "Images",
+   "value": {
+    "how": "pictures in the FTP images folder; who puts them there: NOT CHECKED",
+    "rhythm": "by_hand"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L7-K1",
+   "section": "known_pattern",
+   "field": "outside_catalog",
+   "value": {
+    "quiet_feeds": [
+     "Inventory"
+    ],
+    "ours_to_support": false
+   },
+   "label": "Verified",
+   "source": [
+    "LOCKED-44"
+   ],
+   "note": "LOCKED 44: inventory lines for items that aren't active products in eCat are expected without a mark, for every client"
+  },
+  {
+   "id": "L7-M1",
+   "section": "data_in",
+   "field": "Products",
+   "value": {
+    "source": "the client's exporter X3 ERP",
+    "mover": "SuperCat's exporter X3 import pulls it from the client's exporter X3 ERP",
+    "schedule": "about 9 times a day, every day",
+    "effect": "delta",
+    "plain": "pulled from exporter X3 by SuperCat, many times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "SuperCat's update ran on 91 of 91 days, about 9 times a day (saved import log)"
+    },
+    "plain_v07": "pulled from exporter X3 many times a day"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ],
+   "note": "effect: the products importer setting wasn't read for this client; delta is the default (IMPORT_BEHAVIOR.md)"
+  },
+  {
+   "id": "L7-M2",
+   "section": "data_in",
+   "field": "Inventory",
+   "value": {
+    "source": "the client's exporter X3 ERP",
+    "mover": "SuperCat's exporter X3 import pulls it from the client's exporter X3 ERP",
+    "schedule": "about 9 times a day, every day",
+    "effect": "replace",
+    "plain": "pulled from exporter X3 by SuperCat, many times a day",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "the same update as products, 91 of 91 days"
+    },
+    "plain_v07": "pulled from exporter X3 many times a day"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L7-M3",
+   "section": "data_in",
+   "field": "Customers",
+   "value": {
+    "source": "the client's exporter X3 ERP",
+    "mover": "SuperCat's exporter X3 import pulls it from the client's exporter X3 ERP (the full process)",
+    "schedule": "nightly near 05:00 UTC",
+    "effect": "replace",
+    "plain": "pulled from exporter X3 by SuperCat every night",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "89 of 91 nights from August 21; none on November 12"
+    },
+    "plain_v07": "pulled from exporter X3 every night"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L7-M4",
+   "section": "data_in",
+   "field": "Product Stories",
+   "value": {
+    "source": "the client's exporter X3 ERP",
+    "mover": "SuperCat's exporter X3 import pulls it from the client's exporter X3 ERP (the full process)",
+    "schedule": "nightly near 05:00 UTC",
+    "effect": "replace",
+    "plain": "pulled from exporter X3 by SuperCat every night",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "89 of 91 nights from August 21; none on November 12"
+    },
+    "plain_v07": "pulled from exporter X3 every night"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L7-M5",
+   "section": "data_in",
+   "field": "Sales Data",
+   "value": {
+    "source": "the client's exporter X3 ERP",
+    "mover": "SuperCat's exporter X3 import pulls it from the client's exporter X3 ERP (the full process)",
+    "schedule": "nightly near 05:00 UTC",
+    "effect": "replace",
+    "plain": "pulled from exporter X3 by SuperCat every night",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "89 of 91 nights from August 21; none on November 12"
+    },
+    "plain_v07": "pulled from exporter X3 every night"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L7-M6",
+   "section": "data_in",
+   "field": "Portal Orders",
+   "value": {
+    "source": "the client's exporter X3 ERP",
+    "mover": "SuperCat's exporter X3 import pulls it from the client's exporter X3 ERP (the full process)",
+    "schedule": "nightly near 05:00 UTC",
+    "effect": "replace_unless_delta",
+    "plain": "pulled from exporter X3 by SuperCat every night",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "89 of 91 nights from August 21; none on November 12"
+    },
+    "plain_v07": "pulled from exporter X3 every night"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L7-M7",
+   "section": "data_in",
+   "field": "Portal Invoices",
+   "value": {
+    "source": "the client's exporter X3 ERP",
+    "mover": "SuperCat's exporter X3 import pulls it from the client's exporter X3 ERP (the full process)",
+    "schedule": "nightly near 05:00 UTC",
+    "effect": "replace_unless_delta",
+    "plain": "pulled from exporter X3 by SuperCat every night",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "89 of 91 nights from August 21; none on November 12"
+    },
+    "plain_v07": "pulled from exporter X3 every night"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L7-M8",
+   "section": "data_in",
+   "field": "Territories",
+   "value": {
+    "source": "the client's exporter X3 ERP",
+    "mover": "SuperCat's exporter X3 import pulls it from the client's exporter X3 ERP (the full process)",
+    "schedule": "nightly near 05:00 UTC",
+    "effect": "replace",
+    "plain": "pulled from exporter X3 by SuperCat every night",
+    "rhythm": {
+     "kind": "automated",
+     "every": "day",
+     "rests_on": "89 of 91 nights from August 21; none on November 12"
+    },
+    "plain_v07": "pulled from exporter X3 every night"
+   },
+   "label": "Verified",
+   "source": [
+    "CODE-X3-JOB",
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L7-M9",
+   "section": "data_in",
+   "field": "Images",
+   "value": {
+    "source": "pictures named by item number",
+    "mover": "a picture in the FTP images folder; who puts it there: NOT CHECKED",
+    "schedule": "by hand",
+    "effect": "add",
+    "plain": "pictures, uploaded when there are new ones",
+    "rhythm": {
+     "kind": "follows_products",
+     "rests_on": "48 updates on 15 days from September 2 to November 18; LOCKED 52(a): pictures follow products"
+    },
+    "plain_v07": "uploaded with new products"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts",
+    "KB-FTP",
+    "HS-15485"
+   ]
+  },
+  {
+   "id": "L7-M10",
+   "section": "data_in",
+   "field": "Option Images",
+   "value": {
+    "source": "option pictures",
+    "mover": "by hand",
+    "schedule": "by hand (one load, October 16)",
+    "effect": "add",
+    "plain": "option pictures, by hand",
+    "rhythm": {
+     "kind": "by_hand",
+     "rests_on": "one update in 90 days, October 16",
+     "last": "2026-10-16"
+    },
+    "plain_v07": "manual import; last updated October 16"
+   },
+   "label": "Inferred",
+   "source": [
+    "R-1119-ledger_counts"
+   ]
+  },
+  {
+   "id": "L7-T1",
+   "section": "data_out",
+   "field": "orders",
+   "value": {
+    "what": "each order to the client's exporter X3 ERP",
+    "how": "pushed on submit, one try per submit or Re-send; an order for a customer with no customer number is refused before it is sent",
+    "plain": "each order goes to exporter X3",
+    "erp_name": "exporter X3"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-orders",
+    "CODE-X3-OUT",
+    "CODE-ORDERS-OUT"
+   ]
+  },
+  {
+   "id": "L7-X1",
+   "section": "error_email",
+   "field": "recipients",
+   "value": 3,
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients"
+   ]
+  },
+  {
+   "id": "L7-T2",
+   "section": "data_out",
+   "field": "error emails",
+   "value": {
+    "what": "import errors and order export errors",
+    "how": "to 3 recipients",
+    "plain": "import errors and order export errors"
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-recipients",
+    "CODE-ERRMAIL"
+   ]
+  },
+  {
+   "id": "L7-N1",
+   "section": "known",
+   "field": "Images",
+   "value": {
+    "file": "Images",
+    "says": "on October 14 SuperCat told the client that pictures match by item number, and two products had not been sent a picture file.",
+    "explains": {
+     "note": true
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "HS-15485",
+    "R-1119-hs-threads"
+   ]
+  },
+  {
+   "id": "L7-N2",
+   "section": "known",
+   "field": "orders",
+   "value": {
+    "file": "orders",
+    "says": "the tickets and emails read on November 19, back to August 20, don't mention orders waiting for exporter X3.",
+    "explains": {
+     "lead": "the orders waiting for exporter X3"
+    }
+   },
+   "label": "Verified",
+   "source": [
+    "R-1119-helpscout",
+    "R-1119-hubspot"
+   ]
+  }
+ ]
+}
