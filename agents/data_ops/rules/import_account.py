@@ -154,6 +154,30 @@ MESSAGES = [
 ]
 NO_PLAIN_YET = {"not_srgb": "confirm"}  # message kinds with no pattern yet, and the row kind their placeholder takes
 
+# The catch-all ("other": a message we only have eCat's own words for) on a draft page: a situation with no pattern
+# (LOCKED 54(b); Kylor's call that a row's face never says what we can't see), so a placeholder row (the rulings on
+# Builder A's stop, 6). Each message is sorted into a kind here, and the same kind across clients is one situation on
+# the list for Kylor; a message that fits none is "message" (eCat's words, kept in the facts). Pages that aren't drafts
+# are unchanged (LOCKED 55).
+MSG_KINDS = [
+    ("msg_price_blank", r"Default price code can.?t be blank"),
+    ("msg_price_unknown", r"Default price code .* must be a valid price level code"),
+    ("msg_postcode_blank", r"Billing post code can.?t be blank"),
+    ("msg_address_long", r"Billing address\d* is too long"),
+    ("msg_cut_short", r"truncated to \d+ characters"),
+    ("msg_bad_date", r"date format|Invalid next scheduled receipt date"),
+    ("msg_quote_mark", r"quoted field|Illegal quoting"),
+    ("msg_too_many", r"Too many errors"),
+    ("msg_code_is_item", r"scan group codes are already used as an item number"),
+    ("msg_listed_twice", r"listed more than once"),
+    ("msg_no_options", r"^options is required"),
+    ("msg_option_unknown", r"Invalid option codes"),
+]
+
+
+def msg_kind(text: str) -> str:
+    return next((k for k, rx in MSG_KINDS if re.search(rx, text)), "message")
+
 
 def classify(feed: str, text: str) -> tuple[str, str | None, bool]:
     for key, feeds, rx, quiet, whole in MESSAGES:
@@ -1588,6 +1612,9 @@ def _say_group(pg, inputs, field, key, g, latest, mine, products, line, known, u
                                         named=shown, others=others, lines=n_lines, files=n_files, last=g["last_at"],
                                         latest=latest))
         return
+    if key == "other" and pg.draft:  # eCat's own words only: no pattern yet, so a placeholder on a draft (see MSG_KINDS)
+        _catch_all_unwritten(pg, mine, g, line)
+        return
     many = len(items) > 1
     details = [count]
     record = _on_record(pg, known, used, f"message_{key}")
@@ -1617,6 +1644,51 @@ def _say_group(pg, inputs, field, key, g, latest, mine, products, line, known, u
                          "ours": bool(line.get("ours")),
                          "short": P.text(shortk) if shortk else P.text("short.lines", file=line["file"])},
                         cites, details=details, conds=ckey, record=record))
+
+
+def _catch_all_unwritten(pg, mine, g, line) -> None:
+    """A draft's catch-all row (eCat's own words only) as "Not written yet: <situation>". The group's messages are
+    sorted by kind (MSG_KINDS); the row names the kind with the most lines, and every kind goes on the list for Kylor
+    with its facts, including whether the rest of the file came in (from the import log: a warning on a file that
+    otherwise loaded is not lost data)."""
+    kinds: dict = {}
+    for ld in mine:
+        for m in ld["msgs"] or []:
+            if m["text"] not in g["texts"]:
+                continue
+            k = kinds.setdefault(msg_kind(m["text"]), {"lines": 0, "files": set(), "fatal": set(), "warn_only": True,
+                                                       "last": None, "example": m["text"], "line1": False})
+            k["lines"] += 1
+            k["files"].add(ld["at"])
+            if ld["fatal"]:
+                k["fatal"].add(ld["at"])
+            k["warn_only"] = k["warn_only"] and m.get("kind") == "warning"
+            k["line1"] = k["line1"] or bool(re.search(r"\bline 1\b", m["text"]))
+            if not k["last"] or ld["at"] >= k["last"]:
+                k["last"], k["example"] = ld["at"], m["text"]
+    order = sorted(kinds, key=lambda x: -kinds[x]["lines"])
+    for i, kid in enumerate(order):
+        k = kinds[kid]
+        if k["fatal"]:
+            rest = (f"no: eCat didn't use {len(k['fatal'])} of those {len(k['files'])} updates at all"
+                    + ("; the others loaded" if len(k["fatal"]) < len(k["files"]) else ""))
+        elif k["warn_only"]:
+            rest = ("yes: eCat only warned" + (" about line 1" if k["line1"] else "") +
+                    " and the rest of the file loaded, so this is not lost data")
+        else:
+            rest = "yes, the rest of the file loaded; these lines didn't"
+        facts = {"kind": kid, "client": pg.code, "file": line["file"], "message kind": kid[4:].replace("_", " ")
+                 if kid != "message" else "eCat's own words only", "eCat said, for example": k["example"],
+                 "updates": len(k["files"]), "lines": k["lines"], "last": day_words(k["last"]),
+                 "the file's other lines came in": rest}
+        key = kid if kid != "message" else "message"
+        if i == 0:
+            row_kind = "confirm" if k["warn_only"] and not k["fatal"] else "attention"
+            _add_row(line, _unwritten(pg, row_kind, key, facts,
+                                      [pg.num(k["lines"], "feed", "refused_lines"), pg.num(len(k["files"]), "load")],
+                                      file=line["file"]))
+        else:
+            _unwritten_note(pg, key, facts, file=line["file"])
 
 
 CUSTOMER_KEYS = ("code_taken", "name_too_long", "email_invalid", "state_blank")
@@ -2865,6 +2937,18 @@ def support_html(accounts: list[dict], names: dict, title: str) -> str:
              f"content='width=device-width,initial-scale=1'><title>{e(title)}</title><style>{CSS}</style></head><body>",
              f"<h1>{e(title)}</h1><p class='sub'>Private, for SuperCat support and Kylor. Never shown to a client. "
              "Beside the client page of the same run.</p>"]
+    kinds: dict = {}  # the drafts' catch-all messages, the same kind across clients as one situation (MSG_KINDS)
+    for acc in accounts:
+        for u in acc.get("unwritten") or []:
+            if "kind" in u["facts"]:
+                sit = u["situation"] if u["key"] != "message" else "messages with eCat's own words only"
+                kinds.setdefault(u["key"], (sit, []))[1].append(u["facts"])
+    if kinds:
+        parts.append("<h2>Not written yet: eCat's messages by kind, across the drafts, for Kylor</h2><ol>" + "".join(
+            f"<li><b>{e(sit)}</b> ({len(fs)} file{'s' if len(fs) != 1 else ''}, "
+            f"{len({f['client'] for f in fs})} client{'s' if len({f['client'] for f in fs}) != 1 else ''})<ul>" + "".join(
+                "<li class='small'>" + e("; ".join(f"{k}: {v}" for k, v in f.items() if k != "kind")) + "</li>"
+                for f in fs) + "</ul></li>" for sit, fs in kinds.values()) + "</ol>")
     for acc in accounts:
         who = names.get(acc["code"], acc["code"])
         parts.append(f"<h2>{e(who)} ({acc['code']})</h2>")

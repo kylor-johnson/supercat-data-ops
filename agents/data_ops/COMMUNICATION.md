@@ -167,7 +167,7 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-278 patterns: 21 row situations (opener, why it matters, numbered steps, on record), 105 sentence situations, and 152 words, headings and phrases that fill other patterns' slots.
+290 patterns: 21 row situations (opener, why it matters, numbered steps, on record), 105 sentence situations, and 164 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -656,6 +656,18 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `unwritten.waiting_orders`: orders and quotes eCat didn't send to {erp} (rests on: A situation with no pattern fails the build and is listed for Kylor.)
 - `unwritten.portal_named_sales`: what the order and invoice history files do for a client that also sends a sales history file (rests on: A situation with no pattern fails the build and is listed for Kylor.)
 - `unwritten.message`: a message eCat gave on the {file:lower} file that has no plain words yet (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.msg_price_blank`: customers that came with no default price (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.msg_price_unknown`: customers whose default price isn't a price eCat has (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.msg_postcode_blank`: customers that came with no billing post code (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.msg_address_long`: customer addresses longer than eCat takes (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.msg_cut_short`: product details cut short to fit (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.msg_bad_date`: dates eCat couldn't read (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.msg_quote_mark`: a stray quote mark in a file (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.msg_too_many`: a file eCat stopped reading after too many problems (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.msg_code_is_item`: products whose other codes are another product's item number (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.msg_listed_twice`: a product listed twice in one file (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.msg_no_options`: option groups that came with no options (rests on: A situation with no pattern fails the build and is listed for Kylor.)
+- `unwritten.msg_option_unknown`: option groups naming options eCat doesn't have (rests on: A situation with no pattern fails the build and is listed for Kylor.)
 <!-- end of the pattern list -->
 
 ## What never changes

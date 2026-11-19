@@ -906,6 +906,21 @@ PATTERNS: dict[str, dict] = {
                                      "client that also sends a sales history file"},
     "unwritten.message": {"cites": "nopattern", "text": "a message eCat gave on the {file:lower} file that has no plain "
                           "words yet"},
+    # a draft's catch-all message (eCat's own words only), by kind: the situation its placeholder row names; the same
+    # kind across clients is one situation on the list for Kylor (rules/import_account.py, MSG_KINDS)
+    "unwritten.msg_price_blank": {"cites": "nopattern", "text": "customers that came with no default price"},
+    "unwritten.msg_price_unknown": {"cites": "nopattern", "text": "customers whose default price isn't a price eCat has"},
+    "unwritten.msg_postcode_blank": {"cites": "nopattern", "text": "customers that came with no billing post code"},
+    "unwritten.msg_address_long": {"cites": "nopattern", "text": "customer addresses longer than eCat takes"},
+    "unwritten.msg_cut_short": {"cites": "nopattern", "text": "product details cut short to fit"},
+    "unwritten.msg_bad_date": {"cites": "nopattern", "text": "dates eCat couldn't read"},
+    "unwritten.msg_quote_mark": {"cites": "nopattern", "text": "a stray quote mark in a file"},
+    "unwritten.msg_too_many": {"cites": "nopattern", "text": "a file eCat stopped reading after too many problems"},
+    "unwritten.msg_code_is_item": {"cites": "nopattern", "text": "products whose other codes are another product's "
+                                   "item number"},
+    "unwritten.msg_listed_twice": {"cites": "nopattern", "text": "a product listed twice in one file"},
+    "unwritten.msg_no_options": {"cites": "nopattern", "text": "option groups that came with no options"},
+    "unwritten.msg_option_unknown": {"cites": "nopattern", "text": "option groups naming options eCat doesn't have"},
     "row.unsaved_count": {
         "cites": "lost",
         "opener": "{n} of them {n?isn|aren}'t saved in eCat.",
