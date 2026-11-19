@@ -27,15 +27,17 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
    wording matches his), the 22 changed golden-set expectations and reference answers logged as class 49, the fleet
    line's 93 combined reads against `evals/FLEET_LINE_DESIGN.md` (designed as 279) and `rules/read_guard.py`, and that
    no real name reached the repo; (3) the drift check (§4b) against `CHARTER.md` and `PATH.md`, including "Is this the
-   same sample being reviewed again?"; the answer for the six must be no; (4) keep executing: ask Kylor once for his
-   yes on the eight proposed clients' page reads (field 11), then build them as drafts from the pattern list (gates
+   same sample being reviewed again?"; the answer for the six must be no; (4) keep executing: Kylor named his own eight
+   clients on 2026-11-19 (private `reports/eight_clients_2026-11-19.md`; it replaces the fleet line's proposal), and
+   that list is his yes on their page reads. Build them as drafts from the pattern list (gates
    run, no check, marked "draft, facts not checked"). A situation with no pattern fails the build and goes to Kylor as
    one line per situation.
 6. **LOCKED items it may touch.** 44, 45, 47, 49 (dated line 2026-11-18: the client page carries no support section),
    52, 53 (53(c) amended 2026-11-19), 54, 55. No new item without Kylor's yes.
 7. **The round's one review question.** On each new client's draft page: can the client's admin act on every visible
    line without an admin term, within the 250-word face budget, with every support-only line in the support file?
-8. **Reads he allowed and not yet run.** None. Proposed, waiting on his yes: the eight clients' page reads; who
+8. **Reads he allowed and not yet run.** The page reads for his eight clients (2026-11-19, private
+   `reports/eight_clients_2026-11-19.md`), one org per read through `rules/read_guard.py`. Proposed, waiting on his yes: who
    L1's one error-email recipient is (decides whether eCat's export error email reaches the client).
 9. **Rounds and tokens.** Step 5b about 1.81M (over the 1.4M to 1.65M stated). Length pass and fleet line about 470k
    (450k stated). Plain-words pass about 230k (250k stated). Budget for the eight drafts: state it before the builder
@@ -46,7 +48,7 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
     saved count, recipient unread; L2's Warehouse step rests on the edit screen's code; KNOWN_LIMITS 21, 24 to 26;
     lead-ins not patterns. Future agent actions (after the writes decision): clean up a removed product's related
     items for the client.
-11. **His open decisions.** `PATH.md` §3. Waiting on his yes: page reads for the eight proposed clients (private list
-    `~/scratch/dataops/private/reports/fleet_line_2026-11-18.md`; the fleet line: 31 all flowing, 32 need a look, 30
+11. **His open decisions.** `PATH.md` §3. His eight clients are chosen (field 8). The fleet line (private
+    `reports/fleet_line_2026-11-18.md`): 31 all flowing, 32 need a look, 30
     quiet in 90 days; platform lines: portal invoices refused at 34 clients on Sept 11 to 13, products at 3 on Sept 10).
     Merge of `do/import-account` to main after he has seen the pages.
