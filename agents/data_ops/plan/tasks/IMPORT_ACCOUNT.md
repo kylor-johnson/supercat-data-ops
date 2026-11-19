@@ -722,3 +722,28 @@ budget per page; tokens spent. "Path: step 5b. Moved: ... Not touched: ...".
 
 **The review question for Kylor's read** (handoff field 7): can the client's admin act on every visible line without
 an admin term, within 250 words, with every support-only line in the support file?
+
+### The orchestrator's rulings on Builder A's stop (`86150f2ce`, about 475k of 500k)
+
+Checked in the repo: name scan `--all` clean (787 files), eight shortnames absent from the diff and message, rule output
+exit 0, golden set 472/472 `--strict`, 14 context records. Rulings for Builder B (LOCKED 46(c)):
+1. **A file that loads always gets a line** (49(a): every import accounted for). 53(f) keeps off the page only files
+   for a product the client doesn't have *and* that don't load. L9's portal files load: they get lines, named by what
+   they do for the client; the plan mismatch is a support-file line, not a client row.
+2. **L12's mover:** Kylor's Nov 4 words win over a staff note (source order): the record says SuperCat's ERP pull,
+   Inferred, with the staff note as the conflicting source in the support file.
+3. **Weekday feeds:** a status rule, not wording. A file with `weekdays_only` never counts a weekend as a miss; build it
+   with a seeded wrong case. Its rhythm label is a new pattern line, shown to Kylor on the no-pattern list.
+4. **Many-times-a-day feeds** are judged per day (any good load that day = arrived); not a new status.
+5. **Follows-products on a client whose products file refreshes daily** (L7, L9, L12): the "changed since last update"
+   count is off; use the current catalog's products without a main picture or story as one Confirm count (53(b)).
+6. **No pattern on a draft page:** the draft build prints a placeholder row "Not written yet: <situation>" (no free
+   sentence) and lists it for Kylor, one line each with its facts; a non-draft page still fails the build (54(b)).
+7. **Product names:** run the product-names read for the eight (one org each, through the guard; covered by Kylor's
+   yes on their page reads), so rows name products (49(d)).
+8. **Fixture scrub:** move Builder A's private extra scrub into `scrub()` with a test, so nothing depends on a private
+   script.
+9. **L7's 61 quotes and 8 orders waiting since June:** before any row, settle from the record and code whether they fall
+   before L7's go-live (LOCKED 26: build noise) and whether quotes are meant to go to its ERP at all; then one row.
+10. **Platform event Sept 11 to 14** (portal invoices, eight of the eight's peers): one platform line in the support
+    file, never a client row, and outside the window anyway.
