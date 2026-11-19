@@ -483,7 +483,9 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     the flag for those products. Needs attention is kept for what costs the client an order or data.
     (c) 52(d): a row opens with the issue itself in one plain sentence, then why it matters, then the fix as numbered
     steps that say where to click; a count that names no issue is a detail. An open ticket on the issue is named on
-    the row; otherwise "nothing on record".
+    the row; otherwise "nothing on record". Changed 2026-11-19 (Kylor, "overall so much
+    better"; COMMUNICATION.md "Plain words"): the "On record" line goes to the support file unless the record changes
+    what the client does.
     (d) Item 44 for the reader: an inventory file that lists items eCat doesn't have is never flagged and never called
     skipped; at most one neutral line in the details.
     (e) A Confirm row draws its reply choices (yes and stop flagging; no and fix it; notes). Drawn only: nothing is

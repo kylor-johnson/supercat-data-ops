@@ -2212,3 +2212,16 @@ Class 49, the import account's length pass (2026-11-18, night; Kylor: the pages 
 |---|---|---|---|---|
 | IA-52-two-fixes-wrong | check round 1 fixes (e5207e9c6), logged late | turn_must_contain answer | "1. Ask SuperCat support to set the Warehouse on this order (Admin Console can't edit it on an order already sent) and to click Resend order on it." | "1. Ask SuperCat support to set the Warehouse on this order (the Admin Console shows it on the order but can't edit it) and to click Resend order on it." |
 | 15 IA right answers | length pass, regenerated | answer, run_record_line | the page text at f933f613b | the six pages' text after the length pass |
+
+Class 49, the import account's plain-words pass (2026-11-19; Kylor: "overall so much better", five notes, each a line in
+the pattern list for every client; COMMUNICATION.md "Plain words"; LOCKED 54(b), 55(b)): a fix step prints only
+conditions the client can act on or check ("This only works if ..."); "On record" goes to the support file unless the
+record changes what the client does; an order with no customer number says "From now on: ... this page flags each new
+one" (with QuickBooks's error email where it has recipients) instead of "To stop it happening again"; a related item
+asks one question with no "why"; a lost or unsaved order's steps are confirm, check the ERP, recover.
+
+| Case | Change | Field | Before | After |
+|---|---|---|---|---|
+| IA-52-attention-first (and its -wrong pair) | plain-words pass | turn_must_contain answer | "To stop it happening again: there is no setting for this today."; "confirm: A product still links to a related item that was retired from eCat.\nThe product, still in eCat: " | "From now on: reps will keep adding new customers on the iPad, so this will come up again; this page flags each new one"; "confirm: A product still links to ITEM-" |
+| IA-52-confirm (and its -wrong pair) | plain-words pass | turn_must_contain answer | "1. Admin Console → Orders → Order Recovery (org admins see it), find each one by its number, and restore it."; "2. It is then in Admin Console → Orders and goes to NetSuite like any new order." | "1. Check whether they're already in NetSuite. If so, there's nothing more to do."; "2. If not, recover each one: Admin Console → Orders → Order Recovery, find each one by its number and restore it (it then goes to NetSuite like any new order)." |
+| 20 IA right answers | plain-words pass, regenerated | answer, run_record_line | the page text at 107aeda36 | the six pages' text after the plain-words pass |

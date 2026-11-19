@@ -239,6 +239,11 @@ CALLS = {
     "counts": "**Counts that show how we checked stay in the proof:**",
     "note": "**A support note talks about the client, not to them:**",
     "length": "**The client page is short:**",
+    "plain": "**Plain words a client can act on:**",
+    "onrecord": "**On record is for support:**",
+    "ongoing": "**A change that can't be stopped says so:**",
+    "related": "**A related item asks one question:**",
+    "lost": "**A lost or unsaved order: confirm, check, recover:**",
 }
 
 # The page's length rules (Kylor, 2026-11-18: the pages are "still so ungodly long"; COMMUNICATION.md, "Kylor's wording
@@ -269,9 +274,10 @@ PATTERNS: dict[str, dict] = {
     "head.steps": {"cites": "lead", "text": "What to do:"},
     "part.why": {"cites": "lead", "text": "Why it matters: {x}"},
     "part.again": {"cites": "setting", "text": "To stop it happening again: {x}"},
-    "part.record": {"cites": "record", "text": "On record: {x}"},
+    "part.record": {"cites": "onrecord", "text": "On record: {x}"},
+    "part.ongoing": {"cites": "ongoing", "text": "From now on: {x}"},
     "part.yes": {"cites": "boxes", "text": "Yes, this is right as it is. {x}"},
-    "part.conds": {"cites": "length", "text": "Before this works: {conds:list}."},
+    "part.conds": {"cites": "plain", "text": "This only works if {conds:list}."},
     "box.no": {"cites": "boxes", "text": "No, fix it:"},
     "box.notes": {"cites": "boxes", "text": "Notes: ________"},
     "sender.manual": {"cites": "manual", "text": "manual import"},
@@ -286,7 +292,8 @@ PATTERNS: dict[str, dict] = {
     "cond.ipad_checks": {"cites": "length", "text": "the iPad still takes the order as complete (order type, PO "
                          "number, required fields, dates)"},
     "cond.save_cause": {"cites": "length", "text": "whatever stopped eCat saving it the first time is gone"},
-    "cond.ninety": {"cites": "length", "text": "the copy is sent within 90 days of the order, or eCat holds it back"},
+    "cond.ninety": {"cites": "plain", "text": "it's done within 90 days of the order date (after that, eCat keeps the "
+                    "order back)"},
 
     # ---------------------------------------------------------------- the support file: what is still open
     "open.head": {"cites": "length", "text": "Still open after the last check ({record}):"},
@@ -550,16 +557,13 @@ PATTERNS: dict[str, dict] = {
     "short.lines": {"cites": "page", "text": "lines in the {file:lower} file that didn't come in"},
     # ---------------------------------------------------------------- rows coming in: related items (Confirm)
     "row.related": {
-        "cites": "confirm",
-        "opener": "{one?A product still links|{n} products still link} to a related item that {retired?was retired from "
-                  "eCat|isn't in eCat}.",
-        "more": ["{one?The product, still in eCat: {owners:comma}.|The products, still in eCat: {owners:comma}{others?? and "
-                 "others|}.}",
-                 "The related item {one?it links|they link} to, {retired?retired from eCat|not in eCat}: {target}{same?? "
-                 "(the same name, a different item number)|}."],
-        "why": "On the iPad the link doesn't show, so reps looking at {looking} aren't offered {target}.{ordered?? Reps "
-               "ordered {target} in the past year.|}",
-        "yes": "{right??{right}|{target} is {retired?retired|left out} on purpose, and this link won't be flagged again.}",
+        "cites": "related",
+        "opener": "{one?A product still links|{n} products still link} to {target}, which {retired?was retired from "
+                  "eCat|isn't in eCat}: was {target} taken out of your products file on purpose?",
+        "more": ["{one?The product: {owners:comma}.|The products: {owners:comma}{others?? and others|}.}"],
+        "yes": "{right??{right}|{ours??Tell SuperCat, and SuperCat takes {target} out of {one?that product's|those "
+               "products'} related items in the products file|Take {target} out of {one?that product's|those products'} "
+               "related items in your products file}, so future imports stay right.}",
         "steps": ["{steps??{s1}|{ours??Tell SuperCat to put {target} back in the products file; SuperCat builds this "
                   "file.|Put {target} back in the products file.}}",
                   "{steps??{s2}|{ours??The link shows on the iPad after that products update.|Send the products file and "
@@ -684,8 +688,10 @@ PATTERNS: dict[str, dict] = {
     "reason.no_customer": {"cites": "client", "text": "the order has no customer number"},
     "fixd.no_customer": {"cites": "client", "text": "set the customer up in {erp} (or find it there), put its {erp} "
                          "customer number in the order's Bill to code (Admin Console → Orders → Edit), then click Resend."},
-    "again.no_customer": {"cites": "setting", "text": "there is no setting for this today. A new customer a rep adds on an "
-                          "iPad always needs this step before the order can go to {erp}."},
+    "ongoing.no_customer": {"cites": "ongoing", "text": "reps will keep adding new customers on the iPad, so this will "
+                            "come up again; this page flags each new one{emails??, and eCat emails {emails?the person|the "
+                            "{emails:num} people} on Admin Console → Settings → Administrative → Error email recipients "
+                            "each time|}."},
     "setting.unread": {"cites": "setting", "text": "make Warehouse a required order field and assign it to every rep user "
                        "group ({where}). Whether it already is wasn't checked."},
     "setting.no_field": {"cites": "setting", "text": "there is no Warehouse order field to require; ask SuperCat support "
@@ -758,8 +764,7 @@ PATTERNS: dict[str, dict] = {
                   "the Customer # in Bill to code, and click Save.",
                   "Click Resend order at the top of the order. The Export status box on the order then says whether it "
                   "went."],
-        "again": "there is no setting for this today. A new customer a rep adds on an iPad needs these steps before the "
-                 "order can go to {erp}.",
+        "ongoing": "{ongoing}",
         "short": "an order that isn't in {erp}", "many": "orders that aren't in {erp}"},
     "row.no_answer": {
         "cites": "lead",
@@ -787,6 +792,7 @@ PATTERNS: dict[str, dict] = {
         "why": "{erp:cap} doesn't have it, so it won't ship or be invoiced from there until it's sent again.",
         "steps": ["{fix:cap}"],
         "again": "{again}",
+        "ongoing": "{ongoing}",
         "short": "an order that didn't reach {erp}", "many": "orders that didn't reach {erp}"},
     "row.wrong_type": {
         "cites": "erp",
@@ -852,50 +858,53 @@ PATTERNS: dict[str, dict] = {
     # separately; a failed send is not retried on the next sync; a resubmit from the order screen takes the next number
     # on the iPad, GeneratesOrderNumber.swift:18-42, and ticket 15595 shows one arriving under its same number)
     "row.unsaved": {
-        "cites": "lead",
+        "cites": "lost",
         "opener": "{head} was sent from an iPad but isn't saved in eCat, so it {push??didn't reach {erp}|isn't in Admin "
                   "Console → Orders}.",
         "why": "{push??{erp} doesn't have it, so it won't ship unless someone entered it from the order email.|Orders reach "
                "the office as order emails; if this one's email didn't arrive, no one has the order.}",
-        "steps": ["{push??Check {erp} first: if someone already entered this order there from the order email, stop "
-                  "here.|Check whether the order email for it reached the office: if someone already entered it from "
-                  "the email, stop here.}",
-                  "Admin Console → Orders → Order Recovery (org admins see it): find the order by its number and restore "
-                  "it. It is then in Admin Console → Orders{push?? and goes to {erp} like any new order|}.",
-                  "If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and "
-                  "submits it again. The new copy comes in under the next number (-1 added, or one more if it already "
-                  "ends in -1) or under the same number; search Admin Console → Orders for it to see it arrived."],
+        "steps": ["Confirm with the rep who sent it that it's a real order.",
+                  "{push??Check whether it's already in {erp} (someone may have entered it from the order email)|Check "
+                  "whether someone already entered it from the order email}. If {push??it is|so}, there's nothing more "
+                  "to do.",
+                  "{push??If it isn't|If not}, recover it: Admin Console → Orders → Order Recovery, find it by its "
+                  "number and restore "
+                  "it{push?? (it then goes to {erp} like any new order)|}. If it isn't there, the rep opens eCat on "
+                  "Wi-Fi, finds the order in the order list and submits it again (it may come in with -1 added to its "
+                  "number)."],
         "short": "an order sent from an iPad but not saved in eCat",
         "many": "orders sent from an iPad but not saved in eCat"},
     "row.unsaved_zero": {
-        "cites": "confirm",
+        "cites": "lost",
         "opener": "{n:n:order} with no amount ($0.00) {n?was|were} sent from an iPad and {n?isn|aren}'t saved in eCat: "
                   "{bits:list}.",
-        "why": "{n?It isn|They aren}'t in Admin Console → Orders; with no amount, {n?it|they} may not have been meant as "
-               "{n?an order|orders}.",
+        "why": "With no amount, {n?it|they} may not have been meant as {n?an order|orders}.",
         "yes": "{n?It wasn|They weren}'t meant as {n?an order|orders}, and {n?it|they} won't be flagged again.",
-        "steps": ["Admin Console → Orders → Order Recovery (org admins see it), find {n?it|each one} by its number, and "
-                  "restore it.",
-                  "It is then in Admin Console → Orders{push?? and goes to {erp} like any new order|}.",
-                  "If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and "
-                  "submits it again; the new copy comes in under the next number (-1 added, or one more if it already "
-                  "ends in -1) or under the same number."],
+        "steps": ["{push??Check whether {n?it's|they're} already in {erp}|Check whether someone already entered "
+                  "{n?it|them} from the order email}. If so, there's nothing more to do.",
+                  "If not, recover {n?it|each one}: Admin Console → Orders → Order Recovery, find {n?it|each one} by its "
+                  "number and restore it{push?? (it then goes to {erp} like any new order)|}. If it isn't there, the rep "
+                  "opens eCat on Wi-Fi, finds the order in the order list and submits it again (it may come in with -1 "
+                  "added to its number)."],
         "short": "whether {n?an order|orders} with no amount, sent from an iPad but not saved, {n?was|were} meant as "
                  "{n?a real order|real orders}"},
     "zero.bit": {"cites": "item", "text": "one{customer?? for {customer}|} on {day:day}"},
     "row.unsaved_count": {
-        "cites": "lead",
+        "cites": "lost",
         "opener": "{n} of them {n?isn|aren}'t saved in eCat.",
         "why": "{n?It isn|They aren}'t in Admin Console → Orders and {n?wasn|weren}'t sent on, so unless someone entered "
                "{n?it|them} another way, {n?it|they} won't ship.",
-        "steps": ["Bring {n?it|them} back from Admin Console → Orders → Order Recovery."],
+        "steps": ["Confirm {n?it's a real order|each one is a real order}.",
+                  "{push??Check whether {n?it's|each one is} already in {erp}|Check whether someone already entered "
+                  "{n?it|them} from the order email}. If so, there's nothing more to do.",
+                  "If it isn't, recover it from Admin Console → Orders → Order Recovery."],
         "short": "{n?an order|orders} sent from an iPad but not saved in eCat"},
 }
 # fmt: on
 
 PHRASES = ("word.", "head.", "part.", "cond.", "box.", "sender.", "name.", "plain.", "lacks.", "reason.", "left.", "fixd.", "fix.",
            "why.", "short.", "wrong.", "lead.whole", "lead.since", "msg.unread.", "count.nights.", "orders.went.",
-           "orders.list.", "orders.resub_known.", "emails.cost_", "setting.", "again.", "older.count", "zero.bit",
+           "orders.list.", "orders.resub_known.", "emails.cost_", "setting.", "again.", "ongoing.", "older.count", "zero.bit",
            "quiet.")
 
 
@@ -907,7 +916,7 @@ def kind_of(pid: str) -> str:
     return "phrase" if pid.startswith(PHRASES) else "sentence"
 
 
-ROW_PARTS = ("opener", "more", "why", "yes", "steps", "again", "short", "many")
+ROW_PARTS = ("opener", "more", "why", "yes", "steps", "again", "ongoing", "short", "many")
 
 
 def pattern(pid: str, facts: dict | None = None) -> dict:

@@ -80,7 +80,8 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
 - **Written for the client,** not a SuperCat admin: "it still reads like only a supercat admin could understand"
   (Nov 17). Order numbers, reps and import messages go in the details.
 - **An open ticket on the same issue** is named on the row, with its date and where it stands. Where neither tickets
-  nor HubSpot have anything, the row says **"nothing on record"**, never that nobody asked. (Nov 18)
+  nor HubSpot have anything, the row says **"nothing on record"**, never that nobody asked. (Nov 18) Changed Nov 19:
+  see "On record is for support" below; the line now goes to the support file unless it changes what the client does.
 
 **Status words**
 - **Needs attention** only for what costs the client an order or data. **Confirm** for anything else that needs a yes
@@ -126,7 +127,8 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
 - **The client page is short:** the pages were "still so ungodly long" (Nov 18). A client's headline plus its visible
   rows hold at most 250 words (`rules/patterns.py` FACE_WORDS; `rules/test_face_budget.py` fails a page over it and
   names the pattern lines that took it over; wording is never trimmed to pass). A fix step shows only the conditions
-  that fail or aren't known for this order ("Before this works: ..."); conditions that hold are not printed. "More on
+  that fail or aren't known for this order ("This only works if ..."; since Nov 19 only those the client can act on or
+  check); conditions that hold are not printed. "More on
   this file" shows at most 3 lines, only lines the client acts on (`MORE_ON_FILE`). (Nov 18)
 - **The client page carries no support section** (Kylor, 2026-11-18, LOCKED 49): no "For SuperCat support", no "What
   we couldn't check", no code conditions. They go to a separate private support file per run, one section per client
@@ -134,6 +136,23 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
   full list of conditions with file and line and whether each holds for this order, the reads that would add to the
   page, the still-open list from the last check, and the line details. Each client page keeps only what the client
   reads and acts on: the issue, what it means, and what to do. (Nov 18)
+
+**Plain words (2026-11-19: "overall so much better"; each call below is a pattern-list line, for every client)**
+- **Plain words a client can act on:** clients don't know admin terms. A fix step prints a condition only when the
+  client can act on it or check it ("This only works if ..."); a condition they can't (the estimate number QuickBooks
+  accepts, what the copy in Order Recovery holds, what the iPad still takes as complete, what stopped eCat saving it)
+  goes to the support file. His example of what confused: "Before this works: the copy in Order Recovery has at least
+  one item and its rep is still in eCat, the iPad still takes the order as complete ...". (Nov 19)
+- **On record is for support:** a line about what we read (tickets, emails, calls, read dates) goes to the support
+  file, not the client page, unless the record changes what the client does (`client_acts` on the context record's
+  line). (Nov 19)
+- **A change that can't be stopped says so:** reps will keep adding new customers on the iPad, so "To stop it
+  happening again" is wrong for an order with no customer number. The row says what is true: we flag every new one
+  here, plus any real setting that exists (eCat's error email for QuickBooks). (Nov 19)
+- **A related item asks one question:** was this product taken out of your products file on purpose? If yes, the one
+  thing to do so future imports stay right. No explanation. (Nov 19)
+- **A lost or unsaved order: confirm, check, recover:** 1) confirm it's a real order; 2) check whether it's already in
+  the ERP, by name; if it is, nothing to do; 3) if it isn't, how to recover it. (Nov 19)
 
 ## Two rewrites, from the rerun page
 
@@ -148,7 +167,7 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-272 patterns: 21 row situations (opener, why it matters, numbered steps, on record), 103 sentence situations, and 148 words, headings and phrases that fill other patterns' slots.
+273 patterns: 21 row situations (opener, why it matters, numbered steps, on record), 103 sentence situations, and 149 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -170,9 +189,10 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 **part**
 - `part.why`: Why it matters: {x} (rests on: **The issue leads.**)
 - `part.again`: To stop it happening again: {x} (rests on: **Where a setting would stop it happening again,**)
-- `part.record`: On record: {x} (rests on: **An open ticket on the same issue**)
+- `part.record`: On record: {x} (rests on: **On record is for support:**)
+- `part.ongoing`: From now on: {x} (rests on: **A change that can't be stopped says so:**)
 - `part.yes`: Yes, this is right as it is. {x} (rests on: A Confirm row draws its reply choices)
-- `part.conds`: Before this works: {conds:list}. (rests on: **The client page is short:**)
+- `part.conds`: This only works if {conds:list}. (rests on: **Plain words a client can act on:**)
 
 **box**
 - `box.no`: No, fix it: (rests on: A Confirm row draws its reply choices)
@@ -187,7 +207,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `cond.still_on_ipad`: the order is still on the rep's iPad (for a resubmit) (rests on: **The client page is short:**)
 - `cond.ipad_checks`: the iPad still takes the order as complete (order type, PO number, required fields, dates) (rests on: **The client page is short:**)
 - `cond.save_cause`: whatever stopped eCat saving it the first time is gone (rests on: **The client page is short:**)
-- `cond.ninety`: the copy is sent within 90 days of the order, or eCat holds it back (rests on: **The client page is short:**)
+- `cond.ninety`: it's done within 90 days of the order date (after that, eCat keeps the order back) (rests on: **Plain words a client can act on:**)
 
 **open**
 - `open.head`: Still open after the last check ({record}): (rests on: **The client page is short:**)
@@ -351,12 +371,10 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - why: {why}
   - steps 1: {ours??SuperCat builds this file, so the fix is SuperCat's: {fix}|{fix:cap}}
   - short: {short}
-- `row.related` (rests on: **Confirm** for anything else that needs a yes)
-  - opener: {one?A product still links|{n} products still link} to a related item that {retired?was retired from eCat|isn't in eCat}.
-  - more 1: {one?The product, still in eCat: {owners:comma}.|The products, still in eCat: {owners:comma}{others?? and others|}.}
-  - more 2: The related item {one?it links|they link} to, {retired?retired from eCat|not in eCat}: {target}{same?? (the same name, a different item number)|}.
-  - why: On the iPad the link doesn't show, so reps looking at {looking} aren't offered {target}.{ordered?? Reps ordered {target} in the past year.|}
-  - yes: {right??{right}|{target} is {retired?retired|left out} on purpose, and this link won't be flagged again.}
+- `row.related` (rests on: **A related item asks one question:**)
+  - opener: {one?A product still links|{n} products still link} to {target}, which {retired?was retired from eCat|isn't in eCat}: was {target} taken out of your products file on purpose?
+  - more 1: {one?The product: {owners:comma}.|The products: {owners:comma}{others?? and others|}.}
+  - yes: {right??{right}|{ours??Tell SuperCat, and SuperCat takes {target} out of {one?that product's|those products'} related items in the products file|Take {target} out of {one?that product's|those products'} related items in your products file}, so future imports stay right.}
   - steps 1: {steps??{s1}|{ours??Tell SuperCat to put {target} back in the products file; SuperCat builds this file.|Put {target} back in the products file.}}
   - steps 2: {steps??{s2}|{ours??The link shows on the iPad after that products update.|Send the products file and its go file by FTP. The link shows on the iPad after that update.}}
   - short: {short??{short}|whether a retired related item should come back}
@@ -388,7 +406,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - steps 2: The next morning, after your nightly customers file from {erp}, look for the customer in Admin Console → Customers → Customers. If it isn't there, something in step 1 is still missing.
   - steps 3: Admin Console → Orders → Orders, search for the order number, open it, click Edit beside Bill to, put the Customer # in Bill to code, and click Save.
   - steps 4: Click Resend order at the top of the order. The Export status box on the order then says whether it went.
-  - again: there is no setting for this today. A new customer a rep adds on an iPad needs these steps before the order can go to {erp}.
+  - ongoing: {ongoing}
   - short: an order that isn't in {erp}
   - many: orders that aren't in {erp}
 - `row.no_answer` (rests on: **The issue leads.**)
@@ -411,6 +429,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - why: {erp:cap} doesn't have it, so it won't ship or be invoiced from there until it's sent again.
   - steps 1: {fix:cap}
   - again: {again}
+  - ongoing: {ongoing}
   - short: an order that didn't reach {erp}
   - many: orders that didn't reach {erp}
 - `row.wrong_type` (rests on: **The ERP by name:**)
@@ -455,26 +474,27 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - steps 2: For each one still wanted: Admin Console → Orders → Orders, search for its order number, open it, and change what its answer names (for a PO number already used, click Edit and put a new number in Customer PO; for a promo code, ask SuperCat support, since the Admin Console can't edit it).
   - steps 3: Click Resend order at the top of the order. The Export status box then says whether it went.
   - short: older orders that haven't got into {erp}
-- `row.unsaved` (rests on: **The issue leads.**)
+- `row.unsaved` (rests on: **A lost or unsaved order: confirm, check, recover:**)
   - opener: {head} was sent from an iPad but isn't saved in eCat, so it {push??didn't reach {erp}|isn't in Admin Console → Orders}.
   - why: {push??{erp} doesn't have it, so it won't ship unless someone entered it from the order email.|Orders reach the office as order emails; if this one's email didn't arrive, no one has the order.}
-  - steps 1: {push??Check {erp} first: if someone already entered this order there from the order email, stop here.|Check whether the order email for it reached the office: if someone already entered it from the email, stop here.}
-  - steps 2: Admin Console → Orders → Order Recovery (org admins see it): find the order by its number and restore it. It is then in Admin Console → Orders{push?? and goes to {erp} like any new order|}.
-  - steps 3: If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again. The new copy comes in under the next number (-1 added, or one more if it already ends in -1) or under the same number; search Admin Console → Orders for it to see it arrived.
+  - steps 1: Confirm with the rep who sent it that it's a real order.
+  - steps 2: {push??Check whether it's already in {erp} (someone may have entered it from the order email)|Check whether someone already entered it from the order email}. If {push??it is|so}, there's nothing more to do.
+  - steps 3: {push??If it isn't|If not}, recover it: Admin Console → Orders → Order Recovery, find it by its number and restore it{push?? (it then goes to {erp} like any new order)|}. If it isn't there, the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again (it may come in with -1 added to its number).
   - short: an order sent from an iPad but not saved in eCat
   - many: orders sent from an iPad but not saved in eCat
-- `row.unsaved_zero` (rests on: **Confirm** for anything else that needs a yes)
+- `row.unsaved_zero` (rests on: **A lost or unsaved order: confirm, check, recover:**)
   - opener: {n:n:order} with no amount ($0.00) {n?was|were} sent from an iPad and {n?isn|aren}'t saved in eCat: {bits:list}.
-  - why: {n?It isn|They aren}'t in Admin Console → Orders; with no amount, {n?it|they} may not have been meant as {n?an order|orders}.
+  - why: With no amount, {n?it|they} may not have been meant as {n?an order|orders}.
   - yes: {n?It wasn|They weren}'t meant as {n?an order|orders}, and {n?it|they} won't be flagged again.
-  - steps 1: Admin Console → Orders → Order Recovery (org admins see it), find {n?it|each one} by its number, and restore it.
-  - steps 2: It is then in Admin Console → Orders{push?? and goes to {erp} like any new order|}.
-  - steps 3: If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again; the new copy comes in under the next number (-1 added, or one more if it already ends in -1) or under the same number.
+  - steps 1: {push??Check whether {n?it's|they're} already in {erp}|Check whether someone already entered {n?it|them} from the order email}. If so, there's nothing more to do.
+  - steps 2: If not, recover {n?it|each one}: Admin Console → Orders → Order Recovery, find {n?it|each one} by its number and restore it{push?? (it then goes to {erp} like any new order)|}. If it isn't there, the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again (it may come in with -1 added to its number).
   - short: whether {n?an order|orders} with no amount, sent from an iPad but not saved, {n?was|were} meant as {n?a real order|real orders}
-- `row.unsaved_count` (rests on: **The issue leads.**)
+- `row.unsaved_count` (rests on: **A lost or unsaved order: confirm, check, recover:**)
   - opener: {n} of them {n?isn|aren}'t saved in eCat.
   - why: {n?It isn|They aren}'t in Admin Console → Orders and {n?wasn|weren}'t sent on, so unless someone entered {n?it|them} another way, {n?it|they} won't ship.
-  - steps 1: Bring {n?it|them} back from Admin Console → Orders → Order Recovery.
+  - steps 1: Confirm {n?it's a real order|each one is a real order}.
+  - steps 2: {push??Check whether {n?it's|each one is} already in {erp}|Check whether someone already entered {n?it|them} from the order email}. If so, there's nothing more to do.
+  - steps 3: If it isn't, recover it from Admin Console → Orders → Order Recovery.
   - short: {n?an order|orders} sent from an iPad but not saved in eCat
 
 **wrong**
@@ -599,8 +619,8 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `fixd.hold`: release the hold in {erp}, then click Resend. (rests on: **Written for the client,**)
 - `fixd.locked`: check {erp} for it first: if it isn't there, click Resend (Admin Console → Orders); if part of it is there, remove the partial order in {erp} first, then click Resend, or {erp} answers that the order already exists. (rests on: **Written for the client,**)
 
-**again**
-- `again.no_customer`: there is no setting for this today. A new customer a rep adds on an iPad always needs this step before the order can go to {erp}. (rests on: **Where a setting would stop it happening again,**)
+**ongoing**
+- `ongoing.no_customer`: reps will keep adding new customers on the iPad, so this will come up again; this page flags each new one{emails??, and eCat emails {emails?the person|the {emails:num} people} on Admin Console → Settings → Administrative → Error email recipients each time|}. (rests on: **A change that can't be stopped says so:**)
 
 **setting**
 - `setting.unread`: make Warehouse a required order field and assign it to every rep user group ({where}). Whether it already is wasn't checked. (rests on: **Where a setting would stop it happening again,**)

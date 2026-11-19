@@ -810,8 +810,10 @@ def _on_record(pg, known, used, about: str) -> tuple[str, list]:
             if used is not None:
                 used.add(k["id"])
             pg.used_known.add(k["id"])
+            # Kylor, 2026-11-19: on the client row only when the record changes what the client does
             return P.text("record.says", says=k["says"]), [day, pg.fact(k["says"], kind="org", metric="known",
-                                                                        source="context_record")]
+                                                                        source="context_record")], \
+                bool(k["explains"].get("client_acts"))
     return P.text("record.none", day=pg.context_day), [day]
 
 
@@ -834,8 +836,9 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
         return pg.say(text, cites, part="row", _pid=f"{pid}:{part}")["text"]
 
     out, parts = [s(pp["opener"], "opener")] + [s(m, "more") for m in pp.get("more", [])], ["issue"]
-    out.append(pg.p("part.why", cites, part="row", x=pp["why"])["text"])
-    parts.append("why")
+    if pp.get("why"):  # a related item asks one question and leaves out the explanation (Kylor, 2026-11-19)
+        out.append(pg.p("part.why", cites, part="row", x=pp["why"])["text"])
+        parts.append("why")
     numbered = [f"{i}. " + pg.say(t, cites, part="row", gate_as=f"{i}. {t}", _pid=f"{pid}:steps")["text"]
                 for i, t in enumerate(pp["steps"], 1)]
     if kind == "attention":
@@ -852,14 +855,20 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
     if pp.get("again"):
         out.append(pg.p("part.again", cites + list(again_cites), part="row", x=pp["again"])["text"])
         parts.append("again")
-    text, rc = record
+    if pp.get("ongoing"):  # what is true when it can't be stopped (Kylor, 2026-11-19)
+        out.append(pg.p("part.ongoing", cites + list(again_cites), part="row", x=pp["ongoing"])["text"])
+        parts.append("ongoing")
+    text, rc, *acts = record
     cites += list(rc)
-    out.append(pg.p("part.record", cites, part="row", x=text)["text"])
-    parts.append("record")
+    on_record = pg.p("part.record", cites, part="row", x=text)["text"] if text else ""
+    if on_record and acts and acts[0]:  # a record that changes what the client does stays on the row
+        out.append(on_record)
+        parts.append("record")
+        on_record = ""
     short = pp.get("short", "")
     return {"kind": kind, "text": "\n".join(out), "cites": cites, "parts": parts, "details": list(details),
             "short": short, "many": pp.get("many") or short, "v07": True, "conds": conds, "pattern": pid,
-            "conditions": states, "shown_conditions": shown}
+            "conditions": states, "shown_conditions": shown, "on_record": on_record}
 
 
 def _add_row(line: dict, r: dict) -> None:
@@ -1876,7 +1885,7 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
     push = erp != "the ERP"
     rows = []
     if by_order is None:  # the by-order read isn't there: the count alone
-        rows = [row7(pg, "attention", "row.unsaved_count", {"n": open_new},
+        rows = [row7(pg, "attention", "row.unsaved_count", {"n": open_new, "erp": erp, "push": push},
                      [pg.num(open_new, "order", source="audit_log", scope="unsaved")], conds="recovery",
                      record=_on_record(pg, known, used, "unsaved"))]
         line["reads_to_ask"].append(dict(pg.p("read.unsaved_by_order"), read="unsaved orders, by order",
@@ -2253,15 +2262,17 @@ FIX_CONDITIONS = {
 #   "step"  the row's own steps tell the reader to make it hold (or check it): said in the steps, not again;
 #   "holds" true for the orders on these pages on the day of the reads (the check of November 18 re-derived each
 #           one, evals/VERIFY_2026-11-18c.md): support file only;
-#   "unknown:<pattern>"  not read for this order: printed on the row ("Before this works: ...") from its pattern;
+#   "unknown:<pattern>"  not read for this order: printed on the row ("This only works if ...") from its pattern;
+#   "support:<pattern>"  not read for this order, and not one the client can act on or check: support file only
+#           (Kylor, 2026-11-19: "clients don't know admin terms");
 #   "ninety" the 90-day hold: holds when every order on the row is under 90 days old on the page's day, else it fails
 #           and is printed (cond.ninety).
 RESEND_ST = ("holds", "how", "holds")
-QBO_ST = ("step",) * 9 + ("how", "how", "step", "step", "unknown:cond.qbo_estimate")
+QBO_ST = ("step",) * 9 + ("how", "how", "step", "step", "support:cond.qbo_estimate")
 ORDER_EMAIL_ST = ("how", "how")
-RECOVERY_ST = ORDER_EMAIL_ST + ("step", "step", "how", "unknown:cond.restore_content", "how", "holds",
-                                "step", "unknown:cond.ipad_checks", "how", "how",
-                                "unknown:cond.save_cause", "unknown:cond.save_cause", "unknown:cond.save_cause", "ninety")
+RECOVERY_ST = ORDER_EMAIL_ST + ("step", "step", "how", "support:cond.restore_content", "how", "holds",
+                                "step", "support:cond.ipad_checks", "how", "how",
+                                "support:cond.save_cause", "support:cond.save_cause", "support:cond.save_cause", "ninety")
 COND_STATES = {
     "qbo_resend": QBO_ST + RESEND_ST, "resend": RESEND_ST, "recovery": RECOVERY_ST,
     "warehouse": ("step", "step", "how", "step", "step") + RESEND_ST,
@@ -2272,7 +2283,9 @@ COND_STATES = {
     "customer_code": ("step",), "file_again": ("how",),
 }
 STATE_WORDS = {"how": "how eCat works", "step": "the row's steps say it", "holds": "holds for this order",
-               "unknown": "not known for this order: printed on the row", "fails": "fails for this order: printed on the row"}
+               "unknown": "not known for this order: printed on the row", "fails": "fails for this order: printed on the row",
+               "support": "not known for this order, and not one the client can act on or check: support file only "
+                          "(Kylor, 2026-11-19)"}
 
 
 def cond_states(key: str, as_of: str, days=None) -> list[dict]:
@@ -2333,8 +2346,15 @@ def _stuck_row(pg, w, erp, inputs=None, line=None, known=(), used=None) -> dict:
                          pg.fact("; ".join(f"{a} ({b})" for a, b in QBO_RESEND_NEEDS), kind="order",
                                  metric="code_behavior", source="server_code")]
         details.append(pg.p("orders.no_customer_note", cites))
+        # Kylor, 2026-11-19: reps keep adding customers on the iPad, so this can't be stopped; the row says we flag every
+        # new one, and names the real setting: QuickBooks emails each error email recipient on every failed try,
+        # this one included (supercat_server app/services/quickbooks/order_exporter.rb:18-21, 35-38, 187-191)
+        emails = int(((inputs or {}).get("settings") or {}).get("error_email_recipient_count") or 0)
+        ongoing = P.text("ongoing.no_customer", emails=emails)
         return row7(pg, "attention", "row.no_customer_number",
-                    {"head": head, "erp": erp, "customer": (w.get("bill_to_company_name") or "").strip()}, cites,
+                    {"head": head, "erp": erp, "customer": (w.get("bill_to_company_name") or "").strip(),
+                     "ongoing": ongoing}, cites + ([pg.num(emails, "org", source="live_table",
+                                                            scope="recipients")] if emails else []),
                     details=details, conds="qbo_resend", record=_on_record(pg, known, used, "no_customer_number"))
     if "Warehouse custom field is required" in raw:
         again, again_cites, unchecked = _warehouse_setting(pg, (inputs or {}).get("order_fields"))
@@ -2342,10 +2362,10 @@ def _stuck_row(pg, w, erp, inputs=None, line=None, known=(), used=None) -> dict:
             line["unchecked"] += unchecked + [pg.p("orders.warehouse_again")]
         return row7(pg, "attention", "row.warehouse", {"head": head, "erp": erp, "setting": again}, cites + [fm],
                     again_cites=again_cites, details=details, conds="warehouse", record=record)
-    key, again = "resend", ""
+    key, again, ongoing = "resend", "", ""
     if "Customer number is required" in raw:
-        reason, fix, again = P.text("reason.no_customer"), P.text("fixd.no_customer", erp=erp), \
-            P.text("again.no_customer", erp=erp)
+        reason, fix = P.text("reason.no_customer"), P.text("fixd.no_customer", erp=erp)
+        ongoing = P.text("ongoing.no_customer", emails=0)
     elif who == "ecat":
         reason, fix = P.text("reason.ecat", msg=msg), P.text("fixd.ecat", erp=erp)
     elif who == "ecat_code":
@@ -2353,7 +2373,7 @@ def _stuck_row(pg, w, erp, inputs=None, line=None, known=(), used=None) -> dict:
     else:
         reason, fix = P.text("reason.erp", erp=erp, msg=msg), P.text("fixd.erp", erp=erp)
     return row7(pg, "attention", "row.stuck", {"head": head, "erp": erp, "ecat": who != "erp", "reason": reason,
-                                               "fix": fix, "again": again}, cites + [fm],
+                                               "fix": fix, "again": again, "ongoing": ongoing}, cites + [fm],
                 details=details, conds=key, record=record)
 
 
@@ -2426,6 +2446,8 @@ def page_text(acc: dict) -> str:
         out.append(head + (": " + " ".join(s["text"] for s in ln["said"]) if ln["said"] else ""))
         for r in ln["rows"]:
             out.append(f"  {r['kind']}: {r['text']}")
+            if r.get("on_record"):  # the run record keeps it; the client page doesn't (Kylor, 2026-11-19)
+                out.append(f"    for support: {r['on_record']}")
             for s in r.get("details", []):
                 out.append(f"    row details: {s['text']}")
         for s in ln["details"]:
@@ -2506,8 +2528,9 @@ def _row_line_part(r: dict, line: str) -> str:
     """Which pattern line of a row a line of its text came from (for the face budget's report)."""
     pid = r.get("pattern") or "row"
     for prefix, part in (("Why it matters:", "part.why"), ("What to do:", "head.steps"), ("[ ] Yes", "part.yes"),
-                         ("[ ] No", "box.no"), ("Notes:", "box.notes"), ("Before this works:", "part.conds"),
-                         ("To stop it happening again:", "part.again"), ("On record:", "part.record")):
+                         ("[ ] No", "box.no"), ("Notes:", "box.notes"), ("This only works if", "part.conds"),
+                         ("To stop it happening again:", "part.again"), ("From now on:", "part.ongoing"),
+                         ("On record:", "part.record")):
         if line.startswith(prefix):
             return part
     if re.match(r"^\d+\. ", line):
@@ -2588,7 +2611,10 @@ CARRIED = ("Figures aren't yet bound to their metric and period (plan/KNOWN_LIMI
            "The page's headline and visible rows are over the 250-word budget (rules/test_face_budget.py lists the "
            "pattern lines).")
 STILL_OPEN = {
-    "L1": (),
+    "L1": ("The order with no customer number: \"eCat emails the person on Admin Console → Settings → Administrative → "
+           "Error email recipients each time\" rests on server code (app/services/quickbooks/order_exporter.rb:18-21, "
+           "35-38, 187-191; app/views/organizations/_form.html.erb:107-111; _administrative_preferences.html.erb:1-6) "
+           "and the saved count of 1 recipient; who that person is wasn't read, and no live screen was looked at.",),
     "L2": ("The Warehouse step's \"the Admin Console shows it on the order but can't edit it\" rests on the edit "
            "screen's code (app/views/orders/_form_order_info1_v2.html.erb:120-127); no live screen was looked at.",),
     "L3": (), "L4": (), "L5": (), "L6": (),
@@ -2634,6 +2660,9 @@ def support_html(accounts: list[dict], names: dict, title: str) -> str:
                 parts.append(f"<p class='small'><b>{e(ln['file'])}: {e(first)}</b> ({e(r['conds'])})</p><ol class='small'>"
                              + "".join(f"<li>{e(c['condition'])} ({e(c['where'])}): {e(STATE_WORDS[c['state']])}</li>"
                                        for c in r["conditions"]) + "</ol>")
+        parts.append("<h3>On record, per row (tickets, emails and calls read; not on the client page)</h3>" + "".join(
+            f"<p class='small'><b>{e(ln['file'])}: {e(r['text'].split(chr(10), 1)[0])}</b> {e(r['on_record'])}</p>"
+            for ln in acc["lines"] for r in ln["rows"] if r.get("on_record")))
         parts.append("<h3>More on each file</h3>" + "".join(
             f"<p class='small'>{e(ln['file'])}: {e(s['text'])}</p>" for ln in acc["lines"] for s in ln["details"]))
         if acc["reads_to_ask"]:

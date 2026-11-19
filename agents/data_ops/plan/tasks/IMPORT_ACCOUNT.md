@@ -629,3 +629,44 @@ flowing, 32 need a look, 30 with nothing in 90 days; one platform event (portal 
 (`reports/fleet_line_2026-11-18.md`), three FTP-only (Inferred). Their page reads wait on Kylor's yes.
 
 **Next:** Kylor's one read (handoff field 5). Not started: the eight pages, any check on this pass.
+
+## Plain-words pass (2026-11-19; Kylor's read: "overall so much better"; one builder, about 250k tokens, no check)
+
+Each of his five notes is a line in the pattern list (COMMUNICATION.md "Plain words"; LOCKED 54(b), 55(b)), so it holds
+for every client; nothing was fixed page by page.
+
+1. **Plain words.** `part.conds` is "This only works if ..."; a condition the client can't act on or check is state
+   `support` in `COND_STATES` (support file only, with its file and line): Order Recovery's copy holding an item and an
+   active rep, the iPad still taking the order as complete, what stopped eCat saving it. Only the 90-day hold can still
+   print (none does today). **"On record"** goes to the support file ("On record, per row") and the run record ("for
+   support:"), and stays on the row only when the context record's line carries `client_acts: true` (none does today).
+2. **L1's estimate-number condition** (`cond.qbo_estimate`) is support-only.
+3. **L1's order with no customer number.** "To stop it happening again" is gone; the row says "From now on: reps will
+   keep adding new customers on the iPad, so this will come up again; this page flags each new one", plus the real
+   setting where it exists. Deep dive (supercat_server `origin/master` `77d65e340`, `git show` only; full write-up
+   private, `reports/gc_ipad_customer_notify_2026-11-19.md`): **an existing notification does exist for QuickBooks**:
+   the exporter checks for a customer number before sending and on "Customer number is required" emails every Error
+   email recipient at once (`app/services/quickbooks/order_exporter.rb:15-21, 35-38, 187-191`; every new order of a
+   push org is queued, `app/services/order_exporting.rb:14-21`). The email says only "Order <number> failed to export
+   properly" with a link, not why (`app/views/notifications/order_export_error.text.erb`). It is set on the org
+   settings' Administrative tab (`app/views/organizations/_administrative_preferences.html.erb:1-6`, tab
+   `_form.html.erb:107-111`). L1 has 1 recipient (saved count); **who it is wasn't read** (on L1's still-open list).
+   The Orders list marks an unsent order's number in bold red (`app/views/orders/index_v2.html.erb:111-120`,
+   `app/controllers/orders_controller.rb:452-455`) but has no filter for it. MappedBillToCode
+   (`app/models/importer/customer_importer.rb:29`, `app/services/customer_mapping/build_customer_mapping.rb:53-65`)
+   links the iPad customer for next time; it doesn't fix an order already sent and notifies no one. Nearest ticket:
+   SERV-2489 (no Admin Console list of iPad-created customers; from notes, Jira not re-read). The email clause prints
+   only for QuickBooks with recipients; other ERPs email only after 3 tries, so their line stops at "flags each new one".
+4. **Related items** ask one question ("was <item> taken out of your products file on purpose?"), no "Why it
+   matters"; yes = take it out of the linking products' related items so future imports stay right. **Future agent
+   action (2.0b, after Kylor's writes decision):** the agent does that cleanup for the client on their yes.
+5. **A lost or unsaved order** (`row.unsaved`, `row.unsaved_zero`, `row.unsaved_count`): 1) confirm with the rep that
+   it's a real order; 2) check whether it's already in the ERP by name (Infor, NetSuite; without a push, whether
+   someone entered it from the order email); if so, nothing to do; 3) if not, recover it (Order Recovery, else resubmit
+   on Wi-Fi). On the $0.00 Confirm row, the yes box is step 1.
+
+Visible words (headline plus rows, saved reads), before → after: L1 606 → 508, L2 775 → 614, L3 254 → 178, L4 514 →
+433, L5 498 → 426, L6 367 → 248. Face budget on the fixtures: L3 and L6 within 250; L1, L2, L4, L5 still over (cuts are
+Kylor's call). Golden set: 2 expectations and 20 right answers changed (`evals/REGROUND_CHANGES.md`, class 49).
+
+**Next:** Kylor's one read of the six pages beside their support files. Open: who L1's one error email recipient is.

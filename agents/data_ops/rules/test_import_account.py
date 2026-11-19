@@ -400,8 +400,13 @@ def main() -> int:
             for r in ln["rows"]:  # every row has its parts (LOCKED 45(a), 52(b) and (d)); v0.7 rows have their own
                 if r.get("v07"):
                     first = r["text"].split("\n")[0]
-                    need = ["issue", "why", "steps"] if r["kind"] == "attention" else ["issue", "why", "yes", "no", "notes"]
-                    if r["parts"][:len(need)] != need or r["parts"][-1] != "record" or "\nOn record: " not in r["text"]:
+                    # Kylor, 2026-11-19: a related item asks one question, no "why"; "On record" goes to the support
+                    # file unless it changes what the client does
+                    why = [] if r.get("pattern") == "row.related" else ["why"]
+                    need = ["issue"] + why + (["steps"] if r["kind"] == "attention" else ["yes", "no", "notes"])
+                    on_row = r["parts"][-1] == "record" and "\nOn record: " in r["text"]
+                    if r["parts"][:len(need)] != need or on_row == bool(r.get("on_record")) or (
+                            not on_row and not r["on_record"].startswith("On record: ")):
                         fails.append(f"{code} {ln['file']}: a v0.7 row without its parts: {first[:60]!r}")
                     if first.startswith(("What's wrong", "What we see", "Reps sent", "Follows", "Sent by hand")):
                         fails.append(f"{code} {ln['file']}: a v0.7 row that doesn't open with the issue: {first[:60]!r}")
@@ -496,9 +501,9 @@ def main() -> int:
         ("L1", "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."),
         ("L1", "Coming in: Pictures [Confirm]\n  confirm: 4 of the 5,778 products are without a main picture on the iPad: "),
         ("L1", "[ ] Yes, this is right as it is. These products won't be flagged again.\n[ ] No, fix it:\n1. Upload their pictures to the FTP pictures folder"),
-        ("L1", "Coming in: Products [Confirm]\n  confirm: A product still links to a related item that was retired from eCat.\nThe product, still in eCat: "),
-        ("L1", "\nThe related item it links to, retired from eCat: ITEM-"),
-        ("L1", "is retired on purpose, and this link won't be flagged again.\n[ ] No, fix it:\n1. Put ITEM-"),
+        ("L1", "Coming in: Products [Confirm]\n  confirm: A product still links to ITEM-"),
+        ("L1", ", which was retired from eCat: was ITEM-"), ("L1", " taken out of your products file on purpose?\nThe product: "),
+        ("L1", "related items in your products file, so future imports stay right.\n[ ] No, fix it:\n1. Put ITEM-"),
         ("L1", "On record: nothing on record in tickets or emails (read November 18)."),
         ("L1", "  details: Manual import; last updated November 11."),
         ("L1", "Coming in: Product stories [Up to date]: Last updated July 9."),
@@ -517,7 +522,7 @@ def main() -> int:
         ("L3", "after that file's last update, so whether the products without a stock number are new since then can't be told."),
         ("L4", "after that file's last update, so whether the products without a story are new since then can't be told."),
         ("L4", "To confirm: whether a related item that isn't in eCat is sold in the US,"),
-        ("L1", "To stop it happening again: there is no setting for this today."),
+        ("L1", "From now on: reps will keep adding new customers on the iPad, so this will come up again; this page flags each new one, and eCat emails the person on Admin Console → Settings → Administrative → Error email recipients each time."),
         ("L1", "row details: Order NAME-"),
         ("L1", "eCat didn't send it: its own rule stopped it with \"Customer number is required\""),
         ("L1", "support: Orders to QuickBooks: Known: as of November 10, the day these notes were read, nothing retried a failed order on its own"),
@@ -535,7 +540,7 @@ def main() -> int:
         ("L2", "is in eCat but wasn't sent to Infor: it has no Warehouse, and eCat doesn't send an order to Infor without one."),
         ("L2", "was sent from an iPad but isn't saved in eCat, so it didn't reach Infor."),
         ("L2", "has one more part on its number than a first submission, which would make it the rep's second try; no saved read shows an earlier submission of it."),
-        ("L2", "3. If it isn't in Order Recovery: the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again. The new copy comes in under the next number (-1 added, or one more if it already ends in -1) or under the same number"),
+        ("L2", "1. Confirm with the rep who sent it that it's a real order.\n2. Check whether it's already in Infor (someone may have entered it from the order email). If it is, there's nothing more to do.\n3. If it isn't, recover it: Admin Console → Orders → Order Recovery"),
         ("L2", "On record: nothing on this order in tickets or emails (read November 18); support's call with the client on November 16 was about order history, not this order."),
         ("L2", "support: Orders to Infor: The $3,778.80 order for NAME-"),
         ("L2", "1. Ask SuperCat support to set the Warehouse on this order (the Admin Console shows it on the order but can't edit it) and to click Resend order on it."),
@@ -587,7 +592,7 @@ def main() -> int:
         ("L2", "It ran on November 17, so a product that lacked something on November 11 and got it by then reads as fine."),
         ("L4", "Going out: Error emails [Not set up]: They go to no one, so no one is told if a nightly file fails."),
         ("L4", "support: Error emails: If a nightly file fails, the inventory on the iPads would stop updating, and nobody would know. Support adds a recipient the client names."),
-        ("L4", "confirm: 9 products still link to a related item that was retired from eCat.\nThe products, still in eCat: "),
+        ("L4", "confirm: 9 products still link to ITEM-"), ("L4", "\nThe products: "),
         ("L4", "row details: SuperCat's build notes from July record it as a new item"),
         ("L4", "Going out: Orders [Not set up]"),
         ("L4", "one inventory file comes in a night"),
@@ -628,7 +633,7 @@ def main() -> int:
         # notes 10 and 11: the customers file comes nightly from the client's ERP; ticket 15595 is other orders
         ("L6", "1. Correct the buyer email (it has to be a valid address) for customer "),
         ("L6", "in your ERP: your system sends the customers file nightly, so it has to be corrected there."),
-        ("L6", "1. Check whether the order email for it reached the office"),
+        ("L6", "2. Check whether someone already entered it from the order email. If so, there's nothing more to do.\n3. If not, recover it"),
         ("L6", "On record: nothing on this order in tickets or emails (read November 18); a ticket of November 6 (closed November 11) was about two other orders"),
     ]
     for code, s in want:
@@ -699,7 +704,7 @@ def main() -> int:
         fails.append("L3 without its known line: the order-type row is missing")
     rec4 = ia.load_record("L4")  # and L4's related item without the build notes asks the plain question
     bare = dict(rec4, lines=[ln for ln in rec4["lines"] if ln["id"] != "L4-N3"])
-    if "is retired on purpose, and this link won't be flagged again." not in ia.page_text(ia.build(_fx("L4"), bare)):
+    if "related items in the products file, so future imports stay right." not in ia.page_text(ia.build(_fx("L4"), bare)):
         fails.append("L4 without its build-notes line: the related item should take the plain yes (retired on purpose)")
     _rhythm_cases(fails)
     _v07_cases(fails, accs)
@@ -735,6 +740,23 @@ def main() -> int:
         except cr.RecordError:
             pass
     cr.validate({"org": "L9", "lines": [base]}, srcs)  # the opposite: a sourced, Verified line loads
+    # Kylor, 2026-11-19 (plain words): the client page prints no condition the client can't act on or check, no "On
+    # record" line unless its record changes what the client does, and no "To stop it happening again" on an order
+    # with no customer number; each holds for every client, and its opposite is checked too.
+    page = ia.page_html(list(accs.values()), {}, "t", "t")
+    for bad in ("Before this works", "QuickBooks accepts the estimate number", "the copy in Order Recovery has at least",
+                "the iPad still takes the order as complete", "whatever stopped eCat saving it", "On record:"):
+        if bad in page:
+            fails.append(f"client page: {bad!r} is for the support file (Kylor, 2026-11-19)")
+    support = ia.support_html(list(accs.values()), {}, "t")
+    for need in ("On record: ", "support file only (Kylor, 2026-11-19)"):
+        if need not in support:
+            fails.append(f"support file: {need!r} missing; it moved there from the client page")
+    for code, acc in accs.items():
+        for ln in acc["lines"]:
+            for r in ln["rows"]:
+                if r.get("pattern") == "row.no_customer_number" and "To stop it happening again" in r["text"]:
+                    fails.append(f"{code}: an iPad-created customer's order can't be stopped; the row says we flag it")
     # The frozen inputs: nothing that names a client or a customer.
     for code in ia.ORGS:
         raw = (ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8")
