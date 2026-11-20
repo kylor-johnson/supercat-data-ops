@@ -237,8 +237,8 @@ def no_bare_numbers(claim: Claim, reg: Registry, card: Card) -> str | None:
     text = _YEAR.sub("", claim.text)
     codes = sorted({str(reg[fid].value) for fid in claim.cites if reg[fid] and reg[fid].metric == "code"}, key=len,
                    reverse=True)  # longest first: "F22-O10-1" before "F22-O1", or a stray digit is left behind
-    for code in codes:
-        text = re.sub(re.escape(code), "", text, flags=re.I)
+    for code in codes:  # at its edges only: a short code ("1") must not eat the digits of a date or a count
+        text = re.sub(r"(?<![A-Za-z0-9])" + re.escape(code) + r"(?![A-Za-z0-9])", "", text, flags=re.I)
     allowed: set[str] = set()
     for fid in claim.cites:
         if reg[fid]:

@@ -217,7 +217,7 @@ CALLS = {
     "record": "**An open ticket on the same issue**",
     "attention": "**Needs attention** only for what costs the client an order or data.",
     "confirm": "**Confirm** for anything else that needs a yes",
-    "pictures": "Products without a main picture or a story are **Confirm**",
+    "pictures": "Products with no picture or no story are **Confirm**",
     "status": "**Up to date** and **Not set up** stand.",
     "rhythm": "Each file is judged by its own rhythm",
     "manual": "**\"Manual import; last updated <day>\"**",
@@ -339,7 +339,7 @@ PATTERNS: dict[str, dict] = {
     "count.products": {"cites": "counts", "text": "{n:num} products are on the iPads."},
     "count.stock": {"cites": "counts", "text": "{have:num} of the {total:num} products get a stock number, and {none:num} "
                     "don't."},
-    "count.pictures": {"cites": "counts", "text": "{have:num} of the {total:num} products show a main picture."
+    "count.pictures": {"cites": "counts", "text": "{have:num} of the {total:num} products show a picture."
                        "{named?? {missing:words} don't: {named:comma}.|{missing?? {missing:num} don't.|}}"},
     "count.updates": {"cites": "counts", "text": "{loads:n:update} on {days:n:day} from {start:day} to {end:day}."},
     "count.nights": {"cites": "rhythm", "text": "From {watch:day} to {end:day} it came in at its nightly hour on {got} of "
@@ -565,8 +565,8 @@ PATTERNS: dict[str, dict] = {
     # ---------------------------------------------------------------- rows coming in: related items (Confirm)
     "row.related": {
         "cites": "related",
-        "opener": "{one?A product still links|{n} products still link} to {target}, which {retired?was retired from "
-                  "eCat|isn't in eCat}: was {target} taken out of your products file on purpose?",
+        "opener": "{one?A product still links|{n} products still link} to {target}, which {retired?is no longer in "
+                  "your catalog|isn't in eCat}: was {target} taken out of your products file on purpose?",
         "more": ["{one?The product: {owners:comma}.|The products: {owners:comma}{others?? and others|}.}"],
         "yes": "{right??{right}|{ours??Tell SuperCat, and SuperCat takes {target} out of {one?that product's|those "
                "products'} related items in the products file|Take {target} out of {one?that product's|those products'} "
@@ -575,7 +575,7 @@ PATTERNS: dict[str, dict] = {
                   "file.|Put {target} back in the products file.}}",
                   "{steps??{s2}|{ours??The link shows on the iPad after that products update.|Send the products file and "
                   "its go file by FTP. The link shows on the iPad after that update.}}"],
-        "short": "{short??{short}|whether a retired related item should come back}"},
+        "short": "{short??{short}|whether a related item no longer in the catalog should come back}"},
     # ---------------------------------------------------------------- rows coming in: products without a story or picture
     "row.no_story": {
         "cites": "pictures",
@@ -596,7 +596,7 @@ PATTERNS: dict[str, dict] = {
                   "Upload their pictures to the FTP pictures folder, each named the way the products file names it "
                   "(capitals don't matter). They show on the iPad after the next pictures update.}",
                   "{ours??SuperCat uploads them; they show on the iPad after the next pictures update.|}"],
-        "short": "whether the products without a main picture are right as they are"},
+        "short": "whether the products without a picture are right as they are"},
     "row.no_price": {
         "cites": "attention",
         "opener": "{lead}{named??: {named:comma}{more?? and {more:num} more|}|}.",
@@ -607,7 +607,7 @@ PATTERNS: dict[str, dict] = {
     "lead.since": {"cites": "counts", "text": "{n:num} products added or changed since the last {file:lower} update "
                    "({day:day}) are without {lacks}"},
     "lacks.story": {"cites": "client", "text": "a story"},
-    "lacks.picture": {"cites": "client", "text": "a main picture"},
+    "lacks.picture": {"cites": "client", "text": "a picture"},
     "lacks.stock": {"cites": "client", "text": "a stock number"},
     "lacks.price": {"cites": "client", "text": "a price"},
 
@@ -834,18 +834,34 @@ PATTERNS: dict[str, dict] = {
                   "part of it is there, remove that partial order in {erp}.",
                   "Click Resend order at the top of the order. The Export status box then says whether it went."],
         "short": "an older order that hasn't got into {erp}", "many": "older orders that haven't got into {erp}"},
-    "row.done_by_hand": {
-        "cites": "confirm",
-        "opener": "{head} shows in eCat as not sent to {erp}, but it was finished manually in {erp}.",
-        "why": "Sending it again from eCat could put it in {erp} twice; once it is confirmed complete there, there is "
-               "nothing more to do.",
-        "yes": "It is complete in {erp}; it stays unsent in eCat and won't be flagged again.",
-        "steps": ["Look in {erp} for the order by its number and check it is complete.",
-                  "If it isn't: Admin Console → Orders → Orders, search for the order number and open it, click Edit "
-                  "beside Ship to, put a ship-to code {erp} has for that customer in Ship to code, and click Save.",
-                  "Click Resend order at the top of the order only once any partial copy in {erp} is removed. The Export "
-                  "status box then says whether it went."],
-        "short": "whether an order finished manually in {erp} is complete there"},
+    "row.older_reply": {
+        "cites": "lead",
+        "opener": "{count} written from {first:day} to {last:day} {all?hasn't|haven't} got into {erp}. {say}",
+        "why": "{matters}",
+        "yes": "{all?It stays|They stay} as {all?it is|they are} in eCat.",
+        "steps": ["{fix}"],
+        "short": "{all?an order|orders} {erp} didn't take"},
+    "orders.reply_detail": {"cites": "counts", "text": "{noun:cap} {number}: {head}."},
+    "reason.reply": {"cites": "erp", "text": "{say}"},
+    "fixk.retry": {"cites": "erp", "text": "Press Resend on {n?the order|each order} in Admin Console → Orders → Orders "
+                   "once {erp} is free, after checking {n?it isn't|they aren't} already there."},
+    "fixk.customer": {"cites": "erp", "text": "Add the customer to {erp}, or give the order a customer number {erp} "
+                      "has, then press Resend in Admin Console → Orders → Orders."},
+    "fixk.duplicate": {"cites": "erp", "text": "Check {erp} for {n?the order|each order} by its number; if it is "
+                       "there, nothing more is needed."},
+    "fixk.field": {"cites": "erp", "text": "Correct the value {erp} names, on the order or in {erp}, then press Resend "
+                   "in Admin Console → Orders → Orders."},
+    "fixk.crash": {"cites": "erp", "text": "This is for SuperCat to fix: eCat's own sending stopped on "
+                   "{n?this order|these orders} before {erp} answered."},
+    "fixk.auth": {"cites": "erp", "text": "Check the login eCat uses for {erp} can create orders, then press Resend "
+                  "in Admin Console → Orders → Orders."},
+    "fixk.other": {"cites": "erp", "text": "Ask SuperCat support to look at {n?the order|these orders} with {erp}'s "
+                   "answer."},
+    "fixk.never": {"cites": "erp", "text": "Press Resend on {n?the order|each order} in Admin Console → Orders → Orders."},
+    "orders.unsaved_no_export": {"cites": "support", "text": "Sent from an iPad but not saved in eCat, on a client whose "
+                                 "iPads email each order and don't send orders to an ERP, so it goes to support: {text}"},
+    "subs.portal_named_sales": {"cites": "support", "text": "The {files:list} {one?file comes|files come} in although no "
+                                "active plan names the Sales Portal; the sales history file comes in too."},
     "row.older_many": {
         "cites": "lead",
         "opener": "{count} from {first:day} to {last:day} ({total:money} together) are in eCat but didn't get into {erp}: "
@@ -900,27 +916,40 @@ PATTERNS: dict[str, dict] = {
     # ---------------------------------------------------------------- drafts: a situation with no pattern yet
     # (the rulings on Builder A's stop, 6): on a draft page only, the row says "Not written yet" and names the situation;
     # the situation and the facts it would use are listed for Kylor. A page that isn't a draft fails the build instead.
-    "draft.unwritten": {"cites": "nopattern", "text": "Not written yet: {situation}."},
-    "unwritten.waiting_orders": {"cites": "nopattern", "text": "orders and quotes eCat didn't send to {erp}"},
-    "unwritten.portal_named_sales": {"cites": "nopattern", "text": "what the order and invoice history files do for a "
-                                     "client that also sends a sales history file"},
-    "unwritten.message": {"cites": "nopattern", "text": "a message eCat gave on the {file:lower} file that has no plain "
-                          "words yet"},
+    # ---------------------------------------------------------------- rows from the message catalog (LOCKED 56(a))
+    "row.message": {
+        "cites": "lead",
+        "opener": "{say}",
+        "more": ["{n??The same for {n:n:more line/more lines}{named??: {named:comma}|}{others?? and {others:num} others|}.|}",
+                 "{m1??{m1}|}", "{m2??{m2}|}"],
+        "why": "{matters}",
+        "yes": "Nothing changes on the iPads.",
+        "steps": ["{fix}"],
+        "short": "{short}"},
+    "msg.history": {"cites": "support", "text": "Gone from the latest file (of {latest:day}): {say} ({n:n:line} "
+                    "before, the last on {last:day})."},
+    "msg.handled": {"cites": "onrecord", "text": "Handled, by what tickets and emails say: {say} Known: {says}"},
+    "msg.support": {"cites": "support", "text": "{say}{named?? Also: {named:comma}{others?? and {others:num} others|}.|}"
+                    " ({n:n:line} like it.)"},
+    "page.refused_row": {"cites": "support", "text": "A row on this file was held back by a check and is listed in the "
+                         "support file with the reason."},
+    "msg.cut": {"cites": "support", "text": "{n:n:line} that didn't come in from the latest file (of {day:day}) {n?wasn't|"
+                "weren't} read: the read keeps the first {cap:num} characters of each file's messages."},
+    "msg.rest_loaded": {"cites": "client", "text": "The rest of the {file:lower} file came in."},
+    "script.sets": {"cites": "client", "text": "Your order item numbers are built from the options picked in "
+                    "{sets:list}, so a group with no choices leaves those item numbers without that part."},
+    "script.every": {"cites": "client", "text": "Your order item numbers are built from the options picked, and an "
+                     "item with an option missing its code gets no item number."},
+    "script.other": {"cites": "client", "text": "Your order item numbers are built by a script from the options picked."},
+    "fixm.supercat_ours": {"cites": "client", "text": "SuperCat builds the {file:lower} file, so the fix is SuperCat's: "
+                           "nothing to do on your side."},
+    "fixm.supercat": {"cites": "client", "text": "This is for SuperCat to fix: nothing to do on your side."},
+    "fixm.client_auto": {"cites": "client", "text": "Correct it in {source:your}: it sends the {file:lower} file "
+                         "{every}, so the next file brings it in."},
+    "fixm.client": {"cites": "client", "text": "Correct it in the {file:lower} file, then send the file again."},
+    "fixm.nobody": {"cites": "client", "text": "Nothing needs doing: this is how eCat works."},
     # a draft's catch-all message (eCat's own words only), by kind: the situation its placeholder row names; the same
     # kind across clients is one situation on the list for Kylor (rules/import_account.py, MSG_KINDS)
-    "unwritten.msg_price_blank": {"cites": "nopattern", "text": "customers that came with no default price"},
-    "unwritten.msg_price_unknown": {"cites": "nopattern", "text": "customers whose default price isn't a price eCat has"},
-    "unwritten.msg_postcode_blank": {"cites": "nopattern", "text": "customers that came with no billing post code"},
-    "unwritten.msg_address_long": {"cites": "nopattern", "text": "customer addresses longer than eCat takes"},
-    "unwritten.msg_cut_short": {"cites": "nopattern", "text": "product details cut short to fit"},
-    "unwritten.msg_bad_date": {"cites": "nopattern", "text": "dates eCat couldn't read"},
-    "unwritten.msg_quote_mark": {"cites": "nopattern", "text": "a stray quote mark in a file"},
-    "unwritten.msg_too_many": {"cites": "nopattern", "text": "a file eCat stopped reading after too many problems"},
-    "unwritten.msg_code_is_item": {"cites": "nopattern", "text": "products whose other codes are another product's "
-                                   "item number"},
-    "unwritten.msg_listed_twice": {"cites": "nopattern", "text": "a product listed twice in one file"},
-    "unwritten.msg_no_options": {"cites": "nopattern", "text": "option groups that came with no options"},
-    "unwritten.msg_option_unknown": {"cites": "nopattern", "text": "option groups naming options eCat doesn't have"},
     "row.unsaved_count": {
         "cites": "lost",
         "opener": "{n} of them {n?isn|aren}'t saved in eCat.",
@@ -935,9 +964,8 @@ PATTERNS: dict[str, dict] = {
 # fmt: on
 
 PHRASES = ("word.", "head.", "part.", "cond.", "box.", "sender.", "name.", "plain.", "lacks.", "reason.", "left.", "fixd.", "fix.",
-           "why.", "short.", "wrong.", "lead.whole", "lead.since", "msg.unread.", "count.nights.", "orders.went.",
+           "why.", "short.", "wrong.", "fixm.", "fixk.", "script.", "msg.rest_", "lead.whole", "lead.since", "msg.unread.", "count.nights.", "orders.went.",
            "orders.list.", "orders.resub_known.", "emails.cost_", "setting.", "again.", "ongoing.", "older.count", "zero.bit",
-           "unwritten.",
            "quiet.")
 
 

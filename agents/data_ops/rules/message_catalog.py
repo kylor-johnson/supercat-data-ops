@@ -1178,6 +1178,51 @@ SELECT feed, sev, shape, count(*) AS n, left(min(msg), 260) AS example
 FROM s GROUP BY feed, sev, shape ORDER BY feed, n DESC LIMIT 400
 """
 
+# The page's plain-words gate (rules/plain_words.py) bars "refused", "loaded" and "because" on a row a client's admin
+# reads; the catalogs keep eCat's sense in the page's words (PLUMBING B: the rows are rendered from the catalog, and
+# every row passes the same gate). Applied once, here, to every entry's say and matters, in both catalogs.
+PAGE_WORDS = [
+    (r"\bconnection was refused\b", "connection was turned down"),
+    (r"\b(?:was|were) refused\b", "didn't come in"),
+    (r"\brefused lines\b", "lines that didn't come in"),
+    (r"\brefused sales\b", "sales lines that didn't come in"),
+    (r"\brefused (the|eCat's|a|it|to)\b", r"turned down \1"),
+    (r"\brefuses picture names\b", "won't take picture names"),
+    (r"\brefuses it\b", "turns it down"),
+    (r"\bwould refuse\b", "would turn down"),
+    (r"\bwould be refused\b", "would be turned down"),
+    (r"\b(was|were) not loaded\b", r"\1 not used"),
+    (r"\bwas loaded\b", "was taken in"),
+    (r"\bwere loaded\b", "came in"),
+    (r"\bstill loaded the line\b", "still took the line in"),
+    (r"\bstill loads\b", "still takes"),
+    (r"\b(sales history|customers) loaded\b", r"\1 brought in"),
+    (r"\bcustomer load run\b", "customer update"),
+    (r"\blines to load\b", "lines to take in"),
+    (r"\bpaused loading\b", "paused taking in"),
+    (r"\bbecause of it\b", "for it"),
+    (r"\bbecause\b", "as"),
+    (r"\bsorted by\b", "in the order of"),
+    (r"\bis never closed\b", "isn't closed"),
+    (r"\bhad probably already created\b", "may already have created"),  # a cause the data shows only in part
+    (r"\bprobably here: ", "eCat points here: "),
+    (r"\bonly its last line was used\b", "its last line is the one used"),
+    (r"\bsee only the start\b", "see just the start"),
+    (r"\bon (?:every|each) pass\b", "each time it runs"),
+    (r"\bnext pass\b", "next run"),
+    (r"\bwith no lines\b", "without its lines"),
+    (r"\bhad no lines to take in\b", "had nothing to take in"),
+]
+
+
+def page_words(catalog: list[dict]) -> None:
+    for e in catalog:
+        for k in ("say", "matters"):
+            for rx, to in PAGE_WORDS:
+                e[k] = re.sub(rx, to, e[k])
+
+
+page_words(CATALOG)
 BY_ID = {e["id"]: e for e in CATALOG}
 for _e in CATALOG:
     _e["rx"] = re.compile(_e["match"])
@@ -1269,7 +1314,8 @@ PLACE_GROUPS = ("line", "record", "part_line", "other_line", "count", "more", "r
 # Groups whose value is the client's own (a customer number, an item, a picture name, a code): quoted exactly as the
 # message holds it (run_rules' codes_verbatim check), listed first in this order when a row names several.
 VALUE_GROUPS = ("customer", "item", "row_item", "image", "images", "images2", "code", "codes", "items", "related",
-                "value", "values", "name", "group", "groups", "key", "part_file", "field", "column", "columns")
+                "value", "values", "name", "group", "groups", "key", "part_file", "field", "column", "columns",
+                "column2", "column3")
 # What a row's short words say, by effect (the headline names each row by these)
 SHORT = {"line_refused": "lines that didn't come in", "value_dropped": "values eCat left out",
          "file_skipped": "a file eCat didn't use", "loaded_with_change": "lines that came in changed",

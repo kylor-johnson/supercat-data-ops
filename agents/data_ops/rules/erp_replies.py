@@ -593,6 +593,9 @@ CATALOG: list[dict] = [
          code=["app/services/order_exporting/{X2}.rb:42-45", "app/services/order_exporting/{X6}.rb:58-60"]),
 ]
 
+import message_catalog as _MC  # noqa: E402
+
+_MC.page_words(CATALOG)  # the page's plain words, the same table as the message catalog's
 BY_ID = {e["id"]: e for e in CATALOG}
 for _e in CATALOG:
     _e.setdefault("fallback", False)

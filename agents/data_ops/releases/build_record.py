@@ -23,7 +23,8 @@ RULES = [f"{D}/rules/{f}" for f in ("a1_push_not_resent.py", "a2_rejected_no_rec
                                      "facts.py", "claim_check.py", "load_ledger.py", "checks.py", "read_guard.py", "typed.py",
                                      "context_record.py", "every_load.py", "confirm_once.py", "data_map_reads.py",
                                      "loaded_count_reads.py", "import_account.py", "import_account_reads.py",
-                                     "plain_words.py")]
+                                     "plain_words.py", "patterns.py", "message_catalog.py", "erp_replies.py",
+                                     "row_checks.py")]
 CONTEXT = [f"{D}/context/{f}" for f in ("SOURCES.json", "L1.json", "L2.json", "L3.json", "L4.json", "L5.json",
                                         "L6.json")]
 DATA = [f"{D}/rules/{f}" for f in ("templates.json", "banned_claims.json", "build_defect_map.json", "rubric.json")]

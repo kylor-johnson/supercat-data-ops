@@ -648,6 +648,10 @@
   "CALL-187360659": {
    "kind": "summary",
    "what": "Fathom machine summary of a call with one client, 2026-09-28: custom fields so imported order data shows; the iPad for order entry"
+  },
+  "R-1119-setup": {
+   "kind": "read",
+   "what": "live read of 2026-11-19 at build time (private raw/live_2026-11-19/plumbing_b/setup_<org>.json), through rules/read_guard.py, one org, SELECT only: where orders go (export type blank or not), the order email, Sales Portal, options, and the order item number script (organizations.properties configured_item_number_builder), summarised by the option sets it names; no client code is kept"
   }
  }
 }

@@ -556,6 +556,22 @@
     "HS-15390",
     "R-1119-hs-threads"
    ]
+  },
+  {
+   "id": "L10-N9",
+   "section": "known",
+   "field": "Option Groups",
+   "label": "Verified",
+   "source": [
+    "R-1119-setup"
+   ],
+   "value": {
+    "file": "Option Groups",
+    "says": "as of the live read of November 19, the order item number script builds each configurable item's number from the codes of the options picked in OptionSet13, OptionSet14, OptionSet15, OptionSet16 and OptionSet18 (a mapped seating and cushion code for one product family), and gives no number to an item outside those families.",
+    "explains": {
+     "note": true
+    }
+   }
   }
  ]
 }

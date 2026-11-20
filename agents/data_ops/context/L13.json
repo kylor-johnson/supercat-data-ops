@@ -504,6 +504,22 @@
     "R-1119-recipients",
     "CODE-ERRMAIL"
    ]
+  },
+  {
+   "id": "L13-N9",
+   "section": "known",
+   "field": "Option Groups",
+   "label": "Verified",
+   "source": [
+    "R-1119-setup"
+   ],
+   "value": {
+    "file": "Option Groups",
+    "says": "as of the live read of November 19, the order item number script joins the item number with the sort values of the options picked, and gives no number when a picked option lacks a sort value.",
+    "explains": {
+     "note": true
+    }
+   }
   }
  ]
 }

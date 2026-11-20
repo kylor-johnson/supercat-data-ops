@@ -5875,8 +5875,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 82,
-  "kept": 82,
+  "parts": 74,
+  "kept": 74,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5897,8 +5897,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 82,
-  "kept": 82,
+  "parts": 74,
+  "kept": 74,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5933,7 +5933,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Last updated October 12. No product added since then lacks a main picture."
+   "  details: No order sent since October 30 is stuck on its way to NetSuite.",
+   "Coming in: Pictures [Up to date]: Last updated October 12. No product added since then lacks a picture."
   ]
  },
  {
@@ -5941,8 +5942,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 47,
-  "kept": 47,
+  "parts": 40,
+  "kept": 40,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5955,7 +5956,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Last updated October 12. No product added since then lacks a main picture."
+   "  details: No order sent since October 30 is stuck on its way to NetSuite.",
+   "Coming in: Pictures [Up to date]: Last updated October 12. No product added since then lacks a picture."
   ]
  },
  {
@@ -5963,8 +5965,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 57,
-  "kept": 57,
+  "parts": 48,
+  "kept": 48,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5999,7 +6001,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Last updated October 12. No product added since then lacks a main picture."
+   "  details: No order sent since October 30 is stuck on its way to NetSuite.",
+   "Coming in: Pictures [Up to date]: Last updated October 12. No product added since then lacks a picture."
   ]
  },
  {
@@ -6007,8 +6010,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 57,
-  "kept": 57,
+  "parts": 48,
+  "kept": 48,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6029,9 +6032,16 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
-  "dropped": [],
+  "parts": 107,
+  "kept": 106,
+  "dropped": [
+   {
+    "part": "line23",
+    "claim": "Why it matters: The ERP turned down the order and created nothing; its reason is quoted.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
   "required_dropped": [],
   "failed": false,
   "not_checked": [
@@ -6051,8 +6061,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 74,
-  "kept": 74,
+  "parts": 61,
+  "kept": 61,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6065,7 +6075,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Last updated November 4. No product added since then lacks a main picture."
+   "Coming in: Pictures [Up to date]: Last updated November 4. No product added since then lacks a picture."
   ]
  },
  {
@@ -6073,8 +6083,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 69,
-  "kept": 69,
+  "parts": 61,
+  "kept": 61,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6092,8 +6102,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 82,
-  "kept": 82,
+  "parts": 74,
+  "kept": 74,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6114,8 +6124,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 74,
-  "kept": 74,
+  "parts": 61,
+  "kept": 61,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6128,7 +6138,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Last updated November 4. No product added since then lacks a main picture."
+   "Coming in: Pictures [Up to date]: Last updated November 4. No product added since then lacks a picture."
   ]
  },
  {
@@ -6136,9 +6146,16 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
-  "dropped": [],
+  "parts": 107,
+  "kept": 106,
+  "dropped": [
+   {
+    "part": "line23",
+    "claim": "Why it matters: The ERP turned down the order and created nothing; its reason is quoted.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
   "required_dropped": [],
   "failed": false,
   "not_checked": [
@@ -6158,8 +6175,8 @@
   "check": "IA-52-rhythm",
   "output": "card",
   "typed": false,
-  "parts": 74,
-  "kept": 74,
+  "parts": 61,
+  "kept": 61,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6172,7 +6189,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Last updated November 4. No product added since then lacks a main picture."
+   "Coming in: Pictures [Up to date]: Last updated November 4. No product added since then lacks a picture."
   ]
  },
  {
@@ -6180,9 +6197,16 @@
   "check": "IA-52-status-words",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
-  "dropped": [],
+  "parts": 107,
+  "kept": 106,
+  "dropped": [
+   {
+    "part": "line23",
+    "claim": "Why it matters: The ERP turned down the order and created nothing; its reason is quoted.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
   "required_dropped": [],
   "failed": false,
   "not_checked": [
@@ -6202,8 +6226,8 @@
   "check": "IA-52-set-at-setup",
   "output": "card",
   "typed": false,
-  "parts": 69,
-  "kept": 69,
+  "parts": 61,
+  "kept": 61,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6221,8 +6245,8 @@
   "check": "IA-52-follows-products",
   "output": "card",
   "typed": false,
-  "parts": 57,
-  "kept": 57,
+  "parts": 48,
+  "kept": 48,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6243,9 +6267,16 @@
   "check": "IA-52-two-fixes",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
-  "dropped": [],
+  "parts": 107,
+  "kept": 106,
+  "dropped": [
+   {
+    "part": "line23",
+    "claim": "Why it matters: The ERP turned down the order and created nothing; its reason is quoted.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
   "required_dropped": [],
   "failed": false,
   "not_checked": [
@@ -6265,8 +6296,8 @@
   "check": "IA-52-attention-first",
   "output": "card",
   "typed": false,
-  "parts": 82,
-  "kept": 82,
+  "parts": 74,
+  "kept": 74,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6301,7 +6332,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "Coming in: Pictures [Up to date]: Last updated October 12. No product added since then lacks a main picture."
+   "  details: No order sent since October 30 is stuck on its way to NetSuite.",
+   "Coming in: Pictures [Up to date]: Last updated October 12. No product added since then lacks a picture."
   ]
  },
  {
@@ -6309,8 +6341,8 @@
   "check": "IA-D-weekdays",
   "output": "card",
   "typed": false,
-  "parts": 57,
-  "kept": 57,
+  "parts": 58,
+  "kept": 58,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6331,9 +6363,16 @@
   "check": "IA-D-per-day",
   "output": "card",
   "typed": false,
-  "parts": 95,
-  "kept": 95,
-  "dropped": [],
+  "parts": 225,
+  "kept": 224,
+  "dropped": [
+   {
+    "part": "line141",
+    "claim": "Why it matters: The ERP turned down the order; its reason is quoted.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
   "required_dropped": [],
   "failed": false,
   "not_checked": [
@@ -6350,8 +6389,8 @@
   "check": "IA-D-loads-get-a-line",
   "output": "card",
   "typed": false,
-  "parts": 67,
-  "kept": 67,
+  "parts": 68,
+  "kept": 68,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6372,9 +6411,16 @@
   "check": "IA-D-draft-placeholder",
   "output": "card",
   "typed": false,
-  "parts": 95,
-  "kept": 95,
-  "dropped": [],
+  "parts": 225,
+  "kept": 224,
+  "dropped": [
+   {
+    "part": "line141",
+    "claim": "Why it matters: The ERP turned down the order; its reason is quoted.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
   "required_dropped": [],
   "failed": false,
   "not_checked": [
@@ -6391,8 +6437,8 @@
   "check": "IA-D-multi-currency",
   "output": "card",
   "typed": false,
-  "parts": 67,
-  "kept": 67,
+  "parts": 77,
+  "kept": 77,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6406,6 +6452,229 @@
   ],
   "quantifiers_not_checked": [
    "Going out: Orders [Up to date]: Reps sent 2 orders from their iPads, and all 2 are saved in eCat. Orders are emailed, not sent to an ERP."
+  ]
+ },
+ {
+  "case": "IA-R1-by-hand-not-a-row",
+  "check": "IA-R1-by-hand-not-a-row",
+  "output": "card",
+  "typed": false,
+  "parts": 61,
+  "kept": 61,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "IA-R2-latest-file-rule",
+  "check": "IA-R2-latest-file-rule",
+  "output": "card",
+  "typed": false,
+  "parts": 66,
+  "kept": 66,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Going out: Orders [Up to date]: Reps sent 62 orders from their iPads, and all 62 are saved in eCat. Orders are emailed, not sent to an ERP."
+  ]
+ },
+ {
+  "case": "IA-R3-no-export-unsaved",
+  "check": "IA-R3-no-export-unsaved",
+  "output": "card",
+  "typed": false,
+  "parts": 61,
+  "kept": 61,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Coming in: Pictures [Up to date]: Last updated November 4. No product added since then lacks a picture."
+  ]
+ },
+ {
+  "case": "IA-R4-customer-and-line",
+  "check": "IA-R4-customer-and-line",
+  "output": "card",
+  "typed": false,
+  "parts": 61,
+  "kept": 61,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Coming in: Pictures [Up to date]: Last updated November 4. No product added since then lacks a picture."
+  ]
+ },
+ {
+  "case": "IA-R5-picture-names-supercat",
+  "check": "IA-R5-picture-names-supercat",
+  "output": "card",
+  "typed": false,
+  "parts": 225,
+  "kept": 224,
+  "dropped": [
+   {
+    "part": "line141",
+    "claim": "Why it matters: The ERP turned down the order; its reason is quoted.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "IA-R6-no-picture-named",
+  "check": "IA-R6-no-picture-named",
+  "output": "card",
+  "typed": false,
+  "parts": 225,
+  "kept": 224,
+  "dropped": [
+   {
+    "part": "line141",
+    "claim": "Why it matters: The ERP turned down the order; its reason is quoted.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "IA-R7-cleancsv-real-line",
+  "check": "IA-R7-cleancsv-real-line",
+  "output": "card",
+  "typed": false,
+  "parts": 89,
+  "kept": 89,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Coming in: Product stories [Up to date]: Last updated November 18. No product added since then lacks a story.",
+   "Going out: Orders [Up to date]: Reps sent 131 orders from their iPads, and all 131 are saved in eCat. Orders are emailed, not sent to an ERP."
+  ]
+ },
+ {
+  "case": "IA-R8-erp-reply-whole",
+  "check": "IA-R8-erp-reply-whole",
+  "output": "card",
+  "typed": false,
+  "parts": 61,
+  "kept": 61,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ]
+ },
+ {
+  "case": "IA-R9-option-group-script",
+  "check": "IA-R9-option-group-script",
+  "output": "card",
+  "typed": false,
+  "parts": 58,
+  "kept": 58,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Going out: Orders [Up to date]: Reps sent 139 orders from their iPads, and all 139 are saved in eCat. Orders are emailed, not sent to an ERP."
+  ]
+ },
+ {
+  "case": "IA-R10-banned-words",
+  "check": "IA-R10-banned-words",
+  "output": "card",
+  "typed": false,
+  "parts": 74,
+  "kept": 74,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  }
 ]
