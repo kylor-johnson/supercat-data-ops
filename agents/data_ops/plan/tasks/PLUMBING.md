@@ -67,6 +67,23 @@ Unmatched messages are listed for Kylor in one line each, never rendered as a pl
   where one exists.
 - Gates in `run_rules`: `still_true` (live re-read of every Needs attention row) and `names_value`; the draft
   placeholder is removed.
+- **Felix's core, not its rule pile** (orchestrator, 2026-11-19, after reading `supercat_server` origin/felix/local
+  629acd4f1). Take, deterministic, no model:
+  - Each matched message becomes a fact in Felix's shape (`app/services/rep_assistant/facts/fact.rb`: id, value,
+    subject, metric, scope, period, source), with `period` the file's load time and `source` the import event id, so
+    "is it still true" and "which file" are fields, not prose.
+  - Four checks under Felix's names, so the port reads the same: `fact_ids_resolve` (every row cites facts that
+    exist), `codes_verbatim` (every code, customer number and picture name quoted exactly as the fact holds it; this is
+    `names_value`), `cause_requires_fact` (every "because" or "why it matters" cites a fact about this client's setup
+    or a catalog `matters` line: the fix for rows that assumed things, and it carries the setup rule above), and
+    `choice_in_options` (a Confirm row's answers come from the catalog).
+  - Felix's accept-or-drop, changed: a row that fails a check is not rendered and is listed for Kylor by name; it
+    never silently disappears (Felix's Nov 4 smoke dropped most slots without saying so).
+  Skip: the model writing prose, and Felix's incident rules (46 rule files on Nov 16, seven for one topic): that is
+  the same rule-per-incident loop LOCKED 56 ends. A new check here must be general, never named for a case.
+- ERP replies to orders (Business Central, Infor and the other exporters) are not importer messages: the same catalog
+  shape covers them here, from the exporter code (busy or locked, so retry; customer not in the ERP; duplicate; field
+  invalid), so an ERP reply is explained, not cut at its first clause.
 
 **C. One independent check** (about 150k tokens): live, not the builder's reads; then all 14 pages rebuilt untouched and
 opened for Kylor.
