@@ -108,7 +108,7 @@ CATALOG: list[dict] = [
                r"Timed out (?:reading data from|connecting to) server|[A-Z][A-Za-z]*Api::TimeoutError|"
                r"Faraday::TimeoutError)(?: " + UUID + r")?\s*$",
          kind="retry", fixer="client",
-         matters="The ERP took too long to answer, so eCat stopped waiting; the order may or may not be in the ERP.",
+         matters="The ERP took too long to answer, so eCat stopped waiting and can't tell whether the office has the order in the ERP.",
          say="The ERP took too long to answer and eCat stopped waiting, so it can't tell whether the order went in. "
              "Check the ERP for it first; if it isn't there, Resend it.",
          row="attention",
@@ -138,10 +138,8 @@ CATALOG: list[dict] = [
          match=WS_OPEN + r"We can't save your changes right now, because a record in table '(?P<table>[^']+)' is being "
                r"updated in a transaction done by another session\..*?Please try again later\." + WS_CLOSE,
          kind="retry", fixer="client",
-         matters="Business Central was busy with someone else's change and turned the order away part way through.",
-         say="Business Central was busy: another session was saving its {table} records, and it said to wait for that "
-             "to finish and try again later. eCat had probably already created the order's header there, so check "
-             "Business Central for it before a Resend, which it would refuse as already existing.",
+         matters="Business Central was busy with someone else's change and turned the order away, so the office can't ship or invoice it from there until it goes in.",
+         say="another session was saving the same {table} records, and Business Central said to try again later.",
          row="attention",
          code=[WS_RESCUE, WS_PHASES, "app/services/{X5}/api.rb:318-343", "app/services/{X5}/api.rb:433-442",
                RESEND]),
@@ -180,9 +178,8 @@ CATALOG: list[dict] = [
                r"and values: Document Type='[^']*',No\.='(?P<order_number>[^']+)'" + WS_CLOSE,
          kind="duplicate", fixer="client",
          matters="Business Central already has this order number, usually from an earlier try that stopped part way.",
-         say="Business Central already has a sales order {order_number}, so it refused to create it again. An "
-             "earlier try most likely created it and stopped before all the lines went in; check that order in "
-             "Business Central and add anything missing there.",
+         say="Business Central already has a sales order {order_number}, so it refused to create it again. Check "
+             "that order in Business Central and add anything missing there.",
          row="confirm",
          code=[WS_RESCUE, WS_PHASES, "app/services/order_exporting/{X5}.rb:125-128", "app/services/{X5}/api.rb:392-404"]),
     dict(id="bc_customer_blocked", erps=WS, tier=0,
@@ -614,7 +611,8 @@ KIND_STEPS = {
     "auth": ["Check that the login eCat uses for {erp} can create orders.",
              "Click Resend order on {n?the order|each order} in Admin Console → Orders → Orders."],
     "other": ["Look for {n?the order|each order} in {erp} by its number: if it is there, nothing more is needed.",
-              "If it isn't, ask SuperCat support to look at {erp}'s answer."],
+              "If it isn't, make the change {erp}'s answer names, then click Resend order on it in Admin Console → "
+              "Orders → Orders."],
 }
 
 # Orders that aren't an ERP reply, in the same shape (PLUMBING, cause 1): sent from an iPad but not saved in eCat, and
@@ -622,12 +620,12 @@ KIND_STEPS = {
 STATES: list[dict] = [
     dict(id="unsaved_erp", kind="other", fixer="client", row="attention",
          say="{head} was sent from an iPad but isn't saved in eCat, so it didn't reach {erp}.",
-         matters="{erp} doesn't have it, so it won't ship unless it was entered directly in {erp}, outside eCat.",
+         matters="{erp} has no copy from eCat, so the office ships it only if someone entered it in {erp} directly.",
          steps=["Confirm with the rep who sent it that it's a real order.",
                 "Check whether it was entered directly in {erp}, outside eCat. If it was, there's nothing more to do.",
                 "If it wasn't, recover it: Admin Console → Orders → Order Recovery, find it by its number and restore "
                 "it (it then goes to {erp} like any new order). If it isn't there, the rep opens eCat on Wi-Fi, finds "
-                "the order in the order list and submits it again (it may come in with -1 added to its number)."],
+                "the order in the order list and submits it again (it can come in with -1 added to its number)."],
          code=["app/services/orders/create.rb", "app/controllers/shared_order_draft_recoveries_controller.rb"]),
     dict(id="unsaved_email", kind="other", fixer="client", row="attention",
          say="{head} was sent from an iPad but isn't saved in eCat, so it isn't in Admin Console → Orders.",
@@ -637,13 +635,13 @@ STATES: list[dict] = [
                 "do.",
                 "If it wasn't, recover it: Admin Console → Orders → Order Recovery, find it by its number and restore "
                 "it. If it isn't there, the rep opens eCat on Wi-Fi, finds the order in the order list and submits it "
-                "again (it may come in with -1 added to its number)."],
+                "again (it can come in with -1 added to its number)."],
          code=["app/services/orders/create.rb", "app/controllers/shared_order_draft_recoveries_controller.rb"]),
     dict(id="unsaved_many", kind="other", fixer="client", row="attention",
          say="{n?It was|They were} sent from an iPad and {n?isn't|aren't} saved in eCat, so {erp} doesn't have "
              "{n?it|them}",
-         matters="{erp} doesn't have {n?it|them}, so {n?it|they} won't ship unless entered directly in {erp}, outside "
-                 "eCat.",
+         matters="{erp} has no copy from eCat, so the office ships {n?it|them} only if someone entered {n?it|them} "
+                 "in {erp} directly.",
          steps=["Confirm with the reps who sent them which are real orders.",
                 "Check whether each was entered directly in {erp}, outside eCat. If it was, there's nothing more to do.",
                 "If it wasn't, recover it: Admin Console → Orders → Order Recovery, find it by its number and restore "
@@ -652,8 +650,8 @@ STATES: list[dict] = [
     dict(id="unsaved_zero", kind="other", fixer="client", row="confirm",
          say="{n:n:order} with no amount ($0.00) {n?was|were} sent from an iPad and {n?isn|aren}'t saved in eCat: "
              "{bits:list}.",
-         matters="With no amount, {n?it|they} may not have been meant as {n?an order|orders}.",
-         yes="{n?It wasn|They weren}'t meant as {n?an order|orders}, and {n?it|they} won't be flagged again.",
+         matters="The office has no copy of {n?it|them}; with no amount, {n?it|they} can be a test rather than an order.",
+         yes="Yes, {n?it wasn|they weren}'t meant as {n?an order|orders}; {n?it stays|they stay} unflagged.",
          steps=["Check whether {n?it was|they were} entered directly in {erp}, outside eCat. If so, there's nothing "
                 "more to do.",
                 "If not, recover {n?it|each one}: Admin Console → Orders → Order Recovery, find {n?it|each one} by its "
@@ -662,7 +660,7 @@ STATES: list[dict] = [
          code=["app/controllers/shared_order_draft_recoveries_controller.rb"]),
     dict(id="not_tried", kind="other", fixer="client", row="attention",
          say="eCat hasn't tried to send {n?it|them} to {erp}.",
-         matters="{erp} doesn't have {n?it|them}, so {n?it|they} won't ship or be invoiced from there until sent.",
+         matters="{erp} doesn't have {n?it|them}, so the office can't ship or invoice {n?it|them} from there until sent.",
          steps=["Look for {n?the order|each order} in {erp} by its number: if it is there, nothing more is needed.",
                 "If it isn't, open it in Admin Console → Orders → Orders and click Resend order."],
          code=[RESEND]),
@@ -672,11 +670,11 @@ STATES.append(dict(STATES[[e["id"] for e in STATES].index("unsaved_many")], id="
                        "have {n?it|them}."))
 STATES.append(dict(id="backlog_mixed", kind="other", fixer="client", row="attention",
                    say="{erp} didn't take them, for {k} different reasons",
-                   matters="{erp} doesn't have them, so they won't ship or be invoiced from there until each is sent "
+                   matters="{erp} doesn't have them, so the office can't ship or invoice them from there until each is sent "
                            "again.",
-                   steps=["Ask SuperCat support for the list: each order with {erp}'s answer and its fix.",
-                          "For each one still wanted, make its fix, then click Resend order on it in Admin Console → "
-                          "Orders → Orders."],
+                   steps=["Open the list under Details: each order with its reason.",
+                          "For each one still wanted, make the fix its reason names, then click Resend order on it in "
+                          "Admin Console → Orders → Orders."],
                    code=[PIPE, RESEND]))
 STATE = {e["id"]: e for e in STATES}
 

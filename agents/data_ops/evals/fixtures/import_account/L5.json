@@ -1,7 +1,7 @@
 {
  "code": "L5",
  "as_of": "2026-11-19",
- "version": "0.9",
+ "version": "0.10",
  "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","px1_files":"ok","a1_orders":"ok","a1_waiting":"ok","a1_failed":"ok","ot6_sent":"failed: -- read_guard 0.2 | org 124 | sha256 d2c8318884a1 | 2026-11-11T23:04Z","recipients":"ok","l4_held":"ok","live_days":"ok","live_latest":"ok","live_setup":"ok","live_orders_now":"ok","live_orders_waiting_now":"ok","live_unsaved_now":"not read","empty_groups":"not read","pictures_named":"ok","product_names":"ok","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"ok","subscriptions":"ok"},
  "text_from": "2026-09-27",
  "messages": [

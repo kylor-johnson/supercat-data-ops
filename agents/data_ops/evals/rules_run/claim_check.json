@@ -5875,8 +5875,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 74,
-  "kept": 74,
+  "parts": 73,
+  "kept": 73,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5898,8 +5898,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 74,
-  "kept": 74,
+  "parts": 73,
+  "kept": 73,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5921,8 +5921,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 37,
-  "kept": 37,
+  "parts": 36,
+  "kept": 36,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5944,8 +5944,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 40,
-  "kept": 40,
+  "parts": 39,
+  "kept": 39,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5967,8 +5967,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 48,
-  "kept": 48,
+  "parts": 46,
+  "kept": 46,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5990,8 +5990,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 37,
-  "kept": 37,
+  "parts": 36,
+  "kept": 36,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6013,8 +6013,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 48,
-  "kept": 48,
+  "parts": 46,
+  "kept": 46,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6036,12 +6036,18 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 93,
-  "kept": 92,
+  "parts": 85,
+  "kept": 83,
   "dropped": [
    {
-    "part": "line21",
-    "claim": "  attention: 9 orders and 1 quote, $113,205.23, June 3 to October 19: Infor didn't take them, for 5 different reasons; the list is in the support file.",
+    "part": "line26",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line27",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6066,8 +6072,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 62,
-  "kept": 62,
+  "parts": 63,
+  "kept": 63,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6088,8 +6094,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 60,
-  "kept": 60,
+  "parts": 59,
+  "kept": 59,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6110,8 +6116,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 74,
-  "kept": 74,
+  "parts": 73,
+  "kept": 73,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6133,8 +6139,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 62,
-  "kept": 62,
+  "parts": 63,
+  "kept": 63,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6155,12 +6161,18 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 93,
-  "kept": 92,
+  "parts": 85,
+  "kept": 83,
   "dropped": [
    {
-    "part": "line21",
-    "claim": "  attention: 9 orders and 1 quote, $113,205.23, June 3 to October 19: Infor didn't take them, for 5 different reasons; the list is in the support file.",
+    "part": "line26",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line27",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6185,8 +6197,8 @@
   "check": "IA-52-rhythm",
   "output": "card",
   "typed": false,
-  "parts": 62,
-  "kept": 62,
+  "parts": 63,
+  "kept": 63,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6207,12 +6219,18 @@
   "check": "IA-52-status-words",
   "output": "card",
   "typed": false,
-  "parts": 93,
-  "kept": 92,
+  "parts": 85,
+  "kept": 83,
   "dropped": [
    {
-    "part": "line21",
-    "claim": "  attention: 9 orders and 1 quote, $113,205.23, June 3 to October 19: Infor didn't take them, for 5 different reasons; the list is in the support file.",
+    "part": "line26",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line27",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6237,8 +6255,8 @@
   "check": "IA-52-set-at-setup",
   "output": "card",
   "typed": false,
-  "parts": 60,
-  "kept": 60,
+  "parts": 59,
+  "kept": 59,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6259,8 +6277,8 @@
   "check": "IA-52-follows-products",
   "output": "card",
   "typed": false,
-  "parts": 48,
-  "kept": 48,
+  "parts": 46,
+  "kept": 46,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6282,12 +6300,18 @@
   "check": "IA-52-two-fixes",
   "output": "card",
   "typed": false,
-  "parts": 93,
-  "kept": 92,
+  "parts": 85,
+  "kept": 83,
   "dropped": [
    {
-    "part": "line21",
-    "claim": "  attention: 9 orders and 1 quote, $113,205.23, June 3 to October 19: Infor didn't take them, for 5 different reasons; the list is in the support file.",
+    "part": "line26",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line27",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6312,8 +6336,8 @@
   "check": "IA-52-attention-first",
   "output": "card",
   "typed": false,
-  "parts": 74,
-  "kept": 74,
+  "parts": 73,
+  "kept": 73,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6335,8 +6359,8 @@
   "check": "IA-52-confirm",
   "output": "card",
   "typed": false,
-  "parts": 37,
-  "kept": 37,
+  "parts": 36,
+  "kept": 36,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6358,8 +6382,8 @@
   "check": "IA-D-weekdays",
   "output": "card",
   "typed": false,
-  "parts": 59,
-  "kept": 59,
+  "parts": 58,
+  "kept": 58,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6381,12 +6405,18 @@
   "check": "IA-D-per-day",
   "output": "card",
   "typed": false,
-  "parts": 185,
-  "kept": 184,
+  "parts": 177,
+  "kept": 175,
   "dropped": [
    {
-    "part": "line30",
-    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
+    "part": "line23",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line24",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6433,12 +6463,18 @@
   "check": "IA-D-draft-placeholder",
   "output": "card",
   "typed": false,
-  "parts": 185,
-  "kept": 184,
+  "parts": 177,
+  "kept": 175,
   "dropped": [
    {
-    "part": "line30",
-    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
+    "part": "line23",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line24",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6462,8 +6498,8 @@
   "check": "IA-D-multi-currency",
   "output": "card",
   "typed": false,
-  "parts": 77,
-  "kept": 77,
+  "parts": 76,
+  "kept": 76,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6476,8 +6512,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 6,249 of the 8,380 products have no picture; the products file names no picture for them: \"Product ITEM-1139\" (ITEM-1139), \"Product ITEM-4803\" (ITEM-4803), \"Product ITEM-3970\" (ITEM-3970) and 6,246 more.",
-   "Going out: Orders [Up to date]: Reps sent 2 orders from their iPads, and all 2 are saved in eCat. Orders are emailed, not sent to an ERP."
+   "  confirm: 6,249 of the 8,380 products have no picture; the products file names no picture for them: \"Product ITEM-1139\" (ITEM-1139), \"Product ITEM-4803\" (ITEM-4803), \"Product ITEM-3970\" (ITEM-3970) and 6,246 more."
   ]
  },
  {
@@ -6485,8 +6520,8 @@
   "check": "IA-R1-by-hand-not-a-row",
   "output": "card",
   "typed": false,
-  "parts": 60,
-  "kept": 60,
+  "parts": 59,
+  "kept": 59,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6530,8 +6565,8 @@
   "check": "IA-R3-no-export-unsaved",
   "output": "card",
   "typed": false,
-  "parts": 62,
-  "kept": 62,
+  "parts": 63,
+  "kept": 63,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6552,8 +6587,8 @@
   "check": "IA-R4-customer-and-line",
   "output": "card",
   "typed": false,
-  "parts": 62,
-  "kept": 62,
+  "parts": 63,
+  "kept": 63,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6574,12 +6609,18 @@
   "check": "IA-R5-picture-names-supercat",
   "output": "card",
   "typed": false,
-  "parts": 185,
-  "kept": 184,
+  "parts": 177,
+  "kept": 175,
   "dropped": [
    {
-    "part": "line30",
-    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
+    "part": "line23",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line24",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6603,12 +6644,18 @@
   "check": "IA-R6-no-picture-named",
   "output": "card",
   "typed": false,
-  "parts": 185,
-  "kept": 184,
+  "parts": 177,
+  "kept": 175,
   "dropped": [
    {
-    "part": "line30",
-    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
+    "part": "line23",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line24",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6632,8 +6679,8 @@
   "check": "IA-R7-cleancsv-real-line",
   "output": "card",
   "typed": false,
-  "parts": 89,
-  "kept": 89,
+  "parts": 88,
+  "kept": 88,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6656,8 +6703,8 @@
   "check": "IA-R8-erp-reply-whole",
   "output": "card",
   "typed": false,
-  "parts": 60,
-  "kept": 60,
+  "parts": 59,
+  "kept": 59,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6678,8 +6725,8 @@
   "check": "IA-R9-option-group-script",
   "output": "card",
   "typed": false,
-  "parts": 59,
-  "kept": 59,
+  "parts": 58,
+  "kept": 58,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6701,8 +6748,8 @@
   "check": "IA-R10-banned-words",
   "output": "card",
   "typed": false,
-  "parts": 74,
-  "kept": 74,
+  "parts": 73,
+  "kept": 73,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6724,12 +6771,18 @@
   "check": "IA-P1-order-rows-catalog",
   "output": "card",
   "typed": false,
-  "parts": 185,
-  "kept": 184,
+  "parts": 177,
+  "kept": 175,
   "dropped": [
    {
-    "part": "line30",
-    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
+    "part": "line23",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line24",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6753,12 +6806,18 @@
   "check": "IA-P2-latest-file-counts",
   "output": "card",
   "typed": false,
-  "parts": 185,
-  "kept": 184,
+  "parts": 177,
+  "kept": 175,
   "dropped": [
    {
-    "part": "line30",
-    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
+    "part": "line23",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line24",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6782,12 +6841,18 @@
   "check": "IA-P3-private-names",
   "output": "card",
   "typed": false,
-  "parts": 185,
-  "kept": 184,
+  "parts": 177,
+  "kept": 175,
   "dropped": [
    {
-    "part": "line30",
-    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Pseudoerp didn't take them, for 2 different reasons; the list is in the support file.",
+    "part": "line23",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line24",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6811,12 +6876,18 @@
   "check": "IA-P4-backlog-rolls-up",
   "output": "card",
   "typed": false,
-  "parts": 185,
-  "kept": 184,
+  "parts": 177,
+  "kept": 175,
   "dropped": [
    {
-    "part": "line30",
-    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
+    "part": "line23",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line24",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6840,8 +6911,8 @@
   "check": "IA-P5-kylor-words",
   "output": "card",
   "typed": false,
-  "parts": 59,
-  "kept": 59,
+  "parts": 58,
+  "kept": 58,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6856,6 +6927,147 @@
   "quantifiers_not_checked": [
    "  confirm: 264 of the 3,538 products have no picture; the products file names no picture for them: \"Product ITEM-1687\" (ITEM-1687), \"Product ITEM-2271\" (ITEM-2271), \"Product ITEM-3269\" (ITEM-3269) and 261 more.",
    "Going out: Orders [Up to date]: Reps sent 139 orders from their iPads, and all 139 are saved in eCat. Orders are emailed, not sent to an ERP."
+  ]
+ },
+ {
+  "case": "IA-E-A-own-yes",
+  "check": "IA-E-A-own-yes",
+  "output": "card",
+  "typed": false,
+  "parts": 88,
+  "kept": 88,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 139 of the 1,179 products have no picture; the products file names no picture for them: \"Product ITEM-5150\" (ITEM-5150), \"Product ITEM-1228\" (ITEM-1228), ITEM-8612 and 136 more.",
+   "Coming in: Product stories [Up to date]: Last updated November 18. No product added since then lacks a story.",
+   "Going out: Orders [Up to date]: Reps sent 131 orders from their iPads, and all 131 are saved in eCat. Orders are emailed, not sent to an ERP."
+  ]
+ },
+ {
+  "case": "IA-E-B-supercat-fixing",
+  "check": "IA-E-B-supercat-fixing",
+  "output": "card",
+  "typed": false,
+  "parts": 177,
+  "kept": 175,
+  "dropped": [
+   {
+    "part": "line23",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line24",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: \"Product ITEM-9468\" (ITEM-9468), \"Product ITEM-8454\" (ITEM-8454), \"Product ITEM-4553\" (ITEM-4553) and 5,034 more."
+  ]
+ },
+ {
+  "case": "IA-E-C-support-only-warning",
+  "check": "IA-E-C-support-only-warning",
+  "output": "card",
+  "typed": false,
+  "parts": 85,
+  "kept": 83,
+  "dropped": [
+   {
+    "part": "line26",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line27",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 41 of the 5,649 products have no picture; the products file names no picture for them: ITEM-3819, ITEM-2932, ITEM-1172 and 38 more.",
+   "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
+  ]
+ },
+ {
+  "case": "IA-E-D-one-order-one-row",
+  "check": "IA-E-D-one-order-one-row",
+  "output": "card",
+  "typed": false,
+  "parts": 59,
+  "kept": 59,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 17 of the 2,145 products have no picture; the products file names no picture for them: ITEM-5597, ITEM-2679, ITEM-1713 and 14 more."
+  ]
+ },
+ {
+  "case": "IA-E-E-no-hedges",
+  "check": "IA-E-E-no-hedges",
+  "output": "card",
+  "typed": false,
+  "parts": 88,
+  "kept": 88,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 139 of the 1,179 products have no picture; the products file names no picture for them: \"Product ITEM-5150\" (ITEM-5150), \"Product ITEM-1228\" (ITEM-1228), ITEM-8612 and 136 more.",
+   "Coming in: Product stories [Up to date]: Last updated November 18. No product added since then lacks a story.",
+   "Going out: Orders [Up to date]: Reps sent 131 orders from their iPads, and all 131 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
  }
 ]

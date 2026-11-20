@@ -14,7 +14,8 @@ for one client or one case.
                         fact holds it
     cause_requires_fact a row that says why (its "why it matters" part) cites a fact about the cause: a catalog matters
                         line or the message itself, server code, or the client's own setup or record
-    choice_in_options   a Confirm row's reply choices are the catalog's, and only those (message_catalog.CHOICES)
+    choice_in_options   a Confirm row's yes is its own entry's (or pattern's) text exactly, then "No, fix it:";
+                        a lost line never says nothing changes; a SuperCat row draws no box and no steps
     banned_words        no "Not written yet", "retired" or "main picture" on a row
 """
 
@@ -34,8 +35,7 @@ from facts import CAUSE_METRICS  # noqa: E402
 
 BANNED = P.BANNED  # Kylor's flagged phrases, one list (rules/patterns.py)
 CAUSE_SOURCES = ("server_code", "context_record")
-CHOICE_TEXT = {"part.yes": "[ ] Yes, this is right as it is.", "box.no": "[ ] " + P.text("box.no"),
-               "box.notes": P.text("box.notes")}
+CHOICE_TEXT = {"box.no": "[ ] " + P.text("box.no")}
 ORDER_PATTERNS = ("row.stuck", "row.older", "row.no_customer_number", "row.warehouse", "row.no_answer", "row.catalog",
                   "row.rollup")
 
@@ -63,14 +63,37 @@ def cause_requires_fact(row: dict, reg, inputs: dict) -> str | None:
     return "says why it matters with no cited fact about the cause"
 
 
+def expected_yes(row: dict) -> str:
+    """The yes box a Confirm row must say, worked out again from where its words come from: the catalog entry's own yes
+    (message_catalog.yes_text) for a catalog row, else its pattern's yes part with the row's slots."""
+    src = row.get("yes_src") or {}
+    if src.get("entry"):
+        return MC.yes_text(MC.BY_ID[src["entry"]], src["feed"], src["groups"])
+    if src.get("pattern"):
+        return P.row_parts(src["pattern"], **src["slots"]).get("yes", "")
+    return ""
+
+
 def choice_in_options(row: dict, reg, inputs: dict) -> str | None:
-    if row.get("kind") != "confirm":
-        return None
+    """A Confirm row's two boxes are its own yes (exactly the entry's or pattern's words) and "No, fix it:"; a yes on
+    an entry whose effect loses a line or a file never says nothing changes; a row SuperCat fixes draws no box and no
+    steps (PLUMBING E, A and B)."""
     text = row.get("text") or ""
     boxes = re.findall(r"(?m)^\[ \] .*$", text)
-    want = [CHOICE_TEXT[c] for c in MC.CHOICES if c != "box.notes"]
-    if len(boxes) != len(want) or not all(b.startswith(w) for b, w in zip(boxes, want)) or CHOICE_TEXT["box.notes"] not in text:
-        return f"reply choices aren't the catalog's: {boxes}"
+    if row.get("kind") == "supercat":
+        if boxes or "What to do:" in text or re.search(r"(?m)^\d+\. ", text):
+            return "a row SuperCat fixes asks the client a question or gives steps"
+        return None
+    if row.get("kind") != "confirm":
+        return None
+    want = expected_yes(row)
+    if not want.startswith("Yes, "):
+        return f"a Confirm row with no yes text of its own: {want!r}"
+    if boxes != ["[ ] " + want, CHOICE_TEXT["box.no"]]:
+        return f"reply choices aren't the row's own: {boxes}"
+    entry = MC.BY_ID.get((row.get("yes_src") or {}).get("entry") or "")
+    if entry and entry["effect"] in MC.LOST_EFFECTS and re.search(r"(?i)nothing changes|right as it is", want):
+        return f"a lost line's yes says nothing changes: {want!r}"
     return None
 
 

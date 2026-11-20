@@ -498,14 +498,17 @@ def _row_check_cases(fails: list[str]) -> None:
                                      "error=unknown date format"]], "orders": {"waiting": []}}
     import message_catalog as MC
     hit = MC.classify("Inventory", "error", inputs["messages"][0][1])
-    good = {"kind": "confirm", "text": "Item ITEM-1 is here.\nWhy it matters: x\n[ ] Yes, this is right as it is. y\n"
-            "[ ] No, fix it:\n1. z\nNotes: ________", "cites": ["f1", "f2"], "values": ["ITEM-1"],
-            "parts": ["issue", "why", "yes", "no", "notes"]}
+    yes = MC.yes_text(hit["entry"], "Inventory", hit["groups"])  # the entry's own yes (PLUMBING E, A)
+    good = {"kind": "confirm", "text": f"Item ITEM-1 is here.\nWhy it matters: x\n[ ] {yes}\n"
+            "[ ] No, fix it:\n1. z", "cites": ["f1", "f2"], "values": ["ITEM-1"],
+            "parts": ["issue", "why", "yes", "no"],
+            "yes_src": {"entry": hit["entry"]["id"], "feed": "Inventory", "groups": hit["groups"]}}
     seeded = {
         "fact_ids_resolve": dict(good, cites=["f1", "f99"]),
         "codes_verbatim": dict(good, values=["ITEM-2"]),
         "cause_requires_fact": dict(good, cites=["f1"]),
-        "choice_in_options": dict(good, text=good["text"].replace("[ ] No, fix it:", "[ ] Maybe:")),
+        "choice_in_options": dict(good, text=good["text"].replace(yes, "Yes, this is right as it is. Nothing changes "
+                                                                   "on the iPads.")),
         "still_true": dict(good, still={"file": "Inventory", "identity": list(MC.identity(hit)), "latest": "x"}),
         "banned_words": dict(good, text=good["text"] + " It was retired."),
     }
@@ -562,7 +565,7 @@ def main() -> int:
                     # Kylor, 2026-11-19: a related item asks one question, no "why"; "On record" goes to the support
                     # file unless it changes what the client does
                     why = [] if r.get("pattern") == "row.related" else ["why"]
-                    need = ["issue"] + why + (["steps"] if r["kind"] == "attention" else ["yes", "no", "notes"])
+                    need = ["issue"] + why + {"attention": ["steps"], "supercat": []}.get(r["kind"], ["yes", "no"])
                     on_row = r["parts"][-1] == "record" and "\nOn record: " in r["text"]
                     if r["parts"][:len(need)] != need or on_row == bool(r.get("on_record")) or (
                             not on_row and not r["on_record"].startswith("On record: ")):
@@ -570,7 +573,7 @@ def main() -> int:
                     if first.startswith(("What's wrong", "What we see", "Reps sent", "Follows", "Sent by hand")):
                         fails.append(f"{code} {ln['file']}: a v0.7 row that doesn't open with the issue: {first[:60]!r}")
                     if r["kind"] == "confirm" and not all(v in r["text"] for v in (
-                            "\n[ ] Yes, this is right as it is. ", "\n[ ] No, fix it:\n1. ", "\nNotes: ")):
+                            "\n[ ] Yes, ", "\n[ ] No, fix it:\n1. ")):
                         fails.append(f"{code} {ln['file']}: a Confirm row without its drawn reply choices")
                     if r["kind"] == "attention" and "\nWhat to do:\n1. " not in r["text"]:
                         fails.append(f"{code} {ln['file']}: a row whose fix isn't numbered steps")

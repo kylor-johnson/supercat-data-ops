@@ -312,8 +312,57 @@ def check_fixture() -> list[str]:
     return bad
 
 
+HEDGES = re.compile(r"\b(?:may|might|probably|likely|unless)\b", re.I)
+
+
+def check_row_text(catalog=None) -> list[str]:
+    """Each entry that can be a row carries its own words (PLUMBING E, A to C): a why that names what a rep or the
+    office sees, on every file it can be on; a yes of its own where it can be Confirm, which never says nothing changes
+    on an entry that loses a line or a file; a fix (or SuperCat's to-do where SuperCat fixes it); no hedge in its say,
+    matters or yes (eCat's own words quoted aside)."""
+    bad = []
+    for e in catalog or MC.CATALOG:
+        rows = set(e["row"].values()) if isinstance(e["row"], dict) else {e["row"]}
+        if rows == {"support_only"}:
+            continue
+        g = {k: "X1" for k in re.compile(e["match"]).groupindex}
+        for feed in e["feeds"] or ("Products", "Portal Orders", "Customers", "Images", "Option Groups"):
+            if MC.row_of(e, feed) == "support_only":
+                continue
+            w = MC.why(e, feed, g)
+            if not MC.SEES_WORDS.search(w):
+                bad.append(f"{e['id']} on {feed}: the why names nothing a rep or the office sees: {w!r}")
+        if "confirm" in rows:
+            if not e.get("yes"):
+                bad.append(f"{e['id']}: can be Confirm and has no yes of its own")
+            elif e["effect"] in MC.LOST_EFFECTS and re.search(r"(?i)nothing changes|right as it is", e["yes"]):
+                bad.append(f"{e['id']}: loses a line and its yes says nothing changes")
+            elif not e["yes"].startswith("Yes, "):
+                bad.append(f"{e['id']}: its yes doesn't start \"Yes, \"")
+        if not (e.get("fix") or e.get("todo")):
+            bad.append(f"{e['id']}: no fix of its own")
+        if e["fixer"] == "supercat" and not e.get("todo"):
+            bad.append(f"{e['id']}: SuperCat fixes it and it has no to-do")
+        for k in ("say", "matters", "yes"):
+            if HEDGES.search(re.sub(r"\"[^\"]*\"", "", e.get(k) or "")):
+                bad.append(f"{e['id']}: its {k} hedges: {e[k]!r}")
+        if re.search(r"\b(?:pictures|option pictures) file\b", " ".join(str(e.get(k) or "") for k in ("fix", "say"))):
+            bad.append(f"{e['id']}: names a pictures file (pictures are a folder)")
+    return bad
+
+
+def seeded_row_text() -> list[str]:
+    """Each rule of check_row_text catches its seeded wrong case."""
+    e = dict(MC.BY_ID["line_value_after_quote"])
+    cases = {"no yes": dict(e, yes=""), "nothing changes": dict(e, yes="Yes, this is right as it is. Nothing changes."),
+             "hedge": dict(e, matters="The line may be gone, so reps can't see it."),
+             "no rep": dict(e, matters="That code is in the file twice.", effect="loaded_with_change"),
+             "no fix": dict(e, fix="", todo=""), "pictures file": dict(e, fix="Correct it in the pictures file.")}
+    return [f"seeded case not caught: {k}" for k, c in cases.items() if not check_row_text([c])]
+
+
 def run() -> list[str]:
-    bad = check_entries() + check_names() + check_reader() + check_fixture()
+    bad = check_entries() + check_names() + check_reader() + check_fixture() + check_row_text() + seeded_row_text()
     code_bad, n = check_code_cites()
     if n:
         print(f"code cites: evaluated {n} of {sum(len(e['code']) for e in MC.CATALOG)}")

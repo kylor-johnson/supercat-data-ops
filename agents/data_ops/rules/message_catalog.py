@@ -168,7 +168,7 @@ CATALOG: list[dict] = [
          effect="line_refused", fixer="client", line_trust="file_line",
          matters="That line's record did not come in from this file: quote marks inside its values broke the line.",
          row=REFUSED_ROW,
-         say=L_ + " was skipped: quote marks in it broke the line{text??, probably here: {text}|}.",
+         say=L_ + " was skipped: quote marks in it broke the line{text??, near: {text}|}.",
          code=["app/models/file_reader.rb:66-80"]),
     dict(id="line_csv_other", feeds=None, severity=("warning",),
          match=r"^(?!.*(?:Any value after quoted field|Unclosed quoted field))" + PFX[1:] + r"(?P<detail>[^,]+?) (?:in line 1\.|\(line 1\)\.)$",
@@ -216,7 +216,7 @@ CATALOG: list[dict] = [
          match=HPFX + r"Field name (?P<column>.+) is unknown\.$",
          effect="value_dropped", fixer="client", line_trust="header",
          matters="eCat doesn't read a column by that name, so its values were not loaded; nothing a rep sees changes "
-                 "unless the column was meant for eCat.",
+                 "when the column wasn't meant for eCat.",
          row="support_only",
          say="The {file} file's column \"{column}\" isn't one eCat reads, so its values were not loaded.",
          code=["app/models/importer.rb:128-131", "app/services/importer/transformer.rb:262-270"]),
@@ -269,7 +269,7 @@ CATALOG: list[dict] = [
                      r"(?!Invalid line ending)(?!Illegal quoting in line 1)(?!Unclosed quoted field in line 1)"
                      r"(?!Any value after quoted field)(?P<detail>.*?) (?P<ref>" + UUID + r")$",
          effect="file_skipped", fixer="supercat", line_trust="file_line",
-         matters="eCat stopped on an error of its own and kept what it had before; the file may be fine.",
+         matters="eCat stopped on an error of its own and kept what it had before.",
          row="attention",
          say="The {file} file was not loaded: eCat hit an error of its own{line?? at line {line}|} "
              "(\"{detail}\", eCat reference {ref}).",
@@ -644,7 +644,7 @@ CATALOG: list[dict] = [
          match=PPFX + ORIG_ITEM + r"The following scan group codes are already used as (?P<what>an item number|a UPC code): "
                                   r"(?P<codes>.+?)\.?$",
          effect="info", fixer="client", line_trust="file_line",
-         matters="The product came in; scanning one of those codes may find another item first.",
+         matters="The product came in, and another item has the same code, so a rep scanning that code on the iPad can get the other item.",
          row="support_only",
          say="Item {item??{item}|{row_item??{row_item}|without a number}}{line?? (line {line} of the products file)|} came in with scan codes already used as "
              "{what}: {codes}.",
@@ -1153,6 +1153,239 @@ CATALOG: list[dict] = [
          code=["app/models/importer/org_importer.rb:1260-1268"]),
 ]
 
+
+# ------------------------------------------------------------------------------------------------ each entry's own row
+# (plan/tasks/PLUMBING.md, the orchestrator's read of Builder D's pages, A to C). Every entry that can be a row carries
+# its own words: `yes` (the Confirm row's yes box, whole), `fix` (the correction itself, one step, said for whoever
+# builds the file; the step that gets it to eCat follows from the file's sender, FIX_SENT), `todo` (SuperCat's own
+# to-do where the fixer is SuperCat, for the support file) and a `matters` line that names what a rep or the office
+# sees (SEES; rules/test_message_catalog.py and rules/test_page_gates.py hold every entry to it). A yes may never say
+# nothing changes on an entry whose effect loses a line or a file (LOST_EFFECTS). Folders are not files: a picture is
+# fixed in the picture and uploaded again, never "in the pictures file" (FOLDERS).
+LOST_EFFECTS = ("line_refused", "file_skipped")
+FOLDERS = {"Images": "the FTP pictures folder", "Option Images": "the FTP option pictures folder",
+           "Product Image Downloads": "the picture links in the products file"}
+SEES_WORDS = re.compile(r"\b(?:[Rr]eps?|iPads?|Sales Portal|office)\b")
+# what a rep or the office sees when a line of this file is lost, or the whole file isn't used (the file's page name)
+SEES = {
+    "line_refused": {
+        "Customers": "Reps can't find that customer on the iPad or order for it.",
+        "Products": "Reps don't see that product on the iPad, or see it with its old details.",
+        "Product supplements": "Reps see that product with its old details on the iPad.",
+        "Inventory": "Reps see no stock for that line's item on the iPad.",
+        "Sales Portal orders": "Reps see that customer's order history in the Sales Portal without what that line holds.",
+        "Sales Portal invoices": "Reps see that customer's invoice history in the Sales Portal without what that line "
+                                 "holds.",
+        "Shipment tracking": "Reps see that invoice in the Sales Portal without the tracking that line holds.",
+        "Categories": "Reps browsing on the iPad don't see what that line adds.",
+        "Option groups": "Reps don't get that option group's choices on the iPad.",
+        "Contract prices": "Reps don't see that contract price on the iPad.",
+        "Product stories": "Reps see that product's old story on the iPad.",
+        "Pictures": "Reps don't see that picture on the iPad.",
+        "Option pictures": "Reps don't see that option picture on the iPad.",
+        "Saved cards": "Reps aren't offered that card when they order for that customer.",
+        "Users": "That person can't use eCat as a rep until the line comes in.",
+        "*": "Reps don't see what that line holds on the iPad.",
+    },
+    "file_skipped": {
+        "Sales Portal orders": "Reps see the Sales Portal's order history as the last file left it.",
+        "Sales Portal invoices": "Reps see the Sales Portal's invoice history as the last file left it.",
+        "Shipment tracking": "Reps see the Sales Portal's tracking as the last file left it.",
+        "Sales history": "Reps see sales history on the iPad as the last update left it.",
+        "*": "Reps see what the last {file:lower} file brought on the iPad until one comes in.",
+    },
+}
+_L = "{line??line {line}|that line}"
+ROW_TEXT = {
+    # the file as it arrives: a lost line, by the file it is in
+    "line_value_after_quote": dict(yes="Yes, " + _L + " can stay out: nothing on it is needed in eCat.",
+                                   fix="On " + _L + ", put the closing quote mark right before the comma, or take the "
+                                       "quote marks out."),
+    "line_unclosed_quote": dict(yes="Yes, " + _L + " can stay out: nothing on it is needed in eCat.",
+                                fix="On " + _L + ", close the quote mark that is left open, or take it out."),
+    "line_illegal_quoting": dict(yes="Yes, " + _L + " can stay out: nothing on it is needed in eCat.",
+                                 fix="On " + _L + ", take out the quote marks inside the values."),
+    "line_csv_other": dict(yes="Yes, " + _L + " can stay out: nothing on it is needed in eCat.",
+                           fix="Correct " + _L + " so each value is plain text between commas."),
+    "line_bad_characters": dict(yes="Yes, " + _L + " can stay out: nothing on it is needed in eCat.",
+                                fix="Save the file as UTF-8 text, or take out the odd characters on " + _L + "."),
+    "fields_count": dict(yes="Yes, " + _L + " can stay out: nothing on it is needed in eCat.",
+                         fix="Give " + _L + " one value per column: a comma inside a value needs quote marks around "
+                             "that value."),
+    "value_unreadable_refused": dict(yes="Yes, " + _L + " can stay out: nothing on it is needed in eCat.",
+                                     fix="Correct the {field} on " + _L + " to the kind of value eCat expects there."),
+    "value_unreadable_ari": dict(yes="Yes, " + _L + " can stay out: nothing on it is needed in eCat.",
+                                 fix="Correct the {field} on " + _L + " to the kind of value eCat expects there."),
+    "model_invalid_ari": dict(yes="Yes, " + _L + " can stay out: nothing on it is needed in eCat.",
+                              fix="Fill in or correct the {field:lower} on " + _L + "."),
+    "generic_line_error": dict(yes="Yes, " + _L + " can stay out: nothing on it is needed in eCat.",
+                               fix="Correct " + _L + " as eCat's message says."),
+    "crash_on_line": dict(yes="Yes, " + _L + " can stay out: nothing on it is needed in eCat.",
+                          fix="", todo="Find why eCat errs on " + _L + " of the {file:lower} file and fix it.",
+                          matters="eCat hit an error of its own on that line and left the record out."),
+    # whole files
+    "file_bad_header": dict(fix="Make the file's first line its column names, saved as plain UTF-8 text."),
+    "too_many_errors": dict(fix="Correct the lines that didn't come in (the first ones are the same problem most "
+                                "times)."),
+    "column_missing": dict(fix="Add the missing column to the file."),
+    "column_required_fatal": dict(fix="Add the {column} column to the file."),
+    "no_rows": dict(fix="Check the export that makes the file: it sent no lines."),
+    "import_crashed": dict(fix="", todo="Find eCat's error on the {file:lower} file and fix it, then run the file "
+                                        "again."),
+    "crash_stopped_file": dict(fix="", todo="Find eCat's error at line {line} of the {file:lower} file and fix it, then "
+                                            "run the file again."),
+    "run_gave_up": dict(fix="", todo="Find why eCat gave up on the {file:lower} file and run it again."),
+    "part_files_failed": dict(fix="", todo="Find why the products part files didn't join and run them again."),
+    "sales_history_not_built": dict(fix="", todo="Find why the sales history job failed and run it again."),
+    "picture_folder_missing": dict(fix="", todo="Find why eCat couldn't open the picture folder and run it again."),
+    "file_not_converted": dict(fix="Correct the JSON eCat couldn't turn into a file, then send it again.",
+                               matters="The file was sent as JSON and could not be turned into a file eCat reads, so "
+                                       "reps see what the last good file brought."),
+    "part_file_fields_count": dict(fix="Give line {part_line} of {part_file} one value per column."),
+    "portal_not_sorted": dict(fix="Sort the file by {column}, so each {number}'s lines are together."),
+    # customers
+    "customer_price_level_unknown": dict(fix="Give that customer a default price code that is one of your price "
+                                             "levels."),
+    "customer_code_taken": dict(yes="Yes, customer {customer} doesn't need the address on line {line}.",
+                                fix="Put customer {customer}'s lines together in the file, one after another.",
+                                matters="The first copy of the customer came in; the address on this line isn't "
+                                        "offered to reps on the iPad."),
+    "customer_shipto_invalid": dict(yes="Yes, customer {customer} doesn't need that ship-to address.",
+                                    fix="Correct that ship-to address of customer {customer}: {problems}."),
+    "customer_invalid": dict(fix="Correct customer {customer}: {problems}."),
+    "customer_no_code": dict(fix="Give " + _L + " a customer number."),
+    "customer_line_error": dict(fix="", todo="Find why eCat turned down " + _L + " of the customers file and fix "
+                                             "it."),
+    "customer_no_shipto": dict(fix="Correct customer {customer}'s ship-to addresses (each one's line says what is "
+                                   "wrong)."),
+    "customer_brand_unknown": dict(yes="Yes, those brand codes are meant for brands eCat doesn't carry.",
+                                   fix="Change customer {customer}'s brand codes to brands eCat has.",
+                                   matters="The customer came in, but the brands it is limited to aren't in eCat, so "
+                                           "reps don't see the limit work as meant."),
+    # products
+    "required_value_blank_kept": dict(yes="Yes, " + _L + " is right with no {column}.",
+                                      fix="Fill in the {column} on " + _L + ".",
+                                      matters="eCat took that line in with that value empty, so reps see it without "
+                                              "one on the iPad."),
+    "option_group_no_options": dict(yes="Yes, that group is meant to have no choices.",
+                                    fix="List that group's options on line {line}."),
+    "option_group_codes_unknown": dict(yes="Yes, the group is right without those options.",
+                                       fix="Add those options to the options file, or take them off line {line}."),
+    "inventory_duplicate_line": dict(yes="Yes, both lines for that item and warehouse are meant.",
+                                     fix="Keep one line per item and warehouse."),
+    "inventory_warehouse_unknown": dict(fix="Use a warehouse code set up in eCat on line {line}."),
+    "inventory_option_unknown": dict(fix="Use an option code that is in your options file on line {line}."),
+    "inventory_arrival_date_unread": dict(yes="Yes, that stock doesn't need a next arrival date.",
+                                          fix="Write the date on line {line} as month/day/year."),
+    "story_line_error": dict(yes="Yes, that product's old story is right.",
+                             fix="", todo="Find why eCat errs on line {line} of the product stories file and fix it."),
+    "product_code_unknown": dict(fix="Add {kind} code \"{code}\" to your categories, or use one you have."),
+    "product_discount_level_unknown": dict(fix="Use one of your price levels as that item's discount price level."),
+    "product_brand_missing_autocreate": dict(fix="Fill in that item's {column}."),
+    "product_no_category": dict(yes="Yes, that item is meant to be in no category.",
+                                fix="Give that item a category."),
+    "product_no_collection": dict(yes="Yes, that item is meant to be in no collection.",
+                                  fix="Give that item a collection."),
+    "product_no_brand": dict(yes="Yes, that item is meant to have no brand.", fix="Give that item a brand."),
+    "products_put_in_other": dict(yes="Yes, those items belong under Other.", fix="Give those items a category.",
+                                  matters="Reps find those products only under the category Other on the iPad."),
+    "product_listed_twice": dict(yes="Yes, the last line for item {item} is the one to use.",
+                                 fix="Keep one line for item {item}.",
+                                 matters="The item is in the file more than once and only its last line counts, so "
+                                         "reps don't see anything different on its earlier lines."),
+    "picture_name_refused": dict(yes="Yes, that picture isn't needed.",
+                                 fix="Rename picture \"{image}\" without slashes or brackets, in the file and on the "
+                                     "FTP pictures folder.",
+                                 matters="Reps don't see that picture on the iPad: eCat won't take picture names with "
+                                         "a slash or brackets in them."),
+    "picture_limit": dict(yes="Yes, the first {max} pictures are enough for that item.",
+                          fix="Name at most {max} pictures on that item's line.",
+                          matters="Reps see the product's first pictures on the iPad, up to the limit; the rest "
+                                  "named on its line don't show."),
+    "product_text_cut": dict(yes="Yes, the start of that {field} is enough.",
+                             fix="Shorten that item's {field} to {max} characters."),
+    "product_option_type_unknown": dict(yes="Yes, column \"{column}\" isn't meant for eCat.",
+                                        fix="Rename column \"{column}\" to an option type eCat has, or take it out.",
+                                        matters="eCat has no option type by that name, so reps see no choices from "
+                                                "that column on any product."),
+    "product_option_group_unknown": dict(yes="Yes, that item needs no option group {code}.",
+                                         fix="Add option group {code} to the option groups file, or take it off that "
+                                             "item."),
+    "product_option_flag_unread": dict(fix="Correct the {field} column on line {line}."),
+    "product_upc_length": dict(yes="Yes, that item doesn't need its barcode in eCat.",
+                               fix="Correct that item's barcode to 11 or 12 digits.",
+                               matters="The product came in without its barcode, so a rep scanning it on the iPad "
+                                       "doesn't find it."),
+    "product_upc_check_digit": dict(fix="Correct that item's barcode."),
+    "product_upc_twice": dict(fix="Give item {item} its own barcode."),
+    "product_upc_other": dict(yes="Yes, that item doesn't need its barcode in eCat.",
+                              fix="Correct the barcode on line {line}.",
+                              matters="The product came in without its barcode, so a rep scanning it on the iPad "
+                                      "doesn't find it."),
+    "product_invalid": dict(fix="Correct that item: {problem}."),
+    "product_line_error": dict(fix="", todo="Find why eCat turned down that item and fix it."),
+    "supplement_has_prices": dict(yes="Yes, that line's prices aren't meant to change the product.",
+                                  fix="Take the prices off that line of the product supplements file."),
+    # options, matrix, categories and the rest
+    "matrix_combination_missing": dict(yes="Yes, those choices of item {item} need no matrix price.",
+                                       fix="Add matrix lines for item {item}'s option sets {groups}.",
+                                       matters="Reps see no matrix price for some choices of that item on the iPad."),
+    "matrix_group_unknown": dict(yes="Yes, that matrix line isn't needed.",
+                                 fix="Use an option group from your option groups file on line {line}.",
+                                 matters="That matrix line names an option group eCat doesn't have, so reps never see "
+                                         "it price a choice."),
+    "matrix_product_not_matrixed": dict(yes="Yes, that matrix line isn't needed.",
+                                        fix="Set item {item} to use option group {code} as a matrix, or take line "
+                                            "{line} out.",
+                                        matters="The item doesn't use that option group as a matrix, so reps never see "
+                                                "that line price a choice."),
+    "riser_group_unknown": dict(yes="Yes, that riser price isn't needed.",
+                                fix="Use an option group from your option groups file on line {line}."),
+    "taxonomy_type_unknown": dict(yes="Yes, line {line} isn't meant to be in your categories.",
+                                  fix="Make line {line}'s type brand, collection, group or category."),
+    "taxonomy_parent_unknown": dict(yes="Yes, line {line} can stay out of your categories.",
+                                    fix="Add its parent {type} \"{code}\" to the file, above line {line}."),
+    "contract_value_blank": dict(fix="Fill in the {column} on " + _L + "."),
+    "portal_value_blank": dict(yes="Yes, " + _L + " can stay out of the Sales Portal.",
+                               fix="Fill in the {column} on " + _L + ".",
+                               matters="Reps see that order or invoice in the Sales Portal without what that line "
+                                       "holds; its item lines still came in."),
+    "invoice_return_quantity": dict(yes="Yes, line {line} can stay out of the Sales Portal.",
+                                    fix="Correct the quantity on line {line}."),
+    "card_value_wrong": dict(yes="Yes, that card isn't needed.", fix="Correct the card on line {line}.",
+                             matters="That saved card did not come in, so reps aren't offered it when they order for "
+                                     "that customer."),
+    "user_group_unknown": dict(yes="Yes, that user isn't needed.",
+                               fix="Use a user group set up in eCat on line {line}."),
+    # pictures (a folder, not a file)
+    "picture_not_srgb": dict(yes="Yes, the colours of {image} look right on the iPad.",
+                             fix="Open {image}, save it in the sRGB colour profile, and upload it again to the FTP "
+                                 "pictures folder under the same name.",
+                             say="Picture {image} came in, but it was saved in a print colour profile (CMYK) instead "
+                                 "of the screen one (sRGB), so its colours can look off on the iPad.",
+                             matters="Reps see that picture's colours off on the iPad: it is saved for print (CMYK), "
+                                     "not for screens (sRGB)."),
+    "picture_failed": dict(yes="Yes, picture {image} isn't needed.",
+                           fix="Save {image} again as a plain JPEG or PNG and upload it to the FTP pictures folder "
+                               "under the same name.",
+                           matters="Reps don't see that picture on the iPad: eCat could not resize it, set it aside "
+                                   "and won't try it again."),
+    "picture_prep_failed": dict(yes="Yes, picture {image} isn't needed.", fix="",
+                                todo="Fix eCat's TIFF step for names with a space, or rename {image} without spaces.",
+                                matters="Reps don't see that picture on the iPad: eCat's step for TIFF pictures fails "
+                                        "on a name with a space and tries again each time it runs."),
+}
+# Entries whose row is support-only: no rep or office sees a difference (Kylor: a warning on a line that still came in
+# is support-only unless a rep sees a difference). A code in the file twice keeps its first copy.
+SUPPORT_ONLY = ("taxonomy_code_twice", "option_group_twice")
+for _e in CATALOG:
+    _t = ROW_TEXT.get(_e["id"], {})
+    for _k in ("yes", "fix", "todo", "matters", "say"):
+        if _k in _t:
+            _e[_k] = _t[_k]
+    if _e["id"] in SUPPORT_ONLY:
+        _e["row"] = "support_only"
+
 # The read that collected the real message shapes (2026-11-20, L1 to L6 and L13; the eight's saved Nov 19 reads hold the
 # rest): one org, a window, one example per masked shape. Bind with read_guard.bind(MESSAGE_SHAPES_SQL, org,
 # window=("import_events", "created_at"), binds={"from": ..., "to": ...}). Raw results stay private
@@ -1204,7 +1437,6 @@ PAGE_WORDS = [
     (r"\bbecause\b", "as"),
     (r"\bsorted by\b", "in the order of"),
     (r"\bis never closed\b", "isn't closed"),
-    (r"\bhad probably already created\b", "may already have created"),  # a cause the data shows only in part
     (r"\bprobably here: ", "eCat points here: "),
     (r"\bonly its last line was used\b", "its last line is the one used"),
     (r"\bsee only the start\b", "see just the start"),
@@ -1304,10 +1536,44 @@ def say(entry: dict, feed: str, groups: dict) -> str:
     return P.render(entry["say"], slots)
 
 
+
+def _slots(feed: str, groups: dict) -> dict:
+    slots = {k: (plain(v) if k in PLAIN_GROUPS else v) for k, v in groups.items()}
+    slots["file"] = file_name(feed).lower() if not file_name(feed).startswith("Sales Portal") else file_name(feed)
+    return slots
+
+
+def why(entry: dict, feed: str, groups: dict | None = None) -> str:
+    """The entry's why line: its own matters line, followed, where that names nothing a rep or the office sees, by what
+    a rep sees when a line of this file is lost or the file isn't used (SEES)."""
+    m = P.render(entry["matters"], _slots(feed, groups or {})) if "{" in entry["matters"] else entry["matters"]
+    if SEES_WORDS.search(m) or entry["effect"] not in SEES:
+        return m
+    by = SEES[entry["effect"]]
+    return m + " " + P.render(by.get(file_name(feed), by["*"]), {"file": file_name(feed)})
+
+
+def yes_text(entry: dict, feed: str, groups: dict) -> str:
+    """The Confirm row's yes box, whole: the entry's own words (choice_in_options checks the row says exactly this)."""
+    if not entry.get("yes"):
+        raise KeyError(f"{entry['id']}: a Confirm row with no yes text of its own")
+    return P.render(entry["yes"], _slots(feed, groups))
+
+
+def fix_text(entry: dict, feed: str, groups: dict) -> str:
+    """The correction itself, from the entry (empty when the fixer is SuperCat)."""
+    return P.render(entry.get("fix") or "", _slots(feed, groups))
+
+
+def todo_text(entry: dict, feed: str, groups: dict) -> str:
+    """SuperCat's to-do for the support file: the entry's own, or its correction where SuperCat builds the file."""
+    t = entry.get("todo") or entry.get("fix") or ""
+    return P.render(t, _slots(feed, groups))
+
 # ------------------------------------------------------------------------------------------------ rows (Builder B)
 # A Confirm row's reply choices, as pattern ids (rules/patterns.py): every Confirm row draws these and only these
 # (run_rules' choice_in_options check).
-CHOICES = ("part.yes", "box.no", "box.notes")
+CHOICES = ("part.yes", "box.no")
 # Groups that place a message (its line, a record or character position, a count, eCat's reference) but don't say what
 # the problem is about: two messages that differ only in these are the same problem on a later file.
 PLACE_GROUPS = ("line", "record", "part_line", "other_line", "count", "more", "ref", "max", "length")

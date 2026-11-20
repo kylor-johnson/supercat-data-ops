@@ -153,6 +153,10 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
   thing to do so future imports stay right. No explanation. (Nov 19)
 - **A lost or unsaved order: confirm, check, recover:** 1) confirm it's a real order; 2) check whether it's already in
   the ERP, by name; if it is, nothing to do; 3) if it isn't, how to recover it. (Nov 19)
+- **SuperCat is fixing:** a row whose fix is SuperCat's (SuperCat builds the file, or the cause is eCat's own) is not a
+  question to the client's admin: one status, "SuperCat is fixing", the value named, no yes or no and no steps; it is
+  SuperCat's to-do in the support file. A warning on a line that still came in is support-only unless a rep sees a
+  difference, and every row's why names what a rep or the office sees. (Nov 20)
 
 ## Two rewrites, from the rerun page
 
@@ -167,7 +171,7 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-297 patterns: 16 row situations (opener, why it matters, numbered steps, on record), 118 sentence situations, and 163 words, headings and phrases that fill other patterns' slots.
+301 patterns: 17 row situations (opener, why it matters, numbered steps, on record), 123 sentence situations, and 161 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -175,6 +179,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `word.ok`: Up to date (rests on: **Up to date** and **Not set up** stand.)
 - `word.unset`: Not set up (rests on: **Up to date** and **Not set up** stand.)
 - `word.live`: Live (rests on: **"Live"** for a file loaded once)
+- `word.supercat`: SuperCat is fixing (rests on: **SuperCat is fixing:**)
 - `word.status`: {word}. (rests on: **Up to date** and **Not set up** stand.)
 
 **head**
@@ -192,12 +197,11 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `part.again`: To stop it happening again: {x} (rests on: **Where a setting would stop it happening again,**)
 - `part.record`: On record: {x} (rests on: **On record is for support:**)
 - `part.ongoing`: From now on: {x} (rests on: **A change that can't be stopped says so:**)
-- `part.yes`: Yes, this is right as it is. {x} (rests on: A Confirm row draws its reply choices)
+- `part.yes`: {x} (rests on: A Confirm row draws its reply choices)
 - `part.conds`: This only works if {conds:list}. (rests on: **Plain words a client can act on:**)
 
 **box**
 - `box.no`: No, fix it: (rests on: A Confirm row draws its reply choices)
-- `box.notes`: Notes: ________ (rests on: A Confirm row draws its reply choices)
 
 **sender**
 - `sender.manual`: manual import (rests on: **"Manual import; last updated <day>"**)
@@ -219,6 +223,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `headline.both`: Needs attention: {att:list}. To confirm: {conf:list}. (rests on: Needs attention and Confirm rows lead)
 - `headline.attention`: Needs attention: {att:list}. (rests on: Needs attention and Confirm rows lead)
 - `headline.confirm`: Nothing needs attention. To confirm: {conf:list}. (rests on: Needs attention and Confirm rows lead)
+- `headline.fixing`: SuperCat is fixing: {fixing:list}. (rests on: **SuperCat is fixing:**)
 - `headline.none`: Nothing needs attention. (rests on: Needs attention and Confirm rows lead)
 - `headline.ok`: Up to date: {ok} of the {all} files. (rests on: Needs attention and Confirm rows lead)
 
@@ -320,6 +325,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `msg.unused`: {files} {files?file|files}{when?? on {when:days}|} {empty??{many?were|was} empty|came without the columns eCat needs{cols?? ({ncols} of them: {cols:comma}{others?? and others|})|}}, so {files?it wasn|they weren}'t used and nothing changed. A good file came in within a day after {recovered} of the {files}. (rests on: **Written for the client,**)
 - `msg.related_now`: {owners:list} {one?lists|list} {target} as a related item. When that file came in it wasn't a product in eCat; it is now, so the link shows. (rests on: **The item:**)
 - `msg.related_stale`: {owners:list} listed {target} as a related item, and it isn't a product in eCat (the last on {last:day}). Not in the latest update ({latest:day}). (rests on: **The item:**)
+- `msg.todo`: SuperCat's to-do: {todo} ({say}) (rests on: **SuperCat is fixing:**)
 - `msg.history`: Gone from the latest file (of {latest:day}): {say} ({n:n:line} before, the last on {last:day}). (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `msg.since`: {say} First seen {first:day}, in {files:n:file} since. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `msg.handled`: Handled, by what tickets and emails say: {say} Known: {says} (rests on: **On record is for support:**)
@@ -379,21 +385,21 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `row.related` (rests on: **A related item asks one question:**)
   - opener: {one?A product still links|{n} products still link} to {target}, which {retired?is no longer in your catalog|isn't in eCat}: was {target} taken out of your products file on purpose?
   - more 1: {one?The product: {owners:comma}.|The products: {owners:comma}{others?? and others|}.}
-  - yes: {right??{right}|{ours??Tell SuperCat, and SuperCat takes {target} out of {one?that product's|those products'} related items in the products file|Take {target} out of {one?that product's|those products'} related items in your products file}, so future imports stay right.}
+  - yes: Yes, it was taken out on purpose. {right??{right}|{ours??Tell SuperCat, and SuperCat takes {target} out of {one?that product's|those products'} related items in the products file|Take {target} out of {one?that product's|those products'} related items in your products file}, so future imports stay right.}
   - steps 1: {steps??{s1}|{ours??Tell SuperCat to put {target} back in the products file; SuperCat builds this file.|Put {target} back in the products file.}}
   - steps 2: {steps??{s2}|{ours??The link shows on the iPad after that products update.|Send the products file and its go file by FTP. The link shows on the iPad after that update.}}
   - short: {short??{short}|whether a related item no longer in the catalog should come back}
 - `row.no_story` (rests on: Products with no picture or no story are **Confirm**)
   - opener: {lead} on the iPad{named??: {named:comma}{more?? and {more:num} more|}|}.
   - why: A rep who opens one of them on the iPad sees no story text for it.
-  - yes: These products won't be flagged again.
-  - steps 1: {ours??Send SuperCat the story text for them, by item number; SuperCat builds the stories file and adds them. They show on the iPad after the next stories update.|Add them to the stories file, by item number, with their text.}
-  - steps 2: {ours??|Send the stories file by FTP. They show on the iPad after that update.}
+  - yes: Yes, these are right without a story; they stay unflagged.
+  - steps 1: {ours??Send SuperCat the story text for them, by item number; SuperCat builds the product stories file and adds them. They show on the iPad after the next stories update.|Add them to the product stories file, by item number, with their text.}
+  - steps 2: {ours??|Send the product stories file by FTP. They show on the iPad after that update.}
   - short: whether the products without a story should have one
 - `row.no_picture` (rests on: Products with no picture or no story are **Confirm**)
   - opener: {lead}{pn??| on the iPad}{named??: {named:comma}{more?? and {more:num} more|}|}.
   - why: A rep who opens one of them on the iPad sees it without a picture.
-  - yes: These products won't be flagged again.
+  - yes: Yes, these are right without a picture; they stay unflagged.
   - steps 1: {ours??Send SuperCat the pictures for these products, as files or web links, named by item number.|Upload their pictures to the FTP pictures folder, each named the way the products file names it (capitals don't matter). They show on the iPad after the next pictures update.}
   - steps 2: {ours??SuperCat uploads them; they show on the iPad after the next pictures update.|}
   - short: whether the products without a picture are right as they are
@@ -406,7 +412,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `row.no_customer_number` (rests on: **The issue leads.**)
   - opener: {head} isn't in {erp}: the order has no customer number, so eCat couldn't send it.
   - more 1: This happens when a rep adds a new customer on the iPad that isn't in {erp} yet: your customers file comes from {erp} each night, so eCat has the customer's number only once the customer is set up there.
-  - why: {erp} has no estimate for this order, so it won't ship or be invoiced from {erp} until it is sent.
+  - why: {erp} has no estimate for this order, so the office can't ship or invoice it from {erp} until it is sent.
   - steps 1: In {erp}, find {customer??{customer}|the customer} or set it up as a customer: active, not a sub-customer, with its Customer # filled in (20 characters or fewer, and not a number another customer has), its name and billing address (street, city, province or state, postal code and country), a default sales tax code (GST/HST), and, if it has an email, a valid one.
   - steps 2: The next morning, after your nightly customers file from {erp}, look for the customer in Admin Console → Customers → Customers. If it isn't there, something in step 1 is still missing.
   - steps 3: Admin Console → Orders → Orders, search for the order number, open it, click Edit beside Bill to, put the Customer # in Bill to code, and click Save.
@@ -415,23 +421,23 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - short: an order that isn't in {erp}
   - many: orders that aren't in {erp}
 - `row.no_answer` (rests on: **The issue leads.**)
-  - opener: {head} may not have reached {erp}: eCat sent it once, no answer came back in time, and nothing tries it again on its own.
-  - why: It may or may not be in {erp}; if it isn't, it won't ship or be invoiced from there.
+  - opener: {head} got no answer from {erp}: eCat sent it once, no answer came back in time, and nothing tries it again on its own.
+  - why: eCat can't tell whether {erp} has it; if it doesn't, the office won't ship or invoice it from there.
   - steps 1: Look for the order in {erp} first, by its order number.
   - steps 2: If it isn't there: Admin Console → Orders → Orders, search for the order number, open it, and click Resend order at the top.
   - steps 3: The Export status box on the order then says whether it went.
-  - short: an order that may not have reached {erp}
+  - short: an order {erp} didn't answer
 - `row.warehouse` (rests on: **Where a setting would stop it happening again,**)
   - opener: {head} is in eCat but wasn't sent to {erp}: it has no Warehouse, and eCat doesn't send an order to {erp} without one.
-  - why: {erp} doesn't have it, so it won't ship or be invoiced from there until it's sent again.
+  - why: {erp} doesn't have it, so the office can't ship or invoice it from there until it's sent again.
   - steps 1: Ask SuperCat support to set the Warehouse on this order (the Admin Console shows it on the order but can't edit it) and to click Resend order on it.
   - steps 2: The Export status box on the order (Admin Console → Orders → Orders) then says whether it went.
   - again: {setting}
   - short: an order that didn't reach {erp}
   - many: orders that didn't reach {erp}
 - `row.stuck` (rests on: **The issue leads.**)
-  - opener: {head} didn't {ecat??reach|get into} {erp}: {reason}.
-  - why: {erp:cap} doesn't have it, so it won't ship or be invoiced from there until it's sent again.
+  - opener: {head} isn't in {erp}: {reason}.
+  - why: {erp:cap} doesn't have it, so the office can't ship or invoice it from there until it's sent again.
   - steps 1: {s1}
   - steps 2: {s2}
   - steps 3: {s3}
@@ -451,9 +457,11 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - short: {short}
   - many: {many}
 - `row.rollup` (rests on: **The issue leads.**)
-  - opener: {count}{money??, {total:money}|}, {first:day} to {last:day}: {say}; the list is in the support file.
+  - opener: {count}{money??, {total:money} together|}, from {first:day} to {last:day}, {all?isn't|aren't} in {erp}:
+  - more 1: {reasons}
+  - more 2: {listed}
   - why: {matters}
-  - yes: {all?It stays|They stay} as {all?it is|they are} in eCat.
+  - yes: Yes, {all?it stays|they stay} out of {erp}: {all?it isn't|they aren't} wanted there.
   - steps 1: {s1}
   - steps 2: {s2}
   - steps 3: {s3}
@@ -467,12 +475,18 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - short: {type} orders going to {erp} as the wrong kind of document
 - `row.message` (rests on: **The issue leads.**)
   - opener: {say}
-  - more 1: {n??The same for {n:n:more line/more lines}{named??: {named:comma}|}{others?? and {others:num} others|}.|}
+  - more 1: {same}
   - more 2: {m1??{m1}|}
   - more 3: {m2??{m2}|}
   - why: {matters}
-  - yes: Nothing changes on the iPads.
-  - steps 1: {fix}
+  - yes: {yes}
+  - steps 1: {s1}
+  - steps 2: {s2}
+  - short: {short}
+- `row.supercat` (rests on: **SuperCat is fixing:**)
+  - opener: {say}
+  - more 1: {same}
+  - why: {matters}
   - short: {short}
 
 **wrong**
@@ -543,8 +557,8 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `orders.go`: Orders go to {erp} as reps send them. (rests on: **The ERP by name:**)
 - `orders.saved_unread`: Whether each order sent from an iPad was saved in eCat couldn't be read on the day. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `orders.none_stuck`: No order sent since {since:day} is stuck on its way to {erp}. (rests on: **Counts that show how we checked stay in the proof:**)
-- `orders.sent_all`: Reps sent {n} orders from their iPads, and all {n} are saved in eCat. (rests on: **Counts that show how we checked stay in the proof:**)
-- `orders.sent`: Reps sent {n} orders from their iPads. (rests on: **Counts that show how we checked stay in the proof:**)
+- `orders.sent_all`: Reps sent {n:n:order} from their iPads, and {n?it is|{both??both are|all {n:num} are}} saved in eCat. (rests on: **Counts that show how we checked stay in the proof:**)
+- `orders.sent`: Reps sent {n:n:order} from their iPads. (rests on: **Counts that show how we checked stay in the proof:**)
 - `orders.young`: {n:n:order} from {end:day} {n?is|are} still on the way and will be judged on the next run. (rests on: **Counts that show how we checked stay in the proof:**)
 - `orders.before_live`: {n} orders written {first:day} to {last:day}, before {erp} went live, have not been sent to {erp}. Before {live:day} orders waited for the client to collect them. Whether they were keyed into {erp} manually isn't something we can see. (rests on: **A support note talks about the client, not to them:**)
 - `orders.type_sent`: {n} {type} orders were sent to {erp} in the last six months. (rests on: **The ERP by name:**)
@@ -627,34 +641,37 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `left.erp`: eCat sent it and {erp} didn't accept it, so it isn't there unless someone entered it another way. (rests on: **Written for the client,**)
 - `left.locked`: eCat sent it and {erp} answered with that error; part of it may be in {erp}. (rests on: **Written for the client,**)
 
-**older**
-- `older.count_mixed`: {orders??{orders:n:order}{quotes?? and {quotes:n:quote}|}|{quotes:n:quote}} (rests on: **Counts that show how we checked stay in the proof:**)
-- `older.after_live`: These aren't from before {erp} went live: {erp} answered each one itself, and it took {exported} orders from eCat in the last six months. (rests on: **A support note talks about the client, not to them:**)
-- `older.count`: {quotes??{orders:n:order} and {quotes:n:quote}|{all} orders} (rests on: **Counts that show how we checked stay in the proof:**)
-
 **rollup**
+- `rollup.reason`: {count}: {say} (rests on: **Counts that show how we checked stay in the proof:**)
+- `rollup.listed`: {noun:cap} {number}: {head}. (rests on: **Counts that show how we checked stay in the proof:**)
 - `rollup.short`: orders that didn't reach {erp} (rests on: **Counts that show how we checked stay in the proof:**)
 - `rollup.unsaved`: orders sent from an iPad but not saved in eCat (rests on: **Counts that show how we checked stay in the proof:**)
 - `rollup.unsaved_one`: an order sent from an iPad but not saved in eCat (rests on: **Counts that show how we checked stay in the proof:**)
 - `rollup.zero`: whether {n?an order|orders} with no amount, sent from an iPad but not saved, {n?was|were} meant as {n?a real order|real orders} (rests on: **Counts that show how we checked stay in the proof:**)
 
+**older**
+- `older.count_mixed`: {orders??{orders:n:order}{quotes?? and {quotes:n:quote}|}|{quotes:n:quote}} (rests on: **Counts that show how we checked stay in the proof:**)
+- `older.after_live`: These aren't from before {erp} went live: {erp} answered each one itself, and it took {exported} orders from eCat in the last six months. (rests on: **A support note talks about the client, not to them:**)
+- `older.count`: {quotes??{orders:n:order} and {quotes:n:quote}|{all} orders} (rests on: **Counts that show how we checked stay in the proof:**)
+
 **zero**
 - `zero.bit`: one{customer?? for {customer}|} on {day:day} (rests on: **The item:**)
+
+**same**
+- `same.more`: The same for {n:n:more line/more lines}{named??: {others??{named:comma} and {others:num} more|{named:list}}|}. (rests on: **Counts that show how we checked stay in the proof:**)
 
 **script**
 - `script.sets`: Your order item numbers are built from the options picked in {sets:list}, so a group with no choices leaves those item numbers without that part. (rests on: **Written for the client,**)
 - `script.group_yes`: Your order item numbers use that group: {code} is in {sets:list}, which the item number script reads, so those item numbers miss that part. (rests on: **Written for the client,**)
 - `script.group_no`: Your order item numbers don't use that group: {code} is in {gsets:list}, and the item number script reads {sets:list}. (rests on: **Written for the client,**)
 - `script.group_unused`: No product uses that group ({code}), so no item number misses that part. (rests on: **Written for the client,**)
-- `script.every`: Your order item numbers are built from the options picked, and an item with an option missing its code gets no item number. (rests on: **Written for the client,**)
+- `script.every`: Your order item numbers are built from the options picked. (rests on: **Written for the client,**)
 - `script.other`: Your order item numbers are built by a script from the options picked. (rests on: **Written for the client,**)
 
 **fixm**
-- `fixm.supercat_ours`: SuperCat builds the {file:lower} file, so the fix is SuperCat's: nothing to do on your side. (rests on: **Written for the client,**)
-- `fixm.supercat`: This is for SuperCat to fix: nothing to do on your side. (rests on: **Written for the client,**)
-- `fixm.client_auto`: Correct it in {source:your}: it sends the {file:lower} file {every}, so the next file brings it in. (rests on: **Written for the client,**)
-- `fixm.client`: Correct it in the {file:lower} file, then send the file again. (rests on: **Written for the client,**)
-- `fixm.nobody`: Nothing needs doing: this is how eCat works. (rests on: **Written for the client,**)
+- `fixm.client_auto`: Make the change in {source:your}: it sends the {file:lower} file {every}, so the next file brings it in. (rests on: **Written for the client,**)
+- `fixm.client`: Make the change in the {file:lower} file, then send the file again. (rests on: **Written for the client,**)
+- `fixm.folder`: It shows on the iPad after the next pictures update. (rests on: **Written for the client,**)
 <!-- end of the pattern list -->
 
 ## What never changes

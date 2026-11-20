@@ -51,7 +51,7 @@ import row_checks  # noqa: E402
 from claim_check import Card, Claim, Part  # noqa: E402
 from facts import Registry  # noqa: E402
 
-VERSION = "0.9"  # PLUMBING D: order rows from the catalogs, latest-file counts, private names, the face and word gates
+VERSION = "0.10"  # PLUMBING E: each entry's own yes, fix and why; SuperCat is fixing; one counting helper; no hedges
 CHECK_ID = "IMPORT-ACCOUNT"
 DATA_OPS = HERE.parent
 FIXTURES = DATA_OPS / "evals" / "fixtures" / "import_account"
@@ -69,7 +69,7 @@ PERIOD_DAYS = 30
 # The fixed status words (LOCKED 52(b), replacing the Stop 1 set; "Live" replaces "Set at setup" on a v0.7 page,
 # LOCKED 53(a)). "Can't see" is never a status: a file that came in is judged by what came in, and what couldn't be read
 # goes to the page's "What we couldn't check" section.
-STATUS = ("Up to date", "Needs attention", "Confirm", "Set at setup", "Not set up", "Live")
+STATUS = ("Up to date", "Needs attention", "Confirm", "SuperCat is fixing", "Set at setup", "Not set up", "Live")
 OLD_STATUS = ("Flowing", "Needs a look", "Missed", "Expected", "Not sent", "Can't see", "Set up")  # never a status now
 # A file's rhythm (LOCKED 52(a)), from its data_in line's "rhythm" in the client context record.
 RHYTHMS = ("automated", "by_hand", "set_at_setup", "follows_products")
@@ -91,7 +91,7 @@ WORDING = {  # the old wording table's keys -> their patterns (rules/patterns.py
     "manual": "rhythm.manual", "last": "rhythm.last", "loaded": "rhythm.live", "waits": "waits.on",
     "nightly": "rhythm.nightly", "sender_manual": "sender.manual", "lead": "head.lead", "rest": "head.rest",
     "support": "head.support", "unchecked": "head.unchecked", "steps": "head.steps", "none": "record.none",
-    "no": "box.no", "notes": "box.notes", "extras": "extras.inventory", "fold": "head.fold",
+    "no": "box.no", "extras": "extras.inventory", "fold": "head.fold",
 }
 
 
@@ -909,7 +909,8 @@ def build(inputs: dict, rec: dict) -> dict:
             "support": support, "unchecked": unchecked,
             "reads_to_ask": reads, "known_used": sorted(used_known | pg.used_known), "facts": len(pg.reg),
             "sentences_checked": len(pg.checked), "patterns_used": dict(sorted(pg.patterns_used.items())),
-            "unmatched": pg.unmatched, "refused": pg.refused}
+            "unmatched": pg.unmatched, "refused": pg.refused,
+            "feeds": sorted({ld["feed"] for ld in inputs.get("loads") or []})}
 
 
 class StatusUncited(ValueError):
@@ -1015,7 +1016,9 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
         return pg.say(text, cites, part="row", _pid=f"{pid}:{part}")["text"]
 
     out, parts = [s(pp["opener"], "opener")] + [s(m, "more") for m in pp.get("more", [])], ["issue"]
-    face = [0] + [i for i, x in enumerate(out) if i and slots.get("face_text") and x == slots["face_text"]]  # shown (PLUMBING, cause 4: the face budget): the issue,
+    # shown: the issue, the answer a row gives on its face (face_text), and the "same for N more" count (PLUMBING E, D)
+    face = [0] + [i for i, x in enumerate(out) if i and x in (slots.get("face_text"), slots.get("same"),
+                                                               slots.get("reasons")) and x]  # shown (PLUMBING, cause 4: the face budget): the issue,
     # the reply choices of a Confirm row, and the first step of a fix; why it matters and the other steps sit under
     # the row's own "Why and how" toggle, right below it (Kylor, 2026-11-03: a short headline, one clear question,
     # the rest under a toggle)
@@ -1023,16 +1026,17 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
         out.append(pg.p("part.why", cites, part="row", x=pp["why"])["text"])
         parts.append("why")
     numbered = [f"{i}. " + pg.say(t, cites, part="row", gate_as=f"{i}. {t}", _pid=f"{pid}:steps")["text"]
-                for i, t in enumerate(pp["steps"], 1)]
-    if kind == "attention":
+                for i, t in enumerate(pp.get("steps", []), 1)]
+    if kind == "supercat":  # SuperCat's to fix: no reply boxes and no steps for the client (PLUMBING E, B)
+        pass
+    elif kind == "attention":
         out += [W("steps")] + numbered
         parts.append("steps")
     else:
         # the drawn box is not part of the checked sentence (the claim check reads "[ ]" as a status tag)
-        face += [len(out)]  # the yes box; "No, fix it", its steps and the notes box are under the toggle
-        out += ["[ ] " + pg.p("part.yes", cites, part="row", x=pp["yes"])["text"], "[ ] " + W("no")] + numbered + \
-               [W("notes")]
-        parts += ["yes", "no", "notes"]
+        face += [len(out)]  # the yes box; "No, fix it" and its steps are under the toggle
+        out += ["[ ] " + pg.p("part.yes", cites, part="row", x=pp["yes"])["text"], "[ ] " + W("no")] + numbered
+        parts += ["yes", "no"]
     if shown:  # only the conditions that fail or aren't known for this order; the rest are in the support file
         out.append(pg.p("part.conds", cites, part="row", conds=[P.text(c) for c in shown])["text"])
         parts.append("conds")
@@ -1052,7 +1056,14 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
     short = pp.get("short", "")
     return {"kind": kind, "text": "\n".join(out), "face": face, "cites": cites, "parts": parts, "details": list(details),
             "short": short, "many": pp.get("many") or short, "v07": True, "conds": conds, "pattern": pid,
-            "conditions": states, "shown_conditions": shown, "on_record": on_record}
+            "conditions": states, "shown_conditions": shown, "on_record": on_record,
+            "yes": pp.get("yes") if kind == "confirm" else None,
+            "yes_src": {"pattern": pid, "slots": {k: v for k, v in slots.items() if isinstance(v, (str, int, float, bool,
+                                                                                               list))}}}
+
+
+KIND_ORDER = ("attention", "confirm", "supercat")
+KIND_STATUS = {"attention": "Needs attention", "confirm": "Confirm", "supercat": "SuperCat is fixing"}
 
 
 def _add_row(line: dict, r: dict) -> None:
@@ -1061,9 +1072,8 @@ def _add_row(line: dict, r: dict) -> None:
     if r.get("v07") and not r.get("conds"):
         raise ValueError(f"{line['file']}: a v0.7 row whose fix steps name no list of conditions: {r['text'][:80]!r}")
     line["rows"].append(r)
-    line["rows"].sort(key=lambda v: v["kind"] != "attention")  # what's wrong before what's asked
-    if r["kind"] == "attention" or line["status"] != "Needs attention":
-        line["status"] = "Needs attention" if r["kind"] == "attention" else "Confirm"
+    line["rows"].sort(key=lambda v: KIND_ORDER.index(v["kind"]))  # what's wrong before what's asked
+    line["status"] = KIND_STATUS[line["rows"][0]["kind"]]
     if r.get("short"):
         line.setdefault("whys", []).append((r["kind"], r["short"], r.get("many") or r["short"]))
 
@@ -1519,6 +1529,8 @@ def _messages(pg, inputs, field, mine, line, known, used) -> None:
             g["n"] += 1
             g["loads"].add(ld["at"])
             g["by_load"][ld["at"]] += 1
+            g.setdefault("lines_by", {}).setdefault(ld["at"], []).append(hit["groups"].get("line"))
+            g.setdefault("names_by", {}).setdefault(ld["at"], []).append((MC.values(hit) or [""])[0])
             if ld["at"] >= g["last"]:
                 g["hit"], g["last"] = hit, ld["at"]
     now = {k for k, g in groups.items() if latest["at"] in g["loads"]}
@@ -1640,19 +1652,38 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
     n_now = sum(g["by_load"][latest["at"]] for g in gs)
     vals = list(dict.fromkeys(v for g in gs for v in MC.values(g["hit"])))
     shown = vals[:SHOW_VALUES]
-    # one name per line named, so the names and the count agree: each other line's own first value
-    per_line = list(dict.fromkeys((MC.values(g["hit"]) or [""])[0] for g in gs[1:]))
-    named = [v for v in per_line if v][:SHOW_VALUES - 1] if n_now > 1 else []
-    shown = list(dict.fromkeys(MC.values(hit) + named))
-    others = max(n_now - 1 - len(named), 0)
+    # one name per line, so the names and the count agree (PLUMBING E, D): every other line of the latest file by its
+    # own record (a customer, an item, a picture) when each line has one of its own, else by its line number
+    first_line = hit["groups"].get("line")
+    others_lines = [(nm, ln_) for g in gs for nm, ln_ in zip(g["names_by"][latest["at"]], g["lines_by"][latest["at"]])]
+    me = next((x for x in others_lines if x[1] == first_line), others_lines[0] if others_lines else None)
+    rest = [x for x in others_lines if x is not me]
+    by_record = MC.VALUE_GROUPS.index(next((k for k in MC.VALUE_GROUPS if hit["groups"].get(k)), "column3")) < 4 \
+        and len({x[0] for x in rest}) == len(rest) and all(x[0] for x in rest) and \
+        (MC.values(hit) or [""])[0] not in {x[0] for x in rest}
+    if by_record:
+        named = [x[0] for x in rest][:SHOW_VALUES - 1]
+    else:
+        named = [f"{x}" for x in sorted(int(x[1]) for x in rest)][:SHOW_VALUES - 1] \
+            if all(str(x[1] or "").isdigit() for x in rest) else []
+    n_more = len(rest)
+    shown = list(dict.fromkeys(MC.values(hit) + (named if by_record else [])))
+    others = max(n_more - len(named), 0) if named else 0
+    same = same_text(n_more, named, others, lines=not by_record)
     cites = [pg.code_(v) for v in hit["groups"].values() if v] + [pg.code_(v) for v in shown] + \
         [pg.num(n_now, "feed", "refused_lines", scope="latest"), pg.day(latest["at"])] + \
-        ([pg.num(n_now - 1, "feed", "refused_lines", scope="latest_more")] if n_now > 1 else []) + \
+        ([pg.num(n_more, "feed", "refused_lines", scope="latest_more")] if n_more else []) + \
         ([pg.num(others, "feed", "values", scope="latest_others")] if others else []) + \
+        ([pg.code_(x) for x in named] if not by_record else []) + \
         [pg.fact(hit["say"], kind="feed", metric="refusal_line"),
          pg.fact(e["matters"], kind="org", metric="code_behavior", source="server_code")]
     line["support"].append(pg.p("msg.since", cites + [pg.day(first_seen), pg.num(files, "load", scope="since")],
                                 say=_third(hit["say"]), first=first_seen, files=files))
+    if e["id"] == "picture_not_srgb" and all(LINE_DRAWING.search(x[0] or "") for x in others_lines):
+        # a line drawing is black and white: a print colour profile doesn't change what a rep sees (Kylor's rule)
+        line["support"].append(dict(pg.p("msg.support", cites, say=_third(hit["say"]), n=n_now, others=0,
+                                         named=[]), values=MC.values(hit)))
+        return
     fixer = "supercat" if (e["fixer"] == "client" and line.get("ours")) else e["fixer"]
     dv = (inputs.get("_data_in") or {}).get(field) or {}
     rhythm = dv.get("rhythm") or {}
@@ -1662,24 +1693,31 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
         face_text, group_cites = _group_answer(pg, inputs, hit)
         cites += group_cites
         more.insert(0, face_text)
-    elif e["id"].startswith("option_group") and _script_note(inputs):  # judged against the item number script
-        face_text = _script_note(inputs)  # the answer stays on the face
-        more.insert(0, face_text)
+    elif e["id"].startswith("option_group") and _script_note(inputs):  # what the org's script summary says, folded
+        more.insert(0, _script_note(inputs))
         cites += [pg.code_(x) for x in ((inputs.get("setup") or {}).get("item_script") or {}).get("option_sets") or []]
     if e["effect"] == "line_refused" and not latest["fatal"]:  # the rows after it: did the rest of the file load?
         more.append(P.text("msg.rest_loaded", file=line["file"]))
-    fk = ("supercat_ours" if line.get("ours") else "supercat") if fixer == "supercat" else \
-        ("client_auto" if rhythm.get("kind") == "automated" and dv.get("source") else "client") if fixer == "client" \
-        else "nobody"
-    fix = P.text("fixm." + fk, file=line["file"], source=dv.get("source") or "",
-                 every=RHYTHM_WORDS.get(rhythm.get("every") or "day", "nightly"))
-    slots = {"say": hit["say"], "matters": e["matters"], "n": n_now - 1 if n_now > 1 else 0,
-             "named": named, "others": others,
-             "m1": more[0] if more else "", "m2": more[1] if len(more) > 1 else "", "fix": fix,
-             "short": MC.SHORT[e["effect"]], "face_text": face_text}
-    details = []
-    r = row7(pg, row, "row.message", slots, cites, details=details, conds="file_again",
-             record=_on_record(pg, known, used, f"message_{entry}"))
+    why = MC.why(e, field, hit["groups"])
+    cites.append(pg.fact(why, kind="org", metric="code_behavior", source="server_code"))
+    slots = {"say": hit["say"], "matters": why, "same": same, "m1": more[0] if more else "",
+             "m2": more[1] if len(more) > 1 else "", "short": MC.SHORT[e["effect"]], "face_text": face_text}
+    if fixer in ("supercat", "nobody"):  # SuperCat's to fix: one status, no question to the admin (PLUMBING E, B)
+        todo = MC.todo_text(e, field, hit["groups"])
+        line["support"].append(pg.p("msg.todo", cites, todo=todo, say=_third(hit["say"])))
+        r = row7(pg, "supercat", "row.supercat", slots, cites, conds="file_again",
+                 record=_on_record(pg, known, used, f"message_{entry}"))
+    else:
+        s2 = P.text("fixm.folder") if field in MC.FOLDERS else \
+            P.text("fixm.client_auto" if rhythm.get("kind") == "automated" and dv.get("source") else "fixm.client",
+                   file=line["file"], source=dv.get("source") or "",
+                   every=RHYTHM_WORDS.get(rhythm.get("every") or "day", "nightly"))
+        slots.update(s1=MC.fix_text(e, field, hit["groups"]), s2=s2,
+                     yes=MC.yes_text(e, field, hit["groups"]) if row == "confirm" else "")
+        r = row7(pg, row, "row.message", slots, cites, conds="file_again",
+                 record=_on_record(pg, known, used, f"message_{entry}"))
+        if row == "confirm":
+            r["yes_src"] = {"entry": entry, "feed": field, "groups": hit["groups"]}
     r["facts_from"] = [f"import_event:{latest.get('event')}"] if latest.get("event") else []
     r["entry"], r["values"], r["say"] = entry, shown, hit["say"]
     r["still"] = {"file": field, "identity": [list(x) if isinstance(x, tuple) else x for x in MC.identity(hit)],
@@ -1687,6 +1725,16 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
     _add_row(line, r)
     line["items_named"] += [v for v in shown if v]
 
+
+LINE_DRAWING = re.compile(r"line[_ -]?drawing", re.I)  # a black-and-white line drawing, by its picture name
+
+
+def same_text(n_more: int, named: list, others: int, lines: bool = False) -> str:
+    """"The same for N more lines: a, b and K more." from the one counting helper (P.text same.more); "" for none."""
+    if not n_more:
+        return ""
+    lead = ("lines " if len(named) > 1 else "line ") if lines else ""
+    return P.text("same.more", n=n_more, named=[lead + x if i == 0 else x for i, x in enumerate(named)], others=others)
 
 
 def _unnamed_line(pg, feed, mine) -> dict:
@@ -1946,10 +1994,12 @@ def _step_slots(steps: list[str]) -> dict:
     return {f"s{i}": (steps[i - 1][:1].upper() + steps[i - 1][1:]) if i <= len(steps) else "" for i in range(1, 5)}
 
 
-def _rollup(pg, ws, k, erp, known=(), used=None, multi=False, scope="stuck_older") -> tuple[dict, list[dict]]:
-    """A backlog as one row (PLUMBING, cause 4): how many, how much together, from when to when, and the one reason;
-    each order on its own line in the support file. Nothing is dropped: the count and the value stay on the row."""
-    ws = sorted(ws, key=lambda w: w.get("created_at") or w.get("last_sent"))
+def _rollup(pg, parts, erp, known=(), used=None, multi=False, scope="stuck_older", k=None) -> tuple[dict, list[dict]]:
+    """A backlog as one row (PLUMBING, cause 4; PLUMBING E, D): how many, how much together, from when to when, and
+    each reason with its own count on the face; each order on its own line under the row's Details toggle. parts:
+    [(the reason, its orders)]; k: the row's why and steps (the one reason's, or backlog_mixed's)."""
+    ws = sorted([w for _k, g in parts for w in g], key=lambda w: w.get("created_at") or w.get("last_sent"))
+    k = k or parts[0][0]
     when = [w.get("created_at") or w.get("last_sent") for w in ws]
     quotes = sum(1 for w in ws if _noun(w) == "quote")
     total = sum(float(w.get("total") if w.get("total") is not None else w.get("sent_total") or 0) for w in ws)
@@ -1957,12 +2007,23 @@ def _rollup(pg, ws, k, erp, known=(), used=None, multi=False, scope="stuck_older
         ([pg.num(len(ws) - quotes, "order", source="live_table", scope=scope + "_orders"),
           pg.num(quotes, "order", source="live_table", scope=scope + "_quotes")] if quotes else []) + \
         ([] if multi else [pg.fact(f"${total:,.2f}", kind="order", metric="amount", source="live_table")]) + \
-        [pg.code_(v) for v in k["values"]] + \
-        ([pg.num(k["reasons"], "order", source="live_table", scope="reasons")] if k.get("reasons") else []) + \
+        [pg.code_(v) for kk, _g in parts for v in kk["values"]] + \
         [pg.fact(k["matters"], kind="org", metric="code_behavior", source="server_code")]
     count = P.text("older.count_mixed", orders=len(ws) - quotes, quotes=quotes)
-    slots = {"count": count, "money": not multi, "total": total, "first": when[0], "last": when[-1],
-             "say": k["say"].rstrip("."), "matters": k["matters"], "all": len(ws),
+    if len(parts) == 1:
+        reasons = P.text("reason.reply", say=_cap(_first_sentence(parts[0][0]["say"])) + ".")
+    else:
+        bits = []
+        for kk, g in sorted(parts, key=lambda x: -len(x[1])):
+            q = sum(1 for w in g if _noun(w) == "quote")
+            cites += [pg.num(len(g), "order", source="live_table", scope=scope + "_reason")] + \
+                ([pg.num(q, "order", source="live_table", scope=scope + "_reason_quotes"),
+                  pg.num(len(g) - q, "order", source="live_table", scope=scope + "_reason_orders")] if q else [])
+            bits.append(P.text("rollup.reason", count=P.text("older.count_mixed", orders=len(g) - q, quotes=q),
+                               say=_first_sentence(kk["say"])))
+        reasons = "; ".join(bits) + "."
+    slots = {"count": count, "money": not multi, "total": total, "first": when[0], "last": when[-1], "erp": erp,
+             "all": len(ws), "reasons": reasons, "listed": "", "matters": k["matters"],
              "short": P.text("rollup.short", erp=erp), **_step_slots(k["steps"])}
     listed = []
     for w in ws:
@@ -1971,8 +2032,13 @@ def _rollup(pg, ws, k, erp, known=(), used=None, multi=False, scope="stuck_older
         number = w.get("order_number") or w.get("number")
         listed.append(pg.p("orders.reply_detail", [pg.code_(number)] + hc, noun=_noun(w), number=number, head=head))
     row = row7(pg, k["row"], "row.rollup", slots, cites, record=_on_record(pg, known, used, "older_orders"),
-               conds="older")
-    return row, listed
+               conds="older", details=listed)
+    return row, []
+
+
+def _first_sentence(say: str) -> str:
+    """A reason's first sentence (a rollup names each reason on its face; its fix is in the toggle)."""
+    return re.split(r"(?<=[a-z0-9)])\. (?=[A-Z])", say.strip(), maxsplit=1)[0].rstrip(".")
 
 
 def _closed_order(pg, w, erp, known, used) -> dict | None:
@@ -2004,37 +2070,30 @@ def _waiting_rows(pg, line, fresh, older, erp, inputs, known, used) -> None:
         g["older"] |= w in older
     multi = bool(inputs.get("_multi_currency"))
     back = [g for g in groups.values() if g["older"]]
-    if back:  # the backlog from before the window: one row for the file, whatever the reasons (PLUMBING, cause 4)
-        ws = [w for g in back for w in g["ws"]]
+    ws_back = [w for g in back for w in g["ws"]]
+    if len(ws_back) == 1:  # one order is a row of its own, never a rollup (PLUMBING E, D)
+        r = _guard(pg, line, f"order {ws_back[0].get('order_number')}",
+                   lambda: _stuck_row(pg, ws_back[0], erp, inputs, line, known, used))
+        if r:
+            _add_row(line, r)
+    elif back:  # the backlog from before the window: one row for the file, each reason with its count (cause 4)
         if len(back) == 1:
-            k = _order_key(pg, ws[0], erp, len(ws))
+            k = _order_key(pg, ws_back[0], erp, len(ws_back))
         else:
             stt = ER.state("backlog_mixed", erp=erp, k=len(back))
-            k = {"say": stt["say"], "matters": stt["matters"], "steps": stt["steps"], "row": stt["row"], "values": [],
-                 "reasons": len(back)}
-        out = _guard(pg, line, f"{len(ws)} older orders", lambda: _rollup(pg, ws, k, erp, known, used, multi))
+            k = {"say": stt["say"], "matters": stt["matters"], "steps": stt["steps"], "row": stt["row"], "values": []}
+        parts = [(_order_key(pg, g["ws"][0], erp, len(g["ws"])), g["ws"]) for g in back]
+        out = _guard(pg, line, f"{len(ws_back)} older orders",
+                     lambda: _rollup(pg, parts, erp, known, used, multi, k=k))
         if out:
             _add_row(line, out[0])
-            if len(back) > 1:  # each order with its own reason and fix, for support
-                out = (out[0], [])
-                for g in back:
-                    for w in g["ws"]:
-                        head, hc = _order_head(pg, w, written=_written(known, w, used))
-                        said = _guard(pg, line, f"order {w['order_number']}", lambda w=w, g=g, head=head, hc=hc: pg.p(
-                            "orders.backlog_detail", [pg.code_(w["order_number"])] + hc +
-                            [pg.code_(v) for v in g["k"]["values"]], noun=_noun(w), number=w["order_number"],
-                            head=head, why=g["k"]["say"].rstrip(".")))
-                        if said:
-                            out[1].append(said)
-            line["support"] += out[1]
     for g in sorted([g for g in groups.values() if not g["older"]], key=lambda g: -len(g["ws"])):
         if len(g["ws"]) > OLDER_EACH:
             k = _order_key(pg, g["ws"][0], erp, len(g["ws"]))
             out = _guard(pg, line, f"{len(g['ws'])} orders: {k['say'][:60]}",
-                         lambda g=g, k=k: _rollup(pg, g["ws"], k, erp, known, used, multi))
+                         lambda g=g, k=k: _rollup(pg, [(k, g["ws"])], erp, known, used, multi))
             if out:
                 _add_row(line, out[0])
-                line["support"] += out[1]
             continue
         for w in g["ws"]:
             r = _guard(pg, line, f"order {w.get('order_number')}",
@@ -2086,7 +2145,7 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
     fs, fst = pg.num(n, "order", "total", source="audit_log", scope="sent"), pg.num(stored + (sent.get(
         "repeats_same_total") or 0), "order", source="audit_log", scope="sent")
     if open_new == 0 and sent.get("open_changed_revisions", 0) == 0:
-        line["said"].append(pg.p("orders.sent_all", [fs, fst], n=n))
+        line["said"].append(pg.p("orders.sent_all", [fs, fst], n=n, both=n == 2))
         return
     line["said"].append(pg.p("orders.sent", [fs], n=n))
     ks = _match_known(known, "orders", "unsaved", used)
@@ -2125,8 +2184,8 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
             stt = ER.state("unsaved_many", n=len(priced), erp=erp)
             k = {"say": stt["say"], "matters": stt["matters"], "steps": stt["steps"], "row": stt["row"], "values": []}
             out = _guard(pg, line, f"{len(priced)} unsaved orders",
-                         lambda: _rollup(pg, priced, k, erp, known, used, bool((inputs or {}).get("_multi_currency")),
-                                         scope="unsaved"))
+                         lambda: _rollup(pg, [(k, priced)], erp, known, used,
+                                         bool((inputs or {}).get("_multi_currency")), scope="unsaved"))
             if out:
                 out[0]["cites"].append(code)
                 rows.append(out[0])
@@ -2627,7 +2686,7 @@ def _headline(pg, lines) -> list[dict]:
     def words(kind):  # the files with a row of this kind, by name: the rows say why (the face budget, cause 4)
         return [ln["file"] for ln in lines if any(r["kind"] == kind for r in ln["rows"])]
 
-    att, conf = words("attention"), words("confirm")
+    att, conf, fixing = words("attention"), words("confirm"), words("supercat")
     out = []
     if att and conf:
         out.append(pg.p("headline.both", part="headline", att=att, conf=conf))
@@ -2637,6 +2696,8 @@ def _headline(pg, lines) -> list[dict]:
         out.append(pg.p("headline.confirm", part="headline", conf=conf))
     else:
         out.append(pg.p("headline.none", part="headline"))
+    if fixing:
+        out.append(pg.p("headline.fixing", part="headline", fixing=fixing))
     ok = [ln for ln in lines if ln["status"] == "Up to date"]  # one short sentence, the page's own lines counted
     out.append(pg.p("headline.ok", [pg.num(len(ok), "load", scope="ok_all"), pg.num(len(lines), "load", "total",
                                                                                     scope="ok_all")],
@@ -2726,7 +2787,7 @@ def _h(text: str) -> str:
 
 def _cls(status: str) -> str:
     return {"Up to date": "s-ok", "Set at setup": "s-mute", "Live": "s-ok", "Not set up": "s-mute", "Needs attention": "s-bad",
-            "Confirm": "s-ask"}[status]
+            "Confirm": "s-ask", "SuperCat is fixing": "s-mute"}[status]
 
 
 def _row7_html(r: dict) -> str:
@@ -2757,8 +2818,6 @@ def _lines_html(lines: list[str], first_bold: bool = False) -> list[str]:
             out.append(f"<li>{e(ln[step.end():])}</li>")
         elif ln.startswith("[ ] "):
             out.append(f"<div><label><input type='checkbox' disabled> {e(ln[4:])}</label></div>")
-        elif ln.startswith("Notes:"):
-            out.append("<div><label>Notes<br><textarea rows='2' cols='60' disabled></textarea></label></div>")
         else:
             out.append(f"<div>{'<b>' + e(ln) + '</b>' if i == 0 and first_bold else e(ln)}</div>")
     if in_list:
@@ -2770,7 +2829,7 @@ def _row_line_part(r: dict, line: str) -> str:
     """Which pattern line of a row a line of its text came from (for the face budget's report)."""
     pid = r.get("pattern") or "row"
     for prefix, part in (("Why it matters:", "part.why"), ("What to do:", "head.steps"), ("[ ] Yes", "part.yes"),
-                         ("[ ] No", "box.no"), ("Notes:", "box.notes"), ("This only works if", "part.conds"),
+                         ("[ ] No", "box.no"), ("This only works if", "part.conds"),
                          ("To stop it happening again:", "part.again"), ("From now on:", "part.ongoing"),
                          ("On record:", "part.record")):
         if line.startswith(prefix):
@@ -2824,9 +2883,93 @@ def page_gate(page: str, private: bool) -> list[str]:
     token left (an exporter's X-code, EXPORTER, or a scrub token). Read on the page's text, tags taken out."""
     text = html.unescape(re.sub(r"<[^>]+>", " ", page))
     hits = [f"says {b!r}" for b in P.banned_hits(text)]
+    if re.search(r"<details>(?:<summary>[^<]*</summary>)?\s*</details>", page):
+        hits.append("an empty toggle")
+    if re.search(r"\bNotes\b", text) or "<textarea" in page:
+        hits.append("a Notes box")
     if private:
         hits += [f"pseudonym {m!r}" for m in sorted(set(PSEUDONYM.findall(text)))]
     return hits
+
+
+# The row gates of PLUMBING E (the orchestrator's read of Builder D's pages, A to E), on the rows as the client page
+# shows them. Each has a seeded wrong case in rules/test_page_gates.py.
+HEDGE = re.compile(r"\b(?:may(?! \d)|might|probably|likely|unless)\b", re.I)  # "May 21" is a month
+QUOTED = re.compile(r"\"[^\"]*\"|“[^”]*”")
+NOUNS = {"order": "orders", "quote": "quotes", "line": "lines", "customer": "customers", "product": "products",
+         "file": "files", "picture": "pictures", "item": "items", "value": "values", "night": "nights", "day": "days",
+         "invoice": "invoices", "group": "groups", "code": "codes", "reason": "reasons", "person": "people",
+         "update": "updates", "load": "loads", "time": "times", "rep": "reps", "option": "options"}
+COUNTED = re.compile(r"(?<![\d.,$])\b(\d[\d,]*) (?:more )?([a-z]+)\b")
+SAME = re.compile(r"The same for (\d[\d,]*) more lines?(?:: (.*?))?\.$")
+FILE_NAMED = re.compile(r"\b(?:the|your)((?: (?!the\b|your\b)[A-Za-z]+){1,4}) file\b")
+NOT_FILES = {"pictures", "option pictures", "picture sync"}  # folders and downloads, never a file (FOLDERS)
+
+
+def _why(r: dict) -> str:
+    return next((x for x in r["text"].split("\n") if x.startswith("Why it matters:")), "")
+
+
+def count_hits(text: str) -> list[str]:
+    """Every "N <noun>" agrees in number (1 order, 2 orders; never "all 2"), and a "same for N more lines" names as
+    many lines as it counts."""
+    out = []
+    for m in COUNTED.finditer(text):
+        n, noun = int(m.group(1).replace(",", "")), m.group(2)
+        plural = {v: k for k, v in NOUNS.items()}
+        if n == 1 and noun in plural:
+            out.append(f"'{m.group(0)}': one takes the singular")
+        if n != 1 and noun in NOUNS:
+            out.append(f"'{m.group(0)}': more than one takes the plural")
+    if re.search(r"\ball [0-9]\b", text):
+        out.append("'all <N>' with a small count")
+    for m in SAME.finditer(text):
+        n, rest = int(m.group(1).replace(",", "")), m.group(2) or ""
+        if not rest:
+            continue
+        more = re.search(r" and ([\d,]+) more$", rest)
+        names = re.split(r", | and ", re.sub(r" and [\d,]+ more$", "", rest))
+        if len(names) + (int(more.group(1).replace(",", "")) if more else 0) != n:
+            out.append(f"'{m.group(0)}': names and count disagree")
+    return out
+
+
+def row_gate(acc: dict) -> list[str]:
+    """What fails a client's rows (PLUMBING E): a hedge on the face or the why (A quote of eCat's or the ERP's own
+    words aside); a why that names nothing a rep or the office sees; a SuperCat row with a box or a step; a Confirm row
+    whose yes isn't its own; a file a step names that isn't one this client sends (a folder is not a file); a count
+    whose noun disagrees, or a "same for N more" whose names don't add up."""
+    out = []
+    allowed = {ln["file"].lower() for ln in acc["lines"]} | {MC.file_name(f).lower() for f in acc.get("feeds") or []}
+    allowed -= NOT_FILES
+    for ln in acc["lines"]:
+        for r in ln["rows"]:
+            tag = f"{acc['code']} {ln['file']}"
+            why = _why(r)
+            for x in face_lines(r) + [why]:
+                if HEDGE.search(QUOTED.sub("", x)):
+                    out.append(f"{tag}: hedges: {x[:90]!r}")
+            if r.get("v07") and not why:
+                out.append(f"{tag}: a row with no why")
+            elif why and not re.search(r"\b(?:[Rr]eps?|iPads?|Sales Portal|office)\b", why):
+                out.append(f"{tag}: the why names nothing a rep or the office sees: {why[:90]!r}")
+            bad = row_checks.choice_in_options(r, None, {})
+            if bad:
+                out.append(f"{tag}: {bad}")
+            for m in FILE_NAMED.finditer(r["text"]):
+                name = re.sub(r"^(?:(?:same|whole|latest|next|last|first|nightly|daily|weekly|own) )+", "",
+                              m.group(1).strip().lower())
+                if name in ("", "same", "next", "last", "latest", "whole"):
+                    continue
+                if name not in allowed:
+                    out.append(f"{tag}: names a file this client doesn't send: 'the {name} file'")
+            out += [f"{tag}: {h}" for h in count_hits(r["text"])]
+    for s in acc["headline"]:
+        out += [f"{acc['code']} headline: {h}" for h in count_hits(s["text"])]
+    for ln in acc["lines"]:
+        for s in ln["said"]:
+            out += [f"{acc['code']} {ln['file']}: {h}" for h in count_hits(s["text"])]
+    return out
 
 
 def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
@@ -3174,6 +3317,7 @@ def main(argv=None) -> int:
                 failed.append(f"{acc['code']}: face {n} words, over {P.FACE_WORDS}")
             one = page_html([acc], names, "x", "")
             failed += [f"{acc['code']}: {h}" for h in page_gate(real_names(one, names) if private else one, private)]
+            failed += row_gate(acc)
         for f in failed:
             print("GATE FAILED " + f)
         if failed:

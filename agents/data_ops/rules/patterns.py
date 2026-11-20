@@ -244,6 +244,7 @@ CALLS = {
     "ongoing": "**A change that can't be stopped says so:**",
     "related": "**A related item asks one question:**",
     "lost": "**A lost or unsaved order: confirm, check, recover:**",
+    "fixing": "**SuperCat is fixing:**",
     # LOCKED 54(b), as the generated pattern list states it: the draft pages' placeholder for a situation with no
     # pattern (the orchestrator's rulings on Builder A's stop, 6) rests on it
     "nopattern": "A situation with no pattern fails the build and is listed for Kylor.",
@@ -267,6 +268,7 @@ PATTERNS: dict[str, dict] = {
     "word.ok": {"cites": "status", "text": "Up to date"},
     "word.unset": {"cites": "status", "text": "Not set up"},
     "word.live": {"cites": "live", "text": "Live"},
+    "word.supercat": {"cites": "fixing", "text": "SuperCat is fixing"},
     "word.status": {"cites": "status", "text": "{word}."},
     "head.lead": {"cites": "page", "text": "Needs attention or a yes or no"},
     "head.rest": {"cites": "page", "text": "Everything else"},
@@ -280,10 +282,9 @@ PATTERNS: dict[str, dict] = {
     "part.again": {"cites": "setting", "text": "To stop it happening again: {x}"},
     "part.record": {"cites": "onrecord", "text": "On record: {x}"},
     "part.ongoing": {"cites": "ongoing", "text": "From now on: {x}"},
-    "part.yes": {"cites": "boxes", "text": "Yes, this is right as it is. {x}"},
+    "part.yes": {"cites": "boxes", "text": "{x}"},
     "part.conds": {"cites": "plain", "text": "This only works if {conds:list}."},
     "box.no": {"cites": "boxes", "text": "No, fix it:"},
-    "box.notes": {"cites": "boxes", "text": "Notes: ________"},
     "sender.manual": {"cites": "manual", "text": "manual import"},
 
     # ---------------------------------------------------------------- a fix step's conditions that fail or aren't known
@@ -308,6 +309,7 @@ PATTERNS: dict[str, dict] = {
     "headline.both": {"cites": "page", "text": "Needs attention: {att:list}. To confirm: {conf:list}."},
     "headline.attention": {"cites": "page", "text": "Needs attention: {att:list}."},
     "headline.confirm": {"cites": "page", "text": "Nothing needs attention. To confirm: {conf:list}."},
+    "headline.fixing": {"cites": "fixing", "text": "SuperCat is fixing: {fixing:list}."},
     "headline.none": {"cites": "page", "text": "Nothing needs attention."},
     "headline.ok": {"cites": "page", "text": "Up to date: {ok} of the {all} files."},
     "footer.window": {"cites": "window", "text": "This page covers {start:day} to {end:day}; a file's last update can be "
@@ -568,7 +570,7 @@ PATTERNS: dict[str, dict] = {
         "opener": "{one?A product still links|{n} products still link} to {target}, which {retired?is no longer in "
                   "your catalog|isn't in eCat}: was {target} taken out of your products file on purpose?",
         "more": ["{one?The product: {owners:comma}.|The products: {owners:comma}{others?? and others|}.}"],
-        "yes": "{right??{right}|{ours??Tell SuperCat, and SuperCat takes {target} out of {one?that product's|those "
+        "yes": "Yes, it was taken out on purpose. {right??{right}|{ours??Tell SuperCat, and SuperCat takes {target} out of {one?that product's|those "
                "products'} related items in the products file|Take {target} out of {one?that product's|those products'} "
                "related items in your products file}, so future imports stay right.}",
         "steps": ["{steps??{s1}|{ours??Tell SuperCat to put {target} back in the products file; SuperCat builds this "
@@ -581,17 +583,17 @@ PATTERNS: dict[str, dict] = {
         "cites": "pictures",
         "opener": "{lead} on the iPad{named??: {named:comma}{more?? and {more:num} more|}|}.",
         "why": "A rep who opens one of them on the iPad sees no story text for it.",
-        "yes": "These products won't be flagged again.",
-        "steps": ["{ours??Send SuperCat the story text for them, by item number; SuperCat builds the stories file and adds "
-                  "them. They show on the iPad after the next stories update.|Add them to the stories file, by item "
+        "yes": "Yes, these are right without a story; they stay unflagged.",
+        "steps": ["{ours??Send SuperCat the story text for them, by item number; SuperCat builds the product stories file and adds "
+                  "them. They show on the iPad after the next stories update.|Add them to the product stories file, by item "
                   "number, with their text.}",
-                  "{ours??|Send the stories file by FTP. They show on the iPad after that update.}"],
+                  "{ours??|Send the product stories file by FTP. They show on the iPad after that update.}"],
         "short": "whether the products without a story should have one"},
     "row.no_picture": {
         "cites": "pictures",
         "opener": "{lead}{pn??| on the iPad}{named??: {named:comma}{more?? and {more:num} more|}|}.",
         "why": "A rep who opens one of them on the iPad sees it without a picture.",
-        "yes": "These products won't be flagged again.",
+        "yes": "Yes, these are right without a picture; they stay unflagged.",
         "steps": ["{ours??Send SuperCat the pictures for these products, as files or web links, named by item number.|"
                   "Upload their pictures to the FTP pictures folder, each named the way the products file names it "
                   "(capitals don't matter). They show on the iPad after the next pictures update.}",
@@ -632,8 +634,8 @@ PATTERNS: dict[str, dict] = {
     "orders.saved_unread": {"cites": "support", "text": "Whether each order sent from an iPad was saved in eCat couldn't "
                             "be read on the day."},
     "orders.none_stuck": {"cites": "counts", "text": "No order sent since {since:day} is stuck on its way to {erp}."},
-    "orders.sent_all": {"cites": "counts", "text": "Reps sent {n} orders from their iPads, and all {n} are saved in eCat."},
-    "orders.sent": {"cites": "counts", "text": "Reps sent {n} orders from their iPads."},
+    "orders.sent_all": {"cites": "counts", "text": "Reps sent {n:n:order} from their iPads, and {n?it is|{both??both are|all {n:num} are}} saved in eCat."},
+    "orders.sent": {"cites": "counts", "text": "Reps sent {n:n:order} from their iPads."},
     "orders.young": {"cites": "counts", "text": "{n:n:order} from {end:day} {n?is|are} still on the way and will be judged "
                      "on the next run."},
     "orders.before_live": {"cites": "note", "text": "{n} orders written {first:day} to {last:day}, before {erp} went live, "
@@ -760,7 +762,7 @@ PATTERNS: dict[str, dict] = {
         "more": ["This happens when a rep adds a new customer on the iPad that isn't in {erp} yet: your customers file "
                  "comes from {erp} each night, so eCat has the customer's number only once the customer is set up "
                  "there."],
-        "why": "{erp} has no estimate for this order, so it won't ship or be invoiced from {erp} until it is sent.",
+        "why": "{erp} has no estimate for this order, so the office can't ship or invoice it from {erp} until it is sent.",
         "steps": ["In {erp}, find {customer??{customer}|the customer} or set it up as a customer: active, not a "
                   "sub-customer, with its Customer # filled in (20 characters or fewer, and not a number another "
                   "customer has), its name and billing address (street, city, province or state, postal code and "
@@ -775,19 +777,19 @@ PATTERNS: dict[str, dict] = {
         "short": "an order that isn't in {erp}", "many": "orders that aren't in {erp}"},
     "row.no_answer": {
         "cites": "lead",
-        "opener": "{head} may not have reached {erp}: eCat sent it once, no answer came back in time, and nothing tries "
+        "opener": "{head} got no answer from {erp}: eCat sent it once, no answer came back in time, and nothing tries "
                   "it again on its own.",
-        "why": "It may or may not be in {erp}; if it isn't, it won't ship or be invoiced from there.",
+        "why": "eCat can't tell whether {erp} has it; if it doesn't, the office won't ship or invoice it from there.",
         "steps": ["Look for the order in {erp} first, by its order number.",
                   "If it isn't there: Admin Console → Orders → Orders, search for the order number, open it, and click "
                   "Resend order at the top.",
                   "The Export status box on the order then says whether it went."],
-        "short": "an order that may not have reached {erp}"},
+        "short": "an order {erp} didn't answer"},
     "row.warehouse": {
         "cites": "setting",
         "opener": "{head} is in eCat but wasn't sent to {erp}: it has no Warehouse, and eCat doesn't send an order to "
                   "{erp} without one.",
-        "why": "{erp} doesn't have it, so it won't ship or be invoiced from there until it's sent again.",
+        "why": "{erp} doesn't have it, so the office can't ship or invoice it from there until it's sent again.",
         "steps": ["Ask SuperCat support to set the Warehouse on this order (the Admin Console shows it on the order "
                   "but can't edit it) and to click Resend order on it.",
                   "The Export status box on the order (Admin Console → Orders → Orders) then says whether it went."],
@@ -795,8 +797,8 @@ PATTERNS: dict[str, dict] = {
         "short": "an order that didn't reach {erp}", "many": "orders that didn't reach {erp}"},
     "row.stuck": {
         "cites": "lead",
-        "opener": "{head} didn't {ecat??reach|get into} {erp}: {reason}.",
-        "why": "{erp:cap} doesn't have it, so it won't ship or be invoiced from there until it's sent again.",
+        "opener": "{head} isn't in {erp}: {reason}.",
+        "why": "{erp:cap} doesn't have it, so the office can't ship or invoice it from there until it's sent again.",
         "steps": ["{s1}", "{s2}", "{s3}", "{s4}"],
         "again": "{again}",
         "ongoing": "{ongoing}",
@@ -812,12 +814,15 @@ PATTERNS: dict[str, dict] = {
     # a backlog: orders stuck for one reason from before the window, or more than three of a kind (PLUMBING, cause 4)
     "row.rollup": {
         "cites": "lead",
-        "opener": "{count}{money??, {total:money}|}, {first:day} to {last:day}: {say}; the list is in the support "
-                  "file.",
+        "opener": "{count}{money??, {total:money} together|}, from {first:day} to {last:day}, {all?isn't|aren't} in "
+                  "{erp}:",
+        "more": ["{reasons}", "{listed}"],
         "why": "{matters}",
-        "yes": "{all?It stays|They stay} as {all?it is|they are} in eCat.",
+        "yes": "Yes, {all?it stays|they stay} out of {erp}: {all?it isn't|they aren't} wanted there.",
         "steps": ["{s1}", "{s2}", "{s3}", "{s4}"],
         "short": "{short}", "many": "{short}"},
+    "rollup.reason": {"cites": "counts", "text": "{count}: {say}"},
+    "rollup.listed": {"cites": "counts", "text": "{noun:cap} {number}: {head}."},
     "older.count_mixed": {"cites": "counts", "text": "{orders??{orders:n:order}{quotes?? and {quotes:n:quote}|}|"
                           "{quotes:n:quote}}"},
     "rollup.short": {"cites": "counts", "text": "orders that didn't reach {erp}"},
@@ -853,12 +858,22 @@ PATTERNS: dict[str, dict] = {
     "row.message": {
         "cites": "lead",
         "opener": "{say}",
-        "more": ["{n??The same for {n:n:more line/more lines}{named??: {named:comma}|}{others?? and {others:num} others|}.|}",
-                 "{m1??{m1}|}", "{m2??{m2}|}"],
+        "more": ["{same}", "{m1??{m1}|}", "{m2??{m2}|}"],
         "why": "{matters}",
-        "yes": "Nothing changes on the iPads.",
-        "steps": ["{fix}"],
+        "yes": "{yes}",
+        "steps": ["{s1}", "{s2}"],
         "short": "{short}"},
+    # a catalog row whose fixer is SuperCat (it builds the file, or the cause is eCat's own): one status, the value
+    # named, no reply boxes and no steps for the client; SuperCat's to-do is in the support file
+    "row.supercat": {
+        "cites": "fixing",
+        "opener": "{say}",
+        "more": ["{same}"],
+        "why": "{matters}",
+        "short": "{short}"},
+    "same.more": {"cites": "counts", "text": "The same for {n:n:more line/more lines}{named??: {others??{named:comma} "
+                  "and {others:num} more|{named:list}}|}."},
+    "msg.todo": {"cites": "fixing", "text": "SuperCat's to-do: {todo} ({say})"},
     "msg.history": {"cites": "support", "text": "Gone from the latest file (of {latest:day}): {say} ({n:n:line} "
                     "before, the last on {last:day})."},
     "msg.since": {"cites": "support", "text": "{say} First seen {first:day}, in {files:n:file} since."},
@@ -878,16 +893,12 @@ PATTERNS: dict[str, dict] = {
                         "{gsets:list}, and the item number script reads {sets:list}."},
     "script.group_unused": {"cites": "client", "text": "No product uses that group ({code}), so no item number misses "
                             "that part."},
-    "script.every": {"cites": "client", "text": "Your order item numbers are built from the options picked, and an "
-                     "item with an option missing its code gets no item number."},
+    "script.every": {"cites": "client", "text": "Your order item numbers are built from the options picked."},
     "script.other": {"cites": "client", "text": "Your order item numbers are built by a script from the options picked."},
-    "fixm.supercat_ours": {"cites": "client", "text": "SuperCat builds the {file:lower} file, so the fix is SuperCat's: "
-                           "nothing to do on your side."},
-    "fixm.supercat": {"cites": "client", "text": "This is for SuperCat to fix: nothing to do on your side."},
-    "fixm.client_auto": {"cites": "client", "text": "Correct it in {source:your}: it sends the {file:lower} file "
+    "fixm.client_auto": {"cites": "client", "text": "Make the change in {source:your}: it sends the {file:lower} file "
                          "{every}, so the next file brings it in."},
-    "fixm.client": {"cites": "client", "text": "Correct it in the {file:lower} file, then send the file again."},
-    "fixm.nobody": {"cites": "client", "text": "Nothing needs doing: this is how eCat works."},
+    "fixm.client": {"cites": "client", "text": "Make the change in the {file:lower} file, then send the file again."},
+    "fixm.folder": {"cites": "client", "text": "It shows on the iPad after the next pictures update."},
     # a draft's catch-all message (eCat's own words only), by kind: the situation its placeholder row names; the same
     # kind across clients is one situation on the list for Kylor (rules/import_account.py, MSG_KINDS)
 }
