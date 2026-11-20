@@ -182,3 +182,13 @@ cases in `rules/test_page_gates.py` (24), `rules/test_message_catalog.py` (`chec
 9. Both option-group entries say what an option group is on the iPad and draw a box for the codes (one per group the
    empty_groups read names; the missing codes filled in from eCat's messages).
 The face counter now counts words, not a table's "|" marks. Not done here (rounds 2 and 3): rules 4 and 7.
+
+## Round 3 (website cross-check spike, 2026-11-20): later round, not round 2
+
+Research only (private `reports/website_crosscheck_spike_2026-11-20.md`). Of the three sites, one answers a plain
+lookup: L13's is a script-only page that returns the same page for any address (orchestrator re-checked: a made-up
+path returns the home page's 33,891 bytes), L10's product pages sit behind a bot challenge, L12's search works (10 of 14
+sampled codes found) but 0 of its 3 no-picture codes (accessories the site doesn't sell), and its picture names are
+random ids, not item codes. No cut-text rows exist in the saved L10/L12/L13 data to test against. A rule that works for
+one client is a one-client fix, so rule 7c waits for: Kylor's yes on reading L13's storefront data, and a client site
+whose picture names follow item codes. Round 2 carries rules 4, 7a and 7b only.
