@@ -118,7 +118,8 @@ SEEDED = 0
 
 def _row(accs, code, pred):
     """The (line, row) of a fixture page whose row passes pred."""
-    return next((ln, r) for ln in accs[code]["lines"] for r in ln["rows"] if pred(ln, r))
+    codes = [code] if code else sorted(accs)  # None: the first fixture page that has such a row
+    return next((ln, r) for c in codes for ln in accs[c]["lines"] for r in ln["rows"] if pred(ln, r))
 
 
 def seeded_replies(accs: dict, fails: list) -> None:
@@ -229,6 +230,16 @@ def seeded_replies(accs: dict, fails: list) -> None:
     ren = lambda ln, r: r.get("pattern") == "row.pic_named" and (r.get("pictures") or {}).get("proposals")  # noqa
     case("rule 7a: renames proposed with an empty box", "L11", ren,
          lambda ln, r: [o.update(value="") for o in r["reply"] if o["key"] == "rename"])
+    lk = lambda ln, r: r.get("pattern") == "row.pic_unnamed" and not (r.get("reply_src") or {}).get("link")  # noqa
+    case("rule 7a: a link-named products file told to upload to the FTP folder", None, lk,
+         lambda ln, r: (r["reply_src"].update(link=True),
+                        r.update(text=r["text"] + "\n4. Upload a picture for each to the FTP pictures folder.")))
+    lf = lambda ln, r: r.get("pattern", "").startswith("row.pic")  # noqa: E731
+    case("rule 7a: upload a .failed file again", None, lf,
+         lambda ln, r: r.update(text=r["text"] + "\n2. Upload 33729-015_L2.jpg.failed again."))
+    anyrow = lambda ln, r: r.get("fix_mode") == "auto"  # noqa: E731
+    case("rule 2: the client's system named with its trailing clause", None, anyrow,
+         lambda ln, r: r.update(text=r["text"] + "\nMake the change in your catalog API, with the price list merged in."))
     fam_ = lambda ln, r: (r.get("pictures") or {}).get("families")  # noqa: E731
     case("rule 7b: versions found and not said", "L10", fam_,
          lambda ln, r: r.update(text="\n".join(x for x in r["text"].split("\n") if " version" not in x)))

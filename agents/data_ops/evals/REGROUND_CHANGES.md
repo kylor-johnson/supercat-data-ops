@@ -2345,3 +2345,11 @@ Class 49, Kylor's read of the 11-20d pages, round 2 (2026-11-20; plan/tasks/PLUM
 | IA-O7-refused-leave-off | added (Kylor's 11-20d read, round 2) | turn_must_contain / turn_must_not_contain answer | (no case) | ["answer: ( ) Leave them off the iPads: stop flagging them."] / ["This is right as it is: stop flagging it."] |
 | IA-O3-no-admin-terms | added (Kylor's 11-20d read, round 2) | turn_must_contain / turn_must_not_contain answer | (no case) | ["confirm: Option groups NAME-", "have no choices listed in the option groups file, so they came in empty.", "For support, how the order item number script reads it: "] / ["Your order item numbers", "\nYour order item numbers are built from the options picked."] |
 | IA-O6-placeholder | added (Kylor's 11-20d read, round 2) | turn_must_contain / turn_must_not_contain answer | (no case) | ["answer: ( ) [] Show one placeholder picture for these 6, named:", "answer: ( ) [] Show one placeholder story for these 156, with this text:"] / ["A placeholder for these"] |
+
+## 2026-11-20, orchestrator read of the 11-20f pages (class 49)
+
+- IA-K2-manual-fix-value-or-file, turn_must_contain: "…with this value (the corrected values for customer" →
+  "…with this value (the right value for customer". The refused-customer value box now says what it wants ("the right
+  value for customer 65787, where default price code is blank"). No other case changed; three seeded wrong cases added
+  to rules/test_page_gates.py (link-named pictures told to upload by FTP, a .failed file to upload, a system named with
+  its trailing clause).

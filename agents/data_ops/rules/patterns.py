@@ -136,9 +136,11 @@ def _fmt(v, how: str, arg: str | None) -> str:
         return s if s.startswith("eCat") else s[:1].upper() + s[1:]
     if how == "your":  # the client's own system, as the client says it ("your ERP"; COMMUNICATION.md, "your")
         s = str(v)
+        s = s.split(", ")[0]  # the system's name, not the clause after it
         return "your " + s[len("the client's "):] if s.startswith("the client's ") else s
     if how == "my":  # the client's own system in the client's own voice, on a reply form ("my ERP")
         s = str(v)
+        s = s.split(", ")[0]
         return "my " + s[len("the client's "):] if s.startswith("the client's ") else s
     if how == "words":
         return WORDS.get(int(v), str(v))
@@ -971,6 +973,7 @@ PATTERNS: dict[str, dict] = {
     "reply.rename_upload": {"cites": "another", "text": "Rename and upload them for me, then bring the products file "
                             "in again; the names:"},
     "reply.self_upload": {"cites": "another", "text": "I'll upload them to the FTP pictures folder myself."},
+    "reply.self_link": {"cites": "another", "text": "I'll put a working picture link for each in the products file myself."},
     "reply.bulk_remove": {"cites": "reply", "text": "They're old {noun}: take them out and stop flagging them."},
     "reply.bulk_right": {"cites": "reply", "text": "For these {n:num}: {x}"},
     "reply.setting": {"cites": "setting_box", "text": "{x}"},
@@ -1012,9 +1015,11 @@ PATTERNS: dict[str, dict] = {
                "the iPad without a picture.",
         "yes": "Yes, these are right without a picture; they stay unflagged.",
         "steps": ["{found??Name the pictures eCat already has in the products file's picture column (ImageFileName), "
-                  "one per product, as the toggle lists them.|Upload a picture for each to the FTP pictures folder.}",
+                  "one per product, as the toggle lists them.|{link??Put a web link to a picture of each in the "
+                  "products file's picture column (ImageFileName), the way its other products have one.|Upload a "
+                  "picture for each to the FTP pictures folder.}}",
                   "{found??For the rest, upload a picture for each to the FTP pictures folder and name it in the "
-                  "picture column.|Name each picture in the products file's picture column (ImageFileName).}",
+                  "picture column.|{link??|Name each picture in the products file's picture column (ImageFileName).}}",
                   "{s3}"],
         "short": "products the products file names no picture for"},
     "row.pic_named": {

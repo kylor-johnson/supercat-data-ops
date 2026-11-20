@@ -214,7 +214,7 @@ section; each rule is general, every client gets it, none is written for one cli
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-387 patterns: 20 row situations (opener, why it matters, numbered steps, on record), 140 sentence situations, and 227 words, headings and phrases that fill other patterns' slots.
+388 patterns: 20 row situations (opener, why it matters, numbered steps, on record), 140 sentence situations, and 228 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -539,8 +539,8 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - more 2: {fam??{fam}|}
   - why: eCat finds a product's picture only by the name the products file gives it, so a rep sees these on the iPad without a picture.
   - yes: Yes, these are right without a picture; they stay unflagged.
-  - steps 1: {found??Name the pictures eCat already has in the products file's picture column (ImageFileName), one per product, as the toggle lists them.|Upload a picture for each to the FTP pictures folder.}
-  - steps 2: {found??For the rest, upload a picture for each to the FTP pictures folder and name it in the picture column.|Name each picture in the products file's picture column (ImageFileName).}
+  - steps 1: {found??Name the pictures eCat already has in the products file's picture column (ImageFileName), one per product, as the toggle lists them.|{link??Put a web link to a picture of each in the products file's picture column (ImageFileName), the way its other products have one.|Upload a picture for each to the FTP pictures folder.}}
+  - steps 2: {found??For the rest, upload a picture for each to the FTP pictures folder and name it in the picture column.|{link??|Name each picture in the products file's picture column (ImageFileName).}}
   - steps 3: {s3}
   - short: products the products file names no picture for
 - `row.pic_named` (rests on: **Pictures under another name.**)
@@ -790,6 +790,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `reply.name_pictures_self`: I'll name them in {source:my}; the next products file is checked again. (rests on: **Pictures under another name.**)
 - `reply.rename_upload`: Rename and upload them for me, then bring the products file in again; the names: (rests on: **Pictures under another name.**)
 - `reply.self_upload`: I'll upload them to the FTP pictures folder myself. (rests on: **Pictures under another name.**)
+- `reply.self_link`: I'll put a working picture link for each in the products file myself. (rests on: **Pictures under another name.**)
 - `reply.bulk_remove`: They're old {noun}: take them out and stop flagging them. (rests on: **Every row can be answered on the page.**)
 - `reply.bulk_right`: For these {n:num}: {x} (rests on: **Every row can be answered on the page.**)
 - `reply.setting`: {x} (rests on: **A setting that solves it is offered as a box.**)

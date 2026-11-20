@@ -1400,7 +1400,7 @@ ROW_TEXT = {
 # An entry not listed gets REPLY_DEFAULT. Every entry's yes is its own (ROW_TEXT).
 REPLY_DEFAULT = dict(value="the corrected value", bulk=("value",), noun="lines")
 REPLY = {
-    "customer_invalid": dict(value="the corrected values for customer {customer}", bulk=("value", "remove"),
+    "customer_invalid": dict(value="the right value for customer {customer}, where {problems}", bulk=("value", "remove"),
                              noun="customers"),
     "customer_shipto_invalid": dict(value="the corrected ship-to address", bulk=("value",), noun="customers"),
     "customer_no_shipto": dict(value="the corrected ship-to address", bulk=("value", "remove"), noun="customers"),

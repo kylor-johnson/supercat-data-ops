@@ -238,3 +238,21 @@ sampled codes found) but 0 of its 3 no-picture codes (accessories the site doesn
 random ids, not item codes. No cut-text rows exist in the saved L10/L12/L13 data to test against. A rule that works for
 one client is a one-client fix, so rule 7c waits for: Kylor's yes on reading L13's storefront data, and a client site
 whose picture names follow item codes. Round 2 carries rules 4, 7a and 7b only.
+
+## Orchestrator read of the 11-20f pages (2026-11-20), and the merge
+
+Read all 14 against Kylor's notes. Spot-checked against live reads: L7's and L12's "no picture" products have no
+picture in eCat (products.images null; no image_digests match for three L7 codes). Four general fixes, each a gate
+with a seeded wrong case in `rules/test_page_gates.py` (37 now):
+1. A products file that names pictures by web link (L2) is asked for a link on its blank-column row, never an FTP
+   upload; the answer is "I'll put a working picture link for each in the products file myself".
+2. A picture to upload again is named as it should be, never by its `.failed` copy (L12 said "Upload
+   33729-015_L2.jpg.failed again").
+3. The client's system is named by its name, not the sender clause after it (L2 said "your catalog API, with the
+   client's pricing file merged in"): `patterns.fmt` "your" and "my" cut at the first ", ".
+4. The refused-customer value box says what it wants ("the right value for customer 65787, where default price code
+   is blank"), not "the corrected values".
+Pages `runs/import_account_2026-11-20g/` (round 2's command, `--day 2026-11-20g`). Kylor said merge to main
+(2026-11-20). Rule 7c waits (see "Round 3"). Not found: which three L1 fixture customer numbers the old pre-merge
+note meant; the L1 fixture carries scrubbed tokens and the name scan, which checks real customer numbers from the
+saved order reads, is clean.

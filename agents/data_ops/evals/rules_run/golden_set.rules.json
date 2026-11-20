@@ -20999,7 +20999,7 @@
      "field": "answer",
      "value": [
       "The customers file is a manual import: give SuperCat the value in the answer below, or correct line",
-      "answer: ( ) [] Fix it for me, with this value (the corrected values for customer"
+      "answer: ( ) [] Fix it for me, with this value (the right value for customer"
      ],
      "_why": "A manual file is fixed by giving SuperCat the value or by correcting the file: where and how (rule 2)."
     },

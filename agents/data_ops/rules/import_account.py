@@ -1250,13 +1250,13 @@ def _attach_reply(pg, line: dict, r: dict) -> None:
                     add("radio", "reply.name_pictures_self", key="self", source=src["source"])
                 else:
                     add("radio", "reply.name_pictures", key="we")
-            add("radio", "reply.self_upload", key="self:upload")
+            add("radio", "reply.self_link" if src.get("link") else "reply.self_upload", key="self:upload")
             add("value", "reply.placeholder_picture", value="", key="bulk:placeholder", n=n_rec)
         elif kind_ == "named":
             if src.get("renames"):
                 add("value", "reply.rename_upload", value=", ".join(src["renames"]), key="rename",
                     extra=[pg.code_(x) for x in src["renames"]])
-            add("radio", "reply.self_upload", key="self:upload")
+            add("radio", "reply.self_link" if src.get("link") else "reply.self_upload", key="self:upload")
             add("value", "reply.placeholder_picture", value="", key="bulk:placeholder", n=n_rec)
         else:  # the folder's leftovers
             if src.get("renames"):
@@ -1962,7 +1962,8 @@ def _pictures_rows(pg, inputs, field, line) -> None:
                                  kind="org", metric="code_behavior", source="server_code"),
                          pg.fact(f"the products file came in on {pcad['days']} of the last {pcad['of']} days "
                                  f"({pcad['kind']})", kind="feed", metric="rhythm", source="import_log")]
-        slots = {"nocol": not pc["has_column"], "n": len(un), "total": total, "named": shown,
+        link_file = any(re.match(r"(?i)https?://", v.get("want") or "") for v in items.values())  # names by web link
+        slots = {"nocol": not pc["has_column"], "link": link_file, "n": len(un), "total": total, "named": shown,
                  "more": len(un) - len(shown), "found": len(found), "ex": items[ex]["have"] if ex else "",
                  "exc": ex or "", "fam": fam_text, "s3": s3, "val": items[ex]["have"] if ex else ""}
         r = row7(pg, "confirm", "row.pic_unnamed", slots, cites, conds="pictures_unnamed",
@@ -1974,7 +1975,7 @@ def _pictures_rows(pg, inputs, field, line) -> None:
             [i for i, x in enumerate(txt) if i and x.startswith("eCat already has")]
         proposals = {c: P.text("pic.rec", code=c, name=items[c]["have"]) for c in found}
         r.update(records={"noun": "products", "all": un, "n": len(un), "values": {c: items[c]["have"] for c in found}},
-                 reply_src={"type": "pictures", "what": "unnamed", "found": bool(found), "mode": mode,
+                 reply_src={"type": "pictures", "what": "unnamed", "found": bool(found), "mode": mode, "link": link_file,
                             "source": dv.get("source") or "the client's own system"},
                  pictures={"proposals": list(proposals.values()), "families": fam_recs, "unnamed": True})
         _add_row(line, r)
@@ -2016,7 +2017,7 @@ def _pictures_rows(pg, inputs, field, line) -> None:
         says = {c: says_(c) for c in nm}
         names_ = [items[c]["want"] if items[c]["act"] == "rename" else items[c]["have"] for c in ren]
         r.update(records={"noun": "products", "all": nm, "n": len(nm), "values": says},
-                 reply_src={"type": "pictures", "what": "named", "renames": names_},
+                 reply_src={"type": "pictures", "what": "named", "link": link, "renames": names_},
                  pictures={"proposals": [says[c] for c in ren], "families": fam_recs, "unnamed": False})
         _add_row(line, r)
         line["items_named"] += shown
@@ -2028,7 +2029,7 @@ def _pictures_rows(pg, inputs, field, line) -> None:
                         ext=PM.split_ext(items[c]["left"])[1]) for c in shown]
         groups_ = defaultdict(list)
         for c in fl:
-            groups_[items[c]["why"]].append(items[c]["left"])
+            groups_[items[c]["why"]].append(re.sub(r"(?i)\.failed$", "", items[c]["left"]))  # the name to upload
         cites = [rec_cite(len(fl), "left")] + [pg.code_(items[c]["left"]) for c in shown] + \
             ([rec_cite(len(fl) - len(shown), "left_more")] if len(fl) > len(shown) else []) + \
             [pg.fact("a picture eCat can't process is renamed .failed in the folder", kind="org",
@@ -4087,6 +4088,16 @@ def reply_gate(ln: dict, r: dict) -> list[str]:
     pic_unnamed = (pic or {}).get("unnamed") or r.get("names_none")
     if pic_unnamed and any("the way the products file names it" in t for t in texts):
         out.append("rule 7a: the products file names no picture, and the fix says to name them the way it does")
+    # the orchestrator's read of 11-20f: a client whose products file names pictures by web link is asked for a link,
+    # never an FTP upload; a picture to upload again is named as it should be, never by its .failed copy; the
+    # client's system is named by its name, not the clause after it ("your catalog API, with ..." )
+    if r.get("pattern") == "row.pic_unnamed" and (r.get("reply_src") or {}).get("link") and \
+            any("FTP pictures folder" in t for t in texts):
+        out.append("rule 7a: the products file names pictures by web link, and the row says to upload to the FTP folder")
+    if any(re.search(r"(?i)upload \S+\.failed\b", t) for t in texts):
+        out.append("rule 7a: a step tells the client to upload a .failed file")
+    if any(re.search(r"\b(?:in|In) (?:your|my) [^:.\n]*, with\b", t) for t in texts):
+        out.append("rule 2: the client's system is named with a trailing clause, not by its name")
     if pic and pic.get("proposals") and not any(o["kind"] == "value" and o.get("value") and o["key"] == "rename"
                                                 for o in r.get("reply") or []) and not pic.get("unnamed"):
         out.append("rule 7a: renames proposed, and the box isn't filled with the names")
