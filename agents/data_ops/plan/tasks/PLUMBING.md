@@ -110,3 +110,20 @@ Stored as golden cases (edit class 49) with pseudonymised values:
 ## Budget and stop
 
 About 1M tokens across A, B and C. Reaching it means stop and bring Kylor the choice (LOCKED 55(c)).
+
+## Orchestrator read of Builder C's pages (2026-11-19, before C, the independent check)
+
+Gates pass (run_rules 0, golden 487/487, path, name scan). Read against Kylor's notes, five build causes remain:
+1. **Order rows bypass the catalogs.** Unsaved orders, iPad-created customers and "ERP turned down" rows still render
+   from the old pattern text: L7 still says "someone may have entered it from the order email" (Kylor's own flag), "Correct
+   on the order in eCat what eCat's rule names", "A lead, not shown by any saved read". Only import messages and ERP replies
+   go through the new catalogs.
+2. **Counts are not latest-file.** "The same for N more lines" and "N files had this" add up the whole window (L7 pictures
+   6,104 lines over 277 files; L8 2,480 lines; L9 "9 more lines" naming two customers). Open/closed uses the latest file; the
+   numbers don't.
+3. **The private render keeps export-type pseudonyms** ("Exporter X3" on L7): the name key has no export-type entries.
+4. **The face budget is not a gate** (7 of 14 over 250; L7 1,491): 60 stuck quotes from May listed in full.
+5. **Banned-phrase list is three phrases, not Kylor's list** (case 10 misses "entered it from the order email"); every
+   Confirm row carries "A drawing of the reply to come: nothing here is sent."; L10's row names the script's option sets but
+   doesn't say whether line 94's group is one of them (Kylor's actual question); L7's 5,033 products without a picture don't
+   say the products file names no picture for them (case 6 half passed).
