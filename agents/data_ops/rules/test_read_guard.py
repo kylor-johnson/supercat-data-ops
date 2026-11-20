@@ -67,6 +67,7 @@ READS: dict[str, object] = {
     "bc_do_11_customers_refused.LIVE_SQL_COUNT": (None, {}),
     "rv1_accepted_with_issues.LIVE_SQL": LEDGER,
     "every_load.LIVE_SQL": LEDGER,
+    "message_catalog.MESSAGE_SHAPES_SQL": (("import_events", "created_at"), {"from": FROM, "to": TO}),  # LOCKED 56(a)
     # step 4, the client data map (LOCKED 37)
     "data_map_reads.SETTINGS_SQL": (None, {}),
     "data_map_reads.CENSUS_SQL": (("import_events", "created_at"), {"from": FROM, "to": TO}),

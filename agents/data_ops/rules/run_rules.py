@@ -91,6 +91,10 @@ def main() -> int:
 
     if test_import_account.main():
         return 1
+    import test_message_catalog  # the message catalog (LOCKED 56(a)): entries, cites, slots, the real shapes fixture
+
+    if test_message_catalog.main():
+        return 1
     manifest = json.loads((DATA_OPS / "evals" / "golden_set.json").read_text(encoding="utf-8"))
     passes = [c for c in manifest["cases"] if c["expect"] == "pass"]
     no_rule = [c for c in passes if "rule_pair" in c and c["rule_pair"] is None]
