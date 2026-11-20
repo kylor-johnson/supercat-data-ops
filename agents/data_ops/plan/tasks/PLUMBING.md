@@ -102,7 +102,9 @@ Stored as golden cases (edit class 49) with pseudonymised values:
    whether the rows after it loaded.
 8. L5: an ERP reply is quoted in full enough to say why (a lock by another session, try again), not cut at its first
    clause.
-9. L10: an option group refused for an empty options column is judged against the org's order item number script.
+9. L10: an option group with an empty options column loads with no choices (it is not refused: Builder A, from
+   `generic_importer.rb:15-20` and `importer.rb:305-316`, line errors are kept apart from the save); the row is judged
+   against the org's order item number script.
 10. No page carries "Not written yet", "retired" or "main picture".
 
 ## Budget and stop
