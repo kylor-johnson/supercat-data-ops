@@ -436,7 +436,12 @@ def _draft_cases(fails: list[str]) -> list:
     pic = _line_of(l7, "Pictures")
     pn = _fx("L7").get("pictures_named")  # PLUMBING D: the picture read's two counts, when it was made
     n = int(pn["unnamed"]) + int(pn["named_missing"]) if pn else len(_fx("L7")["no_main_picture"])
-    if pic["status"] != "Confirm" or f"{n:,} of the" not in pic["rows"][0]["text"]:
+    pc = _fx("L7").get("pictures_check")
+    if pc:  # round 2: the rows split what the products file says, and together count every product without a picture
+        n = len(_fx("L7")["no_main_picture"]) - sum(1 for v in pc["items"].values() if v["cls"] == "not_in_file")
+        if pic["status"] != "Confirm" or sum(r["records"]["n"] for r in pic["rows"]) != n:
+            fails.append("L7 Pictures: not one Confirm count from the current catalog")
+    elif pic["status"] != "Confirm" or f"{n:,} of the" not in pic["rows"][0]["text"]:
         fails.append("L7 Pictures: not one Confirm count from the current catalog")
 
     # ruling 1: a file that comes in always gets a line, even for a product the client's plans don't name (L9)
@@ -500,16 +505,15 @@ def _row_check_cases(fails: list[str]) -> None:
     import message_catalog as MC
     hit = MC.classify("Inventory", "error", inputs["messages"][0][1])
     yes = MC.yes_text(hit["entry"], "Inventory", hit["groups"])  # the entry's own yes (PLUMBING E, A)
-    good = {"kind": "confirm", "text": f"Item ITEM-1 is here.\nWhy it matters: x\n[ ] {yes}\n"
-            "[ ] No, fix it:\n1. z", "cites": ["f1", "f2"], "values": ["ITEM-1"],
-            "parts": ["issue", "why", "yes", "no"],
+    good = {"kind": "confirm", "text": "Item ITEM-1 is here.\nWhy it matters: x\nWhat to do:\n1. z",
+            "cites": ["f1", "f2"], "values": ["ITEM-1"], "yes": yes,
+            "parts": ["issue", "why", "steps"],
             "yes_src": {"entry": hit["entry"]["id"], "feed": "Inventory", "groups": hit["groups"]}}
     seeded = {
         "fact_ids_resolve": dict(good, cites=["f1", "f99"]),
         "codes_verbatim": dict(good, values=["ITEM-2"]),
         "cause_requires_fact": dict(good, cites=["f1"]),
-        "choice_in_options": dict(good, text=good["text"].replace(yes, "Yes, this is right as it is. Nothing changes "
-                                                                   "on the iPads.")),
+        "choice_in_options": dict(good, yes="Yes, this is right as it is. Nothing changes on the iPads."),
         "still_true": dict(good, still={"file": "Inventory", "identity": list(MC.identity(hit)), "latest": "x"}),
         "banned_words": dict(good, text=good["text"] + " It was retired."),
     }
@@ -566,16 +570,18 @@ def main() -> int:
                     # Kylor, 2026-11-19: a related item asks one question, no "why"; "On record" goes to the support
                     # file unless it changes what the client does
                     why = [] if r.get("pattern") == "row.related" else ["why"]
-                    need = ["issue"] + why + {"attention": ["steps"], "supercat": []}.get(r["kind"], ["yes", "no"])
+                    need = ["issue"] + why + {"supercat": []}.get(r["kind"], ["steps"])  # one answer per row (round 2)
                     on_row = r["parts"][-1] == "record" and "\nOn record: " in r["text"]
                     if r["parts"][:len(need)] != need or on_row == bool(r.get("on_record")) or (
                             not on_row and not r["on_record"].startswith("On record: ")):
                         fails.append(f"{code} {ln['file']}: a v0.7 row without its parts: {first[:60]!r}")
                     if first.startswith(("What's wrong", "What we see", "Reps sent", "Follows", "Sent by hand")):
                         fails.append(f"{code} {ln['file']}: a v0.7 row that doesn't open with the issue: {first[:60]!r}")
-                    if r["kind"] == "confirm" and not all(v in r["text"] for v in (
-                            "\n[ ] Yes, ", "\n[ ] No, fix it:\n1. ")):
-                        fails.append(f"{code} {ln['file']}: a Confirm row without its drawn reply choices")
+                    if r["kind"] == "confirm" and not (r.get("reply") and r["reply"][0]["key"] == "right" and
+                                                       r["reply"][0]["text"].startswith("Yes, ") and
+                                                       "\nWhat to do:\n1. " in r["text"]):
+                        fails.append(f"{code} {ln['file']}: a Confirm row whose yes isn't the first choice of its "
+                                     "one answer, or whose fix isn't numbered steps")
                     if r["kind"] == "attention" and "\nWhat to do:\n1. " not in r["text"]:
                         fails.append(f"{code} {ln['file']}: a row whose fix isn't numbered steps")
                     for hit in ia.plain_words.hits(r["text"], reader="card"):
@@ -716,7 +722,10 @@ def main() -> int:
             erp = next((str(ln["value"].get("erp_name")) for ln in ia.load_record(code)["lines"] if ln["section"] ==
                         "data_out" and isinstance(ln["value"], dict) and ln["value"].get("erp_name")), "")
             x = re.search(r"\bX\d+\b", erp)
-            fresh = ia.compact(ia.scrub(ia.collect(saved, code, "2026-11-19", live), x.group(0) if x else None))
+            ftp = ia.PRIVATE / "ftp_2026-11-20"  # round 2: the saved FTP set and the picture record reads
+            pics = ia.PRIVATE / "live_2026-11-20" / "pictures"
+            fresh = ia.compact(ia.scrub(ia.collect(saved, code, "2026-11-19", live, ftp if ftp.is_dir() else None,
+                                                   pics if pics.is_dir() else None), x.group(0) if x else None))
             if fresh != (ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8"):
                 fails.append(f"{code}: frozen inputs differ from the saved reads (run --freeze)")
     drafts = _draft_cases(fails)

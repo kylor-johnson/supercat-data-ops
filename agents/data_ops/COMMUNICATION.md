@@ -180,6 +180,27 @@ section; each rule is general, every client gets it, none is written for one cli
 - **Option groups in plain words.** "By far one of the most confusing things we do": the row says what an option
   group is, what one missing options means on the iPad, and draws a box for the missing codes. (Nov 20, rule 9)
 
+**Values and pictures (2026-11-20, round 2 of Kylor's read: rules 4, 7a and 7b; with the orchestrator's read of the
+11-20e pages, under LOCKED 46(c))**
+- **Show the failing value.** A row whose message names a record shows the value itself, quoted, from the file the
+  message came from: the bad email, the address, the text before and after eCat cut it, the option group's code, the
+  line eCat couldn't read with its order or invoice, customer and date. Every record with its value is in the toggle.
+  A corrected value is filled in only where the fix is mechanical and certain; otherwise the box is empty and the bad
+  value is shown. A value the saved files don't hold is said in the support file, never guessed. (Nov 20, rule 4)
+- **Pictures under another name.** A product with no picture is checked against the pictures eCat already took and
+  the FTP pictures folder: there under another name (we propose the rename, upload it, fix the products file and load
+  it again, on their yes), or not there (they upload it). A picture the folder holds but never used is named, with why
+  where its name or size shows it, and the fix. eCat finds a product's picture only by the name the products file
+  gives it: with none named there is no picture, so the fix is to name it there. (Nov 20, rule 7a)
+- **Versions share a picture.** Item codes that are a base item plus an option, fabric or set suffix are grouped under
+  their base: "these N codes are versions of X; they can share its picture". From the products file only: shared base
+  codes and descriptions. (Nov 20, rule 7b)
+- **One answer per row.** A row has one answer list, under its toggle; "this is right as it is" is one of its choices
+  and the fix is plain numbered steps. A record eCat refused is never "right as it is": its choice is "leave it off
+  the iPads". A placeholder is "show one placeholder picture for these N, named". (Nov 20, the orchestrator's read)
+- **No admin terms for option groups.** The face names each group by its code; how the order item number script reads
+  a group goes to the support file. (Nov 20, the orchestrator's read)
+
 ## Two rewrites, from the rerun page
 
 - Before: "Your ERP refused 4 orders from your reps."
@@ -193,7 +214,7 @@ section; each rule is general, every client gets it, none is written for one cli
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-337 patterns: 17 row situations (opener, why it matters, numbered steps, on record), 123 sentence situations, and 197 words, headings and phrases that fill other patterns' slots.
+387 patterns: 20 row situations (opener, why it matters, numbered steps, on record), 140 sentence situations, and 227 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -422,7 +443,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - opener: {lead}{pn??| on the iPad}{named??: {named:comma}{more?? and {more:num} more|}|}.
   - why: A rep who opens one of them on the iPad sees it without a picture.
   - yes: Yes, these are right without a picture; they stay unflagged.
-  - steps 1: {ours??Send SuperCat the pictures for these products, as files or web links, named by item number.|Upload their pictures to the FTP pictures folder, each named the way the products file names it (capitals don't matter). They show on the iPad after the next pictures update.}
+  - steps 1: {ours??Send SuperCat the pictures for these products, as files or web links, named by item number.|{un??Name a picture for each in the products file's picture column (ImageFileName), and upload those pictures to the FTP pictures folder under the same names: eCat finds a product's picture only by the name the products file gives it.|Upload their pictures to the FTP pictures folder, each named the way the products file names it (capitals don't matter).} They show on the iPad after the next pictures update.}
   - steps 2: {ours??SuperCat uploads them; they show on the iPad after the next pictures update.|}
   - short: whether the products without a picture are right as they are
 - `row.no_price` (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -500,6 +521,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - more 1: {same}
   - more 2: {m1??{m1}|}
   - more 3: {m2??{m2}|}
+  - more 4: {m3??{m3}|}
   - why: {matters}
   - yes: {yes}
   - steps 1: {s1}
@@ -508,8 +530,39 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `row.supercat` (rests on: **SuperCat is fixing:**)
   - opener: {say}
   - more 1: {same}
+  - more 2: {val??{val}|}
   - why: {matters}
   - short: {short}
+- `row.pic_unnamed` (rests on: **Pictures under another name.**)
+  - opener: {nocol??The products file is missing its picture column (ImageFileName), so {n:num} products have none|{n:num} products have a blank picture column in the products file}: {named:comma}{more?? and {more:num} more|}.
+  - more 1: {found??eCat already has a picture named for {found:num} of them, such as "{ex}".|}
+  - more 2: {fam??{fam}|}
+  - why: eCat finds a product's picture only by the name the products file gives it, so a rep sees these on the iPad without a picture.
+  - yes: Yes, these are right without a picture; they stay unflagged.
+  - steps 1: {found??Name the pictures eCat already has in the products file's picture column (ImageFileName), one per product, as the toggle lists them.|Upload a picture for each to the FTP pictures folder.}
+  - steps 2: {found??For the rest, upload a picture for each to the FTP pictures folder and name it in the picture column.|Name each picture in the products file's picture column (ImageFileName).}
+  - steps 3: {s3}
+  - short: products the products file names no picture for
+- `row.pic_named` (rests on: **Pictures under another name.**)
+  - opener: {n:num} products name a picture eCat doesn't have: {named:comma}{more?? and {more:num} more|}.
+  - more 1: {renames??{renames?One of them is there under another name: "{have}" for {exc}.|{renames:num} of them are there under another name, such as "{have}" for {exc}.}|}
+  - more 2: {fam??{fam}|}
+  - more 3: {again??{again:num} name a picture eCat took under that very name before, and it isn't showing now: the toggle lists them.|}
+  - why: A rep who opens one of them on the iPad sees it without a picture.
+  - yes: Yes, these are right without a picture; they stay unflagged.
+  - steps 1: {renames??For those, the toggle gives each one's fix: rename the picture to the name the products file gives, or name that picture in the products file's picture column (ImageFileName).|}
+  - steps 2: {link??Open each web link the products file gives (the toggle lists them) and make sure it shows the picture: eCat fetches them after the products file comes in.|Upload the {renames??others|pictures} to the FTP pictures folder, each named the way the products file names it (capitals don't matter).}
+  - steps 3: They show on the iPad after the next pictures update.
+  - short: pictures the products file names that eCat doesn't have
+- `row.pic_left` (rests on: **Pictures under another name.**)
+  - opener: {n:num} {n?picture|pictures} in the FTP pictures folder for products without a picture {n?wasn't|weren't} used: {left:comma}{more?? and {more:num} more|}.
+  - why: eCat didn't take {n?it|them}, so the products {n?it is|they are} for show on the iPad without a picture.
+  - yes: Yes, {n?it can|they can} stay as {n?it is|they are}; {n?it stays|they stay} unflagged.
+  - steps 1: {empty??Upload {empty:list} again: the copy in the folder is empty.|}
+  - steps 2: {renam??Rename {renam:list} without brackets or slashes, to the name the products file gives, and upload again.|}
+  - steps 3: {failed??Open {failed:list}, save {nf?it|them} again as .jpg and upload {nf?it|them} under the same name.|}
+  - steps 4: {ext??Rename {ext:list} to .jpg: the folder takes only .jpg, .png, .gif and .tif.|}
+  - short: pictures in the FTP folder eCat didn't take
 
 **wrong**
 - `wrong.email_invalid`: buyer email in the customers file isn't a valid address (rests on: **Written for the client,**)
@@ -662,6 +715,10 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `left.no_answer`: It may or may not be in {erp}; if it isn't, it won't ship or be invoiced from there. (rests on: **Written for the client,**)
 - `left.erp`: eCat sent it and {erp} didn't accept it, so it isn't there unless someone entered it another way. (rests on: **Written for the client,**)
 - `left.locked`: eCat sent it and {erp} answered with that error; part of it may be in {erp}. (rests on: **Written for the client,**)
+- `left.empty`: "{name}" (an empty file) (rests on: **Pictures under another name.**)
+- `left.brackets`: "{name}" (brackets in its name) (rests on: **Pictures under another name.**)
+- `left.failed`: "{name}" (eCat couldn't read it) (rests on: **Pictures under another name.**)
+- `left.extension`: "{name}" (eCat doesn't read {ext}) (rests on: **Pictures under another name.**)
 
 **rollup**
 - `rollup.reason`: {count}: {say} (rests on: **Counts that show how we checked stay in the proof:**)
@@ -705,6 +762,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 **where**
 - `where.line`: line {line} (rests on: **The fix follows how the file arrives.**)
 - `where.that`: that line (rests on: **The fix follows how the file arrives.**)
+- `where.lines`: lines {lines:list} (rests on: **The fix follows how the file arrives.**)
 
 **reply**
 - `reply.head`: Your answer: (rests on: **Every row can be answered on the page.**)
@@ -725,6 +783,13 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `reply.not_wanted`: {n?It isn't|They aren't} wanted in {erp} any more: stop flagging {n?it|them}. (rests on: **Every row can be answered on the page.**)
 - `reply.bulk_value`: One value for these {n:num}: (rests on: **Every row can be answered on the page.**)
 - `reply.bulk_placeholder`: A placeholder for these {n:num}{what?? ({what})|}: (rests on: **Every row can be answered on the page.**)
+- `reply.placeholder_picture`: Show one placeholder picture for these {n:num}, named: (rests on: **One answer per row.**)
+- `reply.placeholder_story`: Show one placeholder story for these {n:num}, with this text: (rests on: **One answer per row.**)
+- `reply.leave_off`: Leave {n?it|them} off the iPads: stop flagging {n?it|them}. (rests on: **One answer per row.**)
+- `reply.name_pictures`: Name the pictures eCat already has in the products file for me (the names in the toggle), and bring it in again. (rests on: **Pictures under another name.**)
+- `reply.name_pictures_self`: I'll name them in {source:my}; the next products file is checked again. (rests on: **Pictures under another name.**)
+- `reply.rename_upload`: Rename and upload them for me, then bring the products file in again; the names: (rests on: **Pictures under another name.**)
+- `reply.self_upload`: I'll upload them to the FTP pictures folder myself. (rests on: **Pictures under another name.**)
 - `reply.bulk_remove`: They're old {noun}: take them out and stop flagging them. (rests on: **Every row can be answered on the page.**)
 - `reply.bulk_right`: For these {n:num}: {x} (rests on: **Every row can be answered on the page.**)
 - `reply.setting`: {x} (rests on: **A setting that solves it is offered as a box.**)
@@ -732,10 +797,55 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `reply.codes_add`: The options to add to the options file, each with its name: (rests on: **Option groups in plain words.**)
 - `reply.self_resend`: I'll click Resend order myself. (rests on: **Every row can be answered on the page.**)
 
+**val**
+- `val.fields`: In the file: {pairs:list}. (rests on: **Show the failing value.**)
+- `val.pair`: {field} "{value}" (rests on: **Show the failing value.**)
+- `val.blank`: {field} blank (rests on: **Show the failing value.**)
+- `val.cut`: The file has "{full}"; eCat kept "{kept}". (rests on: **Show the failing value.**)
+- `val.short`: Shortened to fit: "{short}". (rests on: **Show the failing value.**)
+- `val.email`: Corrected, it reads "{fixed}". (rests on: **Show the failing value.**)
+- `val.line`: That line is {what}, with the quote marks in: {bad} (rests on: **Show the failing value.**)
+- `val.what.order`: order {order}{cust?? for customer {cust}|}{day?? of {day:day}, {year}|} (rests on: **Show the failing value.**)
+- `val.what.invoice`: invoice {invoice}{order?? (order {order})|}{cust?? for customer {cust}|}{day?? of {day:day}, {year}|} (rests on: **Show the failing value.**)
+- `val.what.tracking`: the tracking for invoice {invoice} (rests on: **Show the failing value.**)
+- `val.what.line`: line {line} (rests on: **Show the failing value.**)
+- `val.next`: The line after line {line} in the saved file (of {day:day}) is a whole record{whole??|: it isn't, so eCat read on from the wrong place}. (rests on: **Show the failing value.**)
+- `val.missing`: No value shown for line {line}{key?? ({key})|}: {note}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `val.from`: Values on this row come from the saved file {file} (line {line}{how?? found by {how}|}). (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `val.rec`: {key} ({says}) (rests on: **Show the failing value.**)
+
+**fam**
+- `fam.line`: {k?One is a version|{k:num} are versions} of {nb?one base item|{nb:num} base items}, which can share {nb?its picture|pictures}. (rests on: **Versions share a picture.**)
+- `fam.rec`: {base}: {codes:comma}{pic?? (can share "{pic}")|} (rests on: **Versions share a picture.**)
+
 **rec**
+- `rec.fam`: Versions of one base item, each set able to share one picture: {items}. (rests on: **Versions share a picture.**)
+- `rec.one`: {items:comma}. (rests on: **Every affected record in the toggle.**)
 - `rec.all`: The {n:num} {noun}: {items:comma}. (rests on: **Every affected record in the toggle.**)
 - `rec.some`: {k:num} of the {n:num} {noun}, by item code: {items:comma}. (rests on: **Every affected record in the toggle.**)
 - `rec.short`: The reads name {k:num} of the {n:num} {noun} the row counts; the row's toggle lists those and says so. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+
+**stories**
+- `stories.files`: The saved products file {prodf} and stories file {storyf} give {k:num} products without a story{same??, as the read does: the toggle lists every one| and the read {n:num}: the toggle keeps the read's list}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+
+**pic**
+- `pic.rec`: {code} → "{name}" (rests on: **Pictures under another name.**)
+- `pic.rename`: rename "{have}" to "{want}" (rests on: **Pictures under another name.**)
+- `pic.name`: name "{have}" in the products file (rests on: **Pictures under another name.**)
+- `pic.again`: upload "{want}" again (rests on: **Pictures under another name.**)
+- `pic.named`: named "{want}", not in eCat (rests on: **Pictures under another name.**)
+- `pic.support`: Pictures checked against the products file {file} ({rows:num} products), eCat's record of the pictures it took ({codes:num} of {without:num} products without a picture have one whose name starts with their item code), and the FTP pictures folder ({left:num} left there unused). (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `pic.unused`: Left in the FTP pictures folder, not for a product without a picture: {names:comma}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `pic.not_in_file`: {n:num} products without a picture aren't in the products file of {day:day}: {codes:comma}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+
+**group**
+- `group.fix_many`: List each group's option codes on its line ({lines:list}). (rests on: **No admin terms for option groups.**)
+- `group.same`: The same for {n:num} more {n?group|groups}: {named:comma}{others?? and {others:num} more|}. (rests on: **Counts that show how we checked stay in the proof:**)
+- `group.say_one`: Option group {code} (line {line} of the option groups file) has no choices listed, so it came in empty. (rests on: **No admin terms for option groups.**)
+- `group.say_many`: Option groups {codes:list}{more?? and {more:num} more|} have no choices listed in the option groups file, so they came in empty. (rests on: **No admin terms for option groups.**)
+- `group.say_codes`: Option group {code} (line {line} of the option groups file) lists options {codes}, which aren't in your options file, so it came in without them. (rests on: **No admin terms for option groups.**)
+- `group.rec`: line {line}: {codes} (rests on: **No admin terms for option groups.**)
+- `group.script`: For support, how the order item number script reads it: {x} (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 
 **table**
 - `table.head`: | Why | Orders | What to do (rests on: **The ERP backlog is a small table.**)

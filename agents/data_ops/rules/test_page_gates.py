@@ -76,7 +76,7 @@ def main() -> int:
     for f in fails:
         print("PAGE GATES FAIL: " + f)
     print(f"PAGE GATES: {'FAIL' if fails else 'PASS'} (face budget {P.FACE_WORDS}, {len(P.BANNED)} flagged phrases, "
-          f"private names, PLUMBING E row gates, Kylor's Nov 20 rules 1, 2, 3, 5, 6, 8 and 9 with {SEEDED} seeded "
+          f"private names, PLUMBING E row gates, Kylor's Nov 20 rules 1 to 9 and one answer per row with {SEEDED} seeded "
           f"wrong cases)")
     return 1 if fails else 0
 
@@ -86,9 +86,7 @@ def seeded_rows(acc: dict, fails: list) -> None:
     import copy
     ln = next(x for x in acc["lines"] if any(r["kind"] == "confirm" and r.get("entry") for r in x["rows"]))
     good = next(r for r in ln["rows"] if r["kind"] == "confirm" and r.get("entry"))
-    yes = "[ ] " + ia.row_checks.expected_yes(good)
     seeds = {
-        "a generic yes": good["text"].replace(yes, "[ ] Yes, this is right as it is. Nothing changes on the iPads."),
         "a hedge on the face": good["text"].replace("\n", " It may be fine.\n", 1),
         "a why with no rep": "\n".join(x if not x.startswith("Why it matters:") else "Why it matters: The code is in "
                                         "the file twice." for x in good["text"].split("\n")),
@@ -102,6 +100,12 @@ def seeded_rows(acc: dict, fails: list) -> None:
         row["face"] = list(range(len(text.split("\n"))))
         if not ia.row_gate(bad):
             fails.append(f"row gate: {what} not caught")
+    bad = copy.deepcopy(acc)  # a generic yes: the row's one answer list starts with words that aren't its own
+    row = next(r for x in bad["lines"] for r in x["rows"] if r["text"] == good["text"])
+    row["yes"] = "Yes, this is right as it is. Nothing changes on the iPads."
+    row["reply"][0]["text"] = row["yes"]
+    if not ia.row_gate(bad):
+        fails.append("row gate: a generic yes not caught")
     bad = copy.deepcopy(acc)
     row = next(r for x in bad["lines"] for r in x["rows"] if r["text"] == good["text"])
     row["kind"] = "supercat"
@@ -118,8 +122,8 @@ def _row(accs, code, pred):
 
 
 def seeded_replies(accs: dict, fails: list) -> None:
-    """Kylor's rules of 2026-11-20 (round 1), each with seeded wrong cases cut from a real fixture row: each must fail
-    import_account.reply_gate, and the real row must pass it."""
+    """Kylor's rules of 2026-11-20 (rounds 1 and 2), each with seeded wrong cases cut from a real fixture row: each must
+    fail import_account.reply_gate, and the real row must pass it."""
     import copy
     global SEEDED
     cases = []
@@ -135,7 +139,7 @@ def seeded_replies(accs: dict, fails: list) -> None:
         if not ia.reply_gate(ln2, r2):
             fails.append(f"seeded wrong case not caught: {what}")
 
-    pic = lambda ln, r: r.get("pattern") == "row.no_picture"  # noqa: E731
+    pic = lambda ln, r: r.get("pattern") in ("row.no_picture", "row.pic_unnamed", "row.pic_named")  # noqa: E731
     # rule 1: a description on the face
     case("rule 1: a product's description on the face", "L7", pic,
          lambda ln, r: r.update(text=r["text"].replace(r["records"]["all"][0], '"Aspen End Table" (' +
@@ -174,7 +178,10 @@ def seeded_replies(accs: dict, fails: list) -> None:
          lambda ln, r: r.update(details=[d for d in r["details"] if not d.get("pattern", "").startswith("rec.")]))
     case("rule 5: a list that is short of its count", "L5", pic,
          lambda ln, r: [d.update(items=d["items"] - 1) for d in r["details"] if d.get("pattern") == "rec.all"])
-    case("rule 5: a part list that doesn't say so", "L7", pic,
+    some = next(c for c in accs if any(d.get("pattern") == "rec.some" for ln in accs[c]["lines"] for r in ln["rows"]
+                                           for d in r.get("details") or []))
+    case("rule 5: a part list that doesn't say so", some,
+         lambda ln, r: any(d.get("pattern") == "rec.some" for d in r.get("details") or []),
          lambda ln, r: [d.update(short=0) for d in r["details"] if d.get("pattern") == "rec.some"])
     # rule 6: the backlog table
     roll = lambda ln, r: r.get("pattern") == "row.rollup"  # noqa: E731
@@ -194,6 +201,37 @@ def seeded_replies(accs: dict, fails: list) -> None:
          lambda ln, r: r.update(reply=[o for o in r["reply"] if not o["key"].startswith("codes:")]))
     case("rule 9: an option group row that doesn't say what one is", "L13", grp,
          lambda ln, r: r.update(text=r["text"].replace(ia.OPTION_GROUP_WHAT, "The group")))
+    # round 2 (2026-11-20): rules 4, 7a and 7b, and the orchestrator's read of the 11-20e pages
+    conf = lambda ln, r: r["kind"] == "confirm"  # noqa: E731
+    case("one answer: a second answer group drawn in the row", "L13", conf,
+         lambda ln, r: r.update(text=r["text"] + "\n[ ] No, fix it:"))
+    case("one answer: a refused record offered as right as it is", "L2",
+         lambda ln, r: r.get("entry") == "customer_invalid",
+         lambda ln, r: [o.update(text=ia.P.text("reply.right_default")) for o in r["reply"] if o["key"] == "right"])
+    case("no admin terms: an option set on the face", "L10", grp,
+         lambda ln, r: r.update(text=r["text"].replace("\n", " It is in OptionSet13.\n", 1)))
+    case("no admin terms: the item number script on the face", "L10", grp,
+         lambda ln, r: r["reply"].append({"kind": "radio", "text": "The item number script reads it.", "value": None,
+                                          "key": "x"}))
+    val4 = lambda ln, r: (r.get("value") or {}).get("found") and r["kind"] != "supercat"  # noqa: E731
+    case("rule 4: the failing value read but not on the face", "L6", val4,
+         lambda ln, r: r.update(face=[i for i, x in enumerate(r["text"].split("\n"))
+                                     if i in r["face"] and r["value"]["shown"] not in x]))
+    cut = lambda ln, r: r.get("entry") == "product_text_cut" and any(o["key"] == "value" and o.get("value")  # noqa
+                                                                     for o in r.get("reply") or [])
+    case("rule 4: a box filled with a guess, not the mechanical fix", "L11", cut,
+         lambda ln, r: [o.update(value="Something shorter") for o in r["reply"] if o["key"] == "value"])
+    case("rule 4: a box filled past the limit", "L11", cut,
+         lambda ln, r: [o.update(value=r["value"]["full"]) for o in r["reply"] if o["key"] == "value"])
+    un = lambda ln, r: r.get("pattern") == "row.pic_unnamed"  # noqa: E731
+    case("rule 7a: name the pictures the way a file that names none names them", "L12", un,
+         lambda ln, r: r.update(text=r["text"] + "\n4. Upload them, each named the way the products file names it."))
+    ren = lambda ln, r: r.get("pattern") == "row.pic_named" and (r.get("pictures") or {}).get("proposals")  # noqa
+    case("rule 7a: renames proposed with an empty box", "L11", ren,
+         lambda ln, r: [o.update(value="") for o in r["reply"] if o["key"] == "rename"])
+    fam_ = lambda ln, r: (r.get("pictures") or {}).get("families")  # noqa: E731
+    case("rule 7b: versions found and not said", "L10", fam_,
+         lambda ln, r: r.update(text="\n".join(x for x in r["text"].split("\n") if " version" not in x)))
     # the drawing sends nothing: a form, a button or a live control fails the page
     for page, what in (("<form action='x'><input type='text' disabled></form>", "a form"),
                        ("<input type='checkbox'>", "a live control"), ("<button>Send</button>", "a button")):

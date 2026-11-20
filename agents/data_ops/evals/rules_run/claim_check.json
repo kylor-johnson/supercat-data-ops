@@ -5875,8 +5875,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 79,
-  "kept": 79,
+  "parts": 81,
+  "kept": 81,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5889,8 +5889,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
-   "  confirm: 4 of the 5,778 products have no picture; the products file names no picture for them: ITEM-7660, ITEM-4989, ITEM-7125 and 1 more."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  },
  {
@@ -5898,8 +5897,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 79,
-  "kept": 79,
+  "parts": 81,
+  "kept": 81,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5912,8 +5911,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
-   "  confirm: 4 of the 5,778 products have no picture; the products file names no picture for them: ITEM-7660, ITEM-4989, ITEM-7125 and 1 more."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  },
  {
@@ -5967,8 +5965,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 53,
-  "kept": 53,
+  "parts": 67,
+  "kept": 67,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5981,7 +5979,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 7 of the 1,033 products have no picture; the products file names no picture for them: ITEM-2712, ITEM-4279, ITEM-6092 and 4 more.",
    "  details: No orders were sent from the iPads."
   ]
  },
@@ -6013,8 +6010,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 53,
-  "kept": 53,
+  "parts": 67,
+  "kept": 67,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6027,7 +6024,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 7 of the 1,033 products have no picture; the products file names no picture for them: ITEM-2712, ITEM-4279, ITEM-6092 and 4 more.",
    "  details: No orders were sent from the iPads."
   ]
  },
@@ -6036,8 +6032,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 105,
-  "kept": 103,
+  "parts": 123,
+  "kept": 121,
   "dropped": [
    {
     "part": "line40",
@@ -6063,7 +6059,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 41 of the 5,649 products have no picture; the products file names no picture for them: ITEM-3819, ITEM-2932, ITEM-1172 and 38 more.",
    "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
@@ -6072,8 +6067,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 65,
-  "kept": 65,
+  "parts": 68,
+  "kept": 68,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6094,8 +6089,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 66,
-  "kept": 66,
+  "parts": 72,
+  "kept": 72,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6106,9 +6101,6 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "  confirm: 17 of the 2,145 products have no picture; the products file names no picture for them: ITEM-5597, ITEM-2679, ITEM-1713 and 14 more."
   ]
  },
  {
@@ -6116,8 +6108,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 79,
-  "kept": 79,
+  "parts": 81,
+  "kept": 81,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6130,8 +6122,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
-   "  confirm: 4 of the 5,778 products have no picture; the products file names no picture for them: ITEM-7660, ITEM-4989, ITEM-7125 and 1 more."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  },
  {
@@ -6139,8 +6130,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 65,
-  "kept": 65,
+  "parts": 68,
+  "kept": 68,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6161,8 +6152,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 105,
-  "kept": 103,
+  "parts": 123,
+  "kept": 121,
   "dropped": [
    {
     "part": "line40",
@@ -6188,7 +6179,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 41 of the 5,649 products have no picture; the products file names no picture for them: ITEM-3819, ITEM-2932, ITEM-1172 and 38 more.",
    "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
@@ -6197,8 +6187,8 @@
   "check": "IA-52-rhythm",
   "output": "card",
   "typed": false,
-  "parts": 65,
-  "kept": 65,
+  "parts": 68,
+  "kept": 68,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6219,8 +6209,8 @@
   "check": "IA-52-status-words",
   "output": "card",
   "typed": false,
-  "parts": 105,
-  "kept": 103,
+  "parts": 123,
+  "kept": 121,
   "dropped": [
    {
     "part": "line40",
@@ -6246,7 +6236,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 41 of the 5,649 products have no picture; the products file names no picture for them: ITEM-3819, ITEM-2932, ITEM-1172 and 38 more.",
    "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
@@ -6255,8 +6244,8 @@
   "check": "IA-52-set-at-setup",
   "output": "card",
   "typed": false,
-  "parts": 66,
-  "kept": 66,
+  "parts": 72,
+  "kept": 72,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6267,9 +6256,6 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "  confirm: 17 of the 2,145 products have no picture; the products file names no picture for them: ITEM-5597, ITEM-2679, ITEM-1713 and 14 more."
   ]
  },
  {
@@ -6277,8 +6263,8 @@
   "check": "IA-52-follows-products",
   "output": "card",
   "typed": false,
-  "parts": 53,
-  "kept": 53,
+  "parts": 67,
+  "kept": 67,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6291,7 +6277,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 7 of the 1,033 products have no picture; the products file names no picture for them: ITEM-2712, ITEM-4279, ITEM-6092 and 4 more.",
    "  details: No orders were sent from the iPads."
   ]
  },
@@ -6300,8 +6285,8 @@
   "check": "IA-52-two-fixes",
   "output": "card",
   "typed": false,
-  "parts": 105,
-  "kept": 103,
+  "parts": 123,
+  "kept": 121,
   "dropped": [
    {
     "part": "line40",
@@ -6327,7 +6312,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 41 of the 5,649 products have no picture; the products file names no picture for them: ITEM-3819, ITEM-2932, ITEM-1172 and 38 more.",
    "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
@@ -6336,8 +6320,8 @@
   "check": "IA-52-attention-first",
   "output": "card",
   "typed": false,
-  "parts": 79,
-  "kept": 79,
+  "parts": 81,
+  "kept": 81,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6350,8 +6334,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
-   "  confirm: 4 of the 5,778 products have no picture; the products file names no picture for them: ITEM-7660, ITEM-4989, ITEM-7125 and 1 more."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  },
  {
@@ -6382,8 +6365,8 @@
   "check": "IA-D-weekdays",
   "output": "card",
   "typed": false,
-  "parts": 67,
-  "kept": 67,
+  "parts": 88,
+  "kept": 88,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6396,8 +6379,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 264 of the 3,538 products have no picture; the products file names no picture for them: ITEM-1687, ITEM-2271, ITEM-3269 and 261 more.",
-   "    row details: 260 of the 264 products, by item code: ITEM-1687 (Product ITEM-1687), ITEM-2271 (Product ITEM-2271), ITEM-3269 (Product ITEM-3269), ITEM-1566 (Product ITEM-1566), ITEM-7998 (Product ITEM-7998), ITEM-3153 (Product ITEM-3153), ITEM-7257 (Product ITEM-7257), ITEM-8782 (Product ITEM-8782), ITEM-9803, ITEM-9291, ITEM-2656, ITEM-3821, ITEM-1141, ITEM-9974, ITEM-5911, ITEM-5933, ITEM-7679, ITEM-3028, ITEM-1968, ITEM-5516, ITEM-6922, ITEM-6010, ITEM-6523, ITEM-6327, ITEM-6968, ITEM-9716, ITEM-8027, ITEM-2901, ITEM-2575, ITEM-3161, ITEM-7534, ITEM-5669, ITEM-8497, ITEM-5481, ITEM-5393, ITEM-2019, ITEM-6088, ITEM-7451, ITEM-7521, ITEM-1463, ITEM-7055, ITEM-8947, ITEM-8351, ITEM-9308, ITEM-3047, ITEM-6756, ITEM-3575, ITEM-3155, ITEM-4689, ITEM-7754, ITEM-2793, ITEM-9515, ITEM-3873, ITEM-6172, ITEM-2334, ITEM-1829, ITEM-4456, ITEM-5944, ITEM-5817 ... (the page lists all 260)",
+   "    row details: The 241 products: ITEM-1036, ITEM-1065, ITEM-1141, ITEM-1159, ITEM-1179, ITEM-1187, ITEM-1223, ITEM-1332, ITEM-1428, ITEM-1454, ITEM-1456, ITEM-1463, ITEM-1474, ITEM-1563, ITEM-1566, ITEM-1627, ITEM-1629, ITEM-1631, ITEM-1658, ITEM-1661, ITEM-1687, ITEM-1691, ITEM-1742, ITEM-1829, ITEM-1903, ITEM-1965, ITEM-1966, ITEM-1968, ITEM-1992, ITEM-2019, ITEM-2033, ITEM-2071, ITEM-2077, ITEM-2113, ITEM-2150, ITEM-2181, ITEM-2231, ITEM-2265, ITEM-2271, ITEM-2305, ITEM-2334, ITEM-2403, ITEM-2440, ITEM-2441, ITEM-2575, ITEM-2580, ITEM-2656, ITEM-2704, ITEM-2724, ITEM-2754, ITEM-2793, ITEM-2796, ITEM-2804, ITEM-2814, ITEM-2901, ITEM-3007, ITEM-3028, ITEM-3047, ITEM-3047X, ITEM-3110 ... (the page lists all 241)",
    "Going out: Orders [Up to date]: Reps sent 139 orders from their iPads, and all 139 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
  },
@@ -6406,8 +6388,8 @@
   "check": "IA-D-per-day",
   "output": "card",
   "typed": false,
-  "parts": 193,
-  "kept": 191,
+  "parts": 204,
+  "kept": 202,
   "dropped": [
    {
     "part": "line31",
@@ -6433,8 +6415,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: ITEM-9468, ITEM-8454, ITEM-4553 and 5,034 more.",
-   "    row details: 3,903 of the 5,037 products, by item code: ITEM-9468 (Product ITEM-9468), ITEM-8454 (Product ITEM-8454), ITEM-4553 (Product ITEM-4553), ITEM-5702 (Product ITEM-5702), ITEM-8895 (Product ITEM-8895), ITEM-3160 (Product ITEM-3160), ITEM-1796 (Product ITEM-1796), ITEM-6016 (Product ITEM-6016), ITEM-7080, ITEM-7976, ITEM-9489, ITEM-1610, ITEM-6742, ITEM-9230, ITEM-4501, ITEM-9379, ITEM-3513, ITEM-6401, ITEM-3028, ITEM-7660, ITEM-1556, ITEM-3382, ITEM-7967, ITEM-4673, ITEM-7599, ITEM-5972, ITEM-3646, ITEM-1864, ITEM-8353, ITEM-1283, ITEM-4090, ITEM-9466, ITEM-8177, ITEM-5534, ITEM-2709, ITEM-9096, ITEM-2693, ITEM-2862, ITEM-8615, ITEM-6312, ITEM-6755, ITEM-7762, ITEM-6996, ITEM-5688, ITEM-4847, ITEM-3486, ITEM-7163, ITEM-5867, ITEM-1427, ITEM-5508, ITEM-3587, ITEM-5491, ITEM-2523, ITEM-1117, ITEM-2132, ITEM-9092, 1, ITEM-7025, ITEM-8926 ... (the page lists all 3903)"
+   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
   ]
  },
  {
@@ -6442,8 +6423,8 @@
   "check": "IA-D-loads-get-a-line",
   "output": "card",
   "typed": false,
-  "parts": 77,
-  "kept": 77,
+  "parts": 81,
+  "kept": 81,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6456,7 +6437,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 20 of the 1,504 products have no picture; the products file names no picture for them: ITEM-7422, ITEM-9172, ITEM-6250 and 17 more.",
    "Going out: Orders [Up to date]: Reps sent 62 orders from their iPads, and all 62 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
  },
@@ -6465,8 +6445,8 @@
   "check": "IA-D-draft-placeholder",
   "output": "card",
   "typed": false,
-  "parts": 193,
-  "kept": 191,
+  "parts": 204,
+  "kept": 202,
   "dropped": [
    {
     "part": "line31",
@@ -6492,8 +6472,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: ITEM-9468, ITEM-8454, ITEM-4553 and 5,034 more.",
-   "    row details: 3,903 of the 5,037 products, by item code: ITEM-9468 (Product ITEM-9468), ITEM-8454 (Product ITEM-8454), ITEM-4553 (Product ITEM-4553), ITEM-5702 (Product ITEM-5702), ITEM-8895 (Product ITEM-8895), ITEM-3160 (Product ITEM-3160), ITEM-1796 (Product ITEM-1796), ITEM-6016 (Product ITEM-6016), ITEM-7080, ITEM-7976, ITEM-9489, ITEM-1610, ITEM-6742, ITEM-9230, ITEM-4501, ITEM-9379, ITEM-3513, ITEM-6401, ITEM-3028, ITEM-7660, ITEM-1556, ITEM-3382, ITEM-7967, ITEM-4673, ITEM-7599, ITEM-5972, ITEM-3646, ITEM-1864, ITEM-8353, ITEM-1283, ITEM-4090, ITEM-9466, ITEM-8177, ITEM-5534, ITEM-2709, ITEM-9096, ITEM-2693, ITEM-2862, ITEM-8615, ITEM-6312, ITEM-6755, ITEM-7762, ITEM-6996, ITEM-5688, ITEM-4847, ITEM-3486, ITEM-7163, ITEM-5867, ITEM-1427, ITEM-5508, ITEM-3587, ITEM-5491, ITEM-2523, ITEM-1117, ITEM-2132, ITEM-9092, 1, ITEM-7025, ITEM-8926 ... (the page lists all 3903)"
+   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
   ]
  },
  {
@@ -6501,8 +6480,8 @@
   "check": "IA-D-multi-currency",
   "output": "card",
   "typed": false,
-  "parts": 82,
-  "kept": 82,
+  "parts": 97,
+  "kept": 97,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6515,8 +6494,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 6,249 of the 8,380 products have no picture; the products file names no picture for them: ITEM-1139, ITEM-4803, ITEM-3970 and 6,246 more.",
-   "    row details: 4,519 of the 6,249 products, by item code: ITEM-1139 (Product ITEM-1139), ITEM-4803 (Product ITEM-4803), ITEM-3970 (Product ITEM-3970), ITEM-3065 (Product ITEM-3065), ITEM-9623 (Product ITEM-9623), ITEM-4421 (Product ITEM-4421), ITEM-6575 (Product ITEM-6575), ITEM-4921 (Product ITEM-4921), ITEM-1516, ITEM-5982, ITEM-2603, ITEM-7065, ITEM-7582, ITEM-4969, ITEM-7352, ITEM-2300, ITEM-3128, ITEM-8657, ITEM-7290, ITEM-7332, ITEM-4511, ITEM-4380, ITEM-4216, ITEM-6671, ITEM-5513, ITEM-4994, ITEM-2686, ITEM-7462, ITEM-8436, ITEM-8010, ITEM-8706, ITEM-8956, ITEM-7243, ITEM-2695, ITEM-3771, ITEM-8883, ITEM-8929, ITEM-3934, ITEM-8952, ITEM-3367, ITEM-4023, ITEM-6065, ITEM-8101, ITEM-3039, ITEM-8396, ITEM-1671, ITEM-9444, ITEM-2304, ITEM-1706, ITEM-2483, ITEM-1948, ITEM-1896, ITEM-3886, ITEM-1388, ITEM-7737, ITEM-2817, ITEM-8669, ITEM-5236, ITEM-7795 ... (the page lists all 4519)"
+   "    row details: The 6,248 products: ITEM-1000 (PIC-1000.jpg), ITEM-1001, ITEM-1002 (PIC-1002.jpg), ITEM-1006 (PIC-1006.jpg), ITEM-1006X, ITEM-1007, ITEM-1009 (PIC-ITEM-7462.jpg), ITEM-1010, ITEM-1010X, ITEM-1017, ITEM-1020, ITEM-1020X (PIC-8586.jpg), ITEM-1020XX, ITEM-1023, ITEM-1025, ITEM-1025X, ITEM-1027, ITEM-1028, ITEM-1031, ITEM-1031X, ITEM-1032, ITEM-1033 (PIC-1033.jpg), ITEM-1033X, ITEM-1034, ITEM-1035, ITEM-1035X (PIC-1035.jpg), ITEM-1036, ITEM-1037, ITEM-1043, ITEM-1046 (PIC-1046.jpg), ITEM-1046X (PIC-1046.jpg), ITEM-1049 (PIC-7972.jpg), ITEM-1049X, ITEM-1050, ITEM-1051 (PIC-1051.jpg), ITEM-1052, ITEM-1053, ITEM-1054 (PIC-1054.jpg), ITEM-1056 (PIC-1056.jpg), ITEM-1066 (PIC-1066.jpg), ITEM-1066X, ITEM-1067, ITEM-1069, ITEM-1073, ITEM-1074, ITEM-1075, ITEM-1075X, ITEM-1077, ITEM-1079, ITEM-1079X, ITEM-1084 (PIC-1084.jpg), ITEM-1086, ITEM-1086X, ITEM-1087, ITEM-1087X, ITEM-1090, ITEM-1091 (PIC-1091.jpg), ITEM-1091X, ITEM-1091XX, ITEM-1093 ... (the page lists all 6248)"
   ]
  },
  {
@@ -6524,8 +6502,8 @@
   "check": "IA-R1-by-hand-not-a-row",
   "output": "card",
   "typed": false,
-  "parts": 66,
-  "kept": 66,
+  "parts": 72,
+  "kept": 72,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6536,9 +6514,6 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "  confirm: 17 of the 2,145 products have no picture; the products file names no picture for them: ITEM-5597, ITEM-2679, ITEM-1713 and 14 more."
   ]
  },
  {
@@ -6546,8 +6521,8 @@
   "check": "IA-R2-latest-file-rule",
   "output": "card",
   "typed": false,
-  "parts": 75,
-  "kept": 75,
+  "parts": 79,
+  "kept": 79,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6560,7 +6535,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 20 of the 1,504 products have no picture; the products file names no picture for them: ITEM-7422, ITEM-9172, ITEM-6250 and 17 more.",
    "Going out: Orders [Up to date]: Reps sent 62 orders from their iPads, and all 62 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
  },
@@ -6569,8 +6543,8 @@
   "check": "IA-R3-no-export-unsaved",
   "output": "card",
   "typed": false,
-  "parts": 65,
-  "kept": 65,
+  "parts": 68,
+  "kept": 68,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6591,8 +6565,8 @@
   "check": "IA-R4-customer-and-line",
   "output": "card",
   "typed": false,
-  "parts": 65,
-  "kept": 65,
+  "parts": 68,
+  "kept": 68,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6613,8 +6587,8 @@
   "check": "IA-R5-picture-names-supercat",
   "output": "card",
   "typed": false,
-  "parts": 193,
-  "kept": 191,
+  "parts": 204,
+  "kept": 202,
   "dropped": [
    {
     "part": "line31",
@@ -6640,8 +6614,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: ITEM-9468, ITEM-8454, ITEM-4553 and 5,034 more.",
-   "    row details: 3,903 of the 5,037 products, by item code: ITEM-9468 (Product ITEM-9468), ITEM-8454 (Product ITEM-8454), ITEM-4553 (Product ITEM-4553), ITEM-5702 (Product ITEM-5702), ITEM-8895 (Product ITEM-8895), ITEM-3160 (Product ITEM-3160), ITEM-1796 (Product ITEM-1796), ITEM-6016 (Product ITEM-6016), ITEM-7080, ITEM-7976, ITEM-9489, ITEM-1610, ITEM-6742, ITEM-9230, ITEM-4501, ITEM-9379, ITEM-3513, ITEM-6401, ITEM-3028, ITEM-7660, ITEM-1556, ITEM-3382, ITEM-7967, ITEM-4673, ITEM-7599, ITEM-5972, ITEM-3646, ITEM-1864, ITEM-8353, ITEM-1283, ITEM-4090, ITEM-9466, ITEM-8177, ITEM-5534, ITEM-2709, ITEM-9096, ITEM-2693, ITEM-2862, ITEM-8615, ITEM-6312, ITEM-6755, ITEM-7762, ITEM-6996, ITEM-5688, ITEM-4847, ITEM-3486, ITEM-7163, ITEM-5867, ITEM-1427, ITEM-5508, ITEM-3587, ITEM-5491, ITEM-2523, ITEM-1117, ITEM-2132, ITEM-9092, 1, ITEM-7025, ITEM-8926 ... (the page lists all 3903)"
+   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
   ]
  },
  {
@@ -6649,8 +6622,8 @@
   "check": "IA-R6-no-picture-named",
   "output": "card",
   "typed": false,
-  "parts": 193,
-  "kept": 191,
+  "parts": 204,
+  "kept": 202,
   "dropped": [
    {
     "part": "line31",
@@ -6676,8 +6649,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: ITEM-9468, ITEM-8454, ITEM-4553 and 5,034 more.",
-   "    row details: 3,903 of the 5,037 products, by item code: ITEM-9468 (Product ITEM-9468), ITEM-8454 (Product ITEM-8454), ITEM-4553 (Product ITEM-4553), ITEM-5702 (Product ITEM-5702), ITEM-8895 (Product ITEM-8895), ITEM-3160 (Product ITEM-3160), ITEM-1796 (Product ITEM-1796), ITEM-6016 (Product ITEM-6016), ITEM-7080, ITEM-7976, ITEM-9489, ITEM-1610, ITEM-6742, ITEM-9230, ITEM-4501, ITEM-9379, ITEM-3513, ITEM-6401, ITEM-3028, ITEM-7660, ITEM-1556, ITEM-3382, ITEM-7967, ITEM-4673, ITEM-7599, ITEM-5972, ITEM-3646, ITEM-1864, ITEM-8353, ITEM-1283, ITEM-4090, ITEM-9466, ITEM-8177, ITEM-5534, ITEM-2709, ITEM-9096, ITEM-2693, ITEM-2862, ITEM-8615, ITEM-6312, ITEM-6755, ITEM-7762, ITEM-6996, ITEM-5688, ITEM-4847, ITEM-3486, ITEM-7163, ITEM-5867, ITEM-1427, ITEM-5508, ITEM-3587, ITEM-5491, ITEM-2523, ITEM-1117, ITEM-2132, ITEM-9092, 1, ITEM-7025, ITEM-8926 ... (the page lists all 3903)"
+   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
   ]
  },
  {
@@ -6685,8 +6657,8 @@
   "check": "IA-R7-cleancsv-real-line",
   "output": "card",
   "typed": false,
-  "parts": 98,
-  "kept": 98,
+  "parts": 112,
+  "kept": 112,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6699,8 +6671,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 139 of the 1,179 products have no picture; the products file names no picture for them: ITEM-5150, ITEM-1228, ITEM-8612 and 136 more.",
-   "    row details: 138 of the 139 products, by item code: ITEM-5150 (Product ITEM-5150), ITEM-1228 (Product ITEM-1228), ITEM-8612, ITEM-9260, ITEM-3002, ITEM-7443 (Product ITEM-7443), ITEM-8992 (Product ITEM-8992), ITEM-3638, ITEM-4543, ITEM-3750, ITEM-4440, ITEM-2196, ITEM-8759, ITEM-3977, ITEM-3910, ITEM-8519, ITEM-1774, ITEM-8327, ITEM-7749, ITEM-5824, ITEM-9401, ITEM-2584, ITEM-5366, ITEM-6996, ITEM-2103, ITEM-3399, ITEM-1843, ITEM-5567, ITEM-2132, ITEM-9290, ITEM-1162, ITEM-3125, ITEM-3282, ITEM-7086, ITEM-6381, ITEM-9961, ITEM-9247, ITEM-3766, ITEM-8988, ITEM-2189, ITEM-6990, ITEM-1132, ITEM-5305, ITEM-9075, ITEM-8527, ITEM-4101, ITEM-3348, ITEM-8133, ITEM-4357, ITEM-5763, ITEM-4133, ITEM-7577, ITEM-4123, ITEM-6280, ITEM-8486, ITEM-6376, ITEM-9417, ITEM-8772, ITEM-8754 ... (the page lists all 138)",
+   "    row details: The 139 products: ITEM-1056 (named \"PIC-1056.jpg\", not in eCat), ITEM-1132 (named \"PIC-1132.jpg\", not in eCat), ITEM-1162 (named \"PIC-1162.jpg\", not in eCat), ITEM-1206 (named \"PIC-1206.jpg\", not in eCat), ITEM-1228 (name \"PIC-1228.jpg\" in the products file), ITEM-1308 (named \"PIC-1308.jpg\", not in eCat), ITEM-1310 (named \"PIC-1310.jpg\", not in eCat), ITEM-1463 (named \"PIC-1463.jpg\", not in eCat), ITEM-1466 (named \"PIC-1466.jpg\", not in eCat), ITEM-1514 (named \"PIC-1514.jpg\", not in eCat), ITEM-1523 (named \"PIC-1523.jpg\", not in eCat), ITEM-1757 (named \"PIC-1757.jpg\", not in eCat), ITEM-1774 (named \"PIC-1774.jpg\", not in eCat), ITEM-1843 (named \"PIC-1843.jpg\", not in eCat), ITEM-1947 (named \"PIC-1947.jpg\", not in eCat), ITEM-1947X (named \"PIC-1947.jpg\", not in eCat), ITEM-1948 (named \"PIC-1306.jpg\", not in eCat), ITEM-2073 (named \"PIC-2073.jpg\", not in eCat), ITEM-2103 (named \"PIC-2103.jpg\", not in eCat), ITEM-2125 (named \"PIC-2125.jpg\", not in eCat), ITEM-2127 (named \"PIC-2127.jpg\", not in eCat), ITEM-2132 (named \"PIC-2132.jpg\", not in eCat), ITEM-2189 (named \"PIC-2189.jpg\", not in eCat), ITEM-2196 (named \"PIC-2196.jpg\", not in eCat), ITEM-2410 (named \"PIC-2410.jpg\", not in eCat), ITEM-2425 (named \"PIC-2425.jpg\", not in eCat), ITEM-2453 (named \"PIC-2453.jpg\", not in eCat), ITEM-2466 (named \"PIC-2466.jpg\", not in eCat), ITEM-2550 (named \"PIC-2550.jpg\", not in eCat), ITEM-2584 (named \"PIC-2584.jpg\", not in eCat), ITEM-2899 (named \"PIC-2899.jpg\" ... (the page lists all 139)",
    "Coming in: Product stories [Up to date]: Last updated November 18. No product added since then lacks a story.",
    "Going out: Orders [Up to date]: Reps sent 131 orders from their iPads, and all 131 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
@@ -6710,8 +6681,8 @@
   "check": "IA-R8-erp-reply-whole",
   "output": "card",
   "typed": false,
-  "parts": 66,
-  "kept": 66,
+  "parts": 72,
+  "kept": 72,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6722,9 +6693,6 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "  confirm: 17 of the 2,145 products have no picture; the products file names no picture for them: ITEM-5597, ITEM-2679, ITEM-1713 and 14 more."
   ]
  },
  {
@@ -6732,8 +6700,8 @@
   "check": "IA-R9-option-group-script",
   "output": "card",
   "typed": false,
-  "parts": 67,
-  "kept": 67,
+  "parts": 88,
+  "kept": 88,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6746,8 +6714,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 264 of the 3,538 products have no picture; the products file names no picture for them: ITEM-1687, ITEM-2271, ITEM-3269 and 261 more.",
-   "    row details: 260 of the 264 products, by item code: ITEM-1687 (Product ITEM-1687), ITEM-2271 (Product ITEM-2271), ITEM-3269 (Product ITEM-3269), ITEM-1566 (Product ITEM-1566), ITEM-7998 (Product ITEM-7998), ITEM-3153 (Product ITEM-3153), ITEM-7257 (Product ITEM-7257), ITEM-8782 (Product ITEM-8782), ITEM-9803, ITEM-9291, ITEM-2656, ITEM-3821, ITEM-1141, ITEM-9974, ITEM-5911, ITEM-5933, ITEM-7679, ITEM-3028, ITEM-1968, ITEM-5516, ITEM-6922, ITEM-6010, ITEM-6523, ITEM-6327, ITEM-6968, ITEM-9716, ITEM-8027, ITEM-2901, ITEM-2575, ITEM-3161, ITEM-7534, ITEM-5669, ITEM-8497, ITEM-5481, ITEM-5393, ITEM-2019, ITEM-6088, ITEM-7451, ITEM-7521, ITEM-1463, ITEM-7055, ITEM-8947, ITEM-8351, ITEM-9308, ITEM-3047, ITEM-6756, ITEM-3575, ITEM-3155, ITEM-4689, ITEM-7754, ITEM-2793, ITEM-9515, ITEM-3873, ITEM-6172, ITEM-2334, ITEM-1829, ITEM-4456, ITEM-5944, ITEM-5817 ... (the page lists all 260)",
+   "    row details: The 241 products: ITEM-1036, ITEM-1065, ITEM-1141, ITEM-1159, ITEM-1179, ITEM-1187, ITEM-1223, ITEM-1332, ITEM-1428, ITEM-1454, ITEM-1456, ITEM-1463, ITEM-1474, ITEM-1563, ITEM-1566, ITEM-1627, ITEM-1629, ITEM-1631, ITEM-1658, ITEM-1661, ITEM-1687, ITEM-1691, ITEM-1742, ITEM-1829, ITEM-1903, ITEM-1965, ITEM-1966, ITEM-1968, ITEM-1992, ITEM-2019, ITEM-2033, ITEM-2071, ITEM-2077, ITEM-2113, ITEM-2150, ITEM-2181, ITEM-2231, ITEM-2265, ITEM-2271, ITEM-2305, ITEM-2334, ITEM-2403, ITEM-2440, ITEM-2441, ITEM-2575, ITEM-2580, ITEM-2656, ITEM-2704, ITEM-2724, ITEM-2754, ITEM-2793, ITEM-2796, ITEM-2804, ITEM-2814, ITEM-2901, ITEM-3007, ITEM-3028, ITEM-3047, ITEM-3047X, ITEM-3110 ... (the page lists all 241)",
    "Going out: Orders [Up to date]: Reps sent 139 orders from their iPads, and all 139 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
  },
@@ -6756,8 +6723,8 @@
   "check": "IA-R10-banned-words",
   "output": "card",
   "typed": false,
-  "parts": 79,
-  "kept": 79,
+  "parts": 81,
+  "kept": 81,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6770,8 +6737,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
-   "  confirm: 4 of the 5,778 products have no picture; the products file names no picture for them: ITEM-7660, ITEM-4989, ITEM-7125 and 1 more."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
   ]
  },
  {
@@ -6779,8 +6745,8 @@
   "check": "IA-P1-order-rows-catalog",
   "output": "card",
   "typed": false,
-  "parts": 193,
-  "kept": 191,
+  "parts": 204,
+  "kept": 202,
   "dropped": [
    {
     "part": "line31",
@@ -6806,8 +6772,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: ITEM-9468, ITEM-8454, ITEM-4553 and 5,034 more.",
-   "    row details: 3,903 of the 5,037 products, by item code: ITEM-9468 (Product ITEM-9468), ITEM-8454 (Product ITEM-8454), ITEM-4553 (Product ITEM-4553), ITEM-5702 (Product ITEM-5702), ITEM-8895 (Product ITEM-8895), ITEM-3160 (Product ITEM-3160), ITEM-1796 (Product ITEM-1796), ITEM-6016 (Product ITEM-6016), ITEM-7080, ITEM-7976, ITEM-9489, ITEM-1610, ITEM-6742, ITEM-9230, ITEM-4501, ITEM-9379, ITEM-3513, ITEM-6401, ITEM-3028, ITEM-7660, ITEM-1556, ITEM-3382, ITEM-7967, ITEM-4673, ITEM-7599, ITEM-5972, ITEM-3646, ITEM-1864, ITEM-8353, ITEM-1283, ITEM-4090, ITEM-9466, ITEM-8177, ITEM-5534, ITEM-2709, ITEM-9096, ITEM-2693, ITEM-2862, ITEM-8615, ITEM-6312, ITEM-6755, ITEM-7762, ITEM-6996, ITEM-5688, ITEM-4847, ITEM-3486, ITEM-7163, ITEM-5867, ITEM-1427, ITEM-5508, ITEM-3587, ITEM-5491, ITEM-2523, ITEM-1117, ITEM-2132, ITEM-9092, 1, ITEM-7025, ITEM-8926 ... (the page lists all 3903)"
+   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
   ]
  },
  {
@@ -6815,8 +6780,8 @@
   "check": "IA-P2-latest-file-counts",
   "output": "card",
   "typed": false,
-  "parts": 193,
-  "kept": 191,
+  "parts": 204,
+  "kept": 202,
   "dropped": [
    {
     "part": "line31",
@@ -6842,8 +6807,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: ITEM-9468, ITEM-8454, ITEM-4553 and 5,034 more.",
-   "    row details: 3,903 of the 5,037 products, by item code: ITEM-9468 (Product ITEM-9468), ITEM-8454 (Product ITEM-8454), ITEM-4553 (Product ITEM-4553), ITEM-5702 (Product ITEM-5702), ITEM-8895 (Product ITEM-8895), ITEM-3160 (Product ITEM-3160), ITEM-1796 (Product ITEM-1796), ITEM-6016 (Product ITEM-6016), ITEM-7080, ITEM-7976, ITEM-9489, ITEM-1610, ITEM-6742, ITEM-9230, ITEM-4501, ITEM-9379, ITEM-3513, ITEM-6401, ITEM-3028, ITEM-7660, ITEM-1556, ITEM-3382, ITEM-7967, ITEM-4673, ITEM-7599, ITEM-5972, ITEM-3646, ITEM-1864, ITEM-8353, ITEM-1283, ITEM-4090, ITEM-9466, ITEM-8177, ITEM-5534, ITEM-2709, ITEM-9096, ITEM-2693, ITEM-2862, ITEM-8615, ITEM-6312, ITEM-6755, ITEM-7762, ITEM-6996, ITEM-5688, ITEM-4847, ITEM-3486, ITEM-7163, ITEM-5867, ITEM-1427, ITEM-5508, ITEM-3587, ITEM-5491, ITEM-2523, ITEM-1117, ITEM-2132, ITEM-9092, 1, ITEM-7025, ITEM-8926 ... (the page lists all 3903)"
+   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
   ]
  },
  {
@@ -6851,8 +6815,8 @@
   "check": "IA-P3-private-names",
   "output": "card",
   "typed": false,
-  "parts": 193,
-  "kept": 191,
+  "parts": 204,
+  "kept": 202,
   "dropped": [
    {
     "part": "line31",
@@ -6878,8 +6842,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: ITEM-9468, ITEM-8454, ITEM-4553 and 5,034 more.",
-   "    row details: 3,903 of the 5,037 products, by item code: ITEM-9468 (Product ITEM-9468), ITEM-8454 (Product ITEM-8454), ITEM-4553 (Product ITEM-4553), ITEM-5702 (Product ITEM-5702), ITEM-8895 (Product ITEM-8895), ITEM-3160 (Product ITEM-3160), ITEM-1796 (Product ITEM-1796), ITEM-6016 (Product ITEM-6016), ITEM-7080, ITEM-7976, ITEM-9489, ITEM-1610, ITEM-6742, ITEM-9230, ITEM-4501, ITEM-9379, ITEM-3513, ITEM-6401, ITEM-3028, ITEM-7660, ITEM-1556, ITEM-3382, ITEM-7967, ITEM-4673, ITEM-7599, ITEM-5972, ITEM-3646, ITEM-1864, ITEM-8353, ITEM-1283, ITEM-4090, ITEM-9466, ITEM-8177, ITEM-5534, ITEM-2709, ITEM-9096, ITEM-2693, ITEM-2862, ITEM-8615, ITEM-6312, ITEM-6755, ITEM-7762, ITEM-6996, ITEM-5688, ITEM-4847, ITEM-3486, ITEM-7163, ITEM-5867, ITEM-1427, ITEM-5508, ITEM-3587, ITEM-5491, ITEM-2523, ITEM-1117, ITEM-2132, ITEM-9092, 1, ITEM-7025, ITEM-8926 ... (the page lists all 3903)"
+   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
   ]
  },
  {
@@ -6887,8 +6850,8 @@
   "check": "IA-P4-backlog-rolls-up",
   "output": "card",
   "typed": false,
-  "parts": 193,
-  "kept": 191,
+  "parts": 204,
+  "kept": 202,
   "dropped": [
    {
     "part": "line31",
@@ -6914,8 +6877,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: ITEM-9468, ITEM-8454, ITEM-4553 and 5,034 more.",
-   "    row details: 3,903 of the 5,037 products, by item code: ITEM-9468 (Product ITEM-9468), ITEM-8454 (Product ITEM-8454), ITEM-4553 (Product ITEM-4553), ITEM-5702 (Product ITEM-5702), ITEM-8895 (Product ITEM-8895), ITEM-3160 (Product ITEM-3160), ITEM-1796 (Product ITEM-1796), ITEM-6016 (Product ITEM-6016), ITEM-7080, ITEM-7976, ITEM-9489, ITEM-1610, ITEM-6742, ITEM-9230, ITEM-4501, ITEM-9379, ITEM-3513, ITEM-6401, ITEM-3028, ITEM-7660, ITEM-1556, ITEM-3382, ITEM-7967, ITEM-4673, ITEM-7599, ITEM-5972, ITEM-3646, ITEM-1864, ITEM-8353, ITEM-1283, ITEM-4090, ITEM-9466, ITEM-8177, ITEM-5534, ITEM-2709, ITEM-9096, ITEM-2693, ITEM-2862, ITEM-8615, ITEM-6312, ITEM-6755, ITEM-7762, ITEM-6996, ITEM-5688, ITEM-4847, ITEM-3486, ITEM-7163, ITEM-5867, ITEM-1427, ITEM-5508, ITEM-3587, ITEM-5491, ITEM-2523, ITEM-1117, ITEM-2132, ITEM-9092, 1, ITEM-7025, ITEM-8926 ... (the page lists all 3903)"
+   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
   ]
  },
  {
@@ -6923,8 +6885,8 @@
   "check": "IA-P5-kylor-words",
   "output": "card",
   "typed": false,
-  "parts": 67,
-  "kept": 67,
+  "parts": 88,
+  "kept": 88,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6937,8 +6899,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 264 of the 3,538 products have no picture; the products file names no picture for them: ITEM-1687, ITEM-2271, ITEM-3269 and 261 more.",
-   "    row details: 260 of the 264 products, by item code: ITEM-1687 (Product ITEM-1687), ITEM-2271 (Product ITEM-2271), ITEM-3269 (Product ITEM-3269), ITEM-1566 (Product ITEM-1566), ITEM-7998 (Product ITEM-7998), ITEM-3153 (Product ITEM-3153), ITEM-7257 (Product ITEM-7257), ITEM-8782 (Product ITEM-8782), ITEM-9803, ITEM-9291, ITEM-2656, ITEM-3821, ITEM-1141, ITEM-9974, ITEM-5911, ITEM-5933, ITEM-7679, ITEM-3028, ITEM-1968, ITEM-5516, ITEM-6922, ITEM-6010, ITEM-6523, ITEM-6327, ITEM-6968, ITEM-9716, ITEM-8027, ITEM-2901, ITEM-2575, ITEM-3161, ITEM-7534, ITEM-5669, ITEM-8497, ITEM-5481, ITEM-5393, ITEM-2019, ITEM-6088, ITEM-7451, ITEM-7521, ITEM-1463, ITEM-7055, ITEM-8947, ITEM-8351, ITEM-9308, ITEM-3047, ITEM-6756, ITEM-3575, ITEM-3155, ITEM-4689, ITEM-7754, ITEM-2793, ITEM-9515, ITEM-3873, ITEM-6172, ITEM-2334, ITEM-1829, ITEM-4456, ITEM-5944, ITEM-5817 ... (the page lists all 260)",
+   "    row details: The 241 products: ITEM-1036, ITEM-1065, ITEM-1141, ITEM-1159, ITEM-1179, ITEM-1187, ITEM-1223, ITEM-1332, ITEM-1428, ITEM-1454, ITEM-1456, ITEM-1463, ITEM-1474, ITEM-1563, ITEM-1566, ITEM-1627, ITEM-1629, ITEM-1631, ITEM-1658, ITEM-1661, ITEM-1687, ITEM-1691, ITEM-1742, ITEM-1829, ITEM-1903, ITEM-1965, ITEM-1966, ITEM-1968, ITEM-1992, ITEM-2019, ITEM-2033, ITEM-2071, ITEM-2077, ITEM-2113, ITEM-2150, ITEM-2181, ITEM-2231, ITEM-2265, ITEM-2271, ITEM-2305, ITEM-2334, ITEM-2403, ITEM-2440, ITEM-2441, ITEM-2575, ITEM-2580, ITEM-2656, ITEM-2704, ITEM-2724, ITEM-2754, ITEM-2793, ITEM-2796, ITEM-2804, ITEM-2814, ITEM-2901, ITEM-3007, ITEM-3028, ITEM-3047, ITEM-3047X, ITEM-3110 ... (the page lists all 241)",
    "Going out: Orders [Up to date]: Reps sent 139 orders from their iPads, and all 139 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
  },
@@ -6947,8 +6908,8 @@
   "check": "IA-E-A-own-yes",
   "output": "card",
   "typed": false,
-  "parts": 98,
-  "kept": 98,
+  "parts": 112,
+  "kept": 112,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6961,8 +6922,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 139 of the 1,179 products have no picture; the products file names no picture for them: ITEM-5150, ITEM-1228, ITEM-8612 and 136 more.",
-   "    row details: 138 of the 139 products, by item code: ITEM-5150 (Product ITEM-5150), ITEM-1228 (Product ITEM-1228), ITEM-8612, ITEM-9260, ITEM-3002, ITEM-7443 (Product ITEM-7443), ITEM-8992 (Product ITEM-8992), ITEM-3638, ITEM-4543, ITEM-3750, ITEM-4440, ITEM-2196, ITEM-8759, ITEM-3977, ITEM-3910, ITEM-8519, ITEM-1774, ITEM-8327, ITEM-7749, ITEM-5824, ITEM-9401, ITEM-2584, ITEM-5366, ITEM-6996, ITEM-2103, ITEM-3399, ITEM-1843, ITEM-5567, ITEM-2132, ITEM-9290, ITEM-1162, ITEM-3125, ITEM-3282, ITEM-7086, ITEM-6381, ITEM-9961, ITEM-9247, ITEM-3766, ITEM-8988, ITEM-2189, ITEM-6990, ITEM-1132, ITEM-5305, ITEM-9075, ITEM-8527, ITEM-4101, ITEM-3348, ITEM-8133, ITEM-4357, ITEM-5763, ITEM-4133, ITEM-7577, ITEM-4123, ITEM-6280, ITEM-8486, ITEM-6376, ITEM-9417, ITEM-8772, ITEM-8754 ... (the page lists all 138)",
+   "    row details: The 139 products: ITEM-1056 (named \"PIC-1056.jpg\", not in eCat), ITEM-1132 (named \"PIC-1132.jpg\", not in eCat), ITEM-1162 (named \"PIC-1162.jpg\", not in eCat), ITEM-1206 (named \"PIC-1206.jpg\", not in eCat), ITEM-1228 (name \"PIC-1228.jpg\" in the products file), ITEM-1308 (named \"PIC-1308.jpg\", not in eCat), ITEM-1310 (named \"PIC-1310.jpg\", not in eCat), ITEM-1463 (named \"PIC-1463.jpg\", not in eCat), ITEM-1466 (named \"PIC-1466.jpg\", not in eCat), ITEM-1514 (named \"PIC-1514.jpg\", not in eCat), ITEM-1523 (named \"PIC-1523.jpg\", not in eCat), ITEM-1757 (named \"PIC-1757.jpg\", not in eCat), ITEM-1774 (named \"PIC-1774.jpg\", not in eCat), ITEM-1843 (named \"PIC-1843.jpg\", not in eCat), ITEM-1947 (named \"PIC-1947.jpg\", not in eCat), ITEM-1947X (named \"PIC-1947.jpg\", not in eCat), ITEM-1948 (named \"PIC-1306.jpg\", not in eCat), ITEM-2073 (named \"PIC-2073.jpg\", not in eCat), ITEM-2103 (named \"PIC-2103.jpg\", not in eCat), ITEM-2125 (named \"PIC-2125.jpg\", not in eCat), ITEM-2127 (named \"PIC-2127.jpg\", not in eCat), ITEM-2132 (named \"PIC-2132.jpg\", not in eCat), ITEM-2189 (named \"PIC-2189.jpg\", not in eCat), ITEM-2196 (named \"PIC-2196.jpg\", not in eCat), ITEM-2410 (named \"PIC-2410.jpg\", not in eCat), ITEM-2425 (named \"PIC-2425.jpg\", not in eCat), ITEM-2453 (named \"PIC-2453.jpg\", not in eCat), ITEM-2466 (named \"PIC-2466.jpg\", not in eCat), ITEM-2550 (named \"PIC-2550.jpg\", not in eCat), ITEM-2584 (named \"PIC-2584.jpg\", not in eCat), ITEM-2899 (named \"PIC-2899.jpg\" ... (the page lists all 139)",
    "Coming in: Product stories [Up to date]: Last updated November 18. No product added since then lacks a story.",
    "Going out: Orders [Up to date]: Reps sent 131 orders from their iPads, and all 131 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
@@ -6972,8 +6932,8 @@
   "check": "IA-E-B-supercat-fixing",
   "output": "card",
   "typed": false,
-  "parts": 193,
-  "kept": 191,
+  "parts": 204,
+  "kept": 202,
   "dropped": [
    {
     "part": "line31",
@@ -6999,8 +6959,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: ITEM-9468, ITEM-8454, ITEM-4553 and 5,034 more.",
-   "    row details: 3,903 of the 5,037 products, by item code: ITEM-9468 (Product ITEM-9468), ITEM-8454 (Product ITEM-8454), ITEM-4553 (Product ITEM-4553), ITEM-5702 (Product ITEM-5702), ITEM-8895 (Product ITEM-8895), ITEM-3160 (Product ITEM-3160), ITEM-1796 (Product ITEM-1796), ITEM-6016 (Product ITEM-6016), ITEM-7080, ITEM-7976, ITEM-9489, ITEM-1610, ITEM-6742, ITEM-9230, ITEM-4501, ITEM-9379, ITEM-3513, ITEM-6401, ITEM-3028, ITEM-7660, ITEM-1556, ITEM-3382, ITEM-7967, ITEM-4673, ITEM-7599, ITEM-5972, ITEM-3646, ITEM-1864, ITEM-8353, ITEM-1283, ITEM-4090, ITEM-9466, ITEM-8177, ITEM-5534, ITEM-2709, ITEM-9096, ITEM-2693, ITEM-2862, ITEM-8615, ITEM-6312, ITEM-6755, ITEM-7762, ITEM-6996, ITEM-5688, ITEM-4847, ITEM-3486, ITEM-7163, ITEM-5867, ITEM-1427, ITEM-5508, ITEM-3587, ITEM-5491, ITEM-2523, ITEM-1117, ITEM-2132, ITEM-9092, 1, ITEM-7025, ITEM-8926 ... (the page lists all 3903)"
+   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
   ]
  },
  {
@@ -7008,8 +6967,8 @@
   "check": "IA-E-C-support-only-warning",
   "output": "card",
   "typed": false,
-  "parts": 105,
-  "kept": 103,
+  "parts": 123,
+  "kept": 121,
   "dropped": [
    {
     "part": "line40",
@@ -7035,7 +6994,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 41 of the 5,649 products have no picture; the products file names no picture for them: ITEM-3819, ITEM-2932, ITEM-1172 and 38 more.",
    "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
@@ -7044,8 +7002,8 @@
   "check": "IA-E-D-one-order-one-row",
   "output": "card",
   "typed": false,
-  "parts": 66,
-  "kept": 66,
+  "parts": 72,
+  "kept": 72,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7056,9 +7014,6 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "  confirm: 17 of the 2,145 products have no picture; the products file names no picture for them: ITEM-5597, ITEM-2679, ITEM-1713 and 14 more."
   ]
  },
  {
@@ -7066,8 +7021,8 @@
   "check": "IA-E-E-no-hedges",
   "output": "card",
   "typed": false,
-  "parts": 98,
-  "kept": 98,
+  "parts": 112,
+  "kept": 112,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7080,8 +7035,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 139 of the 1,179 products have no picture; the products file names no picture for them: ITEM-5150, ITEM-1228, ITEM-8612 and 136 more.",
-   "    row details: 138 of the 139 products, by item code: ITEM-5150 (Product ITEM-5150), ITEM-1228 (Product ITEM-1228), ITEM-8612, ITEM-9260, ITEM-3002, ITEM-7443 (Product ITEM-7443), ITEM-8992 (Product ITEM-8992), ITEM-3638, ITEM-4543, ITEM-3750, ITEM-4440, ITEM-2196, ITEM-8759, ITEM-3977, ITEM-3910, ITEM-8519, ITEM-1774, ITEM-8327, ITEM-7749, ITEM-5824, ITEM-9401, ITEM-2584, ITEM-5366, ITEM-6996, ITEM-2103, ITEM-3399, ITEM-1843, ITEM-5567, ITEM-2132, ITEM-9290, ITEM-1162, ITEM-3125, ITEM-3282, ITEM-7086, ITEM-6381, ITEM-9961, ITEM-9247, ITEM-3766, ITEM-8988, ITEM-2189, ITEM-6990, ITEM-1132, ITEM-5305, ITEM-9075, ITEM-8527, ITEM-4101, ITEM-3348, ITEM-8133, ITEM-4357, ITEM-5763, ITEM-4133, ITEM-7577, ITEM-4123, ITEM-6280, ITEM-8486, ITEM-6376, ITEM-9417, ITEM-8772, ITEM-8754 ... (the page lists all 138)",
+   "    row details: The 139 products: ITEM-1056 (named \"PIC-1056.jpg\", not in eCat), ITEM-1132 (named \"PIC-1132.jpg\", not in eCat), ITEM-1162 (named \"PIC-1162.jpg\", not in eCat), ITEM-1206 (named \"PIC-1206.jpg\", not in eCat), ITEM-1228 (name \"PIC-1228.jpg\" in the products file), ITEM-1308 (named \"PIC-1308.jpg\", not in eCat), ITEM-1310 (named \"PIC-1310.jpg\", not in eCat), ITEM-1463 (named \"PIC-1463.jpg\", not in eCat), ITEM-1466 (named \"PIC-1466.jpg\", not in eCat), ITEM-1514 (named \"PIC-1514.jpg\", not in eCat), ITEM-1523 (named \"PIC-1523.jpg\", not in eCat), ITEM-1757 (named \"PIC-1757.jpg\", not in eCat), ITEM-1774 (named \"PIC-1774.jpg\", not in eCat), ITEM-1843 (named \"PIC-1843.jpg\", not in eCat), ITEM-1947 (named \"PIC-1947.jpg\", not in eCat), ITEM-1947X (named \"PIC-1947.jpg\", not in eCat), ITEM-1948 (named \"PIC-1306.jpg\", not in eCat), ITEM-2073 (named \"PIC-2073.jpg\", not in eCat), ITEM-2103 (named \"PIC-2103.jpg\", not in eCat), ITEM-2125 (named \"PIC-2125.jpg\", not in eCat), ITEM-2127 (named \"PIC-2127.jpg\", not in eCat), ITEM-2132 (named \"PIC-2132.jpg\", not in eCat), ITEM-2189 (named \"PIC-2189.jpg\", not in eCat), ITEM-2196 (named \"PIC-2196.jpg\", not in eCat), ITEM-2410 (named \"PIC-2410.jpg\", not in eCat), ITEM-2425 (named \"PIC-2425.jpg\", not in eCat), ITEM-2453 (named \"PIC-2453.jpg\", not in eCat), ITEM-2466 (named \"PIC-2466.jpg\", not in eCat), ITEM-2550 (named \"PIC-2550.jpg\", not in eCat), ITEM-2584 (named \"PIC-2584.jpg\", not in eCat), ITEM-2899 (named \"PIC-2899.jpg\" ... (the page lists all 139)",
    "Coming in: Product stories [Up to date]: Last updated November 18. No product added since then lacks a story.",
    "Going out: Orders [Up to date]: Reps sent 131 orders from their iPads, and all 131 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
@@ -7091,8 +7045,8 @@
   "check": "IA-K1-item-codes-on-face",
   "output": "card",
   "typed": false,
-  "parts": 53,
-  "kept": 53,
+  "parts": 67,
+  "kept": 67,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7105,7 +7059,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 7 of the 1,033 products have no picture; the products file names no picture for them: ITEM-2712, ITEM-4279, ITEM-6092 and 4 more.",
    "  details: No orders were sent from the iPads."
   ]
  },
@@ -7114,8 +7067,8 @@
   "check": "IA-K2-scheduled-fix-at-source",
   "output": "card",
   "typed": false,
-  "parts": 65,
-  "kept": 65,
+  "parts": 68,
+  "kept": 68,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7136,8 +7089,8 @@
   "check": "IA-K2-manual-fix-value-or-file",
   "output": "card",
   "typed": false,
-  "parts": 77,
-  "kept": 77,
+  "parts": 81,
+  "kept": 81,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7150,7 +7103,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 20 of the 1,504 products have no picture; the products file names no picture for them: ITEM-7422, ITEM-9172, ITEM-6250 and 17 more.",
    "Going out: Orders [Up to date]: Reps sent 62 orders from their iPads, and all 62 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
  },
@@ -7159,8 +7111,8 @@
   "check": "IA-K3-every-row-answered",
   "output": "card",
   "typed": false,
-  "parts": 66,
-  "kept": 66,
+  "parts": 72,
+  "kept": 72,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7171,9 +7123,6 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "  confirm: 17 of the 2,145 products have no picture; the products file names no picture for them: ITEM-5597, ITEM-2679, ITEM-1713 and 14 more."
   ]
  },
  {
@@ -7181,8 +7130,8 @@
   "check": "IA-K3-list-answer-for-all",
   "output": "card",
   "typed": false,
-  "parts": 105,
-  "kept": 103,
+  "parts": 123,
+  "kept": 121,
   "dropped": [
    {
     "part": "line40",
@@ -7208,7 +7157,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 41 of the 5,649 products have no picture; the products file names no picture for them: ITEM-3819, ITEM-2932, ITEM-1172 and 38 more.",
    "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
@@ -7217,8 +7165,8 @@
   "check": "IA-K5-every-record-in-toggle",
   "output": "card",
   "typed": false,
-  "parts": 105,
-  "kept": 103,
+  "parts": 123,
+  "kept": 121,
   "dropped": [
    {
     "part": "line40",
@@ -7244,7 +7192,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 41 of the 5,649 products have no picture; the products file names no picture for them: ITEM-3819, ITEM-2932, ITEM-1172 and 38 more.",
    "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
@@ -7253,8 +7200,8 @@
   "check": "IA-K6-backlog-table",
   "output": "card",
   "typed": false,
-  "parts": 105,
-  "kept": 103,
+  "parts": 123,
+  "kept": 121,
   "dropped": [
    {
     "part": "line40",
@@ -7280,7 +7227,6 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 41 of the 5,649 products have no picture; the products file names no picture for them: ITEM-3819, ITEM-2932, ITEM-1172 and 38 more.",
    "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
@@ -7289,8 +7235,8 @@
   "check": "IA-K8-setting-box",
   "output": "card",
   "typed": false,
-  "parts": 71,
-  "kept": 71,
+  "parts": 94,
+  "kept": 94,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7303,13 +7249,171 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 191 of the 2,825 products have no picture; the products file names no picture for them: ITEM-9282, ITEM-5930, ITEM-6914 and 188 more.",
-   "    row details: 187 of the 191 products, by item code: ITEM-9282 (Product ITEM-9282), ITEM-5930 (Product ITEM-5930), ITEM-6914 (Product ITEM-6914), ITEM-2975 (Product ITEM-2975), ITEM-7098 (Product ITEM-7098), ITEM-1626 (Product ITEM-1626), ITEM-8524 (Product ITEM-8524), ITEM-1905 (Product ITEM-1905), ITEM-5964, ITEM-7780, ITEM-8844, ITEM-5057, ITEM-6502, ITEM-4526, ITEM-9467, ITEM-8300, ITEM-2869, ITEM-2815, ITEM-5802, ITEM-6274, ITEM-3685, ITEM-8501, ITEM-1915, ITEM-4504, ITEM-9852, ITEM-9230, ITEM-4097, ITEM-5245, ITEM-9018, ITEM-6229, ITEM-3516, ITEM-6847, ITEM-5214, ITEM-4635, ITEM-8494 (Product ITEM-8494), ITEM-2195, ITEM-4589, ITEM-8188, ITEM-1939, ITEM-5297, ITEM-9869, ITEM-3148, ITEM-9641, ITEM-2832, ITEM-2867, ITEM-9366, ITEM-7297, ITEM-8404, ITEM-8623, ITEM-4416, ITEM-6547, ITEM-3894, ITEM-1803, ITEM-9281, ITEM-4765, ITEM-7700, ITEM-7498, ITEM-4657, ITEM-6371 ... (the page lists all 187)"
+   "    row details: The 167 products: ITEM-1090 (named \"PIC-2509.jpg\", not in eCat), ITEM-1141 (named \"PIC-8622.jpg\", not in eCat), ITEM-1226 (named \"PIC-1918.jpg\", not in eCat), ITEM-1341 (named \"PIC-8622.jpg\", not in eCat), ITEM-1569 (named \"PIC-2509.jpg\", not in eCat), ITEM-1626 (name \"PIC-1626.jpg\" in the products file), ITEM-1718 (named \"PIC-2509.jpg\", not in eCat), ITEM-1772 (named \"PIC-8622.jpg\", not in eCat), ITEM-1905 (rename \"PIC-2035.tif\" to \"PIC-2035.jpg\"), ITEM-1908 (named \"PIC-8622.jpg\", not in eCat), ITEM-1915 (rename \"PIC-3369.tif\" to \"PIC-3369.jpg\"), ITEM-1932 (named \"PIC-5467.jpg\", not in eCat), ITEM-1989 (named \"PIC-8622.jpg\", not in eCat), ITEM-2139 (named \"PIC-8622.jpg\", not in eCat), ITEM-2140 (name \"PIC-2140.jpg\" in the products file), ITEM-2175 (upload \"PIC-4349.jpg\" again), ITEM-2252 (named \"PIC-1111.jpg\", not in eCat), ITEM-2295 (named \"PIC-2509.jpg\", not in eCat), ITEM-2457 (named \"PIC-5467.jpg\", not in eCat), ITEM-2467 (named \"PIC-2509.jpg\", not in eCat), ITEM-2524 (named \"PIC-5829.jpg\", not in eCat), ITEM-2539 (named \"PIC-1918.jpg\", not in eCat), ITEM-2548 (named \"PIC-1918.jpg\", not in eCat), ITEM-2665 (named \"PIC-2370.jpg\", not in eCat), ITEM-2703 (name \"PIC-2703.jpg\" in the products file), ITEM-2764 (named \"PIC-1111.jpg\", not in eCat), ITEM-2815 (rename \"PIC-6760.tif\" to \"PIC-6760.jpg\"), ITEM-2833 (named \"PIC-1918.jpg\", not in eCat), ITEM-2846 (named \"PIC-1111.jpg\", not in eCat), ITEM-2869 (rename \"PIC-3965.tif\" to \"PIC-3965.jpg\"), ITEM-2894 (named \"PIC-5467.jpg\", not in eCat), ITEM-2915 (named \"PIC-1111.jpg\", not in eCat), ITEM-2939 (name \"PIC-2939.jpg\" in the products file), ITEM-2975 (name \"PIC-4190.jpg\" in the products file), ITEM-3091 (named \"PIC-5467.jpg\", not in eCat) ... (the page lists all 167)"
   ]
  },
  {
   "case": "IA-K9-option-groups-plain",
   "check": "IA-K9-option-groups-plain",
+  "output": "card",
+  "typed": false,
+  "parts": 88,
+  "kept": 88,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "    row details: The 241 products: ITEM-1036, ITEM-1065, ITEM-1141, ITEM-1159, ITEM-1179, ITEM-1187, ITEM-1223, ITEM-1332, ITEM-1428, ITEM-1454, ITEM-1456, ITEM-1463, ITEM-1474, ITEM-1563, ITEM-1566, ITEM-1627, ITEM-1629, ITEM-1631, ITEM-1658, ITEM-1661, ITEM-1687, ITEM-1691, ITEM-1742, ITEM-1829, ITEM-1903, ITEM-1965, ITEM-1966, ITEM-1968, ITEM-1992, ITEM-2019, ITEM-2033, ITEM-2071, ITEM-2077, ITEM-2113, ITEM-2150, ITEM-2181, ITEM-2231, ITEM-2265, ITEM-2271, ITEM-2305, ITEM-2334, ITEM-2403, ITEM-2440, ITEM-2441, ITEM-2575, ITEM-2580, ITEM-2656, ITEM-2704, ITEM-2724, ITEM-2754, ITEM-2793, ITEM-2796, ITEM-2804, ITEM-2814, ITEM-2901, ITEM-3007, ITEM-3028, ITEM-3047, ITEM-3047X, ITEM-3110 ... (the page lists all 241)",
+   "Going out: Orders [Up to date]: Reps sent 139 orders from their iPads, and all 139 are saved in eCat. Orders are emailed, not sent to an ERP."
+  ]
+ },
+ {
+  "case": "IA-K4-failing-value",
+  "check": "IA-K4-failing-value",
+  "output": "card",
+  "typed": false,
+  "parts": 68,
+  "kept": 68,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Coming in: Pictures [Up to date]: Last updated November 4. No product added since then lacks a picture."
+  ]
+ },
+ {
+  "case": "IA-K4-cut-text",
+  "check": "IA-K4-cut-text",
+  "output": "card",
+  "typed": false,
+  "parts": 94,
+  "kept": 94,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "    row details: The 167 products: ITEM-1090 (named \"PIC-2509.jpg\", not in eCat), ITEM-1141 (named \"PIC-8622.jpg\", not in eCat), ITEM-1226 (named \"PIC-1918.jpg\", not in eCat), ITEM-1341 (named \"PIC-8622.jpg\", not in eCat), ITEM-1569 (named \"PIC-2509.jpg\", not in eCat), ITEM-1626 (name \"PIC-1626.jpg\" in the products file), ITEM-1718 (named \"PIC-2509.jpg\", not in eCat), ITEM-1772 (named \"PIC-8622.jpg\", not in eCat), ITEM-1905 (rename \"PIC-2035.tif\" to \"PIC-2035.jpg\"), ITEM-1908 (named \"PIC-8622.jpg\", not in eCat), ITEM-1915 (rename \"PIC-3369.tif\" to \"PIC-3369.jpg\"), ITEM-1932 (named \"PIC-5467.jpg\", not in eCat), ITEM-1989 (named \"PIC-8622.jpg\", not in eCat), ITEM-2139 (named \"PIC-8622.jpg\", not in eCat), ITEM-2140 (name \"PIC-2140.jpg\" in the products file), ITEM-2175 (upload \"PIC-4349.jpg\" again), ITEM-2252 (named \"PIC-1111.jpg\", not in eCat), ITEM-2295 (named \"PIC-2509.jpg\", not in eCat), ITEM-2457 (named \"PIC-5467.jpg\", not in eCat), ITEM-2467 (named \"PIC-2509.jpg\", not in eCat), ITEM-2524 (named \"PIC-5829.jpg\", not in eCat), ITEM-2539 (named \"PIC-1918.jpg\", not in eCat), ITEM-2548 (named \"PIC-1918.jpg\", not in eCat), ITEM-2665 (named \"PIC-2370.jpg\", not in eCat), ITEM-2703 (name \"PIC-2703.jpg\" in the products file), ITEM-2764 (named \"PIC-1111.jpg\", not in eCat), ITEM-2815 (rename \"PIC-6760.tif\" to \"PIC-6760.jpg\"), ITEM-2833 (named \"PIC-1918.jpg\", not in eCat), ITEM-2846 (named \"PIC-1111.jpg\", not in eCat), ITEM-2869 (rename \"PIC-3965.tif\" to \"PIC-3965.jpg\"), ITEM-2894 (named \"PIC-5467.jpg\", not in eCat), ITEM-2915 (named \"PIC-1111.jpg\", not in eCat), ITEM-2939 (name \"PIC-2939.jpg\" in the products file), ITEM-2975 (name \"PIC-4190.jpg\" in the products file), ITEM-3091 (named \"PIC-5467.jpg\", not in eCat) ... (the page lists all 167)"
+  ]
+ },
+ {
+  "case": "IA-K4-skipped-line",
+  "check": "IA-K4-skipped-line",
+  "output": "card",
+  "typed": false,
+  "parts": 112,
+  "kept": 112,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "    row details: The 139 products: ITEM-1056 (named \"PIC-1056.jpg\", not in eCat), ITEM-1132 (named \"PIC-1132.jpg\", not in eCat), ITEM-1162 (named \"PIC-1162.jpg\", not in eCat), ITEM-1206 (named \"PIC-1206.jpg\", not in eCat), ITEM-1228 (name \"PIC-1228.jpg\" in the products file), ITEM-1308 (named \"PIC-1308.jpg\", not in eCat), ITEM-1310 (named \"PIC-1310.jpg\", not in eCat), ITEM-1463 (named \"PIC-1463.jpg\", not in eCat), ITEM-1466 (named \"PIC-1466.jpg\", not in eCat), ITEM-1514 (named \"PIC-1514.jpg\", not in eCat), ITEM-1523 (named \"PIC-1523.jpg\", not in eCat), ITEM-1757 (named \"PIC-1757.jpg\", not in eCat), ITEM-1774 (named \"PIC-1774.jpg\", not in eCat), ITEM-1843 (named \"PIC-1843.jpg\", not in eCat), ITEM-1947 (named \"PIC-1947.jpg\", not in eCat), ITEM-1947X (named \"PIC-1947.jpg\", not in eCat), ITEM-1948 (named \"PIC-1306.jpg\", not in eCat), ITEM-2073 (named \"PIC-2073.jpg\", not in eCat), ITEM-2103 (named \"PIC-2103.jpg\", not in eCat), ITEM-2125 (named \"PIC-2125.jpg\", not in eCat), ITEM-2127 (named \"PIC-2127.jpg\", not in eCat), ITEM-2132 (named \"PIC-2132.jpg\", not in eCat), ITEM-2189 (named \"PIC-2189.jpg\", not in eCat), ITEM-2196 (named \"PIC-2196.jpg\", not in eCat), ITEM-2410 (named \"PIC-2410.jpg\", not in eCat), ITEM-2425 (named \"PIC-2425.jpg\", not in eCat), ITEM-2453 (named \"PIC-2453.jpg\", not in eCat), ITEM-2466 (named \"PIC-2466.jpg\", not in eCat), ITEM-2550 (named \"PIC-2550.jpg\", not in eCat), ITEM-2584 (named \"PIC-2584.jpg\", not in eCat), ITEM-2899 (named \"PIC-2899.jpg\" ... (the page lists all 139)",
+   "Coming in: Product stories [Up to date]: Last updated November 18. No product added since then lacks a story.",
+   "Going out: Orders [Up to date]: Reps sent 131 orders from their iPads, and all 131 are saved in eCat. Orders are emailed, not sent to an ERP."
+  ]
+ },
+ {
+  "case": "IA-K4-group-code",
+  "check": "IA-K4-group-code",
+  "output": "card",
+  "typed": false,
+  "parts": 112,
+  "kept": 112,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "    row details: The 139 products: ITEM-1056 (named \"PIC-1056.jpg\", not in eCat), ITEM-1132 (named \"PIC-1132.jpg\", not in eCat), ITEM-1162 (named \"PIC-1162.jpg\", not in eCat), ITEM-1206 (named \"PIC-1206.jpg\", not in eCat), ITEM-1228 (name \"PIC-1228.jpg\" in the products file), ITEM-1308 (named \"PIC-1308.jpg\", not in eCat), ITEM-1310 (named \"PIC-1310.jpg\", not in eCat), ITEM-1463 (named \"PIC-1463.jpg\", not in eCat), ITEM-1466 (named \"PIC-1466.jpg\", not in eCat), ITEM-1514 (named \"PIC-1514.jpg\", not in eCat), ITEM-1523 (named \"PIC-1523.jpg\", not in eCat), ITEM-1757 (named \"PIC-1757.jpg\", not in eCat), ITEM-1774 (named \"PIC-1774.jpg\", not in eCat), ITEM-1843 (named \"PIC-1843.jpg\", not in eCat), ITEM-1947 (named \"PIC-1947.jpg\", not in eCat), ITEM-1947X (named \"PIC-1947.jpg\", not in eCat), ITEM-1948 (named \"PIC-1306.jpg\", not in eCat), ITEM-2073 (named \"PIC-2073.jpg\", not in eCat), ITEM-2103 (named \"PIC-2103.jpg\", not in eCat), ITEM-2125 (named \"PIC-2125.jpg\", not in eCat), ITEM-2127 (named \"PIC-2127.jpg\", not in eCat), ITEM-2132 (named \"PIC-2132.jpg\", not in eCat), ITEM-2189 (named \"PIC-2189.jpg\", not in eCat), ITEM-2196 (named \"PIC-2196.jpg\", not in eCat), ITEM-2410 (named \"PIC-2410.jpg\", not in eCat), ITEM-2425 (named \"PIC-2425.jpg\", not in eCat), ITEM-2453 (named \"PIC-2453.jpg\", not in eCat), ITEM-2466 (named \"PIC-2466.jpg\", not in eCat), ITEM-2550 (named \"PIC-2550.jpg\", not in eCat), ITEM-2584 (named \"PIC-2584.jpg\", not in eCat), ITEM-2899 (named \"PIC-2899.jpg\" ... (the page lists all 139)",
+   "Coming in: Product stories [Up to date]: Last updated November 18. No product added since then lacks a story.",
+   "Going out: Orders [Up to date]: Reps sent 131 orders from their iPads, and all 131 are saved in eCat. Orders are emailed, not sent to an ERP."
+  ]
+ },
+ {
+  "case": "IA-K7a-names-none",
+  "check": "IA-K7a-names-none",
+  "output": "card",
+  "typed": false,
+  "parts": 97,
+  "kept": 97,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "    row details: The 6,248 products: ITEM-1000 (PIC-1000.jpg), ITEM-1001, ITEM-1002 (PIC-1002.jpg), ITEM-1006 (PIC-1006.jpg), ITEM-1006X, ITEM-1007, ITEM-1009 (PIC-ITEM-7462.jpg), ITEM-1010, ITEM-1010X, ITEM-1017, ITEM-1020, ITEM-1020X (PIC-8586.jpg), ITEM-1020XX, ITEM-1023, ITEM-1025, ITEM-1025X, ITEM-1027, ITEM-1028, ITEM-1031, ITEM-1031X, ITEM-1032, ITEM-1033 (PIC-1033.jpg), ITEM-1033X, ITEM-1034, ITEM-1035, ITEM-1035X (PIC-1035.jpg), ITEM-1036, ITEM-1037, ITEM-1043, ITEM-1046 (PIC-1046.jpg), ITEM-1046X (PIC-1046.jpg), ITEM-1049 (PIC-7972.jpg), ITEM-1049X, ITEM-1050, ITEM-1051 (PIC-1051.jpg), ITEM-1052, ITEM-1053, ITEM-1054 (PIC-1054.jpg), ITEM-1056 (PIC-1056.jpg), ITEM-1066 (PIC-1066.jpg), ITEM-1066X, ITEM-1067, ITEM-1069, ITEM-1073, ITEM-1074, ITEM-1075, ITEM-1075X, ITEM-1077, ITEM-1079, ITEM-1079X, ITEM-1084 (PIC-1084.jpg), ITEM-1086, ITEM-1086X, ITEM-1087, ITEM-1087X, ITEM-1090, ITEM-1091 (PIC-1091.jpg), ITEM-1091X, ITEM-1091XX, ITEM-1093 ... (the page lists all 6248)"
+  ]
+ },
+ {
+  "case": "IA-K7a-another-name",
+  "check": "IA-K7a-another-name",
+  "output": "card",
+  "typed": false,
+  "parts": 94,
+  "kept": 94,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "    row details: The 167 products: ITEM-1090 (named \"PIC-2509.jpg\", not in eCat), ITEM-1141 (named \"PIC-8622.jpg\", not in eCat), ITEM-1226 (named \"PIC-1918.jpg\", not in eCat), ITEM-1341 (named \"PIC-8622.jpg\", not in eCat), ITEM-1569 (named \"PIC-2509.jpg\", not in eCat), ITEM-1626 (name \"PIC-1626.jpg\" in the products file), ITEM-1718 (named \"PIC-2509.jpg\", not in eCat), ITEM-1772 (named \"PIC-8622.jpg\", not in eCat), ITEM-1905 (rename \"PIC-2035.tif\" to \"PIC-2035.jpg\"), ITEM-1908 (named \"PIC-8622.jpg\", not in eCat), ITEM-1915 (rename \"PIC-3369.tif\" to \"PIC-3369.jpg\"), ITEM-1932 (named \"PIC-5467.jpg\", not in eCat), ITEM-1989 (named \"PIC-8622.jpg\", not in eCat), ITEM-2139 (named \"PIC-8622.jpg\", not in eCat), ITEM-2140 (name \"PIC-2140.jpg\" in the products file), ITEM-2175 (upload \"PIC-4349.jpg\" again), ITEM-2252 (named \"PIC-1111.jpg\", not in eCat), ITEM-2295 (named \"PIC-2509.jpg\", not in eCat), ITEM-2457 (named \"PIC-5467.jpg\", not in eCat), ITEM-2467 (named \"PIC-2509.jpg\", not in eCat), ITEM-2524 (named \"PIC-5829.jpg\", not in eCat), ITEM-2539 (named \"PIC-1918.jpg\", not in eCat), ITEM-2548 (named \"PIC-1918.jpg\", not in eCat), ITEM-2665 (named \"PIC-2370.jpg\", not in eCat), ITEM-2703 (name \"PIC-2703.jpg\" in the products file), ITEM-2764 (named \"PIC-1111.jpg\", not in eCat), ITEM-2815 (rename \"PIC-6760.tif\" to \"PIC-6760.jpg\"), ITEM-2833 (named \"PIC-1918.jpg\", not in eCat), ITEM-2846 (named \"PIC-1111.jpg\", not in eCat), ITEM-2869 (rename \"PIC-3965.tif\" to \"PIC-3965.jpg\"), ITEM-2894 (named \"PIC-5467.jpg\", not in eCat), ITEM-2915 (named \"PIC-1111.jpg\", not in eCat), ITEM-2939 (name \"PIC-2939.jpg\" in the products file), ITEM-2975 (name \"PIC-4190.jpg\" in the products file), ITEM-3091 (named \"PIC-5467.jpg\", not in eCat) ... (the page lists all 167)"
+  ]
+ },
+ {
+  "case": "IA-K7a-folder-left",
+  "check": "IA-K7a-folder-left",
   "output": "card",
   "typed": false,
   "parts": 67,
@@ -7326,9 +7430,134 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  confirm: 264 of the 3,538 products have no picture; the products file names no picture for them: ITEM-1687, ITEM-2271, ITEM-3269 and 261 more.",
-   "    row details: 260 of the 264 products, by item code: ITEM-1687 (Product ITEM-1687), ITEM-2271 (Product ITEM-2271), ITEM-3269 (Product ITEM-3269), ITEM-1566 (Product ITEM-1566), ITEM-7998 (Product ITEM-7998), ITEM-3153 (Product ITEM-3153), ITEM-7257 (Product ITEM-7257), ITEM-8782 (Product ITEM-8782), ITEM-9803, ITEM-9291, ITEM-2656, ITEM-3821, ITEM-1141, ITEM-9974, ITEM-5911, ITEM-5933, ITEM-7679, ITEM-3028, ITEM-1968, ITEM-5516, ITEM-6922, ITEM-6010, ITEM-6523, ITEM-6327, ITEM-6968, ITEM-9716, ITEM-8027, ITEM-2901, ITEM-2575, ITEM-3161, ITEM-7534, ITEM-5669, ITEM-8497, ITEM-5481, ITEM-5393, ITEM-2019, ITEM-6088, ITEM-7451, ITEM-7521, ITEM-1463, ITEM-7055, ITEM-8947, ITEM-8351, ITEM-9308, ITEM-3047, ITEM-6756, ITEM-3575, ITEM-3155, ITEM-4689, ITEM-7754, ITEM-2793, ITEM-9515, ITEM-3873, ITEM-6172, ITEM-2334, ITEM-1829, ITEM-4456, ITEM-5944, ITEM-5817 ... (the page lists all 260)",
+   "  details: No orders were sent from the iPads."
+  ]
+ },
+ {
+  "case": "IA-K7b-versions",
+  "check": "IA-K7b-versions",
+  "output": "card",
+  "typed": false,
+  "parts": 88,
+  "kept": 88,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "    row details: The 241 products: ITEM-1036, ITEM-1065, ITEM-1141, ITEM-1159, ITEM-1179, ITEM-1187, ITEM-1223, ITEM-1332, ITEM-1428, ITEM-1454, ITEM-1456, ITEM-1463, ITEM-1474, ITEM-1563, ITEM-1566, ITEM-1627, ITEM-1629, ITEM-1631, ITEM-1658, ITEM-1661, ITEM-1687, ITEM-1691, ITEM-1742, ITEM-1829, ITEM-1903, ITEM-1965, ITEM-1966, ITEM-1968, ITEM-1992, ITEM-2019, ITEM-2033, ITEM-2071, ITEM-2077, ITEM-2113, ITEM-2150, ITEM-2181, ITEM-2231, ITEM-2265, ITEM-2271, ITEM-2305, ITEM-2334, ITEM-2403, ITEM-2440, ITEM-2441, ITEM-2575, ITEM-2580, ITEM-2656, ITEM-2704, ITEM-2724, ITEM-2754, ITEM-2793, ITEM-2796, ITEM-2804, ITEM-2814, ITEM-2901, ITEM-3007, ITEM-3028, ITEM-3047, ITEM-3047X, ITEM-3110 ... (the page lists all 241)",
    "Going out: Orders [Up to date]: Reps sent 139 orders from their iPads, and all 139 are saved in eCat. Orders are emailed, not sent to an ERP."
+  ]
+ },
+ {
+  "case": "IA-O1-one-answer",
+  "check": "IA-O1-one-answer",
+  "output": "card",
+  "typed": false,
+  "parts": 112,
+  "kept": 112,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "    row details: The 139 products: ITEM-1056 (named \"PIC-1056.jpg\", not in eCat), ITEM-1132 (named \"PIC-1132.jpg\", not in eCat), ITEM-1162 (named \"PIC-1162.jpg\", not in eCat), ITEM-1206 (named \"PIC-1206.jpg\", not in eCat), ITEM-1228 (name \"PIC-1228.jpg\" in the products file), ITEM-1308 (named \"PIC-1308.jpg\", not in eCat), ITEM-1310 (named \"PIC-1310.jpg\", not in eCat), ITEM-1463 (named \"PIC-1463.jpg\", not in eCat), ITEM-1466 (named \"PIC-1466.jpg\", not in eCat), ITEM-1514 (named \"PIC-1514.jpg\", not in eCat), ITEM-1523 (named \"PIC-1523.jpg\", not in eCat), ITEM-1757 (named \"PIC-1757.jpg\", not in eCat), ITEM-1774 (named \"PIC-1774.jpg\", not in eCat), ITEM-1843 (named \"PIC-1843.jpg\", not in eCat), ITEM-1947 (named \"PIC-1947.jpg\", not in eCat), ITEM-1947X (named \"PIC-1947.jpg\", not in eCat), ITEM-1948 (named \"PIC-1306.jpg\", not in eCat), ITEM-2073 (named \"PIC-2073.jpg\", not in eCat), ITEM-2103 (named \"PIC-2103.jpg\", not in eCat), ITEM-2125 (named \"PIC-2125.jpg\", not in eCat), ITEM-2127 (named \"PIC-2127.jpg\", not in eCat), ITEM-2132 (named \"PIC-2132.jpg\", not in eCat), ITEM-2189 (named \"PIC-2189.jpg\", not in eCat), ITEM-2196 (named \"PIC-2196.jpg\", not in eCat), ITEM-2410 (named \"PIC-2410.jpg\", not in eCat), ITEM-2425 (named \"PIC-2425.jpg\", not in eCat), ITEM-2453 (named \"PIC-2453.jpg\", not in eCat), ITEM-2466 (named \"PIC-2466.jpg\", not in eCat), ITEM-2550 (named \"PIC-2550.jpg\", not in eCat), ITEM-2584 (named \"PIC-2584.jpg\", not in eCat), ITEM-2899 (named \"PIC-2899.jpg\" ... (the page lists all 139)",
+   "Coming in: Product stories [Up to date]: Last updated November 18. No product added since then lacks a story.",
+   "Going out: Orders [Up to date]: Reps sent 131 orders from their iPads, and all 131 are saved in eCat. Orders are emailed, not sent to an ERP."
+  ]
+ },
+ {
+  "case": "IA-O7-refused-leave-off",
+  "check": "IA-O7-refused-leave-off",
+  "output": "card",
+  "typed": false,
+  "parts": 123,
+  "kept": 121,
+  "dropped": [
+   {
+    "part": "line40",
+    "claim": "Open the list under Details: each order with its reason.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   },
+   {
+    "part": "line41",
+    "claim": "For each one still wanted, make the fix its reason names, then click Resend order on it in Admin Console → Orders → Orders.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
+  ]
+ },
+ {
+  "case": "IA-O3-no-admin-terms",
+  "check": "IA-O3-no-admin-terms",
+  "output": "card",
+  "typed": false,
+  "parts": 88,
+  "kept": 88,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "    row details: The 241 products: ITEM-1036, ITEM-1065, ITEM-1141, ITEM-1159, ITEM-1179, ITEM-1187, ITEM-1223, ITEM-1332, ITEM-1428, ITEM-1454, ITEM-1456, ITEM-1463, ITEM-1474, ITEM-1563, ITEM-1566, ITEM-1627, ITEM-1629, ITEM-1631, ITEM-1658, ITEM-1661, ITEM-1687, ITEM-1691, ITEM-1742, ITEM-1829, ITEM-1903, ITEM-1965, ITEM-1966, ITEM-1968, ITEM-1992, ITEM-2019, ITEM-2033, ITEM-2071, ITEM-2077, ITEM-2113, ITEM-2150, ITEM-2181, ITEM-2231, ITEM-2265, ITEM-2271, ITEM-2305, ITEM-2334, ITEM-2403, ITEM-2440, ITEM-2441, ITEM-2575, ITEM-2580, ITEM-2656, ITEM-2704, ITEM-2724, ITEM-2754, ITEM-2793, ITEM-2796, ITEM-2804, ITEM-2814, ITEM-2901, ITEM-3007, ITEM-3028, ITEM-3047, ITEM-3047X, ITEM-3110 ... (the page lists all 241)",
+   "Going out: Orders [Up to date]: Reps sent 139 orders from their iPads, and all 139 are saved in eCat. Orders are emailed, not sent to an ERP."
+  ]
+ },
+ {
+  "case": "IA-O6-placeholder",
+  "check": "IA-O6-placeholder",
+  "output": "card",
+  "typed": false,
+  "parts": 67,
+  "kept": 67,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  details: No orders were sent from the iPads."
   ]
  }
 ]

@@ -257,6 +257,12 @@ CALLS = {
     "backlog": "**The ERP backlog is a small table.**",
     "setting_box": "**A setting that solves it is offered as a box.**",
     "options": "**Option groups in plain words.**",
+    # round 2 (2026-11-20): rules 4, 7a and 7b, and the orchestrator's read of the 11-20e pages (LOCKED 46(c))
+    "value": "**Show the failing value.**",
+    "another": "**Pictures under another name.**",
+    "versions": "**Versions share a picture.**",
+    "oneanswer": "**One answer per row.**",
+    "noadmin": "**No admin terms for option groups.**",
     # LOCKED 54(b), as the generated pattern list states it: the draft pages' placeholder for a situation with no
     # pattern (the orchestrator's rulings on Builder A's stop, 6) rests on it
     "nopattern": "A situation with no pattern fails the build and is listed for Kylor.",
@@ -607,8 +613,11 @@ PATTERNS: dict[str, dict] = {
         "why": "A rep who opens one of them on the iPad sees it without a picture.",
         "yes": "Yes, these are right without a picture; they stay unflagged.",
         "steps": ["{ours??Send SuperCat the pictures for these products, as files or web links, named by item number.|"
-                  "Upload their pictures to the FTP pictures folder, each named the way the products file names it "
-                  "(capitals don't matter). They show on the iPad after the next pictures update.}",
+                  "{un??Name a picture for each in the products file's picture column (ImageFileName), and upload "
+                  "those pictures to the FTP pictures folder under the same names: eCat finds a product's picture only "
+                  "by the name the products file gives it.|Upload their pictures to the FTP pictures folder, each "
+                  "named the way the products file names it (capitals don't matter).} They show on the iPad after the "
+                  "next pictures update.}",
                   "{ours??SuperCat uploads them; they show on the iPad after the next pictures update.|}"],
         "short": "whether the products without a picture are right as they are"},
     "row.no_price": {
@@ -871,7 +880,7 @@ PATTERNS: dict[str, dict] = {
     "row.message": {
         "cites": "lead",
         "opener": "{say}",
-        "more": ["{same}", "{m1??{m1}|}", "{m2??{m2}|}"],
+        "more": ["{same}", "{m1??{m1}|}", "{m2??{m2}|}", "{m3??{m3}|}"],
         "why": "{matters}",
         "yes": "{yes}",
         "steps": ["{s1}", "{s2}"],
@@ -881,7 +890,7 @@ PATTERNS: dict[str, dict] = {
     "row.supercat": {
         "cites": "fixing",
         "opener": "{say}",
-        "more": ["{same}"],
+        "more": ["{same}", "{val??{val}|}"],
         "why": "{matters}",
         "short": "{short}"},
     "same.more": {"cites": "counts", "text": "The same for {n:n:more line/more lines}{named??: {others??{named:comma} "
@@ -951,6 +960,17 @@ PATTERNS: dict[str, dict] = {
                          "{n?it|them}."},
     "reply.bulk_value": {"cites": "reply", "text": "One value for these {n:num}:"},
     "reply.bulk_placeholder": {"cites": "reply", "text": "A placeholder for these {n:num}{what?? ({what})|}:"},
+    "reply.placeholder_picture": {"cites": "oneanswer", "text": "Show one placeholder picture for these {n:num}, named:"},
+    "reply.placeholder_story": {"cites": "oneanswer", "text": "Show one placeholder story for these {n:num}, with this "
+                                "text:"},
+    "reply.leave_off": {"cites": "oneanswer", "text": "Leave {n?it|them} off the iPads: stop flagging {n?it|them}."},
+    "reply.name_pictures": {"cites": "another", "text": "Name the pictures eCat already has in the products file for me "
+                            "(the names in the toggle), and bring it in again."},
+    "reply.name_pictures_self": {"cites": "another", "text": "I'll name them in {source:my}; the next products file is "
+                                 "checked again."},
+    "reply.rename_upload": {"cites": "another", "text": "Rename and upload them for me, then bring the products file "
+                            "in again; the names:"},
+    "reply.self_upload": {"cites": "another", "text": "I'll upload them to the FTP pictures folder myself."},
     "reply.bulk_remove": {"cites": "reply", "text": "They're old {noun}: take them out and stop flagging them."},
     "reply.bulk_right": {"cites": "reply", "text": "For these {n:num}: {x}"},
     "reply.setting": {"cites": "setting_box", "text": "{x}"},
@@ -958,6 +978,112 @@ PATTERNS: dict[str, dict] = {
     "reply.codes_add": {"cites": "options", "text": "The options to add to the options file, each with its name:"},
     "reply.self_resend": {"cites": "reply", "text": "I'll click Resend order myself."},
 
+    # ---------------------------------------------------------------- the failing value (round 2, rule 4): read from
+    # the file the message came from (rules/ftp_files.py); quoted on the face, every record with its value in the toggle
+    "val.fields": {"cites": "value", "text": "In the file: {pairs:list}."},
+    "val.pair": {"cites": "value", "text": "{field} \"{value}\""},
+    "val.blank": {"cites": "value", "text": "{field} blank"},
+    "val.cut": {"cites": "value", "text": "The file has \"{full}\"; eCat kept \"{kept}\"."},
+    "val.short": {"cites": "value", "text": "Shortened to fit: \"{short}\"."},
+    "val.email": {"cites": "value", "text": "Corrected, it reads \"{fixed}\"."},
+    "val.line": {"cites": "value", "text": "That line is {what}, with the quote marks in: {bad}"},
+    "val.what.order": {"cites": "value", "text": "order {order}{cust?? for customer {cust}|}{day?? of {day:day}, "
+                       "{year}|}"},
+    "val.what.invoice": {"cites": "value", "text": "invoice {invoice}{order?? (order {order})|}{cust?? for customer "
+                         "{cust}|}{day?? of {day:day}, {year}|}"},
+    "val.what.tracking": {"cites": "value", "text": "the tracking for invoice {invoice}"},
+    "val.what.line": {"cites": "value", "text": "line {line}"},
+    "val.next": {"cites": "value", "text": "The line after line {line} in the saved file (of {day:day}) is a whole "
+                 "record{whole??|: it isn't, so eCat read on from the wrong place}."},
+    "val.missing": {"cites": "support", "text": "No value shown for line {line}{key?? ({key})|}: {note}."},
+    "val.from": {"cites": "support", "text": "Values on this row come from the saved file {file} (line {line}{how?? "
+                 "found by {how}|})."},
+    "val.rec": {"cites": "value", "text": "{key} ({says})"},
+    # ---------------------------------------------------------------- pictures (round 2, rules 7a and 7b): from the
+    # products file, eCat's record of the pictures it took, and the FTP pictures folder (rules/picture_match.py)
+    "row.pic_unnamed": {
+        "cites": "another",
+        "opener": "{nocol??The products file is missing its picture column (ImageFileName), so {n:num} products "
+                  "have none|{n:num} products have a blank picture column in the products file}: {named:comma}{more?? "
+                  "and {more:num} more|}.",
+        "more": ["{found??eCat already has a picture named for {found:num} of them, such as \"{ex}\".|}",
+                 "{fam??{fam}|}"],
+        "why": "eCat finds a product's picture only by the name the products file gives it, so a rep sees these on "
+               "the iPad without a picture.",
+        "yes": "Yes, these are right without a picture; they stay unflagged.",
+        "steps": ["{found??Name the pictures eCat already has in the products file's picture column (ImageFileName), "
+                  "one per product, as the toggle lists them.|Upload a picture for each to the FTP pictures folder.}",
+                  "{found??For the rest, upload a picture for each to the FTP pictures folder and name it in the "
+                  "picture column.|Name each picture in the products file's picture column (ImageFileName).}",
+                  "{s3}"],
+        "short": "products the products file names no picture for"},
+    "row.pic_named": {
+        "cites": "another",
+        "opener": "{n:num} products name a picture eCat doesn't have: {named:comma}{more?? and {more:num} more|}.",
+        "more": ["{renames??{renames?One of them is there under another name: \"{have}\" for {exc}.|{renames:num} of "
+                 "them are there under another name, such as \"{have}\" for {exc}.}|}", "{fam??{fam}|}", "{again??{again:num} name a picture eCat took under that "
+                 "very name before, and it isn't showing now: the toggle lists them.|}"],
+        "why": "A rep who opens one of them on the iPad sees it without a picture.",
+        "yes": "Yes, these are right without a picture; they stay unflagged.",
+        "steps": ["{renames??For those, the toggle gives each one's fix: rename the picture to the name the products "
+                  "file gives, or name that picture in the products file's picture column (ImageFileName).|}",
+                  "{link??Open each web link the products file gives (the toggle lists them) and make sure it shows "
+                  "the picture: eCat fetches them after the products file comes in.|Upload the {renames??others|pictures} to the "
+                  "FTP pictures folder, each named the way the products file names it (capitals don't matter).}",
+                  "They show on the iPad after the next pictures update."],
+        "short": "pictures the products file names that eCat doesn't have"},
+    "row.pic_left": {
+        "cites": "another",
+        "opener": "{n:num} {n?picture|pictures} in the FTP pictures folder for products without a picture "
+                  "{n?wasn't|weren't} used: {left:comma}{more?? and {more:num} more|}.",
+        "why": "eCat didn't take {n?it|them}, so the products {n?it is|they are} for show on the iPad without a "
+               "picture.",
+        "yes": "Yes, {n?it can|they can} stay as {n?it is|they are}; {n?it stays|they stay} unflagged.",
+        "steps": ["{empty??Upload {empty:list} again: the copy in the folder is empty.|}",
+                  "{renam??Rename {renam:list} without brackets or slashes, to the name the products file gives, and "
+                  "upload again.|}",
+                  "{failed??Open {failed:list}, save {nf?it|them} again as .jpg and upload {nf?it|them} under the same "
+                  "name.|}",
+                  "{ext??Rename {ext:list} to .jpg: the folder takes only .jpg, .png, .gif and .tif.|}"],
+        "short": "pictures in the FTP folder eCat didn't take"},
+    "left.empty": {"cites": "another", "text": "\"{name}\" (an empty file)"},
+    "left.brackets": {"cites": "another", "text": "\"{name}\" (brackets in its name)"},
+    "left.failed": {"cites": "another", "text": "\"{name}\" (eCat couldn't read it)"},
+    "left.extension": {"cites": "another", "text": "\"{name}\" (eCat doesn't read {ext})"},
+    "fam.line": {"cites": "versions", "text": "{k?One is a version|{k:num} are versions} of {nb?one base item|{nb:num} "
+                 "base items}, which can share {nb?its picture|pictures}."},
+    "fam.rec": {"cites": "versions", "text": "{base}: {codes:comma}{pic?? (can share \"{pic}\")|}"},
+    "rec.fam": {"cites": "versions", "text": "Versions of one base item, each set able to share one picture: "
+                "{items}."},
+    "stories.files": {"cites": "support", "text": "The saved products file {prodf} and stories file {storyf} give {k:num} "
+                      "products without a story{same??, as the read does: the toggle lists every one| and the read "
+                      "{n:num}: the toggle keeps the read's list}."},
+    "pic.rec": {"cites": "another", "text": "{code} \u2192 \"{name}\""},
+    "pic.rename": {"cites": "another", "text": "rename \"{have}\" to \"{want}\""},
+    "pic.name": {"cites": "another", "text": "name \"{have}\" in the products file"},
+    "pic.again": {"cites": "another", "text": "upload \"{want}\" again"},
+    "pic.named": {"cites": "another", "text": "named \"{want}\", not in eCat"},
+    "rec.one": {"cites": "records", "text": "{items:comma}."},
+    "group.fix_many": {"cites": "noadmin", "text": "List each group's option codes on its line ({lines:list})."},
+    "where.lines": {"cites": "cadence", "text": "lines {lines:list}"},
+    "group.same": {"cites": "counts", "text": "The same for {n:num} more {n?group|groups}: {named:comma}{others?? "
+                   "and {others:num} more|}."},
+    "pic.support": {"cites": "support", "text": "Pictures checked against the products file {file} ({rows:num} "
+                    "products), eCat's record of the pictures it took ({codes:num} of {without:num} products without "
+                    "a picture have one whose name starts with their item code), and the FTP pictures folder "
+                    "({left:num} left there unused)."},
+    "pic.unused": {"cites": "support", "text": "Left in the FTP pictures folder, not for a product without a picture: "
+                   "{names:comma}."},
+    "pic.not_in_file": {"cites": "support", "text": "{n:num} products without a picture aren't in the products file "
+                        "of {day:day}: {codes:comma}."},
+    "group.say_one": {"cites": "noadmin", "text": "Option group {code} (line {line} of the option groups file) has no "
+                      "choices listed, so it came in empty."},
+    "group.say_many": {"cites": "noadmin", "text": "Option groups {codes:list}{more?? and {more:num} more|} have no "
+                       "choices listed in the option groups file, so they came in empty."},
+    "group.say_codes": {"cites": "noadmin", "text": "Option group {code} (line {line} of the option groups file) "
+                        "lists options {codes}, which aren't in your options file, so it came in without them."},
+    "group.rec": {"cites": "noadmin", "text": "line {line}: {codes}"},
+    "group.script": {"cites": "support", "text": "For support, how the order item number script reads it: {x}"},
     # ---------------------------------------------------------------- every affected record, in the row's toggle (rule 5)
     "rec.all": {"cites": "records", "text": "The {n:num} {noun}: {items:comma}."},
     "rec.some": {"cites": "records", "text": "{k:num} of the {n:num} {noun}, by item code: {items:comma}."},
@@ -990,7 +1116,7 @@ def banned_hits(text: str) -> list[str]:
 PHRASES = ("word.", "head.", "part.", "cond.", "box.", "sender.", "name.", "plain.", "lacks.", "reason.", "left.", "fixd.", "fix.",
            "why.", "short.", "wrong.", "fixm.", "every.", "where.", "reply.", "rec.", "table.", "group.", "fixk.", "script.", "msg.rest_", "lead.whole", "lead.pictures", "lead.since", "msg.unread.", "count.nights.", "orders.went.",
            "orders.list.", "orders.resub_known.", "emails.cost_", "setting.", "again.", "ongoing.", "older.count", "zero.bit",
-           "quiet.")
+           "quiet.", "val.pair", "val.blank", "val.what.", "val.rec", "fam.rec", "pic.rec")
 
 
 def kind_of(pid: str) -> str:

@@ -14,7 +14,8 @@ for one client or one case.
                         fact holds it
     cause_requires_fact a row that says why (its "why it matters" part) cites a fact about the cause: a catalog matters
                         line or the message itself, server code, or the client's own setup or record
-    choice_in_options   a Confirm row's yes is its own entry's (or pattern's) text exactly, then "No, fix it:";
+    choice_in_options   a Confirm row's yes is its own entry's (or pattern's) text exactly, the first choice of its one
+                        answer list; no "No, fix it" control, no second answer drawn in the text (round 2);
                         a lost line never says nothing changes; a SuperCat row draws no box and no steps
     banned_words        no "Not written yet", "retired" or "main picture" on a row
 """
@@ -35,7 +36,7 @@ from facts import CAUSE_METRICS  # noqa: E402
 
 BANNED = P.BANNED  # Kylor's flagged phrases, one list (rules/patterns.py)
 CAUSE_SOURCES = ("server_code", "context_record")
-CHOICE_TEXT = {"box.no": "[ ] " + P.text("box.no")}
+CHOICE_TEXT = {"box.no": "[ ] " + P.text("box.no")}  # never drawn since round 2: a row has one answer list
 ORDER_PATTERNS = ("row.stuck", "row.older", "row.no_customer_number", "row.warehouse", "row.no_answer", "row.catalog",
                   "row.rollup")
 
@@ -75,22 +76,29 @@ def expected_yes(row: dict) -> str:
 
 
 def choice_in_options(row: dict, reg, inputs: dict) -> str | None:
-    """A Confirm row's two boxes are its own yes (exactly the entry's or pattern's words) and "No, fix it:"; a yes on
-    an entry whose effect loses a line or a file never says nothing changes; a row SuperCat fixes draws no box and no
-    steps (PLUMBING E, A and B)."""
+    """A Confirm row's yes is its own (exactly the entry's or pattern's words), and it is the first choice of the row's
+    one answer list, never a box of its own in the row's text; "No, fix it" is no control at all, the fix is plain
+    numbered steps (one answer per row, the orchestrator's read of the 11-20e pages); a yes on an entry whose effect
+    loses a line or a file never says nothing changes; a row SuperCat fixes draws no box and no steps (PLUMBING E, A
+    and B)."""
     text = row.get("text") or ""
     boxes = re.findall(r"(?m)^\[ \] .*$", text)
     if row.get("kind") == "supercat":
         if boxes or "What to do:" in text or re.search(r"(?m)^\d+\. ", text):
             return "a row SuperCat fixes asks the client a question or gives steps"
         return None
+    if boxes or re.search(r"(?m)^(?:\[ \] )?No, fix it", text):
+        return f"a second answer drawn in the row's text: {(boxes or ['No, fix it'])[0]!r}"
     if row.get("kind") != "confirm":
         return None
     want = expected_yes(row)
     if not want.startswith("Yes, "):
         return f"a Confirm row with no yes text of its own: {want!r}"
-    if boxes != ["[ ] " + want, CHOICE_TEXT["box.no"]]:
-        return f"reply choices aren't the row's own: {boxes}"
+    if row.get("yes") != want:
+        return f"reply choices aren't the row's own: {row.get('yes')!r}"
+    reply = row.get("reply")
+    if reply is not None and (not reply or reply[0].get("key") != "right" or reply[0].get("text") != want):
+        return f"the row's yes isn't the first choice of its answer: {[o.get('text') for o in reply][:1]}"
     entry = MC.BY_ID.get((row.get("yes_src") or {}).get("entry") or "")
     if entry and entry["effect"] in MC.LOST_EFFECTS and re.search(r"(?i)nothing changes|right as it is", want):
         return f"a lost line's yes says nothing changes: {want!r}"

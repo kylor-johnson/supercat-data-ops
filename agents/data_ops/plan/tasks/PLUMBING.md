@@ -183,6 +183,52 @@ cases in `rules/test_page_gates.py` (24), `rules/test_message_catalog.py` (`chec
    empty_groups read names; the missing codes filled in from eCat's messages).
 The face counter now counts words, not a table's "|" marks. Not done here (rounds 2 and 3): rules 4 and 7.
 
+### Round 2 built (2026-11-20, builder): rules 4, 7a and 7b, with the orchestrator's read of the 11-20e pages
+
+Pages `runs/import_account_2026-11-20f/` (the same command plus `--ftp ~/scratch/dataops/private/raw/ftp_2026-11-20
+--pictures ~/scratch/dataops/private/raw/live_2026-11-20/pictures`). Read-only: the orchestrator's saved FTP set, and
+one live read family through `rules/read_guard.py` (`image_digests` added to TABLES, seeded refusals in
+`rules/test_read_guard.py`): per org a count, then the candidates (`import_account_reads.PICTURE_CANDIDATES*`). The
+candidates read takes the item codes from the org's own products without a picture and returns only the digest names
+that start with one of them (a superset; the matching is Python's), so no code list or full digest dump passes
+through the session; L7 and L12 used the compact one-line-per-code form. Golden set v0.66, class 49, logged in
+`evals/REGROUND_CHANGES.md` (`evals/extract/import_account_values_pictures_build.py`).
+- Rule 4 (`rules/ftp_files.py`, `test_ftp_files.py`): the file a load read is the saved copy of that type whose
+  rename stamp (org_importer.rb:1418) is closest to the load, within 20 minutes; the line is eCat's physical line, the
+  record checked against the message's own key. The value is quoted on the face (a blank-only value is left to the
+  message, which says blank); every record with its value in the toggle; a box is filled only with
+  `suggest_email` (spaces around it, a doubled @ or dot, a trailing dot) or `shorten` (a list's last whole entry,
+  else a whole word, never over the limit). A file not in the saved set is said in the support file. Option group rows
+  name the group by its code (L13's line 699 is its group; L10's three groups by code), every group with its missing
+  codes in the toggle. A line eCat couldn't read shows its order or invoice, customer and date and the text with the
+  quote marks; whether the next line is whole is in the support file (regression case 7).
+- Rule 7a (`rules/picture_match.py`, `test_picture_match.py`): eCat finds a product's picture only by the name the
+  products file gives it (images.rb:46-53; force_jpg images.rb:190-194; product_image.rb:9-12, 66-72); there is no
+  default by item code. So the Pictures line is read from the products file of the as-of day: a blank picture column
+  (fix: name one there, following the products file's cadence, rule 2; where eCat already took a picture named for
+  the item code, which one), a named picture eCat doesn't have (there under another name: rename it, or name the one
+  eCat has in the products file; not there: upload it), a picture eCat took under that very name that isn't showing
+  (upload again), and pictures left in the FTP folder for these products (.failed: empty, brackets, or unreadable;
+  extension: .jpeg is never read, org_importer.rb:1439-1443). L7 and L13 were "the products file names no picture"
+  in 11-20e; their products files name a picture for every product, so they now read "name a picture eCat doesn't
+  have". Web-link picture names (L2) get the link step, not the upload step.
+- Rule 7b (`picture_match.families`): from the products file only: the part before a "/", or another item code plus a
+  short tail; each set's picture to share from a version that shows one (same description first). Said on the face
+  in one line; the sets in the toggle.
+- The orchestrator's items: one answer list per row (the yes is its first choice; no "[ ] Yes" or "No, fix it"
+  drawn in the text; `row_checks.choice_in_options`); a record eCat refused offers "Leave it off the iPads", never
+  "right as it is"; OptionSet and the item number script only in the support file; "Show one placeholder picture
+  for these N, named" ("for all N" trips the claim check's quantifier rule); L4's stories list stays partial (the saved
+  files give 158 products without a story, the read 156, so the read's list is kept and the support file says so).
+- Gates (`import_account.reply_gate`, seeded in `rules/test_page_gates.py`, 34 seeded cases in all): a value read
+  and not on the face; a box filled with anything but the mechanical fix, or past the limit; "the way the products
+  file names it" on a row whose file names none (the old fallback row too); renames proposed with an empty box;
+  versions found and not said; a second answer group; "right as it is" on a refused record; OptionSet or "script" on
+  the client page. Over the 250-word budget, a pictures row's versions line, then its other-name line, folds under
+  its toggle (`_fit_face`): nothing is dropped.
+- Not done: rule 7c (round 3). The picture record is eCat's digest of what it took; a picture deleted since still
+  has a digest, which is why "took under that very name, isn't showing" says "upload again".
+
 ## Round 3 (website cross-check spike, 2026-11-20): later round, not round 2
 
 Research only (private `reports/website_crosscheck_spike_2026-11-20.md`). Of the three sites, one answers a plain

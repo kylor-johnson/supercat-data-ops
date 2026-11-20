@@ -55,6 +55,10 @@ READS: dict[str, object] = {
     "import_account_reads.EMPTY_GROUPS_SQL": (None, {}),
     "import_account_reads.GROUP_SETS_SQL": (None, {"code": "CODE-1"}),
     "import_account_reads.PICTURES_NAMED_SQL": (None, {}),
+    "import_account_reads.PICTURE_DIGESTS_COUNT_SQL": (None, {}),  # round 2, rule 7a
+    "import_account_reads.PICTURE_CANDIDATES_SQL": (None, {}),
+    "import_account_reads.PICTURE_CANDIDATES_COUNT_SQL": (None, {}),
+    "import_account_reads.PICTURE_CANDIDATE_TAILS_SQL": (None, {}),
     "import_account_reads.ORDERS_NOW_SQL": (("orders", "created_at"), {"from": FROM, "to": TO}),
     "import_account_reads.ORDERS_WAITING_NOW_SQL": (("orders", "created_at"), {"from": FROM, "to": TO}),  # v0.7: the client's subscriptions by plan name
     "import_account_reads.ORDER_FIELDS_SQL": (("org_users", "last_ipad_login_at"), {"from": FROM}),
@@ -183,6 +187,16 @@ REFUSE: list[tuple[str, int, str, dict, tuple | None]] = [
     ("plans through another org's subscriptions", 4,
      "SELECT p.name FROM subscription_plans p WHERE p.id IN (SELECT subscription_plan_id FROM subscriptions WHERE "
      "organization_id = 77) LIMIT 10", {}, None),
+    # round 2, rule 7a: the picture digests held to the same rules
+    ("picture digests, every org's", 3, "SELECT d.file_name FROM image_digests d WHERE d.id > 0 ORDER BY d.id LIMIT 50000", {}, None),
+    ("picture digests of two orgs", 4,
+     "SELECT d.file_name FROM image_digests d WHERE d.organization_id = :org_id OR d.organization_id = 77 LIMIT 50000", {}, None),
+    ("picture digests, no LIMIT", 5, "SELECT d.file_name FROM image_digests d WHERE d.organization_id = :org_id", {}, None),
+    ("picture digests, a page over 50,000", 5,
+     "SELECT d.file_name FROM image_digests d WHERE d.organization_id = :org_id ORDER BY d.id LIMIT 60000", {}, None),
+    ("picture candidates, digests unfiltered in the join", 3,
+     "WITH w AS (SELECT p.item_number AS code FROM products p WHERE p.organization_id = :org_id) SELECT w.code, "
+     "d.file_name FROM w JOIN image_digests d ON lower(d.file_name) LIKE w.code || '%' LIMIT 50000", {}, None),
     ("inbound emails, declared window missing", 6,
      "SELECT i.status FROM inbound_emails i WHERE i.organization_id = :org_id LIMIT 20", {}, ("inbound_emails", "created_at")),
 ]

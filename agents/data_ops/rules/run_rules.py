@@ -103,6 +103,11 @@ def main() -> int:
 
     if test_page_gates.main():
         return 1
+    import test_ftp_files  # round 2, rule 4: the failing value from the saved FTP files
+    import test_picture_match  # round 2, rules 7a and 7b: pictures under another name, versions of one base item
+
+    if test_ftp_files.main() or test_picture_match.main():
+        return 1
     manifest = json.loads((DATA_OPS / "evals" / "golden_set.json").read_text(encoding="utf-8"))
     passes = [c for c in manifest["cases"] if c["expect"] == "pass"]
     no_rule = [c for c in passes if "rule_pair" in c and c["rule_pair"] is None]

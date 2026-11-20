@@ -293,8 +293,63 @@ FROM products p
 WHERE p.organization_id = :org_id AND p.deleted IS NOT TRUE AND p.image_exists IS NOT TRUE
 LIMIT 1
 """
+# picture_digests (round 2, rule 7a; the orchestrator's read of 2026-11-20): the pictures eCat already has, by the name
+# they were uploaded under. The FTP pictures folder empties once eCat picks pictures up (every 15 minutes), so "is the
+# picture there under another name" is judged against these plus the FTP leftovers. eCat writes one row per picture it
+# processed (app/models/importer/org_importer.rb:789-811, ImageDigest.create_or_update_image_digest,
+# app/models/image_digest.rb:20-31; unique by org, type and name, image_digest.rb:15). Names, type and day only, never
+# the digest.
+PICTURE_DIGESTS_COUNT_SQL = """
+SELECT count(*) AS digests FROM image_digests d WHERE d.organization_id = :org_id
+"""
+# The candidates for each product without a picture on the iPad: the uploaded pictures whose name, lower case with
+# spaces and underscores read as dashes, starts with the product's item code read the same way (the part before a
+# "/", which a picture name can't hold, product.rb:73). A superset only: rules/picture_match.match_picture decides
+# which, if any, is the product's picture under another name. The item codes come from the org's own products (the
+# ones image_exists says have no picture), so no list of codes is written into the read; one row per code with a
+# candidate, its count and its 30 shortest names. A row per code, so no page is needed whatever the digest count.
+PICTURE_CANDIDATES_SQL = """
+WITH w AS (SELECT DISTINCT lower(translate(split_part(p.item_number, '/', 1), ' _', '--')) AS code
+           FROM products p WHERE p.organization_id = :org_id AND p.deleted IS NOT TRUE AND p.image_exists IS NOT TRUE),
+     k AS (SELECT DISTINCT length(w.code) AS n FROM w),
+     h AS (SELECT d.file_name, k.n, lower(left(translate(d.file_name, ' _', '--'), k.n)) AS head
+           FROM image_digests d CROSS JOIN k WHERE d.organization_id = :org_id AND d.file_type = 'image')
+SELECT w.code, count(h.file_name) AS n,
+       (array_agg(h.file_name ORDER BY length(h.file_name), h.file_name))[1:30] AS names
+FROM w JOIN h ON h.n = length(w.code) AND h.head = w.code
+GROUP BY w.code ORDER BY w.code LIMIT 50000
+"""
+# The same candidates for an org with more than CANDIDATES_ROWS_CAP of them, kept small enough to read back whole: per
+# code only its shortest candidate, and of that only the part after the code (the head is the code itself, read
+# without case, which is how eCat compares picture names, product_image.rb:9-12), one line per code in one text.
+CANDIDATES_ROWS_CAP = 1000
+PICTURE_CANDIDATE_TAILS_SQL = """
+WITH w AS (SELECT DISTINCT lower(translate(split_part(p.item_number, '/', 1), ' _', '--')) AS code
+           FROM products p WHERE p.organization_id = :org_id AND p.deleted IS NOT TRUE AND p.image_exists IS NOT TRUE),
+     k AS (SELECT DISTINCT length(w.code) AS n FROM w),
+     h AS (SELECT d.file_name, k.n, lower(left(translate(d.file_name, ' _', '--'), k.n)) AS head
+           FROM image_digests d CROSS JOIN k WHERE d.organization_id = :org_id AND d.file_type = 'image'),
+     b AS (SELECT w.code, count(h.file_name) AS c,
+                  (array_agg(substr(h.file_name, h.n + 1) ORDER BY length(h.file_name), h.file_name))[1] AS tail
+           FROM w JOIN h ON h.n = length(w.code) AND h.head = w.code GROUP BY w.code)
+SELECT count(*) AS codes, string_agg(b.code || ' ' || b.c || ' ' || b.tail, chr(10) ORDER BY b.code) AS tails
+FROM b
+"""
+# How many products without a picture the candidates read looked at, and how many have a candidate: the read's
+# "N of M" line for the support file.
+PICTURE_CANDIDATES_COUNT_SQL = """
+WITH w AS (SELECT DISTINCT lower(translate(split_part(p.item_number, '/', 1), ' _', '--')) AS code
+           FROM products p WHERE p.organization_id = :org_id AND p.deleted IS NOT TRUE AND p.image_exists IS NOT TRUE),
+     k AS (SELECT DISTINCT length(w.code) AS n FROM w),
+     h AS (SELECT d.file_name, k.n, lower(left(translate(d.file_name, ' _', '--'), k.n)) AS head
+           FROM image_digests d CROSS JOIN k WHERE d.organization_id = :org_id AND d.file_type = 'image')
+SELECT count(DISTINCT w.code) AS codes_without, count(DISTINCT w.code) FILTER (WHERE h.file_name IS NOT NULL) AS codes_with,
+       count(h.file_name) AS candidate_rows
+FROM w LEFT JOIN h ON h.n = length(w.code) AND h.head = w.code
+"""
 LIVE_READS = ("live_days", "live_latest", "setup", "orders_now", "orders_waiting_now", "unsaved_now", "empty_groups",
-              "pictures_named")
+              "pictures_named", "picture_digests_count", "picture_candidates_count",
+              "picture_candidates", "picture_candidate_tails")
 ORDERS_FROM = "2026-05-15"  # the a1 reads' start, kept so an old waiting order is still seen
 
 
@@ -331,6 +386,14 @@ def bound_live(read: str, code: str, build_day: str) -> tuple[str, dict]:
         return read_guard.bind(GROUP_SETS_SQL, org, binds={"code": code})
     if read == "pictures_named":
         return read_guard.bind(PICTURES_NAMED_SQL, org)
+    if read == "picture_digests_count":
+        return read_guard.bind(PICTURE_DIGESTS_COUNT_SQL, org)
+    if read == "picture_candidates_count":
+        return read_guard.bind(PICTURE_CANDIDATES_COUNT_SQL, org)
+    if read == "picture_candidates":
+        return read_guard.bind(PICTURE_CANDIDATES_SQL, org)
+    if read == "picture_candidate_tails":
+        return read_guard.bind(PICTURE_CANDIDATE_TAILS_SQL, org)
     raise ValueError(f"{read} is not a live read")
 
 

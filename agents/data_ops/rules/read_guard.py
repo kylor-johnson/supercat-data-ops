@@ -76,6 +76,9 @@ TABLES: dict[str, str | None] = {
     "option_groups": "organization_id",
     "audit_log_entries": None,
     "users": None,
+    # round 2, rule 7a: the pictures eCat already has, by upload name (import_account_reads.PICTURE_CANDIDATES_SQL); names,
+    # type and day only
+    "image_digests": "organization_id",
 }
 # The one path for each table with no org column (every pattern must be present). {a}: the table's alias; {org}: the org id. Matched on the normalized
 # text (lower case, one space, comments gone, string literals kept).

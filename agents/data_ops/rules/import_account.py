@@ -44,14 +44,16 @@ sys.path.insert(0, str(HERE))
 import claim_check  # noqa: E402
 import context_record  # noqa: E402
 import erp_replies as ER  # noqa: E402
+import ftp_files as FF  # noqa: E402
 import message_catalog as MC  # noqa: E402
+import picture_match as PM  # noqa: E402
 import patterns as P  # noqa: E402
 import plain_words  # noqa: E402
 import row_checks  # noqa: E402
 from claim_check import Card, Claim, Part  # noqa: E402
 from facts import Registry  # noqa: E402
 
-VERSION = "0.11"  # Kylor's 11-20d read, round 1: item codes, the fix by cadence, answers, every record, backlog table, settings, option groups
+VERSION = "0.12"  # Kylor's 11-20d read, round 2: the failing value, pictures under another name, versions; one answer per row
 CHECK_ID = "IMPORT-ACCOUNT"
 DATA_OPS = HERE.parent
 FIXTURES = DATA_OPS / "evals" / "fixtures" / "import_account"
@@ -239,7 +241,8 @@ def _v07_reads(raw: Path, org: int, status: dict) -> dict:
     return out
 
 
-def collect(raw: Path, code: str, as_of: str, live: Path | None = None) -> dict:
+def collect(raw: Path, code: str, as_of: str, live: Path | None = None, ftp: Path | None = None,
+            pictures: Path | None = None) -> dict:
     """The account's inputs for one client from the saved reads, and, when live is given, the reads made at build time
     (rules/import_account_reads.py --batch live; LOCKED 56(b)): each file's loads through the build day, the latest
     load of each file with its messages, the org's setup, and the orders as they stand. No network, no database."""
@@ -368,7 +371,7 @@ def collect(raw: Path, code: str, as_of: str, live: Path | None = None) -> dict:
         if p.is_file() and "note" in json.loads(p.read_text(encoding="utf-8")):
             notes["ot6_sent"] = "the first try timed out at 30 seconds; the one retry ran"
     reads["px1_files"] = None  # only the one date is kept
-    return {
+    out = {
         "code": code, "as_of": as_of, "version": VERSION,
         **({"reads_on": as_of} if raw.name == EIGHT_DIR else {}),
         "reads": status, "text_from": text_from[:10] if text_from else None,
@@ -391,6 +394,129 @@ def collect(raw: Path, code: str, as_of: str, live: Path | None = None) -> dict:
                    "failed": lv["orders_now"] if lv.get("orders_now") is not None else reads["a1_failed"],
                    "sent_stored": (reads["ot6_sent"] or [None])[0], "held": (reads["l4_held"] or [None])[0]},
     }
+    if ftp is not None:
+        out.update(ftp_checks(out, code, as_of, Path(ftp), Path(pictures) if pictures else None, follows))
+    return out
+
+
+# ------------------------------------------------------------------------------------------------ round 2: the saved
+# FTP files and eCat's picture record (Kylor's read of the 11-20d pages, rules 4, 7a and 7b; plan/tasks/PLUMBING.md, last
+# section). Read once at collect time into plain JSON, so the frozen, scrubbed copies carry them and build() reads no
+# file: the failing value of every message on each file's latest load that names a record (rules/ftp_files.py), and
+# for every product without a picture what the products file names and whether it is there under another name, with
+# the versions of one base item and the FTP folder's leftovers (rules/picture_match.py).
+VALUE_ENTRIES = ("customer_invalid", "customer_shipto_invalid", "product_text_cut", "option_group_no_options",
+                 "option_group_codes_unknown", "inventory_arrival_date_unread") + FF.QUOTE_ENTRIES
+PICTURE_READS = ("picture_candidates", "picture_candidate_tails", "picture_candidates_count")
+
+
+def value_key(feed: str, at: str, entry: str, line) -> str:
+    return f"{feed}|{str(at)[:19]}|{entry}|{line or ''}"
+
+
+def ftp_checks(inputs: dict, code: str, as_of: str, ftp: Path, pictures: Path | None, follows: dict | None) -> dict:
+    org = ORGS[code]
+    short = FF.load_codes(ftp).get(code)
+    ss = FF.SavedSet(ftp, short) if short else None
+    out = {"ftp": {"set": ftp.name, "found": bool(ss and ss.files)}}
+    table = inputs.get("messages") or []
+    values = {}
+    for feed in sorted({ld["feed"] for ld in inputs["loads"]}):
+        read = [ld for ld in inputs["loads"] if ld["feed"] == feed and ld.get("msgs") is not None]
+        if not read:
+            continue
+        ld = read[-1]
+        for i in ld["msgs"]:
+            kind, text = table[i]
+            hit = MC.classify(feed, kind, text)
+            if not hit or hit["entry"]["id"] not in VALUE_ENTRIES:
+                continue
+            k = value_key(feed, ld["at"], hit["entry"]["id"], hit["groups"].get("line"))
+            if k not in values:
+                v = FF.value_for(ss, hit["entry"]["id"], feed, hit["groups"], ld["at"])
+                v.pop("raw", None)
+                values[k] = v
+    out["values"] = values
+    if ss is None or not ss.files:
+        return out
+    # pictures (7a, 7b): the products file of the as-of day, the products without a picture, what eCat took
+    prodf = ss.latest("products.csv", as_of)
+    missing = list(inputs.get("no_main_picture") or [])
+    if prodf is None:
+        return out
+    header, rows = ss.records(prodf)
+    kc, ic = FF._col(header, ("baseitemcode",)), FF._col(header, ("imagefilename",))
+    dc = FF._col(header, ("shortdesc", "mediumdesc", "longdesc"))
+    prods = {}
+    for r in rows.values():
+        if kc is None or kc >= len(r) or not r[kc].strip():
+            continue
+        named = [x.strip() for x in (r[ic] if ic is not None and ic < len(r) else "").split(",") if x.strip()]
+        prods.setdefault(r[kc].strip(), {"named": named, "desc": (r[dc].strip() if dc is not None and dc < len(r)
+                                                                   else "")[:80]})
+    if missing:
+        have_by: dict = defaultdict(list)
+        cand_count = None
+        if pictures is not None:
+            rows_c, _s = _read(pictures, "picture_candidates", org)
+            for r in rows_c or []:
+                have_by[r["code"]] += [(n, "ecat") for n in r["names"] or []]
+            rows_t, _s = _read(pictures, "picture_candidate_tails", org)
+            if rows_t:  # one line per code: the code, the count, the shortest candidate's part after the code
+                for ln in (rows_t[0].get("tails") or "").split("\n"):
+                    key, _n, tail = (ln.split(" ", 2) + ["", ""])[:3]
+                    if key:
+                        have_by[key].append(("\0" + tail, "ecat"))  # the head is the product's own code, read without case
+            rows_n, _s = _read(pictures, "picture_candidates_count", org)
+            cand_count = (rows_n or [None])[0]
+        left = []
+        for f in ss.leftovers("images"):
+            lo = PM.leftover(f["name"], f["size"])
+            left.append(dict(f, **lo))
+        codes_n = {PM.norm(c) for c in prods}
+        items = {}
+        for it in missing:
+            p_ = prods.get(it)
+            key = PM.norm(it.split("/", 1)[0])
+            have = [((it.split("/", 1)[0] + n[1:]) if n.startswith("\0") else n, src) for n, src in have_by.get(key, [])]
+            have += [(f["name"], "ftp") for f in left if f["why"] in ("waiting", "extension")]
+            fails = [(f["base"], "failed") for f in left if f["why"] in ("empty", "brackets", "failed")]
+            if p_ is None:
+                items[it] = {"cls": "not_in_file"}
+                continue
+            m = PM.match_picture(it, p_["named"], have, codes_n)
+            fm = PM.match_picture(it, p_["named"], fails, codes_n) if fails else None
+            if fm and (m is None or m["kind"] != "same"):
+                lf = next(f for f in left if f["base"] == fm["have"])
+                items[it] = {"cls": "failed", "left": lf["name"], "why": lf["why"], "want": fm["want"] or
+                             PM.rename_to(lf["base"])}
+            elif not p_["named"]:
+                items[it] = {"cls": "unnamed_found", "have": m["have"], "kind": m["kind"], "src": m["source"]} if m else \
+                    {"cls": "unnamed"}
+            elif m is None:
+                items[it] = {"cls": "named_missing", "want": PM.force_jpg(p_["named"][0])}
+            else:  # there under another name: rename the picture to the named one, or (a picture named for the item
+                # code) name it in the products file; eCat's own record of that very name: upload it again
+                items[it] = {"cls": "named_same" if m["kind"] == "same" else "named_found", "have": m["have"],
+                             "want": m["want"], "kind": m["kind"], "src": m["source"],
+                             "act": "again" if m["kind"] == "same" else ("rename" if m["by"] == "want" else "name")}
+        fam = PM.families(prods, [it for it in missing if it in prods])
+        used_left = {v.get("left") for v in items.values()} | {v.get("have") for v in items.values() if v.get("src") == "ftp"}
+        out["pictures_check"] = {
+            "file": prodf["path"].name, "day": prodf["at"].date().isoformat(), "rows": len(prods), "has_column": ic is not None,
+            "items": items, "families": fam,
+            "left": [{"name": f["name"], "why": f["why"], "size": f["size"]} for f in left
+                     if f["why"] != "waiting" and f["name"] not in used_left],
+            "candidates": cand_count}
+    # stories (the orchestrator's item 8): the products in the products file with no line in the stories file
+    storyf = ss.latest("stories.csv", as_of)
+    if storyf is not None and follows and (follows.get("gaps") or {}).get("story"):
+        sh, srows = ss.records(storyf)
+        skc = FF._col(sh, ("baseitemcode", "itemnumber"))
+        with_story = {r[skc].strip() for r in srows.values() if skc is not None and skc < len(r)}
+        out["stories_check"] = {"products_file": prodf["path"].name, "stories_file": storyf["path"].name,
+                                "missing": sorted(c for c in prods if c not in with_story)}
+    return out
 
 
 # Which products a plan gives (the task note's "Next round", item 2). Server code settles only this much: a plan is a
@@ -540,6 +666,7 @@ def scrub(inputs: dict, erp_code: str | None = None) -> dict:
             return [walk(v) for v in x]
         return fix(x) if isinstance(x, str) and not re.fullmatch(r"\d{4}-\d{2}-\d{2}[ T]?[\d:.]*", x) else x
 
+    _scrub_ftp(d, mapping, salt)  # round 2: the values and picture names read from the client's files
     d = walk(d)
     if inputs["code"] in SIX:
         exporters = set()
@@ -588,6 +715,85 @@ def scrub(inputs: dict, erp_code: str | None = None) -> dict:
             ld["msgs"] = [f"m{i}" for i in ld["msgs"]]
     d["scrubbed"] = True
     return d
+
+
+def _scrub_ftp(d: dict, mapping: dict, salt: str) -> None:
+    """Round 2's inputs made tokens for the repo's frozen copies, in place: every value read from a client's file
+    (an email, an address, a cut text, an order's customer), every picture name and every item code. A cut text keeps
+    its length, so what eCat kept and the shortened suggestion are worked out again from the token text; an email
+    becomes "EMAIL", so no mechanical correction is left to suggest. Relations survive: the same value always gets the
+    same token."""
+    def tok(v: str, prefix: str = "VALUE-") -> str:
+        v = str(v)
+        if not v.strip():
+            return v
+        return mapping.get(v) or _token(prefix, v, salt)
+
+    def pic(name: str) -> str:
+        if not name:
+            return name
+        m = re.match(r"(?i)^(https?://)?(.*?)(\.[A-Za-z0-9]{2,4})?((?:\.failed)?)$", name)
+        return (m.group(1) or "") + _token("PIC-", m.group(2), salt) + (m.group(3) or "") + (m.group(4) or "")
+
+    def words(t: str) -> str:
+        return re.sub(r"[A-Za-z0-9][A-Za-z0-9.&'/-]*", lambda m: tok(m.group(0)), t or "")
+
+    def filler(n: int, seed: str) -> str:  # a token text of the same length, cut at word ends like any text
+        out, i = [], 0
+        while len(" ".join(out)) < n:
+            out.append(_token("W", f"{seed}{i}", salt))
+            i += 1
+        return " ".join(out)[:n]
+
+    for k, v in list((d.get("values") or {}).items()):
+        for f_ in v.get("fields") or []:
+            if f_.get("value"):
+                f_["value"] = "EMAIL" if "@" in f_["value"] else words(f_["value"])
+        if v.get("full") is not None:
+            mx = len(v.get("kept") or "")
+            v["full"] = filler(len(v["full"]), v["full"])
+            v["kept"] = v["full"][:mx]
+            v["suggest"] = FF.shorten(v["full"], mx) if mx else None
+            for f_ in v.get("fields") or []:
+                f_["value"] = v["full"]
+        elif "suggest" in v:
+            v["suggest"] = None
+        if v.get("group"):
+            v["group"] = tok(v["group"], "NAME-")
+            for f_ in v.get("fields") or []:
+                f_["value"] = v["group"]
+        rec = v.get("record") or {}
+        for kk in ("order", "invoice", "customer", "tracking"):
+            if rec.get(kk):
+                rec[kk] = tok(rec[kk], "NAME-")
+        if rec.get("name"):
+            rec["name"] = tok(rec["name"], "NAME-")
+        if v.get("bad"):
+            v["bad"] = words(v["bad"])
+    pc = d.get("pictures_check")
+    if pc:
+        items = {}
+        for it, v in pc["items"].items():
+            for kk in ("have", "want", "left"):
+                if v.get(kk):
+                    v[kk] = pic(v[kk])
+            k_ = tok(it, "ITEM-")
+            while k_ in items:  # two codes that hash to one token stay two products
+                k_ += "X"
+            items[k_] = v
+        pc["items"] = items
+        fam = pc.get("families") or {}
+        for g in fam.get("groups") or []:
+            g["base"] = tok(g["base"], "ITEM-")
+            g["codes"] = [tok(c, "ITEM-") for c in g["codes"]]
+            g["donor"] = tok(g["donor"], "ITEM-") if g.get("donor") else None
+            g["picture"] = pic(g["picture"]) if g.get("picture") else None
+        fam["parts"] = [tok(c, "ITEM-") for c in fam.get("parts") or []]
+        for f_ in pc.get("left") or []:
+            f_["name"] = pic(f_["name"])
+    stc = d.get("stories_check")
+    if stc:
+        stc["missing"] = [tok(c, "ITEM-") for c in stc["missing"]]
 
 
 # ------------------------------------------------------------------------------------------------ facts and sentences
@@ -895,6 +1101,11 @@ def build(inputs: dict, rec: dict) -> dict:
         for r in line["rows"]:
             _attach_reply(pg, line, r)
             _attach_records(pg, r)
+            fams = (r.get("pictures") or {}).get("families")
+            if fams:  # the versions of one base item, each set with the picture it can share (rule 7b)
+                d_ = dict(pg.p("rec.fam", items="ITEM"), items=len(fams))  # the client's own codes, quoted as read
+                d_["text"] = P.text("rec.fam", items="; ".join(fams))
+                r["details"] = list(r.get("details") or []) + [d_]
             short = next((d for d in r.get("details") or [] if d.get("short")), None)
             if short:  # fewer records read than the row counts: said once for support
                 rec = r["records"]
@@ -910,7 +1121,7 @@ def build(inputs: dict, rec: dict) -> dict:
     reads += [r for line in lines for r in line.get("reads_to_ask", [])] + [r for s in support for r in s.get("reads_to_ask", [])]
     footer = pg.p("footer.window", [pg.day(start), pg.day(end), pg.day(_history_start(inputs))], start=start, end=end,
                   first=_history_start(inputs))
-    return {"code": inputs["code"], "as_of": as_of, "from": str(start), "version": VERSION,
+    acc = {"code": inputs["code"], "as_of": as_of, "from": str(start), "version": VERSION,
             "read_from": reads_used(inputs), "footer": footer["text"],
             "footer_said": [footer, {"text": reads_used(inputs), "pattern": "footer.reads"}],
             "v07": pg.v07,
@@ -921,6 +1132,21 @@ def build(inputs: dict, rec: dict) -> dict:
             "sentences_checked": len(pg.checked), "patterns_used": dict(sorted(pg.patterns_used.items())),
             "unmatched": pg.unmatched, "refused": pg.refused,
             "feeds": sorted({ld["feed"] for ld in inputs.get("loads") or []})}
+    _fit_face(acc)
+    return acc
+
+
+def _fit_face(acc: dict) -> None:
+    """Long lists go in the toggle (the face budget, P.FACE_WORDS): over budget, a row's optional face lines (a
+    pictures row's versions line, then its other-name line) fold under its toggle, the last row first, until the page
+    fits. Nothing is dropped: the line stays in the row, folded."""
+    rows = [r for ln in _lead(acc) for r in ln["rows"] if r.get("face_optional")]
+    while face_words(acc)[0] > P.FACE_WORDS:
+        r = next((r for r in reversed(rows) if set(r.get("face_optional") or []) & set(r["face"])), None)
+        if r is None:
+            return
+        drop = next(i for i in r["face_optional"] if i in r["face"])
+        r["face"] = [i for i in r["face"] if i != drop]
 
 
 # ------------------------------------------------------------------------------------------------ the answer and the list
@@ -954,6 +1180,8 @@ def _attach_reply(pg, line: dict, r: dict) -> None:
                            "value": value, "key": key or pid})
 
     steps = _steps_of(r)
+    if r["kind"] == "confirm":  # one answer per row: "this is right as it is" is its first choice (the row's own yes)
+        add("radio", "reply.right", key="right", x=r.get("yes") or "")
     if src.get("type") == "message":
         e = MC.BY_ID[src["entry"]]
         conf = MC.reply_of(e)
@@ -966,8 +1194,10 @@ def _attach_reply(pg, line: dict, r: dict) -> None:
         elif conf.get("codes"):  # rule 9: a box for the missing codes, one per group the row names
             for g in src.get("group_codes") or [""]:
                 add("value", "reply.codes", value="", key=f"codes:{g}", group=g, extra=[pg.code_(g)] if g else [])
-        if mode == "manual" and conf["value"]:
-            add("value", "reply.value", value="", key="value", what=P.render(conf["value"], slots))
+        if mode == "manual" and conf["value"]:  # filled in only where the fix is mechanical (rule 4: a corrected
+            # email, a text shortened to fit); otherwise empty, with the bad value on the row's face
+            add("value", "reply.value", value=src.get("prefill") or "", key="value",
+                what=P.render(conf["value"], slots), extra=[pg.code_(src["prefill"])] if src.get("prefill") else [])
         setting_ = MC.setting_for(e, src["groups"])
         if setting_:  # rule 8: the setting eCat's own code reads for this message, cited by its lines
             add("check", "reply.setting", key="setting:" + setting_["setting"], x=setting_["offer"],
@@ -995,22 +1225,44 @@ def _attach_reply(pg, line: dict, r: dict) -> None:
         if r["kind"] == "attention":
             if e.get("yes"):
                 add("radio", "reply.right", key="right", x=MC.yes_text(e, src["feed"], src["groups"]))
+            elif e["effect"] in MC.LOST_EFFECTS:  # a record eCat refused is never "right as it is": it stays off
+                add("radio", "reply.leave_off", key="right", n=n_rec)
             else:
                 add("radio", "reply.right_default", key="right")
     elif src.get("type") == "follow":
         what = src["what"]
         if what == "picture":
-            add("radio", "reply.self_send" if src["ours"] else "reply.self_folder", key="self", what="the pictures")
-            add("value", "reply.bulk_placeholder", value="", key="bulk:placeholder", n=n_rec,
-                what="one picture name to show for each")
+            add("radio", "reply.self_send" if src["ours"] else "reply.self_upload" if src.get("unnamed") else
+                "reply.self_folder", key="self", what="the pictures")
+            add("value", "reply.placeholder_picture", value="", key="bulk:placeholder", n=n_rec)
         elif what == "story":
             add("radio", "reply.self_send" if src["ours"] else "reply.self_manual", key="self",
                 what="the story text", file="Product stories")
-            add("value", "reply.bulk_placeholder", value="", key="bulk:placeholder", n=n_rec,
-                what="one story text to show for each")
+            add("value", "reply.placeholder_story", value="", key="bulk:placeholder", n=n_rec)
         else:
             add("radio", "reply.self_manual", key="self", file=line["file"])
             add("radio", "reply.right_default", key="right")
+    elif src.get("type") == "pictures":  # round 2, rule 7a: the pictures rows, by what each one proposes
+        kind_ = src["what"]
+        if kind_ == "unnamed":
+            if src.get("found"):
+                if src["mode"] == "auto":
+                    add("radio", "reply.name_pictures_self", key="self", source=src["source"])
+                else:
+                    add("radio", "reply.name_pictures", key="we")
+            add("radio", "reply.self_upload", key="self:upload")
+            add("value", "reply.placeholder_picture", value="", key="bulk:placeholder", n=n_rec)
+        elif kind_ == "named":
+            if src.get("renames"):
+                add("value", "reply.rename_upload", value=", ".join(src["renames"]), key="rename",
+                    extra=[pg.code_(x) for x in src["renames"]])
+            add("radio", "reply.self_upload", key="self:upload")
+            add("value", "reply.placeholder_picture", value="", key="bulk:placeholder", n=n_rec)
+        else:  # the folder's leftovers
+            if src.get("renames"):
+                add("value", "reply.rename_upload", value=", ".join(src["renames"]), key="rename",
+                    extra=[pg.code_(x) for x in src["renames"]])
+            add("radio", "reply.self_upload", key="self:upload")
     elif src.get("type") == "orders":
         erp, n, reps = src["erp"], src["n"], src["replies"]
         if any(x.get("check") for x in reps) or any(CHECK_STEP.match(x) and not REAL_STEP.match(x) for x in steps):
@@ -1056,16 +1308,21 @@ def _attach_records(pg, r: dict) -> None:
     """Every record a row is about, comma-separated, in its Details toggle (rule 5); products by item code with the
     description where it was read (rule 1). Where the reads name fewer than the row counts, the line says how many."""
     rec = r.get("records")
-    if not rec or rec["n"] < 2 or not rec["all"]:
+    if not rec or not rec["all"] or (rec["n"] < 2 and not rec.get("values")):
         return
     names = rec.get("names") or {}
-    items = [f"{c} ({names[c]})" if names.get(c) else c for c in rec["all"]]
+    says = rec.get("values") or {}  # each record with its value, from the file (round 2, rule 4)
+    items = [P.text("val.rec", key=c, says=says[c]) if says.get(c) else f"{c} ({names[c]})" if names.get(c) else c
+             for c in rec["all"]]
     cites = [pg.code_(c) for c in rec["all"]] + [pg.code_(names[c]) for c in rec["all"] if names.get(c)] + \
         [_rec_num(pg, rec["n"], rec["noun"], "records")]
     # the list is the client's own values, each cited as a code and quoted as read (an item code like "RV1", a
     # description with "only" in it): the sentence around it is checked, the values in it are not read as our words
     mask = ["ITEM"]
-    if len(rec["all"]) >= rec["n"]:
+    if rec["n"] == 1 and len(items) == 1:  # one record: said as itself, with its value
+        d = dict(pg.p("rec.one", cites, items=mask), items=1)
+        d["text"] = P.text("rec.one", items=items)
+    elif len(rec["all"]) >= rec["n"]:
         d = dict(pg.p("rec.all", cites, n=rec["n"], noun=rec["noun"], items=mask), items=len(items))
         d["text"] = P.text("rec.all", n=rec["n"], noun=rec["noun"], items=items)
     else:
@@ -1181,7 +1438,7 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
     out, parts = [s(pp["opener"], "opener")] + [s(m, "more") for m in pp.get("more", [])], ["issue"]
     # shown: the issue, the answer a row gives on its face (face_text), and the "same for N more" count (PLUMBING E, D)
     face = [0] + [i for i, x in enumerate(out) if i and x in (slots.get("face_text"), slots.get("same"),
-                                                               slots.get("reasons")) and x]  # shown (PLUMBING, cause 4: the face budget): the issue,
+                                                               slots.get("reasons"), slots.get("val")) and x]  # shown (PLUMBING, cause 4: the face budget): the issue,
     # the reply choices of a Confirm row, and the first step of a fix; why it matters and the other steps sit under
     # the row's own "Why and how" toggle, right below it (Kylor, 2026-11-03: a short headline, one clear question,
     # the rest under a toggle)
@@ -1192,14 +1449,13 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
                 for i, t in enumerate(pp.get("steps", []), 1)]
     if kind == "supercat":  # SuperCat's to fix: no reply boxes and no steps for the client (PLUMBING E, B)
         pass
-    elif kind == "attention":
+    else:
+        # one answer per row (the orchestrator's read of the 11-20e pages): the fix is plain numbered steps; a Confirm
+        # row's yes is the first choice of the row's one answer list (_attach_reply), never a box of its own here
+        if kind == "confirm":
+            pg.p("part.yes", cites, part="row", x=pp["yes"])  # the yes is checked like every sentence
         out += [W("steps")] + numbered
         parts.append("steps")
-    else:
-        # the drawn box is not part of the checked sentence (the claim check reads "[ ]" as a status tag)
-        face += [len(out)]  # the yes box; "No, fix it" and its steps are under the toggle
-        out += ["[ ] " + pg.p("part.yes", cites, part="row", x=pp["yes"])["text"], "[ ] " + W("no")] + numbered
-        parts += ["yes", "no"]
     if shown:  # only the conditions that fail or aren't known for this order; the rest are in the support file
         out.append(pg.p("part.conds", cites, part="row", conds=[P.text(c) for c in shown])["text"])
         parts.append("conds")
@@ -1382,9 +1638,9 @@ def _automated(pg, inputs, rec, ln, mine, line, r, start, end, known, used) -> N
         slots = [s for s in _slots(every, end) if s[1] >= first_seen]
         missed = [s for s in slots if not any(s[0] <= _d(ld["at"]) <= s[1] for ld in hist)]
         got = len(slots) - len(missed)
-        gf, sf = pg.num(got, "load"), pg.num(len(slots), "load", "total")
-        line["rests"] += [gf, sf]
-        line["said"].append(pg.p("rhythm.every", [gf, sf], every=RHYTHM_WORDS[every], got=got, of=len(slots), unit=every))
+        gf, storyf = pg.num(got, "load"), pg.num(len(slots), "load", "total")
+        line["rests"] += [gf, storyf]
+        line["said"].append(pg.p("rhythm.every", [gf, storyf], every=RHYTHM_WORDS[every], got=got, of=len(slots), unit=every))
         if slots and (slots[-1] in missed or len(missed) > 1):
             _add_row(line, _file_row(pg, line, field, pg.days_fact([s[0] for s in missed]),
                                      when=[s[0] for s in missed], unit=every))
@@ -1536,6 +1792,9 @@ def _follow(pg, inputs, field, line, last) -> None:
         else:
             line["unseen"] = what  # said once per page under What we couldn't check; never a status of its own
         return
+    if what == "picture" and inputs.get("pictures_check") and inputs.get("no_main_picture"):
+        _pictures_rows(pg, inputs, field, line)  # round 2, rules 7a and 7b: from the products file and eCat's record
+        return
     rows = [r for r in fr["rows"] if what in r["lacks"]]
     ours = line.get("ours")
     if whole and what == "picture":  # the names and the count from one read: the picture read of the as-of day
@@ -1586,12 +1845,25 @@ def _follow(pg, inputs, field, line, last) -> None:
     cites += [pg.code_(c) for c in codes + shown] + (
         [pg.num(more, "item", source="live_table", scope=f"gap_more_{what}")] if more else [])
     line["items_named"] += codes
+    names_none = bool(whole and what == "picture" and inputs.get("pictures_named") and
+                      int((inputs.get("pictures_named") or {}).get("unnamed") or 0))
     slots = {"lead": lead, "named": shown, "more": more, "ours": bool(ours),
-             "pn": bool(whole and what == "picture" and inputs.get("pictures_named"))}
+             "pn": bool(whole and what == "picture" and inputs.get("pictures_named")), "un": names_none}
     # every product the row is about, by item code with its description where read (rules 1 and 5), and the answer
+    stc = inputs.get("stories_check")
+    if what == "story" and stc:  # every one, from the saved products and stories files, when they agree with the read
+        k_ = len(stc["missing"])
+        same_ = k_ == n
+        if same_:
+            all_items = list(stc["missing"])
+        line["support"].append(pg.p("stories.files", [pg.code_(stc["products_file"]), pg.code_(stc["stories_file"]),
+                                                      pg.num(k_, "item", source="live_table", scope="story_files"),
+                                                      pg.num(n, "item", source="live_table", scope=f"gap_{what}")],
+                                    prodf=stc["products_file"], storyf=stc["stories_file"], k=k_, n=n, same=same_))
     records = {"noun": "products", "all": list(dict.fromkeys(all_items)), "n": n,
                "names": {i: (pg.names.get(i) or {}).get("name") for i in all_items if (pg.names.get(i) or {}).get("name")}}
-    reply_src = {"type": "follow", "what": what, "ours": bool(ours), "folder": BRINGS.get(field) == "picture"}
+    reply_src = {"type": "follow", "what": what, "ours": bool(ours), "folder": BRINGS.get(field) == "picture",
+                 "unnamed": names_none}
     if what == "stock":  # a file set at setup: the count is a detail
         if whole:
             line["details"].append(pg.p("count.stock_gap", cites[:2], n=n, total=fr["active"]))
@@ -1604,11 +1876,177 @@ def _follow(pg, inputs, field, line, last) -> None:
     elif what == "picture":  # Kylor, 2026-11-18: a yes or no; "right as they are" stops the flag
         _add_row(line, dict(row7(pg, "confirm", "row.no_picture", slots, cites,
                                  record=_on_record(pg, inputs.get("_known"), None, "pictures"), conds="pictures"),
-                            records=records, reply_src=reply_src))
+                            records=records, reply_src=reply_src, names_none=names_none))
     else:
         _add_row(line, dict(row7(pg, "attention", "row.no_price", slots, cites,
                                  record=_on_record(pg, pg.known, None, "prices"), conds="file_again"),
                             records=records, reply_src=reply_src))
+
+
+LEFT_WHY = {"empty": "left.empty", "brackets": "left.brackets", "failed": "left.failed", "extension": "left.extension"}
+
+
+def _fam_line(pg, fam: dict, codes: set) -> tuple[str, list, list]:
+    """The face's one line on versions of one base item among these codes (rule 7b), its cites, and the toggle's
+    groups."""
+    groups = [dict(g, codes=[c for c in g["codes"] if c in codes]) for g in fam.get("groups") or []]
+    groups = [g for g in groups if len(g["codes"]) >= 2 or (g["codes"] and g.get("donor"))]
+    if not groups:
+        return "", [], []
+    k = sum(len(g["codes"]) for g in groups)
+    cites = [pg.num(k, "item", source="live_table", scope="versions"),
+             pg.num(len(groups), "item", source="live_table", scope="bases")]
+    text = pg.p("fam.line", cites, part="row", k=k, nb=len(groups))["text"]
+    recs = [P.text("fam.rec", base=g["base"], codes=g["codes"], pic=g.get("picture") or "") for g in groups]
+    return text, cites, recs
+
+
+def _pictures_rows(pg, inputs, field, line) -> None:
+    """The Pictures line's rows from the products file, eCat's record of the pictures it took and the FTP pictures
+    folder (round 2, rules 7a and 7b; the orchestrator's read of the 11-20e pages, item 2). eCat finds a product's
+    picture only by the name the products file gives it (app/models/images.rb:46-53), so:
+      - products the file names no picture for: the fix is to name one there, and where eCat already took a picture
+        named for the item code, which one (the fix follows the products file's cadence, rule 2);
+      - products the file names a picture for that eCat doesn't have: there under another name (we propose the
+        rename) or not there (they upload);
+      - pictures left in the FTP folder for these products: why, where the name or size shows it, and the fix.
+    Versions of one base item are grouped under it (rule 7b)."""
+    pc = inputs["pictures_check"]
+    items = pc["items"]
+    total = len(inputs.get("products") or [])
+    cad = line.get("cadence") or {}
+    pcad = feed_cadence(inputs, "Products", _d(pg.as_of))
+    dv = (inputs.get("_data_in") or {}).get("Products") or {}
+    by = defaultdict(list)
+    for it, v in items.items():
+        by[v["cls"]].append(it)
+    for k in by:
+        by[k].sort()
+    fam = pc.get("families") or {}
+    support_cites = [pg.code_(pc["file"]), pg.num(pc["rows"], "item", "total", source="live_table", scope="file_rows")]
+    cand_n = pc.get("candidates") or {}
+    line["support"].append(pg.p("pic.support", support_cites + [
+        pg.num(cand_n.get("codes_with") or 0, "item", source="live_table", scope="with_candidates"),
+        pg.num(cand_n.get("codes_without") or 0, "item", source="live_table", scope="without"),
+        pg.num(len(pc.get("left") or []) + sum(1 for v in items.values() if v.get("left")), "item", source="live_table",
+               scope="left")], file=pc["file"], rows=pc["rows"], codes=cand_n.get("codes_with") or 0,
+        without=cand_n.get("codes_without") or 0, left=len(pc.get("left") or []) + sum(1 for v in items.values()
+                                                                                  if v.get("left"))))
+    if by["not_in_file"]:
+        line["support"].append(pg.p("pic.not_in_file", [pg.num(len(by["not_in_file"]), "item", source="live_table",
+                                                               scope="not_in_file"), pg.day(pc["day"])] +
+                                    [pg.code_(c) for c in by["not_in_file"]],
+                                    n=len(by["not_in_file"]), day=pc["day"], codes=by["not_in_file"]))
+    if pc.get("left"):
+        line["support"].append(pg.p("pic.unused", [pg.code_(f["name"]) for f in pc["left"]],
+                                    names=[f["name"] for f in pc["left"]]))
+    rec_cite = lambda n, scope: pg.num(n, "item", source="live_table", scope=scope)  # noqa: E731
+
+    # 1. named none in the products file
+    un = by["unnamed"] + by["unnamed_found"]
+    if un:
+        un.sort()
+        shown = un[:SHOW_VALUES]
+        found = by["unnamed_found"]
+        ex = found[0] if found else None
+        fam_text, fam_cites, fam_recs = _fam_line(pg, fam, set(un))
+        mode = "auto" if pcad["kind"] == "scheduled" else "manual"
+        s3 = P.text("fixm.client_auto", file="Products", source=dv.get("source") or "the client's own system",
+                    every=P.text("every." + pcad["every"])) if mode == "auto" else \
+            P.text("fixm.client", file="Products", where="the picture column", value=False)
+        cites = [rec_cite(len(un), "unnamed"), pg.num(total, "item", "total", source="live_table")] + \
+            [pg.code_(c) for c in shown] + ([rec_cite(len(un) - len(shown), "unnamed_more")] if len(un) > len(shown)
+                                            else []) + \
+            ([rec_cite(len(found), "unnamed_found"), pg.code_(items[ex]["have"])] if found else []) + \
+            fam_cites + [pg.fact("eCat finds a product's picture only by the name the products file gives it",
+                                 kind="org", metric="code_behavior", source="server_code"),
+                         pg.fact(f"the products file came in on {pcad['days']} of the last {pcad['of']} days "
+                                 f"({pcad['kind']})", kind="feed", metric="rhythm", source="import_log")]
+        slots = {"nocol": not pc["has_column"], "n": len(un), "total": total, "named": shown,
+                 "more": len(un) - len(shown), "found": len(found), "ex": items[ex]["have"] if ex else "",
+                 "exc": ex or "", "fam": fam_text, "s3": s3, "val": items[ex]["have"] if ex else ""}
+        r = row7(pg, "confirm", "row.pic_unnamed", slots, cites, conds="pictures_unnamed",
+                 record=_on_record(pg, inputs.get("_known"), None, "pictures"))
+        txt = r["text"].split("\n")
+        r["face"] = sorted(set(r["face"]) | {i for i, x in enumerate(txt) if i and x and
+                                               (x.startswith("eCat already has") or x == fam_text)})
+        r["face_optional"] = [i for i, x in enumerate(txt) if i and x and x == fam_text] + \
+            [i for i, x in enumerate(txt) if i and x.startswith("eCat already has")]
+        proposals = {c: P.text("pic.rec", code=c, name=items[c]["have"]) for c in found}
+        r.update(records={"noun": "products", "all": un, "n": len(un), "values": {c: items[c]["have"] for c in found}},
+                 reply_src={"type": "pictures", "what": "unnamed", "found": bool(found), "mode": mode,
+                            "source": dv.get("source") or "the client's own system"},
+                 pictures={"proposals": list(proposals.values()), "families": fam_recs, "unnamed": True})
+        _add_row(line, r)
+        line["items_named"] += shown
+    # 2. named a picture eCat doesn't have
+    nm = sorted(by["named_missing"] + by["named_found"] + by["named_same"])
+    if nm:
+        shown = nm[:SHOW_VALUES]
+        ren = sorted(by["named_found"])
+        again = sorted(by["named_same"])
+        ex = ren[0] if ren else None
+        fam_text, fam_cites, fam_recs = _fam_line(pg, fam, set(nm))
+        cites = [rec_cite(len(nm), "named_missing")] + [pg.code_(c) for c in shown] + \
+            ([rec_cite(len(nm) - len(shown), "named_more")] if len(nm) > len(shown) else []) + \
+            ([rec_cite(len(ren), "renames"), pg.code_(items[ex]["have"]), pg.code_(ex)] if ren else []) + \
+            ([rec_cite(len(again), "again")] if again else []) + \
+            fam_cites + [pg.fact("eCat finds a picture by the name the products file gives it, without case",
+                                 kind="org", metric="code_behavior", source="server_code")]
+        link = any(re.match(r"(?i)https?://", items[c].get("want") or "") for c in nm)  # pictures named by web link
+        slots = {"n": len(nm), "named": shown, "more": len(nm) - len(shown), "renames": len(ren),
+                 "have": items[ex]["have"] if ex else "", "exc": ex or "", "fam": fam_text, "again": len(again),
+                 "link": link}
+        r = row7(pg, "confirm", "row.pic_named", slots, cites, conds="pictures_link" if link else "pictures_named",
+                 record=_on_record(pg, inputs.get("_known"), None, "pictures"))
+        txt = r["text"].split("\n")
+        r["face"] = sorted(set(r["face"]) | {i for i, x in enumerate(txt) if i and x and
+                                               (" under another name" in x or x == fam_text)})
+        r["face_optional"] = [i for i, x in enumerate(txt) if i and x and x == fam_text] + \
+            [i for i, x in enumerate(txt) if i and " under another name" in x]
+
+        def says_(c):
+            v = items[c]
+            if v["cls"] == "named_same":
+                return P.text("pic.again", want=v["want"])
+            if v["cls"] == "named_found":
+                return P.text("pic.rename", have=v["have"], want=v["want"]) if v["act"] == "rename" else \
+                    P.text("pic.name", have=v["have"])
+            return P.text("pic.named", want=v["want"])
+        says = {c: says_(c) for c in nm}
+        names_ = [items[c]["want"] if items[c]["act"] == "rename" else items[c]["have"] for c in ren]
+        r.update(records={"noun": "products", "all": nm, "n": len(nm), "values": says},
+                 reply_src={"type": "pictures", "what": "named", "renames": names_},
+                 pictures={"proposals": [says[c] for c in ren], "families": fam_recs, "unnamed": False})
+        _add_row(line, r)
+        line["items_named"] += shown
+    # 3. pictures left in the FTP folder for these products
+    fl = sorted(by["failed"])
+    if fl:
+        shown = fl[:SHOW_VALUES]
+        lefts = [P.text(LEFT_WHY[items[c]["why"]], name=items[c]["left"],
+                        ext=PM.split_ext(items[c]["left"])[1]) for c in shown]
+        groups_ = defaultdict(list)
+        for c in fl:
+            groups_[items[c]["why"]].append(items[c]["left"])
+        cites = [rec_cite(len(fl), "left")] + [pg.code_(items[c]["left"]) for c in shown] + \
+            ([rec_cite(len(fl) - len(shown), "left_more")] if len(fl) > len(shown) else []) + \
+            [pg.fact("a picture eCat can't process is renamed .failed in the folder", kind="org",
+                     metric="code_behavior", source="server_code")]
+        slots = {"n": len(fl), "left": lefts, "more": len(fl) - len(shown), "empty": groups_["empty"],
+                 "renam": groups_["brackets"], "failed": groups_["failed"], "nf": len(groups_["failed"]),
+                 "ext": groups_["extension"]}
+        r = row7(pg, "confirm", "row.pic_left", slots, cites, conds="pictures_left",
+                 record=_on_record(pg, inputs.get("_known"), None, "pictures"))
+        says = {c: P.text("pic.rec", code=items[c]["left"], name=items[c]["want"]) if items[c]["why"] in
+                ("brackets", "extension") else P.text("pic.again", want=items[c]["want"]) for c in fl}
+        r.update(records={"noun": "products", "all": fl, "n": len(fl), "values": says},
+                 reply_src={"type": "pictures", "what": "left",
+                            "renames": [items[c]["want"] for c in fl if items[c]["why"] in ("brackets", "extension")]},
+                 pictures={"proposals": [says[c] for c in fl if items[c]["why"] in ("brackets", "extension")],
+                           "families": [], "unnamed": False})
+        _add_row(line, r)
+        line["items_named"] += shown
 
 
 def _expected_days(end: date, n: int, weekdays: bool) -> list[date]:
@@ -1814,12 +2252,16 @@ def _group_answer(pg, inputs: dict, hit: dict) -> tuple[str, list]:
     raise ValueError("the order item number script names no option set this build can read")
 
 
-def _group_code(inputs: dict, hit: dict, line: int | None = None) -> str | None:
-    """The code of the option group on a message's line, where the live empty_groups read has it (its row number in
-    the org's option groups, plus the header line)."""
+def _group_code(inputs: dict, hit: dict, line: int | None = None, at: str | None = None, feed: str = "") -> str | None:
+    """The code of the option group on a message's line: from the saved option groups file the message came from
+    (round 2, rule 4), else where the live empty_groups read has it (its row number in the org's option groups, plus
+    the header line)."""
     if not str(hit["entry"]["id"]).startswith("option_group"):
         return None
     line = line or int(hit["groups"].get("line") or 0)
+    v = (inputs.get("values") or {}).get(value_key(feed, at, hit["entry"]["id"], line)) if at else None
+    if v and v.get("group"):
+        return v["group"]
     g = next((g for g in inputs.get("empty_groups") or [] if g["line"] == line), None)
     return g["code"] if g else None
 
@@ -1827,6 +2269,156 @@ def _group_code(inputs: dict, hit: dict, line: int | None = None) -> str | None:
 def _third(say: str) -> str:
     """A catalog sentence for the support file, which talks about the client, not to them (COMMUNICATION.md)."""
     return re.sub(r"\byour\b", "the client's", re.sub(r"\bYour\b", "The client's", say))
+
+
+def _iso(d: str) -> str | None:
+    """A file's date (07/18/2025, 2025-07-18) as ISO, or None."""
+    m = re.match(r"^(\d{1,2})/(\d{1,2})/(\d{4})", d or "")
+    if m:
+        return f"{m.group(3)}-{int(m.group(1)):02d}-{int(m.group(2)):02d}"
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", d or "")
+    return m.group(0) if m else None
+
+
+TAIL = 36  # a long text eCat couldn't read is shown by its last characters, where the quote mark is
+
+
+def _tail(x: str) -> str:
+    return x if len(x) <= TAIL + 4 else "\u2026" + x[-TAIL:]
+
+
+def _values(pg, inputs, field, line, e, hit, latest, others_lines, cad, say, same):
+    """The failing value of a catalog row and every record's (round 2, rule 4): the face's value line, the prefill
+    for the value box (a mechanical fix only), each record's value for the toggle, and the cites. A value the saved
+    files don't hold goes to the support file. Returns (say, value line, prefill, {record: says}, cites, same)."""
+    at = latest["at"]
+    first = hit["groups"].get("line")
+
+    def vrec(ln_):
+        return inputs["values"].get(value_key(field, at, e["id"], ln_))
+
+    cites, val_line, prefill, rec_says = [], "", "", {}
+    vinfo = {}
+    v = vrec(first)
+    if v is None:
+        return say, "", "", {}, [], same, {}
+    if not v.get("found"):
+        line["support"].append(pg.p("val.missing", line=first or "", key=MC.values(hit)[0] if MC.values(hit) else "",
+                                    note=v.get("note") or "not read"))
+        return say, "", "", {}, [], same, {}
+    line["support"].append(pg.p("val.from", [pg.code_(v["file"]), pg.code_(str(v.get("line") or first))],
+                                file=v["file"], line=str(v.get("line") or first),
+                                how="the record's own key" if v.get("how") == "key" else ""))
+
+    def says_of(vv):
+        out = []
+        for f_ in vv.get("fields") or []:
+            out.append(P.text("val.pair", field=f_["field"], value=f_["value"]) if str(f_["value"]).strip() else
+                       P.text("val.blank", field=f_["field"]))
+        return out
+
+    eid = e["id"]
+    if eid in ("customer_invalid", "customer_shipto_invalid", "inventory_arrival_date_unread"):
+        pairs = says_of(v)
+        cites += [pg.code_(f_["value"]) for f_ in v.get("fields") or [] if str(f_["value"]).strip()] + \
+            [pg.code_(f_["field"]) for f_ in v.get("fields") or [] if re.search(r"\d", f_["field"])]
+        val_line = pg.p("val.fields", cites, part="row", pairs=pairs)["text"] if pairs else ""
+        if v.get("suggest"):
+            prefill = v["suggest"]
+        em = next((f_["value"] for f_ in v.get("fields") or [] if f_["field"].endswith("email")), None)
+        if not any(str(f_["value"]).strip() for f_ in v.get("fields") or []):  # every value blank: the message
+            val_line = ""  # already says so; the toggle keeps each record's
+        vinfo = {"found": bool(val_line), "shown": val_line, "email": em is not None, "bad": em}
+        for rec_, ln_ in others_lines:
+            vv = vrec(ln_)
+            if rec_ and vv and vv.get("found") and says_of(vv):
+                rec_says[rec_] = P.join(says_of(vv))
+    elif eid == "product_text_cut":
+        cites += [pg.code_(v["full"]), pg.code_(v["kept"])]
+        val_line = pg.p("val.cut", cites, part="row", full=v["full"], kept=v["kept"])["text"]
+        prefill = v.get("suggest") or ""
+        vinfo = {"found": True, "shown": val_line, "full": v["full"], "max": hit["groups"].get("max")}
+        if prefill:
+            cites.append(pg.code_(prefill))
+            if (cad or {}).get("kind") == "scheduled":  # no value box on a scheduled file: the suggestion is a line
+                line["support"].append(pg.p("val.short", [pg.code_(prefill)], short=prefill))
+        for rec_, ln_ in others_lines:
+            vv = vrec(ln_)
+            if rec_ and vv and vv.get("found"):
+                rec_says[rec_] = P.text("val.pair", field=vv["fields"][0]["field"], value=vv["full"])
+    elif eid.startswith("option_group"):
+        groups_ = []
+        for _rec, ln_ in others_lines:
+            vv = vrec(ln_)
+            if vv and vv.get("group"):
+                groups_.append((vv["group"], ln_))
+        if not groups_:
+            return say, "", "", {}, cites, same, {}
+        cites += [pg.code_(g_) for g_, _l in groups_]
+        vinfo = {"found": True, "shown": groups_[0][0] if eid == "option_group_no_options" else None}
+        if eid == "option_group_no_options":
+            codes_ = [g_ for g_, _l in groups_]
+            if len(codes_) == 1:
+                say = P.text("group.say_one", code=codes_[0], line=groups_[0][1])
+            else:
+                shown_ = codes_[:SHOW_VALUES + 2] if len(codes_) <= SHOW_VALUES + 2 else codes_[:SHOW_VALUES]
+                more_ = len(codes_) - len(shown_)
+                if more_:
+                    cites.append(pg.num(more_, "feed", "refused_lines", scope="groups_more"))
+                say = P.text("group.say_many", codes=shown_, more=more_)
+                same = ""  # every group is named in the opener
+        else:
+            g0 = next((g_ for g_, l_ in groups_ if str(l_) == str(first)), groups_[0][0])
+            say = P.text("group.say_codes", code=g0, line=first, codes=hit["groups"].get("codes") or "")
+            vinfo["shown"] = g0
+            rest_ = [g_ for g_, _l in groups_ if g_ != g0]
+            if rest_:  # the other lines by their groups' codes, not their line numbers
+                named_ = rest_[:SHOW_VALUES - 1]
+                cites.append(pg.num(len(rest_), "feed", "refused_lines", scope="groups_rest"))
+                if len(rest_) > len(named_):
+                    cites.append(pg.num(len(rest_) - len(named_), "feed", "refused_lines", scope="groups_rest_more"))
+                same = P.text("group.same", n=len(rest_), named=named_, others=len(rest_) - len(named_))
+        for g_, l_ in groups_:  # each line's group and its missing codes, in the toggle
+            rec_says[g_] = P.text("group.rec", line=l_, codes=_codes_on(inputs, field, at, e["id"], l_))
+            rec_says.setdefault("\0lines", []).append(str(l_))
+    elif eid in FF.QUOTE_ENTRIES:
+        rec = v.get("record") or {}
+        day_ = _iso(rec.get("date") or "")
+        if rec.get("invoice") and rec.get("tracking") is not None and not rec.get("order"):
+            what = P.text("val.what.tracking", invoice=rec["invoice"])
+        elif rec.get("invoice"):
+            what = P.text("val.what.invoice", invoice=rec["invoice"], order=rec.get("order") or "",
+                          cust=(rec.get("customer") or "") + (f" ({rec['name']})" if rec.get("name") else ""),
+                          day=day_ or "", year=(day_ or "")[:4])
+        elif rec.get("order"):
+            what = P.text("val.what.order", order=rec["order"], cust=(rec.get("customer") or "") +
+                          (f" ({rec['name']})" if rec.get("name") else ""), day=day_ or "", year=(day_ or "")[:4])
+        else:
+            what = P.text("val.what.line", line=first)
+        cites += [pg.code_(x) for k_, x in rec.items() if k_ != "date" and x] + ([pg.day(day_)] if day_ else [])
+        bad = _tail(v.get("bad") or "")
+        if bad:
+            cites.append(pg.code_(bad))
+            val_line = pg.p("val.line", cites, part="row", what=what, bad=bad)["text"]
+            vinfo = {"found": True, "shown": val_line}
+        line["support"].append(pg.p("val.next", [pg.day(at), pg.code_(str(v.get("line") or first))],
+                                    line=str(v.get("line") or first), day=at,
+                                    whole=bool(v.get("next_whole"))))
+    return say, val_line, prefill, rec_says, cites, same, vinfo
+
+
+def _codes_on(inputs, field, at, entry, ln_) -> str:
+    """The option codes an option group line's own message names (eCat's message), for the toggle."""
+    table = inputs.get("messages") or []
+    for ld in inputs.get("loads") or []:
+        if ld["feed"] != field or ld["at"][:19] != str(at)[:19] or ld.get("msgs") is None:
+            continue
+        for m in ld["msgs"]:
+            kind, text = (m["kind"], m["text"]) if isinstance(m, dict) else table[int(str(m).lstrip("m"))]
+            h = MC.classify(field, kind, text)
+            if h and h["entry"]["id"] == entry and str(h["groups"].get("line")) == str(ln_):
+                return h["groups"].get("codes") or P.text("val.blank", field="options")
+    return ""
 
 
 def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -> None:
@@ -1920,19 +2512,34 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
     cad = line.get("cadence") or feed_cadence(inputs, field, _d(pg.as_of))
     more = []
     face_text = ""
-    if e["id"] == "option_group_no_options":  # is the group one the item number script uses? yes or no, or refused
-        face_text, group_cites = _group_answer(pg, inputs, hit)
-        cites += group_cites
-        more.insert(0, face_text)
-    elif e["id"].startswith("option_group") and _script_note(inputs):  # what the org's script summary says, folded
-        more.insert(0, _script_note(inputs))
-        cites += [pg.code_(x) for x in ((inputs.get("setup") or {}).get("item_script") or {}).get("option_sets") or []]
+    say = hit["say"]
+    if e["id"] == "option_group_no_options":  # is the group one the item number script uses: for support only (the
+        # orchestrator's read: OptionSet and the item number script are admin terms, never on the client's face)
+        try:
+            script_say, group_cites = _group_answer(pg, inputs, hit)
+            cites += group_cites
+            line["support"].append(pg.p("group.script", group_cites, x=_third(script_say)))
+        except ValueError as ex_:
+            line["unchecked"].append(pg.p("group.script", x=str(ex_)))
+    elif e["id"].startswith("option_group") and _script_note(inputs):  # what the org's script summary says: support
+        stc = [pg.code_(x) for x in ((inputs.get("setup") or {}).get("item_script") or {}).get("option_sets") or []]
+        line["support"].append(pg.p("group.script", stc, x=_third(_script_note(inputs))))
+    # the failing value, from the file the message came from (round 2, rule 4; rules/ftp_files.py)
+    vals = inputs.get("values")
+    val_line, prefill, rec_says, vinfo = "", "", {}, {}
+    if vals is not None:
+        say, val_line, prefill, rec_says, vc, same, vinfo = _values(pg, inputs, field, line, e, hit, latest,
+                                                                    others_lines, cad, say, same)
+        cites += vc
+    if val_line:
+        more.append(val_line)
     if e["effect"] == "line_refused" and not latest["fatal"]:  # the rows after it: did the rest of the file load?
         more.append(P.text("msg.rest_loaded", file=line["file"]))
     why = MC.why(e, field, hit["groups"])
     cites.append(pg.fact(why, kind="org", metric="code_behavior", source="server_code"))
-    slots = {"say": hit["say"], "matters": why, "same": same, "m1": more[0] if more else "",
-             "m2": more[1] if len(more) > 1 else "", "short": MC.SHORT[e["effect"]], "face_text": face_text}
+    slots = {"say": say, "matters": why, "same": same, "m1": more[0] if more else "",
+             "m2": more[1] if len(more) > 1 else "", "m3": more[2] if len(more) > 2 else "",
+             "short": MC.SHORT[e["effect"]], "face_text": face_text, "val": val_line}
     if fixer in ("supercat", "nobody"):  # SuperCat's to fix: one status, no question to the admin (PLUMBING E, B)
         todo = MC.todo_text(e, field, hit["groups"])
         line["support"].append(pg.p("msg.todo", cites, todo=todo, say=_third(hit["say"])))
@@ -1950,7 +2557,14 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
                    every=P.text("every." + cad["every"])) if mode == "auto" else \
             P.text("fixm.client", file=line["file"], where=where,
                    value=bool(MC.reply_of(e)["value"] or MC.reply_of(e).get("codes")))
-        slots.update(s1=MC.fix_text(e, field, hit["groups"]), s2=s2,
+        many_lines = (rec_says or {}).get("\0lines") or []
+        if len(many_lines) > 1 and e["id"] == "option_group_no_options":  # every group's line, not the first one's
+            s2 = s2.replace(P.text("where.line", line=hit["groups"]["line"]), P.text("where.lines", lines=many_lines)) \
+                if hit["groups"].get("line") else s2
+            fix1 = P.text("group.fix_many", lines=many_lines)
+        else:
+            fix1 = MC.fix_text(e, field, hit["groups"])
+        slots.update(s1=fix1, s2=s2,
                      yes=MC.yes_text(e, field, hit["groups"]) if row == "confirm" else "")
         r = row7(pg, row, "row.message", slots, cites, conds="file_again",
                  record=_on_record(pg, known, used, f"message_{entry}"))
@@ -1969,6 +2583,12 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
     elif lines_all:
         r["records"] = {"noun": "lines", "all": sorted(dict.fromkeys(lines_all), key=lambda x: int(x) if x.isdigit()
                                                      else 0), "n": len(set(lines_all))}
+    if rec_says and str(entry).startswith("option_group"):  # the option groups by their codes, each with its line
+        # and the codes it lists that eCat left out (rule 4; the orchestrator's read: name the group, not the line)
+        grp_lines = {k: v for k, v in rec_says.items() if not k.startswith("\0")}
+        r["records"] = {"noun": "option groups", "all": list(grp_lines), "n": len(grp_lines), "values": grp_lines}
+    elif rec_says and r.get("records"):  # every record with its value, in the toggle (rule 4 with rule 5)
+        r["records"]["values"] = {k: v for k, v in rec_says.items() if k in r["records"]["all"]}
     codes = []
     for g in gs:
         for v in (g["hit"]["groups"].get("codes") or "").split(","):
@@ -1976,11 +2596,13 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
                 codes.append(v.strip())
     r["reply_src"] = {"type": "message", "entry": entry, "feed": field, "groups": hit["groups"], "mode":
                       r.get("fix_mode"), "source": dv.get("source") or "the client's own system",
-                      "codes": list(dict.fromkeys(codes)),
-                      "group_codes": [c for c in (_group_code(inputs, hit, x) for x in sorted({int(x[1]) for x in
-                                 others_lines if str(x[1] or "").isdigit()})) if c]}
+                      "codes": list(dict.fromkeys(codes)), "prefill": prefill,
+                      "group_codes": [c for c in (_group_code(inputs, hit, x, latest["at"], field) for x in
+                                                  sorted({int(x[1]) for x in others_lines
+                                                          if str(x[1] or "").isdigit()})) if c]}
     r["facts_from"] = [f"import_event:{latest.get('event')}"] if latest.get("event") else []
     r["entry"], r["values"], r["say"] = entry, shown, hit["say"]
+    r["value"] = vinfo  # the failing value read from the file (rule 4), for the gate
     r["still"] = {"file": field, "identity": [list(x) if isinstance(x, tuple) else x for x in MC.identity(hit)],
                   "latest": latest["at"]}
     _add_row(line, r)
@@ -2818,6 +3440,29 @@ FIX_CONDITIONS = {
         ("in the FTP pictures folder, which the picture import reads after the other files",
          "app/models/importer/org_importer.rb:1727-1752"),
     ),
+    # round 2, rule 7a: what eCat's code says finds a product's picture (rules/picture_match.py)
+    "pictures_unnamed": (
+        ("the products file's picture column (ImageFileName) names the picture; a blank one names none, and nothing "
+         "else gives one: there is no default by item code", "app/models/images.rb:46-53"),
+        ("a picture is found by that name without case, each name asked for as .jpg",
+         "app/models/product_image.rb:9-12; app/models/images.rb:190-194"),
+        ("in the FTP pictures folder, which the picture import reads after the other files",
+         "app/models/importer/org_importer.rb:1727-1752"),
+    ),
+    "pictures_named": (
+        ("a picture file whose name matches the products file's picture name, ignoring capitals, each name asked for "
+         "as .jpg", "app/models/product_image.rb:9-12; app/models/images.rb:190-194"),
+        ("an uploaded picture keeps its own name and extension, so a .png is never the .jpg the products file asks for",
+         "app/models/product_image.rb:66-72"),
+        ("in the FTP pictures folder, which the picture import reads after the other files",
+         "app/models/importer/org_importer.rb:1727-1752"),
+    ),
+    "pictures_left": (
+        ("the pictures folder takes only .jpg, .png, .gif, .tif and .tiff", "app/models/importer/org_importer.rb:1439-1443"),
+        ("a picture eCat can't process is renamed .failed and left in the folder",
+         "app/models/importer/org_importer.rb:574, 1712, 1723"),
+        ("a picture name with a slash or a bracket is refused for a product", "app/models/product.rb:73"),
+    ),
     "pictures_link": (
         ("a products file that names pictures by web link starts a picture sync after it comes in",
          "app/services/importer/concerns/cdn_images.rb:16-30"),
@@ -2877,7 +3522,9 @@ COND_STATES = {
     "warehouse": ("step", "step", "how", "step", "step") + RESEND_ST,
     "older": ("how", "step", "how", "how", "step") + RESEND_ST,
     "no_answer": ("how",) + RESEND_ST, "locked": ("step",) + RESEND_ST, "ship_to": ("step", "step") + RESEND_ST,
-    "pictures": ("step", "step"), "pictures_link": ("how", "step"), "related": ("step",), "stories": ("step", "step"),
+    "pictures": ("step", "step"), "pictures_link": ("how", "step"),
+    "pictures_unnamed": ("step", "how", "step"), "pictures_named": ("how", "how", "step"),
+    "pictures_left": ("step", "how", "step"), "related": ("step",), "stories": ("step", "step"),
     "customer_email": ("step", "how"), "customer_state": ("step", "how"), "customer_name": ("step", "how"),
     "customer_code": ("step",), "file_again": ("how",),
 }
@@ -3336,10 +3983,12 @@ LABELLED = re.compile(r'"[^"]{2,}" \((?!line\b|character\b)[^()\s]+\)')  # '"A p
 MORE_N = re.compile(r"\band ([\d,]+) more\b")
 TABLE_COUNT = re.compile(r"(\d[\d,]*) (?:orders?|quotes?)")
 OPTION_GROUP_WHAT = "An option group is the list of choices a rep picks from on the iPad"
+ADMIN_TERMS = re.compile(r"\bOptionSet ?\d+\b|\bscripts?\b", re.I)  # the orchestrator's read: admin terms, support only
 
 
 def reply_gate(ln: dict, r: dict) -> list[str]:
-    """What fails one row against rules 1, 2, 3, 5, 6, 8 and 9."""
+    """What fails one row against rules 1, 2, 3, 5, 6, 8 and 9 (round 1) and 4, 7a and 7b with the orchestrator's read
+    of the 11-20e pages (round 2): one answer list per row, no "right as it is" on a refused record, no admin terms."""
     out, face = [], "\n".join(face_lines(r))
     keys = [o["key"] for o in r.get("reply") or []]
     rec = r.get("records") or {}
@@ -3412,6 +4061,38 @@ def reply_gate(ln: dict, r: dict) -> list[str]:
             out.append(f"rule 8: {setting_['setting']} solves this row and isn't offered")
         if setting_ and not all(re.match(r"^app/[\w/]+\.rb:\d+(?:-\d+)?$", c) for c in setting_["code"]):
             out.append("rule 8: a setting offered without its server lines")
+    # round 2, the orchestrator's read: one answer per row; a refused record is never "right as it is"; no admin terms
+    texts = [r["text"]] + [o["text"] for o in r.get("reply") or []]
+    if re.search(r"(?m)^\[ \] ", r["text"]) or any("No, fix it" in t for t in texts):
+        out.append("one answer: a second answer group (a box or \"No, fix it\") drawn beside the answer list")
+    if src.get("type") == "message" and MC.BY_ID[src["entry"]]["effect"] in MC.LOST_EFFECTS and \
+            any(o["text"] == P.text("reply.right_default") for o in r.get("reply") or []):
+        out.append("one answer: a record eCat refused offered as \"right as it is\"")
+    if ADMIN_TERMS.search("\n".join(texts)):
+        out.append(f"no admin terms: {ADMIN_TERMS.search(chr(10).join(texts)).group(0)!r} on the client's page")
+    # rule 4: a row whose file holds the failing value shows it, quoted, on its face; a filled-in box is only the
+    # mechanical fix of that value
+    val = r.get("value") or {}
+    if val.get("found") and not any(val.get("shown") and val["shown"] in x for x in face_lines(r)):
+        out.append("rule 4: the failing value was read but isn't on the row's face")
+    box = next((o for o in r.get("reply") or [] if o["key"] == "value"), None)
+    if box and box.get("value"):
+        want = FF.suggest_email(val["bad"]) if val.get("email") else \
+            FF.shorten(val["full"], int(val["max"])) if val.get("full") is not None and val.get("max") else None
+        if box["value"] != want or (val.get("max") and len(box["value"]) > int(val["max"])):
+            out.append(f"rule 4: the box is filled with {box['value']!r}, not the mechanical fix {want!r}")
+    # rule 7a: a row whose products file names no picture never tells the client to name pictures the way the
+    # products file names them; a rename proposal fills its box
+    pic = r.get("pictures")
+    pic_unnamed = (pic or {}).get("unnamed") or r.get("names_none")
+    if pic_unnamed and any("the way the products file names it" in t for t in texts):
+        out.append("rule 7a: the products file names no picture, and the fix says to name them the way it does")
+    if pic and pic.get("proposals") and not any(o["kind"] == "value" and o.get("value") and o["key"] == "rename"
+                                                for o in r.get("reply") or []) and not pic.get("unnamed"):
+        out.append("rule 7a: renames proposed, and the box isn't filled with the names")
+    # rule 7b: versions of one base item among the row's products are said on its face
+    if pic and pic.get("families") and not re.search(r"\bversions? of\b", r["text"]):
+        out.append("rule 7b: versions of one base item found, and the row doesn't say so")
     # rule 9: an option group row says what one is, what a missing option means on the iPad, and draws a codes box
     if str(r.get("entry") or "").startswith("option_group") and r["kind"] != "supercat":
         why = _why(r)
@@ -3711,6 +4392,10 @@ def main(argv=None) -> int:
     parser.add_argument("--day", help="the run's day in the page's file names (default: --as-of)")
     parser.add_argument("--live", help="the build-time live reads folder (rules/import_account_reads.py --batch live; "
                         "LOCKED 56(b)); with it every page is judged on its latest files at --as-of")
+    parser.add_argument("--ftp", help="the saved FTP set (raw/ftp_<day>/: <shortname>/data/, listings/, codes.json): the "
+                        "failing value of each row and the pictures folder (round 2, rules 4 and 7a)")
+    parser.add_argument("--pictures", help="the picture record reads (raw/live_<day>/pictures/: picture_candidates*, "
+                        "import_account_reads.py): pictures eCat already took (rule 7a)")
     a = parser.parse_args(argv)
     day = a.day or a.as_of
     raw = Path(a.raw).expanduser() if a.raw else PRIVATE / f"live_{a.as_of}" / "rerun"
@@ -3721,7 +4406,9 @@ def main(argv=None) -> int:
             inputs = json.loads((FIXTURES / f"{code}.json").read_text(encoding="utf-8"))
         elif a.live:  # the saved reads as history, the live reads as today (LOCKED 56(b)); one build day for all
             saved = PRIVATE / f"live_{EIGHT_AS_OF}" / EIGHT_DIR if code in DRAFTS else PRIVATE / "live_2026-11-11" / "rerun"
-            inputs = collect(Path(a.raw).expanduser() if a.raw else saved, code, a.as_of, Path(a.live).expanduser())
+            inputs = collect(Path(a.raw).expanduser() if a.raw else saved, code, a.as_of, Path(a.live).expanduser(),
+                             Path(a.ftp).expanduser() if a.ftp else None,
+                             Path(a.pictures).expanduser() if a.pictures else None)
         elif code in DRAFTS and not a.raw:  # the eight's own reads and day, whatever the six's run is
             inputs = collect(PRIVATE / f"live_{EIGHT_AS_OF}" / EIGHT_DIR, code, EIGHT_AS_OF)
         else:
