@@ -590,7 +590,7 @@ CATALOG: list[dict] = [
          match=PPFX + r"(?P<max>\d+) image limit exceeded(?:, image\(s\) \((?P<images>.*)\) not imported\.|\. \w+ \[(?P<images2>.*)\] "
                       r"not imported\.)" + BIC + "$",
          effect="value_dropped", fixer="client", line_trust="file_line",
-         matters="Reps see the product's first pictures, up to the limit; the rest named on its line are not shown.",
+         matters="Reps see the product's first pictures, as many as eCat takes; the rest named on its line are not shown.",
          row="confirm",
          say="Item {item??{item}|{row_item??{row_item}|without a number}}{line?? (line {line} of the products file)|} names more than {max} pictures; these were "
              "left off: {images??{images}|{images2}}.",
@@ -1267,10 +1267,22 @@ ROW_TEXT = {
                                       fix="Fill in the {column} on " + _L + ".",
                                       matters="eCat took that line in with that value empty, so reps see it without "
                                               "one on the iPad."),
+    # option groups in plain words (Kylor, 2026-11-20, rule 9: "by far one of the most confusing things we do"): what
+    # the group is for a rep, what a missing option means on the iPad, and a box for the missing codes (REPLY)
     "option_group_no_options": dict(yes="Yes, that group is meant to have no choices.",
-                                    fix="List that group's options on line {line}."),
+                                    fix="List that group's option codes on line {line}.",
+                                    say="The option group on line {line} of the option groups file lists no options, "
+                                        "so it came in empty.",
+                                    matters="An option group is the list of choices a rep picks from on the iPad, "
+                                            "such as a fabric or a finish; while it is empty, a product that uses it "
+                                            "shows reps that choice with nothing to pick."),
     "option_group_codes_unknown": dict(yes="Yes, the group is right without those options.",
-                                       fix="Add those options to the options file, or take them off line {line}."),
+                                       fix="Add those options to the options file, or take them off line {line}.",
+                                       say="The option group on line {line} of the option groups file lists options "
+                                           "{codes}, which aren't in your options file, so it came in without them.",
+                                       matters="An option group is the list of choices a rep picks from on the "
+                                               "iPad, such as a fabric or a finish; reps can't pick the options eCat "
+                                               "left out of it for a product that uses this group."),
     "inventory_duplicate_line": dict(yes="Yes, both lines for that item and warehouse are meant.",
                                      fix="Keep one line per item and warehouse."),
     "inventory_warehouse_unknown": dict(fix="Use a warehouse code set up in eCat on line {line}."),
@@ -1300,7 +1312,7 @@ ROW_TEXT = {
                                          "a slash or brackets in them."),
     "picture_limit": dict(yes="Yes, the first {max} pictures are enough for that item.",
                           fix="Name at most {max} pictures on that item's line.",
-                          matters="Reps see the product's first pictures on the iPad, up to the limit; the rest "
+                          matters="Reps see the product's first pictures on the iPad, as many as eCat takes; the rest "
                                   "named on its line don't show."),
     "product_text_cut": dict(yes="Yes, the cut-short {field} text is enough.",
                              fix="Shorten that item's {field} to {max} characters."),
@@ -1375,6 +1387,62 @@ ROW_TEXT = {
                                 matters="Reps don't see that picture on the iPad: eCat's step for TIFF pictures fails "
                                         "on a name with a space and tries again each time it runs."),
 }
+# The answer drawn under a client's row (Kylor, 2026-11-20, rules 3 and 8; COMMUNICATION.md "Reply forms"), by entry:
+#   value      what the "fix it for me" box asks for (a manual file only: a file that comes on a schedule is fixed in
+#              the client's system, so no box is drawn there; rule 2); "" for no box
+#   bulk       the one answer for a list (a row about more than one record): "value" (one value for all),
+#              "placeholder" (a placeholder for all, with what it stands in for), "remove" (old records: take them
+#              out), "right" (the entry's own yes for all of them)
+#   noun       what the records are, for the list's answers and the toggle
+#   prefill    the slot whose value fills the box, where the message itself carries SuperCat's suggestion (never a
+#              value the reads don't carry)
+#   codes      True: the box is the option codes to add (rule 9)
+# An entry not listed gets REPLY_DEFAULT. Every entry's yes is its own (ROW_TEXT).
+REPLY_DEFAULT = dict(value="the corrected value", bulk=("value",), noun="lines")
+REPLY = {
+    "customer_invalid": dict(value="the corrected values for customer {customer}", bulk=("value", "remove"),
+                             noun="customers"),
+    "customer_shipto_invalid": dict(value="the corrected ship-to address", bulk=("value",), noun="customers"),
+    "customer_no_shipto": dict(value="the corrected ship-to address", bulk=("value", "remove"), noun="customers"),
+    "customer_code_taken": dict(value="", bulk=("right",), noun="customers"),
+    "customer_price_level_unknown": dict(value="the price level code to use", bulk=("value",), noun="customers"),
+    "product_text_cut": dict(value="the {field} text, {max} characters at most", bulk=("right",), noun="items"),
+    "picture_limit": dict(value="", bulk=("right",), noun="items"),
+    "required_value_blank_kept": dict(value="the {column} to use", bulk=("value", "placeholder"), noun="lines"),
+    "option_group_no_options": dict(value="", bulk=(), noun="option groups", codes=True),
+    "option_group_codes_unknown": dict(value="", bulk=(), noun="option groups", codes=True, prefill="codes"),
+    "product_no_category": dict(value="the category to use", bulk=("value",), noun="items"),
+    "product_upc_length": dict(value="the barcode, 11 or 12 digits", bulk=("right",), noun="items"),
+    "inventory_arrival_date_unread": dict(value="the date, as month/day/year", bulk=("right",), noun="items"),
+    "line_value_after_quote": dict(value="", bulk=("right",), noun="lines"),
+    "line_unclosed_quote": dict(value="", bulk=("right",), noun="lines"),
+}
+# A setting eCat's own code reads for that message, offered as a box on the row (Kylor, 2026-11-20, rule 8). Offered
+# only when the message shows the setting is off (`when`: the group and the value it has with the setting off), and
+# cited by the server lines that read it (CODE_AT).
+SETTINGS = {
+    "picture_limit": dict(setting="enable_twelve_product_images", when=("max", "6"),
+                          offer="Turn on 12 pictures per product for me (eCat then shows up to 12 for each item).",
+                          limit=12,
+                          code=["app/models/importer.rb:81-87", "app/models/importer/product_importer_orig.rb:503",
+                                "app/models/product.rb:940"]),
+}
+
+
+def reply_of(entry: dict) -> dict:
+    """The entry's answer: its REPLY line over REPLY_DEFAULT."""
+    return dict(REPLY_DEFAULT, **REPLY.get(entry["id"], {}))
+
+
+def setting_for(entry: dict, groups: dict) -> dict | None:
+    """The setting that solves this message, when the message shows it off (SETTINGS)."""
+    setting_ = SETTINGS.get(entry["id"])
+    if not setting_:
+        return None
+    g, off = setting_["when"]
+    return setting_ if str(groups.get(g) or "") == off else None
+
+
 # Entries whose row is support-only: no rep or office sees a difference (Kylor: a warning on a line that still came in
 # is support-only unless a rep sees a difference). A code in the file twice keeps its first copy.
 SUPPORT_ONLY = ("taxonomy_code_twice", "option_group_twice")

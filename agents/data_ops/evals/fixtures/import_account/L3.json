@@ -1,7 +1,7 @@
 {
  "code": "L3",
  "as_of": "2026-11-19",
- "version": "0.10",
+ "version": "0.11",
  "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","px1_files":"ok","a1_orders":"ok","a1_waiting":"ok","a1_failed":"ok","ot6_sent":"ok","recipients":"ok","l4_held":"ok","live_days":"ok","live_latest":"ok","live_setup":"ok","live_orders_now":"ok","live_orders_waiting_now":"ok","live_unsaved_now":"ok","empty_groups":"not read","pictures_named":"not read","product_names":"not read","unsaved_orders":"ok","follows_products":"ok","order_fields":"not read","census":"ok","subscriptions":"ok"},
  "text_from": "2026-09-29",
  "messages": [

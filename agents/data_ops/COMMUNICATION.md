@@ -158,6 +158,28 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
   SuperCat's to-do in the support file. A warning on a line that still came in is support-only unless a rep sees a
   difference, and every row's why names what a rep or the office sees. (Nov 20)
 
+**Reply forms (2026-11-20, Kylor's read of the 11-20d pages: "in a really good spot"; `plan/tasks/PLUMBING.md`, last
+section; each rule is general, every client gets it, none is written for one client)**
+- **Products by item code.** A list on a row's face names products by item code only; the descriptions go in the
+  toggle. (Nov 20, rule 1)
+- **The fix follows how the file arrives.** A file that comes on a schedule from the client's system is fixed in that
+  system: a fix made only in eCat is overwritten by the next file, and the next file is checked again. A manual or
+  one-off file is fixed either by giving SuperCat the value, which SuperCat puts in, or by correcting the file: where
+  and how. The schedule is read from the file's own history, never guessed. (Nov 20, rule 2)
+- **Every row can be answered on the page.** The answer comes from the row's catalog entry: a value box for "fix it
+  for me", filled with SuperCat's suggestion where the reads carry one (never an invented value); "I'll fix it in my
+  system" (the next file is checked again); "this is right as it is". A "check whether" step becomes a box ("it's in
+  Business Central: stop flagging"). A list gets one answer for all of it: one value, a placeholder, or "old
+  customers: take them out". The answer is drawn, under the row's toggle: nothing is wired and nothing is sent.
+  (Nov 20, rule 3)
+- **Every affected record in the toggle.** The row's toggle lists every record it is about, comma-separated, or says
+  how many of them the reads name. (Nov 20, rule 5)
+- **The ERP backlog is a small table.** Reason, orders, what to do: one plain line per reason. (Nov 20, rule 6)
+- **A setting that solves it is offered as a box.** Only a setting eCat's own code reads for that message, cited by
+  its file and line ("more than 6 pictures": turn on 12 pictures). (Nov 20, rule 8)
+- **Option groups in plain words.** "By far one of the most confusing things we do": the row says what an option
+  group is, what one missing options means on the iPad, and draws a box for the missing codes. (Nov 20, rule 9)
+
 ## Two rewrites, from the rerun page
 
 - Before: "Your ERP refused 4 orders from your reps."
@@ -171,7 +193,7 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-301 patterns: 17 row situations (opener, why it matters, numbered steps, on record), 123 sentence situations, and 161 words, headings and phrases that fill other patterns' slots.
+337 patterns: 17 row situations (opener, why it matters, numbered steps, on record), 123 sentence situations, and 197 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -457,7 +479,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - short: {short}
   - many: {many}
 - `row.rollup` (rests on: **The issue leads.**)
-  - opener: {count}{money??, {total:money} together|}, from {first:day} to {last:day}, {all?isn't|aren't} in {erp}:
+  - opener: {money??{total:money} in {kinds}|{kinds:cap}} since {first:day} {all?isn't|aren't} in {erp}:
   - more 1: {reasons}
   - more 2: {listed}
   - why: {matters}
@@ -650,6 +672,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `rollup.zero`: whether {n?an order|orders} with no amount, sent from an iPad but not saved, {n?was|were} meant as {n?a real order|real orders} (rests on: **Counts that show how we checked stay in the proof:**)
 
 **older**
+- `older.count_kinds`: {orders??orders{quotes?? and quotes|}|quotes} (rests on: **Counts that show how we checked stay in the proof:**)
 - `older.count_mixed`: {orders??{orders:n:order}{quotes?? and {quotes:n:quote}|}|{quotes:n:quote}} (rests on: **Counts that show how we checked stay in the proof:**)
 - `older.after_live`: These aren't from before {erp} went live: {erp} answered each one itself, and it took {exported} orders from eCat in the last six months. (rests on: **A support note talks about the client, not to them:**)
 - `older.count`: {quotes??{orders:n:order} and {quotes:n:quote}|{all} orders} (rests on: **Counts that show how we checked stay in the proof:**)
@@ -669,9 +692,54 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `script.other`: Your order item numbers are built by a script from the options picked. (rests on: **Written for the client,**)
 
 **fixm**
-- `fixm.client_auto`: Make the change in {source:your}: it sends the {file:lower} file {every}, so the next file brings it in. (rests on: **Written for the client,**)
-- `fixm.client`: Make the change in the {file:lower} file, then send the file again. (rests on: **Written for the client,**)
+- `fixm.client_auto`: Make the change in {source:your}: it sends the {file:lower} file {every}, so a change made only in eCat is overwritten by the next file. The next file is checked again. (rests on: **The fix follows how the file arrives.**)
+- `fixm.client`: The {file:lower} file is a manual import: {value??give SuperCat the value in the answer below, or correct|correct} {where} in the {file:lower} file and upload the file again. (rests on: **The fix follows how the file arrives.**)
 - `fixm.folder`: It shows on the iPad after the next pictures update. (rests on: **Written for the client,**)
+
+**every**
+- `every.day`: each day (rests on: **The fix follows how the file arrives.**)
+- `every.weekday`: each weekday (rests on: **The fix follows how the file arrives.**)
+- `every.many`: several times a day (rests on: **The fix follows how the file arrives.**)
+- `every.week`: each week (rests on: **The fix follows how the file arrives.**)
+
+**where**
+- `where.line`: line {line} (rests on: **The fix follows how the file arrives.**)
+- `where.that`: that line (rests on: **The fix follows how the file arrives.**)
+
+**reply**
+- `reply.head`: Your answer: (rests on: **Every row can be answered on the page.**)
+- `reply.value`: Fix it for me, with this value{what?? ({what})|}: (rests on: **Every row can be answered on the page.**)
+- `reply.self_auto`: I'll fix it in {source:my}; the next {file:lower} file is checked again. (rests on: **The fix follows how the file arrives.**)
+- `reply.self_manual`: I'll correct it in the {file:lower} file myself and upload it again. (rests on: **The fix follows how the file arrives.**)
+- `reply.self_folder`: I'll upload them to the FTP pictures folder myself, each named the way the products file names it. (rests on: **Every row can be answered on the page.**)
+- `reply.self_send`: I'll send SuperCat {what} by item code. (rests on: **Every row can be answered on the page.**)
+- `reply.right`: {x} (rests on: **Every row can be answered on the page.**)
+- `reply.right_default`: This is right as it is: stop flagging it. (rests on: **Every row can be answered on the page.**)
+- `reply.check_in`: {n?It's|They're} already in {erp}: stop flagging {n?it|them}. (rests on: **Every row can be answered on the page.**)
+- `reply.check_real`: {n?It wasn't a real order|They weren't real orders}: stop flagging {n?it|them}. (rests on: **Every row can be answered on the page.**)
+- `reply.recover`: Recover {n?it|them} for me from Order Recovery. (rests on: **Every row can be answered on the page.**)
+- `reply.resend`: Resend {n?it|them} for me. (rests on: **Every row can be answered on the page.**)
+- `reply.self_order`: I'll make the change and click Resend order myself. (rests on: **Every row can be answered on the page.**)
+- `reply.self_orders`: I'll make each fix and click Resend order on each one myself. (rests on: **Every row can be answered on the page.**)
+- `reply.order_value`: Fix it for me and resend it, with this {what}: (rests on: **Every row can be answered on the page.**)
+- `reply.not_wanted`: {n?It isn't|They aren't} wanted in {erp} any more: stop flagging {n?it|them}. (rests on: **Every row can be answered on the page.**)
+- `reply.bulk_value`: One value for these {n:num}: (rests on: **Every row can be answered on the page.**)
+- `reply.bulk_placeholder`: A placeholder for these {n:num}{what?? ({what})|}: (rests on: **Every row can be answered on the page.**)
+- `reply.bulk_remove`: They're old {noun}: take them out and stop flagging them. (rests on: **Every row can be answered on the page.**)
+- `reply.bulk_right`: For these {n:num}: {x} (rests on: **Every row can be answered on the page.**)
+- `reply.setting`: {x} (rests on: **A setting that solves it is offered as a box.**)
+- `reply.codes`: The option codes {group??group {group}|this group} should list: (rests on: **Option groups in plain words.**)
+- `reply.codes_add`: The options to add to the options file, each with its name: (rests on: **Option groups in plain words.**)
+- `reply.self_resend`: I'll click Resend order myself. (rests on: **Every row can be answered on the page.**)
+
+**rec**
+- `rec.all`: The {n:num} {noun}: {items:comma}. (rests on: **Every affected record in the toggle.**)
+- `rec.some`: {k:num} of the {n:num} {noun}, by item code: {items:comma}. (rests on: **Every affected record in the toggle.**)
+- `rec.short`: The reads name {k:num} of the {n:num} {noun} the row counts; the row's toggle lists those and says so. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+
+**table**
+- `table.head`: | Why | Orders | What to do (rests on: **The ERP backlog is a small table.**)
+- `table.row`: | {reason} | {count} | {todo} (rests on: **The ERP backlog is a small table.**)
 <!-- end of the pattern list -->
 
 ## What never changes

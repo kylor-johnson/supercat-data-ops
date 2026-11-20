@@ -23,6 +23,7 @@ Slots, in a pattern's words:
     {x:comma}           a list joined with commas only
     {x:or}              a list joined with commas and "or"
     {x:your}            a record's "the client's ERP" as the client says it: "your ERP"
+    {x:my}              the same in the client's own voice, on a reply form: "my ERP"
     {x:lower}           lower case; {x:cap} first letter capital; {x:words} One, Two ... Ten
     {x:n:order}         a count and its noun: 1 order, 2 orders; {x:n:person/people} for an irregular plural
     {x?one|many}        the first branch when x is one (1, a one-item list, True), else the second
@@ -136,6 +137,9 @@ def _fmt(v, how: str, arg: str | None) -> str:
     if how == "your":  # the client's own system, as the client says it ("your ERP"; COMMUNICATION.md, "your")
         s = str(v)
         return "your " + s[len("the client's "):] if s.startswith("the client's ") else s
+    if how == "my":  # the client's own system in the client's own voice, on a reply form ("my ERP")
+        s = str(v)
+        return "my " + s[len("the client's "):] if s.startswith("the client's ") else s
     if how == "words":
         return WORDS.get(int(v), str(v))
     if how == "n":
@@ -245,6 +249,14 @@ CALLS = {
     "related": "**A related item asks one question:**",
     "lost": "**A lost or unsaved order: confirm, check, recover:**",
     "fixing": "**SuperCat is fixing:**",
+    # Kylor's read of the 11-20d pages (2026-11-20; plan/tasks/PLUMBING.md, last section), round 1
+    "codes": "**Products by item code.**",
+    "cadence": "**The fix follows how the file arrives.**",
+    "reply": "**Every row can be answered on the page.**",
+    "records": "**Every affected record in the toggle.**",
+    "backlog": "**The ERP backlog is a small table.**",
+    "setting_box": "**A setting that solves it is offered as a box.**",
+    "options": "**Option groups in plain words.**",
     # LOCKED 54(b), as the generated pattern list states it: the draft pages' placeholder for a situation with no
     # pattern (the orchestrator's rulings on Builder A's stop, 6) rests on it
     "nopattern": "A situation with no pattern fails the build and is listed for Kylor.",
@@ -814,14 +826,15 @@ PATTERNS: dict[str, dict] = {
     # a backlog: orders stuck for one reason from before the window, or more than three of a kind (PLUMBING, cause 4)
     "row.rollup": {
         "cites": "lead",
-        "opener": "{count}{money??, {total:money} together|}, from {first:day} to {last:day}, {all?isn't|aren't} in "
-                  "{erp}:",
+        # the count is each reason's, in the table below the opener (rule 6); the opener says how much and since when
+        "opener": "{money??{total:money} in {kinds}|{kinds:cap}} since {first:day} {all?isn't|aren't} in {erp}:",
         "more": ["{reasons}", "{listed}"],
         "why": "{matters}",
         "yes": "Yes, {all?it stays|they stay} out of {erp}: {all?it isn't|they aren't} wanted there.",
         "steps": ["{s1}", "{s2}", "{s3}", "{s4}"],
         "short": "{short}", "many": "{short}"},
     "rollup.reason": {"cites": "counts", "text": "{count}: {say}"},
+    "older.count_kinds": {"cites": "counts", "text": "{orders??orders{quotes?? and quotes|}|quotes}"},
     "rollup.listed": {"cites": "counts", "text": "{noun:cap} {number}: {head}."},
     "older.count_mixed": {"cites": "counts", "text": "{orders??{orders:n:order}{quotes?? and {quotes:n:quote}|}|"
                           "{quotes:n:quote}}"},
@@ -895,10 +908,64 @@ PATTERNS: dict[str, dict] = {
                             "that part."},
     "script.every": {"cites": "client", "text": "Your order item numbers are built from the options picked."},
     "script.other": {"cites": "client", "text": "Your order item numbers are built by a script from the options picked."},
-    "fixm.client_auto": {"cites": "client", "text": "Make the change in {source:your}: it sends the {file:lower} file "
-                         "{every}, so the next file brings it in."},
-    "fixm.client": {"cites": "client", "text": "Make the change in the {file:lower} file, then send the file again."},
+    # the fix follows how the file arrives (Kylor, 2026-11-20, rule 2): a file that comes on a schedule from the client's
+    # system is fixed there, since the next file overwrites a fix made only in eCat; a manual file is fixed by giving
+    # SuperCat the value or by correcting the file. The schedule is read from the file's own history (FEED_CADENCE).
+    "fixm.client_auto": {"cites": "cadence", "text": "Make the change in {source:your}: it sends the {file:lower} file "
+                         "{every}, so a change made only in eCat is overwritten by the next file. The next file is "
+                         "checked again."},
+    "fixm.client": {"cites": "cadence", "text": "The {file:lower} file is a manual import: {value??give SuperCat the "
+                    "value in the answer below, or correct|correct} {where} in the {file:lower} file and upload the "
+                    "file again."},
     "fixm.folder": {"cites": "client", "text": "It shows on the iPad after the next pictures update."},
+    "every.day": {"cites": "cadence", "text": "each day"},
+    "every.weekday": {"cites": "cadence", "text": "each weekday"},
+    "every.many": {"cites": "cadence", "text": "several times a day"},
+    "every.week": {"cites": "cadence", "text": "each week"},
+    "where.line": {"cites": "cadence", "text": "line {line}"},
+    "where.that": {"cites": "cadence", "text": "that line"},
+
+    # ---------------------------------------------------------------- the answer drawn under each row (Kylor,
+    # 2026-11-20, rule 3): every row can be answered on the page; the forms come from the row's catalog entry. Drawn
+    # only: disabled controls in no form, nothing is sent.
+    "reply.head": {"cites": "reply", "text": "Your answer:"},
+    "reply.value": {"cites": "reply", "text": "Fix it for me, with this value{what?? ({what})|}:"},
+    "reply.self_auto": {"cites": "cadence", "text": "I'll fix it in {source:my}; the next {file:lower} file is checked "
+                        "again."},
+    "reply.self_manual": {"cites": "cadence", "text": "I'll correct it in the {file:lower} file myself and upload it "
+                          "again."},
+    "reply.self_folder": {"cites": "reply", "text": "I'll upload them to the FTP pictures folder myself, each named the "
+                          "way the products file names it."},
+    "reply.self_send": {"cites": "reply", "text": "I'll send SuperCat {what} by item code."},
+    "reply.right": {"cites": "reply", "text": "{x}"},
+    "reply.right_default": {"cites": "reply", "text": "This is right as it is: stop flagging it."},
+    "reply.check_in": {"cites": "reply", "text": "{n?It's|They're} already in {erp}: stop flagging {n?it|them}."},
+    "reply.check_real": {"cites": "reply", "text": "{n?It wasn't a real order|They weren't real orders}: stop "
+                         "flagging {n?it|them}."},
+    "reply.recover": {"cites": "reply", "text": "Recover {n?it|them} for me from Order Recovery."},
+    "reply.resend": {"cites": "reply", "text": "Resend {n?it|them} for me."},
+    "reply.self_order": {"cites": "reply", "text": "I'll make the change and click Resend order myself."},
+    "reply.self_orders": {"cites": "reply", "text": "I'll make each fix and click Resend order on each one myself."},
+    "reply.order_value": {"cites": "reply", "text": "Fix it for me and resend it, with this {what}:"},
+    "reply.not_wanted": {"cites": "reply", "text": "{n?It isn't|They aren't} wanted in {erp} any more: stop flagging "
+                         "{n?it|them}."},
+    "reply.bulk_value": {"cites": "reply", "text": "One value for these {n:num}:"},
+    "reply.bulk_placeholder": {"cites": "reply", "text": "A placeholder for these {n:num}{what?? ({what})|}:"},
+    "reply.bulk_remove": {"cites": "reply", "text": "They're old {noun}: take them out and stop flagging them."},
+    "reply.bulk_right": {"cites": "reply", "text": "For these {n:num}: {x}"},
+    "reply.setting": {"cites": "setting_box", "text": "{x}"},
+    "reply.codes": {"cites": "options", "text": "The option codes {group??group {group}|this group} should list:"},
+    "reply.codes_add": {"cites": "options", "text": "The options to add to the options file, each with its name:"},
+    "reply.self_resend": {"cites": "reply", "text": "I'll click Resend order myself."},
+
+    # ---------------------------------------------------------------- every affected record, in the row's toggle (rule 5)
+    "rec.all": {"cites": "records", "text": "The {n:num} {noun}: {items:comma}."},
+    "rec.some": {"cites": "records", "text": "{k:num} of the {n:num} {noun}, by item code: {items:comma}."},
+    "rec.short": {"cites": "support", "text": "The reads name {k:num} of the {n:num} {noun} the row counts; the row's "
+                  "toggle lists those and says so."},
+    # ---------------------------------------------------------------- the ERP backlog as a small table (rule 6)
+    "table.head": {"cites": "backlog", "text": "| Why | Orders | What to do"},
+    "table.row": {"cites": "backlog", "text": "| {reason} | {count} | {todo}"},
     # a draft's catch-all message (eCat's own words only), by kind: the situation its placeholder row names; the same
     # kind across clients is one situation on the list for Kylor (rules/import_account.py, MSG_KINDS)
 }
@@ -921,7 +988,7 @@ def banned_hits(text: str) -> list[str]:
     return [b for b in BANNED if re.search(r"(?<![A-Za-z])" + re.escape(b) + r"(?![A-Za-z])", text, re.I)]
 
 PHRASES = ("word.", "head.", "part.", "cond.", "box.", "sender.", "name.", "plain.", "lacks.", "reason.", "left.", "fixd.", "fix.",
-           "why.", "short.", "wrong.", "fixm.", "fixk.", "script.", "msg.rest_", "lead.whole", "lead.pictures", "lead.since", "msg.unread.", "count.nights.", "orders.went.",
+           "why.", "short.", "wrong.", "fixm.", "every.", "where.", "reply.", "rec.", "table.", "group.", "fixk.", "script.", "msg.rest_", "lead.whole", "lead.pictures", "lead.since", "msg.unread.", "count.nights.", "orders.went.",
            "orders.list.", "orders.resub_known.", "emails.cost_", "setting.", "again.", "ongoing.", "older.count", "zero.bit",
            "quiet.")
 

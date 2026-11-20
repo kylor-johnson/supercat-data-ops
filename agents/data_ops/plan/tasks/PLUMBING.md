@@ -157,3 +157,28 @@ His notes are client by client; each is one of these rules (no rule is named for
 8. **A setting that solves it is offered as a box.** Verified: `importer.rb:81` `max_product_images` is 12 with
    `enable_twelve_product_images`, else 6; L11's "more than 6 pictures" becomes "turn on 12 pictures?".
 9. **Option groups in plain words**: what a group missing options means on the iPad, plus a box for the missing codes.
+
+### Round 1 built (2026-11-20, builder): rules 1, 2, 3, 5, 6, 8 and 9
+
+Offline from the saved reads; pages `runs/import_account_2026-11-20e/` (same command, `--day 2026-11-20e`). Each rule is
+general, cited to `COMMUNICATION.md` "Reply forms", and gated in `import_account.reply_gate` (row level) with seeded wrong
+cases in `rules/test_page_gates.py` (24), `rules/test_message_catalog.py` (`check_reply`, 7) and
+`rules/test_erp_replies.py` (`check_backlog_and_reply`, 4). Golden set v0.65, class 49, logged in
+`evals/REGROUND_CHANGES.md` (`evals/extract/import_account_reply_forms_build.py`).
+1. Item codes on the face; the toggle lists `code (description)` where a description was read.
+2. `feed_cadence` reads each file's last 28 days of loads: scheduled (in on 75% of days or weekdays, or weekly on one
+   weekday) is fixed in the client's system ("overwritten by the next file ... checked again", no value box); manual is
+   "give SuperCat the value, or correct line N and upload the file again".
+3. `_attach_reply` draws the answer under each row's toggle from its catalog entry (`message_catalog.REPLY`,
+   `erp_replies.KIND_REPLY`/`ENTRY_REPLY`): value box, "I'll fix it in my system", "right as it is", check steps as boxes,
+   one answer for a list. Disabled controls, no form, no button (page_gate). No value is invented: the only prefills are
+   the option codes eCat's own messages name.
+5. Every record the row counts in its Details toggle; where the reads name fewer (L7 pictures 5,033 of 5,037; L4 stories
+   from the 12-row follows read), the toggle says how many and the support file says so.
+6. Every backlog rollup is a table on the face: Why | Orders | What to do (`erp_replies.do_line`, `ENTRY_WHY`); the
+   counts must add up to the orders listed. "Reason" is a banned client word, so the column is "Why".
+8. `message_catalog.SETTINGS`: `picture_limit` offers "turn on 12 pictures" when the message says 6, cited
+   `app/models/importer.rb:81-87`, `product_importer_orig.rb:503`, `product.rb:940` (checked against `2989a5e11`).
+9. Both option-group entries say what an option group is on the iPad and draw a box for the codes (one per group the
+   empty_groups read names; the missing codes filled in from eCat's messages).
+The face counter now counts words, not a table's "|" marks. Not done here (rounds 2 and 3): rules 4 and 7.

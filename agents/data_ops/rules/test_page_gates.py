@@ -18,6 +18,7 @@ Each rule has a seeded wrong case that must fail.
 from __future__ import annotations
 
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -30,7 +31,7 @@ import test_face_budget  # noqa: E402
 
 
 def main() -> int:
-    fails = []
+    fails, accs = [], {}
     if test_face_budget.main():
         fails.append("face budget")
     for code in ia.SIX + ia.DRAFTS:
@@ -48,6 +49,8 @@ def main() -> int:
         fails += [f"row gate: {h}" for h in ia.row_gate(acc)]
         if code == "L13":
             seeded_rows(acc, fails)
+        accs[code] = acc
+    seeded_replies(accs, fails)
     # seeded wrong cases: each must fail its gate
     for b in P.BANNED:
         if not ia.page_gate(f"<p>Something {b} here.</p>", private=False):
@@ -73,7 +76,8 @@ def main() -> int:
     for f in fails:
         print("PAGE GATES FAIL: " + f)
     print(f"PAGE GATES: {'FAIL' if fails else 'PASS'} (face budget {P.FACE_WORDS}, {len(P.BANNED)} flagged phrases, "
-          f"private names, PLUMBING E row gates)")
+          f"private names, PLUMBING E row gates, Kylor's Nov 20 rules 1, 2, 3, 5, 6, 8 and 9 with {SEEDED} seeded "
+          f"wrong cases)")
     return 1 if fails else 0
 
 
@@ -103,6 +107,100 @@ def seeded_rows(acc: dict, fails: list) -> None:
     row["kind"] = "supercat"
     if not ia.row_gate(bad):
         fails.append("row gate: a SuperCat row with yes and no boxes not caught")
+
+
+SEEDED = 0
+
+
+def _row(accs, code, pred):
+    """The (line, row) of a fixture page whose row passes pred."""
+    return next((ln, r) for ln in accs[code]["lines"] for r in ln["rows"] if pred(ln, r))
+
+
+def seeded_replies(accs: dict, fails: list) -> None:
+    """Kylor's rules of 2026-11-20 (round 1), each with seeded wrong cases cut from a real fixture row: each must fail
+    import_account.reply_gate, and the real row must pass it."""
+    import copy
+    global SEEDED
+    cases = []
+
+    def case(what, code, pred, bend):
+        ln, r = _row(accs, code, pred)
+        if ia.reply_gate(ln, r):
+            fails.append(f"seeded {what}: the real row already fails: {ia.reply_gate(ln, r)}")
+            return
+        ln2, r2 = copy.deepcopy(ln), copy.deepcopy(r)
+        bend(ln2, r2)
+        cases.append(what)
+        if not ia.reply_gate(ln2, r2):
+            fails.append(f"seeded wrong case not caught: {what}")
+
+    pic = lambda ln, r: r.get("pattern") == "row.no_picture"  # noqa: E731
+    # rule 1: a description on the face
+    case("rule 1: a product's description on the face", "L7", pic,
+         lambda ln, r: r.update(text=r["text"].replace(r["records"]["all"][0], '"Aspen End Table" (' +
+                                                         r["records"]["all"][0] + ")", 1)))
+    case("rule 1: a description read for the toggle shown on the face", "L4",
+         lambda ln, r: r.get("pattern") == "row.no_story" and (r.get("records") or {}).get("names"),
+         lambda ln, r: r.update(text=r["text"].split("\n")[0] + " " + next(iter(r["records"]["names"].values())) +
+                                "\n" + "\n".join(r["text"].split("\n")[1:])))
+    # rule 2: the fix against the file's own history
+    auto = lambda ln, r: r.get("fix_mode") == "auto"  # noqa: E731
+    manual = lambda ln, r: r.get("fix_mode") == "manual"  # noqa: E731
+    case("rule 2: a scheduled file told to send the file again", "L6", auto,
+         lambda ln, r: r.update(fix_mode="manual"))
+    case("rule 2: a manual file told its system overwrites it", "L9", manual,
+         lambda ln, r: r.update(fix_mode="auto"))
+    case("rule 2: a scheduled file's fix that isn't in the client's system", "L6", auto,
+         lambda ln, r: r.update(text=r["text"].replace("overwritten by the next file", "brought in")))
+    case("rule 2: a value box on a scheduled file", "L6", auto,
+         lambda ln, r: r["reply"].append({"kind": "value", "text": "Fix it for me:", "value": "", "key": "value"}))
+    # rule 3: every row can be answered
+    case("rule 3: a row with no answer", "L2", lambda ln, r: r["kind"] == "attention", lambda ln, r: r.update(reply=[]))
+    case("rule 3: an attention row nothing stops flagging", "L1", lambda ln, r: r["kind"] == "attention",
+         lambda ln, r: r.update(reply=[o for o in r["reply"] if o["key"] != "right" and not
+                                       o["key"].startswith(("check:", "bulk:remove"))]))
+    case("rule 3: a check step with no box", "L5", lambda ln, r: any(o["key"] == "check:in" for o in r["reply"]),
+         lambda ln, r: r.update(reply=[o for o in r["reply"] if not o["key"].startswith("check:")]))
+    case("rule 3: a list with no answer for all of it", "L2",
+         lambda ln, r: r["kind"] == "attention" and (r.get("records") or {}).get("n", 0) > 1,
+         lambda ln, r: r.update(reply=[o for o in r["reply"] if not o["key"].startswith("bulk:")]))
+    case("rule 3: a SuperCat row with an answer", "L7", lambda ln, r: r["kind"] == "supercat",
+         lambda ln, r: r.update(reply=[{"kind": "radio", "text": "x", "value": None, "key": "self"}]))
+    case("rule 3: no 'I'll fix it in my system' on a scheduled file", "L13", auto,
+         lambda ln, r: r.update(reply=[o for o in r["reply"] if o["key"] != "self"]))
+    # rule 5: every record in the toggle
+    case("rule 5: 'and N more' with no list", "L11", pic,
+         lambda ln, r: r.update(details=[d for d in r["details"] if not d.get("pattern", "").startswith("rec.")]))
+    case("rule 5: a list that is short of its count", "L5", pic,
+         lambda ln, r: [d.update(items=d["items"] - 1) for d in r["details"] if d.get("pattern") == "rec.all"])
+    case("rule 5: a part list that doesn't say so", "L7", pic,
+         lambda ln, r: [d.update(short=0) for d in r["details"] if d.get("pattern") == "rec.some"])
+    # rule 6: the backlog table
+    roll = lambda ln, r: r.get("pattern") == "row.rollup"  # noqa: E731
+    case("rule 6: a backlog with no table", "L2", roll,
+         lambda ln, r: r.update(text="\n".join(x for x in r["text"].split("\n") if not x.startswith("| "))))
+    case("rule 6: a table row with no what-to-do", "L7", roll,
+         lambda ln, r: r.update(text=re.sub(r"(?m)^(\| [^|]+ \| [^|]+ \| ).*$", r"\1 ", r["text"], count=1)))
+    case("rule 6: table counts that don't add up", "L2", roll,
+         lambda ln, r: r.update(text=r["text"].replace("| 5 orders |", "| 6 orders |", 1)))
+    # rule 8: the setting that solves it
+    lim = lambda ln, r: r.get("entry") == "picture_limit"  # noqa: E731
+    case("rule 8: the picture setting not offered", "L11", lim,
+         lambda ln, r: r.update(reply=[o for o in r["reply"] if not o["key"].startswith("setting:")]))
+    # rule 9: option groups in plain words
+    grp = lambda ln, r: str(r.get("entry") or "").startswith("option_group")  # noqa: E731
+    case("rule 9: an option group row with no codes box", "L10", grp,
+         lambda ln, r: r.update(reply=[o for o in r["reply"] if not o["key"].startswith("codes:")]))
+    case("rule 9: an option group row that doesn't say what one is", "L13", grp,
+         lambda ln, r: r.update(text=r["text"].replace(ia.OPTION_GROUP_WHAT, "The group")))
+    # the drawing sends nothing: a form, a button or a live control fails the page
+    for page, what in (("<form action='x'><input type='text' disabled></form>", "a form"),
+                       ("<input type='checkbox'>", "a live control"), ("<button>Send</button>", "a button")):
+        cases.append(what)
+        if not ia.page_gate(page, private=False):
+            fails.append(f"seeded wrong case not caught: {what}")
+    SEEDED = len(cases)
 
 
 if __name__ == "__main__":

@@ -361,8 +361,103 @@ def seeded_row_text() -> list[str]:
     return [f"seeded case not caught: {k}" for k, c in cases.items() if not check_row_text([c])]
 
 
+BULKS = ("value", "placeholder", "remove", "right")
+
+
+def check_reply(reply=None, settings=None, catalog=None) -> list[str]:
+    """The answers drawn under a row (Kylor, 2026-11-20, rules 3, 8 and 9): every REPLY line names a catalog entry, its
+    bulk answers are known ones, a prefilled box takes its value from a group the entry's message carries, and every
+    option-group entry that can be a client row draws a codes box and says what an option group is on the iPad; every
+    SETTINGS line names an entry, a group of its message, and server lines to cite."""
+    bad = []
+    reply = MC.REPLY if reply is None else reply
+    settings = MC.SETTINGS if settings is None else settings
+    by_id = {e["id"]: e for e in (catalog or MC.CATALOG)}
+    for k, v in reply.items():
+        e = by_id.get(k)
+        if not e:
+            bad.append(f"REPLY {k}: no such entry")
+            continue
+        groups = set(re.compile(e["match"]).groupindex)
+        if any(b not in BULKS for b in v.get("bulk", ())):
+            bad.append(f"REPLY {k}: an unknown bulk answer in {v.get('bulk')}")
+        if v.get("prefill") and v["prefill"] not in groups:
+            bad.append(f"REPLY {k}: prefills from {v['prefill']!r}, which its message doesn't carry")
+        for slot in P.slots_of(v.get("value") or ""):
+            if slot not in groups:
+                bad.append(f"REPLY {k}: its box names {{{slot}}}, which its message doesn't carry")
+    for e in (catalog or MC.CATALOG):
+        rows = set(e["row"].values()) if isinstance(e["row"], dict) else {e["row"]}
+        if e["id"].startswith("option_group") and rows - {"support_only"}:
+            if not dict(MC.REPLY_DEFAULT, **reply.get(e["id"], {})).get("codes"):
+                bad.append(f"{e['id']}: an option group row with no codes box (rule 9)")
+            if "An option group is the list of choices" not in (e.get("matters") or "") or "iPad" not in e["matters"]:
+                bad.append(f"{e['id']}: doesn't say what an option group is on the iPad (rule 9)")
+    for k, setting_ in settings.items():
+        e = by_id.get(k)
+        if not e:
+            bad.append(f"SETTINGS {k}: no such entry")
+            continue
+        if setting_["when"][0] not in re.compile(e["match"]).groupindex:
+            bad.append(f"SETTINGS {k}: its condition reads {setting_['when'][0]!r}, which the message doesn't carry")
+        if not setting_.get("code") or not all(re.match(r"^app/[\w/]+\.rb:\d+(?:-\d+)?$", c) for c in setting_["code"]):
+            bad.append(f"SETTINGS {k}: no server lines to cite")
+        if not setting_.get("setting") or not setting_.get("offer"):
+            bad.append(f"SETTINGS {k}: no setting or no offer")
+    return bad
+
+
+def seeded_reply() -> list[str]:
+    """Each rule of check_reply catches its seeded wrong case."""
+    og = dict(MC.BY_ID["option_group_no_options"])
+    cases = {"unknown entry": dict(reply={"no_such_entry": {}}),
+             "unknown bulk": dict(reply={"customer_invalid": dict(bulk=("everything",))}),
+             "prefill from nothing": dict(reply={"customer_invalid": dict(prefill="email")}),
+             "codes box missing": dict(reply={"option_group_no_options": dict(codes=False)}),
+             "option group not explained": dict(reply={}, catalog=[dict(og, matters="It came in empty.")]),
+             "setting without lines": dict(reply={}, settings={"picture_limit": dict(MC.SETTINGS["picture_limit"],
+                                                                                      code=[])}),
+             "setting on a group the message lacks": dict(reply={}, settings={"picture_limit": dict(
+                 MC.SETTINGS["picture_limit"], when=("width", "6"))})}
+    out = []
+    for k, c in cases.items():
+        cat = c.get("catalog")
+        if cat:
+            cat = cat + [e for e in MC.CATALOG if e["id"] != cat[0]["id"]]
+        if not check_reply(c.get("reply"), c.get("settings", {}), cat):
+            out.append(f"seeded case not caught: {k}")
+    return out
+
+
+def check_setting_cites() -> tuple[list[str], int]:
+    """Each SETTINGS line's server cite is a file at CODE_AT that reads the setting at the cited lines."""
+    if not (SERVER / ".git").exists():
+        print("NOT CHECKED: setting cites against supercat_server (no checkout on this machine)")
+        return [], 0
+    bad, n = [], 0
+    for k, setting_ in MC.SETTINGS.items():
+        for c in setting_["code"]:
+            path, _, lines = c.partition(":")
+            r = subprocess.run(["git", "-C", str(SERVER), "show", f"{MC.CODE_AT}:{path}"], capture_output=True,
+                               text=True)
+            n += 1
+            if r.returncode:
+                bad.append(f"SETTINGS {k}: {path} not at {MC.CODE_AT}")
+                continue
+            lo, hi = (int(x) for x in (lines.split("-") + [lines])[:2])
+            body = "\n".join(r.stdout.splitlines()[lo - 1:hi])
+            if setting_["setting"] not in body and "max_product_images" not in body:
+                bad.append(f"SETTINGS {k}: {c} doesn't read {setting_['setting']}")
+    return bad, n
+
+
 def run() -> list[str]:
-    bad = check_entries() + check_names() + check_reader() + check_fixture() + check_row_text() + seeded_row_text()
+    bad = check_entries() + check_names() + check_reader() + check_fixture() + check_row_text() + seeded_row_text() + \
+        check_reply() + seeded_reply()
+    set_bad, sn = check_setting_cites()
+    if sn:
+        print(f"setting cites: evaluated {sn} of {sum(len(setting_['code']) for setting_ in MC.SETTINGS.values())}")
+    bad += set_bad
     code_bad, n = check_code_cites()
     if n:
         print(f"code cites: evaluated {n} of {sum(len(e['code']) for e in MC.CATALOG)}")

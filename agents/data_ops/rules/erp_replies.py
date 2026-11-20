@@ -615,6 +615,96 @@ KIND_STEPS = {
               "Orders → Orders."],
 }
 
+# What to do, in one plain line, for the ERP backlog's table (Kylor, 2026-11-20, rule 6: reason | orders | what to do).
+# An entry's own `do` wins; else the words its sentence already gives after the reason; else its kind's line. Slots:
+# {erp}.
+KIND_DO = {
+    "retry": "Look for it in {erp}; if it isn't there, resend.",
+    "customer_not_in_erp": "Add the customer in {erp}, put its number on the order, then resend.",
+    "duplicate": "Look for it in {erp}; if it's there, nothing more is needed.",
+    "invalid_field": "Correct the value {erp} names, then resend.",
+    "exporter_crash": "SuperCat fixes this; nothing to do on your side.",
+    "auth": "SuperCat fixes the connection, then resends it.",
+    "other": "Fix what {erp}'s answer names, then resend.",
+}
+ENTRY_DO = {
+    "bl_customer_blank": "Put the customer's {erp} number on the order, then resend.",
+    "bl_http_no_reason": "Look for it in {erp}; if it isn't there, resend.",
+    # order states (STATES)
+    "not_tried": "Look for it in {erp}; if it isn't there, resend.",
+    "unsaved_many": "Check it was a real order and isn't in {erp}, then recover it in Admin Console → Orders → Order "
+                    "Recovery.",
+    "unsaved_count": "Check it was a real order and isn't in {erp}, then recover it in Admin Console → Orders → Order "
+                     "Recovery.",
+    "unsaved_erp": "Check it was a real order and isn't in {erp}, then recover it in Admin Console → Orders → Order "
+                   "Recovery.",
+    "unsaved_email": "Check it was a real order and isn't in your ERP, then recover it in Admin Console → Orders → "
+                     "Order Recovery.",
+    "unsaved_zero": "Check whether it was meant as an order; if so, recover it in Admin Console → Orders → Order "
+                    "Recovery.",
+    "backlog_mixed": "Make the fix its reason names, then resend.",
+}
+# The backlog table's "why" cell for a reason whose sentence is long: the same cause in fewer words (rule 6). Slots:
+# {erp}. Any other reason's cell is its sentence's cause (rules/import_account.py, _reason_core).
+ENTRY_WHY = {
+    "bl_customer_blank": "Customer added on an iPad, no customer number yet",
+    "bl_http_no_reason": "{erp} turned it down and eCat didn't keep why",
+}
+
+
+def why_line(entry: dict, erp: str) -> str | None:
+    """The table's short "why" for an entry, where it has one."""
+    t = ENTRY_WHY.get(entry.get("id"))
+    return P.render(t, {"erp": erp}) if t else None
+
+
+# The answer drawn under an order row (rule 3), by kind: "check" draws "it's already in <ERP>: stop flagging" (the
+# "look for it in the ERP" step as a box); "we" what SuperCat does on a yes; "value" what the "fix it for me" box asks
+# for ("" for no box); "self" the client's own fix.
+KIND_REPLY = {
+    "retry": dict(check=True, we="reply.resend", value="", self="reply.self_resend"),
+    "customer_not_in_erp": dict(check=False, we="", value="customer number {erp} has for it", self="reply.self_order"),
+    "duplicate": dict(check=True, we="", value="", self="reply.self_order"),
+    "invalid_field": dict(check=False, we="", value="value to use", self="reply.self_order"),
+    "exporter_crash": dict(check=False, we="", value="", self=""),
+    "auth": dict(check=False, we="", value="", self=""),
+    "other": dict(check=True, we="reply.resend", value="", self="reply.self_order"),
+}
+ENTRY_REPLY = {
+    "not_tried": dict(check=True, we="reply.resend", value="", self="reply.self_resend"),
+    "unsaved_erp": dict(check=True, we="reply.recover", value="", self="", real=True),
+    "unsaved_email": dict(check=True, we="reply.recover", value="", self="", real=True),
+    "unsaved_many": dict(check=True, we="reply.recover", value="", self="", real=True),
+    "unsaved_count": dict(check=True, we="reply.recover", value="", self="", real=True),
+    "unsaved_zero": dict(check=True, we="reply.recover", value="", self=""),
+    "backlog_mixed": dict(check=True, we="", value="", self="reply.self_orders"),
+    "co_po_exists": dict(check=True, we="", value="new customer PO number", self="reply.self_order"),
+    "co_warehouse_required": dict(check=False, we="", value="warehouse", self="reply.self_order"),
+    "co_invalid_promo": dict(check=False, we="", value="promo code (blank to clear it)", self="reply.self_order"),
+    "customer_number_required": dict(check=False, we="", value="customer number {erp} has for it",
+                                     self="reply.self_order"),
+}
+
+
+def do_line(entry: dict, erp: str, said: str | None = None) -> str:
+    """The backlog table's "what to do" for one reason: one plain line (said: the reason's sentence as rendered)."""
+    if entry.get("id") in ENTRY_DO:
+        return P.render(ENTRY_DO[entry["id"]], {"erp": erp})
+    if entry.get("fixer") == "supercat":
+        return "SuperCat finds why and resends it; nothing to do on your side."
+    if entry.get("fixer") == "nobody":
+        return "Nothing to do."
+    rest = re.split(r"(?<=[a-z0-9)\"])\. (?=[A-Z])", (said or entry["say"]).strip(), maxsplit=1)
+    if len(rest) == 2 and "{" not in rest[1]:
+        return re.sub(r"\b[Tt]he ERP\b", erp, rest[1]).rstrip(".") + "."
+    return P.render(KIND_DO[entry["kind"]], {"erp": erp})
+
+
+def reply_for(entry: dict) -> dict:
+    """The order row's answer, by entry then kind (KIND_REPLY)."""
+    return ENTRY_REPLY.get(entry.get("id"), KIND_REPLY[entry["kind"]])
+
+
 # Orders that aren't an ERP reply, in the same shape (PLUMBING, cause 1): sent from an iPad but not saved in eCat, and
 # orders eCat hasn't tried. Slots: {head} (the order said by amount, customer and day), {erp}, {n}, {bits}.
 STATES: list[dict] = [

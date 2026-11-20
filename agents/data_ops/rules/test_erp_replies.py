@@ -272,8 +272,43 @@ def check_samples() -> list[str]:
     return bad
 
 
+def check_backlog_and_reply(kind_do=None, entry_do=None, kind_reply=None, entry_reply=None) -> list[str]:
+    """The backlog table's lines and the order rows' answers (Kylor, 2026-11-20, rules 3 and 6): every kind has a "what
+    to do" line and an answer; every entry-level line names a catalog entry or an order state; every "what to do" a
+    reason can show is one plain line, filled, with no hedge; every answer is a reply pattern."""
+    import patterns as P
+    kind_do = ER.KIND_DO if kind_do is None else kind_do
+    entry_do = ER.ENTRY_DO if entry_do is None else entry_do
+    kind_reply = ER.KIND_REPLY if kind_reply is None else kind_reply
+    entry_reply = ER.ENTRY_REPLY if entry_reply is None else entry_reply
+    ids = {e["id"] for e in ER.CATALOG} | set(ER.STATE)
+    bad = [f"KIND_DO: no line for {k}" for k in ER.KINDS if k not in kind_do]
+    bad += [f"KIND_REPLY: no answer for {k}" for k in ER.KINDS if k not in kind_reply]
+    for name, table in (("ENTRY_DO", entry_do), ("ENTRY_REPLY", entry_reply), ("ENTRY_WHY", ER.ENTRY_WHY)):
+        bad += [f"{name}: {k} is no entry or state" for k in table if k not in ids]
+    for e in ER.CATALOG + ER.STATES:
+        line = ER.do_line(e, "Pseudoerp") if (entry_do is ER.ENTRY_DO and kind_do is ER.KIND_DO) else \
+            P.render(entry_do.get(e["id"]) or kind_do.get(e["kind"], ""), {"erp": "Pseudoerp"})
+        if not line or "{" in line or "\n" in line or re.search(r"\b(?:may|might|probably|likely)\b", line):
+            bad.append(f"{e['id']}: its what-to-do line isn't one plain filled line: {line!r}")
+    for k, v in list(kind_reply.items()) + list(entry_reply.items()):
+        for part in ("we", "self"):
+            if v.get(part) and v[part] not in P.PATTERNS:
+                bad.append(f"answer {k}: {part} {v[part]!r} is no pattern")
+    return bad
+
+
+def seeded_backlog_and_reply() -> list[str]:
+    """Each rule of check_backlog_and_reply catches its seeded wrong case."""
+    cases = {"a kind with no line": dict(kind_do={k: v for k, v in ER.KIND_DO.items() if k != "retry"}),
+             "a hedged line": dict(entry_do=dict(ER.ENTRY_DO, not_tried="It may be fine.")),
+             "a line for no entry": dict(entry_do=dict(ER.ENTRY_DO, no_such="Resend.")),
+             "an answer that is no pattern": dict(kind_reply=dict(ER.KIND_REPLY, retry=dict(we="reply.nothing")))}
+    return [f"seeded case not caught: {k}" for k, c in cases.items() if not check_backlog_and_reply(**c)]
+
+
 def run() -> list[str]:
-    bad = check_entries() + check_samples()
+    bad = check_entries() + check_samples() + check_backlog_and_reply() + seeded_backlog_and_reply()
     code_bad, n = check_code_cites()
     total = sum(len(e["code"]) for e in ER.CATALOG)
     print(f"code cites: evaluated {n} of {total}" + ("" if n else " (NOT CHECKED: no supercat_server checkout)"))

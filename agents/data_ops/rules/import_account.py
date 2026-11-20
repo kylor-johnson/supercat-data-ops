@@ -51,7 +51,7 @@ import row_checks  # noqa: E402
 from claim_check import Card, Claim, Part  # noqa: E402
 from facts import Registry  # noqa: E402
 
-VERSION = "0.10"  # PLUMBING E: each entry's own yes, fix and why; SuperCat is fixing; one counting helper; no hedges
+VERSION = "0.11"  # Kylor's 11-20d read, round 1: item codes, the fix by cadence, answers, every record, backlog table, settings, option groups
 CHECK_ID = "IMPORT-ACCOUNT"
 DATA_OPS = HERE.parent
 FIXTURES = DATA_OPS / "evals" / "fixtures" / "import_account"
@@ -780,7 +780,7 @@ def build(inputs: dict, rec: dict) -> dict:
     end = _d(as_of)
     start = end - timedelta(days=PERIOD_DAYS)
     pg = Page(inputs["code"], as_of)
-    pg.names = inputs.get("item_names") or {}
+    pg.names = dict(inputs.get("item_names") or {})
     pg.context_day = inputs.get("context_read_on")
     known = _known(rec)
     pg.known = known
@@ -891,6 +891,16 @@ def build(inputs: dict, rec: dict) -> dict:
             line["status"] = ("Needs attention" if any(r["kind"] == "attention" for r in kept) else "Confirm") if kept \
                 else "Up to date"
             line["unchecked"].append(pg.p("page.refused_row"))
+    for line in lines:  # the answer under each row, and every record it is about (rules 1, 3, 5, 8, 9)
+        for r in line["rows"]:
+            _attach_reply(pg, line, r)
+            _attach_records(pg, r)
+            short = next((d for d in r.get("details") or [] if d.get("short")), None)
+            if short:  # fewer records read than the row counts: said once for support
+                rec = r["records"]
+                unchecked.append(dict(pg.p("rec.short", [_rec_num(pg, len(rec["all"]), rec["noun"], "records_read"),
+                                                          _rec_num(pg, rec["n"], rec["noun"], "records")],
+                                           k=len(rec["all"]), n=rec["n"], noun=rec["noun"]), file=line["file"]))
     for line in lines:  # every status word cites the fact its rule rests on, or the build fails (§11, lesson 4)
         status_cite(pg, line)
     headline = _headline(pg, lines)
@@ -911,6 +921,159 @@ def build(inputs: dict, rec: dict) -> dict:
             "sentences_checked": len(pg.checked), "patterns_used": dict(sorted(pg.patterns_used.items())),
             "unmatched": pg.unmatched, "refused": pg.refused,
             "feeds": sorted({ld["feed"] for ld in inputs.get("loads") or []})}
+
+
+# ------------------------------------------------------------------------------------------------ the answer and the list
+# (Kylor's read of the 11-20d pages, 2026-11-20, rules 1, 3, 5, 8 and 9; COMMUNICATION.md "Reply forms"). Every client
+# row but one SuperCat fixes draws its answer under its toggle, from its catalog entry; every row about more than one
+# record lists them all in its Details toggle. Both are drawings: disabled controls in no form, nothing is sent.
+CHECK_STEP = re.compile(r"^(?:\d+\. )?(?:Check whether|Look for|Check that|Confirm with)\b")
+REAL_STEP = re.compile(r"^(?:\d+\. )?Confirm with the reps? who sent")
+REPLY_KINDS = ("radio", "check", "value", "setting")
+SHOW_RECORDS_TEXT = 60  # the run record (page_text) prints this many of a row's records; the page lists them all
+
+
+def _steps_of(r: dict) -> list[str]:
+    return [x for x in r["text"].split("\n") if re.match(r"^\d+\. ", x)]
+
+
+def _attach_reply(pg, line: dict, r: dict) -> None:
+    """The row's answer (rule 3): a list of drawn controls, each {kind, text, value, key}, every label a pattern's."""
+    r["reply"] = []
+    if r["kind"] == "supercat":
+        return
+    cites = list(r["cites"])
+    src = r.get("reply_src") or {}
+    n_rec = (r.get("records") or {}).get("n") or 1
+    if r.get("records"):
+        cites.append(_rec_num(pg, n_rec, r["records"]["noun"], "records"))
+
+    def add(kind, pid, value=None, key=None, extra=(), **slots):
+        assert kind in REPLY_KINDS, kind
+        r["reply"].append({"kind": kind, "text": pg.p(pid, cites + list(extra), part="row", **slots)["text"],
+                           "value": value, "key": key or pid})
+
+    steps = _steps_of(r)
+    if src.get("type") == "message":
+        e = MC.BY_ID[src["entry"]]
+        conf = MC.reply_of(e)
+        slots = MC._slots(src["feed"], src["groups"])
+        mode = src.get("mode")
+        if conf.get("codes") and conf.get("prefill") == "codes":  # rule 9: the missing codes, filled in from the
+            # messages themselves, for the options file
+            add("value", "reply.codes_add", value=", ".join(src.get("codes") or []), key="codes:add",
+                extra=[pg.code_(c) for c in src.get("codes") or []])
+        elif conf.get("codes"):  # rule 9: a box for the missing codes, one per group the row names
+            for g in src.get("group_codes") or [""]:
+                add("value", "reply.codes", value="", key=f"codes:{g}", group=g, extra=[pg.code_(g)] if g else [])
+        if mode == "manual" and conf["value"]:
+            add("value", "reply.value", value="", key="value", what=P.render(conf["value"], slots))
+        setting_ = MC.setting_for(e, src["groups"])
+        if setting_:  # rule 8: the setting eCat's own code reads for this message, cited by its lines
+            add("check", "reply.setting", key="setting:" + setting_["setting"], x=setting_["offer"],
+                extra=[pg.fact(f"{setting_['setting']} ({', '.join(setting_['code'])})", kind="org", metric="code_behavior",
+                               source="server_code"), pg.fact(setting_["limit"], kind="item", metric="limit",
+                                                              source="server_code")])
+            r["setting"] = {"name": setting_["setting"], "code": setting_["code"]}
+        if mode == "auto":
+            add("radio", "reply.self_auto", key="self", source=src["source"], file=line["file"])
+        elif mode == "manual":
+            add("radio", "reply.self_manual", key="self", file=line["file"])
+        elif mode == "folder":
+            add("radio", "reply.self_folder", key="self")
+        if n_rec > 1:  # a list: one answer for all of it
+            for b in conf["bulk"]:
+                if b == "value" and mode == "manual":
+                    add("value", "reply.bulk_value", value="", key="bulk:value", n=n_rec)
+                elif b == "placeholder" and mode == "manual":
+                    add("value", "reply.bulk_placeholder", value="", key="bulk:placeholder", n=n_rec, what="")
+                elif b == "remove":
+                    add("radio", "reply.bulk_remove", key="bulk:remove", noun=r["records"]["noun"])
+                elif b == "right" and e.get("yes") and r["kind"] == "attention":
+                    add("radio", "reply.bulk_right", key="bulk:right", n=n_rec,
+                        x=MC.yes_text(e, src["feed"], src["groups"]))
+        if r["kind"] == "attention":
+            if e.get("yes"):
+                add("radio", "reply.right", key="right", x=MC.yes_text(e, src["feed"], src["groups"]))
+            else:
+                add("radio", "reply.right_default", key="right")
+    elif src.get("type") == "follow":
+        what = src["what"]
+        if what == "picture":
+            add("radio", "reply.self_send" if src["ours"] else "reply.self_folder", key="self", what="the pictures")
+            add("value", "reply.bulk_placeholder", value="", key="bulk:placeholder", n=n_rec,
+                what="one picture name to show for each")
+        elif what == "story":
+            add("radio", "reply.self_send" if src["ours"] else "reply.self_manual", key="self",
+                what="the story text", file="Product stories")
+            add("value", "reply.bulk_placeholder", value="", key="bulk:placeholder", n=n_rec,
+                what="one story text to show for each")
+        else:
+            add("radio", "reply.self_manual", key="self", file=line["file"])
+            add("radio", "reply.right_default", key="right")
+    elif src.get("type") == "orders":
+        erp, n, reps = src["erp"], src["n"], src["replies"]
+        if any(x.get("check") for x in reps) or any(CHECK_STEP.match(x) and not REAL_STEP.match(x) for x in steps):
+            add("check", "reply.check_in", key="check:in", n=n, erp=erp)
+        if any(x.get("real") for x in reps) or any(REAL_STEP.match(x) for x in steps):
+            add("check", "reply.check_real", key="check:real", n=n)
+        if len(reps) == 1 and reps[0].get("value"):
+            add("value", "reply.order_value", value="", key="value", what=P.render(reps[0]["value"], {"erp": erp}))
+        wes = {x.get("we") for x in reps}
+        if len(wes) == 1 and next(iter(wes)):
+            add("radio", next(iter(wes)), key="we", n=n)
+        selfs = [x.get("self") for x in reps if x.get("self")]
+        if selfs:
+            add("radio", "reply.self_orders" if n > 1 or src.get("mixed") else selfs[0], key="self")
+        if r["kind"] == "attention" and not any(o["key"] == "check:real" for o in r["reply"]):
+            add("radio", "reply.not_wanted", key="right", n=n, erp=erp)
+    else:  # a row with no catalog entry of its own: its check steps as boxes, the client's own fix, and "right"
+        if any(CHECK_STEP.match(x) for x in steps):
+            add("check", "reply.check_in", key="check:in", n=1, erp=line.get("erp") or "your system")
+        cad = line.get("cadence")
+        if line.get("ours"):  # SuperCat builds this file: the client sends SuperCat the change
+            add("radio", "reply.self_send", key="self", what="the change")
+        elif cad and cad["kind"] == "scheduled":
+            add("radio", "reply.self_auto", key="self", source="the client's own system", file=line["file"])
+        elif cad:
+            add("radio", "reply.self_manual", key="self", file=line["file"])
+        else:
+            add("radio", "reply.self_order", key="self")
+        if r["kind"] == "attention":
+            add("radio", "reply.right_default", key="right")
+
+
+def _rec_num(pg, n: int, noun: str, scope: str) -> str:
+    """A count of a row's records, as the fact of its own kind (customers, products, lines)."""
+    if noun == "customers":
+        return pg.num(n, "customer", source="live_table", scope=scope)
+    if noun in ("lines", "option groups"):
+        return pg.num(n, "feed", "refused_lines", source="import_log", scope=scope)
+    return pg.num(n, "item", source="live_table", scope=scope)
+
+
+def _attach_records(pg, r: dict) -> None:
+    """Every record a row is about, comma-separated, in its Details toggle (rule 5); products by item code with the
+    description where it was read (rule 1). Where the reads name fewer than the row counts, the line says how many."""
+    rec = r.get("records")
+    if not rec or rec["n"] < 2 or not rec["all"]:
+        return
+    names = rec.get("names") or {}
+    items = [f"{c} ({names[c]})" if names.get(c) else c for c in rec["all"]]
+    cites = [pg.code_(c) for c in rec["all"]] + [pg.code_(names[c]) for c in rec["all"] if names.get(c)] + \
+        [_rec_num(pg, rec["n"], rec["noun"], "records")]
+    # the list is the client's own values, each cited as a code and quoted as read (an item code like "RV1", a
+    # description with "only" in it): the sentence around it is checked, the values in it are not read as our words
+    mask = ["ITEM"]
+    if len(rec["all"]) >= rec["n"]:
+        d = dict(pg.p("rec.all", cites, n=rec["n"], noun=rec["noun"], items=mask), items=len(items))
+        d["text"] = P.text("rec.all", n=rec["n"], noun=rec["noun"], items=items)
+    else:
+        cites.append(_rec_num(pg, len(rec["all"]), rec["noun"], "records_read"))
+        d = dict(pg.p("rec.some", cites, k=len(rec["all"]), n=rec["n"], noun=rec["noun"], items=mask),
+                 items=len(items), short=rec["n"] - len(rec["all"]))
+        d["text"] = P.text("rec.some", k=len(rec["all"]), n=rec["n"], noun=rec["noun"], items=items)
+    r["details"] = [d] + list(r.get("details") or [])
 
 
 class StatusUncited(ValueError):
@@ -1123,6 +1286,7 @@ def _in_line(pg, inputs, rec, ln, loads, start, end, known, used) -> dict:
     line["field"] = field
     mover = str(val.get("mover", ""))
     line["ours"] = "SuperCat" in mover and "client" not in mover.split("SuperCat")[0]
+    line["cadence"] = feed_cadence(inputs, field, _d(pg.as_of))  # how the file arrives, from its own history (rule 2)
     # the rhythm this line's status rests on: the record line's own words, its source (LOCKED 52(a); §11 lesson 4)
     line["rests"].append(pg.fact(r.get("rests_on") or val.get("schedule") or kind, kind="feed", metric="rhythm",
                                  source=r.get("source") or "context_record"))
@@ -1158,6 +1322,34 @@ def _in_line(pg, inputs, rec, ln, loads, start, end, known, used) -> dict:
     return line
 
 
+
+
+CADENCE_DAYS = 28  # the window a file's cadence is read over (Kylor, 2026-11-20, rule 2: from the file's own history)
+CADENCE_SHARE = 0.75  # in on at least this share of its days (or of its weekdays) is a file that comes on a schedule
+
+
+def feed_cadence(inputs: dict, field: str, end: date) -> dict:
+    """How a file arrives, read from its own history (rule 2; never guessed): "scheduled" when, over the last
+    CADENCE_DAYS days, it came in on at least CADENCE_SHARE of the days or of the weekdays, or once in each of the last
+    four weeks on the same weekday; else "manual". `every` says how often: day, weekday, many (more than one update a
+    day on average), week."""
+    mine = [ld for ld in inputs.get("loads") or [] if ld["feed"] == field]
+    days_ = [end - timedelta(days=i) for i in range(CADENCE_DAYS)]
+    have = Counter(_d(ld["at"]) for ld in mine if _d(ld["at"]) in set(days_))
+    on = sum(1 for d in days_ if d in have)
+    weekdays = [d for d in days_ if d.weekday() < 5]
+    onw = sum(1 for d in weekdays if d in have)
+    weeks = [[d for d in days_[i * 7:(i + 1) * 7] if d in have] for i in range(CADENCE_DAYS // 7)]
+    out = {"field": field, "days": on, "of": CADENCE_DAYS, "weekdays": onw, "of_weekdays": len(weekdays),
+           "loads": sum(have.values())}
+    if on >= CADENCE_SHARE * CADENCE_DAYS:
+        every = "many" if sum(have.values()) > 1.5 * on else "day"
+        return dict(out, kind="scheduled", every=every)
+    if onw >= CADENCE_SHARE * len(weekdays) and on - onw <= 1:
+        return dict(out, kind="scheduled", every="many" if sum(have.values()) > 1.5 * on else "weekday")
+    if all(len(w) == 1 for w in weeks) and len({w[0].weekday() for w in weeks}) == 1:
+        return dict(out, kind="scheduled", every="week")
+    return dict(out, kind="manual", every="")
 
 
 def _slots(every: str, end: date, n: int = LAST_EXPECTED) -> list[tuple[date, date]]:
@@ -1350,7 +1542,9 @@ def _follow(pg, inputs, field, line, last) -> None:
         missing, total = list(inputs.get("no_main_picture") or []), len(inputs.get("products") or [])
         if not missing:
             return
-        shown, codes, n = [pg.label(i) for i in missing[:SHOW_VALUES]], missing[:SHOW_VALUES], len(missing)
+        # products by item code on the face; the descriptions go in the toggle (Kylor, 2026-11-20, rule 1)
+        shown, codes, n = list(missing[:SHOW_VALUES]), missing[:SHOW_VALUES], len(missing)
+        all_items = list(missing)
         cites = [pg.num(n, "item", source="live_table", scope="no_picture"),
                  pg.num(total, "item", "total", source="live_table")]
         lead = P.text("lead.whole", n=n, total=total, lacks=lacks)
@@ -1358,7 +1552,7 @@ def _follow(pg, inputs, field, line, last) -> None:
         if pn:  # two separate counts, each a fact (PLUMBING, cause 5): no picture named, or a named picture missing
             un, nm = int(pn["unnamed"] or 0), int(pn["named_missing"] or 0)
             items = list(pn.get("unnamed_items") or []) or list(pn.get("named_items") or [])
-            shown, codes = [pg.label(i) for i in items[:SHOW_VALUES]], items[:SHOW_VALUES]
+            shown, codes = list(items[:SHOW_VALUES]), items[:SHOW_VALUES]
             n = un + nm
             cites = [pg.num(un, "item", source="live_table", scope="unnamed"),
                      pg.num(nm, "item", source="live_table", scope="named_missing"),
@@ -1368,8 +1562,12 @@ def _follow(pg, inputs, field, line, last) -> None:
                              source="live_table")]
             lead = P.text("lead.pictures", un=un, nm=nm, total=total)
     else:
-        shown = [f'"{r["name"]}" ({r["item"]})' if r["name"] else r["item"] for r in rows[:SHOW_VALUES]]
+        shown = [r["item"] for r in rows[:SHOW_VALUES]]  # item codes on the face; names in the toggle (rule 1)
         codes = [r["item"] for r in rows[:SHOW_VALUES]]
+        all_items = [r["item"] for r in rows]
+        for r_ in rows:
+            if r_.get("name"):
+                pg.names.setdefault(r_["item"], {"name": r_["name"]})
         fn, fd = pg.num(n, "item", source="live_table", scope=f"gap_{what}"), pg.day(day)
         if whole:
             cites = [fn, pg.num(fr["active"], "item", "total", source="live_table", scope="follows_active")]
@@ -1390,20 +1588,27 @@ def _follow(pg, inputs, field, line, last) -> None:
     line["items_named"] += codes
     slots = {"lead": lead, "named": shown, "more": more, "ours": bool(ours),
              "pn": bool(whole and what == "picture" and inputs.get("pictures_named"))}
+    # every product the row is about, by item code with its description where read (rules 1 and 5), and the answer
+    records = {"noun": "products", "all": list(dict.fromkeys(all_items)), "n": n,
+               "names": {i: (pg.names.get(i) or {}).get("name") for i in all_items if (pg.names.get(i) or {}).get("name")}}
+    reply_src = {"type": "follow", "what": what, "ours": bool(ours), "folder": BRINGS.get(field) == "picture"}
     if what == "stock":  # a file set at setup: the count is a detail
         if whole:
             line["details"].append(pg.p("count.stock_gap", cites[:2], n=n, total=fr["active"]))
         else:
             line["details"].append(pg.p("count.stock_gap_since", cites[:2], n=n, file=line["file"].lower(), day=day))
     elif what == "story":  # Kylor, 2026-11-18: a yes or no; "right as they are" stops the flag
-        _add_row(line, row7(pg, "confirm", "row.no_story", slots, cites,
-                            record=_on_record(pg, pg.known, None, "stories"), conds="stories"))
+        _add_row(line, dict(row7(pg, "confirm", "row.no_story", slots, cites,
+                                 record=_on_record(pg, pg.known, None, "stories"), conds="stories"),
+                            records=records, reply_src=reply_src))
     elif what == "picture":  # Kylor, 2026-11-18: a yes or no; "right as they are" stops the flag
-        _add_row(line, row7(pg, "confirm", "row.no_picture", slots, cites,
-                            record=_on_record(pg, inputs.get("_known"), None, "pictures"), conds="pictures"))
+        _add_row(line, dict(row7(pg, "confirm", "row.no_picture", slots, cites,
+                                 record=_on_record(pg, inputs.get("_known"), None, "pictures"), conds="pictures"),
+                            records=records, reply_src=reply_src))
     else:
-        _add_row(line, row7(pg, "attention", "row.no_price", slots, cites,
-                            record=_on_record(pg, pg.known, None, "prices"), conds="file_again"))
+        _add_row(line, dict(row7(pg, "attention", "row.no_price", slots, cites,
+                                 record=_on_record(pg, pg.known, None, "prices"), conds="file_again"),
+                            records=records, reply_src=reply_src))
 
 
 def _expected_days(end: date, n: int, weekdays: bool) -> list[date]:
@@ -1609,6 +1814,16 @@ def _group_answer(pg, inputs: dict, hit: dict) -> tuple[str, list]:
     raise ValueError("the order item number script names no option set this build can read")
 
 
+def _group_code(inputs: dict, hit: dict, line: int | None = None) -> str | None:
+    """The code of the option group on a message's line, where the live empty_groups read has it (its row number in
+    the org's option groups, plus the header line)."""
+    if not str(hit["entry"]["id"]).startswith("option_group"):
+        return None
+    line = line or int(hit["groups"].get("line") or 0)
+    g = next((g for g in inputs.get("empty_groups") or [] if g["line"] == line), None)
+    return g["code"] if g else None
+
+
 def _third(say: str) -> str:
     """A catalog sentence for the support file, which talks about the client, not to them (COMMUNICATION.md)."""
     return re.sub(r"\byour\b", "the client's", re.sub(r"\bYour\b", "The client's", say))
@@ -1702,7 +1917,7 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
         return
     fixer = "supercat" if (e["fixer"] == "client" and line.get("ours")) else e["fixer"]
     dv = (inputs.get("_data_in") or {}).get(field) or {}
-    rhythm = dv.get("rhythm") or {}
+    cad = line.get("cadence") or feed_cadence(inputs, field, _d(pg.as_of))
     more = []
     face_text = ""
     if e["id"] == "option_group_no_options":  # is the group one the item number script uses? yes or no, or refused
@@ -1724,16 +1939,46 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
         r = row7(pg, "supercat", "row.supercat", slots, cites, conds="file_again",
                  record=_on_record(pg, known, used, f"message_{entry}"))
     else:
-        s2 = P.text("fixm.folder") if field in MC.FOLDERS else \
-            P.text("fixm.client_auto" if rhythm.get("kind") == "automated" and dv.get("source") else "fixm.client",
-                   file=line["file"], source=dv.get("source") or "",
-                   every=RHYTHM_WORDS.get(rhythm.get("every") or "day", "nightly"))
+        # the fix follows how the file arrives, read from its own history (rule 2): on a schedule from the client's
+        # system, fixed there; a manual file, the value to SuperCat or the file corrected
+        mode = "folder" if field in MC.FOLDERS else ("auto" if cad["kind"] == "scheduled" else "manual")
+        cites.append(pg.fact(f"the {line['file'].lower()} file came in on {cad['days']} of the last {cad['of']} days "
+                             f"({cad['kind']})", kind="feed", metric="rhythm", source="import_log"))
+        where = P.text("where.line", line=hit["groups"]["line"]) if hit["groups"].get("line") else P.text("where.that")
+        s2 = P.text("fixm.folder") if mode == "folder" else \
+            P.text("fixm.client_auto", file=line["file"], source=dv.get("source") or "the client's own system",
+                   every=P.text("every." + cad["every"])) if mode == "auto" else \
+            P.text("fixm.client", file=line["file"], where=where,
+                   value=bool(MC.reply_of(e)["value"] or MC.reply_of(e).get("codes")))
         slots.update(s1=MC.fix_text(e, field, hit["groups"]), s2=s2,
                      yes=MC.yes_text(e, field, hit["groups"]) if row == "confirm" else "")
         r = row7(pg, row, "row.message", slots, cites, conds="file_again",
                  record=_on_record(pg, known, used, f"message_{entry}"))
         if row == "confirm":
             r["yes_src"] = {"entry": entry, "feed": field, "groups": hit["groups"]}
+        r["fix_mode"] = mode
+    # every record the row is about, from the latest file (rule 5), and what the answer under it draws (rule 3)
+    recs_all = [x[0] for x in others_lines] if (by_record or (noun and all(x[0] for x in others_lines))) else []
+    lines_all = [str(x[1]) for x in others_lines if x[1]]
+    if recs_all:
+        recs_all = list(dict.fromkeys(recs_all))
+        nouns = {"customer": "customers", "item": "items", "row_item": "items", "image": "pictures",
+                 "images": "pictures", "images2": "pictures"}
+        rnoun = next((nouns[k] for k in MC.VALUE_GROUPS if hit["groups"].get(k) and k in nouns), MC.reply_of(e)["noun"])
+        r["records"] = {"noun": rnoun, "all": recs_all, "n": len(recs_all)}
+    elif lines_all:
+        r["records"] = {"noun": "lines", "all": sorted(dict.fromkeys(lines_all), key=lambda x: int(x) if x.isdigit()
+                                                     else 0), "n": len(set(lines_all))}
+    codes = []
+    for g in gs:
+        for v in (g["hit"]["groups"].get("codes") or "").split(","):
+            if v.strip():
+                codes.append(v.strip())
+    r["reply_src"] = {"type": "message", "entry": entry, "feed": field, "groups": hit["groups"], "mode":
+                      r.get("fix_mode"), "source": dv.get("source") or "the client's own system",
+                      "codes": list(dict.fromkeys(codes)),
+                      "group_codes": [c for c in (_group_code(inputs, hit, x) for x in sorted({int(x[1]) for x in
+                                 others_lines if str(x[1] or "").isdigit()})) if c]}
     r["facts_from"] = [f"import_event:{latest.get('event')}"] if latest.get("event") else []
     r["entry"], r["values"], r["say"] = entry, shown, hit["say"]
     r["still"] = {"file": field, "identity": [list(x) if isinstance(x, tuple) else x for x in MC.identity(hit)],
@@ -1994,7 +2239,8 @@ def _order_key(pg, w, erp, n: int = 1) -> dict:
     if not raw:
         stt = ER.state("not_tried", n=n, erp=erp)
         return {"key": "not_tried", "say": stt["say"], "matters": stt["matters"], "steps": stt["steps"],
-                "row": stt["row"], "values": [], "kind": "never"}
+                "row": stt["row"], "values": [], "kind": "never", "entry": stt["entry"],
+                "do": ER.do_line(stt["entry"], erp), "reply": ER.reply_for(stt["entry"])}
     hit = ER.classify(pg.erp_code, raw)
     if hit is None:
         pg.unmatched.append({"client": pg.code, "file": "orders", "shape": "ERP reply: " + MC.shape(raw)[:120]})
@@ -2004,7 +2250,8 @@ def _order_key(pg, w, erp, n: int = 1) -> dict:
         hit["entry"] = dict(hit["entry"], matters=re.sub(r"\b[Tt]he ERP\b", erp, hit["entry"]["matters"]))
     return {"key": hit["entry"]["id"] + "|" + hit["say"], "say": hit["say"], "matters": hit["entry"]["matters"],
             "steps": ER.steps(hit["entry"], erp, n), "row": hit["row"], "kind": hit["kind"],
-            "values": [v for v in hit["groups"].values() if v]}
+            "values": [v for v in hit["groups"].values() if v], "entry": hit["entry"],
+            "do": ER.do_line(hit["entry"], erp, hit["say"]), "reply": ER.reply_for(hit["entry"])}
 
 
 def _step_slots(steps: list[str]) -> dict:
@@ -2029,20 +2276,22 @@ def _rollup(pg, parts, erp, known=(), used=None, multi=False, scope="stuck_older
         [pg.code_(v) for kk, _g in parts for v in kk["values"]] + \
         [pg.fact(k["matters"], kind="org", metric="code_behavior", source="server_code")]
     count = P.text("older.count_mixed", orders=len(ws) - quotes, quotes=quotes)
-    if len(parts) == 1:
-        reasons = P.text("reason.reply", say=_cap(_first_sentence(parts[0][0]["say"])) + ".")
-    else:
-        bits = []
-        for kk, g in sorted(parts, key=lambda x: -len(x[1])):
-            q = sum(1 for w in g if _noun(w) == "quote")
+    # the backlog as a small table on the face (Kylor, 2026-11-20, rule 6): reason | orders | what to do, one plain
+    # line per reason; the reason's own words and its fix are the catalog's (rules/erp_replies.py, do_line)
+    table = []
+    for kk, g in sorted(parts, key=lambda x: -len(x[1])):
+        q = sum(1 for w in g if _noun(w) == "quote")
+        if len(parts) > 1:
             cites += [pg.num(len(g), "order", source="live_table", scope=scope + "_reason")] + \
                 ([pg.num(q, "order", source="live_table", scope=scope + "_reason_quotes"),
                   pg.num(len(g) - q, "order", source="live_table", scope=scope + "_reason_orders")] if q else [])
-            bits.append(P.text("rollup.reason", count=P.text("older.count_mixed", orders=len(g) - q, quotes=q),
-                               say=_first_sentence(kk["say"])))
-        reasons = "; ".join(bits) + "."
+        todo = kk.get("do") or ER.do_line(kk["entry"], erp)
+        cites.append(pg.fact(todo, kind="org", metric="code_behavior", source="server_code"))
+        table.append((ER.why_line(kk["entry"], erp) or _cap(_reason_core(_first_sentence(kk["say"]))),
+                      P.text("older.count_mixed", orders=len(g) - q, quotes=q), todo))
     slots = {"count": count, "money": not multi, "total": total, "first": when[0], "last": when[-1], "erp": erp,
-             "all": len(ws), "reasons": reasons, "listed": "", "matters": k["matters"],
+             "kinds": P.text("older.count_kinds", orders=len(ws) - quotes, quotes=quotes),
+             "all": len(ws), "reasons": "", "listed": "", "matters": k["matters"],
              "short": P.text("rollup.short", erp=erp), **_step_slots(k["steps"])}
     listed = []
     for w in ws:
@@ -2052,7 +2301,30 @@ def _rollup(pg, parts, erp, known=(), used=None, multi=False, scope="stuck_older
         listed.append(pg.p("orders.reply_detail", [pg.code_(number)] + hc, noun=_noun(w), number=number, head=head))
     row = row7(pg, k["row"], "row.rollup", slots, cites, record=_on_record(pg, known, used, "older_orders"),
                conds="older", details=listed)
+    tl = [pg.p("table.head", cites, part="row")["text"]] + \
+        [pg.p("table.row", cites, part="row", reason=a, count=b, todo=c)["text"] for a, b, c in table]
+    _insert_lines(row, 1, tl, face=True)
+    row["table"] = [{"reason": a, "orders": b, "todo": c} for a, b, c in table]
+    row["reply_src"] = {"type": "orders", "erp": erp, "n": len(ws),
+                        "replies": [kk.get("reply") or ER.reply_for(kk["entry"]) for kk, _g in parts],
+                        "mixed": len(parts) > 1}
     return row, []
+
+
+def _reason_core(say: str) -> str:
+    """A reason as the backlog table says it: the cause, without the ", so it created nothing" every reason shares (the
+    table's own heading says they didn't go). A quoted answer is never cut."""
+    head, sep, _tail = say.partition(", so ")
+    return head if sep and '"' not in _tail and len(head.split()) >= 4 else say
+
+
+def _insert_lines(r: dict, at: int, lines: list[str], face: bool) -> None:
+    """Put lines into a row's text at a line index, keeping its face marks on the lines they were on."""
+    text = r["text"].split("\n")
+    r["text"] = "\n".join(text[:at] + lines + text[at:])
+    shift = len(lines)
+    r["face"] = [i if i < at else i + shift for i in r.get("face", [])] + (list(range(at, at + shift)) if face else [])
+    r["face"].sort()
 
 
 def _first_sentence(say: str) -> str:
@@ -2100,7 +2372,8 @@ def _waiting_rows(pg, line, fresh, older, erp, inputs, known, used) -> None:
             k = _order_key(pg, ws_back[0], erp, len(ws_back))
         else:
             stt = ER.state("backlog_mixed", erp=erp, k=len(back))
-            k = {"say": stt["say"], "matters": stt["matters"], "steps": stt["steps"], "row": stt["row"], "values": []}
+            k = {"say": stt["say"], "matters": stt["matters"], "steps": stt["steps"], "row": stt["row"], "values": [],
+                 "entry": stt["entry"], "do": ER.do_line(stt["entry"], erp), "reply": ER.reply_for(stt["entry"])}
         parts = [(_order_key(pg, g["ws"][0], erp, len(g["ws"])), g["ws"]) for g in back]
         out = _guard(pg, line, f"{len(ws_back)} older orders",
                      lambda: _rollup(pg, parts, erp, known, used, multi, k=k))
@@ -2173,12 +2446,14 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
     rows = []
     if by_order is None:  # the by-order read isn't there: the count alone
         stt = ER.state("unsaved_count", n=open_new, erp=erp)
-        rows = [row7(pg, "attention", "row.catalog", {"opener": stt["say"], "matters": stt["matters"], "yes": "",
-                                                      "short": P.text("rollup.unsaved"), "many": P.text("rollup.unsaved"),
-                                                      **_step_slots(stt["steps"])},
-                     [pg.num(open_new, "order", source="audit_log", scope="unsaved"),
-                      pg.fact(UNSAVED_WHY, kind="order", metric="code_behavior", source="server_code")],
-                     conds="recovery", record=_on_record(pg, known, used, "unsaved"))]
+        rows = [dict(row7(pg, "attention", "row.catalog", {"opener": stt["say"], "matters": stt["matters"], "yes": "",
+                                                           "short": P.text("rollup.unsaved"),
+                                                           "many": P.text("rollup.unsaved"),
+                                                           **_step_slots(stt["steps"])},
+                          [pg.num(open_new, "order", source="audit_log", scope="unsaved"),
+                           pg.fact(UNSAVED_WHY, kind="order", metric="code_behavior", source="server_code")],
+                          conds="recovery", record=_on_record(pg, known, used, "unsaved")),
+                     reply_src=_order_src(erp, [stt["entry"]], open_new))]
         line["reads_to_ask"].append(dict(pg.p("read.unsaved_by_order"), read="unsaved orders, by order",
                                          waits_on="Kylor's yes"))
     else:
@@ -2201,7 +2476,8 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
                 line["unchecked"].append(pg.p("orders.resent_open", [pg.code_(o["number"])], number=o["number"]))
         if len(priced) > OLDER_EACH:  # a backlog: one row, each order in the support file (PLUMBING, cause 4)
             stt = ER.state("unsaved_many", n=len(priced), erp=erp)
-            k = {"say": stt["say"], "matters": stt["matters"], "steps": stt["steps"], "row": stt["row"], "values": []}
+            k = {"say": stt["say"], "matters": stt["matters"], "steps": stt["steps"], "row": stt["row"], "values": [],
+                 "entry": stt["entry"], "do": ER.do_line(stt["entry"], erp), "reply": ER.reply_for(stt["entry"])}
             out = _guard(pg, line, f"{len(priced)} unsaved orders",
                          lambda: _rollup(pg, [(k, priced)], erp, known, used,
                                          bool((inputs or {}).get("_multi_currency")), scope="unsaved"))
@@ -2216,12 +2492,13 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
             det = [pg.p("orders.detail", [pg.code_(v) for v in (o["number"], o.get("type"), rep_) if v],
                         number=o["number"], type=o.get("type") or "", rep=rep_, said="")]
             stt = ER.state(sid, head=head, erp=erp)
-            rows.append(row7(pg, "attention", "row.catalog",
-                             {"opener": stt["say"], "matters": stt["matters"], "yes": "",
-                              "short": P.text("rollup.unsaved_one"), "many": P.text("rollup.unsaved"),
-                              **_step_slots(stt["steps"])},
-                             cites + [code], details=det, conds="recovery", cond_days=[o["last_sent"]],
-                             record=_on_record(pg, known, used, "unsaved")))
+            rows.append(dict(row7(pg, "attention", "row.catalog",
+                                  {"opener": stt["say"], "matters": stt["matters"], "yes": "",
+                                   "short": P.text("rollup.unsaved_one"), "many": P.text("rollup.unsaved"),
+                                   **_step_slots(stt["steps"])},
+                                  cites + [code], details=det, conds="recovery", cond_days=[o["last_sent"]],
+                                  record=_on_record(pg, known, used, "unsaved")),
+                             reply_src=_order_src(erp if push else "your ERP", [stt["entry"]])))
             line["support"].append(pg.p("orders.unsaved_why", cites + [code], head=head))
         if zero:  # a $0.00 order may never have been meant as one: a yes or no, not a problem (charter: never flag
             # what may not be a problem)
@@ -2235,12 +2512,14 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
                 zdet.append(pg.p("orders.detail", [pg.code_(v) for v in (o["number"], o.get("type"), rep_) if v],
                                  number=o["number"], type=o.get("type") or "", rep=rep_, said=""))
             stt = ER.state("unsaved_zero", n=len(zero), bits=zbits, erp=erp)
-            rows.append(row7(pg, "confirm", "row.catalog", {"opener": stt["say"], "matters": stt["matters"],
-                                                            "yes": stt["yes"], "short": P.text("rollup.zero", n=len(zero)),
-                                                            "many": P.text("rollup.zero", n=len(zero)),
-                                                            **_step_slots(stt["steps"])},
-                             zc, record=_on_record(pg, pg.known, None, "zero_orders"), details=zdet, conds="recovery",
-                             cond_days=[o["last_sent"] for o in zero]))
+            rows.append(dict(row7(pg, "confirm", "row.catalog", {"opener": stt["say"], "matters": stt["matters"],
+                                                                 "yes": stt["yes"],
+                                                                 "short": P.text("rollup.zero", n=len(zero)),
+                                                                 "many": P.text("rollup.zero", n=len(zero)),
+                                                                 **_step_slots(stt["steps"])},
+                                  zc, record=_on_record(pg, pg.known, None, "zero_orders"), details=zdet,
+                                  conds="recovery", cond_days=[o["last_sent"] for o in zero]),
+                             reply_src=_order_src(erp, [stt["entry"]], len(zero))))
         if build:
             line["support"].append(_order_list(pg, build, P.text("orders.list.before", n=len(build), erp=erp, live=live_d),
                                                extra=[pg.day(live_d)]))
@@ -2650,8 +2929,9 @@ def _stuck_row(pg, w, erp, inputs=None, line=None, known=(), used=None) -> dict:
     fm = pg.fact(msg, kind="order", metric="export_error", source="live_table")
     record = _on_record(pg, known, used, "stuck_order")
     if who == "no_answer":
-        return row7(pg, "attention", "row.no_answer", {"head": head, "erp": erp}, cites,
-                    details=[_order_detail(pg, w)], conds="no_answer", record=record)
+        return dict(row7(pg, "attention", "row.no_answer", {"head": head, "erp": erp}, cites,
+                         details=[_order_detail(pg, w)], conds="no_answer", record=record),
+                    reply_src=_order_src(erp, [ER.BY_ID["timeout"]]))
     said = ""
     if who == "ecat":  # the cause is server code's: the check that writes this message (REFUSALS)
         src = next(v[3] for v in REFUSALS if re.search(v[0], raw))
@@ -2671,25 +2951,33 @@ def _stuck_row(pg, w, erp, inputs=None, line=None, known=(), used=None) -> dict:
         # this one included (supercat_server app/services/quickbooks/order_exporter.rb:18-21, 35-38, 187-191)
         emails = int(((inputs or {}).get("settings") or {}).get("error_email_recipient_count") or 0)
         ongoing = P.text("ongoing.no_customer", emails=emails)
-        return row7(pg, "attention", "row.no_customer_number",
-                    {"head": head, "erp": erp, "customer": (w.get("bill_to_company_name") or "").strip(),
-                     "ongoing": ongoing}, cites + ([pg.num(emails, "org", source="live_table",
-                                                            scope="recipients")] if emails else []),
-                    details=details, conds="qbo_resend", record=_on_record(pg, known, used, "no_customer_number"))
+        return dict(row7(pg, "attention", "row.no_customer_number",
+                         {"head": head, "erp": erp, "customer": (w.get("bill_to_company_name") or "").strip(),
+                          "ongoing": ongoing}, cites + ([pg.num(emails, "org", source="live_table",
+                                                                 scope="recipients")] if emails else []),
+                         details=details, conds="qbo_resend", record=_on_record(pg, known, used, "no_customer_number")),
+                    reply_src=_order_src(erp, [ER.BY_ID["customer_number_required"]]))
     if "Warehouse custom field is required" in raw:
         again, again_cites, unchecked = _warehouse_setting(pg, (inputs or {}).get("order_fields"))
         if line is not None:
             line["unchecked"] += unchecked + [pg.p("orders.warehouse_again")]
-        return row7(pg, "attention", "row.warehouse", {"head": head, "erp": erp, "setting": again}, cites + [fm],
-                    again_cites=again_cites, details=details, conds="warehouse", record=record)
+        return dict(row7(pg, "attention", "row.warehouse", {"head": head, "erp": erp, "setting": again},
+                         cites + [fm], again_cites=again_cites, details=details, conds="warehouse", record=record),
+                    reply_src=_order_src(erp, [ER.BY_ID["co_warehouse_required"]]))
     k = _order_key(pg, w, erp)  # the reason and the fix are the catalog's (PLUMBING, cause 1); none: refused
     ongoing = P.text("ongoing.no_customer", emails=0) if k["kind"] == "customer_not_in_erp" else ""
     key = "ship_to" if who == "ecat_code" else "resend"
-    return row7(pg, "attention", "row.stuck", {"head": head, "erp": erp, "ecat": who != "erp",
-                                               "reason": P.text("reason.reply", say=k["say"].rstrip(".")),
-                                               "again": "", "ongoing": ongoing, **_step_slots(k["steps"])},
-                cites + [fm] + [pg.code_(v) for v in k["values"]],
-                details=details, conds=key, record=record)
+    return dict(row7(pg, "attention", "row.stuck", {"head": head, "erp": erp, "ecat": who != "erp",
+                                                    "reason": P.text("reason.reply", say=k["say"].rstrip(".")),
+                                                    "again": "", "ongoing": ongoing, **_step_slots(k["steps"])},
+                     cites + [fm] + [pg.code_(v) for v in k["values"]],
+                     details=details, conds=key, record=record),
+                reply_src=_order_src(erp, [k["entry"]]))
+
+
+def _order_src(erp: str, entries: list[dict], n: int = 1) -> dict:
+    """What an order row's answer draws (rule 3), from its catalog entries (rules/erp_replies.py, reply_for)."""
+    return {"type": "orders", "erp": erp, "n": n, "replies": [ER.reply_for(e) for e in entries], "mixed": False}
 
 
 def _never_left_ipad(pg, known, used, support, unchecked) -> None:
@@ -2762,8 +3050,15 @@ def page_text(acc: dict) -> str:
             out.append(f"  {r['kind']}: {r['text']}")
             if r.get("on_record"):  # the run record keeps it; the client page doesn't (Kylor, 2026-11-19)
                 out.append(f"    for support: {r['on_record']}")
+            for o in r.get("reply") or []:  # the answer drawn under the row (rule 3)
+                box = {"radio": "( )", "check": "[ ]", "setting": "[ ]"}.get(o["kind"], "( ) [" + (o.get("value") or "") + "]")
+                out.append(f"    answer: {box} {o['text']}")
             for s in r.get("details", []):
-                out.append(f"    row details: {s['text']}")
+                t = s["text"]
+                if (s.get("pattern") or "").startswith("rec.") and (s.get("items") or 0) > SHOW_RECORDS_TEXT:  # the
+                    # page lists them all; the run record keeps the first ones and how many the page lists
+                    t = ", ".join(t.split(", ")[:SHOW_RECORDS_TEXT]) + f" ... (the page lists all {s['items']})"
+                out.append(f"    row details: {t}")
         for s in ln["details"]:
             out.append(f"  details: {s['text']}")
 
@@ -2797,6 +3092,8 @@ th{font-size:12px;color:var(--mute)}td:first-child{width:22%}td:nth-child(2){wid
 .s-ok{color:var(--ok)}.s-mute{color:var(--mute)}.s-bad{color:var(--bad)}.s-ask{color:var(--warn)}
 .row{border-left:3px solid var(--bad);padding:4px 10px;margin:8px 0}.row.confirm{border-left-color:var(--warn)}
 .draft{color:var(--warn);margin:4px 0}.tag{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.04em}
+table.mini{margin:6px 0}table.mini td,table.mini th{font-size:13px;padding:4px 6px}table.mini td:first-child{width:auto}
+.reply{margin:8px 0 4px;padding:6px 8px;background:var(--card);border-radius:6px}.reply input[type=text]{font:inherit}
 details{margin:6px 0}summary{cursor:pointer;color:var(--mute);font-size:13px}details.all>summary{font-size:15px;color:var(--fg);font-weight:600}"""
 
 
@@ -2817,15 +3114,46 @@ def _row7_html(r: dict) -> str:
     shown = set(r["face"]) if "face" in r else set(range(len(lines)))
     folded = [x for i, x in enumerate(lines) if i not in shown]
     out = _lines_html([x for i, x in enumerate(lines) if i in shown], first_bold=True)
-    if folded:
-        out.append(f"<details><summary>{e(W('fold'))}</summary>" + "".join(_lines_html(folded)) + "</details>")
+    answer = _reply_html(r)
+    if folded or answer:
+        out.append(f"<details><summary>{e(W('fold'))}</summary>" + "".join(_lines_html(folded)) + answer +
+                   "</details>")
     return "".join(out)
+
+
+def _reply_html(r: dict) -> str:
+    """The row's answer as a drawing (rule 3): every control disabled, in no form, with no button: nothing is sent."""
+    e = html.escape
+    if not r.get("reply"):
+        return ""
+    name = "a" + hashlib.sha1(r["text"].encode("utf-8")).hexdigest()[:8]
+    out = [f"<div class='reply'><b>{e(P.text('reply.head'))}</b>"]
+    for o in r["reply"]:
+        if o["kind"] == "radio":
+            out.append(f"<div><label><input type='radio' name='{name}' disabled> {e(o['text'])}</label></div>")
+        elif o["kind"] in ("check", "setting"):
+            out.append(f"<div><label><input type='checkbox' disabled> {e(o['text'])}</label></div>")
+        else:
+            out.append(f"<div><label><input type='radio' name='{name}' disabled> {e(o['text'])} "
+                       f"<input type='text' disabled size='28' value='{e(o.get('value') or '', quote=True)}'>"
+                       f"</label></div>")
+    return "".join(out) + "</div>"
 
 
 def _lines_html(lines: list[str], first_bold: bool = False) -> list[str]:
     e = html.escape
-    out, in_list = [], False
-    for i, ln in enumerate(lines):
+    out, in_list, table = [], False, []
+    for i, ln in enumerate(lines + [""]):
+        if ln.startswith("| "):  # the backlog's small table (rule 6): its head row, then one row per reason
+            table.append([c.strip() for c in ln[2:].split(" | ")])
+            continue
+        if table:
+            out.append("<table class='mini'>" + "".join(
+                "<tr>" + "".join(f"<{'th' if j == 0 else 'td'}>{e(c)}</{'th' if j == 0 else 'td'}>" for c in row_)
+                + "</tr>" for j, row_ in enumerate(table)) + "</table>")
+            table = []
+        if i == len(lines):
+            break
         step = re.match(r"^\d+\. ", ln)
         if step and not in_list:
             out.append("<ol>")
@@ -2862,12 +3190,15 @@ def face_words(acc: dict) -> tuple[int, list[tuple[str, int]]]:
     """The words a client's page shows without expanding anything, as the face budget counts them (P.FACE_WORDS): the
     headline (its lead) plus the visible rows (each lead line's own sentences and its rows' text; details folded are
     not counted). Returns the total and each pattern line's words, largest first."""
-    parts: list[tuple[str, int]] = [(s.get("pattern") or "headline", len(s["text"].split())) for s in acc["headline"]]
+    def words(x: str) -> int:  # a word has a letter or a digit: a table's "|" is a cell edge, not a word
+        return sum(1 for w in x.split() if re.search(r"\w", w))
+
+    parts: list[tuple[str, int]] = [(s.get("pattern") or "headline", words(s["text"])) for s in acc["headline"]]
     for ln in _lead(acc):
-        parts += [(s.get("pattern") or "said", len(s["text"].split())) for s in ln["said"]]
+        parts += [(s.get("pattern") or "said", words(s["text"])) for s in ln["said"]]
         for r in ln["rows"]:
-            parts += [(f"{ln['file']} | {_row_line_part(r, x)}", len(x.split())) for x in face_lines(r)]
-    parts += [(s.get("pattern") or "more", len(s["text"].split())) for ln in acc["lines"] for s in more_on_file(ln)]
+            parts += [(f"{ln['file']} | {_row_line_part(r, x)}", words(x)) for x in face_lines(r)]
+    parts += [(s.get("pattern") or "more", words(s["text"])) for ln in acc["lines"] for s in more_on_file(ln)]
     return sum(n for _p, n in parts), sorted(parts, key=lambda x: -x[1])
 
 
@@ -2906,6 +3237,11 @@ def page_gate(page: str, private: bool) -> list[str]:
         hits.append("an empty toggle")
     if re.search(r"\bNotes\b", text) or "<textarea" in page:
         hits.append("a Notes box")
+    # the answers are drawings (rule 3): no form, no button, and every control disabled
+    if re.search(r"<form\b|<button\b|type='submit'|type=\"submit\"", page):
+        hits.append("a form or a button that could send")
+    if any("disabled" not in m for m in re.findall(r"<input\b[^>]*>", page)):
+        hits.append("a control that isn't disabled")
     if private:
         hits += [f"pseudonym {m!r}" for m in sorted(set(PSEUDONYM.findall(text)))]
     return hits
@@ -2983,11 +3319,106 @@ def row_gate(acc: dict) -> list[str]:
                 if name not in allowed:
                     out.append(f"{tag}: names a file this client doesn't send: 'the {name} file'")
             out += [f"{tag}: {h}" for h in count_hits(r["text"])]
+    for ln in acc["lines"]:
+        for r in ln["rows"]:
+            out += [f"{acc['code']} {ln['file']}: {h}" for h in reply_gate(ln, r)]
     for s in acc["headline"]:
         out += [f"{acc['code']} headline: {h}" for h in count_hits(s["text"])]
     for ln in acc["lines"]:
         for s in ln["said"]:
             out += [f"{acc['code']} {ln['file']}: {h}" for h in count_hits(s["text"])]
+    return out
+
+
+# The gates of Kylor's rules of 2026-11-20 (round 1: rules 1, 2, 3, 5, 6, 8 and 9), on a row as the page shows it. Each
+# has a seeded wrong case in rules/test_page_gates.py.
+LABELLED = re.compile(r'"[^"]{2,}" \((?!line\b|character\b)[^()\s]+\)')  # '"A product name" (ITEM-1)' on a face
+MORE_N = re.compile(r"\band ([\d,]+) more\b")
+TABLE_COUNT = re.compile(r"(\d[\d,]*) (?:orders?|quotes?)")
+OPTION_GROUP_WHAT = "An option group is the list of choices a rep picks from on the iPad"
+
+
+def reply_gate(ln: dict, r: dict) -> list[str]:
+    """What fails one row against rules 1, 2, 3, 5, 6, 8 and 9."""
+    out, face = [], "\n".join(face_lines(r))
+    keys = [o["key"] for o in r.get("reply") or []]
+    rec = r.get("records") or {}
+    # rule 1: a list on the face names products by item code; descriptions only in the toggle
+    if LABELLED.search(face):
+        out.append(f"rule 1: a product named by its description on the face: {LABELLED.search(face).group(0)!r}")
+    for code, name in (rec.get("names") or {}).items():
+        if name and name in face:
+            out.append(f"rule 1: the description of {code} is on the face")
+    # rule 2: the fix follows how the file arrives, from the file's own history
+    mode, cad = r.get("fix_mode"), ln.get("cadence")
+    if mode in ("auto", "manual"):
+        want = "auto" if cad and cad["kind"] == "scheduled" else "manual"
+        if mode != want:
+            out.append(f"rule 2: the fix says the file is {mode}, its history says {cad and cad['kind']}")
+        steps = "\n".join(_steps_of(r))
+        if mode == "auto" and ("overwritten by the next file" not in steps or "value" in keys):
+            out.append("rule 2: a scheduled file's fix isn't in the client's system (or draws a value box)")
+        if mode == "manual" and "manual import" not in steps:
+            out.append("rule 2: a manual file's fix doesn't say where and how")
+    # rule 3: every row can be answered on the page
+    if r["kind"] == "supercat":
+        if keys:
+            out.append("rule 3: a row SuperCat fixes draws an answer")
+    else:
+        if not keys:
+            out.append("rule 3: a row with no answer drawn")
+        if r["kind"] == "attention" and not any(k == "right" or k.startswith("check:") or k == "bulk:remove"
+                                                for k in keys):
+            out.append("rule 3: no answer stops the flag")
+        if mode == "auto" and "self" not in keys:
+            out.append("rule 3: no \"I'll fix it in my system\" on a scheduled file")
+        if any(CHECK_STEP.match(x) for x in _steps_of(r)) and not any(k.startswith("check:") for k in keys):
+            out.append("rule 3: a check step with no box")
+        if rec.get("n", 0) > 1 and r["kind"] == "attention" and not any(k.startswith("bulk:") for k in keys):
+            out.append("rule 3: a list with no answer for all of it")
+        for o in r.get("reply") or []:
+            if o["kind"] not in REPLY_KINDS:
+                out.append(f"rule 3: an answer of an unknown kind {o['kind']!r}")
+    # rule 5: every record the face counts is listed in the toggle
+    m = MORE_N.search(face)
+    recd = next((d for d in r.get("details") or [] if (d.get("pattern") or "").startswith("rec.")), None)
+    if m and not recd:
+        out.append("rule 5: the face counts more than it names, and the toggle doesn't list them")
+    if recd and recd.get("pattern") == "rec.all" and recd.get("items") != rec.get("n"):
+        out.append(f"rule 5: the toggle lists {recd.get('items')} of {rec.get('n')}")
+    if recd and recd.get("pattern") == "rec.some" and not recd.get("short"):
+        out.append("rule 5: a part list that doesn't say it is part")
+    # rule 6: the ERP backlog is a small table on the face: why | orders | what to do, and its counts add up
+    if r.get("pattern") == "row.rollup":
+        tl = [x for x in face.split("\n") if x.startswith("| ")]
+        if len(tl) < 2 or tl[0] != P.text("table.head"):
+            out.append("rule 6: a backlog without its table")
+        else:
+            n = 0
+            for x in tl[1:]:
+                cells = [c.strip() for c in x[2:].split(" | ")]
+                if len(cells) != 3 or not all(cells):
+                    out.append(f"rule 6: a table row without its three parts: {x[:80]!r}")
+                    continue
+                n += sum(int(v.replace(",", "")) for v in TABLE_COUNT.findall(cells[1]))
+            listed = [d for d in r.get("details") or [] if d.get("pattern") == "orders.reply_detail"]
+            if listed and n != len(listed):
+                out.append(f"rule 6: the table counts {n} orders, the row lists {len(listed)}")
+    # rule 8: a setting that solves the row is offered, cited by the server lines that read it
+    src = r.get("reply_src") or {}
+    if src.get("type") == "message":
+        setting_ = MC.setting_for(MC.BY_ID[src["entry"]], src["groups"])
+        if setting_ and "setting:" + setting_["setting"] not in keys:
+            out.append(f"rule 8: {setting_['setting']} solves this row and isn't offered")
+        if setting_ and not all(re.match(r"^app/[\w/]+\.rb:\d+(?:-\d+)?$", c) for c in setting_["code"]):
+            out.append("rule 8: a setting offered without its server lines")
+    # rule 9: an option group row says what one is, what a missing option means on the iPad, and draws a codes box
+    if str(r.get("entry") or "").startswith("option_group") and r["kind"] != "supercat":
+        why = _why(r)
+        if OPTION_GROUP_WHAT not in why or "iPad" not in why:
+            out.append("rule 9: an option group row that doesn't say what one is on the iPad")
+        if not any(k.startswith("codes:") for k in keys):
+            out.append("rule 9: an option group row with no box for the codes")
     return out
 
 
