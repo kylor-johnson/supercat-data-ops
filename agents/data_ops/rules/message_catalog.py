@@ -1302,7 +1302,7 @@ ROW_TEXT = {
                           fix="Name at most {max} pictures on that item's line.",
                           matters="Reps see the product's first pictures on the iPad, up to the limit; the rest "
                                   "named on its line don't show."),
-    "product_text_cut": dict(yes="Yes, the start of that {field} is enough.",
+    "product_text_cut": dict(yes="Yes, the cut-short {field} text is enough.",
                              fix="Shorten that item's {field} to {max} characters."),
     "product_option_type_unknown": dict(yes="Yes, column \"{column}\" isn't meant for eCat.",
                                         fix="Rename column \"{column}\" to an option type eCat has, or take it out.",

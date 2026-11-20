@@ -1661,18 +1661,34 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
     by_record = MC.VALUE_GROUPS.index(next((k for k in MC.VALUE_GROUPS if hit["groups"].get(k)), "column3")) < 4 \
         and len({x[0] for x in rest}) == len(rest) and all(x[0] for x in rest) and \
         (MC.values(hit) or [""])[0] not in {x[0] for x in rest}
-    if by_record:
+    # a record named on several lines (one customer with many ship-tos): still name records, not line numbers, and
+    # count both (orchestrator read of E's pages: "lines 1494, 2451" told the admin nothing)
+    recs = list(dict.fromkeys(x[0] for x in rest if x[0] and x[0] not in MC.values(hit)))
+    noun = next((k for k in ("customer", "item", "picture") if hit["groups"].get(k)), None)
+    if not by_record and noun and recs and all(x[0] for x in rest):
+        named = recs[:SHOW_VALUES - 1]
+        n_more = len(rest)
+        shown = list(dict.fromkeys(MC.values(hit) + named))
+        k_more = len(recs) - len(named)
+        lab = noun + ("s" if len(recs) != 1 else "")
+        same = (f"The same for {n_more} more line{'s' if n_more != 1 else ''}, for {len(recs)} {lab}: "
+                + (", ".join(named[:-1]) + " and " + named[-1] if len(named) > 1 and not k_more else
+                   ", ".join(named) + (f" and {k_more} more" if k_more else "")) + ".")
+    elif by_record:
         named = [x[0] for x in rest][:SHOW_VALUES - 1]
     else:
         named = [f"{x}" for x in sorted(int(x[1]) for x in rest)][:SHOW_VALUES - 1] \
             if all(str(x[1] or "").isdigit() for x in rest) else []
-    n_more = len(rest)
-    shown = list(dict.fromkeys(MC.values(hit) + (named if by_record else [])))
-    others = max(n_more - len(named), 0) if named else 0
-    same = same_text(n_more, named, others, lines=not by_record)
+    if not (not by_record and noun and recs and all(x[0] for x in rest)):
+        n_more = len(rest)
+        shown = list(dict.fromkeys(MC.values(hit) + (named if by_record else [])))
+        others = max(n_more - len(named), 0) if named else 0
+        same = same_text(n_more, named, others, lines=not by_record)
     cites = [pg.code_(v) for v in hit["groups"].values() if v] + [pg.code_(v) for v in shown] + \
         [pg.num(n_now, "feed", "refused_lines", scope="latest"), pg.day(latest["at"])] + \
         ([pg.num(n_more, "feed", "refused_lines", scope="latest_more")] if n_more else []) + \
+        ([pg.num(len(recs), "feed", noun, scope="latest_more")]
+         if (not by_record and noun and recs and all(x[0] for x in rest)) else []) + \
         ([pg.num(others, "feed", "values", scope="latest_others")] if others else []) + \
         ([pg.code_(x) for x in named] if not by_record else []) + \
         [pg.fact(hit["say"], kind="feed", metric="refusal_line"),
@@ -1733,7 +1749,7 @@ def same_text(n_more: int, named: list, others: int, lines: bool = False) -> str
     """"The same for N more lines: a, b and K more." from the one counting helper (P.text same.more); "" for none."""
     if not n_more:
         return ""
-    lead = ("lines " if len(named) > 1 else "line ") if lines else ""
+    lead = ""  # "more lines: 65 and 81", never "more lines: lines 65 and 81"
     return P.text("same.more", n=n_more, named=[lead + x if i == 0 else x for i, x in enumerate(named)], others=others)
 
 
@@ -1983,6 +1999,9 @@ def _order_key(pg, w, erp, n: int = 1) -> dict:
     if hit is None:
         pg.unmatched.append({"client": pg.code, "file": "orders", "shape": "ERP reply: " + MC.shape(raw)[:120]})
         raise ValueError(f"no catalog entry for the ERP reply on order {w.get('order_number')}: {MC.shape(raw)[:120]}")
+    if erp and erp != "the ERP":  # the client's own ERP by name, never "the ERP" (orchestrator read of E's pages)
+        hit["say"] = re.sub(r"\b[Tt]he ERP\b", erp, hit["say"])
+        hit["entry"] = dict(hit["entry"], matters=re.sub(r"\b[Tt]he ERP\b", erp, hit["entry"]["matters"]))
     return {"key": hit["entry"]["id"] + "|" + hit["say"], "say": hit["say"], "matters": hit["entry"]["matters"],
             "steps": ER.steps(hit["entry"], erp, n), "row": hit["row"], "kind": hit["kind"],
             "values": [v for v in hit["groups"].values() if v]}
@@ -2901,7 +2920,7 @@ NOUNS = {"order": "orders", "quote": "quotes", "line": "lines", "customer": "cus
          "invoice": "invoices", "group": "groups", "code": "codes", "reason": "reasons", "person": "people",
          "update": "updates", "load": "loads", "time": "times", "rep": "reps", "option": "options"}
 COUNTED = re.compile(r"(?<![\d.,$])\b(\d[\d,]*) (?:more )?([a-z]+)\b")
-SAME = re.compile(r"The same for (\d[\d,]*) more lines?(?:: (.*?))?\.$")
+SAME = re.compile(r"The same for (\d[\d,]*) more lines?(?:, for (\d[\d,]*) [a-z]+)?(?:: (.*?))?\.$")
 FILE_NAMED = re.compile(r"\b(?:the|your)((?: (?!the\b|your\b)[A-Za-z]+){1,4}) file\b")
 NOT_FILES = {"pictures", "option pictures", "picture sync"}  # folders and downloads, never a file (FOLDERS)
 
@@ -2924,7 +2943,7 @@ def count_hits(text: str) -> list[str]:
     if re.search(r"\ball [0-9]\b", text):
         out.append("'all <N>' with a small count")
     for m in SAME.finditer(text):
-        n, rest = int(m.group(1).replace(",", "")), m.group(2) or ""
+        n, rest = int((m.group(2) or m.group(1)).replace(",", "")), m.group(3) or ""
         if not rest:
             continue
         more = re.search(r" and ([\d,]+) more$", rest)
