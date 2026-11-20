@@ -274,6 +274,7 @@ PATTERNS: dict[str, dict] = {
     "head.support": {"cites": "support", "text": "For SuperCat support"},
     "head.unchecked": {"cites": "support", "text": "What we couldn't check"},
     "head.rest_bit": {"cites": "page", "text": "{n} {word:lower}"},
+    "head.fold": {"cites": "weeds", "text": "Why it matters and what to do"},
     "head.steps": {"cites": "lead", "text": "What to do:"},
     "part.why": {"cites": "lead", "text": "Why it matters: {x}"},
     "part.again": {"cites": "setting", "text": "To stop it happening again: {x}"},
@@ -385,7 +386,6 @@ PATTERNS: dict[str, dict] = {
     "record.file": {"cites": "record", "text": "{file}: {plain}. {what}"},
     "record.none": {"cites": "record", "text": "nothing on record in tickets or emails (read {day:day})."},
     "record.unread": {"cites": "record", "text": "tickets and emails weren't read for this page."},
-    "lead.says": {"cites": "record", "text": "A lead, not shown by any saved read: {says}"},
     "waits.on": {"cites": "live", "text": "A regular file is waiting on {what}."},
 
     # ---------------------------------------------------------------- the page's own notes for support
@@ -589,7 +589,7 @@ PATTERNS: dict[str, dict] = {
         "short": "whether the products without a story should have one"},
     "row.no_picture": {
         "cites": "pictures",
-        "opener": "{lead} on the iPad{named??: {named:comma}{more?? and {more:num} more|}|}.",
+        "opener": "{lead}{pn??| on the iPad}{named??: {named:comma}{more?? and {more:num} more|}|}.",
         "why": "A rep who opens one of them on the iPad sees it without a picture.",
         "yes": "These products won't be flagged again.",
         "steps": ["{ours??Send SuperCat the pictures for these products, as files or web links, named by item number.|"
@@ -603,6 +603,9 @@ PATTERNS: dict[str, dict] = {
         "why": "Reps see no price for them on the iPad.",
         "steps": ["Add them to the price list and upload it again.", "The next products update brings the prices in."],
         "short": "products without a price"},
+    "lead.pictures": {"cites": "pictures", "text": "{un??{un:num} of the {total:num} products have no picture; "
+                      "the products file names no picture for them|}{un??{nm??, and |}|}{nm??{nm:num} "
+                      "name a picture that isn't in the pictures folder|}"},
     "lead.whole": {"cites": "counts", "text": "{n:num} of the {total:num} products are without {lacks}"},
     "lead.since": {"cites": "counts", "text": "{n:num} products added or changed since the last {file:lower} update "
                    "({day:day}) are without {lacks}"},
@@ -670,6 +673,7 @@ PATTERNS: dict[str, dict] = {
     "orders.said.ecat": {"cites": "client", "text": "eCat didn't send it: its own rule stopped it with \"{msg}\"."},
     "orders.said.code": {"cites": "client", "text": "eCat's own step that sends the order failed on the blank ship-to "
                          "code."},
+    "orders.backlog_detail": {"cites": "item", "text": "{noun:cap} {number}: {head:low1}. {why:cap}."},
     "orders.older_detail": {"cites": "item", "text": "{noun:cap} {number}: {head:low1}. {why:cap}. To fix it: {fix}"},
     "orders.no_customer_note": {"cites": "client", "text": "eCat stopped before it looked the customer up, so it didn't "
                                 "check whether this customer is in QuickBooks or in the customers file."},
@@ -736,14 +740,10 @@ PATTERNS: dict[str, dict] = {
                      "is there, remove the partial order in {erp}; then click Resend. With a partial order left there, "
                      "{erp} answers that the order already exists."},
     "fixd.never": {"cites": "client", "text": "click Resend (Admin Console → Orders)."},
-    "fixd.ecat": {"cites": "client", "text": "correct on the order in eCat what eCat's rule names, then click Resend "
-                  "(Admin Console → Orders)."},
     "fixd.no_answer": {"cites": "client", "text": "look for the order in {erp} first; click Resend (Admin Console → "
                        "Orders) only if it isn't there."},
     "fixd.copy": {"cites": "client", "text": "this order is shaped like a copy of an earlier order, so check {erp} for the "
                   "earlier order first: a new PO number would send it twice."},
-    "fixd.erp": {"cites": "client", "text": "correct what {erp}'s answer names, then click Resend (Admin Console → "
-                 "Orders)."},
     "fixd.po": {"cites": "client", "text": "put a new PO number in the order's Customer PO (Admin Console → Orders → "
                 "Edit), then click Resend."},
     "fixd.promo": {"cites": "client", "text": "ask SuperCat support to correct the code (the Admin Console can't edit it) "
@@ -797,120 +797,53 @@ PATTERNS: dict[str, dict] = {
         "cites": "lead",
         "opener": "{head} didn't {ecat??reach|get into} {erp}: {reason}.",
         "why": "{erp:cap} doesn't have it, so it won't ship or be invoiced from there until it's sent again.",
-        "steps": ["{fix:cap}"],
+        "steps": ["{s1}", "{s2}", "{s3}", "{s4}"],
         "again": "{again}",
         "ongoing": "{ongoing}",
         "short": "an order that didn't reach {erp}", "many": "orders that didn't reach {erp}"},
+    # rows whose words are a catalog's (rules/erp_replies.py: ERP replies and order states; PLUMBING, cause 1)
+    "row.catalog": {
+        "cites": "lead",
+        "opener": "{opener}",
+        "why": "{matters}",
+        "yes": "{yes}",
+        "steps": ["{s1}", "{s2}", "{s3}", "{s4}"],
+        "short": "{short}", "many": "{many}"},
+    # a backlog: orders stuck for one reason from before the window, or more than three of a kind (PLUMBING, cause 4)
+    "row.rollup": {
+        "cites": "lead",
+        "opener": "{count}{money??, {total:money}|}, {first:day} to {last:day}: {say}; the list is in the support "
+                  "file.",
+        "why": "{matters}",
+        "yes": "{all?It stays|They stay} as {all?it is|they are} in eCat.",
+        "steps": ["{s1}", "{s2}", "{s3}", "{s4}"],
+        "short": "{short}", "many": "{short}"},
+    "older.count_mixed": {"cites": "counts", "text": "{orders??{orders:n:order}{quotes?? and {quotes:n:quote}|}|"
+                          "{quotes:n:quote}}"},
+    "rollup.short": {"cites": "counts", "text": "orders that didn't reach {erp}"},
+    "rollup.unsaved": {"cites": "counts", "text": "orders sent from an iPad but not saved in eCat"},
+    "rollup.unsaved_one": {"cites": "counts", "text": "an order sent from an iPad but not saved in eCat"},
+    "rollup.zero": {"cites": "counts", "text": "whether {n?an order|orders} with no amount, sent from an iPad but not "
+                    "saved, {n?was|were} meant as {n?a real order|real orders}"},
+    "orders.unsaved_lead": {"cites": "support", "text": "Known: {says}"},
     "row.wrong_type": {
         "cites": "erp",
         "opener": "{n} {type} orders were sent to {erp} in the last six months.",
         "why": "{erp:cap} gets them as the wrong kind of document.",
         "steps": ["Ask SuperCat support to set up how these orders go to {erp}."],
         "short": "{type} orders going to {erp} as the wrong kind of document"},
-    "row.older_one": {
-        "cites": "lead",
-        "opener": "{head} {maybe?may not have got into|hasn't got into} {erp}: {reason}.",
-        "why": "{left}",
-        "steps": ["{fix:cap}"],
-        "short": "an older order that hasn't got into {erp}", "many": "older orders that haven't got into {erp}"},
-    "row.older_locked": {
-        "cites": "lead",
-        "opener": "{head} hasn't got into {erp}: {reason}.",
-        "why": "{left}",
-        "steps": ["Look in {erp} for the order by its number.",
-                  "If part of it is there, remove that partial order in {erp}; with it left there, {erp} answers that "
-                  "the order already exists.",
-                  "Admin Console → Orders → Orders, search for the order number and open it, and click Resend order at "
-                  "the top. The Export status box then says whether it went."],
-        "short": "an older order that hasn't got into {erp}", "many": "older orders that haven't got into {erp}"},
-    "row.older_ship_to": {
-        "cites": "lead",
-        "opener": "{head} hasn't got into {erp}: {reason}.",
-        "why": "{left}",
-        "steps": ["Admin Console → Orders → Orders, search for the order number and open it, click Edit beside Ship to, "
-                  "put a ship-to code {erp} has for that customer in Ship to code, and click Save ({erp} answers that it "
-                  "can't find a code it doesn't have).",
-                  "Look in {erp} for the order by its number: eCat creates it there before the step that failed. If "
-                  "part of it is there, remove that partial order in {erp}.",
-                  "Click Resend order at the top of the order. The Export status box then says whether it went."],
-        "short": "an older order that hasn't got into {erp}", "many": "older orders that haven't got into {erp}"},
-    "row.older_reply": {
-        "cites": "lead",
-        "opener": "{count} written from {first:day} to {last:day} {all?hasn't|haven't} got into {erp}. {say}",
-        "why": "{matters}",
-        "yes": "{all?It stays|They stay} as {all?it is|they are} in eCat.",
-        "steps": ["{fix}"],
-        "short": "{all?an order|orders} {erp} didn't take"},
     "orders.reply_detail": {"cites": "counts", "text": "{noun:cap} {number}: {head}."},
     "reason.reply": {"cites": "erp", "text": "{say}"},
-    "fixk.retry": {"cites": "erp", "text": "Press Resend on {n?the order|each order} in Admin Console → Orders → Orders "
-                   "once {erp} is free, after checking {n?it isn't|they aren't} already there."},
-    "fixk.customer": {"cites": "erp", "text": "Add the customer to {erp}, or give the order a customer number {erp} "
-                      "has, then press Resend in Admin Console → Orders → Orders."},
-    "fixk.duplicate": {"cites": "erp", "text": "Check {erp} for {n?the order|each order} by its number; if it is "
-                       "there, nothing more is needed."},
-    "fixk.field": {"cites": "erp", "text": "Correct the value {erp} names, on the order or in {erp}, then press Resend "
-                   "in Admin Console → Orders → Orders."},
-    "fixk.crash": {"cites": "erp", "text": "This is for SuperCat to fix: eCat's own sending stopped on "
-                   "{n?this order|these orders} before {erp} answered."},
-    "fixk.auth": {"cites": "erp", "text": "Check the login eCat uses for {erp} can create orders, then press Resend "
-                  "in Admin Console → Orders → Orders."},
-    "fixk.other": {"cites": "erp", "text": "Ask SuperCat support to look at {n?the order|these orders} with {erp}'s "
-                   "answer."},
-    "fixk.never": {"cites": "erp", "text": "Press Resend on {n?the order|each order} in Admin Console → Orders → Orders."},
     "orders.unsaved_no_export": {"cites": "support", "text": "Sent from an iPad but not saved in eCat, on a client whose "
                                  "iPads email each order and don't send orders to an ERP, so it goes to support: {text}"},
     "subs.portal_named_sales": {"cites": "support", "text": "The {files:list} {one?file comes|files come} in although no "
                                 "active plan names the Sales Portal; the sales history file comes in too."},
-    "row.older_many": {
-        "cites": "lead",
-        "opener": "{count} from {first:day} to {last:day} ({total:money} together) are in eCat but didn't get into {erp}: "
-                  "{erp} sent each one back with an error.",
-        "why": "{erp} doesn't have them, so they won't ship or be invoiced from there unless someone entered them "
-               "another way.",
-        "steps": ["Decide which of these are still wanted; each one is listed in the details, with what {erp} answered.",
-                  "For each one still wanted: Admin Console → Orders → Orders, search for its order number, open it, and "
-                  "change what its answer names (for a PO number already used, click Edit and put a new number in "
-                  "Customer PO; for a promo code, ask SuperCat support, since the Admin Console can't edit it).",
-                  "Click Resend order at the top of the order. The Export status box then says whether it went."],
-        "short": "older orders that haven't got into {erp}"},
     "older.after_live": {"cites": "note", "text": "These aren't from before {erp} went live: {erp} answered each one "
                          "itself, and it took {exported} orders from eCat in the last six months."},
     "older.count": {"cites": "counts", "text": "{quotes??{orders:n:order} and {quotes:n:quote}|{all} orders}"},
     # orders received from an iPad that eCat didn't save (support's tickets: the order email and the order travel
     # separately; a failed send is not retried on the next sync; a resubmit from the order screen takes the next number
     # on the iPad, GeneratesOrderNumber.swift:18-42, and ticket 15595 shows one arriving under its same number)
-    "row.unsaved": {
-        "cites": "lost",
-        "opener": "{head} was sent from an iPad but isn't saved in eCat, so it {push??didn't reach {erp}|isn't in Admin "
-                  "Console → Orders}.",
-        "why": "{push??{erp} doesn't have it, so it won't ship unless someone entered it from the order email.|Orders reach "
-               "the office as order emails; if this one's email didn't arrive, no one has the order.}",
-        "steps": ["Confirm with the rep who sent it that it's a real order.",
-                  "{push??Check whether it's already in {erp} (someone may have entered it from the order email)|Check "
-                  "whether someone already entered it from the order email}. If {push??it is|so}, there's nothing more "
-                  "to do.",
-                  "{push??If it isn't|If not}, recover it: Admin Console → Orders → Order Recovery, find it by its "
-                  "number and restore "
-                  "it{push?? (it then goes to {erp} like any new order)|}. If it isn't there, the rep opens eCat on "
-                  "Wi-Fi, finds the order in the order list and submits it again (it may come in with -1 added to its "
-                  "number)."],
-        "short": "an order sent from an iPad but not saved in eCat",
-        "many": "orders sent from an iPad but not saved in eCat"},
-    "row.unsaved_zero": {
-        "cites": "lost",
-        "opener": "{n:n:order} with no amount ($0.00) {n?was|were} sent from an iPad and {n?isn|aren}'t saved in eCat: "
-                  "{bits:list}.",
-        "why": "With no amount, {n?it|they} may not have been meant as {n?an order|orders}.",
-        "yes": "{n?It wasn|They weren}'t meant as {n?an order|orders}, and {n?it|they} won't be flagged again.",
-        "steps": ["{push??Check whether {n?it's|they're} already in {erp}|Check whether someone already entered "
-                  "{n?it|them} from the order email}. If so, there's nothing more to do.",
-                  "If not, recover {n?it|each one}: Admin Console → Orders → Order Recovery, find {n?it|each one} by its "
-                  "number and restore it{push?? (it then goes to {erp} like any new order)|}. If it isn't there, the rep "
-                  "opens eCat on Wi-Fi, finds the order in the order list and submits it again (it may come in with -1 "
-                  "added to its number)."],
-        "short": "whether {n?an order|orders} with no amount, sent from an iPad but not saved, {n?was|were} meant as "
-                 "{n?a real order|real orders}"},
     "zero.bit": {"cites": "item", "text": "one{customer?? for {customer}|} on {day:day}"},
 
     # ---------------------------------------------------------------- drafts: a situation with no pattern yet
@@ -928,6 +861,7 @@ PATTERNS: dict[str, dict] = {
         "short": "{short}"},
     "msg.history": {"cites": "support", "text": "Gone from the latest file (of {latest:day}): {say} ({n:n:line} "
                     "before, the last on {last:day})."},
+    "msg.since": {"cites": "support", "text": "{say} First seen {first:day}, in {files:n:file} since."},
     "msg.handled": {"cites": "onrecord", "text": "Handled, by what tickets and emails say: {say} Known: {says}"},
     "msg.support": {"cites": "support", "text": "{say}{named?? Also: {named:comma}{others?? and {others:num} others|}.|}"
                     " ({n:n:line} like it.)"},
@@ -938,6 +872,12 @@ PATTERNS: dict[str, dict] = {
     "msg.rest_loaded": {"cites": "client", "text": "The rest of the {file:lower} file came in."},
     "script.sets": {"cites": "client", "text": "Your order item numbers are built from the options picked in "
                     "{sets:list}, so a group with no choices leaves those item numbers without that part."},
+    "script.group_yes": {"cites": "client", "text": "Your order item numbers use that group: {code} is in "
+                         "{sets:list}, which the item number script reads, so those item numbers miss that part."},
+    "script.group_no": {"cites": "client", "text": "Your order item numbers don't use that group: {code} is in "
+                        "{gsets:list}, and the item number script reads {sets:list}."},
+    "script.group_unused": {"cites": "client", "text": "No product uses that group ({code}), so no item number misses "
+                            "that part."},
     "script.every": {"cites": "client", "text": "Your order item numbers are built from the options picked, and an "
                      "item with an option missing its code gets no item number."},
     "script.other": {"cites": "client", "text": "Your order item numbers are built by a script from the options picked."},
@@ -950,21 +890,27 @@ PATTERNS: dict[str, dict] = {
     "fixm.nobody": {"cites": "client", "text": "Nothing needs doing: this is how eCat works."},
     # a draft's catch-all message (eCat's own words only), by kind: the situation its placeholder row names; the same
     # kind across clients is one situation on the list for Kylor (rules/import_account.py, MSG_KINDS)
-    "row.unsaved_count": {
-        "cites": "lost",
-        "opener": "{n} of them {n?isn|aren}'t saved in eCat.",
-        "why": "{n?It isn|They aren}'t in Admin Console → Orders and {n?wasn|weren}'t sent on, so unless someone entered "
-               "{n?it|them} another way, {n?it|they} won't ship.",
-        "steps": ["Confirm {n?it's a real order|each one is a real order}.",
-                  "{push??Check whether {n?it's|each one is} already in {erp}|Check whether someone already entered "
-                  "{n?it|them} from the order email}. If so, there's nothing more to do.",
-                  "If it isn't, recover it from Admin Console → Orders → Order Recovery."],
-        "short": "{n?an order|orders} sent from an iPad but not saved in eCat"},
 }
 # fmt: on
 
+# Kylor's flagged phrases, one list (PLUMBING, cause 5): none may appear on a client page. Sources, in the private
+# memory notes: wording feedback 2026-11-19 (retired, main picture, entered it from the order email), client page plain
+# steps 2026-11-19 (provenance and on-record lines are support-only), reader feedback 2026-11-18 (set at setup, sent by
+# hand, skipped), the client card bar 2026-11-03 (in your account), the length gate 2026-11-18 (support sections,
+# what we couldn't check), and the orchestrator's read of 2026-11-19 (Not written yet, A drawing of the reply to come,
+# nothing here is sent, A lead, saved read, eCat's rule names). Matched as words, capitals ignored.
+BANNED = ("retired", "main picture", "Not written yet", "entered it from the order email", "from the order email",
+          "A drawing of the reply to come", "nothing here is sent", "set at setup", "sent by hand", "in your account",
+          "A lead", "saved read", "saved reads", "what eCat's rule names", "run record", "NOT CHECKED",
+          "What we couldn't check", "For SuperCat support", "On record:", "skipped lines", "not shown by any")
+
+
+def banned_hits(text: str) -> list[str]:
+    """The flagged phrases a text says (capitals ignored, whole words)."""
+    return [b for b in BANNED if re.search(r"(?<![A-Za-z])" + re.escape(b) + r"(?![A-Za-z])", text, re.I)]
+
 PHRASES = ("word.", "head.", "part.", "cond.", "box.", "sender.", "name.", "plain.", "lacks.", "reason.", "left.", "fixd.", "fix.",
-           "why.", "short.", "wrong.", "fixm.", "fixk.", "script.", "msg.rest_", "lead.whole", "lead.since", "msg.unread.", "count.nights.", "orders.went.",
+           "why.", "short.", "wrong.", "fixm.", "fixk.", "script.", "msg.rest_", "lead.whole", "lead.pictures", "lead.since", "msg.unread.", "count.nights.", "orders.went.",
            "orders.list.", "orders.resub_known.", "emails.cost_", "setting.", "again.", "ongoing.", "older.count", "zero.bit",
            "quiet.")
 

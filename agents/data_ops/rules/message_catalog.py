@@ -425,7 +425,7 @@ CATALOG: list[dict] = [
          match=PFX + r"options is required$",
          effect="loaded_with_change", fixer="client", line_trust="file_line",
          matters="That option group came in with no choices in it, so items that use it offer nothing to pick on the "
-                 "iPad (unless the order item number script fills it).",
+                 "iPad.",
          row="confirm",
          say="Line {line} of the option groups file names no options, so that group came in with no choices.",
          code=["app/models/importer.rb:305-316", "app/models/importer/generic_importer.rb:75-91",

@@ -51,7 +51,7 @@ import row_checks  # noqa: E402
 from claim_check import Card, Claim, Part  # noqa: E402
 from facts import Registry  # noqa: E402
 
-VERSION = "0.8"  # PLUMBING B: the message catalog, live reads, the latest-file rule, setups, the gates
+VERSION = "0.9"  # PLUMBING D: order rows from the catalogs, latest-file counts, private names, the face and word gates
 CHECK_ID = "IMPORT-ACCOUNT"
 DATA_OPS = HERE.parent
 FIXTURES = DATA_OPS / "evals" / "fixtures" / "import_account"
@@ -91,7 +91,7 @@ WORDING = {  # the old wording table's keys -> their patterns (rules/patterns.py
     "manual": "rhythm.manual", "last": "rhythm.last", "loaded": "rhythm.live", "waits": "waits.on",
     "nightly": "rhythm.nightly", "sender_manual": "sender.manual", "lead": "head.lead", "rest": "head.rest",
     "support": "head.support", "unchecked": "head.unchecked", "steps": "head.steps", "none": "record.none",
-    "no": "box.no", "notes": "box.notes", "extras": "extras.inventory",
+    "no": "box.no", "notes": "box.notes", "extras": "extras.inventory", "fold": "head.fold",
 }
 
 
@@ -198,6 +198,7 @@ def _order_fields(batch: Path, org: int):
 
 
 LIVE_READS = ("live_days", "live_latest", "setup", "orders_now", "orders_waiting_now", "unsaved_now")  # import_account_reads
+EXTRA_DIR = "plumbing_d"  # beside the live reads: empty_groups, group_sets_<code>, pictures_named (PLUMBING, cause 5)
 
 
 def setup_of(row: dict | None) -> dict | None:
@@ -251,6 +252,20 @@ def collect(raw: Path, code: str, as_of: str, live: Path | None = None) -> dict:
     if live is not None:
         for name in LIVE_READS:
             lv[name], status["live_" + name.removeprefix("live_")] = _read(live, name, org)
+    extra = {}  # the reads of PLUMBING cause 5, beside the live reads: empty option groups and picture names
+    if live is not None and (live.parent / EXTRA_DIR).is_dir():
+        d = live.parent / EXTRA_DIR
+        rows, status["empty_groups"] = _read(d, "empty_groups", org)
+        if rows is not None:
+            extra["empty_groups"] = []
+            for r in rows:
+                sets, _status = _read(d, f"group_sets_{r['code']}", org)
+                extra["empty_groups"].append({"code": r["code"], "line": int(r["rn"]) + 1,
+                                              "sets": sorted({x["option_set"] for x in sets or [] if x["option_set"]})
+                                              if sets is not None else None})
+        rows, status["pictures_named"] = _read(d, "pictures_named", org)
+        if rows:
+            extra["pictures_named"] = rows[0]
     texts = {}
     for r in reads["ledger_text"] or []:
         texts[(r["event_id"], r["block_no"])] = parse_block(r.get("block_text") or "")
@@ -370,7 +385,7 @@ def collect(raw: Path, code: str, as_of: str, live: Path | None = None) -> dict:
         "unsaved": unsaved, "follows": follows, "order_fields": fields,
         **_v07_reads(raw, org, status),
         "settings": settings,
-        "latest": latest, "setup": setup_of((lv.get("setup") or [None])[0]), "live": live is not None,
+        "latest": latest, "setup": setup_of((lv.get("setup") or [None])[0]), "live": live is not None, **extra,
         "orders": {"by_type": reads["a1_orders"],
                    "waiting": lv["orders_waiting_now"] if lv.get("orders_waiting_now") is not None else reads["a1_waiting"],
                    "failed": lv["orders_now"] if lv.get("orders_now") is not None else reads["a1_failed"],
@@ -504,6 +519,9 @@ def scrub(inputs: dict, erp_code: str | None = None) -> dict:
         names.add(g["name"])
     for k, v in (d.get("item_names") or {}).items():  # a product's own words can carry a brand: tokens only
         v["name"] = f"Product {k}" if v.get("name") else ""
+    pn = d.get("pictures_named") or {}  # the picture read's items (PLUMBING, cause 5): tokens like every other item
+    items |= set(pn.get("unnamed_items") or []) | set(pn.get("named_items") or [])
+    names |= {g["code"] for g in d.get("empty_groups") or []}  # an option group's code is the client's own
     mapping = {v: _token("ITEM-", v, salt) for v in items if v}
     mapping.update({v: _token("NAME-", v, salt) for v in names if v})
     keys = sorted((k for k in mapping if len(k) >= 2), key=len, reverse=True)
@@ -997,6 +1015,10 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
         return pg.say(text, cites, part="row", _pid=f"{pid}:{part}")["text"]
 
     out, parts = [s(pp["opener"], "opener")] + [s(m, "more") for m in pp.get("more", [])], ["issue"]
+    face = [0] + [i for i, x in enumerate(out) if i and slots.get("face_text") and x == slots["face_text"]]  # shown (PLUMBING, cause 4: the face budget): the issue,
+    # the reply choices of a Confirm row, and the first step of a fix; why it matters and the other steps sit under
+    # the row's own "Why and how" toggle, right below it (Kylor, 2026-11-03: a short headline, one clear question,
+    # the rest under a toggle)
     if pp.get("why"):  # a related item asks one question and leaves out the explanation (Kylor, 2026-11-19)
         out.append(pg.p("part.why", cites, part="row", x=pp["why"])["text"])
         parts.append("why")
@@ -1007,6 +1029,7 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
         parts.append("steps")
     else:
         # the drawn box is not part of the checked sentence (the claim check reads "[ ]" as a status tag)
+        face += [len(out)]  # the yes box; "No, fix it", its steps and the notes box are under the toggle
         out += ["[ ] " + pg.p("part.yes", cites, part="row", x=pp["yes"])["text"], "[ ] " + W("no")] + numbered + \
                [W("notes")]
         parts += ["yes", "no", "notes"]
@@ -1027,7 +1050,7 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
         parts.append("record")
         on_record = ""
     short = pp.get("short", "")
-    return {"kind": kind, "text": "\n".join(out), "cites": cites, "parts": parts, "details": list(details),
+    return {"kind": kind, "text": "\n".join(out), "face": face, "cites": cites, "parts": parts, "details": list(details),
             "short": short, "many": pp.get("many") or short, "v07": True, "conds": conds, "pattern": pid,
             "conditions": states, "shown_conditions": shown, "on_record": on_record}
 
@@ -1317,13 +1340,26 @@ def _follow(pg, inputs, field, line, last) -> None:
         missing, total = list(inputs.get("no_main_picture") or []), len(inputs.get("products") or [])
         if not missing:
             return
-        shown, codes, n = [pg.label(i) for i in missing[:8]], missing[:8], len(missing)
+        shown, codes, n = [pg.label(i) for i in missing[:SHOW_VALUES]], missing[:SHOW_VALUES], len(missing)
         cites = [pg.num(n, "item", source="live_table", scope="no_picture"),
                  pg.num(total, "item", "total", source="live_table")]
         lead = P.text("lead.whole", n=n, total=total, lacks=lacks)
+        pn = inputs.get("pictures_named")
+        if pn:  # two separate counts, each a fact (PLUMBING, cause 5): no picture named, or a named picture missing
+            un, nm = int(pn["unnamed"] or 0), int(pn["named_missing"] or 0)
+            items = list(pn.get("unnamed_items") or []) or list(pn.get("named_items") or [])
+            shown, codes = [pg.label(i) for i in items[:SHOW_VALUES]], items[:SHOW_VALUES]
+            n = un + nm
+            cites = [pg.num(un, "item", source="live_table", scope="unnamed"),
+                     pg.num(nm, "item", source="live_table", scope="named_missing"),
+                     pg.num(n, "item", source="live_table", scope="no_picture"),
+                     pg.num(total, "item", "total", source="live_table"),
+                     pg.fact("the products file names no picture for them", kind="item", metric="code_behavior",
+                             source="live_table")]
+            lead = P.text("lead.pictures", un=un, nm=nm, total=total)
     else:
-        shown = [f'"{r["name"]}" ({r["item"]})' if r["name"] else r["item"] for r in rows[:6]]
-        codes = [r["item"] for r in rows[:6]]
+        shown = [f'"{r["name"]}" ({r["item"]})' if r["name"] else r["item"] for r in rows[:SHOW_VALUES]]
+        codes = [r["item"] for r in rows[:SHOW_VALUES]]
         fn, fd = pg.num(n, "item", source="live_table", scope=f"gap_{what}"), pg.day(day)
         if whole:
             cites = [fn, pg.num(fr["active"], "item", "total", source="live_table", scope="follows_active")]
@@ -1342,7 +1378,8 @@ def _follow(pg, inputs, field, line, last) -> None:
     cites += [pg.code_(c) for c in codes + shown] + (
         [pg.num(more, "item", source="live_table", scope=f"gap_more_{what}")] if more else [])
     line["items_named"] += codes
-    slots = {"lead": lead, "named": shown, "more": more, "ours": bool(ours)}
+    slots = {"lead": lead, "named": shown, "more": more, "ours": bool(ours),
+             "pn": bool(whole and what == "picture" and inputs.get("pictures_named"))}
     if what == "stock":  # a file set at setup: the count is a detail
         if whole:
             line["details"].append(pg.p("count.stock_gap", cites[:2], n=n, total=fr["active"]))
@@ -1477,9 +1514,11 @@ def _messages(pg, inputs, field, mine, line, known, used) -> None:
             if hit is None:
                 pg.unmatched.append({"client": pg.code, "file": line["file"], "shape": MC.shape(m["text"])})
                 continue
-            g = groups.setdefault(MC.identity(hit), {"hit": hit, "n": 0, "loads": set(), "last": ld["at"]})
+            g = groups.setdefault(MC.identity(hit), {"hit": hit, "n": 0, "loads": set(), "last": ld["at"],
+                                                     "by_load": Counter()})
             g["n"] += 1
             g["loads"].add(ld["at"])
+            g["by_load"][ld["at"]] += 1
             if ld["at"] >= g["last"]:
                 g["hit"], g["last"] = hit, ld["at"]
     now = {k for k, g in groups.items() if latest["at"] in g["loads"]}
@@ -1503,7 +1542,7 @@ def _messages(pg, inputs, field, mine, line, known, used) -> None:
                                "reason": f"{entry}: {str(e)[-260:]}"})
 
 
-SHOW_VALUES = 6  # a row names at most this many values; the rest are counted
+SHOW_VALUES = 3  # a row names at most this many values on its face; the rest are counted (the face budget)
 READ_CAP = 3000  # the live_latest read keeps this many characters of each file's messages (import_account_reads.py)
 
 
@@ -1530,6 +1569,32 @@ def _script_note(inputs: dict) -> str | None:
     if s.get("every_sort_value"):
         return P.text("script.every")
     return P.text("script.other")
+
+
+def _group_answer(pg, inputs: dict, hit: dict) -> tuple[str, list]:
+    """Whether the option group on the refused line is one the order item number script reads (Kylor's question on an
+    option group with no choices): the group's code by its file line (the live empty_groups read), the option sets the
+    products put it in, against the sets the script names. Not readable: the row is refused, never hedged."""
+    line = int(hit["groups"].get("line") or 0)
+    s = (inputs.get("setup") or {}).get("item_script")
+    g = next((g for g in inputs.get("empty_groups") or [] if g["line"] == line), None)
+    if not s:
+        raise ValueError("the org's order item number script wasn't read")
+    if g is None or g.get("sets") is None:
+        raise ValueError(f"the code of the option group on line {line} wasn't read (empty_groups, group_sets)")
+    cites = [pg.code_(g["code"])] + [pg.code_(x) for x in g["sets"] + s.get("option_sets", [])] + \
+        [pg.fact(f"option group {g['code']} sits in {', '.join(g['sets']) or 'no option set'}", kind="org",
+                 metric="code_behavior", source="live_table")]
+    if not g["sets"]:
+        return P.text("script.group_unused", code=g["code"]), cites
+    if s.get("option_sets"):
+        used = [x for x in g["sets"] if x in s["option_sets"]]
+        if used:
+            return P.text("script.group_yes", code=g["code"], sets=used), cites
+        return P.text("script.group_no", code=g["code"], gsets=g["sets"], sets=s["option_sets"]), cites
+    if s.get("every_sort_value"):
+        return P.text("script.group_yes", code=g["code"], sets=g["sets"]), cites
+    raise ValueError("the order item number script names no option set this build can read")
 
 
 def _third(say: str) -> str:
@@ -1567,12 +1632,39 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
                                          others=len(vals) - len(shown), named=shown if len(gs) > 1 else []),
                                     values=MC.values(hit) + vals))
         return
+    # Counts on a row are the latest file's alone (PLUMBING, cause 2): the lines, the values named and the "N more"
+    # all come from the latest load of this file; the history is one line in the support file.
+    first_seen = min(x for g in gs for x in g["loads"])
+    files = len({x for g in gs for x in g["loads"]})
+    gs = [g for g in gs if latest["at"] in g["loads"]]
+    n_now = sum(g["by_load"][latest["at"]] for g in gs)
+    vals = list(dict.fromkeys(v for g in gs for v in MC.values(g["hit"])))
+    shown = vals[:SHOW_VALUES]
+    # one name per line named, so the names and the count agree: each other line's own first value
+    per_line = list(dict.fromkeys((MC.values(g["hit"]) or [""])[0] for g in gs[1:]))
+    named = [v for v in per_line if v][:SHOW_VALUES - 1] if n_now > 1 else []
+    shown = list(dict.fromkeys(MC.values(hit) + named))
+    others = max(n_now - 1 - len(named), 0)
+    cites = [pg.code_(v) for v in hit["groups"].values() if v] + [pg.code_(v) for v in shown] + \
+        [pg.num(n_now, "feed", "refused_lines", scope="latest"), pg.day(latest["at"])] + \
+        ([pg.num(n_now - 1, "feed", "refused_lines", scope="latest_more")] if n_now > 1 else []) + \
+        ([pg.num(others, "feed", "values", scope="latest_others")] if others else []) + \
+        [pg.fact(hit["say"], kind="feed", metric="refusal_line"),
+         pg.fact(e["matters"], kind="org", metric="code_behavior", source="server_code")]
+    line["support"].append(pg.p("msg.since", cites + [pg.day(first_seen), pg.num(files, "load", scope="since")],
+                                say=_third(hit["say"]), first=first_seen, files=files))
     fixer = "supercat" if (e["fixer"] == "client" and line.get("ours")) else e["fixer"]
     dv = (inputs.get("_data_in") or {}).get(field) or {}
     rhythm = dv.get("rhythm") or {}
     more = []
-    if e["id"].startswith("option_group") and _script_note(inputs):  # judged against the item number script
-        more.append(_script_note(inputs))
+    face_text = ""
+    if e["id"] == "option_group_no_options":  # is the group one the item number script uses? yes or no, or refused
+        face_text, group_cites = _group_answer(pg, inputs, hit)
+        cites += group_cites
+        more.insert(0, face_text)
+    elif e["id"].startswith("option_group") and _script_note(inputs):  # judged against the item number script
+        face_text = _script_note(inputs)  # the answer stays on the face
+        more.insert(0, face_text)
         cites += [pg.code_(x) for x in ((inputs.get("setup") or {}).get("item_script") or {}).get("option_sets") or []]
     if e["effect"] == "line_refused" and not latest["fatal"]:  # the rows after it: did the rest of the file load?
         more.append(P.text("msg.rest_loaded", file=line["file"]))
@@ -1581,13 +1673,11 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
         else "nobody"
     fix = P.text("fixm." + fk, file=line["file"], source=dv.get("source") or "",
                  every=RHYTHM_WORDS.get(rhythm.get("every") or "day", "nightly"))
-    slots = {"say": hit["say"], "matters": e["matters"], "n": n_lines - 1 if len(gs) > 1 else 0,
-             "named": shown[1:] if len(gs) > 1 else [], "others": max(len(vals) - len(shown), 0) if len(gs) > 1 else 0,
+    slots = {"say": hit["say"], "matters": e["matters"], "n": n_now - 1 if n_now > 1 else 0,
+             "named": named, "others": others,
              "m1": more[0] if more else "", "m2": more[1] if len(more) > 1 else "", "fix": fix,
-             "short": MC.SHORT[e["effect"]]}
-    details = [pg.p("msg.count", [pg.num(n_lines, "feed", "refused_lines"), pg.num(len({x for g in gs for x in g["loads"]}),
-                                                                                    "load"), pg.day(last)],
-                    files=len({x for g in gs for x in g["loads"]}), last=last, lines=n_lines)]
+             "short": MC.SHORT[e["effect"]], "face_text": face_text}
+    details = []
     r = row7(pg, row, "row.message", slots, cites, details=details, conds="file_again",
              record=_on_record(pg, known, used, f"message_{entry}"))
     r["facts_from"] = [f"import_event:{latest.get('event')}"] if latest.get("event") else []
@@ -1720,27 +1810,7 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
         line["details"].append(pg.p("orders.none_stuck", [pg.num(0, "order", source="live_table", scope="stuck"),
                                                           pg.day(live_d or start)], since=live_d or start, erp=erp))
     notes = [_say_known(pg, k) for k in _match_known(known, "orders", "note", used)]
-    for w in fresh:
-        k = _known_order(known, w, "done_after", used) or _known_order(known, w, "done_by_hand", used)
-        if k:  # in the ERP since, or keyed in by hand, by what tickets and emails say: the support file only (56(c))
-            def closed(w=w, k=k):
-                head, hc = _order_head(pg, w)
-                why, _s, _f, fm, _l = _order_reason(pg, w, erp)
-                return pg.p("orders.done_later", hc + fm + [pg.fact(k["says"], kind="org", metric="known",
-                                                                    source="context_record")],
-                            head=head, erp=erp, why=why, says=k["says"])
-            said = _guard(pg, line, f"order {w.get('order_number')}", closed)
-            if said:
-                line["support"].append(said)
-            continue
-        r = _guard(pg, line, f"order {w.get('order_number')}", lambda w=w: _stuck_row(pg, w, erp, inputs, line, known, used))
-        if r:
-            _add_row(line, r)
-    for r in _guard(pg, line, "older orders", lambda: _older_rows(pg, older, erp, known, used, o.get("by_type") or [])) or []:
-        if r.get("closed"):  # handled, by what tickets and emails say: the support file only (LOCKED 56(c))
-            line["support"].append(r["closed"])
-        else:
-            _add_row(line, r)
+    _waiting_rows(pg, line, fresh, older, erp, inputs, known, used)
     if went:
         line["support"].append(_went_detail(pg, went, erp))
     line["support"] += notes  # what tickets already say about these orders: for support, never the lead (LOCKED 52(d))
@@ -1843,177 +1913,134 @@ def _order_detail(pg, w, said: str = "", said_cites=()) -> dict:
                 number=w["order_number"], type="", rep=rep_, said=said)
 
 
-OLDER_EACH = 3  # up to this many older orders get a row each; more are one row, each order in its details
+OLDER_EACH = 3  # up to this many orders of one reason, all in the window, get a row each; more are one row (cause 4)
 
 
-def _older_rows(pg, older, erp, known=(), used=None, by_type=()) -> list[dict]:
-    """Orders written before the page's window, after go-live, never sent: a row each when few; else one row that says
-    how many, when and how much in one plain sentence (LOCKED 52(d)), with each order's own answer and its own fix on
-    its line in the details. Whether they came after the order integration went live is said (LOCKED 26: failures
-    before go-live are build noise)."""
-    if not older:
-        return []
-    if len(older) <= OLDER_EACH:
-        return [_older_one(pg, w, erp, known, used) for w in sorted(older, key=lambda w: w["created_at"])]
-    if any(_who(w) != "erp" for w in older):  # not all the ERP's answer: one row per kind of reply (erp_replies)
-        return _older_by_reply(pg, older, erp, known, used)
-    fo = pg.num(len(older), "order", source="live_table", scope="stuck_older")
-    first, last = min(w["created_at"] for w in older), max(w["created_at"] for w in older)
-    total = sum(float(w["total"] or 0) for w in older)
-    quotes = sum(1 for w in older if _noun(w) == "quote")
-    cites = [fo, pg.day(first), pg.day(last), pg.fact(f"${total:,.2f}", kind="order", metric="amount",
-                                                      source="live_table")] + \
-        ([pg.num(len(older) - quotes, "order", source="live_table", scope="older_orders"),
-          pg.num(quotes, "order", source="live_table", scope="older_quotes")] if quotes else [])
-    details = []
-    sub = sum(int(b.get("submitted") or 0) for b in by_type)
-    exp = sum(int(b.get("exported") or 0) for b in by_type)
-    if exp:  # Kylor, 2026-11-18 late (note 7): they came after go-live, so they are real, not build noise
-        details.append(pg.p("older.after_live", [pg.num(exp, "order", source="live_table", scope="exported_6m")],
-                            erp=erp, exported=exp))
-    for w in sorted(older, key=lambda w: w["created_at"]):
-        head, hc = _order_head(pg, w, written=_written(known, w, used))
-        why, _said, fix, fm, _left = _order_reason(pg, w, erp)
-        details.append(pg.p("orders.older_detail", [pg.code_(w["order_number"])] + hc + fm, noun=_noun(w),
-                            number=w["order_number"], head=head, why=why, fix=fix))
-    count = P.text("older.count", orders=len(older) - quotes, quotes=quotes, all=len(older))
-    return [row7(pg, "attention", "row.older_many", {"count": count, "first": first, "last": last, "total": total,
-                                                     "erp": erp}, cites,
-                 record=_on_record(pg, known, used, "older_orders"), details=details, conds="older")]
-
-
-FIXK = {"retry": "fixk.retry", "customer_not_in_erp": "fixk.customer", "duplicate": "fixk.duplicate",
-        "invalid_field": "fixk.field", "exporter_crash": "fixk.crash", "auth": "fixk.auth", "other": "fixk.other",
-        "never": "fixk.never"}
-
-
-def _older_by_reply(pg, older, erp, known=(), used=None) -> list[dict]:
-    """Older orders that didn't all get the ERP's own answer, one row per kind of reply (rules/erp_replies.py): what the
-    reply means, said whole, and the fix its kind takes; each order on its line in the details."""
-    groups: dict = {}
-    for w in older:
-        raw = _erp_message(w) if w.get("num_failures") or w.get("export_errors") else ""
-        hit = ER.classify(pg.erp_code, raw) if raw and raw != "no message" else None
-        key = hit["entry"]["id"] if hit else ("never" if not raw or raw == "no message" else "unmatched")
-        groups.setdefault(key, {"hit": hit, "orders": []})["orders"].append(w)
-    rows = []
-    for key, g in sorted(groups.items(), key=lambda x: -len(x[1]["orders"])):
-        ws = sorted(g["orders"], key=lambda w: w["created_at"])
-        hit = g["hit"]
-        if key == "unmatched":
-            pg.refused.append({"client": pg.code, "file": "orders", "check": "erp_reply",
-                               "reason": f"{len(ws)} older orders whose ERP reply no catalog entry matches"})
-            continue
-        quotes = sum(1 for w in ws if _noun(w) == "quote")
-        first, last = ws[0]["created_at"], ws[-1]["created_at"]
-        cites = [pg.num(len(ws), "order", source="live_table", scope="stuck_older"), pg.day(first), pg.day(last)] + \
-            ([pg.num(len(ws) - quotes, "order", source="live_table", scope="older_orders"),
-              pg.num(quotes, "order", source="live_table", scope="older_quotes")] if quotes else []) + \
-            ([pg.code_(v) for v in hit["groups"].values() if v] if hit else [])
-        kind = hit["kind"] if hit else "never"
-        details = []
-        for w in ws:
-            head, hc = _order_head(pg, w, written=_written(known, w, used))
-            details.append(pg.p("orders.reply_detail", [pg.code_(w["order_number"])] + hc, noun=_noun(w),
-                                number=w["order_number"], head=head))
-        count = P.text("older.count", orders=len(ws) - quotes, quotes=quotes, all=len(ws))
-        rows.append(row7(pg, hit["row"] if hit else "attention", "row.older_reply",
-                         {"count": count, "first": first, "last": last, "erp": erp, "all": len(ws),
-                          "say": hit["say"] if hit else P.text("reason.never"),
-                          "matters": hit["entry"]["matters"] if hit else P.text("left.never", erp=erp),
-                          "fix": P.text(FIXK[kind], erp=erp, n=len(ws))},
-                         cites, record=_on_record(pg, known, used, "older_orders"), details=details, conds="older"))
-    return rows
-
-
-def _who(w: dict) -> str:
-    """Who stopped a waiting order: "never" (not tried), or refusal()'s answer for its last message."""
+def _raw(w: dict) -> str:
     raw = _erp_message(w) if w.get("num_failures") or w.get("export_errors") else ""
-    return refusal(raw)[0] if raw and raw != "no message" else "never"
+    return "" if raw == "no message" else raw
 
 
-def _waiting_facts(group: list[dict], erp: str, inputs: dict, push: dict) -> dict:
-    """The facts a placeholder row for waiting orders would use, for Kylor's list: how many orders and quotes, when,
-    who stopped each kind, and whether quotes are meant to go (the record's order rule)."""
-    quotes = [w for w in group if _noun(w) == "quote"]
-    by = Counter()
-    for w in group:
-        who = _who(w)
-        by[(who, _norm(_erp_message(w)) if who != "never" else "")] += 1
-    facts = {"orders": len(group) - len(quotes), "quotes": len(quotes),
-             "written": f"{day_words(min(w['created_at'] for w in group))} to {day_words(max(w['created_at'] for w in group))}",
-             "stopped by": "; ".join(f"{n}: {'eCat itself' if who in ('ecat', 'ecat_code') else erp if who == 'erp' else who}"
-                                     f"{' (' + msg + ')' if msg else ''}" for (who, msg), n in by.most_common())}
-    if not inputs.get("_multi_currency"):
-        facts["together"] = f"${sum(float(w['total'] or 0) for w in group):,.2f}"
-    types = push.get("types") or {}
-    if "skip_nonconfirmed" in types:
-        facts["quotes meant to go"] = "yes: skip non-confirmed orders is off" if not types["skip_nonconfirmed"] else \
-            "no: skip non-confirmed orders is on"
-    sent = {b["order_type"]: (b.get("submitted"), b.get("exported")) for b in (inputs["orders"].get("by_type") or [])}
-    if sent:
-        facts["sent in six months, by type (submitted, sent)"] = "; ".join(f"{t} {a}, {b}" for t, (a, b) in sent.items())
-    return facts
-
-
-def _order_reason(pg, w, erp) -> tuple[str, str, str, list, str]:  # noqa: C901
-    """(why it didn't go, a note for the details, the fix, the cited answer, what that leaves) for one order that is
-    still waiting, each from the order's own facts: whether eCat tried it, and who answered."""
-    raw = _erp_message(w) if w.get("num_failures") or w.get("export_errors") else ""
-    who = refusal(raw)[0] if raw and raw != "no message" else "never"
-    msg = _norm(raw) if who != "never" else ""
-    fm = [pg.fact(msg, kind="order", metric="export_error", source="live_table")] if msg else []
-    said = ""
-    if who == "ecat_code":  # exporter X5 creates the order in the ERP (line 49) before the step that failed (line 58)
-        why, said = P.text("reason.ship_to"), P.text("orders.said.code")
-        left, fix = P.text("left.ship_to", erp=erp), P.text("fixd.ship_to", erp=erp)
-    elif who in ("never", "ecat", "no_answer"):
-        why = P.text("reason." + who, msg=msg)
-        fix, left = P.text("fixd." + who, erp=erp), P.text("left." + who, erp=erp)
-    else:
-        why, left = P.text("reason.erp", erp=erp, msg=msg), P.text("left.erp", erp=erp)
-        step = next((pid for rx, pid in ERP_FIXES if re.search(rx, msg)), None)
-        if re.search(PO_EXISTS, msg) and (w.get("order_parts") or 0) > 3:  # a copy-shaped order (fourth-pass ruling 4)
-            fix = P.text("fixd.copy", erp=erp)
-        else:
-            fix = P.text(step or "fixd.erp", erp=erp)
-        if re.search(r"can't save your changes right now", msg):  # the busy record: part of the order may be there
-            left = P.text("left.locked", erp=erp)
-    hit = ER.classify(pg.erp_code, raw) if raw and raw != "no message" else None
-    if hit:  # the reply explained from the exporter's code (erp_replies), never cut at its first clause (PLUMBING B)
-        why = P.text("reason.reply", say=hit["say"].rstrip("."))
-        fm = fm + [pg.code_(v) for v in hit["groups"].values() if v]
-    elif raw and raw != "no message":
+def _order_key(pg, w, erp, n: int = 1) -> dict:
+    """Why one waiting order didn't go, from the catalogs only (rules/erp_replies.py: the ERP's reply, or the state of
+    an order nothing tried): its key (the entry and the sentence, so one reason is one group), the sentence, why it
+    matters, the fix steps and the values it carries. A reply no entry matches raises: the row is refused and listed
+    by name, never said in words composed here (PLUMBING, cause 1)."""
+    raw = _raw(w)
+    if not raw:
+        stt = ER.state("not_tried", n=n, erp=erp)
+        return {"key": "not_tried", "say": stt["say"], "matters": stt["matters"], "steps": stt["steps"],
+                "row": stt["row"], "values": [], "kind": "never"}
+    hit = ER.classify(pg.erp_code, raw)
+    if hit is None:
         pg.unmatched.append({"client": pg.code, "file": "orders", "shape": "ERP reply: " + MC.shape(raw)[:120]})
-    return why, said, fix, fm, left
+        raise ValueError(f"no catalog entry for the ERP reply on order {w.get('order_number')}: {MC.shape(raw)[:120]}")
+    return {"key": hit["entry"]["id"] + "|" + hit["say"], "say": hit["say"], "matters": hit["entry"]["matters"],
+            "steps": ER.steps(hit["entry"], erp, n), "row": hit["row"], "kind": hit["kind"],
+            "values": [v for v in hit["groups"].values() if v]}
 
 
-def _older_one(pg, w, erp, known=(), used=None) -> dict:
-    """One older order as its own row: the customer, the amount, the date, and the one reason it didn't go. An order the
-    client finished by hand in the ERP (a ticket says so) is a Confirm, not Needs attention (Kylor, 2026-11-18 late,
-    notes 2 and 6)."""
-    written = _written(known, w, used)
-    head, cites = _order_head(pg, w, written=written)
-    why, said, fix, fm, left = _order_reason(pg, w, erp)
-    details = [_order_detail(pg, w, said)]
-    if written:  # eCat's own date for it is the day it arrived
-        details.append(pg.p("orders.reached", [pg.day(w["created_at"])], day=w["created_at"]))
-    raw = _erp_message(w) if w.get("num_failures") or w.get("export_errors") else ""
-    key = ("ship_to" if refusal(raw)[0] == "ecat_code" else "locked" if re.search(r"can't save your changes", raw)
-           else "older" if re.search(PO_EXISTS + "|Invalid Promo Code|ShipTo", raw) else "resend")
-    slots = {"head": head, "erp": erp, "reason": why, "left": left, "fix": fix,
-             "maybe": why == P.text("reason.no_answer")}
-    by_hand = _known_order(known, w, "done_by_hand", used) or _known_order(known, w, "done_after", used)
-    if by_hand:  # keyed into the ERP by hand, or in it since: context closes the row (LOCKED 56(c))
-        pg.used_known.add(by_hand["id"])
-        return {"closed": pg.p("orders.done_later", cites + fm + [pg.fact(by_hand["says"], kind="org", metric="known",
-                                                                          source="context_record")],
-                               head=head, erp=erp, why=why, says=by_hand["says"])}
-    pid = {"locked": "row.older_locked", "ship_to": "row.older_ship_to"}.get(key, "row.older_one")
-    return row7(pg, "attention", pid, slots, cites + fm, details=details, conds=key,
-                record=_on_record(pg, known, used, "older_orders"))
+def _step_slots(steps: list[str]) -> dict:
+    if len(steps) > 4:
+        raise ValueError(f"a catalog fix has {len(steps)} steps; a row shows at most 4")
+    return {f"s{i}": (steps[i - 1][:1].upper() + steps[i - 1][1:]) if i <= len(steps) else "" for i in range(1, 5)}
 
 
+def _rollup(pg, ws, k, erp, known=(), used=None, multi=False, scope="stuck_older") -> tuple[dict, list[dict]]:
+    """A backlog as one row (PLUMBING, cause 4): how many, how much together, from when to when, and the one reason;
+    each order on its own line in the support file. Nothing is dropped: the count and the value stay on the row."""
+    ws = sorted(ws, key=lambda w: w.get("created_at") or w.get("last_sent"))
+    when = [w.get("created_at") or w.get("last_sent") for w in ws]
+    quotes = sum(1 for w in ws if _noun(w) == "quote")
+    total = sum(float(w.get("total") if w.get("total") is not None else w.get("sent_total") or 0) for w in ws)
+    cites = [pg.num(len(ws), "order", source="live_table", scope=scope), pg.day(when[0]), pg.day(when[-1])] + \
+        ([pg.num(len(ws) - quotes, "order", source="live_table", scope=scope + "_orders"),
+          pg.num(quotes, "order", source="live_table", scope=scope + "_quotes")] if quotes else []) + \
+        ([] if multi else [pg.fact(f"${total:,.2f}", kind="order", metric="amount", source="live_table")]) + \
+        [pg.code_(v) for v in k["values"]] + \
+        ([pg.num(k["reasons"], "order", source="live_table", scope="reasons")] if k.get("reasons") else []) + \
+        [pg.fact(k["matters"], kind="org", metric="code_behavior", source="server_code")]
+    count = P.text("older.count_mixed", orders=len(ws) - quotes, quotes=quotes)
+    slots = {"count": count, "money": not multi, "total": total, "first": when[0], "last": when[-1],
+             "say": k["say"].rstrip("."), "matters": k["matters"], "all": len(ws),
+             "short": P.text("rollup.short", erp=erp), **_step_slots(k["steps"])}
+    listed = []
+    for w in ws:
+        key = ("total", "created_at", "bill_to_company_name") if "created_at" in w else ("sent_total", "last_sent", "customer")
+        head, hc = _order_head(pg, w, key, written=_written(known, w, used))
+        number = w.get("order_number") or w.get("number")
+        listed.append(pg.p("orders.reply_detail", [pg.code_(number)] + hc, noun=_noun(w), number=number, head=head))
+    row = row7(pg, k["row"], "row.rollup", slots, cites, record=_on_record(pg, known, used, "older_orders"),
+               conds="older")
+    return row, listed
+
+
+def _closed_order(pg, w, erp, known, used) -> dict | None:
+    """An order a ticket or email shows keyed into the ERP by hand, or in it since: the support file only (56(c))."""
+    k = _known_order(known, w, "done_after", used) or _known_order(known, w, "done_by_hand", used)
+    if not k:
+        return None
+    pg.used_known.add(k["id"])
+    head, hc = _order_head(pg, w)
+    why = _order_key(pg, w, erp)["say"]
+    return pg.p("orders.done_later", hc + [pg.fact(k["says"], kind="org", metric="known", source="context_record")],
+                head=head, erp=erp, why=P.text("reason.reply", say=why.rstrip(".")), says=k["says"])
+
+
+def _waiting_rows(pg, line, fresh, older, erp, inputs, known, used) -> None:
+    """Every waiting order by its reason (one catalog entry and sentence is one reason): a reason with an order from
+    before the window, or with more than OLDER_EACH orders, is one rolled-up row; else a row per order."""
+    groups: dict = {}
+    for w in fresh + older:
+        closed = _guard(pg, line, f"order {w.get('order_number')}", lambda w=w: _closed_order(pg, w, erp, known, used))
+        if closed:
+            line["support"].append(closed)
+            continue
+        k = _guard(pg, line, f"order {w.get('order_number')}", lambda w=w: _order_key(pg, w, erp))
+        if k is None:
+            continue
+        g = groups.setdefault(k["key"], {"k": k, "ws": [], "older": False})
+        g["ws"].append(w)
+        g["older"] |= w in older
+    multi = bool(inputs.get("_multi_currency"))
+    back = [g for g in groups.values() if g["older"]]
+    if back:  # the backlog from before the window: one row for the file, whatever the reasons (PLUMBING, cause 4)
+        ws = [w for g in back for w in g["ws"]]
+        if len(back) == 1:
+            k = _order_key(pg, ws[0], erp, len(ws))
+        else:
+            stt = ER.state("backlog_mixed", erp=erp, k=len(back))
+            k = {"say": stt["say"], "matters": stt["matters"], "steps": stt["steps"], "row": stt["row"], "values": [],
+                 "reasons": len(back)}
+        out = _guard(pg, line, f"{len(ws)} older orders", lambda: _rollup(pg, ws, k, erp, known, used, multi))
+        if out:
+            _add_row(line, out[0])
+            if len(back) > 1:  # each order with its own reason and fix, for support
+                out = (out[0], [])
+                for g in back:
+                    for w in g["ws"]:
+                        head, hc = _order_head(pg, w, written=_written(known, w, used))
+                        said = _guard(pg, line, f"order {w['order_number']}", lambda w=w, g=g, head=head, hc=hc: pg.p(
+                            "orders.backlog_detail", [pg.code_(w["order_number"])] + hc +
+                            [pg.code_(v) for v in g["k"]["values"]], noun=_noun(w), number=w["order_number"],
+                            head=head, why=g["k"]["say"].rstrip(".")))
+                        if said:
+                            out[1].append(said)
+            line["support"] += out[1]
+    for g in sorted([g for g in groups.values() if not g["older"]], key=lambda g: -len(g["ws"])):
+        if len(g["ws"]) > OLDER_EACH:
+            k = _order_key(pg, g["ws"][0], erp, len(g["ws"]))
+            out = _guard(pg, line, f"{len(g['ws'])} orders: {k['say'][:60]}",
+                         lambda g=g, k=k: _rollup(pg, g["ws"], k, erp, known, used, multi))
+            if out:
+                _add_row(line, out[0])
+                line["support"] += out[1]
+            continue
+        for w in g["ws"]:
+            r = _guard(pg, line, f"order {w.get('order_number')}",
+                       lambda w=w: _stuck_row(pg, w, erp, inputs, line, known, used))
+            if r:
+                _add_row(line, r)
 
 
 def _went_detail(pg, went, erp) -> dict:
@@ -2067,9 +2094,13 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
     push = erp != "the ERP"
     rows = []
     if by_order is None:  # the by-order read isn't there: the count alone
-        rows = [row7(pg, "attention", "row.unsaved_count", {"n": open_new, "erp": erp, "push": push},
-                     [pg.num(open_new, "order", source="audit_log", scope="unsaved")], conds="recovery",
-                     record=_on_record(pg, known, used, "unsaved"))]
+        stt = ER.state("unsaved_count", n=open_new, erp=erp)
+        rows = [row7(pg, "attention", "row.catalog", {"opener": stt["say"], "matters": stt["matters"], "yes": "",
+                                                      "short": P.text("rollup.unsaved"), "many": P.text("rollup.unsaved"),
+                                                      **_step_slots(stt["steps"])},
+                     [pg.num(open_new, "order", source="audit_log", scope="unsaved"),
+                      pg.fact(UNSAVED_WHY, kind="order", metric="code_behavior", source="server_code")],
+                     conds="recovery", record=_on_record(pg, known, used, "unsaved"))]
         line["reads_to_ask"].append(dict(pg.p("read.unsaved_by_order"), read="unsaved orders, by order",
                                          waits_on="Kylor's yes"))
     else:
@@ -2079,21 +2110,38 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
         build = [o for o in by_order if live_d and _d(o["last_sent"]) < live_d and not is_test(o)]
         tests = [o for o in by_order if is_test(o)]
         real = [o for o in by_order if o not in build and o not in tests]
-        leads = []
-        for k in _match_known(known, "orders", "lead", used) if real else []:  # a ticket no saved read shows (ruling 5)
-            fid = pg.fact(k["says"], kind="org", metric="lead", source="context_record")
-            leads.append(pg.p("lead.says", [fid], says=k["says"]))
+        for k in _match_known(known, "orders", "lead", used) if real else []:  # what tickets say: support only
+            line["support"].append(pg.p("orders.unsaved_lead", [pg.fact(k["says"], kind="org", metric="known",
+                                                                        source="context_record")], says=k["says"]))
         zero = [o for o in real if not float(o.get("sent_total") or 0)]
         code = pg.fact(UNSAVED_WHY, kind="order", metric="code_behavior", source="server_code")
-        for o in [o for o in real if o not in zero]:
-            head, cites = _order_head(pg, o, ("sent_total", "last_sent", "customer"))
-            rep_ = " ".join(v.strip() for v in (o.get("rep_first"), o.get("rep_last")) if v and v.strip())
-            det = [pg.p("orders.detail", [pg.code_(v) for v in (o["number"], o.get("type"), rep_) if v],
-                        number=o["number"], type=o.get("type") or "", rep=rep_, said="")] + leads
+        sid = "unsaved_erp" if push else "unsaved_email"
+        priced = [o for o in real if o not in zero]
+        for o in priced:
             if (o.get("order_parts") or len(str(o["number"]).split("-"))) > 3:  # a resubmission suffix: no saved read
                 # shows the earlier submission, so it goes on the still-open list, not the row (check round 1, fix now 3)
                 line["unchecked"].append(pg.p("orders.resent_open", [pg.code_(o["number"])], number=o["number"]))
-            rows.append(row7(pg, "attention", "row.unsaved", {"head": head, "erp": erp, "push": push},
+        if len(priced) > OLDER_EACH:  # a backlog: one row, each order in the support file (PLUMBING, cause 4)
+            stt = ER.state("unsaved_many", n=len(priced), erp=erp)
+            k = {"say": stt["say"], "matters": stt["matters"], "steps": stt["steps"], "row": stt["row"], "values": []}
+            out = _guard(pg, line, f"{len(priced)} unsaved orders",
+                         lambda: _rollup(pg, priced, k, erp, known, used, bool((inputs or {}).get("_multi_currency")),
+                                         scope="unsaved"))
+            if out:
+                out[0]["cites"].append(code)
+                rows.append(out[0])
+                line["support"] += out[1]
+            priced = []
+        for o in priced:
+            head, cites = _order_head(pg, o, ("sent_total", "last_sent", "customer"))
+            rep_ = " ".join(v.strip() for v in (o.get("rep_first"), o.get("rep_last")) if v and v.strip())
+            det = [pg.p("orders.detail", [pg.code_(v) for v in (o["number"], o.get("type"), rep_) if v],
+                        number=o["number"], type=o.get("type") or "", rep=rep_, said="")]
+            stt = ER.state(sid, head=head, erp=erp)
+            rows.append(row7(pg, "attention", "row.catalog",
+                             {"opener": stt["say"], "matters": stt["matters"], "yes": "",
+                              "short": P.text("rollup.unsaved_one"), "many": P.text("rollup.unsaved"),
+                              **_step_slots(stt["steps"])},
                              cites + [code], details=det, conds="recovery", cond_days=[o["last_sent"]],
                              record=_on_record(pg, known, used, "unsaved")))
             line["support"].append(pg.p("orders.unsaved_why", cites + [code], head=head))
@@ -2108,8 +2156,11 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
                 rep_ = " ".join(v.strip() for v in (o.get("rep_first"), o.get("rep_last")) if v and v.strip())
                 zdet.append(pg.p("orders.detail", [pg.code_(v) for v in (o["number"], o.get("type"), rep_) if v],
                                  number=o["number"], type=o.get("type") or "", rep=rep_, said=""))
-            rows.append(row7(pg, "confirm", "row.unsaved_zero", {"n": len(zero), "bits": zbits, "push": push,
-                                                                 "erp": erp},
+            stt = ER.state("unsaved_zero", n=len(zero), bits=zbits, erp=erp)
+            rows.append(row7(pg, "confirm", "row.catalog", {"opener": stt["say"], "matters": stt["matters"],
+                                                            "yes": stt["yes"], "short": P.text("rollup.zero", n=len(zero)),
+                                                            "many": P.text("rollup.zero", n=len(zero)),
+                                                            **_step_slots(stt["steps"])},
                              zc, record=_on_record(pg, pg.known, None, "zero_orders"), details=zdet, conds="recovery",
                              cond_days=[o["last_sent"] for o in zero]))
         if build:
@@ -2553,24 +2604,13 @@ def _stuck_row(pg, w, erp, inputs=None, line=None, known=(), used=None) -> dict:
             line["unchecked"] += unchecked + [pg.p("orders.warehouse_again")]
         return row7(pg, "attention", "row.warehouse", {"head": head, "erp": erp, "setting": again}, cites + [fm],
                     again_cites=again_cites, details=details, conds="warehouse", record=record)
-    key, again, ongoing = "resend", "", ""
-    if "Customer number is required" in raw:
-        reason, fix = P.text("reason.no_customer"), P.text("fixd.no_customer", erp=erp)
-        ongoing = P.text("ongoing.no_customer", emails=0)
-    elif who == "ecat":
-        reason, fix = P.text("reason.ecat", msg=msg), P.text("fixd.ecat", erp=erp)
-    elif who == "ecat_code":
-        reason, fix, key = P.text("reason.ship_to"), P.text("fixd.ship_to", erp=erp), "ship_to"
-    else:
-        reason, fix = P.text("reason.erp", erp=erp, msg=msg), P.text("fixd.erp", erp=erp)
-    hit = ER.classify(pg.erp_code, raw) if raw and raw != "no message" else None
-    if hit:  # the reply explained whole, from the exporter's code (rules/erp_replies.py), never cut at its first clause
-        reason = P.text("reason.reply", say=hit["say"].rstrip("."))
-        cites = cites + [pg.code_(v) for v in hit["groups"].values() if v]
-    elif raw and raw != "no message":
-        pg.unmatched.append({"client": pg.code, "file": "orders", "shape": "ERP reply: " + MC.shape(raw)[:120]})
-    return row7(pg, "attention", "row.stuck", {"head": head, "erp": erp, "ecat": who != "erp", "reason": reason,
-                                               "fix": fix, "again": again, "ongoing": ongoing}, cites + [fm],
+    k = _order_key(pg, w, erp)  # the reason and the fix are the catalog's (PLUMBING, cause 1); none: refused
+    ongoing = P.text("ongoing.no_customer", emails=0) if k["kind"] == "customer_not_in_erp" else ""
+    key = "ship_to" if who == "ecat_code" else "resend"
+    return row7(pg, "attention", "row.stuck", {"head": head, "erp": erp, "ecat": who != "erp",
+                                               "reason": P.text("reason.reply", say=k["say"].rstrip(".")),
+                                               "again": "", "ongoing": ongoing, **_step_slots(k["steps"])},
+                cites + [fm] + [pg.code_(v) for v in k["values"]],
                 details=details, conds=key, record=record)
 
 
@@ -2584,11 +2624,8 @@ def _never_left_ipad(pg, known, used, support, unchecked) -> None:
 def _headline(pg, lines) -> list[dict]:
     """Two sentences about the whole client, never one order: what needs the reader (each in a few words, the rows' own
     reasons), then how much is up to date."""
-    whys = [w for ln in lines for w in ln.get("whys", [])]
-    seen = Counter((k, s) for k, s, _m in whys)
-
-    def words(kind):  # each reason once; several rows of one kind say it in the plural
-        return list(dict.fromkeys(m if seen[(k, s)] > 1 else s for k, s, m in whys if k == kind))
+    def words(kind):  # the files with a row of this kind, by name: the rows say why (the face budget, cause 4)
+        return [ln["file"] for ln in lines if any(r["kind"] == kind for r in ln["rows"])]
 
     att, conf = words("attention"), words("confirm")
     out = []
@@ -2696,8 +2733,18 @@ def _row7_html(r: dict) -> str:
     """A v0.7 row as a wireframe: the issue in bold, numbered steps as a list, and a Confirm row's reply choices drawn
     as two boxes and a notes box. Every control is disabled and sits in no form: nothing is wired and nothing is sent."""
     e = html.escape
-    out, in_list = [], False
     lines = r["text"].split("\n")
+    shown = set(r["face"]) if "face" in r else set(range(len(lines)))
+    folded = [x for i, x in enumerate(lines) if i not in shown]
+    out = _lines_html([x for i, x in enumerate(lines) if i in shown], first_bold=True)
+    if folded:
+        out.append(f"<details><summary>{e(W('fold'))}</summary>" + "".join(_lines_html(folded)) + "</details>")
+    return "".join(out)
+
+
+def _lines_html(lines: list[str], first_bold: bool = False) -> list[str]:
+    e = html.escape
+    out, in_list = [], False
     for i, ln in enumerate(lines):
         step = re.match(r"^\d+\. ", ln)
         if step and not in_list:
@@ -2713,12 +2760,10 @@ def _row7_html(r: dict) -> str:
         elif ln.startswith("Notes:"):
             out.append("<div><label>Notes<br><textarea rows='2' cols='60' disabled></textarea></label></div>")
         else:
-            out.append(f"<div>{'<b>' + e(ln) + '</b>' if i == 0 else e(ln)}</div>")
+            out.append(f"<div>{'<b>' + e(ln) + '</b>' if i == 0 and first_bold else e(ln)}</div>")
     if in_list:
         out.append("</ol>")
-    if r["kind"] == "confirm":
-        out.append("<div class='small'>A drawing of the reply to come: nothing here is sent.</div>")
-    return "".join(out)
+    return out
 
 
 def _row_line_part(r: dict, line: str) -> str:
@@ -2743,15 +2788,45 @@ def face_words(acc: dict) -> tuple[int, list[tuple[str, int]]]:
     for ln in _lead(acc):
         parts += [(s.get("pattern") or "said", len(s["text"].split())) for s in ln["said"]]
         for r in ln["rows"]:
-            parts += [(f"{ln['file']} | {_row_line_part(r, x)}", len(x.split())) for x in r["text"].split("\n")]
+            parts += [(f"{ln['file']} | {_row_line_part(r, x)}", len(x.split())) for x in face_lines(r)]
     parts += [(s.get("pattern") or "more", len(s["text"].split())) for ln in acc["lines"] for s in more_on_file(ln)]
     return sum(n for _p, n in parts), sorted(parts, key=lambda x: -x[1])
+
+
+def face_lines(r: dict) -> list[str]:
+    """The lines of a row the page shows unfolded (row7's "face"); a row without the mark shows every line."""
+    lines = r["text"].split("\n")
+    return [x for i, x in enumerate(lines) if "face" not in r or i in r["face"]]
 
 
 def more_on_file(ln: dict) -> list[dict]:
     """The "More on this file" lines the client page shows: only lines the client acts on (P.MORE_ON_FILE_ACTS), at most
     P.MORE_ON_FILE of them. Every other line detail is in the support file (Kylor, 2026-11-18)."""
     return [s for s in ln["details"] if (s.get("pattern") or "") in P.MORE_ON_FILE_ACTS][:P.MORE_ON_FILE]
+
+
+PSEUDONYM = re.compile(r"\b[Ee]xporter X\d+\b|\bX[1-9]\b|\bEXPORTER\b|\b(?:ITEM|NAME|CODE)-\d{4}\b")
+
+
+def real_names(text: str, names: dict) -> str:
+    """The private render: each exporter pseudonym ("Exporter X3", "X3") back to the real export type, from the
+    private key (import_account_names.json, "_export_types"). Nothing real is in the repo (PLUMBING, cause 3)."""
+    key = names.get("_export_types") or {}
+
+    def sub(m):
+        x = re.search(r"X\d+", m.group(0)).group(0)
+        return key.get(x, m.group(0))
+    return re.sub(r"\b[Ee]xporter X\d+\b|\bX[1-9]\b", sub, text)
+
+
+def page_gate(page: str, private: bool) -> list[str]:
+    """What fails a client page: any of Kylor's flagged phrases (patterns.BANNED) and, on a private page, any pseudonym
+    token left (an exporter's X-code, EXPORTER, or a scrub token). Read on the page's text, tags taken out."""
+    text = html.unescape(re.sub(r"<[^>]+>", " ", page))
+    hits = [f"says {b!r}" for b in P.banned_hits(text)]
+    if private:
+        hits += [f"pseudonym {m!r}" for m in sorted(set(PSEUDONYM.findall(text)))]
+    return hits
 
 
 def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
@@ -2965,7 +3040,10 @@ def evaluate(fx: dict):
     acc = build(inputs, rec)
     look = any(ln["status"] in ("Needs attention", "Confirm") for ln in acc["lines"])
     n_in = sum(1 for ln in acc["lines"] if ln["direction"] == "in")
-    return Result("IA", VERSION, ALERT if look else NOTHING, len(acc["lines"]), len(acc["lines"]), page_text(acc),
+    text = page_text(acc)
+    if fx.get("private_names"):  # the private render's names key, pseudonymised in the case (PLUMBING, cause 3)
+        text = real_names(text, fx["private_names"])
+    return Result("IA", VERSION, ALERT if look else NOTHING, len(acc["lines"]), len(acc["lines"]), text,
                   facts=[f"{n_in} files in, {len(acc['lines']) - n_in} out", f"{acc['facts']} facts, "
                          f"{acc['sentences_checked']} sentences checked"], audience="run_record")
 
@@ -3083,9 +3161,23 @@ def main(argv=None) -> int:
                          f"Private: one page per client, only what the client reads and acts on. Built by "
                          f"rules/import_account.py v{VERSION}. Everything for support is in import_account_{day}_support.html "
                          "beside this page.")
+        sup = support_html(accounts, names, "Import accounts: for support")
+        private = not a.from_fixtures
+        if private:  # real export types back in place of the pseudonyms (PLUMBING, cause 3)
+            page, sup = real_names(page, names), real_names(sup, names)
         (out / f"import_account_{day}.html").write_text(page, encoding="utf-8")
-        (out / f"import_account_{day}_support.html").write_text(
-            support_html(accounts, names, "Import accounts: for support"), encoding="utf-8")
+        (out / f"import_account_{day}_support.html").write_text(sup, encoding="utf-8")
+        failed = []
+        for acc in accounts:  # the build's gates on what it wrote: length, Kylor's words, no pseudonym on a private page
+            n, _parts = face_words(acc)
+            if n > P.FACE_WORDS:
+                failed.append(f"{acc['code']}: face {n} words, over {P.FACE_WORDS}")
+            one = page_html([acc], names, "x", "")
+            failed += [f"{acc['code']}: {h}" for h in page_gate(real_names(one, names) if private else one, private)]
+        for f in failed:
+            print("GATE FAILED " + f)
+        if failed:
+            return 1
     return 0
 
 

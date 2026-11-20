@@ -1,8 +1,8 @@
 {
  "code": "L6",
  "as_of": "2026-11-19",
- "version": "0.8",
- "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","live_days":"ok","live_latest":"ok","live_setup":"ok","live_orders_now":"not read","live_orders_waiting_now":"not read","live_unsaved_now":"not read","product_names":"ok","unsaved_orders":"ok","follows_products":"ok","order_fields":"not read","census":"ok","subscriptions":"ok"},
+ "version": "0.9",
+ "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","live_days":"ok","live_latest":"ok","live_setup":"ok","live_orders_now":"not read","live_orders_waiting_now":"not read","live_unsaved_now":"not read","empty_groups":"not read","pictures_named":"not read","product_names":"ok","unsaved_orders":"ok","follows_products":"ok","order_fields":"not read","census":"ok","subscriptions":"ok"},
  "text_from": "2026-09-27",
  "messages": [
   ["warning","Line 44: Product not found, record ignored., BaseItemCode=ITEM-3805"],

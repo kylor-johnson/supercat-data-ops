@@ -99,6 +99,10 @@ def main() -> int:
 
     if test_erp_replies.main():
         return 1
+    import test_page_gates  # PLUMBING D: the face budget, Kylor's flagged phrases, private names (build failures)
+
+    if test_page_gates.main():
+        return 1
     manifest = json.loads((DATA_OPS / "evals" / "golden_set.json").read_text(encoding="utf-8"))
     passes = [c for c in manifest["cases"] if c["expect"] == "pass"]
     no_rule = [c for c in passes if "rule_pair" in c and c["rule_pair"] is None]

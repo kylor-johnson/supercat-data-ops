@@ -433,7 +433,8 @@ def _draft_cases(fails: list[str]) -> list:
     # ruling 5: products refreshed daily: the pictures count is the current catalog's, a Confirm
     l7 = build("L7")
     pic = _line_of(l7, "Pictures")
-    n = len(_fx("L7")["no_main_picture"])
+    pn = _fx("L7").get("pictures_named")  # PLUMBING D: the picture read's two counts, when it was made
+    n = int(pn["unnamed"]) + int(pn["named_missing"]) if pn else len(_fx("L7")["no_main_picture"])
     if pic["status"] != "Confirm" or f"{n:,} of the" not in pic["rows"][0]["text"]:
         fails.append("L7 Pictures: not one Confirm count from the current catalog")
 

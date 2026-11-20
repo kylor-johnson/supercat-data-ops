@@ -1,8 +1,8 @@
 {
  "code": "L4",
  "as_of": "2026-11-19",
- "version": "0.8",
- "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","live_days":"ok","live_latest":"ok","live_setup":"ok","live_orders_now":"not read","live_orders_waiting_now":"not read","live_unsaved_now":"not read","product_names":"ok","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"ok","subscriptions":"ok"},
+ "version": "0.9",
+ "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","live_days":"ok","live_latest":"ok","live_setup":"ok","live_orders_now":"not read","live_orders_waiting_now":"not read","live_unsaved_now":"not read","empty_groups":"not read","pictures_named":"ok","product_names":"ok","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"ok","subscriptions":"ok"},
  "text_from": "2026-09-27",
  "messages": [
   ["warning","Line 2: Product not found, record ignored., BaseItemCode=ITEM-4498"],
@@ -26441,6 +26441,7 @@
  "latest": {"Images":{"event":2063689,"at":"2026-11-05 18:14:21","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[20155]},"Inventory":{"event":2085689,"at":"2026-11-19 07:02:17","fatal":0,"lines":0,"warnings":896,"cut":true,"msgs":[20156,25208,13283,25209,25210,25211,6939,25212,25213,22680,25214,25215,25216,25217,25218,25219,13296,25220,25221,25222,25223,25224,25225,25226,19334,25227,25228,25229,25230,25231,3271]},"Products":{"event":2063923,"at":"2026-11-05 21:29:31","fatal":0,"lines":0,"warnings":9,"cut":false,"msgs":[13272,13273,13274,13275,13276,13277,13278,13279,13280]}},
  "setup": {"order_export":true,"ipad_emails_orders":true,"sales_portal":false,"options_used":true,"option_groups":11,"item_script":null},
  "live": true,
+ "pictures_named": {"unnamed":7,"named_missing":0,"unnamed_items":["ITEM-2712","ITEM-4279","ITEM-6092"],"named_items":null},
  "orders": {"by_type":null,"waiting":null,"failed":null,"sent_stored":{"orders_sent":0,"stored":0,"repeats_same_total":0,"open_changed_revisions":0,"open_nothing_stored":0,"open_with_draft":0,"open_restorable_from_admin":0},"held":null},
  "scrubbed": true
 }

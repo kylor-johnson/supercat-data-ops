@@ -5889,7 +5889,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
+   "  confirm: 4 of the 5,778 products have no picture; the products file names no picture for them: \"Product ITEM-7660\" (ITEM-7660), ITEM-4989, ITEM-7125 and 1 more."
   ]
  },
  {
@@ -5911,7 +5912,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
+   "  confirm: 4 of the 5,778 products have no picture; the products file names no picture for them: \"Product ITEM-7660\" (ITEM-7660), ITEM-4989, ITEM-7125 and 1 more."
   ]
  },
  {
@@ -5979,6 +5981,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "  confirm: 7 of the 1,033 products have no picture; the products file names no picture for them: \"Product ITEM-2712\" (ITEM-2712), \"Product ITEM-4279\" (ITEM-4279), \"Product ITEM-6092\" (ITEM-6092) and 4 more.",
    "  details: No orders were sent from the iPads."
   ]
  },
@@ -6024,6 +6027,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "  confirm: 7 of the 1,033 products have no picture; the products file names no picture for them: \"Product ITEM-2712\" (ITEM-2712), \"Product ITEM-4279\" (ITEM-4279), \"Product ITEM-6092\" (ITEM-6092) and 4 more.",
    "  details: No orders were sent from the iPads."
   ]
  },
@@ -6032,12 +6036,12 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 107,
-  "kept": 106,
+  "parts": 93,
+  "kept": 92,
   "dropped": [
    {
-    "part": "line23",
-    "claim": "Why it matters: The ERP turned down the order and created nothing; its reason is quoted.",
+    "part": "line21",
+    "claim": "  attention: 9 orders and 1 quote, $113,205.23, June 3 to October 19: Infor didn't take them, for 5 different reasons; the list is in the support file.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6053,6 +6057,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "  confirm: 41 of the 5,649 products have no picture; the products file names no picture for them: ITEM-3819, ITEM-2932, ITEM-1172 and 38 more.",
    "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
@@ -6061,8 +6066,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 61,
-  "kept": 61,
+  "parts": 62,
+  "kept": 62,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6083,8 +6088,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 61,
-  "kept": 61,
+  "parts": 60,
+  "kept": 60,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6095,6 +6100,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 17 of the 2,145 products have no picture; the products file names no picture for them: ITEM-5597, ITEM-2679, ITEM-1713 and 14 more."
   ]
  },
  {
@@ -6116,7 +6124,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
+   "  confirm: 4 of the 5,778 products have no picture; the products file names no picture for them: \"Product ITEM-7660\" (ITEM-7660), ITEM-4989, ITEM-7125 and 1 more."
   ]
  },
  {
@@ -6124,8 +6133,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 61,
-  "kept": 61,
+  "parts": 62,
+  "kept": 62,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6146,12 +6155,12 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 107,
-  "kept": 106,
+  "parts": 93,
+  "kept": 92,
   "dropped": [
    {
-    "part": "line23",
-    "claim": "Why it matters: The ERP turned down the order and created nothing; its reason is quoted.",
+    "part": "line21",
+    "claim": "  attention: 9 orders and 1 quote, $113,205.23, June 3 to October 19: Infor didn't take them, for 5 different reasons; the list is in the support file.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6167,6 +6176,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "  confirm: 41 of the 5,649 products have no picture; the products file names no picture for them: ITEM-3819, ITEM-2932, ITEM-1172 and 38 more.",
    "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
@@ -6175,8 +6185,8 @@
   "check": "IA-52-rhythm",
   "output": "card",
   "typed": false,
-  "parts": 61,
-  "kept": 61,
+  "parts": 62,
+  "kept": 62,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6197,12 +6207,12 @@
   "check": "IA-52-status-words",
   "output": "card",
   "typed": false,
-  "parts": 107,
-  "kept": 106,
+  "parts": 93,
+  "kept": 92,
   "dropped": [
    {
-    "part": "line23",
-    "claim": "Why it matters: The ERP turned down the order and created nothing; its reason is quoted.",
+    "part": "line21",
+    "claim": "  attention: 9 orders and 1 quote, $113,205.23, June 3 to October 19: Infor didn't take them, for 5 different reasons; the list is in the support file.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6218,6 +6228,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "  confirm: 41 of the 5,649 products have no picture; the products file names no picture for them: ITEM-3819, ITEM-2932, ITEM-1172 and 38 more.",
    "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
@@ -6226,8 +6237,8 @@
   "check": "IA-52-set-at-setup",
   "output": "card",
   "typed": false,
-  "parts": 61,
-  "kept": 61,
+  "parts": 60,
+  "kept": 60,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6238,6 +6249,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 17 of the 2,145 products have no picture; the products file names no picture for them: ITEM-5597, ITEM-2679, ITEM-1713 and 14 more."
   ]
  },
  {
@@ -6259,6 +6273,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "  confirm: 7 of the 1,033 products have no picture; the products file names no picture for them: \"Product ITEM-2712\" (ITEM-2712), \"Product ITEM-4279\" (ITEM-4279), \"Product ITEM-6092\" (ITEM-6092) and 4 more.",
    "  details: No orders were sent from the iPads."
   ]
  },
@@ -6267,12 +6282,12 @@
   "check": "IA-52-two-fixes",
   "output": "card",
   "typed": false,
-  "parts": 107,
-  "kept": 106,
+  "parts": 93,
+  "kept": 92,
   "dropped": [
    {
-    "part": "line23",
-    "claim": "Why it matters: The ERP turned down the order and created nothing; its reason is quoted.",
+    "part": "line21",
+    "claim": "  attention: 9 orders and 1 quote, $113,205.23, June 3 to October 19: Infor didn't take them, for 5 different reasons; the list is in the support file.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6288,6 +6303,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "  confirm: 41 of the 5,649 products have no picture; the products file names no picture for them: ITEM-3819, ITEM-2932, ITEM-1172 and 38 more.",
    "Coming in: Price list [Up to date]: Last updated November 2. No product added since then lacks a price."
   ]
  },
@@ -6310,7 +6326,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
+   "  confirm: 4 of the 5,778 products have no picture; the products file names no picture for them: \"Product ITEM-7660\" (ITEM-7660), ITEM-4989, ITEM-7125 and 1 more."
   ]
  },
  {
@@ -6341,8 +6358,8 @@
   "check": "IA-D-weekdays",
   "output": "card",
   "typed": false,
-  "parts": 58,
-  "kept": 58,
+  "parts": 59,
+  "kept": 59,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6355,6 +6372,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "  confirm: 264 of the 3,538 products have no picture; the products file names no picture for them: \"Product ITEM-1687\" (ITEM-1687), \"Product ITEM-2271\" (ITEM-2271), \"Product ITEM-3269\" (ITEM-3269) and 261 more.",
    "Going out: Orders [Up to date]: Reps sent 139 orders from their iPads, and all 139 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
  },
@@ -6363,12 +6381,12 @@
   "check": "IA-D-per-day",
   "output": "card",
   "typed": false,
-  "parts": 225,
-  "kept": 224,
+  "parts": 185,
+  "kept": 184,
   "dropped": [
    {
-    "part": "line141",
-    "claim": "Why it matters: The ERP turned down the order; its reason is quoted.",
+    "part": "line30",
+    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6382,6 +6400,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: \"Product ITEM-9468\" (ITEM-9468), \"Product ITEM-8454\" (ITEM-8454), \"Product ITEM-4553\" (ITEM-4553) and 5,034 more."
   ]
  },
  {
@@ -6403,6 +6424,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "  confirm: 20 of the 1,504 products have no picture; the products file names no picture for them: \"Product ITEM-7422\" (ITEM-7422), \"Product ITEM-9172\" (ITEM-9172), \"Product ITEM-6250\" (ITEM-6250) and 17 more.",
    "Going out: Orders [Up to date]: Reps sent 62 orders from their iPads, and all 62 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
  },
@@ -6411,12 +6433,12 @@
   "check": "IA-D-draft-placeholder",
   "output": "card",
   "typed": false,
-  "parts": 225,
-  "kept": 224,
+  "parts": 185,
+  "kept": 184,
   "dropped": [
    {
-    "part": "line141",
-    "claim": "Why it matters: The ERP turned down the order; its reason is quoted.",
+    "part": "line30",
+    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6430,6 +6452,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: \"Product ITEM-9468\" (ITEM-9468), \"Product ITEM-8454\" (ITEM-8454), \"Product ITEM-4553\" (ITEM-4553) and 5,034 more."
   ]
  },
  {
@@ -6451,6 +6476,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "  confirm: 6,249 of the 8,380 products have no picture; the products file names no picture for them: \"Product ITEM-1139\" (ITEM-1139), \"Product ITEM-4803\" (ITEM-4803), \"Product ITEM-3970\" (ITEM-3970) and 6,246 more.",
    "Going out: Orders [Up to date]: Reps sent 2 orders from their iPads, and all 2 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
  },
@@ -6459,8 +6485,8 @@
   "check": "IA-R1-by-hand-not-a-row",
   "output": "card",
   "typed": false,
-  "parts": 61,
-  "kept": 61,
+  "parts": 60,
+  "kept": 60,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6471,6 +6497,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 17 of the 2,145 products have no picture; the products file names no picture for them: ITEM-5597, ITEM-2679, ITEM-1713 and 14 more."
   ]
  },
  {
@@ -6492,6 +6521,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "  confirm: 20 of the 1,504 products have no picture; the products file names no picture for them: \"Product ITEM-7422\" (ITEM-7422), \"Product ITEM-9172\" (ITEM-9172), \"Product ITEM-6250\" (ITEM-6250) and 17 more.",
    "Going out: Orders [Up to date]: Reps sent 62 orders from their iPads, and all 62 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
  },
@@ -6500,8 +6530,8 @@
   "check": "IA-R3-no-export-unsaved",
   "output": "card",
   "typed": false,
-  "parts": 61,
-  "kept": 61,
+  "parts": 62,
+  "kept": 62,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6522,8 +6552,8 @@
   "check": "IA-R4-customer-and-line",
   "output": "card",
   "typed": false,
-  "parts": 61,
-  "kept": 61,
+  "parts": 62,
+  "kept": 62,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6544,12 +6574,12 @@
   "check": "IA-R5-picture-names-supercat",
   "output": "card",
   "typed": false,
-  "parts": 225,
-  "kept": 224,
+  "parts": 185,
+  "kept": 184,
   "dropped": [
    {
-    "part": "line141",
-    "claim": "Why it matters: The ERP turned down the order; its reason is quoted.",
+    "part": "line30",
+    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6563,6 +6593,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: \"Product ITEM-9468\" (ITEM-9468), \"Product ITEM-8454\" (ITEM-8454), \"Product ITEM-4553\" (ITEM-4553) and 5,034 more."
   ]
  },
  {
@@ -6570,12 +6603,12 @@
   "check": "IA-R6-no-picture-named",
   "output": "card",
   "typed": false,
-  "parts": 225,
-  "kept": 224,
+  "parts": 185,
+  "kept": 184,
   "dropped": [
    {
-    "part": "line141",
-    "claim": "Why it matters: The ERP turned down the order; its reason is quoted.",
+    "part": "line30",
+    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
     "rule": "banned_claims",
     "detail": "banned: a cause the data does not show: 'reason'"
    }
@@ -6589,6 +6622,9 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: \"Product ITEM-9468\" (ITEM-9468), \"Product ITEM-8454\" (ITEM-8454), \"Product ITEM-4553\" (ITEM-4553) and 5,034 more."
   ]
  },
  {
@@ -6610,6 +6646,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "  confirm: 139 of the 1,179 products have no picture; the products file names no picture for them: \"Product ITEM-5150\" (ITEM-5150), \"Product ITEM-1228\" (ITEM-1228), ITEM-8612 and 136 more.",
    "Coming in: Product stories [Up to date]: Last updated November 18. No product added since then lacks a story.",
    "Going out: Orders [Up to date]: Reps sent 131 orders from their iPads, and all 131 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
@@ -6619,27 +6656,8 @@
   "check": "IA-R8-erp-reply-whole",
   "output": "card",
   "typed": false,
-  "parts": 61,
-  "kept": 61,
-  "dropped": [],
-  "required_dropped": [],
-  "failed": false,
-  "not_checked": [
-   "fact_ids_resolve",
-   "one_as_of",
-   "subject_matches",
-   "no_bare_numbers",
-   "cause_requires_fact",
-   "quantifier_covers_set"
-  ]
- },
- {
-  "case": "IA-R9-option-group-script",
-  "check": "IA-R9-option-group-script",
-  "output": "card",
-  "typed": false,
-  "parts": 58,
-  "kept": 58,
+  "parts": 60,
+  "kept": 60,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6652,6 +6670,29 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
+   "  confirm: 17 of the 2,145 products have no picture; the products file names no picture for them: ITEM-5597, ITEM-2679, ITEM-1713 and 14 more."
+  ]
+ },
+ {
+  "case": "IA-R9-option-group-script",
+  "check": "IA-R9-option-group-script",
+  "output": "card",
+  "typed": false,
+  "parts": 59,
+  "kept": 59,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 264 of the 3,538 products have no picture; the products file names no picture for them: \"Product ITEM-1687\" (ITEM-1687), \"Product ITEM-2271\" (ITEM-2271), \"Product ITEM-3269\" (ITEM-3269) and 261 more.",
    "Going out: Orders [Up to date]: Reps sent 139 orders from their iPads, and all 139 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
  },
@@ -6674,7 +6715,147 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat."
+   "  details: Reps sent 122 orders from their iPads, and all 122 are saved in eCat.",
+   "  confirm: 4 of the 5,778 products have no picture; the products file names no picture for them: \"Product ITEM-7660\" (ITEM-7660), ITEM-4989, ITEM-7125 and 1 more."
+  ]
+ },
+ {
+  "case": "IA-P1-order-rows-catalog",
+  "check": "IA-P1-order-rows-catalog",
+  "output": "card",
+  "typed": false,
+  "parts": 185,
+  "kept": 184,
+  "dropped": [
+   {
+    "part": "line30",
+    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: \"Product ITEM-9468\" (ITEM-9468), \"Product ITEM-8454\" (ITEM-8454), \"Product ITEM-4553\" (ITEM-4553) and 5,034 more."
+  ]
+ },
+ {
+  "case": "IA-P2-latest-file-counts",
+  "check": "IA-P2-latest-file-counts",
+  "output": "card",
+  "typed": false,
+  "parts": 185,
+  "kept": 184,
+  "dropped": [
+   {
+    "part": "line30",
+    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: \"Product ITEM-9468\" (ITEM-9468), \"Product ITEM-8454\" (ITEM-8454), \"Product ITEM-4553\" (ITEM-4553) and 5,034 more."
+  ]
+ },
+ {
+  "case": "IA-P3-private-names",
+  "check": "IA-P3-private-names",
+  "output": "card",
+  "typed": false,
+  "parts": 185,
+  "kept": 184,
+  "dropped": [
+   {
+    "part": "line30",
+    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Pseudoerp didn't take them, for 2 different reasons; the list is in the support file.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: \"Product ITEM-9468\" (ITEM-9468), \"Product ITEM-8454\" (ITEM-8454), \"Product ITEM-4553\" (ITEM-4553) and 5,034 more."
+  ]
+ },
+ {
+  "case": "IA-P4-backlog-rolls-up",
+  "check": "IA-P4-backlog-rolls-up",
+  "output": "card",
+  "typed": false,
+  "parts": 185,
+  "kept": 184,
+  "dropped": [
+   {
+    "part": "line30",
+    "claim": "  attention: 9 orders and 62 quotes, $650,266.12, May 21 to October 26: Exporter X3 didn't take them, for 2 different reasons; the list is in the support file.",
+    "rule": "banned_claims",
+    "detail": "banned: a cause the data does not show: 'reason'"
+   }
+  ],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 5,037 of the 6,826 products have no picture; the products file names no picture for them: \"Product ITEM-9468\" (ITEM-9468), \"Product ITEM-8454\" (ITEM-8454), \"Product ITEM-4553\" (ITEM-4553) and 5,034 more."
+  ]
+ },
+ {
+  "case": "IA-P5-kylor-words",
+  "check": "IA-P5-kylor-words",
+  "output": "card",
+  "typed": false,
+  "parts": 59,
+  "kept": 59,
+  "dropped": [],
+  "required_dropped": [],
+  "failed": false,
+  "not_checked": [
+   "fact_ids_resolve",
+   "one_as_of",
+   "subject_matches",
+   "no_bare_numbers",
+   "cause_requires_fact",
+   "quantifier_covers_set"
+  ],
+  "quantifiers_not_checked": [
+   "  confirm: 264 of the 3,538 products have no picture; the products file names no picture for them: \"Product ITEM-1687\" (ITEM-1687), \"Product ITEM-2271\" (ITEM-2271), \"Product ITEM-3269\" (ITEM-3269) and 261 more.",
+   "Going out: Orders [Up to date]: Reps sent 139 orders from their iPads, and all 139 are saved in eCat. Orders are emailed, not sent to an ERP."
   ]
  }
 ]

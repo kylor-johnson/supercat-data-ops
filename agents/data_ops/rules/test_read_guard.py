@@ -52,6 +52,9 @@ READS: dict[str, object] = {
     "import_account_reads.LIVE_DAYS_SQL": (("import_events", "created_at"), {"from": FROM, "to": TO}),
     "import_account_reads.LIVE_LATEST_SQL": (("import_events", "created_at"), {"from": FROM, "to": TO}),
     "import_account_reads.SETUP_SQL": (None, {}),
+    "import_account_reads.EMPTY_GROUPS_SQL": (None, {}),
+    "import_account_reads.GROUP_SETS_SQL": (None, {"code": "CODE-1"}),
+    "import_account_reads.PICTURES_NAMED_SQL": (None, {}),
     "import_account_reads.ORDERS_NOW_SQL": (("orders", "created_at"), {"from": FROM, "to": TO}),
     "import_account_reads.ORDERS_WAITING_NOW_SQL": (("orders", "created_at"), {"from": FROM, "to": TO}),  # v0.7: the client's subscriptions by plan name
     "import_account_reads.ORDER_FIELDS_SQL": (("org_users", "last_ipad_login_at"), {"from": FROM}),

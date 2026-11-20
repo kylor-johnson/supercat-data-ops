@@ -263,7 +263,38 @@ WHERE o.organization_id = :org_id AND o.is_submitted AND o.order_state = 'active
   AND o.to_export AND NOT o.is_exported
 ORDER BY o.created_at LIMIT 200
 """
-LIVE_READS = ("live_days", "live_latest", "setup", "orders_now", "orders_waiting_now", "unsaved_now")
+# empty_groups (PLUMBING, cause 5): each option group with no choices, its line in the option groups file (eCat
+# numbers the header line 1, groups load in file order) and the option sets (OptionSet<n>) the products put it in,
+# so a row can answer whether the order item number script uses that group.
+EMPTY_GROUPS_SQL = """
+SELECT x.code, x.rn, x.options
+FROM (SELECT og.code, og.options, row_number() OVER (ORDER BY og.id) AS rn
+      FROM option_groups og WHERE og.organization_id = :org_id) x
+WHERE COALESCE(x.options, '') IN ('', '[]', '--- []')
+LIMIT 20
+"""
+# group_sets: for one empty group's code (from empty_groups), the option sets the products put it in
+GROUP_SETS_SQL = r"""
+SELECT (regexp_match(left(p.options, strpos(p.options, :code) - 1), '.*(OptionSet[0-9]+):'))[1] AS option_set,
+       count(*) AS products
+FROM products p WHERE p.organization_id = :org_id AND p.deleted IS NOT TRUE AND strpos(p.options, :code) > 0
+GROUP BY 1 LIMIT 20
+"""
+# pictures_named (PLUMBING, cause 5): of the products without a picture on the iPad, how many the products file names
+# no picture for (products.images empty) and how many name one that isn't there, with up to three items of each.
+PICTURES_NAMED_SQL = """
+SELECT count(*) FILTER (WHERE COALESCE(p.images, '') IN ('', '[]', '--- []')) AS unnamed,
+       count(*) FILTER (WHERE COALESCE(p.images, '') NOT IN ('', '[]', '--- []')) AS named_missing,
+       (array_agg(p.item_number ORDER BY p.item_number) FILTER (WHERE COALESCE(p.images, '') IN ('', '[]', '--- []')))[1:3]
+         AS unnamed_items,
+       (array_agg(p.item_number ORDER BY p.item_number) FILTER (WHERE COALESCE(p.images, '') NOT IN ('', '[]', '--- []')))[1:3]
+         AS named_items
+FROM products p
+WHERE p.organization_id = :org_id AND p.deleted IS NOT TRUE AND p.image_exists IS NOT TRUE
+LIMIT 1
+"""
+LIVE_READS = ("live_days", "live_latest", "setup", "orders_now", "orders_waiting_now", "unsaved_now", "empty_groups",
+              "pictures_named")
 ORDERS_FROM = "2026-05-15"  # the a1 reads' start, kept so an old waiting order is still seen
 
 
@@ -293,6 +324,13 @@ def bound_live(read: str, code: str, build_day: str) -> tuple[str, dict]:
     if read == "unsaved_now":
         return read_guard.bind(UNSAVED_ORDERS_SQL, org, window=("audit_log_entries", "created_at"),
                                binds={"from": frm, "to": to})
+    if read == "empty_groups":
+        return read_guard.bind(EMPTY_GROUPS_SQL, org)
+    if read.startswith("group_sets:"):
+        code = read.split(":", 1)[1]
+        return read_guard.bind(GROUP_SETS_SQL, org, binds={"code": code})
+    if read == "pictures_named":
+        return read_guard.bind(PICTURES_NAMED_SQL, org)
     raise ValueError(f"{read} is not a live read")
 
 

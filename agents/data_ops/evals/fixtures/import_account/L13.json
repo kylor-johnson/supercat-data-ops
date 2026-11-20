@@ -1,9 +1,9 @@
 {
  "code": "L13",
  "as_of": "2026-11-19",
- "version": "0.8",
+ "version": "0.9",
  "reads_on": "2026-11-19",
- "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","live_days":"ok","live_latest":"ok","live_setup":"ok","live_orders_now":"not read","live_orders_waiting_now":"not read","live_unsaved_now":"not read","product_names":"ok","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"not read","subscriptions":"ok"},
+ "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","live_days":"ok","live_latest":"ok","live_setup":"ok","live_orders_now":"not read","live_orders_waiting_now":"not read","live_unsaved_now":"not read","empty_groups":"not read","pictures_named":"ok","product_names":"ok","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"not read","subscriptions":"ok"},
  "text_from": "2026-10-05",
  "messages": [
   ["warning","Error running cleancsv: 2026/10/05 10:01:09 parse error on line 11796, column 39: extraneous or missing \" in quoted-field"],
@@ -3031,6 +3031,7 @@
  "latest": {"Customers":{"event":2085978,"at":"2026-11-19 11:10:22","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Option Groups":{"event":2084159,"at":"2026-11-18 08:03:50","fatal":0,"lines":0,"warnings":24,"cut":false,"msgs":[84,85,86,87,88,89,90,91,116,117,119,121,122,124,126,127,128,129,131,132,133,134,161,162]},"Option Images":{"event":2037806,"at":"2026-10-20 18:36:27","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[167]},"Options":{"event":2084159,"at":"2026-11-18 08:03:50","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Portal Invoice Tracking Data":{"event":2085978,"at":"2026-11-19 11:10:22","fatal":0,"lines":0,"warnings":2,"cut":false,"msgs":[278,279]},"Portal Invoices":{"event":2085978,"at":"2026-11-19 11:10:22","fatal":0,"lines":0,"warnings":2,"cut":false,"msgs":[277,9]},"Portal Orders":{"event":2085978,"at":"2026-11-19 11:10:22","fatal":0,"lines":0,"warnings":2,"cut":false,"msgs":[276,7]},"Product Stories":{"event":2084159,"at":"2026-11-18 08:03:50","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Products":{"event":2084159,"at":"2026-11-18 08:03:50","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Sales Data":{"event":2086158,"at":"2026-11-19 13:22:21","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Territories":{"event":2085978,"at":"2026-11-19 11:10:22","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]}},
  "setup": {"order_export":false,"ipad_emails_orders":true,"sales_portal":true,"options_used":true,"option_groups":781,"item_script":{"option_sets":[],"every_sort_value":true}},
  "live": true,
+ "pictures_named": {"unnamed":139,"named_missing":0,"unnamed_items":["ITEM-5150","ITEM-1228","ITEM-8612"],"named_items":null},
  "orders": {"by_type":null,"waiting":null,"failed":null,"sent_stored":{"orders_sent":131,"stored":131,"repeats_same_total":0,"open_changed_revisions":0,"open_nothing_stored":0,"open_with_draft":0,"open_restorable_from_admin":0},"held":null},
  "scrubbed": true
 }

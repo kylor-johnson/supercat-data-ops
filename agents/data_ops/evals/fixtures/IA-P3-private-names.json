@@ -1,0 +1,9 @@
+{
+ "account_inputs": "agents/data_ops/evals/fixtures/import_account/L7.json",
+ "record": "L7",
+ "private_names": {
+  "_export_types": {
+   "X3": "Pseudoerp"
+  }
+ }
+}

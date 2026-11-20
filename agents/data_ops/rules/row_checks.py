@@ -32,11 +32,12 @@ import message_catalog as MC  # noqa: E402
 import patterns as P  # noqa: E402
 from facts import CAUSE_METRICS  # noqa: E402
 
-BANNED = ("Not written yet", "retired", "main picture")
+BANNED = P.BANNED  # Kylor's flagged phrases, one list (rules/patterns.py)
 CAUSE_SOURCES = ("server_code", "context_record")
 CHOICE_TEXT = {"part.yes": "[ ] Yes, this is right as it is.", "box.no": "[ ] " + P.text("box.no"),
                "box.notes": P.text("box.notes")}
-ORDER_PATTERNS = ("row.stuck", "row.older", "row.no_customer_number", "row.warehouse", "row.no_answer", "row.unsaved")
+ORDER_PATTERNS = ("row.stuck", "row.older", "row.no_customer_number", "row.warehouse", "row.no_answer", "row.catalog",
+                  "row.rollup")
 
 
 def fact_ids_resolve(row: dict, reg, inputs: dict) -> str | None:
@@ -108,8 +109,7 @@ def still_true(row: dict, reg, inputs: dict) -> str | None:
 
 
 def banned_words(row: dict, reg, inputs: dict) -> str | None:
-    text = (row.get("text") or "").lower()
-    hit = [w for w in BANNED if w.lower() in text]
+    hit = P.banned_hits(row.get("text") or "")
     return f"says {hit}" if hit else None
 
 
