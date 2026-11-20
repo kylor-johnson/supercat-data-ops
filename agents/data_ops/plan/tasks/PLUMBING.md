@@ -1,0 +1,93 @@
+# Fix the plumbing, not the page (LOCKED 56)
+
+Kylor read the fourteen import account pages on 2026-11-19 and found rows that were stale, handled, irrelevant to the
+client or unreadable. Each traced to the build, not to one sentence. This note holds the causes, the fix in order,
+the budgets and the cases that must never come back. No page is edited by hand (56(g)).
+
+**Serves**
+- North star stage: 1.0 Identify, its lead output: every client's imports accounted for, both ways, one page each.
+- Path step: 5b, the per-client import account (LOCKED 49), its build pipeline (LOCKED 56).
+- Skill or job: Skill 1 (account for every load) as the frame; Skills 2 to 5 as rows.
+- Harness gap: the message-to-row step, live reads at build time, and gates that test truth today.
+- Wedge: 01 product ingestion and normalization; 06 catalog QA and governance; 08 order integrity.
+- Board case or account: the fourteen clients L1 to L14; Kylor's Nov 19 notes as regression cases.
+
+**Who reads it** (`plan/LOCKED.md` item 8)
+| Output this task changes | Reader | Charter line |
+|---|---|---|
+| The per-client import account, rebuilt from the catalog | run record | "Every load accounted for" (Four results); LOCKED 49(a) |
+| Rows under a file's line | kylor | "Every client card goes through Kylor; none goes to a client" |
+| History and handled things moved out of rows | support | "Support doesn't have to dig" (Four results) |
+| The fourteen pages with real names | private page | "Private page: Kylor and the support lead" |
+
+## The five root causes (Verified, 2026-11-19, live reads and the code)
+
+1. **Old data, a 30-day idea of "open".** `rules/import_account_reads.py:50` fixes the window at Oct 12 to Nov 12; pages
+   dated Nov 19 used Nov 11 reads, and a problem anywhere in the window was open even if the next file had fixed it.
+2. **The message-to-sentence step drops the evidence.** An eCat message is sorted into a situation and filled into
+   one of 333 hand-written patterns (`rules/patterns.py`). The value (the bad email's line, the picture name, the full
+   ERP reply) is dropped, and eCat's own misleading line number is repeated. Each new client brings situations with no
+   pattern, so the table only grows: the loop Kylor named.
+3. **Context adds rows instead of closing them.** `row.done_by_hand` renders an order the client finished by hand as a
+   Confirm question.
+4. **No "does this matter for this client" gate.** Every check runs on every org; the unsaved-order check fired on a
+   client whose iPads email every order themselves.
+5. **The gates test the wrong things.** Citations against the same saved reads, word count, names, pattern coverage.
+   Nothing fails a row for being false today or for not naming its value; the verifier read the builder's reads.
+   Drafts were allowed placeholder rows.
+
+## The fix, in order (each a builder, one at a time)
+
+**A. The message catalog** (about 400k tokens). From `supercat_server` origin/master (git show / git grep only; never
+its working tree): every message the importers write (`app/models/importer.rb`, `app/models/importer/`,
+`app/services/importer/`, about 220 call sites in 15 files at this writing) and the model validations an import can
+fail on (customers, products, options, option groups, inventory, the portal files). One entry per message:
+- `match`: a regex over the message text as `import_events.data` stores it, with named groups for every value it
+  carries (customer number, field, value, file name, line).
+- `file`: which import (Kylor's file table, `plan/tasks/IMPORT_ACCOUNT.md`).
+- `effect`: `line_refused`, `value_dropped`, `file_skipped`, `loaded_with_change` or `info`, from the code path, cited
+  `path:line`.
+- `fixer`: client's ERP or file, SuperCat (the exporter or a file SuperCat builds), or nobody.
+- `line_trust`: whether eCat's line number is the real line (cleancsv messages say "line 1" when it isn't).
+- `matters`: one plain sentence for an admin: what a rep or the office sees because of it.
+- `row`: `attention`, `confirm` or `support_only`; Kylor's rule: a warning on a line that still came in is
+  `support_only` unless a rep sees a difference.
+- `say`: the row text with the values in it, admin words, no admin-console jargon, no "retired" ("no longer in your
+  catalog"), no "main picture" ("no picture").
+Lives at `rules/message_catalog.py` (data) with `rules/test_message_catalog.py`: every message seen in the saved and
+live reads of all 14 orgs matches exactly one entry; every entry cites code; every `say` uses every named group.
+Unmatched messages are listed for Kylor in one line each, never rendered as a placeholder.
+
+**B. Live reads, context and setup, the gates** (about 400k tokens).
+- The build reads live at build time through `read_guard` (one org per read, SELECT, LIMIT, window); the window ends
+  at the build day. A problem is open only if the latest file of that kind still has it.
+- A ticket, email or later file that shows a thing handled moves it to the support file. `row.done_by_hand` goes.
+- Each check declares the setups it applies to, read from org settings (order export on and to what, Sales Portal,
+  options, an order item number script). The order item number script is read and summarised in the context record
+  where one exists.
+- Gates in `run_rules`: `still_true` (live re-read of every Needs attention row) and `names_value`; the draft
+  placeholder is removed.
+
+**C. One independent check** (about 150k tokens): live, not the builder's reads; then all 14 pages rebuilt untouched and
+opened for Kylor.
+
+## Regression cases (56(f)): each must fail the build if it comes back
+
+Stored as golden cases (edit class 49) with pseudonymised values:
+1. L5: an order a closed ticket says the client keyed into its ERP by hand is not a row.
+2. L9: an inventory line refused for a date that doesn't exist, in a file followed by a clean one, is not open.
+3. L6: an order an iPad sent but the server didn't save, on a client with no order export, sent by the company's own
+   login beside test quotes, is not a Needs attention row.
+4. L6: a customer refused for an invalid buyer email names the customer and the file line.
+5. L7: pictures refused for names with slashes, spaces or brackets name the picture names; the fix is SuperCat's.
+6. L7: products with no picture name in the products file say "no picture named for them", not a failed import.
+7. L13: a cleancsv "extraneous or missing quote" message names the real line, not "line 1", and the build checks
+   whether the rows after it loaded.
+8. L5: an ERP reply is quoted in full enough to say why (a lock by another session, try again), not cut at its first
+   clause.
+9. L10: an option group refused for an empty options column is judged against the org's order item number script.
+10. No page carries "Not written yet", "retired" or "main picture".
+
+## Budget and stop
+
+About 1M tokens across A, B and C. Reaching it means stop and bring Kylor the choice (LOCKED 55(c)).

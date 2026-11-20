@@ -21,14 +21,7 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
    stuck testing these 5 clients for like a week"; the client page is client-facing only (no support sections); clients
    don't know admin terms; "On record" is for support; an iPad-created customer's order can't be stopped, so the agent
    flags it; related items ask one question; a lost order is confirm, check the ERP, recover.
-5. **Next action (one).** (2026-11-19, afternoon.) The eight drafts are built: Builder A `86150f2ce` (94 reads, 8 context
-   records, fixtures; about 475k), Builder B `23846b42f` (rulings built, drafts from patterns, product names; about 385k),
-   fix pass `bf1eb4d7c` (real names on the private page; eCat's catch-all rows on drafts are "Not written yet"; about
-   145k). Gates pass; golden set 477/477 `--strict`; name scan clean. Private page
-   `runs/import_account_2026-11-19/import_account_2026-11-19.html` and its support file. **Waiting on Kylor's read of the
-   eight drafts and his answers to the no-pattern list (18 situations; Builder B's and the fix pass's stops).** His
-   answers become pattern lines (LOCKED 54(b), 55(b)), then one rebuild. Before any merge: tokenise three customer
-   numbers in L1's frozen fixture (privacy only, page unchanged) and squash-merge so earlier commits stay off main.
+5. **Next action (one).** (2026-11-19, evening.) Kylor read all 14 pages and found stale, handled, irrelevant and unreadable rows; he said fix root causes, not pages, and said go. LOCKED 56 and `plan/tasks/PLUMBING.md` hold the five causes, the fix (A message catalog, B live reads + context + setup + gates, C one check, then rebuild all 14) and ten regression cases. Builder A (the catalog, about 400k) is running; B waits for it. No page is edited by hand.
 6. **LOCKED items it may touch.** 44, 45, 47, 49 (dated line 2026-11-18: the client page carries no support section),
    52, 53 (53(c) amended 2026-11-19), 54, 55. No new item without Kylor's yes.
 7. **The round's one review question.** On each new client's draft page: can the client's admin act on every visible

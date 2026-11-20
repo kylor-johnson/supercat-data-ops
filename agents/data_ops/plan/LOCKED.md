@@ -534,3 +534,26 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     (d) **The drift check asks at every start: "Is this the same sample being reviewed again?"** If yes, stop and say
     so. No step reopens the six pages after this round; wording goes to the pattern list, facts through one check.
 
+
+56. **Fix the plumbing, not the page** (Kylor, 2026-11-19, evening, after reading the fourteen pages: "i want you to
+    fix the plumbing before you fix one off wireframes, why were all of these so wromg amd how do we fix them . we
+    keep getting in this rabbit hole of fixing one off stuff versus fixing root causes"; "go" to the plan below).
+    The five root causes and their fixes are in `plan/tasks/PLUMBING.md`. Binding:
+    (a) **One message catalog, from eCat's own code.** Every warning and error the importer and its model validations
+        can write is listed once, from `supercat_server` (git show only): what eCat did (line refused, one value
+        dropped, file skipped), who fixes it, and the values to pull out. Rows are rendered from the catalog; item
+        54's situation patterns stay only for what is not an import message (orders, rhythm, status words). A row that
+        cannot show its value (the bad email's line, the picture name, the customer number, the full ERP reply) fails
+        the build. eCat's own line number is checked before it is repeated.
+    (b) **Live at build time, judged on the latest file.** This amends 49's "built from the saved reads": a build
+        reads live through `rules/read_guard.py` (SELECT only, one org per read, LIMIT, window), and a problem is open
+        only if the latest file of that kind still has it. Earlier ones are history in the support file.
+    (c) **Context closes rows.** Anything a ticket, an email or a later file shows handled goes to the support file
+        only; no pattern turns a handled thing into a question.
+    (d) **Each check names the setups it applies to**, read from the org's own settings (orders sent to an ERP or by
+        email, Sales Portal on, options used, an order item number script); outside them it does not run.
+    (e) **Two new gates fail the build:** "still true on the latest file" (a live re-read of every Needs attention
+        row) and "names the real value". No placeholder row ("Not written yet") is ever rendered; 'Draft' allows none.
+    (f) **Kylor's notes of 2026-11-19 are regression cases** (`plan/tasks/PLUMBING.md`, "Regression cases"): if any comes
+        back, the build fails.
+    (g) No page is edited by hand. If a page is wrong, the fix is in the catalog, a read, a gate or a rule.
