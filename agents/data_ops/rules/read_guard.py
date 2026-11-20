@@ -71,6 +71,9 @@ TABLES: dict[str, str | None] = {
     # payment ids.
     "subscriptions": "organization_id",
     "subscription_plans": None,
+    # PLUMBING B (LOCKED 56(d)): whether an org uses options, counted only (import_account_reads.SETUP_SQL)
+    "options": "organization_id",
+    "option_groups": "organization_id",
     "audit_log_entries": None,
     "users": None,
 }

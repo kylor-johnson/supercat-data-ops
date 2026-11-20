@@ -1259,6 +1259,35 @@ def say(entry: dict, feed: str, groups: dict) -> str:
     return P.render(entry["say"], slots)
 
 
+# ------------------------------------------------------------------------------------------------ rows (Builder B)
+# A Confirm row's reply choices, as pattern ids (rules/patterns.py): every Confirm row draws these and only these
+# (run_rules' choice_in_options check).
+CHOICES = ("part.yes", "box.no", "box.notes")
+# Groups that place a message (its line, a record or character position, a count, eCat's reference) but don't say what
+# the problem is about: two messages that differ only in these are the same problem on a later file.
+PLACE_GROUPS = ("line", "record", "part_line", "other_line", "count", "more", "ref", "max", "length")
+# Groups whose value is the client's own (a customer number, an item, a picture name, a code): quoted exactly as the
+# message holds it (run_rules' codes_verbatim check), listed first in this order when a row names several.
+VALUE_GROUPS = ("customer", "item", "row_item", "image", "images", "images2", "code", "codes", "items", "related",
+                "value", "values", "name", "group", "groups", "key", "part_file", "field", "column", "columns")
+# What a row's short words say, by effect (the headline names each row by these)
+SHORT = {"line_refused": "lines that didn't come in", "value_dropped": "values eCat left out",
+         "file_skipped": "a file eCat didn't use", "loaded_with_change": "lines that came in changed",
+         "info": "what eCat said"}
+
+
+def identity(hit: dict) -> tuple:
+    """The problem a message names, whatever line it was on: its entry and every value but the place."""
+    return (hit["entry"]["id"],) + tuple(sorted((k, v) for k, v in hit["groups"].items()
+                                                if v is not None and k not in PLACE_GROUPS))
+
+
+def values(hit: dict) -> list[str]:
+    """The client's own values the message carries, in VALUE_GROUPS order (each exactly as stored)."""
+    g = hit["groups"]
+    return [g[k] for k in VALUE_GROUPS if g.get(k)]
+
+
 # ------------------------------------------------------------------------------------------------ reading a block
 _ENTRY = re.compile(r"(?m)^[ \t]*(?:- )+:(information|warning|error|fatal)[ \t]*\n")
 

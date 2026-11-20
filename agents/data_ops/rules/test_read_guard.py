@@ -47,7 +47,13 @@ READS: dict[str, object] = {
     "fleet_line.FLEET_LOADS_SQL": (("import_events", "created_at"), {"from": FROM, "to": TO, "last2": "2026-10-06"}),
     "fleet_line.FLEET_ORDERS_SQL": (("orders", "submit_date"), {"from": FROM, "to": TO, "day_ago": "2026-10-06"}),
     "fleet_line.FLEET_UNSAVED_SQL": (("audit_log_entries", "created_at"), {"from": FROM, "to": TO}),
-    "import_account_reads.SUBSCRIPTIONS_SQL": (None, {}),  # v0.7: the client's subscriptions by plan name
+    "import_account_reads.SUBSCRIPTIONS_SQL": (None, {}),
+    # PLUMBING B (LOCKED 56(b), (d)): the reads made at build time, the window ending at the build day
+    "import_account_reads.LIVE_DAYS_SQL": (("import_events", "created_at"), {"from": FROM, "to": TO}),
+    "import_account_reads.LIVE_LATEST_SQL": (("import_events", "created_at"), {"from": FROM, "to": TO}),
+    "import_account_reads.SETUP_SQL": (None, {}),
+    "import_account_reads.ORDERS_NOW_SQL": (("orders", "created_at"), {"from": FROM, "to": TO}),
+    "import_account_reads.ORDERS_WAITING_NOW_SQL": (("orders", "created_at"), {"from": FROM, "to": TO}),  # v0.7: the client's subscriptions by plan name
     "import_account_reads.ORDER_FIELDS_SQL": (("org_users", "last_ipad_login_at"), {"from": FROM}),
     "import_account_reads.FOLLOWS_PRODUCTS_SQL": (("products", "last_modified_at"),
                                                   {"from": FROM, "to": TO, "show": ["story", "picture"], "story_day": "2026-07-09",

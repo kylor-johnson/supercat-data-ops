@@ -46,8 +46,21 @@ import bc_do_06_sent_not_stored as ot6  # noqa: E402
 import load_ledger  # noqa: E402
 import read_guard  # noqa: E402
 
-AS_OF = "2026-11-11"
-WINDOW = ("2026-10-12", "2026-11-12")  # the rerun's ot6_sent window: the period, through the run day
+AS_OF = "2026-11-11"  # the six's saved reads (history); live reads end at the build day (LOCKED 56(b))
+SAVED_WINDOW = ("2026-10-12", "2026-11-12")  # the rerun's ot6_sent window, as the saved reads ran it
+PERIOD_DAYS = 30
+
+
+def window(build_day: str | None = None) -> tuple[str, str]:
+    """The read window: the thirty days through the build day (LOCKED 56(b): never a fixed window). The end is the day
+    after the build day, exclusive, so the build day's loads are in."""
+    from datetime import date as _date, timedelta as _td
+
+    end = _date.fromisoformat(build_day) if build_day else _date.today()
+    return str(end - _td(days=PERIOD_DAYS)), str(end + _td(days=1))
+
+
+WINDOW = window()  # computed at import: the build day is today
 ORGS = {"L1": 227, "L2": 287, "L3": 302, "L4": 273, "L5": 124, "L6": 76,
         "L7": 120, "L8": 164, "L9": 121, "L10": 171, "L11": 149, "L12": 152, "L13": 165, "L14": 166}
 # Kylor's eight (2026-11-19; plan/tasks/IMPORT_ACCOUNT.md, "The eight new clients, as drafts"; his list is his yes on
@@ -169,6 +182,120 @@ ORDER BY s.start_date
 LIMIT 50
 """
 
+# ------------------------------------------------------------------ live at build time (LOCKED 56(b); PLUMBING.md, B)
+# Four small reads per org, each one org, SELECT, LIMIT, the window ending at the build day; results go to the private
+# folder raw/live_<build day>/plumbing_b/ only. They carry what decides whether a row is open today; the saved reads
+# stay the history (the support file).
+#
+# live_days: every feed's loads per day since the saved reads end: how many, each load's time, the times of the loads
+#   eCat didn't use at all, and the lines refused and warnings. The rhythm through the build day.
+LIVE_DAYS_SQL = """
+WITH e AS (SELECT id, created_at, data FROM import_events
+           WHERE organization_id = :org_id AND created_at >= :from AND created_at < :to
+           ORDER BY created_at DESC LIMIT 6000),
+b AS (SELECT e.created_at AS loaded_at, x.n AS block_no, split_part(x.blk, chr(10), 1) AS feed,
+             (length(x.blk) - length(replace(x.blk, ':fatal', ''))) / 6 AS fatal,
+             (length(x.blk) - length(replace(x.blk, ':error', ''))) / 6 AS refused_lines,
+             (length(x.blk) - length(replace(x.blk, ':warning', ''))) / 8 AS warnings
+      FROM e CROSS JOIN unnest(string_to_array(e.data, concat(chr(10), '- - '))) WITH ORDINALITY AS x(blk, n))
+SELECT feed, count(*) AS loads, array_agg(to_char(loaded_at, 'YYYY-MM-DD HH24:MI:SS') ORDER BY loaded_at) AS times,
+       array_agg(fatal ORDER BY loaded_at) AS fatal, array_agg(refused_lines ORDER BY loaded_at) AS refused_lines,
+       array_agg(warnings ORDER BY loaded_at) AS warnings
+FROM b WHERE block_no > 1
+GROUP BY feed ORDER BY feed
+LIMIT 100
+"""
+
+# live_latest: the latest load of each file in the window, with its messages (the first 3,000 characters of its block;
+# block_chars says when that is not all of it). A message-driven row is open only if this load still carries it.
+LIVE_LATEST_SQL = """
+WITH e AS (SELECT id, created_at, data FROM import_events
+           WHERE organization_id = :org_id AND created_at >= :from AND created_at < :to
+           ORDER BY created_at DESC LIMIT 6000),
+b AS (SELECT e.id AS event_id, e.created_at AS loaded_at, x.n AS block_no, x.blk
+      FROM e CROSS JOIN unnest(string_to_array(e.data, concat(chr(10), '- - '))) WITH ORDINALITY AS x(blk, n)),
+c AS (SELECT event_id, loaded_at, block_no, split_part(blk, chr(10), 1) AS feed, blk,
+             row_number() OVER (PARTITION BY split_part(blk, chr(10), 1) ORDER BY loaded_at DESC, block_no DESC) AS rk
+      FROM b WHERE block_no > 1)
+SELECT event_id, loaded_at, block_no, feed,
+       (length(blk) - length(replace(blk, ':fatal', ''))) / 6 AS fatal,
+       (length(blk) - length(replace(blk, ':error', ''))) / 6 AS refused_lines,
+       (length(blk) - length(replace(blk, ':warning', ''))) / 8 AS warnings,
+       length(blk) AS block_chars, left(blk, 3000) AS block_text
+FROM c WHERE rk = 1
+ORDER BY feed
+LIMIT 100
+"""
+
+# setup: the org settings a check's setups are judged on (LOCKED 56(d)): where orders go (export type blank = no
+# export: orders by email only), whether the iPad emails each order, Sales Portal on any site, options used, and the
+# order item number script (a JavaScript the org keeps; read to say which option groups it maps). No credentials:
+# export_username/password and the secure properties are never read.
+SETUP_SQL = """
+SELECT o.export_type, o.send_order_email_on_submit, o.imports_options, COALESCE(o.skip_nonconfirmed_orders, false)
+         AS skip_nonconfirmed,
+       (o.properties ->> 'configured_item_number_builder') AS item_number_script,
+       (SELECT bool_or(m.enable_sales_portal) FROM mobile_sites m WHERE m.organization_id = :org_id) AS sales_portal,
+       (SELECT count(*) FROM options op WHERE op.organization_id = :org_id) AS options,
+       (SELECT count(*) FROM option_groups og WHERE og.organization_id = :org_id) AS option_groups
+FROM organizations o
+WHERE o.id = :org_id
+LIMIT 1
+"""
+
+# orders_now: every order the saved reads showed waiting or refused, as it stands at the build day: exported since,
+# resent, or still waiting. An order exported, resent or recovered since is closed (PLUMBING.md, B).
+ORDERS_NOW_SQL = """
+SELECT o.order_number, o.order_type, o.created_at, o.num_failures, o.is_exported, o.to_export, o.export_errors,
+       o.updated_at
+FROM orders o
+WHERE o.organization_id = :org_id AND o.is_submitted AND o.order_state = 'active'
+  AND NOT COALESCE(o.is_marked_deleted, false) AND o.created_at >= :from AND o.created_at < :to
+  AND o.num_failures >= 1
+ORDER BY o.created_at LIMIT 300
+"""
+ORDERS_WAITING_NOW_SQL = """
+SELECT o.order_number, o.order_type, o.total, o.created_at, o.num_failures, o.export_errors,
+       o.bill_to_company_name, o.customer_num, o.rep_first_name, o.rep_last_name
+FROM orders o
+WHERE o.organization_id = :org_id AND o.is_submitted AND o.order_state = 'active'
+  AND NOT COALESCE(o.is_marked_deleted, false) AND o.created_at >= :from AND o.created_at < :to
+  AND o.to_export AND NOT o.is_exported
+ORDER BY o.created_at LIMIT 200
+"""
+LIVE_READS = ("live_days", "live_latest", "setup", "orders_now", "orders_waiting_now", "unsaved_now")
+ORDERS_FROM = "2026-05-15"  # the a1 reads' start, kept so an old waiting order is still seen
+
+
+def saved_end(code: str) -> str:
+    """Where a client's saved import-log reads end: the live_days read starts there."""
+    return SAVED_WINDOW[1] if code not in EIGHT else WINDOW_EIGHT[1]
+
+
+def bound_live(read: str, code: str, build_day: str) -> tuple[str, dict]:
+    org = ORGS[code]
+    frm, to = window(build_day)
+    ev = ("import_events", "created_at")
+    if read == "live_days":
+        start = min(saved_end(code), to)
+        if code in EIGHT:  # the eight's saved reads ran on the build day itself: the day's later loads
+            start = build_day
+        return read_guard.bind(LIVE_DAYS_SQL, org, window=ev, binds={"from": start, "to": to})
+    if read == "live_latest":
+        return read_guard.bind(LIVE_LATEST_SQL, org, window=ev, binds={"from": frm, "to": to})
+    if read == "setup":
+        return read_guard.bind(SETUP_SQL, org)
+    if read == "orders_now":
+        return read_guard.bind(ORDERS_NOW_SQL, org, window=("orders", "created_at"), binds={"from": ORDERS_FROM, "to": to})
+    if read == "orders_waiting_now":
+        return read_guard.bind(ORDERS_WAITING_NOW_SQL, org, window=("orders", "created_at"),
+                               binds={"from": ORDERS_FROM, "to": to})
+    if read == "unsaved_now":
+        return read_guard.bind(UNSAVED_ORDERS_SQL, org, window=("audit_log_entries", "created_at"),
+                               binds={"from": frm, "to": to})
+    raise ValueError(f"{read} is not a live read")
+
+
 MESSAGES_ONLY = ("FROM b WHERE block_no > 1 AND (b.blk LIKE '%:error%' OR b.blk LIKE '%:fatal%' "
                  "OR b.blk LIKE '%:warning%')")
 PLAN = {"product_names": ["L1", "L4", "L5", "L6"], "unsaved_orders": ["L2", "L3", "L6"], "ledger_text": ["L2"]}
@@ -194,22 +321,22 @@ def bound(read: str, code: str, runs: Path, items: list[str] | None = None) -> t
         return read_guard.bind(SUBSCRIPTIONS_SQL, org)
     if read == "order_fields":  # a rep group: one whose users logged in on an iPad since the period began
         return read_guard.bind(ORDER_FIELDS_SQL, org, window=("org_users", "last_ipad_login_at"),
-                               binds={"from": WINDOW[0]})
+                               binds={"from": SAVED_WINDOW[0]})
     if read == "follows_products":
         import import_account as ia
 
         days = ia.follow_days(ia.collect(ia.PRIVATE / f"live_{AS_OF}" / "rerun", code, AS_OF))
         show = ia.follow_files(ia.load_record(code))
         return read_guard.bind(FOLLOWS_PRODUCTS_SQL, org, window=("products", "last_modified_at"),
-                               binds={"from": min(days.values()), "to": WINDOW[1], "show": show,
+                               binds={"from": min(days.values()), "to": SAVED_WINDOW[1], "show": show,
                                       **{f"{k}_day": v for k, v in days.items()}})
     if read == "unsaved_orders":
         return read_guard.bind(UNSAVED_ORDERS_SQL, org, window=("audit_log_entries", "created_at"),
-                               binds={"from": WINDOW[0], "to": WINDOW[1]})
+                               binds={"from": SAVED_WINDOW[0], "to": SAVED_WINDOW[1]})
     # The read that failed on Nov 11, narrowed to the period and to updates that carry a message: an update with
     # no message needs no text (import_account._messages reads only counts for it), and L2's 2,492 picture updates a
     # month carry none. Same event cap as the rerun.
-    sql = load_ledger.sql(org, WINDOW[0], WINDOW[1], max_events=4000, with_text=True)
+    sql = load_ledger.sql(org, SAVED_WINDOW[0], SAVED_WINDOW[1], max_events=4000, with_text=True)
     sql = sql.replace("FROM b WHERE block_no > 1", MESSAGES_ONLY)
     read_guard.check(sql, org, window=("import_events", "created_at"))
     return sql, read_guard.receipt(sql, org)
@@ -243,7 +370,8 @@ def main(argv: list[str]) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--bind-dir", type=Path, required=True)
     p.add_argument("--runs", type=Path, default=Path("~/scratch/dataops/private/runs/import_account_2026-11-11"))
-    p.add_argument("--batch", default="v05", choices=("v05", "v06", "v07", "eight"))
+    p.add_argument("--batch", default="v05", choices=("v05", "v06", "v07", "eight", "live"))
+    p.add_argument("--build-day", help="live: the build day (default today)")
     p.add_argument("--code", help="the eight: one client")
     p.add_argument("--read", help="the eight: one read")
     p.add_argument("--items", type=Path, help="the eight's product_names: a private JSON list of item numbers")
@@ -253,6 +381,16 @@ def main(argv: list[str]) -> int:
         return 2
     a.bind_dir.mkdir(parents=True, exist_ok=True)
     n = 0
+    if a.batch == "live":  # one read for one client: the bound SQL, printed and kept beside its results
+        day = a.build_day or window()[1]
+        if not a.build_day:
+            from datetime import date as _date
+            day = str(_date.today())
+        sql, rc = bound_live(a.read, a.code, day)
+        (a.bind_dir / f"bound_{a.read}_{ORGS[a.code]}.sql").write_text(
+            read_guard.receipt_line(rc) + "\n" + sql.strip() + "\n", encoding="utf-8")
+        print(sql.strip())
+        return 0
     if a.batch == "eight":
         items = json.loads(a.items.expanduser().read_text(encoding="utf-8")) if a.items else None
         sql, rc = bound_eight(a.read, a.code, items)

@@ -26,6 +26,9 @@ SUBJECT_KINDS = ("org", "feed", "load", "customer", "item", "order")
 # context_record: the client context record (main track step 3); today only an order push's go-live date, which a
 # refused order is weighed against (plan/LOCKED.md items 26 and 27)
 SOURCES = ("import_log", "live_table", "audit_log", "server_code", "ticket", "context_record")
+# A fact read from one import event or one order carries that record's id in its source (PLUMBING B, Felix's shape:
+# "which file" is a field, not prose): "import_event:<id>" or "order:<number>"; its kind is import_log or live_table.
+SOURCE_IDS = {"import_event": "import_log", "order": "live_table"}
 # A fact with one of these metrics states a cause: a refusal line from the import log, or a behaviour read in code.
 CAUSE_METRICS = ("refusal_line", "code_behavior")
 
@@ -54,7 +57,7 @@ class Fact:
             raise ValueError(f"{self.id}: metric required")
         if self.subject_kind not in SUBJECT_KINDS:
             raise ValueError(f"{self.id}: unknown subject_kind {self.subject_kind!r}")
-        if self.source not in SOURCES:
+        if self.source not in SOURCES and self.source.split(":", 1)[0] not in SOURCE_IDS:
             raise ValueError(f"{self.id}: unknown source {self.source!r}")
         if not isinstance(self.period, dict) or not self.period.get("as_of"):
             raise ValueError(f"{self.id}: period must carry as_of")
@@ -65,6 +68,12 @@ class Fact:
     @property
     def as_of(self) -> datetime:
         return as_dt(self.period["as_of"])
+
+    @property
+    def source_kind(self) -> str:
+        """The source's kind: an import_event:<id> source is the import log."""
+        head = self.source.split(":", 1)[0]
+        return SOURCE_IDS.get(head, self.source) if ":" in self.source else self.source
 
     @property
     def numeric(self) -> bool:
