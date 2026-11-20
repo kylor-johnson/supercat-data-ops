@@ -127,3 +127,33 @@ Gates pass (run_rules 0, golden 487/487, path, name scan). Read against Kylor's 
    Confirm row carries "A drawing of the reply to come: nothing here is sent."; L10's row names the script's option sets but
    doesn't say whether line 94's group is one of them (Kylor's actual question); L7's 5,033 products without a picture don't
    say the products file names no picture for them (case 6 half passed).
+
+## Kylor's read of the 11-20d pages (2026-11-20): "in a really good spot". Next, as general rules
+
+His notes are client by client; each is one of these rules (no rule is named for a client):
+1. **Products by item code.** A list on the face names item codes only; the descriptions go in the toggle.
+2. **The fix follows the feed's cadence.** If the file comes on a schedule from the client's system, the fix is in
+   that source system: a one-off fix in eCat is overwritten by the next file, and the next file is re-checked. If the
+   file is manual or one-off, the fix is either "tell us the value and we apply it" or "fix it yourself": where to find
+   it and how.
+3. **Every row can be answered on the page.** The reply forms come from the catalog entry:
+   - a value box for "we fix it", pre-filled with our suggestion where we have one (a shortened text that fits the
+     limit, a corrected email);
+   - "I'll fix it in my system" (re-checked on the next file);
+   - "this is right as is".
+   A "check whether X" step becomes a box ("it's in Business Central: stop flagging"). For a list, a bulk answer:
+   one value for all, a placeholder, or "old customers: remove them".
+4. **Show the failing value**: the email, the address, the text before and after it was cut, with examples. This
+   needs the file itself (FTP, read-only): eCat's messages don't carry the value (Verified: `customer.rb:51`
+   validates_format_of buyer_email; the message names only the customer number).
+5. **Every affected record listed in the toggle**, comma-separated.
+6. **ERP backlog as a small table**: reason | orders | what to do, one plain line per reason.
+7. **Pictures:**
+   - Check the FTP pictures folder: picture there under another name (we propose renames, upload them, fix the products
+     file and re-import, on their yes) or not there (they upload).
+   - Spot products that are option combinations or accessories, which often share a base picture, and say so.
+   - Spike: cross-check missing pictures and cut text against the client's public website (one example found by
+     Kylor for L13).
+8. **A setting that solves it is offered as a box.** Verified: `importer.rb:81` `max_product_images` is 12 with
+   `enable_twelve_product_images`, else 6; L11's "more than 6 pictures" becomes "turn on 12 pictures?".
+9. **Option groups in plain words**: what a group missing options means on the iPad, plus a box for the missing codes.
