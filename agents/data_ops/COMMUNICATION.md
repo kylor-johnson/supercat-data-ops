@@ -749,7 +749,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `script.other`: Your order item numbers are built by a script from the options picked. (rests on: **Written for the client,**)
 
 **fixm**
-- `fixm.client_auto`: Make the change in {source:your}: it sends the {file:lower} file {every}, so a change made only in eCat is overwritten by the next file. The next file is checked again. (rests on: **The fix follows how the file arrives.**)
+- `fixm.client_auto`: Make the change in {source:your}: the {file:lower} file comes in from it {every}, so a change made only in eCat is overwritten by the next file. The next file is checked again. (rests on: **The fix follows how the file arrives.**)
 - `fixm.client`: The {file:lower} file is a manual import: {value??give SuperCat the value in the answer below, or correct|correct} {where} in the {file:lower} file and upload the file again. (rests on: **The fix follows how the file arrives.**)
 - `fixm.folder`: It shows on the iPad after the next pictures update. (rests on: **Written for the client,**)
 

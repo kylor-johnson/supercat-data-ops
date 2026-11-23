@@ -922,9 +922,9 @@ PATTERNS: dict[str, dict] = {
     # the fix follows how the file arrives (Kylor, 2026-11-20, rule 2): a file that comes on a schedule from the client's
     # system is fixed there, since the next file overwrites a fix made only in eCat; a manual file is fixed by giving
     # SuperCat the value or by correcting the file. The schedule is read from the file's own history (FEED_CADENCE).
-    "fixm.client_auto": {"cites": "cadence", "text": "Make the change in {source:your}: it sends the {file:lower} file "
-                         "{every}, so a change made only in eCat is overwritten by the next file. The next file is "
-                         "checked again."},
+    "fixm.client_auto": {"cites": "cadence", "text": "Make the change in {source:your}: the {file:lower} file "
+                         "comes in from it {every}, so a change made only in eCat is overwritten by the next file. The "
+                         "next file is checked again."},
     "fixm.client": {"cites": "cadence", "text": "The {file:lower} file is a manual import: {value??give SuperCat the "
                     "value in the answer below, or correct|correct} {where} in the {file:lower} file and upload the "
                     "file again."},

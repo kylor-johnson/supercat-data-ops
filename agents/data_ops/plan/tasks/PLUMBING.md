@@ -256,3 +256,26 @@ Pages `runs/import_account_2026-11-20g/` (round 2's command, `--day 2026-11-20g`
 (2026-11-20). Rule 7c waits (see "Round 3"). Not found: which three L1 fixture customer numbers the old pre-merge
 note meant; the L1 fixture carries scrubbed tokens and the name scan, which checks real customer numbers from the
 saved order reads, is clean.
+
+## Orchestrator read of the 11-20g pages (2026-11-23), and Kylor's words on it
+
+Kylor, on the orchestrator's pre-read notes: "i dont really care about character limit unless the characters are
+useless and not helpful"; on "if either looks wrong to you, the fix goes in the picture-matching rules": "okay? so do
+it"; "do NOT be lazy before i actually provide feedback on the output". So doubts are run down before he reads.
+
+Run down, live (SELECT only, one org each, 14 reads in all, said to Kylor after the fact):
+1. L12's 6,248 blank-column products: right. 2,131 of 8,380 active products carry a picture (`images_json`); the rest
+   carry none (`products.images` is null for every product at L12, so it proves nothing; use `images_json` or
+   `image_exists`). The 2,147 "eCat already has a picture named for" are uploaded pictures no product names.
+2. L7's 5,033 products naming a picture eCat doesn't have: right (5,046 on Nov 23). 11,835 pictures are uploaded,
+   none under the sample names; every one of these products is visible (no hidden flag; require-photo off).
+3. Five rows said "it sends the <file> file" where the context record has who moves the file NOT CHECKED (L8
+   products, L12 pictures, L13's three Sales Portal files). Fixed as wording (`fixm.client_auto`, class 49): the
+   sentence now says the file comes in from that system, not who sends it. Pages `runs/import_account_2026-11-23a/`;
+   only that sentence differs from 11-20g.
+4. Not on any page and can't be: L8's Nov 20 ticket names two orders whose confirmation email went out from the iPad
+   but which never reached the server (no order, no draft, no submit attempt in the audit log). No server read sees
+   them. That is item 30 step 6's "orders that never left the iPad", not a fix here.
+5. Left as is: L13's three quote-mark rows are three files, each fixed in its own export; one row per file stays.
+Open for Kylor (a fact only he has): who runs L12's daily bundle, and whether SuperCat's pull fills the picture
+column. If SuperCat builds that file, L12's pictures row is SuperCat's to fix, not the client's.

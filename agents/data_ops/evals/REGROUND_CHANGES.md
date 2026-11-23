@@ -2353,3 +2353,12 @@ Class 49, Kylor's read of the 11-20d pages, round 2 (2026-11-20; plan/tasks/PLUM
   value for customer 65787, where default price code is blank"). No other case changed; three seeded wrong cases added
   to rules/test_page_gates.py (link-named pictures told to upload by FTP, a .failed file to upload, a system named with
   its trailing clause).
+
+## 2026-11-23, orchestrator read of the 11-20g pages (class 49, wording fast path, PROCESS_REVIEW_PLAN §14 B)
+
+- `fixm.client_auto`: "Make the change in <system>: it sends the <file> file <every>, …" → "Make the change in
+  <system>: the <file> file comes in from it <every>, …". The old words said the client's system sends the file; for
+  five rows on the 11-20g pages (L8 products, L12 pictures, L13's three Sales Portal
+  files) the context record has who moves the file as NOT CHECKED, and Kylor named L12 among the clients whose
+  ERP SuperCat pulls. Where the data comes from is on record; who moves it is not, so the sentence no longer says.
+  36 stored answers in evals/golden_set.json re-rendered by text substitution; no assertion changed.
