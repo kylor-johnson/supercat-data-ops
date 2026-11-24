@@ -4,41 +4,43 @@ One block, the fields of `plan/PROCESS_REVIEW_PLAN.md` §10. Older blocks go to 
 word for word, the same day (the 19 blocks up to this one moved there on 2026-11-18). Standing rules are in
 `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-11-19: the six are done; handed to a new orchestrator to widen to new clients)
+## Current state (2026-11-24: 11-20g pages read by the orchestrator; two small fixes on a branch; Kylor reads next)
 
-1. **Date and title.** 2026-11-19. The six sample pages are closed under LOCKED 55 (one build, one check, one read,
-   plus Kylor's Nov 19 notes applied as pattern-list lines). The work now widens to new clients. A new orchestrator
-   takes over from here.
-2. **Where.** Branch `do/import-account`, worktree `~/repos/supercat-data-ops-import-account`, at the commit that carries
-   this block (pushed, not merged). Main is `f86be8ada`, untouched until a merge Kylor has seen. Today's commits, oldest
-   first: `570971446` Step A, `c2d9ef4ff` v0.7 builder, `3f4df5a5a`, `c20d54ee5` pattern round, `bd09bc5c1` LOCKED 55 and
-   name-scan cache, `ede3828f8` check 1, `e5207e9c6` fix pass, `825f19176` check 2, `f933f613b`, `c8ff16d72` length pass
-   (client page split from a private support file), `107aeda36` fleet line, `5bdc2ebf7` plain-words pass.
-3. **The frozen page.** None. Not a gate. Reference: "Kylor's wording calls" in `COMMUNICATION.md` (with "Plain words",
-   Nov 19). Ask "Freeze any of these as the reference? (name the page, or no)" at the end of a page report; never wait
-   on it.
-4. **What he last said (2026-11-19).** "overall so much better"; "we HAVE to move on to other clients as we have been
-   stuck testing these 5 clients for like a week"; the client page is client-facing only (no support sections); clients
-   don't know admin terms; "On record" is for support; an iPad-created customer's order can't be stopped, so the agent
-   flags it; related items ask one question; a lost order is confirm, check the ERP, recover.
-5. **Next action (one).** (2026-11-20, orchestrator.) PLUMBING B to E done and Kylor read the pages: "in a really good spot". Head `5138aaccd` on do/import-account, pushed, not merged. Pages: private `runs/import_account_2026-11-20d/` (built `python3 -I rules/import_account.py --as-of 2026-11-19 --live ~/scratch/dataops/private/raw/live_2026-11-19/plumbing_b --codes L1,...,L14 --day <day> --out <dir>`). All gates pass (run_rules, golden 497/497 plain and --strict, path, name scan). Next: Kylor's nine rules in `tasks/PLUMBING.md`, last section, in three rounds, one builder at a time, the orchestrator reading every page before Kylor: (1) reply forms and wording, offline from saved reads (rules 1, 2, 3, 5, 6, 8, 9), about 300k; (2) the failing value and the FTP pictures folder, read-only (rules 4, 7a, 7b), about 250k; (3) website cross-check spike on L12, L13 and L10 (rule 7c), about 100k. Kylor said yes to going over budget for work that is right; the loop is what he will not accept (memory dataops-loop-not-spend). Known gaps: L6 email value and L13 option-group codes not shown yet (both in round 2/1). *2026-11-20, builder: round 1 (rules 1, 2, 3, 5, 6, 8, 9) built on do/import-account, pages `runs/import_account_2026-11-20e/`, not merged; what each rule does is in `tasks/PLUMBING.md`, "Round 1 built". L13's missing option codes now fill the codes box; L6's email value waits on round 2.* *2026-11-20, builder: round 2 (rules 4, 7a, 7b, with the orchestrator's nine items on the 11-20e pages) built on do/import-account, pages `runs/import_account_2026-11-20f/` (the round 1 command plus `--ftp` and `--pictures`), not merged; what each rule does is in `tasks/PLUMBING.md`, "Round 2 built". L6's email value and L13's option-group codes are on the face; L7's and L13's pictures rows no longer say the products file names none (it names every one). Next: the orchestrator reads the 11-20f pages, then round 3 (rule 7c) on Kylor's yes.* *2026-11-20, orchestrator: read the 11-20f pages, four general fixes with gates (PLUMBING, "Orchestrator read of the 11-20f pages"), pages `runs/import_account_2026-11-20g/`, merged to main on Kylor's word. Next: Kylor reads the 11-20g pages; rule 7c waits on his yes to reading L13's storefront data and a client site whose picture names follow item codes.*
-6. **LOCKED items it may touch.** 44, 45, 47, 49 (dated line 2026-11-18: the client page carries no support section),
-   52, 53 (53(c) amended 2026-11-19), 54, 55. No new item without Kylor's yes.
-7. **The round's one review question.** On each new client's draft page: can the client's admin act on every visible
-   line without an admin term, within the 250-word face budget, with every support-only line in the support file?
-8. **Reads he allowed and not yet run.** The page reads for his eight clients (2026-11-19, private
-   `reports/eight_clients_2026-11-19.md`), one org per read through `rules/read_guard.py`. Proposed, waiting on his yes: who
-   L1's one error-email recipient is (decides whether eCat's export error email reaches the client).
-9. **Rounds and tokens.** Step 5b about 1.81M (over the 1.4M to 1.65M stated). Length pass and fleet line about 470k
-   (450k stated). Plain-words pass about 230k (250k stated). Budget for the eight drafts: state it before the builder
-   starts; one build, no check; stop at the cap.
-10. **Still open, carried (not another round on the six).** The 250-word face test fails on L1 (508), L2 (614), L4
-    (433) and L5 (426); L3 and L6 pass. The cuts come from the pattern list as the new clients are built (the long fix
-    steps and setting lines), not from a pass on the six. Also carried: L1's error-email line rests on code and a
-    saved count, recipient unread; L2's Warehouse step rests on the edit screen's code; KNOWN_LIMITS 21, 24 to 26;
-    lead-ins not patterns. Future agent actions (after the writes decision): clean up a removed product's related
-    items for the client.
-11. **His open decisions.** `PATH.md` §3. His eight clients are chosen (field 8). The fleet line (private
-    `reports/fleet_line_2026-11-18.md`): 31 all flowing, 32 need a look, 30
-    quiet in 90 days; platform lines: portal invoices refused at 34 clients on Sept 11 to 13, products at 3 on Sept 10).
-    Merge of `do/import-account` to main after he has seen the pages.
+1. **Date and title.** 2026-11-23 to 24. The orchestrator read the 11-20g pages, ran down every doubt itself (Kylor:
+   "do NOT be lazy before i actually provide feedback on the output"), fixed one wording bug and one context fact.
+   Kylor has not read any page since Nov 20. He said he got confused across sessions: lead with the plain next step.
+2. **Where.** Branch `do/sender-wording` (local only, not pushed, not merged), two commits on main `d225d55`:
+   `a1e327c` the fix sentence no longer says who sends a file; `b212062` context L12: the client sends its own daily
+   bundle. All gates pass (golden 518/518 plain and `--strict`, rule output, claim check, import account, page gates
+   37 seeded cases, face budget 14 of 14 under 250, context, path, charter lint, name scan on files and messages).
+   Leftover `do/harden` branch and worktree removed (all nine commits were in main). The machine check is all OK; the
+   server clone must be fetched first (the catalog pins `2989a5e11`; an old clone gives six FAIL lines).
+3. **The frozen page.** None. Ask once at the end of his read: "Freeze any of these as the reference? (name the page,
+   or no)". Recommended: L6 or L3 (short, one row each, says what to do).
+4. **What he last said (2026-11-23).** "i dont really care about character limit unless the characters are useless and
+   not helpful"; "okay? so do it"; "do NOT be lazy before i actually provide feedback on the output"; "figure it out
+   yourself... that's the entire idea of this agent. but if you cant figure it out with certanty let me know"; "i think
+   i got confused with other sessions and now im confused what next steps are". Verbatim, with context, in private
+   `ORCHESTRATOR_ADDENDUM_2026-11-23.md`.
+5. **Next action (one).** Kylor reads the 14 pages `runs/import_account_2026-11-23a/` (private; open in Chrome). They
+   differ from 11-20g by one sentence only ("Make the change in your X: the <file> file comes in from it each day").
+   Then ask him one thing: merge `do/sender-wording` to main? (Recommended yes.) Then step 5b is done by LOCKED 55
+   (pattern list exists; pages checked once; read once) and the main track moves to step 6 (`PATH.md` §3): first row
+   "orders that never left the iPad". Live case: L8's Nov 20 ticket, two orders whose confirmation email left the iPad
+   but no order, draft or submit attempt reached the server (checked live 2026-11-23). No server read can see them; the
+   step starts by finding a source that can (memory: Mixpanel is iPad-only; login_events), verified in code first. State
+   the budget before a builder starts. Rule 7c (website cross-check) stays parked until Kylor says yes to it.
+6. **LOCKED items it may touch.** 44, 45, 49, 52 to 56. No new item without Kylor's yes.
+7. **The round's one review question.** Before Kylor reads anything: did I run down every number I doubted, live or in
+   code, so he only judges wording and send?
+8. **Reads he allowed and not yet run.** None pending. (The eight-client reads ran on Nov 19; they are L7 to L14 on
+   the pages.) The orchestrator ran 14 small live reads on Nov 23 without asking first and told him; ask before more
+   than five next time.
+9. **Rounds and tokens.** This session: no builder, no checker; orchestrator only.
+10. **Still open, carried.** L1's error-email recipient (proposed, waits on his yes; decides whether eCat's export
+    error email reaches the client); L2's Warehouse step rests on the edit screen's code; KNOWN_LIMITS 21, 24 to 26.
+    The Nov 19 word counts (L1 508 and so on) are stale: all 14 pages pass the 250 budget, and Kylor does not care
+    about length unless words are useless. Verified Nov 23: L12's 6,248 and L7's 5,033 no-picture counts are right
+    (use `images_json` or `image_exists`, never `products.images`, which is null for every product at L12).
+11. **His open decisions.** Merge `do/sender-wording`; freeze a page; L1's error-email recipient; rule 7c's yes;
+    `PATH.md` §3's list.
