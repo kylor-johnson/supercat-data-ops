@@ -277,5 +277,9 @@ Run down, live (SELECT only, one org each, 14 reads in all, said to Kylor after 
    but which never reached the server (no order, no draft, no submit attempt in the audit log). No server read sees
    them. That is item 30 step 6's "orders that never left the iPad", not a fix here.
 5. Left as is: L13's three quote-mark rows are three files, each fixed in its own export; one row per file stays.
-Open for Kylor (a fact only he has): who runs L12's daily bundle, and whether SuperCat's pull fills the picture
-column. If SuperCat builds that file, L12's pictures row is SuperCat's to fix, not the client's.
+Answered by the orchestrator (Kylor: "figure it out yourself ... if you cant figure it out with certanty let me
+know"): L12's client builds and uploads its own daily bundle. Its systems admin says so on the Sep 18 call ("when we
+load the data to eCat"; "we actually send the data in like an invoice upload"); supercat_server has no pull for L12;
+the "pull" behind Kylor's Nov 4 list was the client pulling orders out of eCat (OrderExporting 'Pull'; engineering,
+Slack, 2024). Context record L12 updated (16 lines, sources CALL-184494057 and CODE-NO-PULL-L12); the pages don't
+change, so L12's pictures row stays the client's to fix. Private evidence: raw/live_2026-11-23/L12_sender_evidence.md.

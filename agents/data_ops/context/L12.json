@@ -36,14 +36,16 @@
    "section": "feed",
    "field": "Products",
    "value": {
-    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "how": "a daily bundle near 05:00 to 07:00 UTC; the client's own export sends it",
     "rhythm": "daily",
     "watch_from": "2026-08-21",
     "usual_time_utc": "05:45"
    },
    "label": "Verified",
    "source": [
-    "R-1119-ledger_counts"
+    "R-1119-ledger_counts",
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ],
    "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
   },
@@ -52,14 +54,16 @@
    "section": "feed",
    "field": "Inventory",
    "value": {
-    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "how": "a daily bundle near 05:00 to 07:00 UTC; the client's own export sends it",
     "rhythm": "daily",
     "watch_from": "2026-08-21",
     "usual_time_utc": "05:45"
    },
    "label": "Verified",
    "source": [
-    "R-1119-ledger_counts"
+    "R-1119-ledger_counts",
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ],
    "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
   },
@@ -68,14 +72,16 @@
    "section": "feed",
    "field": "Customers",
    "value": {
-    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "how": "a daily bundle near 05:00 to 07:00 UTC; the client's own export sends it",
     "rhythm": "daily",
     "watch_from": "2026-08-21",
     "usual_time_utc": "05:45"
    },
    "label": "Verified",
    "source": [
-    "R-1119-ledger_counts"
+    "R-1119-ledger_counts",
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ],
    "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
   },
@@ -84,14 +90,16 @@
    "section": "feed",
    "field": "Product Stories",
    "value": {
-    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "how": "a daily bundle near 05:00 to 07:00 UTC; the client's own export sends it",
     "rhythm": "daily",
     "watch_from": "2026-08-21",
     "usual_time_utc": "05:45"
    },
    "label": "Verified",
    "source": [
-    "R-1119-ledger_counts"
+    "R-1119-ledger_counts",
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ],
    "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
   },
@@ -100,14 +108,16 @@
    "section": "feed",
    "field": "Contract Prices",
    "value": {
-    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "how": "a daily bundle near 05:00 to 07:00 UTC; the client's own export sends it",
     "rhythm": "daily",
     "watch_from": "2026-08-21",
     "usual_time_utc": "05:45"
    },
    "label": "Verified",
    "source": [
-    "R-1119-ledger_counts"
+    "R-1119-ledger_counts",
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ],
    "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
   },
@@ -116,14 +126,16 @@
    "section": "feed",
    "field": "Sales Data",
    "value": {
-    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "how": "a daily bundle near 05:00 to 07:00 UTC; the client's own export sends it",
     "rhythm": "daily",
     "watch_from": "2026-08-21",
     "usual_time_utc": "05:45"
    },
    "label": "Verified",
    "source": [
-    "R-1119-ledger_counts"
+    "R-1119-ledger_counts",
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ],
    "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
   },
@@ -132,14 +144,16 @@
    "section": "feed",
    "field": "Portal Orders",
    "value": {
-    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "how": "a daily bundle near 05:00 to 07:00 UTC; the client's own export sends it",
     "rhythm": "daily",
     "watch_from": "2026-08-21",
     "usual_time_utc": "05:45"
    },
    "label": "Verified",
    "source": [
-    "R-1119-ledger_counts"
+    "R-1119-ledger_counts",
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ],
    "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
   },
@@ -148,14 +162,16 @@
    "section": "feed",
    "field": "Portal Invoices",
    "value": {
-    "how": "a daily bundle near 05:00 to 07:00 UTC; whether the client's export or a SuperCat ERP pull sends it: NOT CHECKED",
+    "how": "a daily bundle near 05:00 to 07:00 UTC; the client's own export sends it",
     "rhythm": "daily",
     "watch_from": "2026-08-21",
     "usual_time_utc": "05:45"
    },
    "label": "Verified",
    "source": [
-    "R-1119-ledger_counts"
+    "R-1119-ledger_counts",
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ],
    "note": "69 of 91 days; 8 of the 22 days with none were Sundays; in the 30 days to November 19 only October 23 had none"
   },
@@ -197,7 +213,7 @@
    "field": "Products",
    "value": {
     "source": "the client's ERP",
-    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "mover": "the client's own export, a daily bundle (the client said so on the Sep 18 call; SuperCat runs no pull for this client)",
     "schedule": "daily near 05:00 to 07:00 UTC",
     "effect": "delta",
     "plain": "the daily bundle",
@@ -211,7 +227,8 @@
    "label": "Inferred",
    "source": [
     "R-1119-ledger_counts",
-    "K-1104-pulls"
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ],
    "note": "effect for Products: the importer setting wasn't read; delta is the default"
   },
@@ -221,7 +238,7 @@
    "field": "Inventory",
    "value": {
     "source": "the client's ERP",
-    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "mover": "the client's own export, a daily bundle (the client said so on the Sep 18 call; SuperCat runs no pull for this client)",
     "schedule": "daily near 05:00 to 07:00 UTC",
     "effect": "replace",
     "plain": "the daily bundle",
@@ -235,7 +252,8 @@
    "label": "Inferred",
    "source": [
     "R-1119-ledger_counts",
-    "K-1104-pulls"
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ]
   },
   {
@@ -244,7 +262,7 @@
    "field": "Customers",
    "value": {
     "source": "the client's ERP",
-    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "mover": "the client's own export, a daily bundle (the client said so on the Sep 18 call; SuperCat runs no pull for this client)",
     "schedule": "daily near 05:00 to 07:00 UTC",
     "effect": "replace",
     "plain": "the daily bundle",
@@ -258,7 +276,8 @@
    "label": "Inferred",
    "source": [
     "R-1119-ledger_counts",
-    "K-1104-pulls"
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ]
   },
   {
@@ -267,7 +286,7 @@
    "field": "Product Stories",
    "value": {
     "source": "the client's ERP",
-    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "mover": "the client's own export, a daily bundle (the client said so on the Sep 18 call; SuperCat runs no pull for this client)",
     "schedule": "daily near 05:00 to 07:00 UTC",
     "effect": "replace",
     "plain": "the daily bundle",
@@ -281,7 +300,8 @@
    "label": "Inferred",
    "source": [
     "R-1119-ledger_counts",
-    "K-1104-pulls"
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ]
   },
   {
@@ -290,7 +310,7 @@
    "field": "Contract Prices",
    "value": {
     "source": "the client's ERP",
-    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "mover": "the client's own export, a daily bundle (the client said so on the Sep 18 call; SuperCat runs no pull for this client)",
     "schedule": "daily near 05:00 to 07:00 UTC",
     "effect": "replace",
     "plain": "the daily bundle",
@@ -304,7 +324,8 @@
    "label": "Inferred",
    "source": [
     "R-1119-ledger_counts",
-    "K-1104-pulls"
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ]
   },
   {
@@ -313,7 +334,7 @@
    "field": "Sales Data",
    "value": {
     "source": "the client's ERP",
-    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "mover": "the client's own export, a daily bundle (the client said so on the Sep 18 call; SuperCat runs no pull for this client)",
     "schedule": "daily near 05:00 to 07:00 UTC",
     "effect": "replace",
     "plain": "the daily bundle",
@@ -327,7 +348,8 @@
    "label": "Inferred",
    "source": [
     "R-1119-ledger_counts",
-    "K-1104-pulls"
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ]
   },
   {
@@ -336,7 +358,7 @@
    "field": "Portal Orders",
    "value": {
     "source": "the client's ERP",
-    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "mover": "the client's own export, a daily bundle (the client said so on the Sep 18 call; SuperCat runs no pull for this client)",
     "schedule": "daily near 05:00 to 07:00 UTC",
     "effect": "replace_unless_delta",
     "plain": "the daily bundle",
@@ -350,7 +372,8 @@
    "label": "Inferred",
    "source": [
     "R-1119-ledger_counts",
-    "K-1104-pulls"
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ]
   },
   {
@@ -359,7 +382,7 @@
    "field": "Portal Invoices",
    "value": {
     "source": "the client's ERP",
-    "mover": "a daily bundle; whether the client's export or SuperCat's ERP pull sends it is NOT CHECKED (Kylor named this client among those SuperCat runs an ERP pull for)",
+    "mover": "the client's own export, a daily bundle (the client said so on the Sep 18 call; SuperCat runs no pull for this client)",
     "schedule": "daily near 05:00 to 07:00 UTC",
     "effect": "replace_unless_delta",
     "plain": "the daily bundle",
@@ -373,7 +396,8 @@
    "label": "Inferred",
    "source": [
     "R-1119-ledger_counts",
-    "K-1104-pulls"
+    "CALL-184494057",
+    "CODE-NO-PULL-L12"
    ]
   },
   {
