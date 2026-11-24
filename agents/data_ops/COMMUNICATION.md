@@ -214,7 +214,7 @@ section; each rule is general, every client gets it, none is written for one cli
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-388 patterns: 20 row situations (opener, why it matters, numbered steps, on record), 140 sentence situations, and 228 words, headings and phrases that fill other patterns' slots.
+389 patterns: 20 row situations (opener, why it matters, numbered steps, on record), 141 sentence situations, and 228 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -667,6 +667,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `orders.unsaved_why`: {head} reached eCat and wasn't saved. eCat keeps what the iPad sent, not why it wasn't saved: that answer goes back to the iPad alone, so support asks the rep what the iPad showed. (rests on: **A support note talks about the client, not to them:**)
 - `orders.unsaved_lead`: Known: {says} (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `orders.reply_detail`: {noun:cap} {number}: {head}. (rests on: **Counts that show how we checked stay in the proof:**)
+- `orders.reason_head`: {reason} ({count}): (rests on: **The ERP backlog is a small table.**)
 - `orders.unsaved_no_export`: Sent from an iPad but not saved in eCat, on a client whose iPads email each order and don't send orders to an ERP, so it goes to support: {text} (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 
 **read**

@@ -1562,6 +1562,17 @@ def file_name(feed: str) -> str:
     return FILE_NAMES.get(feed, feed)
 
 
+# The page's own name for a file where it differs by client (rules/import_account.py sets it per page: a Sales Portal
+# file named by what it brings, PORTAL_BY_USE). Sentences use it, so a row names its file one way (orchestrator's read
+# of the 11-23a pages, 2026-11-24: one row said "order history file" and "Sales Portal orders file").
+PAGE_NAMES: dict[str, str] = {}
+
+
+def _sentence_file(feed: str) -> str:
+    n = PAGE_NAMES.get(feed) or file_name(feed)
+    return n if n.startswith("Sales Portal") else n.lower()
+
+
 def row_of(entry: dict, feed: str) -> str:
     r = entry["row"]
     if isinstance(r, dict):
@@ -1600,14 +1611,14 @@ def say(entry: dict, feed: str, groups: dict) -> str:
     slots = {k: (plain(v) if k in PLAIN_GROUPS else v) for k, v in groups.items()}
     if slots.get("count"):  # eCat prints the sales count as 50 minus the refused rows (sales_data_importer.rb:126)
         slots["count"] = f"{abs(int(slots['count'])):,}"
-    slots["file"] = file_name(feed).lower() if not file_name(feed).startswith("Sales Portal") else file_name(feed)
+    slots["file"] = _sentence_file(feed)
     return P.render(entry["say"], slots)
 
 
 
 def _slots(feed: str, groups: dict) -> dict:
     slots = {k: (plain(v) if k in PLAIN_GROUPS else v) for k, v in groups.items()}
-    slots["file"] = file_name(feed).lower() if not file_name(feed).startswith("Sales Portal") else file_name(feed)
+    slots["file"] = _sentence_file(feed)
     return slots
 
 

@@ -283,3 +283,17 @@ load the data to eCat"; "we actually send the data in like an invoice upload"); 
 the "pull" behind Kylor's Nov 4 list was the client pulling orders out of eCat (OrderExporting 'Pull'; engineering,
 Slack, 2024). Context record L12 updated (16 lines, sources CALL-184494057 and CODE-NO-PULL-L12); the pages don't
 change, so L12's pictures row stays the client's to fix. Private evidence: raw/live_2026-11-23/L12_sender_evidence.md.
+
+## Orchestrator read of the 11-23a pages (2026-11-24)
+
+Read all 14 faces before Kylor. The 11-23a pages differ from 11-20g by the one fix sentence only (7 rows; support file
+identical). Two general defects fixed, pages `runs/import_account_2026-11-24a/` (private), built from the same saved
+reads as 11-23a:
+1. L2's and L7's order backlogs said "each order with its reason" while the Details list gave no reason. The list now
+   goes reason by reason.
+2. L13's Sales Portal rows named one file two or three ways ("Order history" / "Sales Portal orders file"; "Portal
+   Invoice Tracking Data" / "shipment tracking file" / "portal invoice tracking data file"). Each row now uses one name.
+Checked and right as is: L8's and L11's cut texts are exactly 50 characters; L7's $0.00 orders from August 5 carry
+2018 and 2025 order numbers because they reached eCat on August 5 (the ERP refused them, no reason kept), so the
+date is when eCat sent them. Also: the 11-23a run folder and four Nov 6 live-run files were readable by any user on
+the Mac; now owner-only like the rest. No live reads this session.

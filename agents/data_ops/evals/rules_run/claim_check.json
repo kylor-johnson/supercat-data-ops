@@ -6032,8 +6032,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 122,
-  "kept": 120,
+  "parts": 127,
+  "kept": 125,
   "dropped": [
    {
     "part": "line40",
@@ -6152,8 +6152,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 122,
-  "kept": 120,
+  "parts": 127,
+  "kept": 125,
   "dropped": [
    {
     "part": "line40",
@@ -6209,8 +6209,8 @@
   "check": "IA-52-status-words",
   "output": "card",
   "typed": false,
-  "parts": 122,
-  "kept": 120,
+  "parts": 127,
+  "kept": 125,
   "dropped": [
    {
     "part": "line40",
@@ -6285,8 +6285,8 @@
   "check": "IA-52-two-fixes",
   "output": "card",
   "typed": false,
-  "parts": 122,
-  "kept": 120,
+  "parts": 127,
+  "kept": 125,
   "dropped": [
    {
     "part": "line40",
@@ -6388,8 +6388,8 @@
   "check": "IA-D-per-day",
   "output": "card",
   "typed": false,
-  "parts": 204,
-  "kept": 202,
+  "parts": 206,
+  "kept": 204,
   "dropped": [
    {
     "part": "line31",
@@ -6445,8 +6445,8 @@
   "check": "IA-D-draft-placeholder",
   "output": "card",
   "typed": false,
-  "parts": 204,
-  "kept": 202,
+  "parts": 206,
+  "kept": 204,
   "dropped": [
    {
     "part": "line31",
@@ -6587,8 +6587,8 @@
   "check": "IA-R5-picture-names-supercat",
   "output": "card",
   "typed": false,
-  "parts": 204,
-  "kept": 202,
+  "parts": 206,
+  "kept": 204,
   "dropped": [
    {
     "part": "line31",
@@ -6622,8 +6622,8 @@
   "check": "IA-R6-no-picture-named",
   "output": "card",
   "typed": false,
-  "parts": 204,
-  "kept": 202,
+  "parts": 206,
+  "kept": 204,
   "dropped": [
    {
     "part": "line31",
@@ -6745,8 +6745,8 @@
   "check": "IA-P1-order-rows-catalog",
   "output": "card",
   "typed": false,
-  "parts": 204,
-  "kept": 202,
+  "parts": 206,
+  "kept": 204,
   "dropped": [
    {
     "part": "line31",
@@ -6780,8 +6780,8 @@
   "check": "IA-P2-latest-file-counts",
   "output": "card",
   "typed": false,
-  "parts": 204,
-  "kept": 202,
+  "parts": 206,
+  "kept": 204,
   "dropped": [
    {
     "part": "line31",
@@ -6815,8 +6815,8 @@
   "check": "IA-P3-private-names",
   "output": "card",
   "typed": false,
-  "parts": 204,
-  "kept": 202,
+  "parts": 206,
+  "kept": 204,
   "dropped": [
    {
     "part": "line31",
@@ -6850,8 +6850,8 @@
   "check": "IA-P4-backlog-rolls-up",
   "output": "card",
   "typed": false,
-  "parts": 204,
-  "kept": 202,
+  "parts": 206,
+  "kept": 204,
   "dropped": [
    {
     "part": "line31",
@@ -6932,8 +6932,8 @@
   "check": "IA-E-B-supercat-fixing",
   "output": "card",
   "typed": false,
-  "parts": 204,
-  "kept": 202,
+  "parts": 206,
+  "kept": 204,
   "dropped": [
    {
     "part": "line31",
@@ -6967,8 +6967,8 @@
   "check": "IA-E-C-support-only-warning",
   "output": "card",
   "typed": false,
-  "parts": 122,
-  "kept": 120,
+  "parts": 127,
+  "kept": 125,
   "dropped": [
    {
     "part": "line40",
@@ -7130,8 +7130,8 @@
   "check": "IA-K3-list-answer-for-all",
   "output": "card",
   "typed": false,
-  "parts": 122,
-  "kept": 120,
+  "parts": 127,
+  "kept": 125,
   "dropped": [
    {
     "part": "line40",
@@ -7165,8 +7165,8 @@
   "check": "IA-K5-every-record-in-toggle",
   "output": "card",
   "typed": false,
-  "parts": 122,
-  "kept": 120,
+  "parts": 127,
+  "kept": 125,
   "dropped": [
    {
     "part": "line40",
@@ -7200,8 +7200,8 @@
   "check": "IA-K6-backlog-table",
   "output": "card",
   "typed": false,
-  "parts": 122,
-  "kept": 120,
+  "parts": 127,
+  "kept": 125,
   "dropped": [
    {
     "part": "line40",
@@ -7485,8 +7485,8 @@
   "check": "IA-O7-refused-leave-off",
   "output": "card",
   "typed": false,
-  "parts": 122,
-  "kept": 120,
+  "parts": 127,
+  "kept": 125,
   "dropped": [
    {
     "part": "line40",

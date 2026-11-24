@@ -862,6 +862,7 @@ PATTERNS: dict[str, dict] = {
         "steps": ["Ask SuperCat support to set up how these orders go to {erp}."],
         "short": "{type} orders going to {erp} as the wrong kind of document"},
     "orders.reply_detail": {"cites": "counts", "text": "{noun:cap} {number}: {head}."},
+    "orders.reason_head": {"cites": "backlog", "text": "{reason} ({count}):"},
     "reason.reply": {"cites": "erp", "text": "{say}"},
     "orders.unsaved_no_export": {"cites": "support", "text": "Sent from an iPad but not saved in eCat, on a client whose "
                                  "iPads email each order and don't send orders to an ERP, so it goes to support: {text}"},

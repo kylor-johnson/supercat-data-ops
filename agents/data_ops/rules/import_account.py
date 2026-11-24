@@ -114,7 +114,7 @@ FILE_NAMES = {"Customers": "Customers", "Inventory": "Inventory", "Products": "P
               "Portal Orders": "Sales Portal orders", "Sales Data": "Sales history", "Taxonomies": "Categories",
               "Options": "Options", "Option Groups": "Option groups", "Matrix Options": "Matrix options",
               "Option Images": "Option pictures", "pricing file (org setting)": "Price list",
-              "Product Image Downloads": "Picture sync"}
+              "Product Image Downloads": "Picture sync", "Portal Invoice Tracking Data": "Shipment tracking"}
 COUNTED_BY = {"Customers": "customers", "Inventory": "stock", "Products": "products", "Images": "pictures"}
 WATCHED = ("nightly", "daily")
 ON_TIME_MINUTES = 90  # a load within this of the record's usual time is the scheduled one (the clocks moved Nov 1)
@@ -1005,6 +1005,7 @@ def build(inputs: dict, rec: dict) -> dict:
     subs = inputs.get("subscriptions")
     inputs = dict(inputs, _multi_currency=pg.multi_currency, _known=known, _portal=has_product(subs, "portal") if subs is not None else None,
                   _data_in={ln["field"]: ln["value"] for ln in _ctx_lines(rec, "data_in")})
+    MC.PAGE_NAMES = {f: n for f, n in PORTAL_BY_USE.items() if inputs.get("_portal") is not True}
     period_loads = [ld for ld in inputs["loads"] if _d(ld["at"]) >= start]
     lines, used_known = [], set()
     ins = sorted(_ctx_lines(rec, "data_in"), key=lambda ln: ORDER_IN.index(ln["field"]) if ln["field"] in ORDER_IN else 99)
@@ -2917,11 +2918,19 @@ def _rollup(pg, parts, erp, known=(), used=None, multi=False, scope="stuck_older
              "all": len(ws), "reasons": "", "listed": "", "matters": k["matters"],
              "short": P.text("rollup.short", erp=erp), **_step_slots(k["steps"])}
     listed = []
-    for w in ws:
-        key = ("total", "created_at", "bill_to_company_name") if "created_at" in w else ("sent_total", "last_sent", "customer")
-        head, hc = _order_head(pg, w, key, written=_written(known, w, used))
-        number = w.get("order_number") or w.get("number")
-        listed.append(pg.p("orders.reply_detail", [pg.code_(number)] + hc, noun=_noun(w), number=number, head=head))
+    # more than one reason: the Details list goes reason by reason, in the table's order, so "each order with its
+    # reason" is true (orchestrator's read of the 11-23a pages, 2026-11-24: the list named no reason)
+    groups = [(None, ws)] if len(parts) == 1 else \
+        [((a, b), sorted(g, key=lambda w: w.get("created_at") or w.get("last_sent")))
+         for (a, b, _c), (_kk, g) in zip(table, sorted(parts, key=lambda x: -len(x[1])))]
+    for head_, gw in groups:
+        if head_:
+            listed.append(pg.p("orders.reason_head", cites, part="row", reason=head_[0], count=head_[1]))
+        for w in gw:
+            key = ("total", "created_at", "bill_to_company_name") if "created_at" in w else ("sent_total", "last_sent", "customer")
+            head, hc = _order_head(pg, w, key, written=_written(known, w, used))
+            number = w.get("order_number") or w.get("number")
+            listed.append(pg.p("orders.reply_detail", [pg.code_(number)] + hc, noun=_noun(w), number=number, head=head))
     row = row7(pg, k["row"], "row.rollup", slots, cites, record=_on_record(pg, known, used, "older_orders"),
                conds="older", details=listed)
     tl = [pg.p("table.head", cites, part="row")["text"]] + \

@@ -2362,3 +2362,17 @@ Class 49, Kylor's read of the 11-20d pages, round 2 (2026-11-20; plan/tasks/PLUM
   files) the context record has who moves the file as NOT CHECKED, and Kylor named L12 among the clients whose
   ERP SuperCat pulls. Where the data comes from is on record; who moves it is not, so the sentence no longer says.
   36 stored answers in evals/golden_set.json re-rendered by text substitution; no assertion changed.
+
+## 2026-11-24, orchestrator read of the 11-23a pages (class 49, wording fast path, PROCESS_REVIEW_PLAN §14 B)
+
+- A backlog with more than one reason (L2 five, L7 two) told the admin "Open the list under Details: each order with
+  its reason", but the list named no reason. The Details list now goes reason by reason, in the table's order, each
+  reason as a line (`orders.reason_head`, "<reason> (<count>):") above its own orders. The rule 6 count still holds
+  (the gate counts `orders.reply_detail` lines only).
+- One row named its file three ways. "Portal Invoice Tracking Data" (eCat's import label) is now "Shipment tracking"
+  in rules/import_account.py's FILE_NAMES, the name the message catalog already used. A Sales Portal file named by what
+  it brings (PORTAL_BY_USE, L13) is now named that way in the catalog's sentences too ("Line 57521 of the order history
+  file", was "of the Sales Portal orders file"): `message_catalog.PAGE_NAMES`, set per page once `_portal` is known.
+- 36 stored answers in evals/golden_set.json set to the new rendering after a check that every changed line is a
+  rename, a reorder or a reason line; two `turn_must_contain` strings (IA-R7-cleancsv-real-line, IA-E-E-no-hedges)
+  renamed the same way, nothing else in any assertion changed. The 36 banned_claims drops are the same before and after.
