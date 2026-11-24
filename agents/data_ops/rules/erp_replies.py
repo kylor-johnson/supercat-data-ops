@@ -139,7 +139,8 @@ CATALOG: list[dict] = [
                r"updated in a transaction done by another session\..*?Please try again later\." + WS_CLOSE,
          kind="retry", fixer="client",
          matters="Business Central was busy with someone else's change and turned the order away, so the office can't ship or invoice it from there until it goes in.",
-         say="another session was saving the same {table} records, and Business Central said to try again later.",
+         say="Business Central was busy saving another change to the same records ({table}) at that moment, "
+             "and asked for the order to be sent again later.",
          row="attention",
          code=[WS_RESCUE, WS_PHASES, "app/services/{X5}/api.rb:318-343", "app/services/{X5}/api.rb:433-442",
                RESEND]),

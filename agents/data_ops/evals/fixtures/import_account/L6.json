@@ -5341,6 +5341,6 @@
  "live": true,
  "orders": {"by_type":null,"waiting":null,"failed":null,"sent_stored":{"orders_sent":427,"stored":420,"repeats_same_total":4,"open_changed_revisions":0,"open_nothing_stored":3,"open_with_draft":3,"open_restorable_from_admin":2},"held":null},
  "ftp": {"set":"ftp_2026-11-20","found":true},
- "values": {"Customers|2026-11-19 08:13:48|customer_invalid|132":{"found":true,"file":"customers.csv.20261119-0813.failed","line":132,"how":"line","fields":[{"field":"buyer email","value":"EMAIL"}],"suggest":null}},
+ "values": {"Customers|2026-11-19 08:13:48|customer_invalid|132":{"found":true,"file":"customers.csv.20261119-0813.failed","line":132,"how":"line","fields":[{"field":"buyer email","value":"EMAIL"}],"suggest":null,"guess":"EMAIL","guess_from":"usual"}},
  "scrubbed": true
 }

@@ -297,3 +297,12 @@ Checked and right as is: L8's and L11's cut texts are exactly 50 characters; L7'
 2018 and 2025 order numbers because they reached eCat on August 5 (the ERP refused them, no reason kept), so the
 date is when eCat sent them. Also: the 11-23a run folder and four Nov 6 live-run files were readable by any user on
 the Mac; now owner-only like the rest. No live reads this session.
+
+## Kylor's read of the 11-24a pages (2026-11-24)
+
+"Pretty damn solid for now." Five notes, all applied (evals/REGROUND_CHANGES.md, same date): the answer box is open
+under each row, not inside the fold; pictures under another name say they are in the FTP folder and what the products
+file calls them, and how many aren't there at all, with "Rename them for me" as the answer; versions said in plain
+words; Business Central's locked record said plainly; a buyer email missing its ending proposes the full address to
+confirm, fixed at the source on a scheduled file. Pages: private runs/import_account_2026-11-24b/. Next: an independent
+client-eyes red-team read of those pages (prompt given to Kylor), then the merge.

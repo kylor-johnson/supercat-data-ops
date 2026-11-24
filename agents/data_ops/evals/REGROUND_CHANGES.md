@@ -2376,3 +2376,26 @@ Class 49, Kylor's read of the 11-20d pages, round 2 (2026-11-20; plan/tasks/PLUM
 - 36 stored answers in evals/golden_set.json set to the new rendering after a check that every changed line is a
   rename, a reorder or a reason line; two `turn_must_contain` strings (IA-R7-cleancsv-real-line, IA-E-E-no-hedges)
   renamed the same way, nothing else in any assertion changed. The 36 banned_claims drops are the same before and after.
+
+## 2026-11-24, Kylor's read of the 11-24a pages (class 49, wording fast path, PROCESS_REVIEW_PLAN §14 B)
+
+- The answer box no longer sits inside "Why it matters and what to do": it is drawn under the fold, open, on every
+  row (`_row7_html`). Kylor: the admin shouldn't have to open anything to answer.
+- "the toggle" is gone from page text: "Details" (the list's own label) in its place.
+- Pictures named but missing (`row.pic_named`): "N of them are there under another name, such as X for CODE" →
+  "N of them are in the FTP pictures folder under a different name, such as X where the products file says Y, so eCat
+  doesn't match them. The other M aren't in the folder or in eCat." Step 1 is the rename by count; the reply is
+  `reply.rename_ftp` ("Rename the N in the FTP pictures folder for me, to these names:"), always the products file's
+  names (a "name" match used to prefill the old name). Kylor: is it in the FTP, not in it, or both?
+- Versions (`fam.line`, `fam.rec`, `rec.fam`): "N are versions of K base items, which can share pictures" → "N of them
+  are versions of K items (the same item code with a different ending, such as a finish), and a version can show its
+  item's picture: Details lists them."
+- Business Central's locked record (`bc_locked` say): "another session was saving the same T records, and Business
+  Central said to try again later" → "Business Central was busy saving another change to the same records (T) at that
+  moment, and asked for the order to be sent again later."
+- A buyer email missing only its ending (`ftp_files.guess_email`): the value line adds "It has no ending after the
+  company name: is it "<address>.<ending>"?" and step 1 names the address, the ending from the file's other addresses
+  at that company, else ".com" (said in support). Not a mechanical fix, so no value box; the fix stays at the source.
+- Four `turn_must_contain` strings renamed the same way (IA-E-D-one-order-one-row, IA-K4-failing-value,
+  IA-K7a-another-name, IA-K7b-versions); 54 stored IA answers set to the new rendering after a check that every removed
+  line is one of the wordings above. L6's frozen inputs refreshed (the guess, scrubbed); L5 in:Pictures facts note added.

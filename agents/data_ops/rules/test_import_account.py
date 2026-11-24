@@ -242,6 +242,7 @@ def _v07_cases(fails: list[str], accs: dict) -> None:
 # facts-unchanged test prints these and lets them differ; every other v0.7 line cites the same facts as before the
 # pattern round (evals/fixtures/import_account/facts_before_patterns.json, written from the fixtures at 3f4df5a5a).
 FACTS_CHANGED = {
+    ("L5", "in:Pictures"): "Kylor 2026-11-24: the picture under another name shows the name the products file gives, and how many aren't there at all",
     ("L2", "in:Customers"): "Kylor 2026-11-19: name the customer, not a line number (one customer on several lines named once, both counted)",
     ("L1", "(page)"): "notes 2 and 4: support's answer on the emailed order (ticket 15606); the portal files named by use",
     ("L2", "out:Orders to the client's order system"): "notes 5 to 7: Infor by name; the unsaved order on record; after go-live",

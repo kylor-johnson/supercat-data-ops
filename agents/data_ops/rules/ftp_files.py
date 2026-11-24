@@ -222,6 +222,20 @@ def suggest_email(v: str) -> str | None:
     return s if s != v and EMAIL.match(s) else None
 
 
+def guess_email(v: str, text: str = "") -> tuple[str, str] | None:
+    """A buyer email missing only its ending ("name@company" with no ".com"): the address with the ending the file's
+    other addresses at that domain use, else ".com", and which ("file" or "usual"). Not a mechanical fix: the page
+    asks the admin to confirm it. None for anything else."""
+    s = (v or "").strip()
+    m = re.fullmatch(r"[A-Za-z0-9._%+'-]+@([A-Za-z0-9-]+)", s)
+    if not m:
+        return None
+    ends = {x.lower() for x in re.findall(r"(?i)@" + re.escape(m.group(1)) + r"(\.[a-z]{2,}(?:\.[a-z]{2,})?)\b", text)}
+    if len(ends) == 1:
+        return s + ends.pop(), "file"
+    return s + ".com", "usual"
+
+
 def shorten(text: str, limit: int) -> str:
     """A shortened text that fits eCat's limit: spaces made single, then cut at the last whole word that fits, any
     trailing comma or dash dropped."""
@@ -282,6 +296,9 @@ def value_for(ss: SavedSet | None, entry: str, feed: str, groups: dict, at: str)
         em = next((x["value"] for x in fields if x["field"].endswith("email")), None)
         if em is not None:
             out["suggest"] = suggest_email(em)
+            g = None if out["suggest"] else guess_email(em, "\n".join(ss.lines(f)))
+            if g:
+                out["guess"], out["guess_from"] = g
         return out
     if entry == "product_text_cut":
         cols = PRODUCT_FIELDS.get(str(groups.get("field") or "").lower(), (_norm(str(groups.get("field") or "")),))

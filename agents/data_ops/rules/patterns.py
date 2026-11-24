@@ -968,11 +968,13 @@ PATTERNS: dict[str, dict] = {
                                 "text:"},
     "reply.leave_off": {"cites": "oneanswer", "text": "Leave {n?it|them} off the iPads: stop flagging {n?it|them}."},
     "reply.name_pictures": {"cites": "another", "text": "Name the pictures eCat already has in the products file for me "
-                            "(the names in the toggle), and bring it in again."},
+                            "(the names under Details), and bring it in again."},
     "reply.name_pictures_self": {"cites": "another", "text": "I'll name them in {source:my}; the next products file is "
                                  "checked again."},
     "reply.rename_upload": {"cites": "another", "text": "Rename and upload them for me, then bring the products file "
                             "in again; the names:"},
+    "reply.rename_ftp": {"cites": "another", "text": "Rename the {n:num} in the FTP pictures folder for me, to these "
+                         "names:"},
     "reply.self_upload": {"cites": "another", "text": "I'll upload them to the FTP pictures folder myself."},
     "reply.self_link": {"cites": "another", "text": "I'll put a working picture link for each in the products file myself."},
     "reply.bulk_remove": {"cites": "reply", "text": "They're old {noun}: take them out and stop flagging them."},
@@ -985,6 +987,12 @@ PATTERNS: dict[str, dict] = {
     # ---------------------------------------------------------------- the failing value (round 2, rule 4): read from
     # the file the message came from (rules/ftp_files.py); quoted on the face, every record with its value in the toggle
     "val.fields": {"cites": "value", "text": "In the file: {pairs:list}."},
+    "val.guess": {"cites": "value", "text": "It has no ending after the company name: is it \"{guess}\"?"},
+    "val.guess_from": {"cites": "support", "text": "The proposed address \"{guess}\" adds {file_??the ending the file's "
+                       "other addresses at that company use|\".com\", the usual ending; no other address in the file "
+                       "is at that company}."},
+    "fix.email_guess": {"cites": "value", "text": "Change customer {customer}'s buyer email to \"{guess}\", if that is "
+                        "the right address."},
     "val.pair": {"cites": "value", "text": "{field} \"{value}\""},
     "val.blank": {"cites": "value", "text": "{field} blank"},
     "val.cut": {"cites": "value", "text": "The file has \"{full}\"; eCat kept \"{kept}\"."},
@@ -1016,7 +1024,7 @@ PATTERNS: dict[str, dict] = {
                "the iPad without a picture.",
         "yes": "Yes, these are right without a picture; they stay unflagged.",
         "steps": ["{found??Name the pictures eCat already has in the products file's picture column (ImageFileName), "
-                  "one per product, as the toggle lists them.|{link??Put a web link to a picture of each in the "
+                  "one per product, as Details lists them.|{link??Put a web link to a picture of each in the "
                   "products file's picture column (ImageFileName), the way its other products have one.|Upload a "
                   "picture for each to the FTP pictures folder.}}",
                   "{found??For the rest, upload a picture for each to the FTP pictures folder and name it in the "
@@ -1026,14 +1034,16 @@ PATTERNS: dict[str, dict] = {
     "row.pic_named": {
         "cites": "another",
         "opener": "{n:num} products name a picture eCat doesn't have: {named:comma}{more?? and {more:num} more|}.",
-        "more": ["{renames??{renames?One of them is there under another name: \"{have}\" for {exc}.|{renames:num} of "
-                 "them are there under another name, such as \"{have}\" for {exc}.}|}", "{fam??{fam}|}", "{again??{again:num} name a picture eCat took under that "
-                 "very name before, and it isn't showing now: the toggle lists them.|}"],
+        "more": ["{renames??{renames?One of them is|{renames:num} of them are} in the FTP pictures folder under a "
+                 "different name, such as \"{have}\" where the products file says \"{want}\", so eCat "
+                 "doesn't match {renames?it|them}.{miss?? The other {miss:num} {miss?isn't|aren't} in the folder or in "
+                 "eCat.|}|}", "{fam??{fam}|}", "{again??{again:num} name a picture eCat took under that "
+                 "very name before, and it isn't showing now: Details lists them.|}"],
         "why": "A rep who opens one of them on the iPad sees it without a picture.",
         "yes": "Yes, these are right without a picture; they stay unflagged.",
-        "steps": ["{renames??For those, the toggle gives each one's fix: rename the picture to the name the products "
-                  "file gives, or name that picture in the products file's picture column (ImageFileName).|}",
-                  "{link??Open each web link the products file gives (the toggle lists them) and make sure it shows "
+        "steps": ["{renames??Rename the {renames:num} in the FTP pictures folder to the names the products file "
+                  "gives (Details lists each one).|}",
+                  "{link??Open each web link the products file gives (Details lists them) and make sure it shows "
                   "the picture: eCat fetches them after the products file comes in.|Upload the {renames??others|pictures} to the "
                   "FTP pictures folder, each named the way the products file names it (capitals don't matter).}",
                   "They show on the iPad after the next pictures update."],
@@ -1056,14 +1066,15 @@ PATTERNS: dict[str, dict] = {
     "left.brackets": {"cites": "another", "text": "\"{name}\" (brackets in its name)"},
     "left.failed": {"cites": "another", "text": "\"{name}\" (eCat couldn't read it)"},
     "left.extension": {"cites": "another", "text": "\"{name}\" (eCat doesn't read {ext})"},
-    "fam.line": {"cites": "versions", "text": "{k?One is a version|{k:num} are versions} of {nb?one base item|{nb:num} "
-                 "base items}, which can share {nb?its picture|pictures}."},
-    "fam.rec": {"cites": "versions", "text": "{base}: {codes:comma}{pic?? (can share \"{pic}\")|}"},
-    "rec.fam": {"cites": "versions", "text": "Versions of one base item, each set able to share one picture: "
+    "fam.line": {"cites": "versions", "text": "{k?One of them is a version|{k:num} of them are versions} of "
+                 "{nb?one item|{nb:num} items} (the same item code with a different ending, such as a finish), and a "
+                 "version can show its item's picture: Details lists them."},
+    "fam.rec": {"cites": "versions", "text": "{base}: {codes:comma}{pic?? (could use \"{pic}\")|}"},
+    "rec.fam": {"cites": "versions", "text": "Versions of one item, each set able to use one picture: "
                 "{items}."},
     "stories.files": {"cites": "support", "text": "The saved products file {prodf} and stories file {storyf} give {k:num} "
-                      "products without a story{same??, as the read does: the toggle lists every one| and the read "
-                      "{n:num}: the toggle keeps the read's list}."},
+                      "products without a story{same??, as the read does: Details lists every one| and the read "
+                      "{n:num}: Details keeps the read's list}."},
     "pic.rec": {"cites": "another", "text": "{code} \u2192 \"{name}\""},
     "pic.rename": {"cites": "another", "text": "rename \"{have}\" to \"{want}\""},
     "pic.name": {"cites": "another", "text": "name \"{have}\" in the products file"},
@@ -1094,7 +1105,7 @@ PATTERNS: dict[str, dict] = {
     "rec.all": {"cites": "records", "text": "The {n:num} {noun}: {items:comma}."},
     "rec.some": {"cites": "records", "text": "{k:num} of the {n:num} {noun}, by item code: {items:comma}."},
     "rec.short": {"cites": "support", "text": "The reads name {k:num} of the {n:num} {noun} the row counts; the row's "
-                  "toggle lists those and says so."},
+                  "Details list shows those and says so."},
     # ---------------------------------------------------------------- the ERP backlog as a small table (rule 6)
     "table.head": {"cites": "backlog", "text": "| Why | Orders | What to do"},
     "table.row": {"cites": "backlog", "text": "| {reason} | {count} | {todo}"},

@@ -758,6 +758,8 @@ def _scrub_ftp(d: dict, mapping: dict, salt: str) -> None:
                 f_["value"] = v["full"]
         elif "suggest" in v:
             v["suggest"] = None
+        if v.get("guess"):
+            v["guess"] = "EMAIL"
         if v.get("group"):
             v["group"] = tok(v["group"], "NAME-")
             for f_ in v.get("fields") or []:
@@ -1255,8 +1257,8 @@ def _attach_reply(pg, line: dict, r: dict) -> None:
             add("value", "reply.placeholder_picture", value="", key="bulk:placeholder", n=n_rec)
         elif kind_ == "named":
             if src.get("renames"):
-                add("value", "reply.rename_upload", value=", ".join(src["renames"]), key="rename",
-                    extra=[pg.code_(x) for x in src["renames"]])
+                add("value", "reply.rename_ftp", value=", ".join(src["renames"]), key="rename",
+                    n=len(src["renames"]), extra=[pg.code_(x) for x in src["renames"]])
             add("radio", "reply.self_link" if src.get("link") else "reply.self_upload", key="self:upload")
             add("value", "reply.placeholder_picture", value="", key="bulk:placeholder", n=n_rec)
         else:  # the folder's leftovers
@@ -1991,21 +1993,23 @@ def _pictures_rows(pg, inputs, field, line) -> None:
         fam_text, fam_cites, fam_recs = _fam_line(pg, fam, set(nm))
         cites = [rec_cite(len(nm), "named_missing")] + [pg.code_(c) for c in shown] + \
             ([rec_cite(len(nm) - len(shown), "named_more")] if len(nm) > len(shown) else []) + \
-            ([rec_cite(len(ren), "renames"), pg.code_(items[ex]["have"]), pg.code_(ex)] if ren else []) + \
+            ([rec_cite(len(ren), "renames"), pg.code_(items[ex]["have"]), pg.code_(items[ex]["want"])] +
+             ([rec_cite(len(by["named_missing"]), "named_not_there")] if by["named_missing"] else []) if ren else []) + \
             ([rec_cite(len(again), "again")] if again else []) + \
             fam_cites + [pg.fact("eCat finds a picture by the name the products file gives it, without case",
                                  kind="org", metric="code_behavior", source="server_code")]
         link = any(re.match(r"(?i)https?://", items[c].get("want") or "") for c in nm)  # pictures named by web link
         slots = {"n": len(nm), "named": shown, "more": len(nm) - len(shown), "renames": len(ren),
-                 "have": items[ex]["have"] if ex else "", "exc": ex or "", "fam": fam_text, "again": len(again),
+                 "have": items[ex]["have"] if ex else "", "want": items[ex]["want"] if ex else "",
+                 "miss": len(by["named_missing"]), "fam": fam_text, "again": len(again),
                  "link": link}
         r = row7(pg, "confirm", "row.pic_named", slots, cites, conds="pictures_link" if link else "pictures_named",
                  record=_on_record(pg, inputs.get("_known"), None, "pictures"))
         txt = r["text"].split("\n")
         r["face"] = sorted(set(r["face"]) | {i for i, x in enumerate(txt) if i and x and
-                                               (" under another name" in x or x == fam_text)})
+                                               (" under a different name" in x or x == fam_text)})
         r["face_optional"] = [i for i, x in enumerate(txt) if i and x and x == fam_text] + \
-            [i for i, x in enumerate(txt) if i and " under another name" in x]
+            [i for i, x in enumerate(txt) if i and " under a different name" in x]
 
         def says_(c):
             v = items[c]
@@ -2016,7 +2020,7 @@ def _pictures_rows(pg, inputs, field, line) -> None:
                     P.text("pic.name", have=v["have"])
             return P.text("pic.named", want=v["want"])
         says = {c: says_(c) for c in nm}
-        names_ = [items[c]["want"] if items[c]["act"] == "rename" else items[c]["have"] for c in ren]
+        names_ = [items[c]["want"] for c in ren]  # the reply renames in the folder: always to the products file's name
         r.update(records={"noun": "products", "all": nm, "n": len(nm), "values": says},
                  reply_src={"type": "pictures", "what": "named", "link": link, "renames": names_},
                  pictures={"proposals": [says[c] for c in ren], "families": fam_recs, "unnamed": False})
@@ -2330,7 +2334,13 @@ def _values(pg, inputs, field, line, e, hit, latest, others_lines, cad, say, sam
         em = next((f_["value"] for f_ in v.get("fields") or [] if f_["field"].endswith("email")), None)
         if not any(str(f_["value"]).strip() for f_ in v.get("fields") or []):  # every value blank: the message
             val_line = ""  # already says so; the toggle keeps each record's
-        vinfo = {"found": bool(val_line), "shown": val_line, "email": em is not None, "bad": em}
+        if val_line and v.get("guess") and not prefill:  # only the ending is missing: propose it to confirm
+            cites.append(pg.code_(v["guess"]))
+            val_line += " " + pg.p("val.guess", [pg.code_(v["guess"])], part="row", guess=v["guess"])["text"]
+            line["support"].append(pg.p("val.guess_from", [pg.code_(v["guess"])], guess=v["guess"],
+                                        file_=v.get("guess_from") == "file"))
+        vinfo = {"found": bool(val_line), "shown": val_line, "email": em is not None, "bad": em,
+                 "guess": v.get("guess") if not prefill else None}
         for rec_, ln_ in others_lines:
             vv = vrec(ln_)
             if rec_ and vv and vv.get("found") and says_of(vv):
@@ -2566,6 +2576,8 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
             fix1 = P.text("group.fix_many", lines=many_lines)
         else:
             fix1 = MC.fix_text(e, field, hit["groups"])
+        if vinfo.get("guess") and hit["groups"].get("customer"):  # the likely address, to confirm (Kylor, 2026-11-24)
+            fix1 = P.text("fix.email_guess", customer=hit["groups"]["customer"], guess=vinfo["guess"])
         slots.update(s1=fix1, s2=s2,
                      yes=MC.yes_text(e, field, hit["groups"]) if row == "confirm" else "")
         r = row7(pg, row, "row.message", slots, cites, conds="file_again",
@@ -3772,9 +3784,10 @@ def _row7_html(r: dict) -> str:
     folded = [x for i, x in enumerate(lines) if i not in shown]
     out = _lines_html([x for i, x in enumerate(lines) if i in shown], first_bold=True)
     answer = _reply_html(r)
-    if folded or answer:
-        out.append(f"<details><summary>{e(W('fold'))}</summary>" + "".join(_lines_html(folded)) + answer +
-                   "</details>")
+    if folded:  # the why and the steps fold; the answer stays open under them (Kylor, 2026-11-24: answer without
+        # opening anything)
+        out.append(f"<details><summary>{e(W('fold'))}</summary>" + "".join(_lines_html(folded)) + "</details>")
+    out.append(answer)
     return "".join(out)
 
 

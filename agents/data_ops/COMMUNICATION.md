@@ -214,7 +214,7 @@ section; each rule is general, every client gets it, none is written for one cli
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-389 patterns: 20 row situations (opener, why it matters, numbered steps, on record), 141 sentence situations, and 228 words, headings and phrases that fill other patterns' slots.
+393 patterns: 20 row situations (opener, why it matters, numbered steps, on record), 143 sentence situations, and 230 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -539,19 +539,19 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - more 2: {fam??{fam}|}
   - why: eCat finds a product's picture only by the name the products file gives it, so a rep sees these on the iPad without a picture.
   - yes: Yes, these are right without a picture; they stay unflagged.
-  - steps 1: {found??Name the pictures eCat already has in the products file's picture column (ImageFileName), one per product, as the toggle lists them.|{link??Put a web link to a picture of each in the products file's picture column (ImageFileName), the way its other products have one.|Upload a picture for each to the FTP pictures folder.}}
+  - steps 1: {found??Name the pictures eCat already has in the products file's picture column (ImageFileName), one per product, as Details lists them.|{link??Put a web link to a picture of each in the products file's picture column (ImageFileName), the way its other products have one.|Upload a picture for each to the FTP pictures folder.}}
   - steps 2: {found??For the rest, upload a picture for each to the FTP pictures folder and name it in the picture column.|{link??|Name each picture in the products file's picture column (ImageFileName).}}
   - steps 3: {s3}
   - short: products the products file names no picture for
 - `row.pic_named` (rests on: **Pictures under another name.**)
   - opener: {n:num} products name a picture eCat doesn't have: {named:comma}{more?? and {more:num} more|}.
-  - more 1: {renames??{renames?One of them is there under another name: "{have}" for {exc}.|{renames:num} of them are there under another name, such as "{have}" for {exc}.}|}
+  - more 1: {renames??{renames?One of them is|{renames:num} of them are} in the FTP pictures folder under a different name, such as "{have}" where the products file says "{want}", so eCat doesn't match {renames?it|them}.{miss?? The other {miss:num} {miss?isn't|aren't} in the folder or in eCat.|}|}
   - more 2: {fam??{fam}|}
-  - more 3: {again??{again:num} name a picture eCat took under that very name before, and it isn't showing now: the toggle lists them.|}
+  - more 3: {again??{again:num} name a picture eCat took under that very name before, and it isn't showing now: Details lists them.|}
   - why: A rep who opens one of them on the iPad sees it without a picture.
   - yes: Yes, these are right without a picture; they stay unflagged.
-  - steps 1: {renames??For those, the toggle gives each one's fix: rename the picture to the name the products file gives, or name that picture in the products file's picture column (ImageFileName).|}
-  - steps 2: {link??Open each web link the products file gives (the toggle lists them) and make sure it shows the picture: eCat fetches them after the products file comes in.|Upload the {renames??others|pictures} to the FTP pictures folder, each named the way the products file names it (capitals don't matter).}
+  - steps 1: {renames??Rename the {renames:num} in the FTP pictures folder to the names the products file gives (Details lists each one).|}
+  - steps 2: {link??Open each web link the products file gives (Details lists them) and make sure it shows the picture: eCat fetches them after the products file comes in.|Upload the {renames??others|pictures} to the FTP pictures folder, each named the way the products file names it (capitals don't matter).}
   - steps 3: They show on the iPad after the next pictures update.
   - short: pictures the products file names that eCat doesn't have
 - `row.pic_left` (rests on: **Pictures under another name.**)
@@ -583,6 +583,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `fix.no_category`: give each a category in the products file. (rests on: **Written for the client,**)
 - `fix.custom_field_missing`: add the custom field columns to the products file, or ask SuperCat support to take out the custom fields no longer used. (rests on: **Written for the client,**)
 - `fix.other`: ask SuperCat support to read those lines in the file. (rests on: **Written for the client,**)
+- `fix.email_guess`: Change customer {customer}'s buyer email to "{guess}", if that is the right address. (rests on: **Show the failing value.**)
 
 **short**
 - `short.email_invalid`: a customer with an email that isn't valid (rests on: Needs attention and Confirm rows lead)
@@ -787,9 +788,10 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `reply.placeholder_picture`: Show one placeholder picture for these {n:num}, named: (rests on: **One answer per row.**)
 - `reply.placeholder_story`: Show one placeholder story for these {n:num}, with this text: (rests on: **One answer per row.**)
 - `reply.leave_off`: Leave {n?it|them} off the iPads: stop flagging {n?it|them}. (rests on: **One answer per row.**)
-- `reply.name_pictures`: Name the pictures eCat already has in the products file for me (the names in the toggle), and bring it in again. (rests on: **Pictures under another name.**)
+- `reply.name_pictures`: Name the pictures eCat already has in the products file for me (the names under Details), and bring it in again. (rests on: **Pictures under another name.**)
 - `reply.name_pictures_self`: I'll name them in {source:my}; the next products file is checked again. (rests on: **Pictures under another name.**)
 - `reply.rename_upload`: Rename and upload them for me, then bring the products file in again; the names: (rests on: **Pictures under another name.**)
+- `reply.rename_ftp`: Rename the {n:num} in the FTP pictures folder for me, to these names: (rests on: **Pictures under another name.**)
 - `reply.self_upload`: I'll upload them to the FTP pictures folder myself. (rests on: **Pictures under another name.**)
 - `reply.self_link`: I'll put a working picture link for each in the products file myself. (rests on: **Pictures under another name.**)
 - `reply.bulk_remove`: They're old {noun}: take them out and stop flagging them. (rests on: **Every row can be answered on the page.**)
@@ -801,6 +803,8 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 
 **val**
 - `val.fields`: In the file: {pairs:list}. (rests on: **Show the failing value.**)
+- `val.guess`: It has no ending after the company name: is it "{guess}"? (rests on: **Show the failing value.**)
+- `val.guess_from`: The proposed address "{guess}" adds {file_??the ending the file's other addresses at that company use|".com", the usual ending; no other address in the file is at that company}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `val.pair`: {field} "{value}" (rests on: **Show the failing value.**)
 - `val.blank`: {field} blank (rests on: **Show the failing value.**)
 - `val.cut`: The file has "{full}"; eCat kept "{kept}". (rests on: **Show the failing value.**)
@@ -817,18 +821,18 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `val.rec`: {key} ({says}) (rests on: **Show the failing value.**)
 
 **fam**
-- `fam.line`: {k?One is a version|{k:num} are versions} of {nb?one base item|{nb:num} base items}, which can share {nb?its picture|pictures}. (rests on: **Versions share a picture.**)
-- `fam.rec`: {base}: {codes:comma}{pic?? (can share "{pic}")|} (rests on: **Versions share a picture.**)
+- `fam.line`: {k?One of them is a version|{k:num} of them are versions} of {nb?one item|{nb:num} items} (the same item code with a different ending, such as a finish), and a version can show its item's picture: Details lists them. (rests on: **Versions share a picture.**)
+- `fam.rec`: {base}: {codes:comma}{pic?? (could use "{pic}")|} (rests on: **Versions share a picture.**)
 
 **rec**
-- `rec.fam`: Versions of one base item, each set able to share one picture: {items}. (rests on: **Versions share a picture.**)
+- `rec.fam`: Versions of one item, each set able to use one picture: {items}. (rests on: **Versions share a picture.**)
 - `rec.one`: {items:comma}. (rests on: **Every affected record in the toggle.**)
 - `rec.all`: The {n:num} {noun}: {items:comma}. (rests on: **Every affected record in the toggle.**)
 - `rec.some`: {k:num} of the {n:num} {noun}, by item code: {items:comma}. (rests on: **Every affected record in the toggle.**)
-- `rec.short`: The reads name {k:num} of the {n:num} {noun} the row counts; the row's toggle lists those and says so. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `rec.short`: The reads name {k:num} of the {n:num} {noun} the row counts; the row's Details list shows those and says so. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 
 **stories**
-- `stories.files`: The saved products file {prodf} and stories file {storyf} give {k:num} products without a story{same??, as the read does: the toggle lists every one| and the read {n:num}: the toggle keeps the read's list}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `stories.files`: The saved products file {prodf} and stories file {storyf} give {k:num} products without a story{same??, as the read does: Details lists every one| and the read {n:num}: Details keeps the read's list}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 
 **pic**
 - `pic.rec`: {code} → "{name}" (rests on: **Pictures under another name.**)
