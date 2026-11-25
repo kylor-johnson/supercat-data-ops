@@ -3,7 +3,7 @@
  "as_of": "2026-11-19",
  "version": "0.12",
  "reads_on": "2026-11-19",
- "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","live_days":"ok","live_latest":"ok","live_setup":"ok","live_orders_now":"not read","live_orders_waiting_now":"not read","live_unsaved_now":"not read","empty_groups":"not read","pictures_named":"ok","product_names":"ok","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"not read","subscriptions":"ok"},
+ "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"not read","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","live_days":"ok","live_latest":"ok","live_setup":"ok","live_orders_now":"not read","live_orders_waiting_now":"not read","live_unsaved_now":"not read","unsaved_items":"not read","empty_groups":"not read","pictures_named":"ok","product_names":"ok","unsaved_orders":"not read","follows_products":"ok","order_fields":"not read","census":"not read","subscriptions":"ok"},
  "text_from": "2026-10-05",
  "messages": [
   ["warning","The image ITEM-7147 is not in the sRGB colorspace. This may lead to colors appearing incorrect on the iPad. Please upload an image in the sRGB colorspace."],
@@ -20391,7 +20391,7 @@
  "context_read_on": "2026-11-19",
  "settings": {"export_type":"","skip_nonconfirmed":false,"error_email_recipient_count":1,"order_email_recipient_count":1,"backup_order_email_recipient_count":0},
  "latest": {"Contract Prices":{"event":2085708,"at":"2026-11-19 07:18:31","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Customers":{"event":2085708,"at":"2026-11-19 07:18:31","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Images":{"event":2086929,"at":"2026-11-19 23:54:29","fatal":0,"lines":0,"warnings":2,"cut":false,"msgs":[1110,1111]},"Inventory":{"event":2085708,"at":"2026-11-19 07:18:31","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Portal Invoices":{"event":2085708,"at":"2026-11-19 07:18:31","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Portal Orders":{"event":2085708,"at":"2026-11-19 07:18:31","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Product Stories":{"event":2085708,"at":"2026-11-19 07:18:31","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Products":{"event":2085708,"at":"2026-11-19 07:18:31","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Sales Data":{"event":2085708,"at":"2026-11-19 07:18:31","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]}},
- "setup": {"order_export":false,"ipad_emails_orders":true,"sales_portal":true,"options_used":false,"option_groups":0,"item_script":null},
+ "setup": {"order_export":false,"ipad_emails_orders":true,"sales_portal":true,"options_used":false,"option_groups":0,"item_script":null,"skip_nonconfirmed":false},
  "live": true,
  "pictures_named": {"unnamed":6249,"named_missing":0,"unnamed_items":["ITEM-1139","ITEM-4803","ITEM-3970"],"named_items":null},
  "orders": {"by_type":null,"waiting":null,"failed":null,"sent_stored":{"orders_sent":2,"stored":2,"repeats_same_total":0,"open_changed_revisions":0,"open_nothing_stored":0,"open_with_draft":0,"open_restorable_from_admin":0},"held":null},

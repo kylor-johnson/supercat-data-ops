@@ -124,8 +124,10 @@ table in `rules/patterns.py` cites a line here (LOCKED 54(c)). Where a call of N
   collapses into one list below (Nov 17). A Confirm row draws its reply choices (yes, stop flagging it; no, fix it;
   notes): drawn only, nothing is wired or sent (Nov 18).
 - Too much detail on the face of the page loses the reader: the L1 sample was "too in the weeds" (Nov 18).
-- **The client page is short:** the pages were "still so ungodly long" (Nov 18). A client's headline plus its visible
-  rows hold at most 250 words (`rules/patterns.py` FACE_WORDS; `rules/test_face_budget.py` fails a page over it and
+- **The client page is short:** the pages were "still so ungodly long" (Nov 18). Since round 2 (Nov 25: one reason
+  per row makes a page grow with its real problems) each row shows at most 55 words without opening anything and the
+  headline at most 60 (`rules/patterns.py` ROW_FACE_WORDS, HEAD_WORDS); before that a client's headline plus its
+  visible rows held at most 250 words (`rules/patterns.py` FACE_WORDS; `rules/test_face_budget.py` fails a page over it and
   names the pattern lines that took it over; wording is never trimmed to pass). A fix step shows only the conditions
   that fail or aren't known for this order ("This only works if ..."; since Nov 19 only those the client can act on or
   check); conditions that hold are not printed. "More on
@@ -201,6 +203,36 @@ section; each rule is general, every client gets it, none is written for one cli
 - **No admin terms for option groups.** The face names each group by its code; how the order item number script reads
   a group goes to the support file. (Nov 20, the orchestrator's read)
 
+**Round 2 (2026-11-25, Kylor's read of the 11-25a pages: "better, but still work to do"; every rule is general, for
+every client and every later run, never one client's patch; `plan/tasks/PLUMBING.md`, "Round 2")**
+- **Every choice says who acts.** Each choice starts with who does it: "SuperCat ...", "Your team ..." or "No change:
+  ...", then what happens next. Never "I'll", "me", "my" or "for me" ("me and I'll are confusing about who does
+  what"). One kind of control per answer list: round buttons only, with a value box or an attach box inside its own
+  round button; never checkboxes beside round buttons. A choice that does SuperCat's work never promises a date.
+- **Every row carries its fix.** No "SuperCat is fixing" status. A row whose value comes from the client's system,
+  even one SuperCat's job pulls, says where to fix it in that system. Work only SuperCat can do is a choice the
+  client picks, never a promise.
+- **Built files are fixed in the spreadsheet.** Where SuperCat builds a file from the client's spreadsheet, the fix is
+  made in that spreadsheet, by the client or by SuperCat on their pick; never "correct the file and upload it". Where
+  the file comes in on its own from the client's system, a change made only in eCat is overwritten, so a picture name
+  or a value is fixed in that system, and SuperCat offers only what the next file won't undo.
+- **Send us a file.** Where the fix is data the client holds (pictures, story text, option codes, customer values),
+  one choice is "send SuperCat a file", with an attach box.
+- **Pictures by where they are.** Each product without a picture is in one group: in the FTP pictures folder under
+  another name (SuperCat renames it), in eCat under another name (its name goes in the products file at the source),
+  or nowhere (the client uploads it, or sends it to SuperCat). Each group shows its count on the face and has its own
+  choice, shown only when the group has products in it. No "versions of items" sentence and no placeholder picture.
+- **One reason per row.** Orders that didn't reach the ERP for different reasons get a row each, with their own list
+  and their own answer; no table of reasons sharing one answer.
+- **Quotes follow the setting.** Quotes are flagged only where the org sends quotes (Send confirmed orders only off);
+  the row says the setting sends them, says why this one didn't go, and offers turning the setting on.
+- **Checked against live files.** A flag is checked against the client's live files before it shows: a $0 order's
+  items against the products file's prices, a picture against the folder and eCat's own record.
+- **eCat terms in plain words.** "Story", "option group" and "option code" are said in plain words where first used,
+  with where to find the codes.
+- **Every place is a link.** An Admin Console place on a row links to that page. A knowledge base article is linked
+  only once checked against the server code.
+
 ## Two rewrites, from the rerun page
 
 - Before: "Your ERP refused 4 orders from your reps."
@@ -214,7 +246,7 @@ section; each rule is general, every client gets it, none is written for one cli
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-402 patterns: 24 row situations (opener, why it matters, numbered steps, on record), 144 sentence situations, and 234 words, headings and phrases that fill other patterns' slots.
+440 patterns: 24 row situations (opener, why it matters, numbered steps, on record), 163 sentence situations, and 253 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -248,6 +280,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 
 **sender**
 - `sender.manual`: manual import (rests on: **"Manual import; last updated <day>"**)
+- `sender.stopped`: came in {every} until {last:day} (rests on: Each file is judged by its own rhythm)
 
 **cond**
 - `cond.qbo_estimate`: QuickBooks accepts the estimate number eCat sends (21 characters at most, and not one used before) (rests on: **The client page is short:**)
@@ -352,6 +385,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `page.early`: The products update earlier on {day:day}, before this file's last update, is counted in that number too. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `page.removed_asked`: Known: {says} They aren't products in eCat, so this page leaves them out, as asked. (rests on: **An open ticket on the same issue**)
 - `page.refused_row`: A row on this file was held back by a check and is listed in the support file with the reason. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `page.as_of`: As of {day:day}: what the files and orders showed by the end of that day. (rests on: The read window is said once, in the footer.)
 
 **msg**
 - `msg.unread`: {bits:cap}. {why?Why isn't known|What they say isn't known}: the import messages couldn't be read. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
@@ -373,6 +407,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `msg.since`: {say} First seen {first:day}, in {files:n:file} since. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `msg.handled`: Handled, by what tickets and emails say: {say} Known: {says} (rests on: **On record is for support:**)
 - `msg.support`: {say}{named?? Also: {named:comma}{others?? and {others:num} others|}.|} ({n:n:line} like it.) (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `msg.line_at`: In the {file:lower} file that came in on {day:day}, it is line {line}. (rests on: **Every row carries its fix.**)
 - `msg.cut`: {n:n:line} that didn't come in from the latest file (of {day:day}) {n?wasn't|weren't} read: the read keeps the first {cap:num} characters of each file's messages. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `msg.rest_loaded`: The rest of the {file:lower} file came in. (rests on: **Written for the client,**)
 
@@ -432,12 +467,14 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - steps 1: {steps??{s1}|{ours??Tell SuperCat to put {target} back in the products file; SuperCat builds this file.|Put {target} back in the products file.}}
   - steps 2: {steps??{s2}|{ours??The link shows on the iPad after that products update.|Send the products file and its go file by FTP. The link shows on the iPad after that update.}}
   - short: {short??{short}|whether a related item no longer in the catalog should come back}
-- `row.no_story` (rests on: Products with no picture or no story are **Confirm**)
+- `row.no_story` (rests on: **eCat terms in plain words.**)
   - opener: {lead} on the iPad{named??: {named:comma}{more?? and {more:num} more|}|}.
-  - why: A rep who opens one of them on the iPad sees no story text for it.
+  - more 1: A story is the description a rep reads on a product's page on the iPad: what it is, what it's made of, its sizes.
+  - why: A rep who opens one of them on the iPad sees no description for it.
   - yes: Yes, these are right without a story; they stay unflagged.
-  - steps 1: {ours??Send SuperCat the story text for them, by item number; SuperCat builds the product stories file and adds them. They show on the iPad after the next stories update.|Add them to the product stories file, by item number, with their text.}
-  - steps 2: {ours??|Send the product stories file by FTP. They show on the iPad after that update.}
+  - steps 1: Write the story for each one (Details lists them) in a spreadsheet: the item code in one column, its story in the next.
+  - steps 2: {ours??Send it to SuperCat in the answer below; SuperCat adds it to the product stories file it builds and brings it in.|Add them to the product stories file and upload it, or send the spreadsheet to SuperCat in the answer below.}
+  - steps 3: The stories show on the iPad after that update.
   - short: whether the products without a story should have one
 - `row.no_picture` (rests on: Products with no picture or no story are **Confirm**)
   - opener: {lead}{pn??| on the iPad}{named??: {named:comma}{more?? and {more:num} more|}|}.
@@ -499,12 +536,12 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - steps 4: {s4}
   - short: {short}
   - many: {many}
-- `row.rollup` (rests on: **The issue leads.**)
-  - opener: {money??{total:money} in {kinds}|{kinds:cap}} since {first:day} {all?isn't|aren't} in {erp}:
+- `row.rollup` (rests on: **One reason per row.**)
+  - opener: {money??{total:money} in {count}|{count:cap}} since {first:day} {all?isn't|aren't} in {erp}: {reason}.
   - more 1: {reasons}
   - more 2: {listed}
   - why: {matters}
-  - yes: Yes, {all?it stays|they stay} out of {erp}: {all?it isn't|they aren't} wanted there.
+  - yes: Yes, {all?it stays|they stay} out of {erp}; {all?it isn't|they aren't} wanted there.
   - steps 1: {s1}
   - steps 2: {s2}
   - steps 3: {s3}
@@ -533,18 +570,20 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - more 2: {val??{val}|}
   - why: {matters}
   - short: {short}
-- `row.quotes_waiting` (rests on: **The ERP backlog is a small table.**)
+- `row.quotes_waiting` (rests on: **Quotes follow the setting.**)
   - opener: {n:n:quote} ({total:money}){one?? from {first:day}| from {first:day} to {last:day}} {n?isn't|aren't} in {erp}.
-  - why: The office ships and invoices orders, not quotes, so this matters only if one should have been an order.
+  - more 1: Your eCat is set to send quotes to {erp} as well as orders (Skip Non-Confirmed Orders is off), so it tried to send {n?this one|these}.
+  - more 2: Why {n?it|they} didn't go: {why_}.
+  - why: If quotes don't belong in {erp}, nothing is lost, and turning the setting on stops eCat sending them; if they do, the office can't work from {n?this quote|these quotes} in {erp} until {n?it goes|they go}.
   - yes: Yes, {n?it can|they can} stay out of {erp}; {n?it stays|they stay} unflagged.
-  - steps 1: If one should be an order in {erp}, open it in Admin Console → Orders → Orders and click Resend order.
-  - steps 2: Details lists each one by number.
+  - steps 1: If quotes don't belong in {erp}: pick the answer below that has SuperCat turn on Skip Non-Confirmed Orders (a SuperCat staff setting), so eCat stops sending quotes to {erp}.
+  - steps 2: If they do: make the fix the reason names, then click Resend order on {n?the quote|each one} in Admin Console → Orders → Orders (Details lists each by number).
   - short: quotes not in {erp}
 - `row.no_error_emails` (rests on: **The issue leads.**)
   - opener: No one gets an email {cost:or}: who should?
   - why: Until someone notices on their own, the office isn't told.
   - yes: Yes, no one needs them; it stays unflagged.
-  - steps 1: Add an address in Admin Console → Settings → Administrative → Error email recipients.
+  - steps 1: Add an address in Admin Console → Company Settings → Administrative → Error email recipients.
   - short: no one gets error emails
 - `row.empty_file` (rests on: **A status says what came in, not only that a file arrived.**)
   - opener: The last {n:num} {file} files{atleast?? (since at least {since:day})| ({since:day} to {last:day})} came in empty, their column headings and nothing under them, so nothing new has come in from them.
@@ -559,31 +598,29 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - steps 1: Find out whether the export that sends the {file} file is still running.
   - steps 2: The next file is checked again.
   - short: a file that stopped coming
-- `row.pic_unnamed` (rests on: **Pictures under another name.**)
+- `row.pic_unnamed` (rests on: **Pictures by where they are.**)
   - opener: {nocol??The products file is missing its picture column (ImageFileName), so {n:num} products have none|{n:num} products have a blank picture column in the products file}: {named:comma}{more?? and {more:num} more|}.
-  - more 1: {found??eCat already has a picture named for {found:num} of them, such as "{ex}".|}
-  - more 2: {fam??{fam}|}
+  - more 1: {found??{found:num} of them already {found?has|have} a picture in eCat, named for {found?its|their} item code (such as "{ex}"): the products file just doesn't name it.|}
+  - more 2: {nowhere??{found??The other {nowhere:num}|{nowhere?It|They}} {nowhere?isn't|aren't} in {link??eCat|the FTP pictures folder or in eCat}, by item code or by another name.|}
   - more 3: {hid??{hid:num} more that the products file marks {how} are left out.|}
   - why: eCat finds a product's picture only by the name the products file gives it, so a rep sees these on the iPad without a picture.
   - yes: Yes, these are right without a picture; they stay unflagged.
-  - steps 1: {found??Name the pictures eCat already has in the products file's picture column (ImageFileName), one per product, as Details lists them.|{link??Put a web link to a picture of each in the products file's picture column (ImageFileName), the way its other products have one.|Upload a picture for each to the FTP pictures folder.}}
-  - steps 2: {found??For the rest, upload a picture for each to the FTP pictures folder and name it in the picture column.|{link??|Name each picture in the products file's picture column (ImageFileName).}}
-  - steps 3: {s3}
+  - steps 1: {found??Put {found?the name of the picture|the names of the {found:num} pictures} eCat already has (Details lists {found?it|them}) in the picture column (ImageFileName){fixat}.|}
+  - steps 2: {nowhere??{link??Put a working web link to a picture of each of the {nowhere:num} in the picture column{fixat}.|For the {nowhere:num} not in the folder or in eCat: upload a picture for each to the FTP pictures folder and name it in the picture column{found??{fixat2}|{fixat}}; or send the pictures to SuperCat, who uploads them.}|}
+  - steps 3: They show on the iPad after the next pictures update. Admin Console → Admin Reports → Images Missing from Server is the list of products still without their pictures.
   - short: products the products file names no picture for
-- `row.pic_named` (rests on: **Pictures under another name.**)
+- `row.pic_named` (rests on: **Pictures by where they are.**)
   - opener: {n:num} products name a picture eCat doesn't have: {named:comma}{more?? and {more:num} more|}.
-  - more 1: {renames??{renames?One of them is|{renames:num} of them are} in the FTP pictures folder under a different name, such as "{have}" where the products file says "{want}", so eCat doesn't match {renames?it|them}.|}
-  - more 2: {inecat??eCat already has a picture for {inecat:num} of them under a different name, such as "{have2}" where the products file says "{want2}".|}
-  - more 3: {miss??The other {miss:num} {miss?isn't|aren't} in the folder or in eCat.|}
-  - more 4: {fam??{fam}|}
-  - more 5: {again??{again:num} name a picture eCat took under that very name before, and it isn't showing now: Details lists them.|}
-  - more 6: {hid??{hid:num} more that the products file marks {how} are left out.|}
+  - more 1: {renames??{renames:num} {renames?is|are} in the FTP pictures folder under another name, such as "{have}" where the products file says "{want}": eCat doesn't match {renames?it|them}.|}
+  - more 2: {inecat??{inecat:num} {inecat?is|are} in eCat under another name, such as "{have2}" where the products file says "{want2}".|}
+  - more 3: {miss??{split??{miss:num}|{miss?It|They}} {miss?isn't|aren't} in {link??eCat|the FTP pictures folder or in eCat}, by that name or another.|}
+  - more 4: {hid??{hid:num} more that the products file marks {how} are left out.|}
   - why: A rep who opens one of them on the iPad sees it without a picture.
   - yes: Yes, these are right without a picture; they stay unflagged.
   - steps 1: {renames??Rename the {renames:num} in the FTP pictures folder to the names the products file gives (Details lists each one).|}
-  - steps 2: {inecat??Put the names eCat already has in the products file's picture column (ImageFileName), as Details lists them.|}
-  - steps 3: {link??Open each web link the products file gives (Details lists them) and make sure it shows the picture: eCat fetches them after the products file comes in.|Upload the {renames??others|{inecat??others|pictures}} to the FTP pictures folder, each named the way the products file names it (capitals don't matter).}
-  - steps 4: They show on the iPad after the next pictures update.
+  - steps 2: {inecat??Put the {inecat:num} {inecat?name|names} eCat already has in the picture column (ImageFileName){fixat} (Details lists {inecat?it|them}).|}
+  - steps 3: {miss??{link??Open each web link the products file gives (Details lists them) and fix the ones that don't show a picture{fixat}.|Upload the {miss:num} to the FTP pictures folder under the names the products file gives (capitals don't matter), or send them to SuperCat, who uploads them.}|}
+  - steps 4: They show on the iPad after the next pictures update. Admin Console → Admin Reports → Images Missing from Server is the list of products still without their pictures.
   - short: pictures the products file names that eCat doesn't have
 - `row.pic_left` (rests on: **Pictures under another name.**)
   - opener: {n:num} {n?picture|pictures} in the FTP pictures folder for products without a picture {n?wasn't|weren't} used: {left:comma}{more?? and {more:num} more|}.
@@ -699,7 +736,9 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `orders.done_later`: {head} didn't reach {erp} at first: {why}. Known: {says} (rests on: **An open ticket on the same issue**)
 - `orders.resent_open`: Order {number} has one more part on its number than a first submission, which would make it the rep's second try; no saved read shows an earlier submission of it. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `orders.unsaved_why`: {head} reached eCat and wasn't saved. eCat keeps what the iPad sent, not why it wasn't saved: that answer goes back to the iPad alone, so support asks the rep what the iPad showed. (rests on: **A support note talks about the client, not to them:**)
+- `orders.zero_unchecked`: The items on the {n:n:order} with no amount weren't read, so whether {n?it is a sample order|they are sample orders} wasn't checked against the products file. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `orders.unsaved_lead`: Known: {says} (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `orders.erp_detail`: {x} (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `orders.reply_detail`: {noun:cap} {number}: {head}. (rests on: **Counts that show how we checked stay in the proof:**)
 - `orders.reason_head`: {reason} ({count}): (rests on: **The ERP backlog is a small table.**)
 - `orders.unsaved_no_export`: Sent from an iPad but not saved in eCat, on a client whose iPads email each order and don't send orders to an ERP, so it goes to support: {text} (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
@@ -730,7 +769,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `fixd.locked`: check {erp} for it first: if it isn't there, click Resend (Admin Console → Orders); if part of it is there, remove the partial order in {erp} first, then click Resend, or {erp} answers that the order already exists. (rests on: **Written for the client,**)
 
 **ongoing**
-- `ongoing.no_customer`: reps will keep adding new customers on the iPad, so this will come up again; this page flags each new one{emails??, and eCat emails {emails?the person|the {emails:num} people} on Admin Console → Settings → Administrative → Error email recipients each time|}. (rests on: **A change that can't be stopped says so:**)
+- `ongoing.no_customer`: reps will keep adding new customers on the iPad, so this will come up again; this page flags each new one{emails??, and eCat emails {emails?the person|the {emails:num} people} on Admin Console → Company Settings → Administrative → Error email recipients each time|}. (rests on: **A change that can't be stopped says so:**)
 
 **setting**
 - `setting.unread`: make Warehouse a required order field and assign it to every rep user group ({where}). Whether it already is wasn't checked. (rests on: **Where a setting would stop it happening again,**)
@@ -758,6 +797,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 **rollup**
 - `rollup.reason`: {count}: {say} (rests on: **Counts that show how we checked stay in the proof:**)
 - `rollup.listed`: {noun:cap} {number}: {head}. (rests on: **Counts that show how we checked stay in the proof:**)
+- `rollup.office`: Until each one is in {erp}, the office can't ship or invoice it from there. (rests on: **One reason per row.**)
 - `rollup.short`: orders that didn't reach {erp} (rests on: **Counts that show how we checked stay in the proof:**)
 - `rollup.unsaved`: orders sent from an iPad but not saved in eCat (rests on: **Counts that show how we checked stay in the proof:**)
 - `rollup.unsaved_one`: an order sent from an iPad but not saved in eCat (rests on: **Counts that show how we checked stay in the proof:**)
@@ -786,7 +826,13 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 **fixm**
 - `fixm.client_auto`: Make the change in {source:your}: the {file:lower} file comes in from it {every}, so a change made only in eCat is overwritten by the next file. The next file is checked again. (rests on: **The fix follows how the file arrives.**)
 - `fixm.client`: The {file:lower} file is a manual import: {value??give SuperCat the value in the answer below, or correct|correct} {where} in the {file:lower} file and upload the file again. (rests on: **The fix follows how the file arrives.**)
+- `fixm.built`: SuperCat builds the {file:lower} file from your spreadsheet: {value??give SuperCat the value in the answer below, or correct|correct} it in your spreadsheet and send it to SuperCat, which builds the file again and brings it in. (rests on: **Built files are fixed in the spreadsheet.**)
+- `fixm.support_1`: This is an error in eCat itself, not in your file: SuperCat support finds what caused it and loads the file again. (rests on: **Every row carries its fix.**)
+- `fixm.support_2`: Pick it in the answer below; the next file is checked again. (rests on: **Every row carries its fix.**)
 - `fixm.folder`: It shows on the iPad after the next pictures update. (rests on: **Written for the client,**)
+
+**terms**
+- `terms.option_code`: An option code is the short code each choice has in your options file, such as a fabric's code; Admin Console → Products → Options shows each group with the codes it holds. (rests on: **eCat terms in plain words.**)
 
 **every**
 - `every.day`: each day (rests on: **The fix follows how the file arrives.**)
@@ -797,44 +843,63 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 **where**
 - `where.line`: line {line} (rests on: **The fix follows how the file arrives.**)
 - `where.that`: that line (rests on: **The fix follows how the file arrives.**)
+- `where.pic_system`: in {source:your}; the next products file brings the names in (rests on: **Built files are fixed in the spreadsheet.**)
+- `where.pic_built`: of your products spreadsheet and sends it to SuperCat, which builds the products file again (rests on: **Built files are fixed in the spreadsheet.**)
+- `where.pic_upload`: of the products file and uploads it again (rests on: **Built files are fixed in the spreadsheet.**)
 - `where.lines`: lines {lines:list} (rests on: **The fix follows how the file arrives.**)
 
 **reply**
 - `reply.head`: Your answer: (rests on: **Every row can be answered on the page.**)
-- `reply.value`: Fix it for me, with this value{what?? ({what})|}: (rests on: **Every row can be answered on the page.**)
-- `reply.self_auto`: I'll fix it in {source:my}; the next {file:lower} file is checked again. (rests on: **The fix follows how the file arrives.**)
-- `reply.self_manual`: I'll correct it in the {file:lower} file myself and upload it again. (rests on: **The fix follows how the file arrives.**)
-- `reply.self_folder`: I'll upload them to the FTP pictures folder myself, each named the way the products file names it. (rests on: **Every row can be answered on the page.**)
-- `reply.self_send`: I'll send SuperCat {what} by item code. (rests on: **Every row can be answered on the page.**)
-- `reply.right`: {x} (rests on: **Every row can be answered on the page.**)
-- `reply.right_default`: This is right as it is: stop flagging it. (rests on: **Every row can be answered on the page.**)
-- `reply.check_in`: {n?It's|They're} already in {erp}: stop flagging {n?it|them}. (rests on: **Every row can be answered on the page.**)
-- `reply.check_real`: {n?It wasn't a real order|They weren't real orders}: stop flagging {n?it|them}. (rests on: **Every row can be answered on the page.**)
-- `reply.recover`: Recover {n?it|them} for me from Order Recovery. (rests on: **Every row can be answered on the page.**)
-- `reply.resend`: Resend {n?it|them} for me. (rests on: **Every row can be answered on the page.**)
-- `reply.self_order`: I'll make the change and click Resend order myself. (rests on: **Every row can be answered on the page.**)
-- `reply.self_orders`: I'll make each fix and click Resend order on each one myself. (rests on: **Every row can be answered on the page.**)
-- `reply.order_value`: Fix it for me and resend it, with this {what}: (rests on: **Every row can be answered on the page.**)
-- `reply.not_wanted`: {n?It isn't|They aren't} wanted in {erp} any more: stop flagging {n?it|them}. (rests on: **Every row can be answered on the page.**)
-- `reply.bulk_value`: One value for these {n:num}: (rests on: **Every row can be answered on the page.**)
-- `reply.bulk_placeholder`: A placeholder for these {n:num}{what?? ({what})|}: (rests on: **Every row can be answered on the page.**)
-- `reply.placeholder_picture`: Show one placeholder picture for these {n:num}, named: (rests on: **One answer per row.**)
-- `reply.placeholder_story`: Show one placeholder story for these {n:num}, with this text: (rests on: **One answer per row.**)
-- `reply.leave_off`: Leave {n?it|them} off the iPads: stop flagging {n?it|them}. (rests on: **One answer per row.**)
-- `reply.name_pictures`: Name the pictures eCat already has in the products file for me (the names under Details), and bring it in again. (rests on: **Pictures under another name.**)
-- `reply.name_pictures_self`: I'll name them in {source:my}; the next products file is checked again. (rests on: **Pictures under another name.**)
-- `reply.rename_upload`: Rename and upload them for me, then bring the products file in again; the names: (rests on: **Pictures under another name.**)
-- `reply.rename_ftp`: Rename the {n:num} in the FTP pictures folder for me, to these names: (rests on: **Pictures under another name.**)
-- `reply.email_add`: Add this address for me: (rests on: **Every row can be answered on the page.**)
-- `reply.self_emails`: I'll add one in Admin Console myself. (rests on: **Every row can be answered on the page.**)
-- `reply.self_upload`: I'll upload them to the FTP pictures folder myself. (rests on: **Pictures under another name.**)
-- `reply.self_link`: I'll put a working picture link for each in the products file myself. (rests on: **Pictures under another name.**)
-- `reply.bulk_remove`: They're old {noun}: take them out and stop flagging them. (rests on: **Every row can be answered on the page.**)
-- `reply.bulk_right`: For these {n:num}: {x} (rests on: **Every row can be answered on the page.**)
-- `reply.setting`: {x} (rests on: **A setting that solves it is offered as a box.**)
-- `reply.codes`: The option codes {group??group {group}|this group} should list: (rests on: **Option groups in plain words.**)
-- `reply.codes_add`: The options to add to the options file, each with its name: (rests on: **Option groups in plain words.**)
-- `reply.self_resend`: I'll click Resend order myself. (rests on: **Every row can be answered on the page.**)
+- `reply.value`: SuperCat corrects the {file:lower} file with this value and brings it in again{what?? ({what})|}: (rests on: **Every row can be answered on the page.**)
+- `reply.self_auto`: Your team fixes it in {source:your}; the next {file:lower} file brings the change in and is checked again. (rests on: **The fix follows how the file arrives.**)
+- `reply.self_manual`: Your team corrects the {file:lower} file and uploads it again; it is checked again when it comes in. (rests on: **The fix follows how the file arrives.**)
+- `reply.self_sheet`: Your team corrects it in your spreadsheet and sends it to SuperCat; SuperCat builds the {file:lower} file from it and brings it in. (rests on: **Built files are fixed in the spreadsheet.**)
+- `reply.sheet_value`: SuperCat corrects it in your spreadsheet and builds the {file:lower} file again, with this value{what?? ({what})|}: (rests on: **Built files are fixed in the spreadsheet.**)
+- `reply.self_folder`: Your team uploads them to the FTP pictures folder, each named the way the products file names it; they show on the iPad after the next pictures update. (rests on: **Every row can be answered on the page.**)
+- `reply.right`: No change: {x} (rests on: **Every row can be answered on the page.**)
+- `reply.right_default`: No change: this is right as it is; this page stops flagging it. (rests on: **Every row can be answered on the page.**)
+- `reply.check_in`: No change: {n?it's|they're} already in {erp}; this page stops flagging {n?it|them}. (rests on: **Every row can be answered on the page.**)
+- `reply.check_real`: No change: {n?it wasn't a real order|they weren't real orders}; this page stops flagging {n?it|them}. (rests on: **Every row can be answered on the page.**)
+- `reply.recover`: SuperCat recovers {n?it|them} from Order Recovery; {n?it then goes|they then go} to {erp} like any new order. (rests on: **Every row can be answered on the page.**)
+- `reply.resend`: SuperCat resends {n?it|them} to {erp}; the Export status on the order then says whether it went. (rests on: **Every row can be answered on the page.**)
+- `reply.self_order`: Your team makes the change and clicks Resend order on the order in Admin Console. (rests on: **Every row can be answered on the page.**)
+- `reply.self_orders`: Your team makes the fix on each one and clicks Resend order on each in Admin Console. (rests on: **Every row can be answered on the page.**)
+- `reply.order_value`: SuperCat puts this {what} on the order and resends it: (rests on: **Every row can be answered on the page.**)
+- `reply.not_wanted`: No change: {n?it isn't|they aren't} wanted in {erp} any more; this page stops flagging {n?it|them}. (rests on: **Every row can be answered on the page.**)
+- `reply.bulk_value`: SuperCat uses one value for all {n:num}: (rests on: **Every row can be answered on the page.**)
+- `reply.leave_off`: No change: leave {n?it|them} off the iPads; this page stops flagging {n?it|them}. (rests on: **One answer per row.**)
+- `reply.name_pictures_sheet`: SuperCat puts {n?the name of the picture|the names of the {n:num} pictures} eCat already has in your products spreadsheet (Details lists {n?it|them}) and brings the products file in again. (rests on: **Built files are fixed in the spreadsheet.**)
+- `reply.name_pictures_self`: Your team puts {n?the name of the picture|the names of the {n:num} pictures} eCat already has (Details lists {n?it|them}) in the picture column in {source:your}; the next products file brings them in. (rests on: **Pictures under another name.**)
+- `reply.name_pictures_file`: Your team puts {n?the name of the picture|the names of the {n:num} pictures} eCat already has (Details lists {n?it|them}) in the picture column of the products file and uploads it again. (rests on: **Pictures under another name.**)
+- `reply.rename_upload`: SuperCat renames {n?it|them} without brackets or slashes and uploads {n?it|them} again, to these names: (rests on: **Pictures under another name.**)
+- `reply.rename_ftp`: SuperCat renames the {n:num} in the FTP pictures folder to the names the products file gives: (rests on: **Pictures under another name.**)
+- `reply.email_add`: SuperCat adds this address: (rests on: **Every row can be answered on the page.**)
+- `reply.self_emails`: Your team adds an address in Admin Console → Company Settings → Administrative → Error email recipients. (rests on: **Every row can be answered on the page.**)
+- `reply.self_upload`: Your team uploads the {n:num} {n?picture|pictures} to the FTP pictures folder under the {n?name|names} the products file gives; they show on the iPad after the next pictures update. (rests on: **Pictures under another name.**)
+- `reply.self_upload_name`: Your team uploads the {n:num} {n?picture|pictures} to the FTP pictures folder and names each in the picture column {where}. (rests on: **Pictures under another name.**)
+- `reply.send_pictures`: Your team sends SuperCat the {n:num} {n?picture|pictures} (picture files, or web links to them), by item code; SuperCat uploads them under the {n?name|names} the products file gives. Attach the file: (rests on: **Send us a file.**)
+- `reply.send_pictures_name`: Your team sends SuperCat the {n:num} {n?picture|pictures} (picture files, or web links to them), by item code; SuperCat uploads them, names each in the products file and brings it in again. Attach the file: (rests on: **Send us a file.**)
+- `reply.send_pictures_auto`: Your team sends SuperCat the {n:num} {n?picture|pictures} (picture files, or web links to them), by item code; SuperCat uploads each named for its item code (such as "{ex}") and your team puts those names in the picture column in {source:your}. Attach the file: (rests on: **Send us a file.**)
+- `reply.send_stories`: Your team sends SuperCat the story text, one per item code; SuperCat adds it to the product stories file and brings it in. Attach the file: (rests on: **Send us a file.**)
+- `reply.send_codes`: Your team sends SuperCat the option codes each group should list; SuperCat corrects the option groups file and brings it in again. Attach the file: (rests on: **Send us a file.**)
+- `reply.send_values`: Your team sends SuperCat the corrected {noun} ({what}); SuperCat corrects the {file:lower} file and brings it in again. Attach the file: (rests on: **Send us a file.**)
+- `reply.self_link`: Your team puts a working web link to a picture of each in the picture column in {source:your}; the next products file brings them in. (rests on: **Pictures under another name.**)
+- `reply.bulk_remove`: Your team takes these old {noun} out of the {file:lower} file before its next upload; this page stops flagging them. (rests on: **Every row can be answered on the page.**)
+- `reply.bulk_right`: No change for all {n:num}: {x} (rests on: **Every row can be answered on the page.**)
+- `reply.setting`: SuperCat {x} (rests on: **A setting that solves it is offered as a box.**)
+- `reply.skip_quotes`: SuperCat turns on Skip Non-Confirmed Orders, so quotes stay in eCat and stop going to {erp}; this page stops flagging them. (rests on: **Quotes follow the setting.**)
+- `reply.codes`: SuperCat lists these option codes in group {group??{group}|this group}: (rests on: **Option groups in plain words.**)
+- `reply.codes_add`: SuperCat adds these options to the options file, each with its name: (rests on: **Option groups in plain words.**)
+- `reply.self_reupload`: Your team saves {n?it|them} again as .jpg and uploads {n?it|them} to the FTP pictures folder under the same {n?name|names}; {n?it shows|they show} on the iPad after the next pictures update. (rests on: **Pictures under another name.**)
+- `reply.feed_self_stopped`: Your team starts the export in your own system that sends the {file:lower} file again{source??|}; the next file is checked again. (rests on: **Every row carries its fix.**)
+- `reply.feed_self_empty`: Your team fixes the export in your own system that makes the {file:lower} file, so it comes with its rows{source??|}; the next file is checked again. (rests on: **Every row carries its fix.**)
+- `reply.support_order`: SuperCat finds why {erp} turned {n?it|them} down, fixes it on its side and resends {n?it|them}. (rests on: **Every row carries its fix.**)
+- `reply.self_resend`: Your team clicks Resend order on the order in Admin Console. (rests on: **Every row can be answered on the page.**)
+- `reply.support_fix`: SuperCat {todo} (rests on: **Every row can be answered on the page.**)
+
+**todo**
+- `todo.feed_empty`: finds why the job that makes the {file:lower} file sends it empty, and runs it again; the next file is checked again. (rests on: **Every row carries its fix.**)
+- `todo.feed_stopped`: finds why the job that sends the {file:lower} file stopped, and starts it again; the next file is checked again. (rests on: **Every row carries its fix.**)
 
 **val**
 - `val.fields`: In the file: {pairs:list}. (rests on: **Show the failing value.**)
@@ -854,6 +919,21 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `val.missing`: No value shown for line {line}{key?? ({key})|}: {note}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `val.from`: Values on this row come from the saved file {file} (line {line}{how?? found by {how}|}). (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `val.rec`: {key} ({says}) (rests on: **Show the failing value.**)
+
+**quotes**
+- `quotes.reason_n`: {n:num}: {reason} (rests on: **Quotes follow the setting.**)
+- `quotes.unread`: {n:n:quote} didn't reach the ERP, and whether the org sends quotes (Skip Non-Confirmed Orders) wasn't read: not flagged. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `quotes.skipped`: {n:n:quote} {n?is|are} in eCat only: Skip Non-Confirmed Orders is on, so eCat never sends a quote; not flagged. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+
+**fixat2**
+- `fixat2.system`:  in {source:your} (rests on: **Built files are fixed in the spreadsheet.**)
+- `fixat2.built`:  of your products spreadsheet (rests on: **Built files are fixed in the spreadsheet.**)
+- `fixat2.upload`:  of the products file (rests on: **Built files are fixed in the spreadsheet.**)
+
+**fixat**
+- `fixat.system`:  in {source:your}: the products file comes in from it {every}, so a change made only in eCat is overwritten by the next file (rests on: **Built files are fixed in the spreadsheet.**)
+- `fixat.built`:  of your products spreadsheet, and send it to SuperCat, who builds the products file from it (rests on: **Built files are fixed in the spreadsheet.**)
+- `fixat.upload`:  of the products file, and upload the file again (rests on: **Built files are fixed in the spreadsheet.**)
 
 **fam**
 - `fam.line`: {k?One of them is a version|{k:num} of them are versions} of {nb?one item|{nb:num} items} (the same item code with a different ending, such as a finish), and a version can show its item's picture: Details lists them. (rests on: **Versions share a picture.**)
@@ -876,6 +956,8 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `pic.name`: name "{have}" in the products file (rests on: **Pictures under another name.**)
 - `pic.again`: upload "{want}" again (rests on: **Pictures under another name.**)
 - `pic.named`: named "{want}", not in eCat (rests on: **Pictures under another name.**)
+- `pic.nowhere`: no picture in the FTP pictures folder or in eCat (rests on: **Pictures by where they are.**)
+- `pic.again_support`: {n:num} of the products name a picture eCat took under that very name before that isn't showing now: on the page they count with the pictures to upload again. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `pic.support`: Pictures checked against the products file {file} ({rows:num} products), eCat's record of the pictures it took ({codes:num} of {without:num} products without a picture have one whose name starts with their item code), and the FTP pictures folder ({left:num} left there unused). (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `pic.unused`: Left in the FTP pictures folder, not for a product without a picture: {names:comma}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `pic.not_in_file`: {n:num} products without a picture aren't in the products file of {day:day}: {codes:comma}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)

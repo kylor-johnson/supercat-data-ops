@@ -266,6 +266,17 @@ CALLS = {
     "versions": "**Versions share a picture.**",
     "oneanswer": "**One answer per row.**",
     "noadmin": "**No admin terms for option groups.**",
+    # round 2 (2026-11-25): Kylor's read of the 11-25a pages
+    "who": "**Every choice says who acts.**",
+    "fixrow": "**Every row carries its fix.**",
+    "built": "**Built files are fixed in the spreadsheet.**",
+    "sendfile": "**Send us a file.**",
+    "picwhere": "**Pictures by where they are.**",
+    "reason": "**One reason per row.**",
+    "quotes": "**Quotes follow the setting.**",
+    "checked": "**Checked against live files.**",
+    "terms": "**eCat terms in plain words.**",
+    "links": "**Every place is a link.**",
     # LOCKED 54(b), as the generated pattern list states it: the draft pages' placeholder for a situation with no
     # pattern (the orchestrator's rulings on Builder A's stop, 6) rests on it
     "nopattern": "A situation with no pattern fails the build and is listed for Kylor.",
@@ -277,7 +288,12 @@ CALLS = {
 # MORE_ON_FILE: the most "More on this file" lines a file shows on the client page, and the only patterns that may show
 # there (a line the client acts on); every other line detail goes to the support file (the client page carries no
 # support section; Kylor, 2026-11-18, LOCKED 49). Today no detail pattern is one the client acts on, so none shows.
-FACE_WORDS = 250
+FACE_WORDS = 250  # history: the page cap of 2026-11-18 (the orchestrator's number, not Kylor's); retired 2026-11-25
+# Round 2 (Kylor's read of the 11-25a pages, note 7: one reason per row): a page grows with the number of real problems,
+# so the cap is per row. ROW_FACE_WORDS: the most words one row shows without opening anything; HEAD_WORDS: the most the
+# headline holds. A row over it folds its optional lines first; a row still over fails the build (test_face_budget).
+ROW_FACE_WORDS = 55
+HEAD_WORDS = 60
 MORE_ON_FILE = 3
 MORE_ON_FILE_ACTS: tuple[str, ...] = ()
 
@@ -307,6 +323,7 @@ PATTERNS: dict[str, dict] = {
     "part.conds": {"cites": "plain", "text": "This only works if {conds:list}."},
     "box.no": {"cites": "boxes", "text": "No, fix it:"},
     "sender.manual": {"cites": "manual", "text": "manual import"},
+    "sender.stopped": {"cites": "rhythm", "text": "came in {every} until {last:day}"},
 
     # ---------------------------------------------------------------- a fix step's conditions that fail or aren't known
     # for this order (the full list, with file and line, is in the support file; conditions that hold are not printed)
@@ -601,14 +618,18 @@ PATTERNS: dict[str, dict] = {
         "short": "{short??{short}|whether a related item no longer in the catalog should come back}"},
     # ---------------------------------------------------------------- rows coming in: products without a story or picture
     "row.no_story": {
-        "cites": "pictures",
+        "cites": "terms",
         "opener": "{lead} on the iPad{named??: {named:comma}{more?? and {more:num} more|}|}.",
-        "why": "A rep who opens one of them on the iPad sees no story text for it.",
+        "more": ["A story is the description a rep reads on a product's page on the iPad: what it is, what it's made "
+                 "of, its sizes."],
+        "why": "A rep who opens one of them on the iPad sees no description for it.",
         "yes": "Yes, these are right without a story; they stay unflagged.",
-        "steps": ["{ours??Send SuperCat the story text for them, by item number; SuperCat builds the product stories file and adds "
-                  "them. They show on the iPad after the next stories update.|Add them to the product stories file, by item "
-                  "number, with their text.}",
-                  "{ours??|Send the product stories file by FTP. They show on the iPad after that update.}"],
+        "steps": ["Write the story for each one (Details lists them) in a spreadsheet: the item code in one column, "
+                  "its story in the next.",
+                  "{ours??Send it to SuperCat in the answer below; SuperCat adds it to the product stories file it "
+                  "builds and brings it in.|Add them to the product stories file and upload it, or send the "
+                  "spreadsheet to SuperCat in the answer below.}",
+                  "The stories show on the iPad after that update."],
         "short": "whether the products without a story should have one"},
     "row.no_picture": {
         "cites": "pictures",
@@ -727,7 +748,7 @@ PATTERNS: dict[str, dict] = {
                          "customer number in the order's Bill to code (Admin Console → Orders → Edit), then click Resend."},
     "ongoing.no_customer": {"cites": "ongoing", "text": "reps will keep adding new customers on the iPad, so this will "
                             "come up again; this page flags each new one{emails??, and eCat emails {emails?the person|the "
-                            "{emails:num} people} on Admin Console → Settings → Administrative → Error email recipients "
+                            "{emails:num} people} on Admin Console → Company Settings → Administrative → Error email recipients "
                             "each time|}."},
     "setting.unread": {"cites": "setting", "text": "make Warehouse a required order field and assign it to every rep user "
                        "group ({where}). Whether it already is wasn't checked."},
@@ -837,12 +858,13 @@ PATTERNS: dict[str, dict] = {
         "short": "{short}", "many": "{many}"},
     # a backlog: orders stuck for one reason from before the window, or more than three of a kind (PLUMBING, cause 4)
     "row.rollup": {
-        "cites": "lead",
+        "cites": "reason",
         # the count is each reason's, in the table below the opener (rule 6); the opener says how much and since when
-        "opener": "{money??{total:money} in {kinds}|{kinds:cap}} since {first:day} {all?isn't|aren't} in {erp}:",
+        "opener": "{money??{total:money} in {count}|{count:cap}} since {first:day} {all?isn't|aren't} in {erp}: "
+                  "{reason}.",
         "more": ["{reasons}", "{listed}"],
         "why": "{matters}",
-        "yes": "Yes, {all?it stays|they stay} out of {erp}: {all?it isn't|they aren't} wanted there.",
+        "yes": "Yes, {all?it stays|they stay} out of {erp}; {all?it isn't|they aren't} wanted there.",
         "steps": ["{s1}", "{s2}", "{s3}", "{s4}"],
         "short": "{short}", "many": "{short}"},
     "rollup.reason": {"cites": "counts", "text": "{count}: {say}"},
@@ -850,9 +872,14 @@ PATTERNS: dict[str, dict] = {
     "rollup.listed": {"cites": "counts", "text": "{noun:cap} {number}: {head}."},
     "older.count_mixed": {"cites": "counts", "text": "{orders??{orders:n:order}{quotes?? and {quotes:n:quote}|}|"
                           "{quotes:n:quote}}"},
+    "rollup.office": {"cites": "reason", "text": "Until each one is in {erp}, the office can't ship or invoice it "
+                      "from there."},
     "rollup.short": {"cites": "counts", "text": "orders that didn't reach {erp}"},
     "rollup.unsaved": {"cites": "counts", "text": "orders sent from an iPad but not saved in eCat"},
     "rollup.unsaved_one": {"cites": "counts", "text": "an order sent from an iPad but not saved in eCat"},
+    "orders.zero_unchecked": {"cites": "support", "text": "The items on the {n:n:order} with no amount weren't read, so "
+                              "whether {n?it is a sample order|they are sample orders} wasn't checked against the "
+                              "products file."},
     "rollup.zero": {"cites": "counts", "text": "whether {n?an order|orders} with no amount, sent from an iPad but not "
                     "saved, {n?was|were} meant as {n?a real order|real orders}"},
     "orders.unsaved_lead": {"cites": "support", "text": "Known: {says}"},
@@ -862,6 +889,7 @@ PATTERNS: dict[str, dict] = {
         "why": "{erp:cap} gets them as the wrong kind of document.",
         "steps": ["Ask SuperCat support to set up how these orders go to {erp}."],
         "short": "{type} orders going to {erp} as the wrong kind of document"},
+    "orders.erp_detail": {"cites": "support", "text": "{x}"},
     "orders.reply_detail": {"cites": "counts", "text": "{noun:cap} {number}: {head}."},
     "orders.reason_head": {"cites": "backlog", "text": "{reason} ({count}):"},
     "reason.reply": {"cites": "erp", "text": "{say}"},
@@ -908,6 +936,9 @@ PATTERNS: dict[str, dict] = {
                     " ({n:n:line} like it.)"},
     "page.refused_row": {"cites": "support", "text": "A row on this file was held back by a check and is listed in the "
                          "support file with the reason."},
+    "page.as_of": {"cites": "window", "text": "As of {day:day}: what the files and orders showed by the end of that "
+                   "day."},
+    "msg.line_at": {"cites": "fixrow", "text": "In the {file:lower} file that came in on {day:day}, it is line {line}."},
     "msg.cut": {"cites": "support", "text": "{n:n:line} that didn't come in from the latest file (of {day:day}) {n?wasn't|"
                 "weren't} read: the read keeps the first {cap:num} characters of each file's messages."},
     "msg.rest_loaded": {"cites": "client", "text": "The rest of the {file:lower} file came in."},
@@ -930,6 +961,15 @@ PATTERNS: dict[str, dict] = {
     "fixm.client": {"cites": "cadence", "text": "The {file:lower} file is a manual import: {value??give SuperCat the "
                     "value in the answer below, or correct|correct} {where} in the {file:lower} file and upload the "
                     "file again."},
+    "terms.option_code": {"cites": "terms", "text": "An option code is the short code each choice has in your options "
+                          "file, such as a fabric's code; Admin Console \u2192 Products \u2192 Options shows each group "
+                          "with the codes it holds."},
+    "fixm.built": {"cites": "built", "text": "SuperCat builds the {file:lower} file from your spreadsheet: "
+                   "{value??give SuperCat the value in the answer below, or correct|correct} it in your spreadsheet and "
+                   "send it to SuperCat, which builds the file again and brings it in."},
+    "fixm.support_1": {"cites": "fixrow", "text": "This is an error in eCat itself, not in your file: SuperCat "
+                       "support finds what caused it and loads the file again."},
+    "fixm.support_2": {"cites": "fixrow", "text": "Pick it in the answer below; the next file is checked again."},
     "fixm.folder": {"cites": "client", "text": "It shows on the iPad after the next pictures update."},
     "every.day": {"cites": "cadence", "text": "each day"},
     "every.weekday": {"cites": "cadence", "text": "each weekday"},
@@ -942,50 +982,109 @@ PATTERNS: dict[str, dict] = {
     # 2026-11-20, rule 3): every row can be answered on the page; the forms come from the row's catalog entry. Drawn
     # only: disabled controls in no form, nothing is sent.
     "reply.head": {"cites": "reply", "text": "Your answer:"},
-    "reply.value": {"cites": "reply", "text": "Fix it for me, with this value{what?? ({what})|}:"},
-    "reply.self_auto": {"cites": "cadence", "text": "I'll fix it in {source:my}; the next {file:lower} file is checked "
-                        "again."},
-    "reply.self_manual": {"cites": "cadence", "text": "I'll correct it in the {file:lower} file myself and upload it "
-                          "again."},
-    "reply.self_folder": {"cites": "reply", "text": "I'll upload them to the FTP pictures folder myself, each named the "
-                          "way the products file names it."},
-    "reply.self_send": {"cites": "reply", "text": "I'll send SuperCat {what} by item code."},
-    "reply.right": {"cites": "reply", "text": "{x}"},
-    "reply.right_default": {"cites": "reply", "text": "This is right as it is: stop flagging it."},
-    "reply.check_in": {"cites": "reply", "text": "{n?It's|They're} already in {erp}: stop flagging {n?it|them}."},
-    "reply.check_real": {"cites": "reply", "text": "{n?It wasn't a real order|They weren't real orders}: stop "
-                         "flagging {n?it|them}."},
-    "reply.recover": {"cites": "reply", "text": "Recover {n?it|them} for me from Order Recovery."},
-    "reply.resend": {"cites": "reply", "text": "Resend {n?it|them} for me."},
-    "reply.self_order": {"cites": "reply", "text": "I'll make the change and click Resend order myself."},
-    "reply.self_orders": {"cites": "reply", "text": "I'll make each fix and click Resend order on each one myself."},
-    "reply.order_value": {"cites": "reply", "text": "Fix it for me and resend it, with this {what}:"},
-    "reply.not_wanted": {"cites": "reply", "text": "{n?It isn't|They aren't} wanted in {erp} any more: stop flagging "
-                         "{n?it|them}."},
-    "reply.bulk_value": {"cites": "reply", "text": "One value for these {n:num}:"},
-    "reply.bulk_placeholder": {"cites": "reply", "text": "A placeholder for these {n:num}{what?? ({what})|}:"},
-    "reply.placeholder_picture": {"cites": "oneanswer", "text": "Show one placeholder picture for these {n:num}, named:"},
-    "reply.placeholder_story": {"cites": "oneanswer", "text": "Show one placeholder story for these {n:num}, with this "
-                                "text:"},
-    "reply.leave_off": {"cites": "oneanswer", "text": "Leave {n?it|them} off the iPads: stop flagging {n?it|them}."},
-    "reply.name_pictures": {"cites": "another", "text": "Name the pictures eCat already has in the products file for me "
-                            "(the names under Details), and bring it in again."},
-    "reply.name_pictures_self": {"cites": "another", "text": "I'll name them in {source:my}; the next products file is "
-                                 "checked again."},
-    "reply.rename_upload": {"cites": "another", "text": "Rename and upload them for me, then bring the products file "
-                            "in again; the names:"},
-    "reply.rename_ftp": {"cites": "another", "text": "Rename the {n:num} in the FTP pictures folder for me, to these "
-                         "names:"},
-    "reply.email_add": {"cites": "reply", "text": "Add this address for me:"},
-    "reply.self_emails": {"cites": "reply", "text": "I'll add one in Admin Console myself."},
-    "reply.self_upload": {"cites": "another", "text": "I'll upload them to the FTP pictures folder myself."},
-    "reply.self_link": {"cites": "another", "text": "I'll put a working picture link for each in the products file myself."},
-    "reply.bulk_remove": {"cites": "reply", "text": "They're old {noun}: take them out and stop flagging them."},
-    "reply.bulk_right": {"cites": "reply", "text": "For these {n:num}: {x}"},
-    "reply.setting": {"cites": "setting_box", "text": "{x}"},
-    "reply.codes": {"cites": "options", "text": "The option codes {group??group {group}|this group} should list:"},
-    "reply.codes_add": {"cites": "options", "text": "The options to add to the options file, each with its name:"},
-    "reply.self_resend": {"cites": "reply", "text": "I'll click Resend order myself."},
+    # Every choice says who acts, first (Kylor's read of the 11-25a pages, note 1): "SuperCat ...", "Your team ..." or
+    # "No change: ...", then what happens next. No "I'll", "me" or "for me". One kind of control per list: round
+    # buttons only, a value box or an attach box sitting inside its own round button (note 4 of his go).
+    "reply.value": {"cites": "reply", "text": "SuperCat corrects the {file:lower} file with this value and brings it "
+                    "in again{what?? ({what})|}:"},
+    "reply.self_auto": {"cites": "cadence", "text": "Your team fixes it in {source:your}; the next {file:lower} file "
+                        "brings the change in and is checked again."},
+    "reply.self_manual": {"cites": "cadence", "text": "Your team corrects the {file:lower} file and uploads it again; "
+                          "it is checked again when it comes in."},
+    "reply.self_sheet": {"cites": "built", "text": "Your team corrects it in your spreadsheet and sends it to "
+                         "SuperCat; SuperCat builds the {file:lower} file from it and brings it in."},
+    "reply.sheet_value": {"cites": "built", "text": "SuperCat corrects it in your spreadsheet and builds the "
+                          "{file:lower} file again, with this value{what?? ({what})|}:"},
+    "reply.self_folder": {"cites": "reply", "text": "Your team uploads them to the FTP pictures folder, each named the "
+                          "way the products file names it; they show on the iPad after the next pictures update."},
+    "reply.right": {"cites": "reply", "text": "No change: {x}"},
+    "reply.right_default": {"cites": "reply", "text": "No change: this is right as it is; this page stops flagging it."},
+    "reply.check_in": {"cites": "reply", "text": "No change: {n?it's|they're} already in {erp}; this page stops "
+                       "flagging {n?it|them}."},
+    "reply.check_real": {"cites": "reply", "text": "No change: {n?it wasn't a real order|they weren't real orders}; "
+                         "this page stops flagging {n?it|them}."},
+    "reply.recover": {"cites": "reply", "text": "SuperCat recovers {n?it|them} from Order Recovery; {n?it then goes|they "
+                      "then go} to {erp} like any new order."},
+    "reply.resend": {"cites": "reply", "text": "SuperCat resends {n?it|them} to {erp}; the Export status on the order "
+                     "then says whether it went."},
+    "reply.self_order": {"cites": "reply", "text": "Your team makes the change and clicks Resend order on the order "
+                         "in Admin Console."},
+    "reply.self_orders": {"cites": "reply", "text": "Your team makes the fix on each one and clicks Resend order on "
+                          "each in Admin Console."},
+    "reply.order_value": {"cites": "reply", "text": "SuperCat puts this {what} on the order and resends it:"},
+    "reply.not_wanted": {"cites": "reply", "text": "No change: {n?it isn't|they aren't} wanted in {erp} any more; this "
+                         "page stops flagging {n?it|them}."},
+    "reply.bulk_value": {"cites": "reply", "text": "SuperCat uses one value for all {n:num}:"},
+    "reply.leave_off": {"cites": "oneanswer", "text": "No change: leave {n?it|them} off the iPads; this page stops "
+                        "flagging {n?it|them}."},
+    "reply.name_pictures_sheet": {"cites": "built", "text": "SuperCat puts {n?the name of the picture|the names of the {n:num} pictures} eCat "
+                                  "already has in your products spreadsheet (Details lists {n?it|them}) and brings the "
+                                  "products file in again."},
+    "reply.name_pictures_self": {"cites": "another", "text": "Your team puts {n?the name of the picture|the names of the {n:num} pictures} eCat "
+                                 "already has (Details lists {n?it|them}) in the picture column in {source:your}; the next "
+                                 "products file brings them in."},
+    "reply.name_pictures_file": {"cites": "another", "text": "Your team puts {n?the name of the picture|the names of the {n:num} pictures} eCat "
+                                 "already has (Details lists {n?it|them}) in the picture column of the products file and "
+                                 "uploads it again."},
+    "reply.rename_upload": {"cites": "another", "text": "SuperCat renames {n?it|them} without brackets or slashes and "
+                            "uploads {n?it|them} again, to these names:"},
+    "reply.rename_ftp": {"cites": "another", "text": "SuperCat renames the {n:num} in the FTP pictures folder to the "
+                         "names the products file gives:"},
+    "reply.email_add": {"cites": "reply", "text": "SuperCat adds this address:"},
+    "reply.self_emails": {"cites": "reply", "text": "Your team adds an address in Admin Console \u2192 Company Settings \u2192 "
+                          "Administrative \u2192 Error email recipients."},
+    "reply.self_upload": {"cites": "another", "text": "Your team uploads the {n:num} {n?picture|pictures} to the FTP "
+                          "pictures folder under the {n?name|names} the products file gives; they show on the iPad "
+                          "after the next pictures update."},
+    "reply.self_upload_name": {"cites": "another", "text": "Your team uploads the {n:num} {n?picture|pictures} to the "
+                               "FTP pictures folder and names each in the picture column {where}."},
+    "reply.send_pictures": {"cites": "sendfile", "text": "Your team sends SuperCat the {n:num} {n?picture|pictures} "
+                            "(picture files, or web links to them), by item code; SuperCat uploads them under the "
+                            "{n?name|names} the products file gives. Attach the file:"},
+    "reply.send_pictures_name": {"cites": "sendfile", "text": "Your team sends SuperCat the {n:num} {n?picture|"
+                                 "pictures} (picture files, or web links to them), by item code; SuperCat uploads "
+                                 "them, names each in the products file and brings it in again. Attach the file:"},
+    "reply.send_pictures_auto": {"cites": "sendfile", "text": "Your team sends SuperCat the {n:num} {n?picture|"
+                                 "pictures} (picture files, or web links to them), by item code; SuperCat uploads "
+                                 "each named for its item code (such as \"{ex}\") and your team puts those names in "
+                                 "the picture column in {source:your}. Attach the file:"},
+    "reply.send_stories": {"cites": "sendfile", "text": "Your team sends SuperCat the story text, one per item code; "
+                           "SuperCat adds it to the product stories file and brings it in. Attach the file:"},
+    "reply.send_codes": {"cites": "sendfile", "text": "Your team sends SuperCat the option codes each group should "
+                         "list; SuperCat corrects the option groups file and brings it in again. Attach the file:"},
+    "reply.send_values": {"cites": "sendfile", "text": "Your team sends SuperCat the corrected {noun} ({what}); "
+                          "SuperCat corrects the {file:lower} file and brings it in again. Attach the file:"},
+    "reply.self_link": {"cites": "another", "text": "Your team puts a working web link to a picture of each in the "
+                        "picture column in {source:your}; the next products file brings them in."},
+    "reply.bulk_remove": {"cites": "reply", "text": "Your team takes these old {noun} out of the {file:lower} file "
+                          "before its next upload; this page stops flagging them."},
+    "reply.bulk_right": {"cites": "reply", "text": "No change for all {n:num}: {x}"},
+    "reply.setting": {"cites": "setting_box", "text": "SuperCat {x}"},
+    "reply.skip_quotes": {"cites": "quotes", "text": "SuperCat turns on Skip Non-Confirmed Orders, so quotes stay in "
+                          "eCat and stop going to {erp}; this page stops flagging them."},
+    "reply.codes": {"cites": "options", "text": "SuperCat lists these option codes in group {group??{group}|this "
+                    "group}:"},
+    "reply.codes_add": {"cites": "options", "text": "SuperCat adds these options to the options file, each with its "
+                        "name:"},
+    "reply.self_reupload": {"cites": "another", "text": "Your team saves {n?it|them} again as .jpg and uploads {n?it|them} "
+                            "to the FTP pictures folder under the same {n?name|names}; {n?it shows|they show} on the iPad "
+                            "after the next pictures update."},
+    "reply.feed_self_stopped": {"cites": "fixrow", "text": "Your team starts the export in your own system that sends "
+                                "the {file:lower} file again{source??|}; the next file is checked again."},
+    "reply.feed_self_empty": {"cites": "fixrow", "text": "Your team fixes the export in your own system that makes the "
+                              "{file:lower} file, so it comes with its rows{source??|}; the next file is checked again."},
+    "todo.feed_empty": {"cites": "fixrow", "text": "finds why the job that makes the {file:lower} file sends it empty, "
+                        "and runs it again; the next file is checked again."},
+    "todo.feed_stopped": {"cites": "fixrow", "text": "finds why the job that sends the {file:lower} file stopped, and "
+                          "starts it again; the next file is checked again."},
+    "where.pic_system": {"cites": "built", "text": "in {source:your}; the next products file brings the names in"},
+    "where.pic_built": {"cites": "built", "text": "of your products spreadsheet and sends it to SuperCat, which builds "
+                        "the products file again"},
+    "where.pic_upload": {"cites": "built", "text": "of the products file and uploads it again"},
+    "reply.support_order": {"cites": "fixrow", "text": "SuperCat finds why {erp} turned {n?it|them} down, fixes it "
+                            "on its side and resends {n?it|them}."},
+    "reply.self_resend": {"cites": "reply", "text": "Your team clicks Resend order on the order in Admin Console."},
+    "reply.support_fix": {"cites": "reply", "text": "SuperCat {todo}"},
 
     # ---------------------------------------------------------------- the failing value (round 2, rule 4): read from
     # the file the message came from (rules/ftp_files.py); quoted on the face, every record with its value in the toggle
@@ -1017,20 +1116,31 @@ PATTERNS: dict[str, dict] = {
     # ---------------------------------------------------------------- pictures (round 2, rules 7a and 7b): from the
     # products file, eCat's record of the pictures it took, and the FTP pictures folder (rules/picture_match.py)
     "row.quotes_waiting": {
-        "cites": "backlog",
+        "cites": "quotes",
         "opener": "{n:n:quote} ({total:money}){one?? from {first:day}| from {first:day} to {last:day}} {n?isn't|aren't} "
                   "in {erp}.",
-        "why": "The office ships and invoices orders, not quotes, so this matters only if one should have been an order.",
+        "more": ["Your eCat is set to send quotes to {erp} as well as orders (Skip Non-Confirmed Orders is off), so it "
+                 "tried to send {n?this one|these}.",
+                 "Why {n?it|they} didn't go: {why_}."],
+        "why": "If quotes don't belong in {erp}, nothing is lost, and turning the setting on stops eCat sending them; "
+               "if they do, the office can't work from {n?this quote|these quotes} in {erp} until {n?it goes|they go}.",
         "yes": "Yes, {n?it can|they can} stay out of {erp}; {n?it stays|they stay} unflagged.",
-        "steps": ["If one should be an order in {erp}, open it in Admin Console → Orders → Orders and click "
-                  "Resend order.", "Details lists each one by number."],
+        "steps": ["If quotes don't belong in {erp}: pick the answer below that has SuperCat turn on Skip Non-Confirmed "
+                  "Orders (a SuperCat staff setting), so eCat stops sending quotes to {erp}.",
+                  "If they do: make the fix the reason names, then click Resend order on {n?the quote|each one} in "
+                  "Admin Console \u2192 Orders \u2192 Orders (Details lists each by number)."],
         "short": "quotes not in {erp}"},
+    "quotes.reason_n": {"cites": "quotes", "text": "{n:num}: {reason}"},
+    "quotes.unread": {"cites": "support", "text": "{n:n:quote} didn't reach the ERP, and whether the org sends quotes "
+                      "(Skip Non-Confirmed Orders) wasn't read: not flagged."},
+    "quotes.skipped": {"cites": "support", "text": "{n:n:quote} {n?is|are} in eCat only: Skip Non-Confirmed Orders is "
+                       "on, so eCat never sends a quote; not flagged."},
     "row.no_error_emails": {
         "cites": "lead",
         "opener": "No one gets an email {cost:or}: who should?",
         "why": "Until someone notices on their own, the office isn't told.",
         "yes": "Yes, no one needs them; it stays unflagged.",
-        "steps": ["Add an address in Admin Console \u2192 Settings \u2192 Administrative \u2192 Error email recipients."],
+        "steps": ["Add an address in Admin Console \u2192 Company Settings \u2192 Administrative \u2192 Error email recipients."],
         "short": "no one gets error emails"},
     "row.empty_file": {
         "cites": "status",
@@ -1051,46 +1161,57 @@ PATTERNS: dict[str, dict] = {
                   "The next file is checked again."],
         "short": "a file that stopped coming"},
     "row.pic_unnamed": {
-        "cites": "another",
+        "cites": "picwhere",
         "opener": "{nocol??The products file is missing its picture column (ImageFileName), so {n:num} products "
                   "have none|{n:num} products have a blank picture column in the products file}: {named:comma}{more?? "
                   "and {more:num} more|}.",
-        "more": ["{found??eCat already has a picture named for {found:num} of them, such as \"{ex}\".|}",
-                 "{fam??{fam}|}", "{hid??{hid:num} more that the products file marks {how} are left out.|}"],
+        "more": ["{found??{found:num} of them already {found?has|have} a picture in eCat, named for {found?its|their} "
+                 "item code (such as \"{ex}\"): the products file just doesn't name it.|}",
+                 "{nowhere??{found??The other {nowhere:num}|{nowhere?It|They}} {nowhere?isn't|aren't} in {link??eCat|the FTP "
+                 "pictures folder or in eCat}, by item code or by another name.|}",
+                 "{hid??{hid:num} more that the products file marks {how} are left out.|}"],
         "why": "eCat finds a product's picture only by the name the products file gives it, so a rep sees these on "
                "the iPad without a picture.",
         "yes": "Yes, these are right without a picture; they stay unflagged.",
-        "steps": ["{found??Name the pictures eCat already has in the products file's picture column (ImageFileName), "
-                  "one per product, as Details lists them.|{link??Put a web link to a picture of each in the "
-                  "products file's picture column (ImageFileName), the way its other products have one.|Upload a "
-                  "picture for each to the FTP pictures folder.}}",
-                  "{found??For the rest, upload a picture for each to the FTP pictures folder and name it in the "
-                  "picture column.|{link??|Name each picture in the products file's picture column (ImageFileName).}}",
-                  "{s3}"],
+        "steps": ["{found??Put {found?the name of the picture|the names of the {found:num} pictures} eCat already has "
+                  "(Details lists {found?it|them}) in the picture column (ImageFileName){fixat}.|}",
+                  "{nowhere??{link??Put a working web link to a picture of each of the {nowhere:num} in the picture "
+                  "column{fixat}.|For the {nowhere:num} not in the folder or in eCat: upload a picture for each to the FTP "
+                  "pictures folder and name it in the picture column{found??{fixat2}|{fixat}}; or send the pictures to SuperCat, who "
+                  "uploads them.}|}",
+                  "They show on the iPad after the next pictures update. Admin Console \u2192 Admin Reports \u2192 Images "
+                  "Missing from Server is the list of products still without their pictures."],
         "short": "products the products file names no picture for"},
     "row.pic_named": {
-        "cites": "another",
+        "cites": "picwhere",
         "opener": "{n:num} products name a picture eCat doesn't have: {named:comma}{more?? and {more:num} more|}.",
-        "more": ["{renames??{renames?One of them is|{renames:num} of them are} in the FTP pictures folder under a "
-                 "different name, such as \"{have}\" where the products file says \"{want}\", so eCat "
-                 "doesn't match {renames?it|them}.|}",
-                 "{inecat??eCat already has a picture for {inecat:num} of them under a different name, such as \"{have2}\" "
-                 "where the products file says \"{want2}\".|}",
-                 "{miss??The other {miss:num} {miss?isn't|aren't} in the folder or in eCat.|}",
-                 "{fam??{fam}|}", "{again??{again:num} name a picture eCat took under that "
-                 "very name before, and it isn't showing now: Details lists them.|}",
+        "more": ["{renames??{renames:num} {renames?is|are} in the FTP pictures folder under another name, such as "
+                 "\"{have}\" where the products file says \"{want}\": eCat doesn't match {renames?it|them}.|}",
+                 "{inecat??{inecat:num} {inecat?is|are} in eCat under another name, such as \"{have2}\" where the "
+                 "products file says \"{want2}\".|}",
+                 "{miss??{split??{miss:num}|{miss?It|They}} {miss?isn't|aren't} in {link??eCat|the FTP pictures folder or in eCat}, by that "
+                 "name or another.|}",
                  "{hid??{hid:num} more that the products file marks {how} are left out.|}"],
         "why": "A rep who opens one of them on the iPad sees it without a picture.",
         "yes": "Yes, these are right without a picture; they stay unflagged.",
-        "steps": ["{renames??Rename the {renames:num} in the FTP pictures folder to the names the products file "
-                  "gives (Details lists each one).|}",
-                  "{inecat??Put the names eCat already has in the products file's picture column (ImageFileName), as "
-                  "Details lists them.|}",
-                  "{link??Open each web link the products file gives (Details lists them) and make sure it shows "
-                  "the picture: eCat fetches them after the products file comes in.|Upload the {renames??others|{inecat??others|pictures}} to the "
-                  "FTP pictures folder, each named the way the products file names it (capitals don't matter).}",
-                  "They show on the iPad after the next pictures update."],
+        "steps": ["{renames??Rename the {renames:num} in the FTP pictures folder to the names the products file gives "
+                  "(Details lists each one).|}",
+                  "{inecat??Put the {inecat:num} {inecat?name|names} eCat already has in the picture column "
+                  "(ImageFileName){fixat} (Details lists {inecat?it|them}).|}",
+                  "{miss??{link??Open each web link the products file gives (Details lists them) and fix the ones that "
+                  "don't show a picture{fixat}.|Upload the {miss:num} to the FTP pictures folder under the names the "
+                  "products file gives (capitals don't matter), or send them to SuperCat, who uploads them.}|}",
+                  "They show on the iPad after the next pictures update. Admin Console \u2192 Admin Reports \u2192 Images "
+                  "Missing from Server is the list of products still without their pictures."],
         "short": "pictures the products file names that eCat doesn't have"},
+    "fixat2.system": {"cites": "built", "text": " in {source:your}"},
+    "fixat2.built": {"cites": "built", "text": " of your products spreadsheet"},
+    "fixat2.upload": {"cites": "built", "text": " of the products file"},
+    "fixat.system": {"cites": "built", "text": " in {source:your}: the products file comes in from it {every}, so a "
+                     "change made only in eCat is overwritten by the next file"},
+    "fixat.built": {"cites": "built", "text": " of your products spreadsheet, and send it to SuperCat, who builds "
+                    "the products file from it"},
+    "fixat.upload": {"cites": "built", "text": " of the products file, and upload the file again"},
     "row.pic_left": {
         "cites": "another",
         "opener": "{n:num} {n?picture|pictures} in the FTP pictures folder for products without a picture "
@@ -1127,6 +1248,10 @@ PATTERNS: dict[str, dict] = {
     "pic.name": {"cites": "another", "text": "name \"{have}\" in the products file"},
     "pic.again": {"cites": "another", "text": "upload \"{want}\" again"},
     "pic.named": {"cites": "another", "text": "named \"{want}\", not in eCat"},
+    "pic.nowhere": {"cites": "picwhere", "text": "no picture in the FTP pictures folder or in eCat"},
+    "pic.again_support": {"cites": "support", "text": "{n:num} of the products name a picture eCat took under that "
+                          "very name before that isn't showing now: on the page they count with the pictures to upload "
+                          "again."},
     "rec.one": {"cites": "records", "text": "{items:comma}."},
     "group.fix_many": {"cites": "noadmin", "text": "List each group's option codes on its line ({lines:list})."},
     "where.lines": {"cites": "cadence", "text": "lines {lines:list}"},
@@ -1208,6 +1333,15 @@ def text(pid: str, **slots) -> str:
     if "text" not in p:
         raise NoPattern(f"{pid!r} is a row situation; it has no single sentence")
     return render(p["text"], slots)
+
+
+def no_change(yes: str) -> str:
+    """A Confirm row's yes ("Yes, these are right ...") as the first choice of its answer, who acts first: "No change:
+    these are right ..." (Kylor's read of the 11-25a pages, note 1). The one place this is said: the answer builder and
+    the gate both call it."""
+    x = re.sub(r"^Yes, ", "", yes or "")
+    x = x[:1].lower() + x[1:] if x and not x.startswith(("eCat", "SuperCat")) else x
+    return render(PATTERNS["reply.right"]["text"], {"x": x})
 
 
 def row_parts(pid: str, **slots) -> dict:

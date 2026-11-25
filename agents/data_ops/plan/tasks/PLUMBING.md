@@ -368,3 +368,59 @@ the page when the mistake comes back, and a golden case. Every row type and patt
    from Server". Knowledge base articles are linked only after they are checked against code. Gate: an Admin
    Console path with no link fails.
 10. **Wording.** The "busy" ERP reply moves the table name to Details and says sending it again should work.
+
+### Round 2, built (2026-11-25)
+
+Built as generator rules, each with a build gate (`import_account.round2_gate`, `page_gate`, `face_over`) and a seeded
+wrong case (`test_page_gates.py`, 17 new, 51 in all), and golden cases (`IA-R2-*`, 15 new; golden set v0.67, 533/533).
+Pages: private `runs/import_account_2026-11-25b/`.
+
+1. Who acts: every choice starts "SuperCat", "Your team" or "No change"; no first person; round buttons only (a value
+   or attach box inside its own button); no checkbox anywhere on a page.
+2. Every row carries its fix: the "SuperCat is fixing" status and kind are gone. A file SuperCat's job pulls from the
+   client's system (`file_origin` "system") is fixed in that system; a file SuperCat builds from the client's
+   spreadsheet ("built") is fixed in the spreadsheet; eCat's own errors are a SuperCat choice, never a promise or date.
+3. Send a file: pictures, story text, option codes and many customer values offer an attach box. Intake: below.
+4. Pictures by where they are: in the FTP folder under another name (SuperCat renames), in eCat under another name
+   (named at the file's source), nowhere (upload, or send to SuperCat). Each group's count on the face, its own choice
+   only when it has products. The versions sentence and the placeholder choice are gone. "Images Missing from Server"
+   is linked on every picture row.
+5. One reason per row: the many-reasons table is gone; a reason's orders are one row with their own answer.
+6. Quotes: flagged only where Skip Non-Confirmed Orders is off (read live; `order_exporting.rb:113`); the row says
+   the setting sends them and why these didn't go, and offers SuperCat turning it on (a superadmin setting,
+   `_superadmin_fields.html.erb:229`). L2 checked: 1 quote in 180 days, sent and refused (no ship-to 1); none
+   reached Infor.
+7. Checked against live files: a $0 order's items (new read `unsaved_items`, one org) against the latest products
+   file's Sample column; L3's two are sample orders. Pictures rows and quotes rows name the sources they read
+   (`REQUIRED_CHECKED`); a row without them fails.
+8. Plain words: "story" and "option code" are explained on the row, with where to find the codes (Admin Console →
+   Products → Options).
+9. Links: every Admin Console place on a row links to its page (host and routes from supercat_server origin/master
+   46a510e38; the org's shortname from the private key). "Settings → Administrative" corrected to "Company Settings →
+   Administrative". No knowledge base article linked this round: none was checked against code.
+10. The busy Business Central reply in plain words; its table name in Details.
+- Round 1's deferred: built: files SuperCat builds (2), scheduled files called manual (a stopped file's sender says
+  "came in each day until", its answer restarts the export), one box for many values (no "one value for all"; the
+  file choice instead), line numbers as the place (moved to Details where the file comes from a system or a
+  spreadsheet), the page date ("As of <day>" under each client). Still deferred: the client's own open issues (P11:
+  L3's Hold for Confirmation, L12's prices, L5's unused .jpeg pictures, L1's emailed orders, L4's stories age).
+- The face budget is per row (55 words visible, headline 60), replacing the page cap of 250 (the orchestrator's
+  number): one reason per row makes a page grow with its real problems.
+
+### Send a file: the intake (planned, not built)
+
+Where an attached file lands and how SuperCat uses it, for a later build. Nothing here runs today; the attach box is a
+drawing.
+1. **Where it lands.** The reply's attachment is stored against the row it answers (client, file, row key, the run's
+   day), never in the client's FTP folders directly.
+2. **What it is checked against first.** The same checks the import runs: its columns against the file type's
+   (`ecat-core-files`), every item code against the latest products file, picture files against the folder's
+   extensions and the products file's names, option codes against the options file. A failing check goes back to the
+   client as a row on the next page, with the value quoted.
+3. **What SuperCat does with it.** Per kind: pictures are uploaded to the FTP pictures folder under the names the
+   products file gives (or named for the item code, with the client told to name them at the source when the file
+   comes from their system); story text becomes the product stories file; option codes go into the option groups
+   file; customer values correct the customers file. The corrected file is imported the normal way.
+4. **Only what the next file won't undo.** On a file that comes from the client's system, SuperCat never changes the
+   file's values; it uploads pictures only, and the row says what the client changes at the source.
+5. **Closing the row.** The next page checks the data, not the reply: a row closes when the import shows the fix.

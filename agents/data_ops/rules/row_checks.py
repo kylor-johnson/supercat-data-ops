@@ -83,10 +83,8 @@ def choice_in_options(row: dict, reg, inputs: dict) -> str | None:
     and B)."""
     text = row.get("text") or ""
     boxes = re.findall(r"(?m)^\[ \] .*$", text)
-    if row.get("kind") == "supercat":
-        if boxes or "What to do:" in text or re.search(r"(?m)^\d+\. ", text):
-            return "a row SuperCat fixes asks the client a question or gives steps"
-        return None
+    if row.get("kind") == "supercat":  # round 2 (Kylor's read of the 11-25a pages): no "SuperCat is fixing" row
+        return "a \"SuperCat is fixing\" row: every row carries its fix and an answer"
     if boxes or re.search(r"(?m)^(?:\[ \] )?No, fix it", text):
         return f"a second answer drawn in the row's text: {(boxes or ['No, fix it'])[0]!r}"
     if row.get("kind") != "confirm":
@@ -97,7 +95,7 @@ def choice_in_options(row: dict, reg, inputs: dict) -> str | None:
     if row.get("yes") != want:
         return f"reply choices aren't the row's own: {row.get('yes')!r}"
     reply = row.get("reply")
-    if reply is not None and (not reply or reply[0].get("key") != "right" or reply[0].get("text") != want):
+    if reply is not None and (not reply or reply[0].get("key") != "right" or reply[0].get("text") != P.no_change(want)):
         return f"the row's yes isn't the first choice of its answer: {[o.get('text') for o in reply][:1]}"
     entry = MC.BY_ID.get((row.get("yes_src") or {}).get("entry") or "")
     if entry and entry["effect"] in MC.LOST_EFFECTS and re.search(r"(?i)nothing changes|right as it is", want):

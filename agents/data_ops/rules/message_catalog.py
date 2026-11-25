@@ -1422,7 +1422,7 @@ REPLY = {
 # cited by the server lines that read it (CODE_AT).
 SETTINGS = {
     "picture_limit": dict(setting="enable_twelve_product_images", when=("max", "6"),
-                          offer="Turn on 12 pictures per product for me (eCat then shows up to 12 for each item).",
+                          offer="turns on 12 pictures per product (eCat then shows up to 12 for each item).",
                           limit=12,
                           code=["app/models/importer.rb:81-87", "app/models/importer/product_importer_orig.rb:503",
                                 "app/models/product.rb:940"]),

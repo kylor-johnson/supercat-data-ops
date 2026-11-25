@@ -2421,3 +2421,19 @@ Class 49, Kylor's read of the 11-20d pages, round 2 (2026-11-20; plan/tasks/PLUM
 - Golden set: 12 `turn_must_contain` strings set to the new wording (headline counts, status words, the quote table,
   the rename case now an in-eCat case); 68 stored IA turns re-rendered after a check that every removed line is one of
   the changes above. All fourteen frozen inputs refreshed (empty_files, hidden). Seeded rename case moved to L5.
+
+## 2026-11-25, round 2 from Kylor's read of the 11-25a pages (general fixes, gated)
+
+Built by `evals/extract/import_account_round2_build.py` (history copy `evals/history/golden_set.before_round2_2026-11-25.json`;
+release data-ops-v0.67). Approved class: Kylor's own notes (LOCKED 46(c)).
+- Choices say who acts ("SuperCat ...", "Your team ...", "No change: ..."); round buttons only; an attach box for data
+  the client holds; no "SuperCat is fixing"; a pulled file fixed in the client's system, a built file in the
+  spreadsheet; pictures by where they are, no versions sentence or placeholder; one reason per order row; quotes by
+  the Skip Non-Confirmed Orders setting; $0 orders checked against the products file; "story" and "option code" in
+  plain words; Admin Console places linked; the busy reply's table in Details; line numbers off system files; a
+  stopped file's sender; the page's as-of day.
+- 21 cases' `turn_must_contain` / `turn_must_not_contain` strings set to the new wording (RENAMED in the script, each
+  checked on the new page); 4 cases add their opposite as a must-not (versions, placeholder, SuperCat is fixing, the
+  reasons table); 88 stored IA answers re-rendered after a check that every removed line is one of the changes above
+  (the seeded wrong pairs keep theirs); 15 new cases `IA-R2-*`, one per note. 533 cases, 533/533 plain and --strict.
+- All fourteen frozen inputs refreshed (the setup's Skip Non-Confirmed Orders, the $0 orders' items, scrubbed).

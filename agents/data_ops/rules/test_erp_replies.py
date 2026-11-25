@@ -205,7 +205,8 @@ def check_entries() -> list[str]:
         if not e["code"] or any(not re.fullmatch(r"app/[\w/.{}]+\.rb:\d+(?:-\d+)?", c) for c in e["code"]):
             bad.append(f"{i}: code cites {e['code']!r}")
         groups = set(e["rx"].groupindex)
-        slots = set(P.slots_of(e["say"]))
+        slots = set(P.slots_of(e["say"])) | set(P.slots_of(e.get("detail") or ""))  # a group said in Details only
+        # (Kylor's read of the 11-25a pages: the busy reply's table name moves off the face)
         if groups - slots:
             bad.append(f"{i}: say leaves out {sorted(groups - slots)}")
         if slots - groups:
@@ -263,8 +264,9 @@ def check_samples() -> list[str]:
         for w in BANNED:
             if w in low:
                 bad.append(f"sample {want}: says {w!r}")
+        detail = P.render(c["entry"].get("detail") or "", c["groups"])  # a value said in Details only (round 2)
         for g, v in c["groups"].items():
-            if v and ER._clean(v).rstrip(".") not in c["say"]:
+            if v and ER._clean(v).rstrip(".") not in c["say"] + " " + detail:
                 bad.append(f"sample {want}: the value of {g} ({v!r}) is not in {c['say']!r}")
     missing = set(ER.BY_ID) - used
     if missing:

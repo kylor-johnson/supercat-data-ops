@@ -2,7 +2,7 @@
  "code": "L6",
  "as_of": "2026-11-19",
  "version": "0.12",
- "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","live_days":"ok","live_latest":"ok","live_setup":"ok","live_orders_now":"not read","live_orders_waiting_now":"not read","live_unsaved_now":"not read","empty_groups":"not read","pictures_named":"not read","product_names":"ok","unsaved_orders":"ok","follows_products":"ok","order_fields":"not read","census":"ok","subscriptions":"ok"},
+ "reads": {"ledger_counts":"ok","ledger_text":"ok","cr1_count":"ok","inv":"ok","px1_context":"ok","px1_files":"ok","a1_orders":"not read","a1_waiting":"not read","a1_failed":"not read","ot6_sent":"ok","recipients":"ok","l4_held":"not read","live_days":"ok","live_latest":"ok","live_setup":"ok","live_orders_now":"not read","live_orders_waiting_now":"not read","live_unsaved_now":"not read","unsaved_items":"not read","empty_groups":"not read","pictures_named":"not read","product_names":"ok","unsaved_orders":"ok","follows_products":"ok","order_fields":"not read","census":"ok","subscriptions":"ok"},
  "text_from": "2026-09-27",
  "messages": [
   ["warning","Line 44: Product not found, record ignored., BaseItemCode=ITEM-3805"],
@@ -5337,7 +5337,7 @@
  "context_read_on": "2026-11-18",
  "settings": {"export_type":"","skip_nonconfirmed":false,"error_email_recipient_count":4,"order_email_recipient_count":1,"backup_order_email_recipient_count":0},
  "latest": {"Customers":{"event":2085761,"at":"2026-11-19 08:13:48","fatal":0,"lines":1,"warnings":1,"cut":false,"msgs":[201,458]},"Images":{"event":2062500,"at":"2026-11-05 01:26:12","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[2457]},"Inventory":{"event":2085761,"at":"2026-11-19 08:13:48","fatal":0,"lines":0,"warnings":250,"cut":true,"msgs":[0,2464,2465,2466,2467,2468,2469,2470,2471,2472,2473,2474,2475,2476,2477,2478,2479,2480,2481,2482,2483,2484,2485,2486,2487,2488,2489,2490,2491,2492]},"Portal Invoices":{"event":2085765,"at":"2026-11-19 08:19:15","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Portal Orders":{"event":2085765,"at":"2026-11-19 08:19:15","fatal":0,"lines":0,"warnings":1,"cut":false,"msgs":[261]},"Product Stories":{"event":2058739,"at":"2026-11-02 21:02:31","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Products":{"event":2081815,"at":"2026-11-16 21:45:26","fatal":0,"lines":0,"warnings":0,"cut":false,"msgs":[]},"Sales Data":{"event":2085765,"at":"2026-11-19 08:19:15","fatal":0,"lines":50,"warnings":1,"cut":true,"msgs":[429,430,210,211,212,2493,213,214,215,216,497,217,218,219,220,221,222,223,224,225,226,227,431,270,271,272,273,274,275,276,498,277]}},
- "setup": {"order_export":false,"ipad_emails_orders":true,"sales_portal":true,"options_used":true,"option_groups":4,"item_script":null},
+ "setup": {"order_export":false,"ipad_emails_orders":true,"sales_portal":true,"options_used":true,"option_groups":4,"item_script":null,"skip_nonconfirmed":false},
  "live": true,
  "orders": {"by_type":null,"waiting":null,"failed":null,"sent_stored":{"orders_sent":427,"stored":420,"repeats_same_total":4,"open_changed_revisions":0,"open_nothing_stored":3,"open_with_draft":3,"open_restorable_from_admin":2},"held":null},
  "ftp": {"set":"ftp_2026-11-20","found":true},

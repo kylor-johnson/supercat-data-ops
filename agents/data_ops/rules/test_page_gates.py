@@ -61,9 +61,9 @@ def main() -> int:
     fixed = ia.real_names("Orders to Exporter X3: exporter X3 answered; X3 is down.", key)
     if fixed != "Orders to Pseudoerp: Pseudoerp answered; Pseudoerp is down." or ia.page_gate(fixed, private=True):
         fails.append(f"real_names: {fixed!r}")
-    over = {"headline": [{"text": "word " * (P.FACE_WORDS + 1)}], "lines": []}
-    if ia.face_words(over)[0] <= P.FACE_WORDS:
-        fails.append("an over-budget face is not caught")
+    over = {"code": "X", "headline": [{"text": "word " * (P.HEAD_WORDS + 1)}], "lines": []}
+    if not ia.face_over(over):
+        fails.append("an over-budget headline is not caught")
     for page, what in (("<details><summary>Why</summary></details>", "an empty toggle"),
                        ("<p>Notes: ________</p>", "a Notes box")):
         if not ia.page_gate(page, private=False):
@@ -75,7 +75,7 @@ def main() -> int:
             fails.append(f"count gate: {what} not caught")
     for f in fails:
         print("PAGE GATES FAIL: " + f)
-    print(f"PAGE GATES: {'FAIL' if fails else 'PASS'} (face budget {P.FACE_WORDS}, {len(P.BANNED)} flagged phrases, "
+    print(f"PAGE GATES: {'FAIL' if fails else 'PASS'} (face budget {P.ROW_FACE_WORDS} a row, {len(P.BANNED)} flagged phrases, "
           f"private names, PLUMBING E row gates, Kylor's Nov 20 rules 1 to 9 and one answer per row with {SEEDED} seeded "
           f"wrong cases)")
     return 1 if fails else 0
@@ -114,6 +114,10 @@ def seeded_rows(acc: dict, fails: list) -> None:
 
 
 SEEDED = 0
+
+
+def _has_steps(r) -> bool:
+    return bool(re.search(r"(?m)^\d+\. ", r["text"]))
 
 
 def _row(accs, code, pred):
@@ -170,8 +174,8 @@ def seeded_replies(accs: dict, fails: list) -> None:
     case("rule 3: a list with no answer for all of it", "L2",
          lambda ln, r: r["kind"] == "attention" and (r.get("records") or {}).get("n", 0) > 1,
          lambda ln, r: r.update(reply=[o for o in r["reply"] if not o["key"].startswith("bulk:")]))
-    case("rule 3: a SuperCat row with an answer", "L7", lambda ln, r: r["kind"] == "supercat",
-         lambda ln, r: r.update(reply=[{"kind": "radio", "text": "x", "value": None, "key": "self"}]))
+    case("round 2, note 14: a \"SuperCat is fixing\" row", "L7", lambda ln, r: r["kind"] == "attention",
+         lambda ln, r: r.update(kind="supercat"))
     case("rule 3: no 'I'll fix it in my system' on a scheduled file", "L13", auto,
          lambda ln, r: r.update(reply=[o for o in r["reply"] if o["key"] != "self"]))
     # rule 5: every record in the toggle
@@ -184,14 +188,12 @@ def seeded_replies(accs: dict, fails: list) -> None:
     case("rule 5: a part list that doesn't say so", some,
          lambda ln, r: any(d.get("pattern") == "rec.some" for d in r.get("details") or []),
          lambda ln, r: [d.update(short=0) for d in r["details"] if d.get("pattern") == "rec.some"])
-    # rule 6: the backlog table
+    # round 2, note 7 (it replaces rule 6's table): one reason per row
     roll = lambda ln, r: r.get("pattern") == "row.rollup"  # noqa: E731
-    case("rule 6: a backlog with no table", "L2", roll,
-         lambda ln, r: r.update(text="\n".join(x for x in r["text"].split("\n") if not x.startswith("| "))))
-    case("rule 6: a table row with no what-to-do", "L7", roll,
-         lambda ln, r: r.update(text=re.sub(r"(?m)^(\| [^|]+ \| [^|]+ \| ).*$", r"\1 ", r["text"], count=1)))
-    case("rule 6: table counts that don't add up", "L2", roll,
-         lambda ln, r: r.update(text=r["text"].replace("| 5 orders |", "| 6 orders |", 1)))
+    case("one reason per row: a table of reasons on a row", "L2", roll,
+         lambda ln, r: r.update(text=r["text"].replace("\n", "\n| Why | Orders | What to do\n", 1)))
+    case("one reason per row: the list split by reason", "L7", roll,
+         lambda ln, r: r["details"].insert(0, {"text": "Reason (2):", "pattern": "orders.reason_head"}))
     # rule 8: the setting that solves it
     lim = lambda ln, r: r.get("entry") == "picture_limit"  # noqa: E731
     case("rule 8: the picture setting not offered", "L11", lim,
@@ -240,11 +242,50 @@ def seeded_replies(accs: dict, fails: list) -> None:
     anyrow = lambda ln, r: r.get("fix_mode") == "auto"  # noqa: E731
     case("rule 2: the client's system named with its trailing clause", None, anyrow,
          lambda ln, r: r.update(text=r["text"] + "\nMake the change in your catalog API, with the price list merged in."))
-    fam_ = lambda ln, r: (r.get("pictures") or {}).get("families")  # noqa: E731
-    case("rule 7b: versions found and not said", "L10", fam_,
-         lambda ln, r: r.update(text="\n".join(x for x in r["text"].split("\n") if " version" not in x)))
+    pics = lambda ln, r: (r.get("reply_src") or {}).get("type") == "pictures" and \
+        (r["reply_src"].get("groups") or {}).get("nowhere")  # noqa: E731
+    case("round 2, note 4: the versions-of-items sentence is back", "L10", pics,
+         lambda ln, r: r.update(text=r["text"] + "\n2 of them are versions of 2 items."))
+    case("round 2, note 4: a placeholder choice", "L10", pics,
+         lambda ln, r: r["reply"].append({"kind": "value", "text": "SuperCat shows one placeholder picture:",
+                                          "value": "", "key": "bulk:placeholder"}))
+    case("round 2, note 4: a choice for an empty group", "L8", pics,
+         lambda ln, r: r["reply"].append({"kind": "value", "text": "SuperCat renames them:", "value": "x",
+                                          "key": "rename"}))
+    case("round 2, note 3: data the client holds with no file to send", "L10", pics,
+         lambda ln, r: r.update(reply=[o for o in r["reply"] if o["kind"] != "file"]))
+    case("round 2, note 4 (of his go): a checkbox beside round buttons", "L5",
+         lambda ln, r: any(o["key"] == "check:in" for o in r["reply"]),
+         lambda ln, r: [o.update(kind="check") for o in r["reply"] if o["key"] == "check:in"])
+    case("round 2, note 1: a choice in the first person", "L1", lambda ln, r: r["kind"] == "attention",
+         lambda ln, r: r["reply"].append({"kind": "radio", "text": "I'll make the change myself.", "value": None,
+                                          "key": "self"}))
+    case("round 2, note 1: a choice that doesn't say who acts", "L1", lambda ln, r: r["kind"] == "attention",
+         lambda ln, r: r["reply"].append({"kind": "radio", "text": "Resend it for me.", "value": None, "key": "we"}))
+    case("round 2, note 14: a row with no fix step", "L7", lambda ln, r: r["kind"] == "attention" and _has_steps(r),
+         lambda ln, r: r.update(text="\n".join(x for x in r["text"].split("\n") if not re.match(r"^\d+\. ", x))))
+    built = lambda ln, r: (r.get("reply_src") or {}).get("origin") == "built"  # noqa: E731
+    case("round 2, note 2: a file SuperCat builds told to upload it again", "L4", built,
+         lambda ln, r: r.update(text=r["text"] + "\n4. Correct the products file and upload the file again."))
+    sysr = lambda ln, r: r.get("fix_mode") == "auto"  # noqa: E731
+    case("round 2, note 2: SuperCat offers a change the next file overwrites", "L7", sysr,
+         lambda ln, r: r["reply"].append({"kind": "value", "text": "SuperCat corrects the file with this value:",
+                                          "value": "", "key": "value", "pid": "reply.value"}))
+    q = lambda ln, r: r.get("pattern") == "row.quotes_waiting"  # noqa: E731
+    case("round 2, note 8: quotes without the setting offered", "L2", q,
+         lambda ln, r: r.update(reply=[o for o in r["reply"] if not o["key"].startswith("setting:")]))
+    case("round 2, note 10: a pictures row that didn't read eCat's pictures", "L5", pics,
+         lambda ln, r: r.update(checked=["products_file"]))
+    case("round 2, notes 11 and 18: a story with no plain words", "L4",
+         lambda ln, r: r.get("pattern") == "row.no_story",
+         lambda ln, r: r.update(text="\n".join(x for x in r["text"].split("\n") if not x.startswith("A story is"))))
+    case("round 2: a date promised", "L1", lambda ln, r: r["kind"] == "attention",
+         lambda ln, r: r["reply"].append({"kind": "radio", "text": "SuperCat fixes it within 2 days.", "value": None,
+                                          "key": "we"}))
     # the drawing sends nothing: a form, a button or a live control fails the page
-    for page, what in (("<form action='x'><input type='text' disabled></form>", "a form"),
+    for page, what in (("<p>Open Admin Console → Orders → Orders.</p>", "round 2, note 9: an Admin Console place with no link"),
+                       ("<input type='checkbox' disabled>", "round 2: a checkbox on the page"),
+                       ("<form action='x'><input type='text' disabled></form>", "a form"),
                        ("<input type='checkbox'>", "a live control"), ("<button>Send</button>", "a button")):
         cases.append(what)
         if not ia.page_gate(page, private=False):

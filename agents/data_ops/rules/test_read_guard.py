@@ -41,6 +41,7 @@ READS: dict[str, object] = {
     "bc_do_06_sent_not_stored.LIVE_SQL": (("audit_log_entries", "created_at"), {"from": FROM, "to": TO}),
     "import_account_reads.PRODUCT_NAMES_SQL": (None, {"items": ["A-1", "B-2"]}),  # the import account's names read
     "import_account_reads.UNSAVED_ORDERS_SQL": (("audit_log_entries", "created_at"), {"from": FROM, "to": TO}),
+    "import_account_reads.UNSAVED_ITEMS_SQL": (("audit_log_entries", "created_at"), {"from": FROM, "to": TO}),
     # the import account v0.6 (LOCKED 52): Kylor's 7 reads
     "fleet_line.FLEET_ALL_SQL": (("import_events", "created_at"), {"from": FROM, "to": TO, "last2": "2026-10-06", "from10": "2026-10-06",
                                                                   "from30": "2026-10-06", "day_ago": "2026-10-06"}),  # the fleet line

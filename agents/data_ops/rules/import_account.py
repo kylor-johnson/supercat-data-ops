@@ -71,7 +71,7 @@ PERIOD_DAYS = 30
 # The fixed status words (LOCKED 52(b), replacing the Stop 1 set; "Live" replaces "Set at setup" on a v0.7 page,
 # LOCKED 53(a)). "Can't see" is never a status: a file that came in is judged by what came in, and what couldn't be read
 # goes to the page's "What we couldn't check" section.
-STATUS = ("Up to date", "Needs attention", "Confirm", "SuperCat is fixing", "Set at setup", "Not set up", "Live")
+STATUS = ("Up to date", "Needs attention", "Confirm", "Set at setup", "Not set up", "Live")  # round 2: no "SuperCat is fixing"
 OLD_STATUS = ("Flowing", "Needs a look", "Missed", "Expected", "Not sent", "Can't see", "Set up")  # never a status now
 # A file's rhythm (LOCKED 52(a)), from its data_in line's "rhythm" in the client context record.
 RHYTHMS = ("automated", "by_hand", "set_at_setup", "follows_products")
@@ -218,7 +218,10 @@ def setup_of(row: dict | None) -> dict | None:
             "sales_portal": bool(row.get("sales_portal")),
             "options_used": bool(row.get("imports_options")) or int(row.get("options") or 0) > 0,
             "option_groups": int(row.get("option_groups") or 0),
-            "item_script": {"option_sets": sets, "every_sort_value": every} if script.strip() else None}
+            "item_script": {"option_sets": sets, "every_sort_value": every} if script.strip() else None,
+            # Skip Non-Confirmed Orders (a superadmin setting; order_exporting.rb:113): on, eCat sends only confirmed
+            # orders and never a quote (round 2, note 8: quotes are flagged only where the org sends them)
+            "skip_nonconfirmed": bool(row["skip_nonconfirmed"]) if "skip_nonconfirmed" in row else None}
 
 
 V07_DAY = "2026-11-18"
@@ -242,7 +245,7 @@ def _v07_reads(raw: Path, org: int, status: dict) -> dict:
 
 
 def collect(raw: Path, code: str, as_of: str, live: Path | None = None, ftp: Path | None = None,
-            pictures: Path | None = None) -> dict:
+            pictures: Path | None = None, more: Path | None = None) -> dict:
     """The account's inputs for one client from the saved reads, and, when live is given, the reads made at build time
     (rules/import_account_reads.py --batch live; LOCKED 56(b)): each file's loads through the build day, the latest
     load of each file with its messages, the org's setup, and the orders as they stand. No network, no database."""
@@ -256,6 +259,18 @@ def collect(raw: Path, code: str, as_of: str, live: Path | None = None, ftp: Pat
         for name in LIVE_READS:
             lv[name], status["live_" + name.removeprefix("live_")] = _read(live, name, org)
     extra = {}  # the reads of PLUMBING cause 5, beside the live reads: empty option groups and picture names
+    # round 2 (note 10): the items on $0 orders not saved in eCat, to check against the products file before flagging
+    for d_ in [x for x in (more, live) if x is not None]:
+        rows_, st_ = _read(d_, "unsaved_items", org)
+        if rows_ is not None:
+            extra["unsaved_items"] = [{"number": r["number"], "items": [
+                {k: i.get(k) for k in ("itemNumber", "quantity", "itemPrice")}
+                for i in (json.loads(r["items"]) if isinstance(r["items"], str) else r["items"]) if isinstance(i, dict)]}
+                for r in rows_]  # item codes only, no descriptions; a list, so the scrub tokens the order numbers
+            status["unsaved_items"] = st_
+            break
+    else:
+        status["unsaved_items"] = "not read"
     if live is not None and (live.parent / EXTRA_DIR).is_dir():
         d = live.parent / EXTRA_DIR
         rows, status["empty_groups"] = _read(d, "empty_groups", org)
@@ -429,6 +444,13 @@ def value_key(feed: str, at: str, entry: str, line) -> str:
     return f"{feed}|{str(at)[:19]}|{entry}|{line or ''}"
 
 
+def _num0(x: str) -> bool:
+    try:
+        return float(str(x).replace("$", "").replace(",", "")) == 0
+    except ValueError:
+        return False
+
+
 def ftp_checks(inputs: dict, code: str, as_of: str, ftp: Path, pictures: Path | None, follows: dict | None) -> dict:
     org = ORGS[code]
     short = FF.load_codes(ftp).get(code)
@@ -452,6 +474,27 @@ def ftp_checks(inputs: dict, code: str, as_of: str, ftp: Path, pictures: Path | 
                 v.pop("raw", None)
                 values[k] = v
     out["values"] = values
+    if ss is not None and ss.files and inputs.get("unsaved_items"):  # round 2, note 10: each $0 order's items in the
+        # latest products file: there or not, marked a sample, and priced $0 at every price level reps order from
+        f = ss.latest("products.csv", as_of)
+        if f:
+            head, recs = ss.records(f)
+            ic = next((i for i, h in enumerate(head) if h in ("baseitemcode", "itemnumber", "item")), None)
+            scol = next((i for i, h in enumerate(head) if h == "sample"), None)
+            pcs = [i for i, h in enumerate(head) if re.match(r"price_?[a-z0-9]", h)]  # the price levels (Price_<code>)
+            by = {r[ic].strip(): r for r in recs.values() if ic is not None and len(r) > ic}
+            zi = []
+            for o_ in inputs["unsaved_items"]:
+                zi.append({"number": o_["number"], "items": []})
+                for it in o_["items"]:
+                    code_ = str(it.get("itemNumber") or "").strip()
+                    r = by.get(code_)
+                    prices = [r[i] for i in pcs if r is not None and len(r) > i and r[i].strip()] if r else []
+                    zi[-1]["items"].append({"item": code_, "in_file": r is not None,
+                                    "sample": bool(r is not None and scol is not None and len(r) > scol and
+                                                   r[scol].strip().upper() in ("Y", "YES", "TRUE", "1")),
+                                    "zero": bool(prices) and all(_num0(x) for x in prices)})
+            out["zero_items"] = {"file": f["path"].name, "orders": zi}
     if ss is None or not ss.files:
         return out
     # a file that came in with its headings and no rows (the red team of the 11-24b pages, P1): the latest saved copy of
@@ -695,6 +738,8 @@ def scrub(inputs: dict, erp_code: str | None = None) -> dict:
         for k in ("number", "customer", "customer_num", "rep_first", "rep_last"):
             if o.get(k) and o.get(k).strip() and "test" not in o[k].lower():
                 names.add(o[k].strip())
+    for o in d.get("unsaved_items") or []:  # round 2: the $0 orders read for their items
+        names.add(str(o["number"]))
     for r in (d.get("follows") or {}).get("rows") or []:
         items.add(r["item"])
         r["name"] = "Product " + r["item"] if r.get("name") else ""
@@ -1197,16 +1242,37 @@ def build(inputs: dict, rec: dict) -> dict:
 
 
 def _fit_face(acc: dict) -> None:
-    """Long lists go in the toggle (the face budget, P.FACE_WORDS): over budget, a row's optional face lines (a
-    pictures row's versions line, then its other-name line) fold under its toggle, the last row first, until the page
-    fits. Nothing is dropped: the line stays in the row, folded."""
-    rows = [r for ln in _lead(acc) for r in ln["rows"] if r.get("face_optional")]
-    while face_words(acc)[0] > P.FACE_WORDS:
-        r = next((r for r in reversed(rows) if set(r.get("face_optional") or []) & set(r["face"])), None)
-        if r is None:
-            return
-        drop = next(i for i in r["face_optional"] if i in r["face"])
-        r["face"] = [i for i in r["face"] if i != drop]
+    """Long lists go in the toggle (the face budget, P.ROW_FACE_WORDS): a row over it folds its optional face lines
+    under its toggle, the last one first, until it fits. Nothing is dropped: the line stays in the row, folded."""
+    for ln in _lead(acc):
+        for r in ln["rows"]:
+            while row_face_words(r) > P.ROW_FACE_WORDS and set(r.get("face_optional") or []) & set(r["face"]):
+                drop = next(i for i in reversed(r["face_optional"]) if i in r["face"])
+                r["face"] = [i for i in r["face"] if i != drop]
+
+
+def _words(x: str) -> int:  # a word has a letter or a digit: a table's "|" is a cell edge, not a word
+    return sum(1 for w in x.split() if re.search(r"\w", w))
+
+
+def row_face_words(r: dict) -> int:
+    return sum(_words(x) for x in face_lines(r))
+
+
+def face_over(acc: dict) -> list[str]:
+    """What breaks the face budget (round 2): a row whose face is over P.ROW_FACE_WORDS, or a headline over
+    P.HEAD_WORDS."""
+    out = []
+    head = sum(_words(s["text"]) for s in acc["headline"])
+    if head > P.HEAD_WORDS:
+        out.append(f"{acc['code']}: headline {head} words, over {P.HEAD_WORDS}")
+    for ln in _lead(acc):
+        for r in ln["rows"]:
+            n = row_face_words(r)
+            if n > P.ROW_FACE_WORDS:
+                out.append(f"{acc['code']} {ln['file']}: a row shows {n} words, over {P.ROW_FACE_WORDS}: "
+                           f"{r['text'][:70]!r}")
+    return out
 
 
 # ------------------------------------------------------------------------------------------------ the answer and the list
@@ -1215,7 +1281,7 @@ def _fit_face(acc: dict) -> None:
 # record lists them all in its Details toggle. Both are drawings: disabled controls in no form, nothing is sent.
 CHECK_STEP = re.compile(r"^(?:\d+\. )?(?:Check whether|Look for|Check that|Confirm with)\b")
 REAL_STEP = re.compile(r"^(?:\d+\. )?Confirm with the reps? who sent")
-REPLY_KINDS = ("radio", "check", "value", "setting")
+REPLY_KINDS = ("radio", "value", "file")  # round 2: round buttons only (Kylor's go, note 4)
 SHOW_RECORDS_TEXT = 60  # the run record (page_text) prints this many of a row's records; the page lists them all
 
 
@@ -1223,11 +1289,39 @@ def _steps_of(r: dict) -> list[str]:
     return [x for x in r["text"].split("\n") if re.match(r"^\d+\. ", x)]
 
 
+DOES = re.compile(r"(^|\band |\bthen |, )(find|fix|run|correct|add|take|check|set|load|put|ask)\b", re.I)
+
+
+def does(todo: str) -> str:
+    """A SuperCat to-do ("Find why ... and fix it") as what SuperCat does ("finds why ... and fixes it"), for a choice
+    that starts with SuperCat (round 2, note 1)."""
+    out = DOES.sub(lambda m: m.group(1) + m.group(2).lower() + ("es" if m.group(2).lower() in ("fix",) else "s"), todo)
+    return out[:1].lower() + out[1:]
+
+
+def _mover_ours(dv: dict) -> bool:
+    """SuperCat moves this file (builds it or pulls it), by the context record's mover line (as _in_line reads it)."""
+    mover = str((dv or {}).get("mover", ""))
+    return "SuperCat" in mover and "client" not in mover.split("SuperCat")[0]
+
+
+def file_origin(line: dict | None = None, *, ours=None, cad: dict | None = None) -> str:
+    """Where a file's values are fixed (Kylor's read of the 11-25a pages, notes 2 and 16): "system" when it comes in on
+    a schedule from the client's system, whether the client sends it or SuperCat's job pulls it (a change made only in
+    eCat is overwritten by the next file, so the fix is in that system); "built" when SuperCat builds it by hand from
+    the client's spreadsheet (the fix is in that spreadsheet); "upload" when the client uploads it by hand."""
+    ours = line.get("ours") if ours is None and line else ours
+    cad = cad if cad is not None else (line or {}).get("cadence")
+    if cad and cad.get("kind") == "scheduled":
+        return "system"
+    return "built" if ours else "upload"
+
+
 def _attach_reply(pg, line: dict, r: dict) -> None:
-    """The row's answer (rule 3): a list of drawn controls, each {kind, text, value, key}, every label a pattern's."""
+    """The row's answer (rule 3; round 2, notes 1 and 4): one list of round buttons, each {kind, text, value, key}, each
+    label a pattern's and each starting with who acts (SuperCat, your team, or no change). kind: "radio"; "value" (a
+    round button with a box to type in); "file" (a round button with an attach box). Never a checkbox."""
     r["reply"] = []
-    if r["kind"] == "supercat":
-        return
     cites = list(r["cites"])
     src = r.get("reply_src") or {}
     n_rec = (r.get("records") or {}).get("n") or 1
@@ -1237,16 +1331,26 @@ def _attach_reply(pg, line: dict, r: dict) -> None:
     def add(kind, pid, value=None, key=None, extra=(), **slots):
         assert kind in REPLY_KINDS, kind
         r["reply"].append({"kind": kind, "text": pg.p(pid, cites + list(extra), part="row", **slots)["text"],
-                           "value": value, "key": key or pid})
+                           "value": value, "key": key or pid, "pid": pid})
+
+    def right(x):  # the row's own yes, said as "No change: ..." (who acts, first)
+        x = re.sub(r"^Yes, ", "", x or "")
+        return x[:1].lower() + x[1:] if x and not x.startswith(("eCat", "SuperCat")) else x
 
     steps = _steps_of(r)
     if r["kind"] == "confirm":  # one answer per row: "this is right as it is" is its first choice (the row's own yes)
-        add("radio", "reply.right", key="right", x=r.get("yes") or "")
-    if src.get("type") == "message":
+        add("radio", "reply.right", key="right", x=right(r.get("yes")))
+    t = src.get("type")
+    if t == "message":
         e = MC.BY_ID[src["entry"]]
         conf = MC.reply_of(e)
         slots = MC._slots(src["feed"], src["groups"])
         mode = src.get("mode")
+        if mode == "support":  # eCat's own error: SuperCat's work, offered as a choice, never a promise (note 3)
+            add("radio", "reply.support_fix", key="we", todo=src["todo"])
+            add("radio", "reply.right_default" if e["effect"] not in MC.LOST_EFFECTS else "reply.leave_off",
+                key="right", n=n_rec)
+            return
         if conf.get("codes") and conf.get("prefill") == "codes":  # rule 9: the missing codes, filled in from the
             # messages themselves, for the options file
             add("value", "reply.codes_add", value=", ".join(src.get("codes") or []), key="codes:add",
@@ -1254,13 +1358,18 @@ def _attach_reply(pg, line: dict, r: dict) -> None:
         elif conf.get("codes"):  # rule 9: a box for the missing codes, one per group the row names
             for g in src.get("group_codes") or [""]:
                 add("value", "reply.codes", value="", key=f"codes:{g}", group=g, extra=[pg.code_(g)] if g else [])
+        if conf.get("codes") and mode in ("manual", "built"):  # the codes are the client's: send them as a file
+            add("file", "reply.send_codes", key="send")
         if mode == "manual" and conf["value"]:  # filled in only where the fix is mechanical (rule 4: a corrected
             # email, a text shortened to fit); otherwise empty, with the bad value on the row's face
-            add("value", "reply.value", value=src.get("prefill") or "", key="value",
+            add("value", "reply.value", value=src.get("prefill") or "", key="value", file=line["file"],
+                what=P.render(conf["value"], slots), extra=[pg.code_(src["prefill"])] if src.get("prefill") else [])
+        elif mode == "built" and conf["value"]:
+            add("value", "reply.sheet_value", value=src.get("prefill") or "", key="value", file=line["file"],
                 what=P.render(conf["value"], slots), extra=[pg.code_(src["prefill"])] if src.get("prefill") else [])
         setting_ = MC.setting_for(e, src["groups"])
         if setting_:  # rule 8: the setting eCat's own code reads for this message, cited by its lines
-            add("check", "reply.setting", key="setting:" + setting_["setting"], x=setting_["offer"],
+            add("radio", "reply.setting", key="setting:" + setting_["setting"], x=setting_["offer"],
                 extra=[pg.fact(f"{setting_['setting']} ({', '.join(setting_['code'])})", kind="org", metric="code_behavior",
                                source="server_code"), pg.fact(setting_["limit"], kind="item", metric="limit",
                                                               source="server_code")])
@@ -1269,93 +1378,118 @@ def _attach_reply(pg, line: dict, r: dict) -> None:
             add("radio", "reply.self_auto", key="self", source=src["source"], file=line["file"])
         elif mode == "manual":
             add("radio", "reply.self_manual", key="self", file=line["file"])
+        elif mode == "built":
+            add("radio", "reply.self_sheet", key="self", file=line["file"])
         elif mode == "folder":
             add("radio", "reply.self_folder", key="self")
+        if mode == "manual" and conf["value"] and n_rec > 1 and not conf.get("codes"):
+            # values the client holds for many records: one file of them (note 3), and one value for all only where
+            # one value can be right for all (the deferred "one box for many values")
+            add("file", "reply.send_values", key="send", noun=r["records"]["noun"], file=line["file"],
+                what=P.render(conf["value"], slots) if "{" not in conf["value"] else "the value for each")
         if n_rec > 1:  # a list: one answer for all of it
             for b in conf["bulk"]:
-                if b == "value" and mode == "manual":
+                if b == "value" and mode == "manual" and src.get("one_value"):
                     add("value", "reply.bulk_value", value="", key="bulk:value", n=n_rec)
-                elif b == "placeholder" and mode == "manual":
-                    add("value", "reply.bulk_placeholder", value="", key="bulk:placeholder", n=n_rec, what="")
-                elif b == "remove":
-                    add("radio", "reply.bulk_remove", key="bulk:remove", noun=r["records"]["noun"])
+                elif b == "remove" and mode in ("manual", "built"):
+                    add("radio", "reply.bulk_remove", key="bulk:remove", noun=r["records"]["noun"], file=line["file"])
                 elif b == "right" and e.get("yes") and r["kind"] == "attention":
                     add("radio", "reply.bulk_right", key="bulk:right", n=n_rec,
-                        x=MC.yes_text(e, src["feed"], src["groups"]))
+                        x=right(MC.yes_text(e, src["feed"], src["groups"])))
         if r["kind"] == "attention":
             if e.get("yes"):
-                add("radio", "reply.right", key="right", x=MC.yes_text(e, src["feed"], src["groups"]))
+                add("radio", "reply.right", key="right", x=right(MC.yes_text(e, src["feed"], src["groups"])))
             elif e["effect"] in MC.LOST_EFFECTS:  # a record eCat refused is never "right as it is": it stays off
                 add("radio", "reply.leave_off", key="right", n=n_rec)
             else:
                 add("radio", "reply.right_default", key="right")
-    elif src.get("type") == "follow":
-        what = src["what"]
+    elif t == "follow":
+        what, origin = src["what"], src.get("origin") or ("built" if src.get("ours") else "upload")
         if what == "picture":
-            add("radio", "reply.self_send" if src["ours"] else "reply.self_upload" if src.get("unnamed") else
-                "reply.self_folder", key="self", what="the pictures")
-            add("value", "reply.placeholder_picture", value="", key="bulk:placeholder", n=n_rec)
+            add("radio", "reply.self_folder", key="self")
+            add("file", "reply.send_pictures", key="send", n=n_rec)
         elif what == "story":
-            add("radio", "reply.self_send" if src["ours"] else "reply.self_manual", key="self",
-                what="the story text", file="Product stories")
-            add("value", "reply.placeholder_story", value="", key="bulk:placeholder", n=n_rec)
+            if origin == "built":
+                add("file", "reply.send_stories", key="send")
+            else:
+                add("radio", "reply.self_manual", key="self", file="Product stories")
+                add("file", "reply.send_stories", key="send")
         else:
             add("radio", "reply.self_manual", key="self", file=line["file"])
             add("radio", "reply.right_default", key="right")
-    elif src.get("type") == "pictures":  # round 2, rule 7a: the pictures rows, by what each one proposes
-        kind_ = src["what"]
-        if kind_ == "unnamed":
-            if src.get("found"):
-                if src["mode"] == "auto":
-                    add("radio", "reply.name_pictures_self", key="self", source=src["source"])
+    elif t == "pictures":  # round 2: one choice per group of products, shown only when the group has products in it
+        g, origin = src.get("groups") or {}, src.get("origin") or "upload"
+        where = P.text("where.pic_" + origin, source=src.get("source") or "")
+        if g.get("rename"):
+            add("value", "reply.rename_ftp", value=", ".join(src["renames"]), key="rename", n=g["rename"],
+                extra=[pg.code_(x) for x in src["renames"]])
+        if g.get("inecat"):
+            pid = {"system": "reply.name_pictures_self", "built": "reply.name_pictures_sheet",
+                   "upload": "reply.name_pictures_file"}[origin]
+            add("radio", pid, key="name", n=g["inecat"], source=src.get("source") or "")
+        if g.get("nowhere"):
+            n = g["nowhere"]
+            if src.get("link"):  # pictures named by web link: the link is fixed where the products file comes from
+                add("radio", "reply.self_link", key="self", source=src.get("source") or "")
+            elif src["what"] == "named":  # the products file already names them: only the pictures are missing
+                add("radio", "reply.self_upload", key="self", n=n)
+                add("file", "reply.send_pictures", key="send", n=n)
+            else:  # named nowhere: a picture and its name in the products file, at the file's source
+                add("radio", "reply.self_upload_name", key="self", n=n, where=where)
+                if origin == "system":
+                    add("file", "reply.send_pictures_auto", key="send", n=n, source=src.get("source") or "",
+                        ex=src.get("ex_name") or "ITEM.jpg")
                 else:
-                    add("radio", "reply.name_pictures", key="we")
-            add("radio", "reply.self_link" if src.get("link") else "reply.self_upload", key="self:upload")
-            add("value", "reply.placeholder_picture", value="", key="bulk:placeholder", n=n_rec)
-        elif kind_ == "named":
-            if src.get("renames"):
-                add("value", "reply.rename_ftp", value=", ".join(src["renames"]), key="rename",
-                    n=len(src["renames"]), extra=[pg.code_(x) for x in src["renames"]])
-            if src.get("found"):
-                if src.get("mode") == "auto":
-                    add("radio", "reply.name_pictures_self", key="self", source=src["source"])
-                else:
-                    add("radio", "reply.name_pictures", key="we")
-            add("radio", "reply.self_link" if src.get("link") else "reply.self_upload", key="self:upload")
-            add("value", "reply.placeholder_picture", value="", key="bulk:placeholder", n=n_rec)
-        else:  # the folder's leftovers
+                    add("file", "reply.send_pictures_name", key="send", n=n, where=where)
+        if src["what"] == "left":
             if src.get("renames"):
                 add("value", "reply.rename_upload", value=", ".join(src["renames"]), key="rename",
-                    extra=[pg.code_(x) for x in src["renames"]])
-            add("radio", "reply.self_upload", key="self:upload")
-    elif src.get("type") == "orders":
+                    n=len(src["renames"]), extra=[pg.code_(x) for x in src["renames"]])
+            if src.get("failed"):  # a picture eCat couldn't read: saved again as .jpg, under the same name
+                add("radio", "reply.self_reupload", key="self", n=src["failed"])
+            else:
+                add("radio", "reply.self_folder", key="self")
+    elif t == "orders":
         erp, n, reps = src["erp"], src["n"], src["replies"]
         if any(x.get("check") for x in reps) or any(CHECK_STEP.match(x) and not REAL_STEP.match(x) for x in steps):
-            add("check", "reply.check_in", key="check:in", n=n, erp=erp)
+            add("radio", "reply.check_in", key="check:in", n=n, erp=erp)
         if any(x.get("real") for x in reps) or any(REAL_STEP.match(x) for x in steps):
-            add("check", "reply.check_real", key="check:real", n=n)
-        if len(reps) == 1 and reps[0].get("value"):
+            add("radio", "reply.check_real", key="check:real", n=n)
+        if len(reps) == 1 and reps[0].get("value") and n == 1:
             add("value", "reply.order_value", value="", key="value", what=P.render(reps[0]["value"], {"erp": erp}))
         wes = {x.get("we") for x in reps}
         if len(wes) == 1 and next(iter(wes)):
-            add("radio", next(iter(wes)), key="we", n=n)
+            add("radio", next(iter(wes)), key="we", n=n, erp=erp)
         selfs = [x.get("self") for x in reps if x.get("self")]
         if selfs:
             add("radio", "reply.self_orders" if n > 1 or src.get("mixed") else selfs[0], key="self")
         if r["kind"] == "attention" and not any(o["key"] == "check:real" for o in r["reply"]):
             add("radio", "reply.not_wanted", key="right", n=n, erp=erp)
-    elif src.get("type") == "emails":  # who should get error emails: an address box (the red team of the 11-24b pages)
+    elif t == "quotes":  # round 2, note 8: the setting sends quotes; offer turning it on, or a resend for this one
+        add("radio", "reply.skip_quotes", key="setting:skip_nonconfirmed_orders", erp=src["erp"])
+        add("radio", "reply.self_order" if src["n"] == 1 else "reply.self_orders", key="self")
+    elif t == "emails":  # who should get error emails: an address box (the red team of the 11-24b pages)
         add("value", "reply.email_add", value="", key="value")
         add("radio", "reply.self_emails", key="self")
-    else:  # a row with no catalog entry of its own: its check steps as boxes, the client's own fix, and "right"
+    elif t == "feed":  # a file that came in empty or stopped: the fix is where the file is made
+        origin = src.get("origin")
+        if src.get("ours"):
+            add("radio", "reply.support_fix", key="we", todo=P.text("todo.feed_" + src["what"], file=line["file"]))
+        else:
+            add("radio", "reply.feed_self_" + src["what"], key="self", file=line["file"], source=src.get("source") or
+                "the client's own system")
+        if r["kind"] == "attention":
+            add("radio", "reply.right_default", key="right")
+    else:  # a row with no catalog entry of its own: its check steps as choices, the client's own fix, and "right"
         if any(CHECK_STEP.match(x) for x in steps):
-            add("check", "reply.check_in", key="check:in", n=1, erp=line.get("erp") or "your system")
+            add("radio", "reply.check_in", key="check:in", n=1, erp=line.get("erp") or "your system")
         cad = line.get("cadence")
-        if line.get("ours"):  # SuperCat builds this file: the client sends SuperCat the change
-            add("radio", "reply.self_send", key="self", what="the change")
-        elif cad and cad["kind"] == "scheduled":
+        origin = file_origin(line) if cad else None
+        if origin == "built":
+            add("radio", "reply.self_sheet", key="self", file=line["file"])
+        elif origin == "system":
             add("radio", "reply.self_auto", key="self", source="the client's own system", file=line["file"])
-        elif cad:
+        elif origin == "upload":
             add("radio", "reply.self_manual", key="self", file=line["file"])
         else:
             add("radio", "reply.self_order", key="self")
@@ -1517,9 +1651,9 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
         parts.append("why")
     numbered = [f"{i}. " + pg.say(t, cites, part="row", gate_as=f"{i}. {t}", _pid=f"{pid}:steps")["text"]
                 for i, t in enumerate(pp.get("steps", []), 1)]
-    if kind == "supercat":  # SuperCat's to fix: no reply boxes and no steps for the client (PLUMBING E, B); the client
-        face = [i for i in face if i == 0 or out[i] == slots.get("val")]  # acts on none of it: the issue and its
-        # value show, the "same for N more" folds (the face budget, 2026-11-25)
+    if kind not in KIND_STATUS:  # round 2 (Kylor's read of the 11-25a pages, notes 2 and 14): no "SuperCat is fixing"
+        # row; every row carries its fix and an answer
+        raise ValueError(f"a row of kind {kind!r}: every row is Needs attention or Confirm, with its fix")
     else:
         # one answer per row (the orchestrator's read of the 11-20e pages): the fix is plain numbered steps; a Confirm
         # row's yes is the first choice of the row's one answer list (_attach_reply), never a box of its own here
@@ -1544,7 +1678,9 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
         parts.append("record")
         on_record = ""
     short = pp.get("short", "")
-    return {"kind": kind, "text": "\n".join(out), "face": face, "cites": cites, "parts": parts, "details": list(details),
+    optional = [i for i in face if i and out[i] == slots.get("same")]  # folds first when a row is over its cap
+    return {"kind": kind, "text": "\n".join(out), "face": face, "face_optional": optional, "cites": cites,
+            "parts": parts, "details": list(details),
             "short": short, "many": pp.get("many") or short, "v07": True, "conds": conds, "pattern": pid,
             "conditions": states, "shown_conditions": shown, "on_record": on_record,
             "yes": pp.get("yes") if kind == "confirm" else None,
@@ -1552,8 +1688,8 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
                                                                                                list))}}}
 
 
-KIND_ORDER = ("attention", "confirm", "supercat")
-KIND_STATUS = {"attention": "Needs attention", "confirm": "Confirm", "supercat": "SuperCat is fixing"}
+KIND_ORDER = ("attention", "confirm")
+KIND_STATUS = {"attention": "Needs attention", "confirm": "Confirm"}  # round 2: every row carries its fix
 
 
 def _add_row(line: dict, r: dict) -> None:
@@ -1666,6 +1802,8 @@ def _empty_row(pg, inputs, field, line, ef) -> None:
     r = row7(pg, "attention", "row.empty_file", slots, cites, conds="file_again",
              record=_on_record(pg, pg.known, None, f"empty_{field}"))
     r["short"] = P.text("short.empty")
+    r["reply_src"] = {"type": "feed", "what": "empty", "ours": bool(line.get("ours")),
+                      "source": dv.get("source") or "the client's own system"}
     _add_row(line, r)
 
 
@@ -1688,6 +1826,12 @@ def _stopped_row(pg, inputs, field, line, last) -> None:
                                                  "every": P.text("every." + cad["every"])}, cites, conds="file_again",
              record=_on_record(pg, pg.known, None, f"stopped_{field}"))
     r["short"] = P.text("short.stopped")
+    dv = (inputs.get("_data_in") or {}).get(field) or {}
+    r["reply_src"] = {"type": "feed", "what": "stopped", "ours": bool(line.get("ours")),
+                      "source": dv.get("source") or "the client's own system"}
+    # round 1's deferred P3: a file that came on a schedule until it stopped is never called a manual import
+    line["sender"] = P.text("sender.stopped", every=P.text("every." + cad["every"]), last=str(lastd))
+    line["said"] = [x for x in line["said"] if x.get("pattern") != "rhythm.manual"]
     _add_row(line, r)
 
 
@@ -1976,7 +2120,7 @@ def _follow(pg, inputs, field, line, last) -> None:
     records = {"noun": "products", "all": list(dict.fromkeys(all_items)), "n": n,
                "names": {i: (pg.names.get(i) or {}).get("name") for i in all_items if (pg.names.get(i) or {}).get("name")}}
     reply_src = {"type": "follow", "what": what, "ours": bool(ours), "folder": BRINGS.get(field) == "picture",
-                 "unnamed": names_none}
+                 "unnamed": names_none, "origin": file_origin(line)}
     if what == "stock":  # a file set at setup: the count is a detail
         if whole:
             line["details"].append(pg.p("count.stock_gap", cites[:2], n=n, total=fr["active"]))
@@ -2065,45 +2209,53 @@ def _pictures_rows(pg, inputs, field, line) -> None:
                                     names=[f["name"] for f in pc["left"]]))
     rec_cite = lambda n, scope: pg.num(n, "item", source="live_table", scope=scope)  # noqa: E731
 
+    # where the picture names are fixed: where the products file comes from (round 2, note 2)
+    p_ours = _mover_ours(dv)
+    origin = file_origin(ours=p_ours, cad=pcad)
+    src_name = dv.get("source") or "the client's own system"
+    fixat = P.text("fixat." + origin, source=src_name, every=P.text("every." + pcad["every"]) if pcad.get("every")
+                   else "")
+    fixat2 = P.text("fixat2." + origin, source=src_name)
+    origin_cite = pg.fact(f"the products file came in on {pcad['days']} of the last {pcad['of']} days "
+                          f"({pcad['kind']}); {'SuperCat moves it' if p_ours else 'the client sends it'}",
+                          kind="feed", metric="rhythm", source="import_log")
+    link_file = any(re.match(r"(?i)https?://", v.get("want") or "") for v in items.values())  # names by web link
+    checked = ["products_file", "ecat_pictures", "ftp_pictures"]  # the three places every picture row reads (note 4)
+
     # 1. named none in the products file
     un = by["unnamed"] + by["unnamed_found"]
     if un:
         un.sort()
         shown = un[:SHOW_VALUES]
-        found = by["unnamed_found"]
+        found = sorted(by["unnamed_found"])
+        nowhere = sorted(by["unnamed"])
         ex = found[0] if found else None
-        fam_text, fam_cites, fam_recs = _fam_line(pg, fam, set(un))
-        mode = "auto" if pcad["kind"] == "scheduled" else "manual"
-        s3 = P.text("fixm.client_auto", file="Products", source=dv.get("source") or "the client's own system",
-                    every=P.text("every." + pcad["every"])) if mode == "auto" else \
-            P.text("fixm.client", file="Products", where="the picture column", value=False)
         cites = [rec_cite(len(un), "unnamed"), pg.num(total, "item", "total", source="live_table")] + \
             [pg.code_(c) for c in shown] + ([rec_cite(len(un) - len(shown), "unnamed_more")] if len(un) > len(shown)
                                             else []) + \
             ([rec_cite(len(found), "unnamed_found"), pg.code_(items[ex]["have"])] if found else []) + \
-            fam_cites + [pg.fact("eCat finds a product's picture only by the name the products file gives it",
-                                 kind="org", metric="code_behavior", source="server_code"),
-                         pg.fact(f"the products file came in on {pcad['days']} of the last {pcad['of']} days "
-                                 f"({pcad['kind']})", kind="feed", metric="rhythm", source="import_log")]
-        link_file = any(re.match(r"(?i)https?://", v.get("want") or "") for v in items.values())  # names by web link
+            ([rec_cite(len(nowhere), "unnamed_nowhere")] if nowhere else []) + \
+            [pg.fact("eCat finds a product's picture only by the name the products file gives it",
+                     kind="org", metric="code_behavior", source="server_code"), origin_cite]
         slots = {"nocol": not pc["has_column"], "link": link_file, "n": len(un), "total": total, "named": shown,
                  "more": len(un) - len(shown), "found": len(found), "ex": items[ex]["have"] if ex else "",
-                 "exc": ex or "", "fam": fam_text, "s3": s3, "val": items[ex]["have"] if ex else "",
-                 "hid": len(hid["un"]), "how": hid_how}
+                 "nowhere": len(nowhere), "fixat": fixat, "fixat2": fixat2, "hid": len(hid["un"]), "how": hid_how,
+                 "face_text": ""}
         if hid["un"]:
             cites.append(rec_cite(len(hid["un"]), "hidden_unnamed"))
         r = row7(pg, "confirm", "row.pic_unnamed", slots, cites, conds="pictures_unnamed",
                  record=_on_record(pg, inputs.get("_known"), None, "pictures"))
         txt = r["text"].split("\n")
         r["face"] = sorted(set(r["face"]) | {i for i, x in enumerate(txt) if i and x and
-                                               (x.startswith("eCat already has") or x == fam_text)})
-        r["face_optional"] = [i for i, x in enumerate(txt) if i and x and x == fam_text] + \
-            [i for i, x in enumerate(txt) if i and x.startswith("eCat already has")]
-        proposals = {c: P.text("pic.rec", code=c, name=items[c]["have"]) for c in found}
-        r.update(records={"noun": "products", "all": un, "n": len(un), "values": {c: items[c]["have"] for c in found}},
-                 reply_src={"type": "pictures", "what": "unnamed", "found": bool(found), "mode": mode, "link": link_file,
-                            "source": dv.get("source") or "the client's own system"},
-                 pictures={"proposals": list(proposals.values()), "families": fam_recs, "unnamed": True})
+                                               (" already ha" in x and "named for" in x or ", by item code or by another name." in x)})
+        r["face_optional"] = [i for i in r["face"] if i]
+        says = {c: P.text("pic.rec", code=c, name=items[c]["have"]) for c in found}
+        says.update({c: P.text("pic.nowhere") for c in nowhere})
+        r.update(records={"noun": "products", "all": un, "n": len(un), "values": says},
+                 reply_src={"type": "pictures", "what": "unnamed", "origin": origin, "link": link_file,
+                            "source": src_name, "groups": {"inecat": len(found), "nowhere": len(nowhere)},
+                            "ex_name": (shown[0] + ".jpg") if shown else ""},
+                 pictures={"proposals": [says[c] for c in found], "families": [], "unnamed": True}, checked=checked)
         _add_row(line, r)
         line["items_named"] += shown
     # 2. named a picture eCat doesn't have
@@ -2114,33 +2266,34 @@ def _pictures_rows(pg, inputs, field, line) -> None:
         renf = [c for c in ren if items[c]["act"] == "rename"]  # in the FTP folder under another name: rename there
         rene = [c for c in ren if items[c]["act"] != "rename"]  # eCat already has it: name it in the products file
         again = sorted(by["named_same"])
+        miss = sorted(by["named_missing"] + again)  # not anywhere eCat reads it: upload (again)
         ex = renf[0] if renf else None
         ex2 = rene[0] if rene else None
-        fam_text, fam_cites, fam_recs = _fam_line(pg, fam, set(nm))
         cites = [rec_cite(len(nm), "named_missing")] + [pg.code_(c) for c in shown] + \
             ([rec_cite(len(nm) - len(shown), "named_more")] if len(nm) > len(shown) else []) + \
             ([rec_cite(len(renf), "renames"), pg.code_(items[ex]["have"]), pg.code_(items[ex]["want"])] if renf
              else []) + ([rec_cite(len(rene), "in_ecat"), pg.code_(items[ex2]["have"]), pg.code_(items[ex2]["want"])]
                          if rene else []) + \
-            ([rec_cite(len(by["named_missing"]), "named_not_there")] if ren and by["named_missing"] else []) + \
+            ([rec_cite(len(miss), "named_not_there")] if miss else []) + \
             ([rec_cite(len(hid["nm"]), "hidden_named")] if hid["nm"] else []) + \
-            ([rec_cite(len(again), "again")] if again else []) + \
-            fam_cites + [pg.fact("eCat finds a picture by the name the products file gives it, without case",
-                                 kind="org", metric="code_behavior", source="server_code")]
+            [pg.fact("eCat finds a picture by the name the products file gives it, without case",
+                     kind="org", metric="code_behavior", source="server_code"), origin_cite]
         link = any(re.match(r"(?i)https?://", items[c].get("want") or "") for c in nm)  # pictures named by web link
         slots = {"n": len(nm), "named": shown, "more": len(nm) - len(shown), "renames": len(renf),
                  "have": items[ex]["have"] if ex else "", "want": items[ex]["want"] if ex else "",
                  "inecat": len(rene), "have2": items[ex2]["have"] if ex2 else "",
                  "want2": items[ex2]["want"] if ex2 else "", "hid": len(hid["nm"]), "how": hid_how,
-                 "miss": len(by["named_missing"]) if ren else 0, "fam": fam_text, "again": len(again),
-                 "link": link}
+                 "miss": len(miss), "split": bool(renf or rene), "fixat": fixat, "link": link}
+        if again:
+            line["support"].append(pg.p("pic.again_support", [rec_cite(len(again), "again")], n=len(again)))
         r = row7(pg, "confirm", "row.pic_named", slots, cites, conds="pictures_link" if link else "pictures_named",
                  record=_on_record(pg, inputs.get("_known"), None, "pictures"))
         txt = r["text"].split("\n")
         r["face"] = sorted(set(r["face"]) | {i for i, x in enumerate(txt) if i and x and
-                                               (" under a different name" in x or x == fam_text)})
-        r["face_optional"] = [i for i, x in enumerate(txt) if i and x and x == fam_text] + \
-            [i for i, x in enumerate(txt) if i and " under a different name" in x]
+                                               (" under another name" in x or ", by that name or another." in x)})
+        r["face_optional"] = [i for i in r["face"] if i]
+        if not (renf or rene):  # one group only: the opener says it all; the "anywhere" line stays as the check
+            pass
 
         def says_(c):
             v = items[c]
@@ -2152,11 +2305,11 @@ def _pictures_rows(pg, inputs, field, line) -> None:
             return P.text("pic.named", want=v["want"])
         says = {c: says_(c) for c in nm}
         names_ = [items[c]["want"] for c in renf]  # the reply renames in the folder: always to the products file's name
-        mode_ = "auto" if pcad["kind"] == "scheduled" else "manual"
         r.update(records={"noun": "products", "all": nm, "n": len(nm), "values": says},
-                 reply_src={"type": "pictures", "what": "named", "link": link, "renames": names_,
-                            "found": bool(rene), "mode": mode_, "source": dv.get("source") or "the client's own system"},
-                 pictures={"proposals": [says[c] for c in ren], "families": fam_recs, "unnamed": False})
+                 reply_src={"type": "pictures", "what": "named", "link": link, "renames": names_, "origin": origin,
+                            "source": src_name, "groups": {"rename": len(renf), "inecat": len(rene),
+                                                           "nowhere": len(miss)}},
+                 pictures={"proposals": [says[c] for c in ren], "families": [], "unnamed": False}, checked=checked)
         _add_row(line, r)
         line["items_named"] += shown
     # 3. pictures left in the FTP folder for these products
@@ -2179,8 +2332,8 @@ def _pictures_rows(pg, inputs, field, line) -> None:
                  record=_on_record(pg, inputs.get("_known"), None, "pictures"))
         says = {c: P.text("pic.rec", code=items[c]["left"], name=items[c]["want"]) if items[c]["why"] in
                 ("brackets", "extension") else P.text("pic.again", want=items[c]["want"]) for c in fl}
-        r.update(records={"noun": "products", "all": fl, "n": len(fl), "values": says},
-                 reply_src={"type": "pictures", "what": "left",
+        r.update(records={"noun": "products", "all": fl, "n": len(fl), "values": says}, checked=checked,
+                 reply_src={"type": "pictures", "what": "left", "failed": len(groups_["failed"]) + len(groups_["empty"]),
                             "renames": [items[c]["want"] for c in fl if items[c]["why"] in ("brackets", "extension")]},
                  pictures={"proposals": [says[c] for c in fl if items[c]["why"] in ("brackets", "extension")],
                            "families": [], "unnamed": False})
@@ -2652,7 +2805,8 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
         line["support"].append(dict(pg.p("msg.support", cites, say=_third(hit["say"]), n=n_now, others=0,
                                          named=[]), values=MC.values(hit)))
         return
-    fixer = "supercat" if (e["fixer"] == "client" and line.get("ours")) else e["fixer"]
+    fixer = e["fixer"]  # round 2 (note 16): a file SuperCat's job pulls from the client's system is fixed there; the
+    # "SuperCat is fixing" status is gone, and a file SuperCat builds is fixed in the client's spreadsheet (file_origin)
     dv = (inputs.get("_data_in") or {}).get(field) or {}
     cad = line.get("cadence") or feed_cadence(inputs, field, _d(pg.as_of))
     more = []
@@ -2678,6 +2832,8 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
         cites += vc
     if val_line:
         more.append(val_line)
+    if str(e["id"]).startswith("option_group"):  # round 2, note 18: what an option code is and where to find them
+        more.append(P.text("terms.option_code"))
     if e["effect"] == "line_refused" and not latest["fatal"]:  # the rows after it: did the rest of the file load?
         more.append(P.text("msg.rest_loaded", file=line["file"]))
     why = MC.why(e, field, hit["groups"])
@@ -2685,21 +2841,34 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
     slots = {"say": say, "matters": why, "same": same, "m1": more[0] if more else "",
              "m2": more[1] if len(more) > 1 else "", "m3": more[2] if len(more) > 2 else "",
              "short": MC.SHORT[e["effect"]], "face_text": face_text, "val": val_line}
-    if fixer in ("supercat", "nobody"):  # SuperCat's to fix: one status, no question to the admin (PLUMBING E, B)
+    if fixer in ("supercat", "nobody"):  # eCat's own error: the fix is SuperCat's work, offered as a choice the
+        # client picks, never a promise or a date (round 2, notes 2 and 3)
         todo = MC.todo_text(e, field, hit["groups"])
         line["support"].append(pg.p("msg.todo", cites, todo=todo, say=_third(hit["say"])))
-        r = row7(pg, "supercat", "row.supercat", slots, cites, conds="file_again",
-                 record=_on_record(pg, known, used, f"message_{entry}"))
+        slots.update(s1=P.text("fixm.support_1"), s2=P.text("fixm.support_2"),
+                     yes=MC.yes_text(e, field, hit["groups"]) if row == "confirm" and e.get("yes") else "")
+        r = row7(pg, row if row in ("attention", "confirm") else "attention", "row.message", slots, cites,
+                 conds="file_again", record=_on_record(pg, known, used, f"message_{entry}"))
+        r["fix_mode"] = "support"
     else:
         # the fix follows how the file arrives, read from its own history (rule 2): on a schedule from the client's
         # system, fixed there; a manual file, the value to SuperCat or the file corrected
-        mode = "folder" if field in MC.FOLDERS else ("auto" if cad["kind"] == "scheduled" else "manual")
+        origin = file_origin(line, cad=cad)
+        mode = "folder" if field in MC.FOLDERS else {"system": "auto", "built": "built", "upload": "manual"}[origin]
+        if mode in ("auto", "built"):  # round 1's deferred P9: a line number is a place only in a file the client
+            # edits by hand; where the file comes from their system or their spreadsheet, it moves to Details
+            at_line = LINE_AT.search(slots["say"])
+            if at_line:
+                slots["say"] = LINE_AT.sub("", slots["say"], count=1)
+                details_line = pg.p("msg.line_at", cites, line=at_line.group(1), file=line["file"], day=latest["at"])
+                line.setdefault("_line_details", {})[id(slots)] = details_line
         cites.append(pg.fact(f"the {line['file'].lower()} file came in on {cad['days']} of the last {cad['of']} days "
                              f"({cad['kind']})", kind="feed", metric="rhythm", source="import_log"))
         where = P.text("where.line", line=hit["groups"]["line"]) if hit["groups"].get("line") else P.text("where.that")
         s2 = P.text("fixm.folder") if mode == "folder" else \
             P.text("fixm.client_auto", file=line["file"], source=dv.get("source") or "the client's own system",
                    every=P.text("every." + cad["every"])) if mode == "auto" else \
+            P.text("fixm.built", file=line["file"], value=bool(MC.reply_of(e)["value"])) if mode == "built" else \
             P.text("fixm.client", file=line["file"], where=where,
                    value=bool(MC.reply_of(e)["value"] or MC.reply_of(e).get("codes")))
         many_lines = (rec_says or {}).get("\0lines") or []
@@ -2714,7 +2883,9 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
         slots.update(s1=fix1, s2=s2,
                      yes=MC.yes_text(e, field, hit["groups"]) if row == "confirm" else "")
         r = row7(pg, row, "row.message", slots, cites, conds="file_again",
-                 record=_on_record(pg, known, used, f"message_{entry}"))
+                 record=_on_record(pg, known, used, f"message_{entry}"),
+                 details=[(line.get("_line_details") or {}).pop(id(slots))] if id(slots) in
+                 (line.get("_line_details") or {}) else ())
         if row == "confirm":
             r["yes_src"] = {"entry": entry, "feed": field, "groups": hit["groups"]}
         r["fix_mode"] = mode
@@ -2743,6 +2914,7 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
                 codes.append(v.strip())
     r["reply_src"] = {"type": "message", "entry": entry, "feed": field, "groups": hit["groups"], "mode":
                       r.get("fix_mode"), "source": dv.get("source") or "the client's own system",
+                      "todo": does(MC.todo_text(e, field, hit["groups"])) if r.get("fix_mode") == "support" else "",
                       "codes": list(dict.fromkeys(codes)), "prefill": prefill,
                       "group_codes": [c for c in (_group_code(inputs, hit, x, latest["at"], field) for x in
                                                   sorted({int(x[1]) for x in others_lines
@@ -2756,6 +2928,7 @@ def _say_entry(pg, inputs, field, line, entry, state, gs, latest, known, used) -
     line["items_named"] += [v for v in shown if v]
 
 
+LINE_AT = re.compile(r" \(line (\d+) of the [a-z ]+ file\)")  # "Customer X (line 3141 of the customers file)"
 LINE_DRAWING = re.compile(r"line[_ -]?drawing", re.I)  # a black-and-white line drawing, by its picture name
 
 
@@ -2898,7 +3071,7 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
     notes = [_say_known(pg, k) for k in _match_known(known, "orders", "note", used)]
     _waiting_rows(pg, line, fresh, older, erp, inputs, known, used)
     if quotes_:
-        _quotes_row(pg, line, quotes_, erp)
+        _quotes_row(pg, line, quotes_, erp, inputs)
     if went:
         line["support"].append(_went_detail(pg, went, erp))
     line["support"] += notes  # what tickets already say about these orders: for support, never the lead (LOCKED 52(d))
@@ -2976,20 +3149,51 @@ def _order_head(pg, w, key=("total", "created_at", "bill_to_company_name"), writ
     return P.text("orders.head", total=float(w[key[0]] or 0), noun=_noun(w), customer=cust, day=when), cites
 
 
-def _quotes_row(pg, line, qs, erp) -> None:
-    """Quotes that never went to the ERP: one Confirm row, apart from the orders (the red team of the 11-24b pages)."""
+def _quotes_row(pg, line, qs, erp, inputs=None) -> None:
+    """Quotes that didn't reach the ERP (round 2, Kylor's read of the 11-25a pages, note 8): flagged only where the org
+    sends quotes (Skip Non-Confirmed Orders off, order_exporting.rb:113, read live); the row says the setting sends
+    them, why these didn't go, and offers turning the setting on. Where the setting is on, eCat never sends a quote and
+    nothing is flagged; where it wasn't read, nothing is flagged and the support file says so."""
+    skip = ((inputs or {}).get("setup") or {}).get("skip_nonconfirmed")
+    if skip is None:
+        line["unchecked"].append(pg.p("quotes.unread", [pg.num(len(qs), "order", source="live_table",
+                                                               scope="quotes_waiting")], n=len(qs)))
+        return
+    if skip:
+        line["support"].append(pg.p("quotes.skipped", [pg.num(len(qs), "order", source="live_table",
+                                                              scope="quotes_waiting")], n=len(qs)))
+        return
     qs = sorted(qs, key=lambda w: w["created_at"])
     total = sum(float(w.get("total") or 0) for w in qs)
+    setting_ = pg.fact("Skip Non-Confirmed Orders is off, so eCat sends quotes on to the ERP (live setup read; "
+                       "app/services/order_exporting.rb:113)", kind="org", metric="code_behavior", source="server_code")
     cites = [pg.num(len(qs), "order", source="live_table", scope="quotes_waiting"), pg.day(qs[0]["created_at"]),
              pg.day(qs[-1]["created_at"]), pg.fact(f"${total:,.2f}", kind="order", metric="amount", source="live_table"),
-             pg.fact("eCat sends a quote on to the ERP only when its order type is one the export takes", kind="org",
-                     metric="code_behavior", source="server_code")]
+             setting_]
+    by = {}
+    for w in qs:  # why each one didn't go: the ERP's own answer, from the catalog (never composed here)
+        k = _guard(pg, line, f"quote {w.get('order_number')}", lambda w=w: _order_key(pg, w, erp))
+        if k is None:
+            continue
+        by.setdefault(_lower1(_first_sentence(k["say"]), erp), []).append(w)
+        cites += [pg.code_(v) for v in k["values"]]
+    groups = sorted(by.items(), key=lambda x: -len(x[1]))
+    if len(groups) == 1:
+        why_ = groups[0][0]
+    else:
+        why_ = "; ".join(P.text("quotes.reason_n", n=len(g), reason=rsn) for rsn, g in groups)
+        cites += [pg.num(len(g), "order", source="live_table", scope="quotes_reason") for _r, g in groups]
     r = row7(pg, "confirm", "row.quotes_waiting", {"n": len(qs), "total": total, "first": qs[0]["created_at"],
-                                                   "last": qs[-1]["created_at"], "erp": erp,
-                                                   "one": _d(qs[0]["created_at"]) == _d(qs[-1]["created_at"])},
-             cites, conds="resend",
-             record=_on_record(pg, pg.known, None, "quotes"))
+                                                   "last": qs[-1]["created_at"], "erp": erp, "why_": why_,
+                                                   "one": _d(qs[0]["created_at"]) == _d(qs[-1]["created_at"]),
+                                                   "face_text": ""},
+             cites, conds="resend", record=_on_record(pg, pg.known, None, "quotes"))
+    txt = r["text"].split("\n")
+    r["face"] = sorted(set(r["face"]) | {i for i, x in enumerate(txt) if x.startswith("Your eCat is set")})
+    r["face_optional"] = [i for i in r["face"] if i]
     r["records"] = {"noun": "orders", "all": [w["order_number"] for w in qs], "n": len(qs)}
+    r["reply_src"] = {"type": "quotes", "erp": erp, "n": len(qs)}
+    r["checked"] = ["setup_skip_nonconfirmed", "orders_waiting"]
     _add_row(line, r)
 
 
@@ -3047,7 +3251,8 @@ def _order_key(pg, w, erp, n: int = 1) -> dict:
     return {"key": hit["entry"]["id"] + "|" + hit["say"], "say": hit["say"], "matters": hit["entry"]["matters"],
             "steps": ER.steps(hit["entry"], erp, n), "row": hit["row"], "kind": hit["kind"],
             "values": [v for v in hit["groups"].values() if v], "entry": hit["entry"],
-            "do": ER.do_line(hit["entry"], erp, hit["say"]), "reply": ER.reply_for(hit["entry"])}
+            "do": ER.do_line(hit["entry"], erp, hit["say"]), "reply": ER.reply_for(hit["entry"]),
+            "detail": P.render(hit["entry"]["detail"], hit["groups"]) if hit["entry"].get("detail") else ""}
 
 
 def _step_slots(steps: list[str]) -> dict:
@@ -3087,7 +3292,9 @@ def _rollup(pg, parts, erp, known=(), used=None, multi=False, scope="stuck_older
                       P.text("older.count_mixed", orders=len(g) - q, quotes=q), todo))
     slots = {"count": count, "money": not multi, "total": total, "first": when[0], "last": when[-1], "erp": erp,
              "kinds": P.text("older.count_kinds", orders=len(ws) - quotes, quotes=quotes),
-             "all": len(ws), "reasons": "", "listed": "", "matters": k["matters"],
+             "all": len(ws), "reasons": "", "listed": "",
+             "matters": k["matters"] if re.search(r"\b(?:[Rr]eps?|iPads?|office)\b", k["matters"]) else
+             k["matters"].rstrip(".") + ". " + P.text("rollup.office", erp=erp),
              "short": P.text("rollup.short", erp=erp), **_step_slots(k["steps"])}
     listed = []
     # more than one reason: the Details list goes reason by reason, in the table's order, so "each order with its
@@ -3103,12 +3310,12 @@ def _rollup(pg, parts, erp, known=(), used=None, multi=False, scope="stuck_older
             head, hc = _order_head(pg, w, key, written=_written(known, w, used))
             number = w.get("order_number") or w.get("number")
             listed.append(pg.p("orders.reply_detail", [pg.code_(number)] + hc, noun=_noun(w), number=number, head=head))
+    if len(parts) != 1:  # one reason per row (round 2, note 7): the many-reasons table is gone
+        raise ValueError(f"a row of {len(parts)} reasons: one reason per row")
+    slots["reason"] = _lower1(_reason_core(_first_sentence(parts[0][0]["say"])), erp)  # its own words, plural-safe
     row = row7(pg, k["row"], "row.rollup", slots, cites, record=_on_record(pg, known, used, "older_orders"),
                conds="older", details=listed)
-    tl = [pg.p("table.head", cites, part="row")["text"]] + \
-        [pg.p("table.row", cites, part="row", reason=a, count=b, todo=c)["text"] for a, b, c in table]
-    _insert_lines(row, 1, tl, face=True)
-    row["table"] = [{"reason": a, "orders": b, "todo": c} for a, b, c in table]
+    row["table"] = []
     row["reply_src"] = {"type": "orders", "erp": erp, "n": len(ws),
                         "replies": [kk.get("reply") or ER.reply_for(kk["entry"]) for kk, _g in parts],
                         "mixed": len(parts) > 1}
@@ -3129,6 +3336,11 @@ def _insert_lines(r: dict, at: int, lines: list[str], face: bool) -> None:
     shift = len(lines)
     r["face"] = [i if i < at else i + shift for i in r.get("face", [])] + (list(range(at, at + shift)) if face else [])
     r["face"].sort()
+
+
+def _lower1(x: str, erp: str) -> str:
+    """A reason after a colon: its first letter lower case, unless it starts with a name (the ERP, eCat)."""
+    return x if not x or x.startswith((erp, "eCat", "SuperCat")) else x[:1].lower() + x[1:]
 
 
 def _first_sentence(say: str) -> str:
@@ -3164,38 +3376,23 @@ def _waiting_rows(pg, line, fresh, older, erp, inputs, known, used) -> None:
         g["ws"].append(w)
         g["older"] |= w in older
     multi = bool(inputs.get("_multi_currency"))
-    back = [g for g in groups.values() if g["older"]]
-    ws_back = [w for g in back for w in g["ws"]]
-    if len(ws_back) == 1:  # one order is a row of its own, never a rollup (PLUMBING E, D)
-        r = _guard(pg, line, f"order {ws_back[0].get('order_number')}",
-                   lambda: _stuck_row(pg, ws_back[0], erp, inputs, line, known, used))
-        if r:
-            _add_row(line, r)
-    elif back:  # the backlog from before the window: one row for the file, each reason with its count (cause 4)
-        if len(back) == 1:
-            k = _order_key(pg, ws_back[0], erp, len(ws_back))
-        else:
-            stt = ER.state("backlog_mixed", erp=erp, k=len(back))
-            k = {"say": stt["say"], "matters": stt["matters"], "steps": stt["steps"], "row": stt["row"], "values": [],
-                 "entry": stt["entry"], "do": ER.do_line(stt["entry"], erp), "reply": ER.reply_for(stt["entry"])}
-        parts = [(_order_key(pg, g["ws"][0], erp, len(g["ws"])), g["ws"]) for g in back]
-        out = _guard(pg, line, f"{len(ws_back)} older orders",
-                     lambda: _rollup(pg, parts, erp, known, used, multi, k=k))
+    # one reason per row (Kylor's read of the 11-25a pages, notes 7 and 13: "the breakdown of this is confusing as
+    # hell"): orders that didn't go for different reasons are never one row with one answer. A reason with one order is
+    # that order's row; a reason with more, or with orders from before the window, is one row listing its orders.
+    for g in sorted(groups.values(), key=lambda g: (-len(g["ws"]), g["k"]["key"])):
+        if len(g["ws"]) == 1 or (not g["older"] and len(g["ws"]) <= OLDER_EACH):
+            for w in g["ws"]:
+                r = _guard(pg, line, f"order {w.get('order_number')}",
+                           lambda w=w: _stuck_row(pg, w, erp, inputs, line, known, used))
+                if r:
+                    _add_row(line, r)
+            continue
+        k = _order_key(pg, g["ws"][0], erp, len(g["ws"]))
+        out = _guard(pg, line, f"{len(g['ws'])} orders: {k['say'][:60]}",
+                     lambda g=g, k=k: _rollup(pg, [(k, g["ws"])], erp, known, used, multi,
+                                              scope="stuck_older" if g["older"] else "stuck_many"))
         if out:
             _add_row(line, out[0])
-    for g in sorted([g for g in groups.values() if not g["older"]], key=lambda g: -len(g["ws"])):
-        if len(g["ws"]) > OLDER_EACH:
-            k = _order_key(pg, g["ws"][0], erp, len(g["ws"]))
-            out = _guard(pg, line, f"{len(g['ws'])} orders: {k['say'][:60]}",
-                         lambda g=g, k=k: _rollup(pg, [(k, g["ws"])], erp, known, used, multi))
-            if out:
-                _add_row(line, out[0])
-            continue
-        for w in g["ws"]:
-            r = _guard(pg, line, f"order {w.get('order_number')}",
-                       lambda w=w: _stuck_row(pg, w, erp, inputs, line, known, used))
-            if r:
-                _add_row(line, r)
 
 
 def _went_detail(pg, went, erp) -> dict:
@@ -3315,7 +3512,23 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
                 rep_ = " ".join(v.strip() for v in (o.get("rep_first"), o.get("rep_last")) if v and v.strip())
                 zdet.append(pg.p("orders.detail", [pg.code_(v) for v in (o["number"], o.get("type"), rep_) if v],
                                  number=o["number"], type=o.get("type") or "", rep=rep_, said=""))
-            stt = ER.state("unsaved_zero", n=len(zero), bits=zbits, erp=erp)
+            zi = {o_["number"]: o_["items"] for o_ in ((inputs or {}).get("zero_items") or {}).get("orders") or []}
+            its = [it for o in zero for it in zi.get(o["number"], [])]
+            samples = bool(its) and all(o["number"] in zi and zi[o["number"]] for o in zero) and \
+                all(it["in_file"] and it["sample"] for it in its)  # the order's own total is $0.00 (the read)
+            if samples:  # checked against the latest products file (round 2, note 10)
+                zc += [pg.code_(it["item"]) for it in its] + [
+                    pg.code_((inputs or {}).get("zero_items", {}).get("file") or ""),
+                    pg.fact("the products file marks each item a sample (its Sample column)", kind="item",
+                            metric="code_behavior", source="live_table")]
+                stt = ER.state("unsaved_zero_samples", n=len(zero), bits=zbits, erp=erp,
+                               items=list(dict.fromkeys(it["item"] for it in its)))
+                zero_checked = ["unsaved_items", "products_file"]
+            else:
+                if not zi:
+                    line["unchecked"].append(pg.p("orders.zero_unchecked", n=len(zero)))
+                stt = ER.state("unsaved_zero", n=len(zero), bits=zbits, erp=erp)
+                zero_checked = ["unsaved_items", "products_file"] if zi else []
             rows.append(dict(row7(pg, "confirm", "row.catalog", {"opener": stt["say"], "matters": stt["matters"],
                                                                  "yes": stt["yes"],
                                                                  "short": P.text("rollup.zero", n=len(zero)),
@@ -3323,7 +3536,8 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
                                                                  **_step_slots(stt["steps"])},
                                   zc, record=_on_record(pg, pg.known, None, "zero_orders"), details=zdet,
                                   conds="recovery", cond_days=[o["last_sent"] for o in zero]),
-                             reply_src=_order_src(erp, [stt["entry"]], len(zero))))
+                             reply_src=_order_src(erp, [stt["entry"]], len(zero)), zero=True,
+                             checked=zero_checked))
         if build:
             line["support"].append(_order_list(pg, build, P.text("orders.list.before", n=len(build), erp=erp, live=live_d),
                                                extra=[pg.day(live_d)]))
@@ -3586,7 +3800,7 @@ RECOVERY = ORDER_EMAIL + (
 FIX_CONDITIONS = {
     "error_emails": (
         ("eCat emails every error email recipient when an order fails its third try", "app/services/order_exporting.rb:50, 124-128"),
-        ("the recipients are set in Admin Console → Settings → Administrative → Error email recipients",
+        ("the recipients are set in Admin Console → Company Settings → Administrative → Error email recipients",
          "app/views/organizations/_form.html.erb:107-111"),
     ),
     "qbo_resend": QBO_RESEND_NEEDS + RESEND,
@@ -3799,10 +4013,12 @@ def _stuck_row(pg, w, erp, inputs=None, line=None, known=(), used=None) -> dict:
                          cites + [fm], again_cites=again_cites, details=details, conds="warehouse", record=record),
                     reply_src=_order_src(erp, [ER.BY_ID["co_warehouse_required"]]))
     k = _order_key(pg, w, erp)  # the reason and the fix are the catalog's (PLUMBING, cause 1); none: refused
+    if k.get("detail"):  # what the ERP's message names that the reader doesn't act on (the busy reply's table)
+        details.append(pg.p("orders.erp_detail", cites + [fm] + [pg.code_(v) for v in k["values"]], x=k["detail"]))
     ongoing = P.text("ongoing.no_customer", emails=0) if k["kind"] == "customer_not_in_erp" else ""
     key = "ship_to" if who == "ecat_code" else "resend"
     return dict(row7(pg, "attention", "row.stuck", {"head": head, "erp": erp, "ecat": who != "erp",
-                                                    "reason": P.text("reason.reply", say=k["say"].rstrip(".")),
+                                                    "reason": P.text("reason.reply", say=_lower1(_first_sentence(k["say"]).rstrip("."), erp)),
                                                     "again": "", "ongoing": ongoing, **_step_slots(k["steps"])},
                      cites + [fm] + [pg.code_(v) for v in k["values"]],
                      details=details, conds=key, record=record),
@@ -3885,7 +4101,7 @@ def page_text(acc: dict) -> str:
             if r.get("on_record"):  # the run record keeps it; the client page doesn't (Kylor, 2026-11-19)
                 out.append(f"    for support: {r['on_record']}")
             for o in r.get("reply") or []:  # the answer drawn under the row (rule 3)
-                box = {"radio": "( )", "check": "[ ]", "setting": "[ ]"}.get(o["kind"], "( ) [" + (o.get("value") or "") + "]")
+                box = {"radio": "( )", "file": "( ) [attach]"}.get(o["kind"], "( ) [" + (o.get("value") or "") + "]")
                 out.append(f"    answer: {box} {o['text']}")
             for s in r.get("details", []):
                 t = s["text"]
@@ -3937,7 +4153,43 @@ def _h(text: str) -> str:
 
 def _cls(status: str) -> str:
     return {"Up to date": "s-ok", "Set at setup": "s-mute", "Live": "s-ok", "Not set up": "s-mute", "Needs attention": "s-bad",
-            "Confirm": "s-ask", "SuperCat is fixing": "s-mute"}[status]
+            "Confirm": "s-ask"}[status]
+
+
+# Every Admin Console place on a row links to its page (Kylor's read of the 11-25a pages, note 9). The host and the
+# routes are the server code's (supercat_server origin/master 46a510e38: config/initializers/global_constants.rb:35-37,
+# production DOMAIN_NAME; config/routes.rb, scope '/:org_shortname'; the new admin layout's sidebar component and its
+# navigation map, under app/components, for the labels). The org's shortname is filled in at the private render from the private key
+# (import_account_names.json "_shortnames", from the FTP set's codes.json); a fixture page keeps the L-code.
+ADMIN_HOST = "https://supercat.supercatsolutions.com"
+ADMIN_LINKS = (  # longest first: the place as the row says it, and its route
+    ("Admin Console → Company Settings → Administrative → Error email recipients",
+     "/supercat/organizations/@@ORGID@@/edit#administrative_preferences"),
+    ("Admin Console → Orders → Custom Fields → Warehouse", "/@@ORG@@/order_custom_fields"),
+    ("Admin Console → Orders → Custom Fields", "/@@ORG@@/order_custom_fields"),
+    ("Admin Console → Orders → Order Recovery", "/@@ORG@@/shared_order_draft_recoveries"),
+    ("Admin Console → Orders → Orders", "/@@ORG@@/orders"),
+    ("Admin Console → Customers → Customers", "/@@ORG@@/customers"),
+    ("Admin Console → Admin Reports → Images Missing from Server", "/@@ORG@@/tools/missing_images"),
+    ("Admin Console → Products → Options", "/@@ORG@@/option_groups"),
+)
+ADMIN_PLACE = re.compile(r"Admin Console(?: → [A-Z][A-Za-z]*(?: [A-Za-z]+)*)+")
+
+
+def _links(escaped: str) -> str:
+    """An escaped line with each Admin Console place made a link to its page."""
+    out = escaped
+    for place, route in ADMIN_LINKS:
+        ep = html.escape(place)
+        if ep in out:
+            out = out.replace(ep, f"<a href='{ADMIN_HOST}{route}' target='_blank'>{ep}</a>")
+    return out
+
+
+def unlinked_places(page: str) -> list[str]:
+    """Admin Console places the page names without a link (the gate of note 9)."""
+    bare = re.sub(r"<a\b[^>]*>.*?</a>", " ", page, flags=re.S)
+    return sorted(set(ADMIN_PLACE.findall(html.unescape(re.sub(r"<[^>]+>", " ", bare)))))
 
 
 def _row7_html(r: dict) -> str:
@@ -3965,11 +4217,12 @@ def _reply_html(r: dict) -> str:
     out = [f"<div class='reply'><b>{e(P.text('reply.head'))}</b>"]
     for o in r["reply"]:
         if o["kind"] == "radio":
-            out.append(f"<div><label><input type='radio' name='{name}' disabled> {e(o['text'])}</label></div>")
-        elif o["kind"] in ("check", "setting"):
-            out.append(f"<div><label><input type='checkbox' disabled> {e(o['text'])}</label></div>")
+            out.append(f"<div><label><input type='radio' name='{name}' disabled> {_links(e(o['text']))}</label></div>")
+        elif o["kind"] == "file":  # send SuperCat a file (round 2, note 3): an attach box inside its own round button
+            out.append(f"<div><label><input type='radio' name='{name}' disabled> {_links(e(o['text']))} "
+                       f"<input type='file' disabled></label></div>")
         else:
-            out.append(f"<div><label><input type='radio' name='{name}' disabled> {e(o['text'])} "
+            out.append(f"<div><label><input type='radio' name='{name}' disabled> {_links(e(o['text']))} "
                        f"<input type='text' disabled size='28' value='{e(o.get('value') or '', quote=True)}'>"
                        f"</label></div>")
     return "".join(out) + "</div>"
@@ -3997,11 +4250,11 @@ def _lines_html(lines: list[str], first_bold: bool = False) -> list[str]:
             out.append("</ol>")
             in_list = False
         if step:
-            out.append(f"<li>{e(ln[step.end():])}</li>")
+            out.append(f"<li>{_links(e(ln[step.end():]))}</li>")
         elif ln.startswith("[ ] "):
             out.append(f"<div><label><input type='checkbox' disabled> {e(ln[4:])}</label></div>")
         else:
-            out.append(f"<div>{'<b>' + e(ln) + '</b>' if i == 0 and first_bold else e(ln)}</div>")
+            out.append(f"<div>{'<b>' + _links(e(ln)) + '</b>' if i == 0 and first_bold else _links(e(ln))}</div>")
     if in_list:
         out.append("</ol>")
     return out
@@ -4055,6 +4308,8 @@ PSEUDONYM = re.compile(r"\b[Ee]xporter X\d+\b|\bX[1-9]\b|\bEXPORTER\b|\b(?:ITEM|
 def real_names(text: str, names: dict) -> str:
     """The private render: each exporter pseudonym ("Exporter X3", "X3") back to the real export type, from the
     private key (import_account_names.json, "_export_types"). Nothing real is in the repo (PLUMBING, cause 3)."""
+    short = names.get("_shortnames") or {}
+    text = re.sub(r"@@ORG:(L\d+)@@", lambda m: short.get(m.group(1), m.group(1)), text)  # the org's shortname (links)
     key = names.get("_export_types") or {}
 
     def sub(m):
@@ -4079,6 +4334,11 @@ def page_gate(page: str, private: bool) -> list[str]:
         hits.append("a control that isn't disabled")
     if private:
         hits += [f"pseudonym {m!r}" for m in sorted(set(PSEUDONYM.findall(text)))]
+        if "@@ORG" in page:
+            hits.append("a link whose org isn't filled in")
+    hits += [f"an Admin Console place with no link: {x!r}" for x in unlinked_places(page)]  # round 2, note 9
+    if "type='checkbox'" in page or 'type="checkbox"' in page:  # round 2: round buttons only, never mixed
+        hits.append("a checkbox on the page: answers are round buttons only")
     return hits
 
 
@@ -4225,22 +4485,15 @@ def reply_gate(ln: dict, r: dict) -> list[str]:
         out.append(f"rule 5: the toggle lists {recd.get('items')} of {rec.get('n')}")
     if recd and recd.get("pattern") == "rec.some" and not recd.get("short"):
         out.append("rule 5: a part list that doesn't say it is part")
-    # rule 6: the ERP backlog is a small table on the face: why | orders | what to do, and its counts add up
+    # round 2, note 7 (one reason per row; it replaces rule 6's table): a row of many orders is about one reason, says it
+    # on its face, and its Details list has no reason headings; no table of reasons sharing one answer
     if r.get("pattern") == "row.rollup":
-        tl = [x for x in face.split("\n") if x.startswith("| ")]
-        if len(tl) < 2 or tl[0] != P.text("table.head"):
-            out.append("rule 6: a backlog without its table")
-        else:
-            n = 0
-            for x in tl[1:]:
-                cells = [c.strip() for c in x[2:].split(" | ")]
-                if len(cells) != 3 or not all(cells):
-                    out.append(f"rule 6: a table row without its three parts: {x[:80]!r}")
-                    continue
-                n += sum(int(v.replace(",", "")) for v in TABLE_COUNT.findall(cells[1]))
-            listed = [d for d in r.get("details") or [] if d.get("pattern") == "orders.reply_detail"]
-            if listed and n != len(listed):
-                out.append(f"rule 6: the table counts {n} orders, the row lists {len(listed)}")
+        if any(x.startswith("| ") for x in r["text"].split("\n")) or r.get("table"):
+            out.append("one reason per row: a table of reasons on a row")
+        if any(d.get("pattern") == "orders.reason_head" for d in r.get("details") or []):
+            out.append("one reason per row: the row's list is split by reason")
+        if not re.search(r" in [^:]+: \S", face.split("\n")[0]):
+            out.append("one reason per row: the row doesn't say its reason on its face")
     # rule 8: a setting that solves the row is offered, cited by the server lines that read it
     src = r.get("reply_src") or {}
     if src.get("type") == "message":
@@ -4292,6 +4545,7 @@ def reply_gate(ln: dict, r: dict) -> list[str]:
     # rule 7b: versions of one base item among the row's products are said on its face
     if pic and pic.get("families") and not re.search(r"\bversions? of\b", r["text"]):
         out.append("rule 7b: versions of one base item found, and the row doesn't say so")
+    out += round2_gate(ln, r)
     # rule 9: an option group row says what one is, what a missing option means on the iPad, and draws a codes box
     if str(r.get("entry") or "").startswith("option_group") and r["kind"] != "supercat":
         why = _why(r)
@@ -4299,6 +4553,97 @@ def reply_gate(ln: dict, r: dict) -> list[str]:
             out.append("rule 9: an option group row that doesn't say what one is on the iPad")
         if not any(k.startswith("codes:") for k in keys):
             out.append("rule 9: an option group row with no box for the codes")
+    return out
+
+
+# Round 2 (Kylor's read of the 11-25a pages, 2026-11-25): each note is a gate here, with a seeded wrong case in
+# rules/test_page_gates.py. Every rule is general: it reads the row, never a client.
+ACTOR = ("SuperCat ", "Your team ", "No change")
+FIRST_PERSON = re.compile(r"\b(?:I|I'll|I'm|I've|me|my|myself|mine)\b")
+CLIENT_HOLDS = ("send_pictures", "send_pictures_name", "send_pictures_auto", "send_stories", "send_codes", "send_values")
+TERMS = (  # an eCat word a client may not know, and the sentence that says it in plain words on the same row
+    (re.compile(r"\bstor(?:y|ies)\b", re.I), "A story is"),
+    (re.compile(r"\boption groups?\b", re.I), OPTION_GROUP_WHAT),
+    (re.compile(r"\boption codes?\b", re.I), "An option code is"),
+)
+REQUIRED_CHECKED = {  # what a row must have read before it shows (note 10): each a live source
+    "row.pic_unnamed": {"products_file", "ecat_pictures", "ftp_pictures"},
+    "row.pic_named": {"products_file", "ecat_pictures", "ftp_pictures"},
+    "row.pic_left": {"products_file", "ecat_pictures", "ftp_pictures"},
+    "row.quotes_waiting": {"setup_skip_nonconfirmed", "orders_waiting"},
+    "zero_orders": {"unsaved_items", "products_file"},
+}
+BUILT_UPLOAD = re.compile(r"\bupload(?:s)? (?:the|it|the [a-z ]+ file) again\b|\bcorrect(?:s)? (?:it in )?the [a-z ]+ file "
+                          r"and upload", re.I)
+SUPERCAT_EDITS = ("reply.value", "reply.sheet_value", "reply.bulk_value", "reply.send_values", "reply.name_pictures_sheet",
+                  "reply.send_pictures_name")
+
+
+def round2_gate(ln: dict, r: dict) -> list[str]:
+    """What fails a row against Kylor's notes of 2026-11-25 (round 2)."""
+    out, reply = [], r.get("reply") or []
+    texts = [r["text"]] + [o["text"] for o in reply]
+    # note 1: every choice says who acts first, and never "I", "me" or "my"
+    for o in reply:
+        if not o["text"].startswith(ACTOR):
+            out.append(f"who acts: a choice that doesn't start with SuperCat, your team or no change: {o['text'][:60]!r}")
+        if FIRST_PERSON.search(o["text"]):
+            out.append(f"who acts: first person in a choice: {FIRST_PERSON.search(o['text']).group(0)!r}")
+        if re.search(r"\bfor me\b", o["text"], re.I):
+            out.append("who acts: \"for me\" in a choice")
+    # note 4 of his go: one kind of control per answer: round buttons only (a box or attach box inside its own button)
+    kinds = {o["kind"] for o in reply}
+    if kinds - {"radio", "value", "file"}:
+        out.append(f"one kind of control: {sorted(kinds - {'radio', 'value', 'file'})} beside round buttons")
+    # notes 2 and 14: no "SuperCat is fixing"; every row carries its fix (numbered steps) and an action to pick
+    if r["kind"] not in ("attention", "confirm"):
+        out.append(f"every row carries its fix: a {r['kind']!r} row")
+    if r.get("v07") and not _steps_of(r):
+        out.append("every row carries its fix: a row with no fix step")
+    if r.get("v07") and not any(o["key"] not in ("right",) and not o["key"].startswith("check:") for o in reply):
+        out.append("every row carries its fix: no choice does the fix")
+    # note 3 of his go: SuperCat never promises a date
+    if any(re.search(r"\b(?:by|within|before) (?:\w+day|tomorrow|next week|\d+ (?:days?|hours?))\b", t) for t in texts):
+        out.append("no promise: a date or a deadline on a row")
+    # note 2 (and round 1's deferred P3): fixes follow where the file comes from
+    origin = file_origin(ln) if ln.get("cadence") else None
+    src = r.get("reply_src") or {}
+    org_ = src.get("origin") or origin
+    if org_ == "built" and any(BUILT_UPLOAD.search(t) for t in [*_steps_of(r), *[o["text"] for o in reply]]):
+        out.append("built file: a fix tells the client to correct or upload a file SuperCat builds")
+    if org_ == "system" and any(o.get("pid") in SUPERCAT_EDITS for o in reply):
+        out.append("system file: SuperCat offers a change the next file overwrites")
+    # note 3: data the client holds is offered as a file to send
+    holds = r.get("pattern") == "row.no_story" or (src.get("type") == "pictures" and (src.get("groups") or {})
+                                                   .get("nowhere") and not src.get("link")) or \
+        (src.get("type") == "message" and str(src.get("entry") or "").startswith("option_group") and
+         src.get("mode") in ("manual", "built"))
+    if holds and not any(o["kind"] == "file" for o in reply):
+        out.append("send a file: the fix is data the client holds and no choice sends it as a file")
+    # note 4 (pictures): a choice only for a group that has products; no placeholder, no versions sentence
+    g = src.get("groups") or {}
+    for key, group in (("rename", "rename"), ("name", "inecat"), ("self", "nowhere"), ("send", "nowhere")):
+        if src.get("type") == "pictures" and src.get("what") != "left" and any(o["key"] == key for o in reply) \
+                and not g.get(group):
+            out.append(f"pictures: a {key!r} choice for an empty group ({group})")
+    if any(re.search(r"(?i)\bplaceholder\b", t) for t in texts):
+        out.append("pictures: a placeholder choice")
+    if re.search(r"\bversions? of\b", r["text"]):
+        out.append("pictures: the versions-of-items sentence")
+    # note 10: a row shows only after it read the live sources it rests on
+    need = REQUIRED_CHECKED.get(r.get("pattern")) or (REQUIRED_CHECKED["zero_orders"] if r.get("zero") else None)
+    if need and not need <= set(r.get("checked") or []):
+        out.append(f"checked: the row didn't read {sorted(need - set(r.get('checked') or []))}")
+    # note 8 (quotes): flagged only where the org sends them, and the setting is offered
+    if r.get("pattern") == "row.quotes_waiting":
+        if "Skip Non-Confirmed Orders is off" not in r["text"]:
+            out.append("quotes: the row doesn't say the setting sends quotes")
+        if not any(o["key"] == "setting:skip_nonconfirmed_orders" for o in reply):
+            out.append("quotes: turning on Skip Non-Confirmed Orders isn't offered")
+    # notes 11 and 18: an eCat word on a row is said in plain words on the same row
+    for rx, said in TERMS:
+        if any(rx.search(t) for t in texts) and said not in r["text"]:
+            out.append(f"plain words: {rx.pattern!r} on a row that doesn't say what it is")
     return out
 
 
@@ -4348,8 +4693,11 @@ def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
              f"content='width=device-width,initial-scale=1'><title>{e(title)}</title><style>{CSS}</style></head><body>",
              f"<h1>{e(title)}</h1><p class='sub'>{e(intro)}</p>"]
     for acc in accounts:
+        start = len(parts)
         who = names.get(acc["code"], acc["code"])
         parts.append(f"<h2>{e(who)} ({acc['code']})</h2>")
+        # round 1's deferred P10: the page says the day its reads end, never the day it was built
+        parts.append(f"<p class='small'>{e(P.text('page.as_of', day=acc['as_of']))}</p>")
         parts.append("<div class='head'>" + e(" ".join(s["text"] for s in acc["headline"])) + "</div>")
         lead = _lead(acc)
         rest = [ln for ln in acc["lines"] if not ln["rows"]]
@@ -4358,6 +4706,8 @@ def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
         parts.append(f"<details class='all'><summary>{e(rest_heading(acc['lines']))}</summary>"
                      + table(rest, False) + "</details>")
         parts.append(f"<p class='small'>{e(acc['footer'])}</p>")
+        parts[start:] = [x.replace("@@ORG@@", f"@@ORG:{acc['code']}@@").replace("@@ORGID@@", str(ORGS.get(acc["code"], acc["code"])))
+                         for x in parts[start:]]
     parts.append("</body></html>")
     return "\n".join(parts)
 
@@ -4373,7 +4723,7 @@ CARRIED = ("Figures aren't yet bound to their metric and period (plan/KNOWN_LIMI
            "The page's headline and visible rows are over the 250-word budget (rules/test_face_budget.py lists the "
            "pattern lines).")
 STILL_OPEN = {
-    "L1": ("The order with no customer number: \"eCat emails the person on Admin Console → Settings → Administrative → "
+    "L1": ("The order with no customer number: \"eCat emails the person on Admin Console → Company Settings → Administrative → "
            "Error email recipients each time\" rests on server code (app/services/quickbooks/order_exporter.rb:18-21, "
            "35-38, 187-191; app/views/organizations/_form.html.erb:107-111; _administrative_preferences.html.erb:1-6) "
            "and the saved count of 1 recipient; who that person is wasn't read, and no live screen was looked at.",),
@@ -4411,8 +4761,11 @@ def support_html(accounts: list[dict], names: dict, title: str) -> str:
             f"<li class='small'>{e(r['client'])}, {e(r['file'])}, {e(r['check'])}: {e(r['reason'])}</li>"
             for r in refused) + "</ul>")
     for acc in accounts:
+        start = len(parts)
         who = names.get(acc["code"], acc["code"])
         parts.append(f"<h2>{e(who)} ({acc['code']})</h2>")
+        # round 1's deferred P10: the page says the day its reads end, never the day it was built
+        parts.append(f"<p class='small'>{e(P.text('page.as_of', day=acc['as_of']))}</p>")
         parts.append("<div class='head'>" + e(" ".join(s["text"] for s in acc["headline"])) + "</div>")
         lead = _lead(acc)
         rest = [ln for ln in acc["lines"] if not ln["rows"]]
@@ -4421,6 +4774,8 @@ def support_html(accounts: list[dict], names: dict, title: str) -> str:
         parts.append(f"<details class='all'><summary>{e(rest_heading(acc['lines']))}</summary>"
                      + table(rest, False) + "</details>")
         parts.append(f"<p class='small'>{e(acc['footer'])}</p>")
+        parts[start:] = [x.replace("@@ORG@@", f"@@ORG:{acc['code']}@@").replace("@@ORGID@@", str(ORGS.get(acc["code"], acc["code"])))
+                         for x in parts[start:]]
     parts.append("</body></html>")
     return "\n".join(parts)
 
@@ -4436,7 +4791,7 @@ CARRIED = ("Figures aren't yet bound to their metric and period (plan/KNOWN_LIMI
            "The page's headline and visible rows are over the 250-word budget (rules/test_face_budget.py lists the "
            "pattern lines).")
 STILL_OPEN = {
-    "L1": ("The order with no customer number: \"eCat emails the person on Admin Console → Settings → Administrative → "
+    "L1": ("The order with no customer number: \"eCat emails the person on Admin Console → Company Settings → Administrative → "
            "Error email recipients each time\" rests on server code (app/services/quickbooks/order_exporter.rb:18-21, "
            "35-38, 187-191; app/views/organizations/_form.html.erb:107-111; _administrative_preferences.html.erb:1-6) "
            "and the saved count of 1 recipient; who that person is wasn't read, and no live screen was looked at.",),
@@ -4477,6 +4832,7 @@ def support_html(accounts: list[dict], names: dict, title: str) -> str:
                 "<li class='small'>" + e("; ".join(f"{k}: {v}" for k, v in f.items() if k != "kind")) + "</li>"
                 for f in fs) + "</ul></li>" for sit, fs in kinds.values()) + "</ol>")
     for acc in accounts:
+        start = len(parts)
         who = names.get(acc["code"], acc["code"])
         parts.append(f"<h2>{e(who)} ({acc['code']})</h2>")
         v = acc.get("verified")
@@ -4612,6 +4968,8 @@ def main(argv=None) -> int:
                         "failing value of each row and the pictures folder (round 2, rules 4 and 7a)")
     parser.add_argument("--pictures", help="the picture record reads (raw/live_<day>/pictures/: picture_candidates*, "
                         "import_account_reads.py): pictures eCat already took (rule 7a)")
+    parser.add_argument("--more", help="a later folder of live reads beside --live (round 2: unsaved_items, the items "
+                        "on $0 orders); a read there is used where --live has none")
     a = parser.parse_args(argv)
     day = a.day or a.as_of
     raw = Path(a.raw).expanduser() if a.raw else PRIVATE / f"live_{a.as_of}" / "rerun"
@@ -4624,7 +4982,8 @@ def main(argv=None) -> int:
             saved = PRIVATE / f"live_{EIGHT_AS_OF}" / EIGHT_DIR if code in DRAFTS else PRIVATE / "live_2026-11-11" / "rerun"
             inputs = collect(Path(a.raw).expanduser() if a.raw else saved, code, a.as_of, Path(a.live).expanduser(),
                              Path(a.ftp).expanduser() if a.ftp else None,
-                             Path(a.pictures).expanduser() if a.pictures else None)
+                             Path(a.pictures).expanduser() if a.pictures else None,
+                             Path(a.more).expanduser() if a.more else None)
         elif code in DRAFTS and not a.raw:  # the eight's own reads and day, whatever the six's run is
             inputs = collect(PRIVATE / f"live_{EIGHT_AS_OF}" / EIGHT_DIR, code, EIGHT_AS_OF)
         else:
@@ -4666,9 +5025,7 @@ def main(argv=None) -> int:
         (out / f"import_account_{day}_support.html").write_text(sup, encoding="utf-8")
         failed = []
         for acc in accounts:  # the build's gates on what it wrote: length, Kylor's words, no pseudonym on a private page
-            n, _parts = face_words(acc)
-            if n > P.FACE_WORDS:
-                failed.append(f"{acc['code']}: face {n} words, over {P.FACE_WORDS}")
+            failed += face_over(acc)
             one = page_html([acc], names, "x", "")
             failed += [f"{acc['code']}: {h}" for h in page_gate(real_names(one, names) if private else one, private)]
             failed += row_gate(acc)

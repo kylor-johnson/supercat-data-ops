@@ -242,6 +242,10 @@ def _v07_cases(fails: list[str], accs: dict) -> None:
 # facts-unchanged test prints these and lets them differ; every other v0.7 line cites the same facts as before the
 # pattern round (evals/fixtures/import_account/facts_before_patterns.json, written from the fixtures at 3f4df5a5a).
 FACTS_CHANGED = {
+    ("L1", "in:Pictures"): "Kylor 2026-11-25 (round 2, notes 2 and 4): pictures grouped by where they are; the fix follows "
+                           "where the products file comes from",
+    ("L2", "in:Pictures"): "Kylor 2026-11-25 (round 2, notes 2 and 4): pictures grouped by where they are; the fix follows "
+                           "where the products file comes from; no versions sentence",
     ("L3", "out:Error emails"): "red team 2026-11-24 (P5): no recipient is a question at the top, with a box for the address",
     ("L4", "out:Error emails"): "red team 2026-11-24 (P5): no recipient is a question at the top, with a box for the address",
     ("L5", "in:Pictures"): "Kylor 2026-11-24: the picture under another name shows the name the products file gives, and how many aren't there at all",
@@ -582,7 +586,7 @@ def main() -> int:
                     if first.startswith(("What's wrong", "What we see", "Reps sent", "Follows", "Sent by hand")):
                         fails.append(f"{code} {ln['file']}: a v0.7 row that doesn't open with the issue: {first[:60]!r}")
                     if r["kind"] == "confirm" and not (r.get("reply") and r["reply"][0]["key"] == "right" and
-                                                       r["reply"][0]["text"].startswith("Yes, ") and
+                                                       r["reply"][0]["text"].startswith("No change: ") and
                                                        "\nWhat to do:\n1. " in r["text"]):
                         fails.append(f"{code} {ln['file']}: a Confirm row whose yes isn't the first choice of its "
                                      "one answer, or whose fix isn't numbered steps")
@@ -728,8 +732,10 @@ def main() -> int:
             x = re.search(r"\bX\d+\b", erp)
             ftp = ia.PRIVATE / "ftp_2026-11-20"  # round 2: the saved FTP set and the picture record reads
             pics = ia.PRIVATE / "live_2026-11-20" / "pictures"
+            more = ia.PRIVATE / "live_2026-11-25" / "round2"  # round 2: the items on $0 orders (note 10)
             fresh = ia.compact(ia.scrub(ia.collect(saved, code, "2026-11-19", live, ftp if ftp.is_dir() else None,
-                                                   pics if pics.is_dir() else None), x.group(0) if x else None))
+                                                   pics if pics.is_dir() else None, more if more.is_dir() else None),
+                                        x.group(0) if x else None))
             if fresh != (ia.FIXTURES / f"{code}.json").read_text(encoding="utf-8"):
                 fails.append(f"{code}: frozen inputs differ from the saved reads (run --freeze)")
     drafts = _draft_cases(fails)

@@ -347,6 +347,30 @@ SELECT count(DISTINCT w.code) AS codes_without, count(DISTINCT w.code) FILTER (W
        count(h.file_name) AS candidate_rows
 FROM w LEFT JOIN h ON h.n = length(w.code) AND h.head = w.code
 """
+# The items on orders sent from an iPad, not saved in eCat, with no amount (round 2, Kylor's read of the 11-25a pages,
+# note 10: check a $0 order against the client's products file before flagging it). The items are in the order's
+# shared draft (shared_order_drafts.content -> orderItems); the build compares them with the latest products file.
+UNSAVED_ITEMS_SQL = """
+WITH a AS (
+  SELECT a.created_at,
+         substring(a.data from '"order_number" *: *"([^"]*)"') AS onum,
+         substring(a.data from '"uuid" *: *"([^"]*)"') AS uuid,
+         substring(a.data from '"total" *: *"?([0-9.]+)') AS total
+  FROM audit_log_entries a
+  WHERE a.parent_type = 'OrgUser' AND a.event = 'order submission'
+    AND a.parent_id IN (SELECT id FROM org_users WHERE organization_id = :org_id)
+    AND a.created_at >= :from AND a.created_at < :to
+  ORDER BY a.created_at DESC LIMIT 20000),
+last AS (
+  SELECT DISTINCT ON (uuid) uuid, onum, created_at AS last_sent, total
+  FROM a WHERE uuid IS NOT NULL ORDER BY uuid, created_at DESC)
+SELECT l.onum AS number, l.total AS sent_total, (d.content->'orderItems')::text AS items
+FROM last l
+JOIN shared_order_drafts d ON d.organization_id = :org_id AND d.uuid = l.uuid AND d.latest_draft_id IS NULL
+WHERE l.total::numeric = 0
+  AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.organization_id = :org_id AND o.order_number = l.onum)
+ORDER BY l.last_sent LIMIT 20
+"""
 LIVE_READS = ("live_days", "live_latest", "setup", "orders_now", "orders_waiting_now", "unsaved_now", "empty_groups",
               "pictures_named", "picture_digests_count", "picture_candidates_count",
               "picture_candidates", "picture_candidate_tails")
@@ -378,6 +402,9 @@ def bound_live(read: str, code: str, build_day: str) -> tuple[str, dict]:
                                binds={"from": ORDERS_FROM, "to": to})
     if read == "unsaved_now":
         return read_guard.bind(UNSAVED_ORDERS_SQL, org, window=("audit_log_entries", "created_at"),
+                               binds={"from": frm, "to": to})
+    if read == "unsaved_items":
+        return read_guard.bind(UNSAVED_ITEMS_SQL, org, window=("audit_log_entries", "created_at"),
                                binds={"from": frm, "to": to})
     if read == "empty_groups":
         return read_guard.bind(EMPTY_GROUPS_SQL, org)

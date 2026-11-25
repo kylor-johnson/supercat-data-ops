@@ -139,8 +139,9 @@ CATALOG: list[dict] = [
                r"updated in a transaction done by another session\..*?Please try again later\." + WS_CLOSE,
          kind="retry", fixer="client",
          matters="Business Central was busy with someone else's change and turned the order away, so the office can't ship or invoice it from there until it goes in.",
-         say="Business Central was busy saving another change to the same records ({table}) at that moment, "
-             "and asked for the order to be sent again later.",
+         say="Business Central was busy with another change when the order arrived and turned it away for now; "
+             "sending it again should work.",
+         detail="Business Central's message named the records it was saving: {table}.",
          row="attention",
          code=[WS_RESCUE, WS_PHASES, "app/services/{X5}/api.rb:318-343", "app/services/{X5}/api.rb:433-442",
                RESEND]),
@@ -345,6 +346,10 @@ CATALOG: list[dict] = [
          matters="The ERP already has an order with this PO number for the customer.",
          say="The ERP already has an order with this customer PO number, so it created nothing. Check that order in "
              "the ERP; if this one is different, give it a new PO number and Resend.",
+         steps=["Look for {n?the order|each order} in {erp} by its customer PO number: if it is the same order, "
+                "nothing more is needed.",
+                "If {n?it is a different order|one is a different order}, give it a new customer PO number (Admin "
+                "Console → Orders → Orders, Edit) and click Resend order at the top of the order."],
          row="confirm",
          code=["app/services/{X1}/order_exporter.rb:55-56", "app/services/{X1}/order_exporter.rb:76-80"]),
     dict(id="co_credit_hold", erps=CO, tier=0,
@@ -666,9 +671,9 @@ KIND_REPLY = {
     "retry": dict(check=True, we="reply.resend", value="", self="reply.self_resend"),
     "customer_not_in_erp": dict(check=False, we="", value="customer number {erp} has for it", self="reply.self_order"),
     "duplicate": dict(check=True, we="", value="", self="reply.self_order"),
-    "invalid_field": dict(check=False, we="", value="value to use", self="reply.self_order"),
-    "exporter_crash": dict(check=False, we="", value="", self=""),
-    "auth": dict(check=False, we="", value="", self=""),
+    "invalid_field": dict(check=False, we="", value="corrected value", self="reply.self_order"),
+    "exporter_crash": dict(check=False, we="reply.support_order", value="", self=""),
+    "auth": dict(check=False, we="reply.support_order", value="", self=""),
     "other": dict(check=True, we="reply.resend", value="", self="reply.self_order"),
 }
 ENTRY_REPLY = {
@@ -678,6 +683,7 @@ ENTRY_REPLY = {
     "unsaved_many": dict(check=True, we="reply.recover", value="", self="", real=True),
     "unsaved_count": dict(check=True, we="reply.recover", value="", self="", real=True),
     "unsaved_zero": dict(check=True, we="reply.recover", value="", self=""),
+    "unsaved_zero_samples": dict(check=False, we="reply.recover", value="", self=""),
     "backlog_mixed": dict(check=True, we="", value="", self="reply.self_orders"),
     "co_po_exists": dict(check=True, we="", value="new customer PO number", self="reply.self_order"),
     "co_warehouse_required": dict(check=False, we="", value="warehouse", self="reply.self_order"),
@@ -748,6 +754,19 @@ STATES: list[dict] = [
                 "If not, and it is a real order, recover {n?it|each one}: Admin Console → Orders → Order Recovery, find "
                 "{n?it|each one} by its number and restore it; a restored order goes on to {erp} as it is, at $0.00. If "
                 "it isn't there, the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again."],
+         code=["app/controllers/shared_order_draft_recoveries_controller.rb"]),
+    # round 2 (Kylor's read of the 11-25a pages, note 10): a $0 order whose every item the products file marks a
+    # sample, on an order that came to $0.00, is a sample order, said as such (checked against the live file first)
+    dict(id="unsaved_zero_samples", kind="other", fixer="client", row="confirm",
+         say="{n:n:order} with no amount ($0.00) {n?was|were} sent from an iPad and {n?isn|aren}'t saved in eCat: "
+             "{bits:list}. {n?It's an order|They're orders} for samples.",
+         matters="The items on {n?it|them} ({items:list}) are marked samples in your products file and {n?it|they} "
+                 "came to $0.00, so {erp} has nothing to invoice; the office has no copy of {n?it|them} to send the "
+                 "samples from.",
+         yes="Yes, sample orders don't need to reach {erp}; {n?it stays|they stay} unflagged.",
+         steps=["If the samples were sent some other way, there's nothing more to do.",
+                "If not, recover {n?it|each one}: Admin Console → Orders → Order Recovery, find {n?it|each one} by its "
+                "number and restore it; it goes on to {erp} at $0.00, like any order."],
          code=["app/controllers/shared_order_draft_recoveries_controller.rb"]),
     dict(id="not_tried", kind="other", fixer="client", row="attention",
          say="eCat hasn't tried to send {n?it|them} to {erp}.",
