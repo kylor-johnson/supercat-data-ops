@@ -332,3 +332,39 @@ says every try). Left for the next round: P3 (fixes sent to files SuperCat build
 "SuperCat is fixing" on client ERP data), P8 (one box for many values, L2's price codes by warehouse), P9 (line
 numbers), P10 (page date), P11 (the client's own open issues, L3's Hold for Confirmation first), and the per-client
 items in REDTEAM.md section 3 not covered by a pattern.
+
+## Round 2, from Kylor's read of the 11-25a pages (2026-11-25)
+
+Rule for this round: no fix lands for one client. Each note becomes a generator rule, a build gate that fails
+the page when the mistake comes back, and a golden case. Every row type and pattern is swept for the same flaw.
+
+1. **Choices say who acts.** No "I'll" or "for me". Each choice starts with who does it (SuperCat, your team, or
+   nothing to change) and says what then happens. Gate: first-person words in a choice fail the build.
+2. **Every row has a fix on the face**, whoever owns it. The "SuperCat is fixing" status goes. A row SuperCat
+   owns says what SuperCat does and when. A row whose bad value comes from the client's system says where they fix
+   it there. Gate: a row with no fix step fails. (The round-1 face trim dropped the fix from SuperCat rows.)
+3. **Send-a-file choice.** Where the fix is data the client holds (pictures, story text, option codes, customer
+   values), the answer offers "send us a file" with an attach box. Plan only: the intake path, i.e. where an
+   attached file lands, the same checks as the import, then SuperCat imports it. Not built this round.
+4. **Pictures, checked in three places**: the FTP pictures folder, the pictures eCat stores, and the products file.
+   Each product lands in one group with one fix:
+   - It's there under another name: rename it.
+   - eCat has it: put its name in the products file at the source.
+   - It's nowhere: either the client uploads it to the FTP and updates and re-imports the products file, or the
+     client sends the files or links and SuperCat does those steps.
+   Web-link pictures: fix the link at the source. The "versions of items" sentence and the placeholder choice go.
+   Gate: a choice shows only when its group has products in it.
+5. **One reason per row.** Orders that failed for different reasons get a row each. Each row lists its orders and
+   has its own answer. The many-reasons table with one answer goes.
+6. **Quotes.** Flag them only when the org is set to send quotes (skip non-confirmed orders off). Say why the quote
+   didn't go. Offer "turn on send confirmed orders only" for a client that doesn't want quotes in its ERP. Never
+   flag them when the org doesn't send quotes.
+7. **Check against live files before flagging.**
+   - $0 orders: read the items and their prices in the latest products file. Samples priced $0 are said as such.
+   - Every row pattern names the live sources it must have read. The build fails when one is missing.
+8. **Plain words for eCat terms.** Story, option group and option code are explained where first used, with where
+   to find the codes. Gate: a listed term with no explanation fails.
+9. **Links for every place.** Admin Console paths link to the page, including the order page and "Images Missing
+   from Server". Knowledge base articles are linked only after they are checked against code. Gate: an Admin
+   Console path with no link fails.
+10. **Wording.** The "busy" ERP reply moves the table name to Details and says sending it again should work.
