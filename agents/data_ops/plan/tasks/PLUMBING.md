@@ -306,3 +306,19 @@ file calls them, and how many aren't there at all, with "Rename them for me" as 
 words; Business Central's locked record said plainly; a buyer email missing its ending proposes the full address to
 confirm, fixed at the source on a scheduled file. Pages: private runs/import_account_2026-11-24b/. Next: an independent
 client-eyes red-team read of those pages (prompt given to Kylor), then the merge.
+
+## Client-eyes red team of the 11-24b pages (2026-11-24)
+
+Findings: private `runs/import_account_2026-11-24b/REDTEAM.md`. None of the 14 pages is sendable: wrong facts, and
+two prefilled answers (L10, L11) that would put the wrong picture on many products if clicked. The orchestrator
+re-checked the top claims against the saved files and they hold: L10 13 products share one placeholder picture name;
+L12 6,226 of 6,248 blank-picture products are eCatVisible=N (23 visible); L7 $638,237 of $650,266 is quotes ($12,029
+real orders); L1 the error email goes only from the third failed try. L14, with two live reads (SELECT, one org):
+delta portal imports are on, so the header-only daily files since about Oct 25 leave the portal frozen, not empty;
+newest portal order and invoice date Oct 24. The page calls both files Up to date.
+
+The eleven patterns (REDTEAM.md section 2) are the next round, by harm: (1) status from what came in, not from arrival;
+(2) picture rows: only products reps can see, no renames onto shared or other-finish names, say where the match is;
+(3) order backlogs without quotes and inside the page window; (4) error emails: never "each time", and no recipient is
+a question at the top; then wording (the client called "the client", nightly vs the File column, line numbers, singular
+on plural rows) and the client's own open issues. Budget and go from Kylor before a builder starts.
