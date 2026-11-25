@@ -745,9 +745,9 @@ STATES: list[dict] = [
          yes="Yes, {n?it wasn|they weren}'t meant as {n?an order|orders}; {n?it stays|they stay} unflagged.",
          steps=["Check whether {n?it was|they were} entered directly in {erp}, outside eCat. If so, there's nothing "
                 "more to do.",
-                "If not, recover {n?it|each one}: Admin Console → Orders → Order Recovery, find {n?it|each one} by its "
-                "number and restore it. If it isn't there, the rep opens eCat on Wi-Fi, finds the order in the order "
-                "list and submits it again."],
+                "If not, and it is a real order, recover {n?it|each one}: Admin Console → Orders → Order Recovery, find "
+                "{n?it|each one} by its number and restore it; a restored order goes on to {erp} as it is, at $0.00. If "
+                "it isn't there, the rep opens eCat on Wi-Fi, finds the order in the order list and submits it again."],
          code=["app/controllers/shared_order_draft_recoveries_controller.rb"]),
     dict(id="not_tried", kind="other", fixer="client", row="attention",
          say="eCat hasn't tried to send {n?it|them} to {erp}.",

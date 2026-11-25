@@ -2399,3 +2399,25 @@ Class 49, Kylor's read of the 11-20d pages, round 2 (2026-11-20; plan/tasks/PLUM
 - Four `turn_must_contain` strings renamed the same way (IA-E-D-one-order-one-row, IA-K4-failing-value,
   IA-K7a-another-name, IA-K7b-versions); 54 stored IA answers set to the new rendering after a check that every removed
   line is one of the wordings above. L6's frozen inputs refreshed (the guess, scrubbed); L5 in:Pictures facts note added.
+
+## 2026-11-25, fix round after the client-eyes red team of the 11-24b pages (general fixes, gated)
+
+- Status from what came in (P1): a file whose latest saved copy is headings only gets a Needs attention row
+  (`row.empty_file`, ftp_checks `empty_files`, the run of same-size copies in the folder listing); a file the record
+  calls by hand that came in on a schedule and has been silent STOP_DAYS gets a Confirm (`row.stopped_file`).
+- Pictures (P2): products the client's own file hides (eCatVisible N, Active false, Discontinued, NotForDisplay:
+  HIDE_COLS) leave the picture rows, counted once on the row and in support (`pic.hidden`); a candidate picture must
+  carry the version's own option or fabric part (`picture_match.same_version`); no proposal onto a name more than one
+  product gives, or of a picture another product names; a rename is offered only for a file in the FTP folder, a
+  match eCat already has is "name it in the products file" (`inecat`).
+- Quotes (P4): out of the order backlogs' money and table; one Confirm row of their own (`row.quotes_waiting`). `_noun`
+  reads "Quote (rep approval)" as a quote.
+- Error emails (P5): no recipient where it costs something is a Confirm at the top with an address box
+  (`row.no_error_emails`, conds `error_emails`). The red team's "QuickBooks emails only from the third failure" is
+  wrong on origin/master aa98739d3 (quickbooks/order_exporter.rb:20, 26 email on every failed try): kept.
+- Wording: "nightly" is "daily" (`rhythm.nightly`, `emails.cost_file`, the QuickBooks step); the client page says
+  "your" for "the client's" (`client_words`, client HTML only); a $0 order's recovery step says it goes on at $0.00;
+  a SuperCat-fixing row shows its issue and value only.
+- Golden set: 12 `turn_must_contain` strings set to the new wording (headline counts, status words, the quote table,
+  the rename case now an in-eCat case); 68 stored IA turns re-rendered after a check that every removed line is one of
+  the changes above. All fourteen frozen inputs refreshed (empty_files, hidden). Seeded rename case moved to L5.

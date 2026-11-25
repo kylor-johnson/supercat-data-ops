@@ -214,16 +214,16 @@ section; each rule is general, every client gets it, none is written for one cli
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-393 patterns: 20 row situations (opener, why it matters, numbered steps, on record), 143 sentence situations, and 230 words, headings and phrases that fill other patterns' slots.
+402 patterns: 24 row situations (opener, why it matters, numbered steps, on record), 144 sentence situations, and 234 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
 - `word.confirm`: Confirm (rests on: **Confirm** for anything else that needs a yes)
-- `word.ok`: Up to date (rests on: **Up to date** and **Not set up** stand.)
-- `word.unset`: Not set up (rests on: **Up to date** and **Not set up** stand.)
+- `word.ok`: Up to date (rests on: **A status says what came in, not only that a file arrived.**)
+- `word.unset`: Not set up (rests on: **A status says what came in, not only that a file arrived.**)
 - `word.live`: Live (rests on: **"Live"** for a file loaded once)
 - `word.supercat`: SuperCat is fixing (rests on: **SuperCat is fixing:**)
-- `word.status`: {word}. (rests on: **Up to date** and **Not set up** stand.)
+- `word.status`: {word}. (rests on: **A status says what came in, not only that a file arrived.**)
 
 **head**
 - `head.lead`: Needs attention or a yes or no (rests on: Needs attention and Confirm rows lead)
@@ -278,7 +278,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `rhythm.manual`: Manual import; last updated {day:day}. (rests on: **"Manual import; last updated <day>"**)
 - `rhythm.last`: Last updated {day:day}. (rests on: a file that moves with products says when it last updated)
 - `rhythm.live`: Live: it came in once, in {month}, and nothing has changed it since. (rests on: **"Live"** for a file loaded once)
-- `rhythm.nightly`: Automated, nightly; it came in on {got} of the last {of} days{gone?? (nothing came {gone:days}).|.} (rests on: Each file is judged by its own rhythm)
+- `rhythm.nightly`: Automated, daily; it came in on {got} of the last {of} days{gone?? (nothing came {gone:days}).|.} (rests on: Each file is judged by its own rhythm)
 - `rhythm.every`: Automated, {every}; it came in on {got} of its last {of} {unit}s. (rests on: Each file is judged by its own rhythm)
 - `rhythm.daily_last`: Automated, {every}; it came in on {got} of the last {of} days, the last on {last:day}. (rests on: Each file is judged by its own rhythm)
 - `rhythm.bare`: Automated, {every}. (rests on: Each file is judged by its own rhythm)
@@ -457,7 +457,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - more 1: This happens when a rep adds a new customer on the iPad that isn't in {erp} yet: your customers file comes from {erp} each night, so eCat has the customer's number only once the customer is set up there.
   - why: {erp} has no estimate for this order, so the office can't ship or invoice it from {erp} until it is sent.
   - steps 1: In {erp}, find {customer??{customer}|the customer} or set it up as a customer: active, not a sub-customer, with its Customer # filled in (20 characters or fewer, and not a number another customer has), its name and billing address (street, city, province or state, postal code and country), a default sales tax code (GST/HST), and, if it has an email, a valid one.
-  - steps 2: The next morning, after your nightly customers file from {erp}, look for the customer in Admin Console → Customers → Customers. If it isn't there, something in step 1 is still missing.
+  - steps 2: The next morning, after the daily customers file from {erp}, look for the customer in Admin Console → Customers → Customers. If it isn't there, something in step 1 is still missing.
   - steps 3: Admin Console → Orders → Orders, search for the order number, open it, click Edit beside Bill to, put the Customer # in Bill to code, and click Save.
   - steps 4: Click Resend order at the top of the order. The Export status box on the order then says whether it went.
   - ongoing: {ongoing}
@@ -533,10 +533,37 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - more 2: {val??{val}|}
   - why: {matters}
   - short: {short}
+- `row.quotes_waiting` (rests on: **The ERP backlog is a small table.**)
+  - opener: {n:n:quote} ({total:money}){one?? from {first:day}| from {first:day} to {last:day}} {n?isn't|aren't} in {erp}.
+  - why: The office ships and invoices orders, not quotes, so this matters only if one should have been an order.
+  - yes: Yes, {n?it can|they can} stay out of {erp}; {n?it stays|they stay} unflagged.
+  - steps 1: If one should be an order in {erp}, open it in Admin Console → Orders → Orders and click Resend order.
+  - steps 2: Details lists each one by number.
+  - short: quotes not in {erp}
+- `row.no_error_emails` (rests on: **The issue leads.**)
+  - opener: No one gets an email {cost:or}: who should?
+  - why: Until someone notices on their own, the office isn't told.
+  - yes: Yes, no one needs them; it stays unflagged.
+  - steps 1: Add an address in Admin Console → Settings → Administrative → Error email recipients.
+  - short: no one gets error emails
+- `row.empty_file` (rests on: **A status says what came in, not only that a file arrived.**)
+  - opener: The last {n:num} {file} files{atleast?? (since at least {since:day})| ({since:day} to {last:day})} came in empty, their column headings and nothing under them, so nothing new has come in from them.
+  - why: An empty file brings nothing new into eCat, so what eCat shows from the {file} file is from before these files.
+  - steps 1: {ours??SuperCat makes this file: SuperCat is checking why it comes out empty.|Check the export in your system that makes the {file} file: it sends the column headings and nothing under them.}
+  - steps 2: The next file is checked again.
+  - short: files that came in empty
+- `row.stopped_file` (rests on: **A status says what came in, not only that a file arrived.**)
+  - opener: {file} came in {every} until {last:day} and hasn't come in since.
+  - why: Anything newer than {last:day} from this file isn't in eCat, so reps and the office don't see it.
+  - yes: Yes, it stopped on purpose; it stays unflagged.
+  - steps 1: Find out whether the export that sends the {file} file is still running.
+  - steps 2: The next file is checked again.
+  - short: a file that stopped coming
 - `row.pic_unnamed` (rests on: **Pictures under another name.**)
   - opener: {nocol??The products file is missing its picture column (ImageFileName), so {n:num} products have none|{n:num} products have a blank picture column in the products file}: {named:comma}{more?? and {more:num} more|}.
   - more 1: {found??eCat already has a picture named for {found:num} of them, such as "{ex}".|}
   - more 2: {fam??{fam}|}
+  - more 3: {hid??{hid:num} more that the products file marks {how} are left out.|}
   - why: eCat finds a product's picture only by the name the products file gives it, so a rep sees these on the iPad without a picture.
   - yes: Yes, these are right without a picture; they stay unflagged.
   - steps 1: {found??Name the pictures eCat already has in the products file's picture column (ImageFileName), one per product, as Details lists them.|{link??Put a web link to a picture of each in the products file's picture column (ImageFileName), the way its other products have one.|Upload a picture for each to the FTP pictures folder.}}
@@ -545,14 +572,18 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - short: products the products file names no picture for
 - `row.pic_named` (rests on: **Pictures under another name.**)
   - opener: {n:num} products name a picture eCat doesn't have: {named:comma}{more?? and {more:num} more|}.
-  - more 1: {renames??{renames?One of them is|{renames:num} of them are} in the FTP pictures folder under a different name, such as "{have}" where the products file says "{want}", so eCat doesn't match {renames?it|them}.{miss?? The other {miss:num} {miss?isn't|aren't} in the folder or in eCat.|}|}
-  - more 2: {fam??{fam}|}
-  - more 3: {again??{again:num} name a picture eCat took under that very name before, and it isn't showing now: Details lists them.|}
+  - more 1: {renames??{renames?One of them is|{renames:num} of them are} in the FTP pictures folder under a different name, such as "{have}" where the products file says "{want}", so eCat doesn't match {renames?it|them}.|}
+  - more 2: {inecat??eCat already has a picture for {inecat:num} of them under a different name, such as "{have2}" where the products file says "{want2}".|}
+  - more 3: {miss??The other {miss:num} {miss?isn't|aren't} in the folder or in eCat.|}
+  - more 4: {fam??{fam}|}
+  - more 5: {again??{again:num} name a picture eCat took under that very name before, and it isn't showing now: Details lists them.|}
+  - more 6: {hid??{hid:num} more that the products file marks {how} are left out.|}
   - why: A rep who opens one of them on the iPad sees it without a picture.
   - yes: Yes, these are right without a picture; they stay unflagged.
   - steps 1: {renames??Rename the {renames:num} in the FTP pictures folder to the names the products file gives (Details lists each one).|}
-  - steps 2: {link??Open each web link the products file gives (Details lists them) and make sure it shows the picture: eCat fetches them after the products file comes in.|Upload the {renames??others|pictures} to the FTP pictures folder, each named the way the products file names it (capitals don't matter).}
-  - steps 3: They show on the iPad after the next pictures update.
+  - steps 2: {inecat??Put the names eCat already has in the products file's picture column (ImageFileName), as Details lists them.|}
+  - steps 3: {link??Open each web link the products file gives (Details lists them) and make sure it shows the picture: eCat fetches them after the products file comes in.|Upload the {renames??others|{inecat??others|pictures}} to the FTP pictures folder, each named the way the products file names it (capitals don't matter).}
+  - steps 4: They show on the iPad after the next pictures update.
   - short: pictures the products file names that eCat doesn't have
 - `row.pic_left` (rests on: **Pictures under another name.**)
   - opener: {n:num} {n?picture|pictures} in the FTP pictures folder for products without a picture {n?wasn't|weren't} used: {left:comma}{more?? and {more:num} more|}.
@@ -593,6 +624,8 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `short.no_item_number`: lines with no item number (rests on: Needs attention and Confirm rows lead)
 - `short.second_file_item`: items the second products file names that the main file doesn't (rests on: Needs attention and Confirm rows lead)
 - `short.lines`: lines in the {file:lower} file that didn't come in (rests on: Needs attention and Confirm rows lead)
+- `short.empty`: files that came in empty (rests on: **A status says what came in, not only that a file arrived.**)
+- `short.stopped`: a file that stopped coming (rests on: **A status says what came in, not only that a file arrived.**)
 
 **why**
 - `why.code_taken`: The second line for that customer number is skipped, so whatever it held (another ship-to) isn't on the iPad. (rests on: **Written for the client,**)
@@ -621,11 +654,11 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `emails.unread_said`: These go out when a file or an order fails. (rests on: **Written for the client,**)
 - `emails.unread`: Who gets the error emails wasn't read. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `emails.none_cost`: They go to no one, so no one is told {cost:or}. (rests on: **The issue leads.**)
-- `emails.cost_file`: if {auto?a nightly|an automated} file fails (rests on: **The issue leads.**)
+- `emails.cost_file`: if {auto?a daily|an automated} file fails (rests on: **The issue leads.**)
 - `emails.cost_order`: when an order doesn't reach {erp} (rests on: **The issue leads.**)
 - `emails.none`: They go to no one. (rests on: **The issue leads.**)
 - `emails.support`: {auto??If a nightly file fails, the {daily:list} on the iPads would stop updating, and nobody would know. |}Support adds a recipient the client names. (rests on: **A support note talks about the client, not to them:**)
-- `emails.some`: They go to {n} {n?person|people}. (rests on: **Up to date** and **Not set up** stand.)
+- `emails.some`: They go to {n} {n?person|people}. (rests on: **A status says what came in, not only that a file arrived.**)
 
 **orders**
 - `orders.none_sent`: No orders were sent from the iPads. (rests on: **Counts that show how we checked stay in the proof:**)
@@ -792,6 +825,8 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `reply.name_pictures_self`: I'll name them in {source:my}; the next products file is checked again. (rests on: **Pictures under another name.**)
 - `reply.rename_upload`: Rename and upload them for me, then bring the products file in again; the names: (rests on: **Pictures under another name.**)
 - `reply.rename_ftp`: Rename the {n:num} in the FTP pictures folder for me, to these names: (rests on: **Pictures under another name.**)
+- `reply.email_add`: Add this address for me: (rests on: **Every row can be answered on the page.**)
+- `reply.self_emails`: I'll add one in Admin Console myself. (rests on: **Every row can be answered on the page.**)
 - `reply.self_upload`: I'll upload them to the FTP pictures folder myself. (rests on: **Pictures under another name.**)
 - `reply.self_link`: I'll put a working picture link for each in the products file myself. (rests on: **Pictures under another name.**)
 - `reply.bulk_remove`: They're old {noun}: take them out and stop flagging them. (rests on: **Every row can be answered on the page.**)
@@ -835,6 +870,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `stories.files`: The saved products file {prodf} and stories file {storyf} give {k:num} products without a story{same??, as the read does: Details lists every one| and the read {n:num}: Details keeps the read's list}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 
 **pic**
+- `pic.hidden`: {n:num} products without a picture are marked {how} in the products file: left off the page's picture rows, since reps don't see them. (rests on: **Pictures under another name.**)
 - `pic.rec`: {code} → "{name}" (rests on: **Pictures under another name.**)
 - `pic.rename`: rename "{have}" to "{want}" (rests on: **Pictures under another name.**)
 - `pic.name`: name "{have}" in the products file (rests on: **Pictures under another name.**)

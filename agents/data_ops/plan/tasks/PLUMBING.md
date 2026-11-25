@@ -322,3 +322,13 @@ The eleven patterns (REDTEAM.md section 2) are the next round, by harm: (1) stat
 (3) order backlogs without quotes and inside the page window; (4) error emails: never "each time", and no recipient is
 a question at the top; then wording (the client called "the client", nightly vs the File column, line numbers, singular
 on plural rows) and the client's own open issues. Budget and go from Kylor before a builder starts.
+
+### Fix round 1 after the red team (2026-11-25)
+
+Done, as general fixes (REGROUND_CHANGES, same date): P1 empty and stopped files, P2 hidden products, shared names,
+other finishes and where the match is, P4 quotes, P5 error emails as a question, P6 "nightly", P7 "the client", the
+$0 recovery step. Pages: private runs/import_account_2026-11-25a/. Red-team claim not taken: L1's error email (code
+says every try). Left for the next round: P3 (fixes sent to files SuperCat builds, scheduled files called manual, L7's
+"SuperCat is fixing" on client ERP data), P8 (one box for many values, L2's price codes by warehouse), P9 (line
+numbers), P10 (page date), P11 (the client's own open issues, L3's Hold for Confirmation first), and the per-client
+items in REDTEAM.md section 3 not covered by a pattern.

@@ -5919,8 +5919,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 38,
-  "kept": 38,
+  "parts": 46,
+  "kept": 46,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5942,8 +5942,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 43,
-  "kept": 43,
+  "parts": 51,
+  "kept": 51,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5965,8 +5965,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 67,
-  "kept": 67,
+  "parts": 75,
+  "kept": 75,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -5987,8 +5987,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 38,
-  "kept": 38,
+  "parts": 46,
+  "kept": 46,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6010,8 +6010,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 67,
-  "kept": 67,
+  "parts": 75,
+  "kept": 75,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6032,8 +6032,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 127,
-  "kept": 125,
+  "parts": 134,
+  "kept": 132,
   "dropped": [
    {
     "part": "line40",
@@ -6089,8 +6089,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 72,
-  "kept": 72,
+  "parts": 73,
+  "kept": 73,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6152,8 +6152,8 @@
   "check": "IA",
   "output": "card",
   "typed": false,
-  "parts": 127,
-  "kept": 125,
+  "parts": 134,
+  "kept": 132,
   "dropped": [
    {
     "part": "line40",
@@ -6209,8 +6209,8 @@
   "check": "IA-52-status-words",
   "output": "card",
   "typed": false,
-  "parts": 127,
-  "kept": 125,
+  "parts": 134,
+  "kept": 132,
   "dropped": [
    {
     "part": "line40",
@@ -6244,8 +6244,8 @@
   "check": "IA-52-set-at-setup",
   "output": "card",
   "typed": false,
-  "parts": 72,
-  "kept": 72,
+  "parts": 73,
+  "kept": 73,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6263,8 +6263,8 @@
   "check": "IA-52-follows-products",
   "output": "card",
   "typed": false,
-  "parts": 67,
-  "kept": 67,
+  "parts": 75,
+  "kept": 75,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6285,8 +6285,8 @@
   "check": "IA-52-two-fixes",
   "output": "card",
   "typed": false,
-  "parts": 127,
-  "kept": 125,
+  "parts": 134,
+  "kept": 132,
   "dropped": [
    {
     "part": "line40",
@@ -6342,8 +6342,8 @@
   "check": "IA-52-confirm",
   "output": "card",
   "typed": false,
-  "parts": 38,
-  "kept": 38,
+  "parts": 46,
+  "kept": 46,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6365,8 +6365,8 @@
   "check": "IA-D-weekdays",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
+  "parts": 85,
+  "kept": 85,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6388,8 +6388,8 @@
   "check": "IA-D-per-day",
   "output": "card",
   "typed": false,
-  "parts": 206,
-  "kept": 204,
+  "parts": 152,
+  "kept": 150,
   "dropped": [
    {
     "part": "line31",
@@ -6415,7 +6415,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
+   "    row details: The 63 orders: NAME-9387, NAME-5804, NAME-3632, NAME-1615, NAME-8021, NAME-3095, NAME-4161, NAME-8137, NAME-1113, NAME-4927, NAME-5076, NAME-3754, NAME-7607, NAME-8710, NAME-6410, NAME-8308, NAME-9914, NAME-4422, NAME-3502, NAME-5587, NAME-5069, NAME-1584, NAME-1729, NAME-3675, NAME-1841, NAME-7345, NAME-1583, NAME-1892, NAME-3570, NAME-1634, NAME-4637, NAME-4300, NAME-1153, NAME-7400, NAME-8216, NAME-5349, NAME-3902, NAME-2812, NAME-3380, NAME-1591, NAME-4654, NAME-6382, NAME-9281, NAME-3901, NAME-6216, NAME-3617, NAME-8161, NAME-6344, NAME-5796, NAME-1862, NAME-3427, NAME-8166, NAME-9039, NAME-6110, NAME-2913, NAME-1812, NAME-5286, NAME-3811, NAME-9639, NAME-9427 ... (the page lists all 63)",
+   "    row details: The 91 products: ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1069 (named \"PIC-1069.jpg\", not in eCat), ITEM-1096 (named \"PIC-1096.jpg\", not in eCat), ITEM-1315 (named \"PIC-1315.jpg\", not in eCat), ITEM-1377 (named \"PIC-1377.jpg\", not in eCat), ITEM-1417 (named \"PIC-1417.jpg\", not in eCat), ITEM-1438 (named \"PIC-1438.jpg\", not in eCat), ITEM-1520 (named \"PIC-1520.jpg\", not in eCat), ITEM-1528X (named \"PIC-1528.jpg\", not in eCat), ITEM-1559 (named \"PIC-1559.jpg\", not in eCat), ITEM-1909 (named \"PIC-1909.jpg\", not in eCat), ITEM-1938 (named \"PIC-1938.jpg\", not in eCat), ITEM-1943 (named \"PIC-1943.jpg\", not in eCat), ITEM-2003 (named \"PIC-2003.jpg\", not in eCat), ITEM-2023X (named \"PIC-2023.jpg\", not in eCat), ITEM-2065X (named \"PIC-2065.jpg\", not in eCat), ITEM-2152 (named \"PIC-2152.jpg\", not in eCat), ITEM-2226 (named \"PIC-2226.jpg\", not in eCat), ITEM-2281 (named \"PIC-2281.jpg\", not in eCat), ITEM-2349 (named \"PIC-2349.jpg\", not in eCat), ITEM-2376 (named \"PIC-2376.jpg\", not in eCat), ITEM-2506XX (named \"PIC-2506.jpg\", not in eCat), ITEM-2652 (named \"PIC-2652.jpg\", not in eCat), ITEM-2711 (named \"PIC-2711.jpg\", not in eCat), ITEM-2755 (named \"PIC-2755.jpg\", not in eCat), ITEM-2812 (named \"PIC-2812.jpg\", not in eCat), ITEM-2816 (named \"PIC-2816.jpg\", not in eCat), ITEM-2870 (named \"PIC-2870.jpg\", not in eCat), ITEM-2997 (named \"PIC-2997.jpg\", not in eCat), ITEM-3128X (named \"PIC-3128.jpg\", not in eCat) ... (the page lists all 91)"
   ]
  },
  {
@@ -6423,8 +6424,8 @@
   "check": "IA-D-loads-get-a-line",
   "output": "card",
   "typed": false,
-  "parts": 81,
-  "kept": 81,
+  "parts": 90,
+  "kept": 90,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6445,8 +6446,8 @@
   "check": "IA-D-draft-placeholder",
   "output": "card",
   "typed": false,
-  "parts": 206,
-  "kept": 204,
+  "parts": 152,
+  "kept": 150,
   "dropped": [
    {
     "part": "line31",
@@ -6472,7 +6473,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
+   "    row details: The 63 orders: NAME-9387, NAME-5804, NAME-3632, NAME-1615, NAME-8021, NAME-3095, NAME-4161, NAME-8137, NAME-1113, NAME-4927, NAME-5076, NAME-3754, NAME-7607, NAME-8710, NAME-6410, NAME-8308, NAME-9914, NAME-4422, NAME-3502, NAME-5587, NAME-5069, NAME-1584, NAME-1729, NAME-3675, NAME-1841, NAME-7345, NAME-1583, NAME-1892, NAME-3570, NAME-1634, NAME-4637, NAME-4300, NAME-1153, NAME-7400, NAME-8216, NAME-5349, NAME-3902, NAME-2812, NAME-3380, NAME-1591, NAME-4654, NAME-6382, NAME-9281, NAME-3901, NAME-6216, NAME-3617, NAME-8161, NAME-6344, NAME-5796, NAME-1862, NAME-3427, NAME-8166, NAME-9039, NAME-6110, NAME-2913, NAME-1812, NAME-5286, NAME-3811, NAME-9639, NAME-9427 ... (the page lists all 63)",
+   "    row details: The 91 products: ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1069 (named \"PIC-1069.jpg\", not in eCat), ITEM-1096 (named \"PIC-1096.jpg\", not in eCat), ITEM-1315 (named \"PIC-1315.jpg\", not in eCat), ITEM-1377 (named \"PIC-1377.jpg\", not in eCat), ITEM-1417 (named \"PIC-1417.jpg\", not in eCat), ITEM-1438 (named \"PIC-1438.jpg\", not in eCat), ITEM-1520 (named \"PIC-1520.jpg\", not in eCat), ITEM-1528X (named \"PIC-1528.jpg\", not in eCat), ITEM-1559 (named \"PIC-1559.jpg\", not in eCat), ITEM-1909 (named \"PIC-1909.jpg\", not in eCat), ITEM-1938 (named \"PIC-1938.jpg\", not in eCat), ITEM-1943 (named \"PIC-1943.jpg\", not in eCat), ITEM-2003 (named \"PIC-2003.jpg\", not in eCat), ITEM-2023X (named \"PIC-2023.jpg\", not in eCat), ITEM-2065X (named \"PIC-2065.jpg\", not in eCat), ITEM-2152 (named \"PIC-2152.jpg\", not in eCat), ITEM-2226 (named \"PIC-2226.jpg\", not in eCat), ITEM-2281 (named \"PIC-2281.jpg\", not in eCat), ITEM-2349 (named \"PIC-2349.jpg\", not in eCat), ITEM-2376 (named \"PIC-2376.jpg\", not in eCat), ITEM-2506XX (named \"PIC-2506.jpg\", not in eCat), ITEM-2652 (named \"PIC-2652.jpg\", not in eCat), ITEM-2711 (named \"PIC-2711.jpg\", not in eCat), ITEM-2755 (named \"PIC-2755.jpg\", not in eCat), ITEM-2812 (named \"PIC-2812.jpg\", not in eCat), ITEM-2816 (named \"PIC-2816.jpg\", not in eCat), ITEM-2870 (named \"PIC-2870.jpg\", not in eCat), ITEM-2997 (named \"PIC-2997.jpg\", not in eCat), ITEM-3128X (named \"PIC-3128.jpg\", not in eCat) ... (the page lists all 91)"
   ]
  },
  {
@@ -6480,8 +6482,8 @@
   "check": "IA-D-multi-currency",
   "output": "card",
   "typed": false,
-  "parts": 97,
-  "kept": 97,
+  "parts": 99,
+  "kept": 99,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6492,9 +6494,6 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "    row details: The 6,248 products: ITEM-1000 (PIC-1000.jpg), ITEM-1001, ITEM-1002 (PIC-1002.jpg), ITEM-1006 (PIC-1006.jpg), ITEM-1006X, ITEM-1007, ITEM-1009 (PIC-ITEM-7462.jpg), ITEM-1010, ITEM-1010X, ITEM-1017, ITEM-1020, ITEM-1020X (PIC-8586.jpg), ITEM-1020XX, ITEM-1023, ITEM-1025, ITEM-1025X, ITEM-1027, ITEM-1028, ITEM-1031, ITEM-1031X, ITEM-1032, ITEM-1033 (PIC-1033.jpg), ITEM-1033X, ITEM-1034, ITEM-1035, ITEM-1035X (PIC-1035.jpg), ITEM-1036, ITEM-1037, ITEM-1043, ITEM-1046 (PIC-1046.jpg), ITEM-1046X (PIC-1046.jpg), ITEM-1049 (PIC-7972.jpg), ITEM-1049X, ITEM-1050, ITEM-1051 (PIC-1051.jpg), ITEM-1052, ITEM-1053, ITEM-1054 (PIC-1054.jpg), ITEM-1056 (PIC-1056.jpg), ITEM-1066 (PIC-1066.jpg), ITEM-1066X, ITEM-1067, ITEM-1069, ITEM-1073, ITEM-1074, ITEM-1075, ITEM-1075X, ITEM-1077, ITEM-1079, ITEM-1079X, ITEM-1084 (PIC-1084.jpg), ITEM-1086, ITEM-1086X, ITEM-1087, ITEM-1087X, ITEM-1090, ITEM-1091 (PIC-1091.jpg), ITEM-1091X, ITEM-1091XX, ITEM-1093 ... (the page lists all 6248)"
   ]
  },
  {
@@ -6502,8 +6501,8 @@
   "check": "IA-R1-by-hand-not-a-row",
   "output": "card",
   "typed": false,
-  "parts": 72,
-  "kept": 72,
+  "parts": 73,
+  "kept": 73,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6521,8 +6520,8 @@
   "check": "IA-R2-latest-file-rule",
   "output": "card",
   "typed": false,
-  "parts": 79,
-  "kept": 79,
+  "parts": 88,
+  "kept": 88,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6587,8 +6586,8 @@
   "check": "IA-R5-picture-names-supercat",
   "output": "card",
   "typed": false,
-  "parts": 206,
-  "kept": 204,
+  "parts": 152,
+  "kept": 150,
   "dropped": [
    {
     "part": "line31",
@@ -6614,7 +6613,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
+   "    row details: The 63 orders: NAME-9387, NAME-5804, NAME-3632, NAME-1615, NAME-8021, NAME-3095, NAME-4161, NAME-8137, NAME-1113, NAME-4927, NAME-5076, NAME-3754, NAME-7607, NAME-8710, NAME-6410, NAME-8308, NAME-9914, NAME-4422, NAME-3502, NAME-5587, NAME-5069, NAME-1584, NAME-1729, NAME-3675, NAME-1841, NAME-7345, NAME-1583, NAME-1892, NAME-3570, NAME-1634, NAME-4637, NAME-4300, NAME-1153, NAME-7400, NAME-8216, NAME-5349, NAME-3902, NAME-2812, NAME-3380, NAME-1591, NAME-4654, NAME-6382, NAME-9281, NAME-3901, NAME-6216, NAME-3617, NAME-8161, NAME-6344, NAME-5796, NAME-1862, NAME-3427, NAME-8166, NAME-9039, NAME-6110, NAME-2913, NAME-1812, NAME-5286, NAME-3811, NAME-9639, NAME-9427 ... (the page lists all 63)",
+   "    row details: The 91 products: ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1069 (named \"PIC-1069.jpg\", not in eCat), ITEM-1096 (named \"PIC-1096.jpg\", not in eCat), ITEM-1315 (named \"PIC-1315.jpg\", not in eCat), ITEM-1377 (named \"PIC-1377.jpg\", not in eCat), ITEM-1417 (named \"PIC-1417.jpg\", not in eCat), ITEM-1438 (named \"PIC-1438.jpg\", not in eCat), ITEM-1520 (named \"PIC-1520.jpg\", not in eCat), ITEM-1528X (named \"PIC-1528.jpg\", not in eCat), ITEM-1559 (named \"PIC-1559.jpg\", not in eCat), ITEM-1909 (named \"PIC-1909.jpg\", not in eCat), ITEM-1938 (named \"PIC-1938.jpg\", not in eCat), ITEM-1943 (named \"PIC-1943.jpg\", not in eCat), ITEM-2003 (named \"PIC-2003.jpg\", not in eCat), ITEM-2023X (named \"PIC-2023.jpg\", not in eCat), ITEM-2065X (named \"PIC-2065.jpg\", not in eCat), ITEM-2152 (named \"PIC-2152.jpg\", not in eCat), ITEM-2226 (named \"PIC-2226.jpg\", not in eCat), ITEM-2281 (named \"PIC-2281.jpg\", not in eCat), ITEM-2349 (named \"PIC-2349.jpg\", not in eCat), ITEM-2376 (named \"PIC-2376.jpg\", not in eCat), ITEM-2506XX (named \"PIC-2506.jpg\", not in eCat), ITEM-2652 (named \"PIC-2652.jpg\", not in eCat), ITEM-2711 (named \"PIC-2711.jpg\", not in eCat), ITEM-2755 (named \"PIC-2755.jpg\", not in eCat), ITEM-2812 (named \"PIC-2812.jpg\", not in eCat), ITEM-2816 (named \"PIC-2816.jpg\", not in eCat), ITEM-2870 (named \"PIC-2870.jpg\", not in eCat), ITEM-2997 (named \"PIC-2997.jpg\", not in eCat), ITEM-3128X (named \"PIC-3128.jpg\", not in eCat) ... (the page lists all 91)"
   ]
  },
  {
@@ -6622,8 +6622,8 @@
   "check": "IA-R6-no-picture-named",
   "output": "card",
   "typed": false,
-  "parts": 206,
-  "kept": 204,
+  "parts": 152,
+  "kept": 150,
   "dropped": [
    {
     "part": "line31",
@@ -6649,7 +6649,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
+   "    row details: The 63 orders: NAME-9387, NAME-5804, NAME-3632, NAME-1615, NAME-8021, NAME-3095, NAME-4161, NAME-8137, NAME-1113, NAME-4927, NAME-5076, NAME-3754, NAME-7607, NAME-8710, NAME-6410, NAME-8308, NAME-9914, NAME-4422, NAME-3502, NAME-5587, NAME-5069, NAME-1584, NAME-1729, NAME-3675, NAME-1841, NAME-7345, NAME-1583, NAME-1892, NAME-3570, NAME-1634, NAME-4637, NAME-4300, NAME-1153, NAME-7400, NAME-8216, NAME-5349, NAME-3902, NAME-2812, NAME-3380, NAME-1591, NAME-4654, NAME-6382, NAME-9281, NAME-3901, NAME-6216, NAME-3617, NAME-8161, NAME-6344, NAME-5796, NAME-1862, NAME-3427, NAME-8166, NAME-9039, NAME-6110, NAME-2913, NAME-1812, NAME-5286, NAME-3811, NAME-9639, NAME-9427 ... (the page lists all 63)",
+   "    row details: The 91 products: ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1069 (named \"PIC-1069.jpg\", not in eCat), ITEM-1096 (named \"PIC-1096.jpg\", not in eCat), ITEM-1315 (named \"PIC-1315.jpg\", not in eCat), ITEM-1377 (named \"PIC-1377.jpg\", not in eCat), ITEM-1417 (named \"PIC-1417.jpg\", not in eCat), ITEM-1438 (named \"PIC-1438.jpg\", not in eCat), ITEM-1520 (named \"PIC-1520.jpg\", not in eCat), ITEM-1528X (named \"PIC-1528.jpg\", not in eCat), ITEM-1559 (named \"PIC-1559.jpg\", not in eCat), ITEM-1909 (named \"PIC-1909.jpg\", not in eCat), ITEM-1938 (named \"PIC-1938.jpg\", not in eCat), ITEM-1943 (named \"PIC-1943.jpg\", not in eCat), ITEM-2003 (named \"PIC-2003.jpg\", not in eCat), ITEM-2023X (named \"PIC-2023.jpg\", not in eCat), ITEM-2065X (named \"PIC-2065.jpg\", not in eCat), ITEM-2152 (named \"PIC-2152.jpg\", not in eCat), ITEM-2226 (named \"PIC-2226.jpg\", not in eCat), ITEM-2281 (named \"PIC-2281.jpg\", not in eCat), ITEM-2349 (named \"PIC-2349.jpg\", not in eCat), ITEM-2376 (named \"PIC-2376.jpg\", not in eCat), ITEM-2506XX (named \"PIC-2506.jpg\", not in eCat), ITEM-2652 (named \"PIC-2652.jpg\", not in eCat), ITEM-2711 (named \"PIC-2711.jpg\", not in eCat), ITEM-2755 (named \"PIC-2755.jpg\", not in eCat), ITEM-2812 (named \"PIC-2812.jpg\", not in eCat), ITEM-2816 (named \"PIC-2816.jpg\", not in eCat), ITEM-2870 (named \"PIC-2870.jpg\", not in eCat), ITEM-2997 (named \"PIC-2997.jpg\", not in eCat), ITEM-3128X (named \"PIC-3128.jpg\", not in eCat) ... (the page lists all 91)"
   ]
  },
  {
@@ -6657,8 +6658,8 @@
   "check": "IA-R7-cleancsv-real-line",
   "output": "card",
   "typed": false,
-  "parts": 112,
-  "kept": 112,
+  "parts": 121,
+  "kept": 121,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6681,8 +6682,8 @@
   "check": "IA-R8-erp-reply-whole",
   "output": "card",
   "typed": false,
-  "parts": 72,
-  "kept": 72,
+  "parts": 73,
+  "kept": 73,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6700,8 +6701,8 @@
   "check": "IA-R9-option-group-script",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
+  "parts": 85,
+  "kept": 85,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6745,8 +6746,8 @@
   "check": "IA-P1-order-rows-catalog",
   "output": "card",
   "typed": false,
-  "parts": 206,
-  "kept": 204,
+  "parts": 152,
+  "kept": 150,
   "dropped": [
    {
     "part": "line31",
@@ -6772,7 +6773,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
+   "    row details: The 63 orders: NAME-9387, NAME-5804, NAME-3632, NAME-1615, NAME-8021, NAME-3095, NAME-4161, NAME-8137, NAME-1113, NAME-4927, NAME-5076, NAME-3754, NAME-7607, NAME-8710, NAME-6410, NAME-8308, NAME-9914, NAME-4422, NAME-3502, NAME-5587, NAME-5069, NAME-1584, NAME-1729, NAME-3675, NAME-1841, NAME-7345, NAME-1583, NAME-1892, NAME-3570, NAME-1634, NAME-4637, NAME-4300, NAME-1153, NAME-7400, NAME-8216, NAME-5349, NAME-3902, NAME-2812, NAME-3380, NAME-1591, NAME-4654, NAME-6382, NAME-9281, NAME-3901, NAME-6216, NAME-3617, NAME-8161, NAME-6344, NAME-5796, NAME-1862, NAME-3427, NAME-8166, NAME-9039, NAME-6110, NAME-2913, NAME-1812, NAME-5286, NAME-3811, NAME-9639, NAME-9427 ... (the page lists all 63)",
+   "    row details: The 91 products: ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1069 (named \"PIC-1069.jpg\", not in eCat), ITEM-1096 (named \"PIC-1096.jpg\", not in eCat), ITEM-1315 (named \"PIC-1315.jpg\", not in eCat), ITEM-1377 (named \"PIC-1377.jpg\", not in eCat), ITEM-1417 (named \"PIC-1417.jpg\", not in eCat), ITEM-1438 (named \"PIC-1438.jpg\", not in eCat), ITEM-1520 (named \"PIC-1520.jpg\", not in eCat), ITEM-1528X (named \"PIC-1528.jpg\", not in eCat), ITEM-1559 (named \"PIC-1559.jpg\", not in eCat), ITEM-1909 (named \"PIC-1909.jpg\", not in eCat), ITEM-1938 (named \"PIC-1938.jpg\", not in eCat), ITEM-1943 (named \"PIC-1943.jpg\", not in eCat), ITEM-2003 (named \"PIC-2003.jpg\", not in eCat), ITEM-2023X (named \"PIC-2023.jpg\", not in eCat), ITEM-2065X (named \"PIC-2065.jpg\", not in eCat), ITEM-2152 (named \"PIC-2152.jpg\", not in eCat), ITEM-2226 (named \"PIC-2226.jpg\", not in eCat), ITEM-2281 (named \"PIC-2281.jpg\", not in eCat), ITEM-2349 (named \"PIC-2349.jpg\", not in eCat), ITEM-2376 (named \"PIC-2376.jpg\", not in eCat), ITEM-2506XX (named \"PIC-2506.jpg\", not in eCat), ITEM-2652 (named \"PIC-2652.jpg\", not in eCat), ITEM-2711 (named \"PIC-2711.jpg\", not in eCat), ITEM-2755 (named \"PIC-2755.jpg\", not in eCat), ITEM-2812 (named \"PIC-2812.jpg\", not in eCat), ITEM-2816 (named \"PIC-2816.jpg\", not in eCat), ITEM-2870 (named \"PIC-2870.jpg\", not in eCat), ITEM-2997 (named \"PIC-2997.jpg\", not in eCat), ITEM-3128X (named \"PIC-3128.jpg\", not in eCat) ... (the page lists all 91)"
   ]
  },
  {
@@ -6780,8 +6782,8 @@
   "check": "IA-P2-latest-file-counts",
   "output": "card",
   "typed": false,
-  "parts": 206,
-  "kept": 204,
+  "parts": 152,
+  "kept": 150,
   "dropped": [
    {
     "part": "line31",
@@ -6807,7 +6809,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
+   "    row details: The 63 orders: NAME-9387, NAME-5804, NAME-3632, NAME-1615, NAME-8021, NAME-3095, NAME-4161, NAME-8137, NAME-1113, NAME-4927, NAME-5076, NAME-3754, NAME-7607, NAME-8710, NAME-6410, NAME-8308, NAME-9914, NAME-4422, NAME-3502, NAME-5587, NAME-5069, NAME-1584, NAME-1729, NAME-3675, NAME-1841, NAME-7345, NAME-1583, NAME-1892, NAME-3570, NAME-1634, NAME-4637, NAME-4300, NAME-1153, NAME-7400, NAME-8216, NAME-5349, NAME-3902, NAME-2812, NAME-3380, NAME-1591, NAME-4654, NAME-6382, NAME-9281, NAME-3901, NAME-6216, NAME-3617, NAME-8161, NAME-6344, NAME-5796, NAME-1862, NAME-3427, NAME-8166, NAME-9039, NAME-6110, NAME-2913, NAME-1812, NAME-5286, NAME-3811, NAME-9639, NAME-9427 ... (the page lists all 63)",
+   "    row details: The 91 products: ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1069 (named \"PIC-1069.jpg\", not in eCat), ITEM-1096 (named \"PIC-1096.jpg\", not in eCat), ITEM-1315 (named \"PIC-1315.jpg\", not in eCat), ITEM-1377 (named \"PIC-1377.jpg\", not in eCat), ITEM-1417 (named \"PIC-1417.jpg\", not in eCat), ITEM-1438 (named \"PIC-1438.jpg\", not in eCat), ITEM-1520 (named \"PIC-1520.jpg\", not in eCat), ITEM-1528X (named \"PIC-1528.jpg\", not in eCat), ITEM-1559 (named \"PIC-1559.jpg\", not in eCat), ITEM-1909 (named \"PIC-1909.jpg\", not in eCat), ITEM-1938 (named \"PIC-1938.jpg\", not in eCat), ITEM-1943 (named \"PIC-1943.jpg\", not in eCat), ITEM-2003 (named \"PIC-2003.jpg\", not in eCat), ITEM-2023X (named \"PIC-2023.jpg\", not in eCat), ITEM-2065X (named \"PIC-2065.jpg\", not in eCat), ITEM-2152 (named \"PIC-2152.jpg\", not in eCat), ITEM-2226 (named \"PIC-2226.jpg\", not in eCat), ITEM-2281 (named \"PIC-2281.jpg\", not in eCat), ITEM-2349 (named \"PIC-2349.jpg\", not in eCat), ITEM-2376 (named \"PIC-2376.jpg\", not in eCat), ITEM-2506XX (named \"PIC-2506.jpg\", not in eCat), ITEM-2652 (named \"PIC-2652.jpg\", not in eCat), ITEM-2711 (named \"PIC-2711.jpg\", not in eCat), ITEM-2755 (named \"PIC-2755.jpg\", not in eCat), ITEM-2812 (named \"PIC-2812.jpg\", not in eCat), ITEM-2816 (named \"PIC-2816.jpg\", not in eCat), ITEM-2870 (named \"PIC-2870.jpg\", not in eCat), ITEM-2997 (named \"PIC-2997.jpg\", not in eCat), ITEM-3128X (named \"PIC-3128.jpg\", not in eCat) ... (the page lists all 91)"
   ]
  },
  {
@@ -6815,8 +6818,8 @@
   "check": "IA-P3-private-names",
   "output": "card",
   "typed": false,
-  "parts": 206,
-  "kept": 204,
+  "parts": 152,
+  "kept": 150,
   "dropped": [
    {
     "part": "line31",
@@ -6842,7 +6845,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
+   "    row details: The 63 orders: NAME-9387, NAME-5804, NAME-3632, NAME-1615, NAME-8021, NAME-3095, NAME-4161, NAME-8137, NAME-1113, NAME-4927, NAME-5076, NAME-3754, NAME-7607, NAME-8710, NAME-6410, NAME-8308, NAME-9914, NAME-4422, NAME-3502, NAME-5587, NAME-5069, NAME-1584, NAME-1729, NAME-3675, NAME-1841, NAME-7345, NAME-1583, NAME-1892, NAME-3570, NAME-1634, NAME-4637, NAME-4300, NAME-1153, NAME-7400, NAME-8216, NAME-5349, NAME-3902, NAME-2812, NAME-3380, NAME-1591, NAME-4654, NAME-6382, NAME-9281, NAME-3901, NAME-6216, NAME-3617, NAME-8161, NAME-6344, NAME-5796, NAME-1862, NAME-3427, NAME-8166, NAME-9039, NAME-6110, NAME-2913, NAME-1812, NAME-5286, NAME-3811, NAME-9639, NAME-9427 ... (the page lists all 63)",
+   "    row details: The 91 products: ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1069 (named \"PIC-1069.jpg\", not in eCat), ITEM-1096 (named \"PIC-1096.jpg\", not in eCat), ITEM-1315 (named \"PIC-1315.jpg\", not in eCat), ITEM-1377 (named \"PIC-1377.jpg\", not in eCat), ITEM-1417 (named \"PIC-1417.jpg\", not in eCat), ITEM-1438 (named \"PIC-1438.jpg\", not in eCat), ITEM-1520 (named \"PIC-1520.jpg\", not in eCat), ITEM-1528X (named \"PIC-1528.jpg\", not in eCat), ITEM-1559 (named \"PIC-1559.jpg\", not in eCat), ITEM-1909 (named \"PIC-1909.jpg\", not in eCat), ITEM-1938 (named \"PIC-1938.jpg\", not in eCat), ITEM-1943 (named \"PIC-1943.jpg\", not in eCat), ITEM-2003 (named \"PIC-2003.jpg\", not in eCat), ITEM-2023X (named \"PIC-2023.jpg\", not in eCat), ITEM-2065X (named \"PIC-2065.jpg\", not in eCat), ITEM-2152 (named \"PIC-2152.jpg\", not in eCat), ITEM-2226 (named \"PIC-2226.jpg\", not in eCat), ITEM-2281 (named \"PIC-2281.jpg\", not in eCat), ITEM-2349 (named \"PIC-2349.jpg\", not in eCat), ITEM-2376 (named \"PIC-2376.jpg\", not in eCat), ITEM-2506XX (named \"PIC-2506.jpg\", not in eCat), ITEM-2652 (named \"PIC-2652.jpg\", not in eCat), ITEM-2711 (named \"PIC-2711.jpg\", not in eCat), ITEM-2755 (named \"PIC-2755.jpg\", not in eCat), ITEM-2812 (named \"PIC-2812.jpg\", not in eCat), ITEM-2816 (named \"PIC-2816.jpg\", not in eCat), ITEM-2870 (named \"PIC-2870.jpg\", not in eCat), ITEM-2997 (named \"PIC-2997.jpg\", not in eCat), ITEM-3128X (named \"PIC-3128.jpg\", not in eCat) ... (the page lists all 91)"
   ]
  },
  {
@@ -6850,8 +6854,8 @@
   "check": "IA-P4-backlog-rolls-up",
   "output": "card",
   "typed": false,
-  "parts": 206,
-  "kept": 204,
+  "parts": 152,
+  "kept": 150,
   "dropped": [
    {
     "part": "line31",
@@ -6877,7 +6881,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
+   "    row details: The 63 orders: NAME-9387, NAME-5804, NAME-3632, NAME-1615, NAME-8021, NAME-3095, NAME-4161, NAME-8137, NAME-1113, NAME-4927, NAME-5076, NAME-3754, NAME-7607, NAME-8710, NAME-6410, NAME-8308, NAME-9914, NAME-4422, NAME-3502, NAME-5587, NAME-5069, NAME-1584, NAME-1729, NAME-3675, NAME-1841, NAME-7345, NAME-1583, NAME-1892, NAME-3570, NAME-1634, NAME-4637, NAME-4300, NAME-1153, NAME-7400, NAME-8216, NAME-5349, NAME-3902, NAME-2812, NAME-3380, NAME-1591, NAME-4654, NAME-6382, NAME-9281, NAME-3901, NAME-6216, NAME-3617, NAME-8161, NAME-6344, NAME-5796, NAME-1862, NAME-3427, NAME-8166, NAME-9039, NAME-6110, NAME-2913, NAME-1812, NAME-5286, NAME-3811, NAME-9639, NAME-9427 ... (the page lists all 63)",
+   "    row details: The 91 products: ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1069 (named \"PIC-1069.jpg\", not in eCat), ITEM-1096 (named \"PIC-1096.jpg\", not in eCat), ITEM-1315 (named \"PIC-1315.jpg\", not in eCat), ITEM-1377 (named \"PIC-1377.jpg\", not in eCat), ITEM-1417 (named \"PIC-1417.jpg\", not in eCat), ITEM-1438 (named \"PIC-1438.jpg\", not in eCat), ITEM-1520 (named \"PIC-1520.jpg\", not in eCat), ITEM-1528X (named \"PIC-1528.jpg\", not in eCat), ITEM-1559 (named \"PIC-1559.jpg\", not in eCat), ITEM-1909 (named \"PIC-1909.jpg\", not in eCat), ITEM-1938 (named \"PIC-1938.jpg\", not in eCat), ITEM-1943 (named \"PIC-1943.jpg\", not in eCat), ITEM-2003 (named \"PIC-2003.jpg\", not in eCat), ITEM-2023X (named \"PIC-2023.jpg\", not in eCat), ITEM-2065X (named \"PIC-2065.jpg\", not in eCat), ITEM-2152 (named \"PIC-2152.jpg\", not in eCat), ITEM-2226 (named \"PIC-2226.jpg\", not in eCat), ITEM-2281 (named \"PIC-2281.jpg\", not in eCat), ITEM-2349 (named \"PIC-2349.jpg\", not in eCat), ITEM-2376 (named \"PIC-2376.jpg\", not in eCat), ITEM-2506XX (named \"PIC-2506.jpg\", not in eCat), ITEM-2652 (named \"PIC-2652.jpg\", not in eCat), ITEM-2711 (named \"PIC-2711.jpg\", not in eCat), ITEM-2755 (named \"PIC-2755.jpg\", not in eCat), ITEM-2812 (named \"PIC-2812.jpg\", not in eCat), ITEM-2816 (named \"PIC-2816.jpg\", not in eCat), ITEM-2870 (named \"PIC-2870.jpg\", not in eCat), ITEM-2997 (named \"PIC-2997.jpg\", not in eCat), ITEM-3128X (named \"PIC-3128.jpg\", not in eCat) ... (the page lists all 91)"
   ]
  },
  {
@@ -6885,8 +6890,8 @@
   "check": "IA-P5-kylor-words",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
+  "parts": 85,
+  "kept": 85,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6908,8 +6913,8 @@
   "check": "IA-E-A-own-yes",
   "output": "card",
   "typed": false,
-  "parts": 112,
-  "kept": 112,
+  "parts": 121,
+  "kept": 121,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -6932,8 +6937,8 @@
   "check": "IA-E-B-supercat-fixing",
   "output": "card",
   "typed": false,
-  "parts": 206,
-  "kept": 204,
+  "parts": 152,
+  "kept": 150,
   "dropped": [
    {
     "part": "line31",
@@ -6959,7 +6964,8 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "    row details: The 5,033 products: ITEM-1000 (named \"PIC-1000.jpg\", not in eCat), ITEM-1000X (named \"PIC-1000.jpg\", not in eCat), ITEM-1001 (named \"PIC-1001.jpg\", not in eCat), ITEM-1001X (named \"PIC-1001.jpg\", not in eCat), ITEM-1004 (named \"PIC-1004.jpg\", not in eCat), ITEM-1005 (named \"PIC-1005.jpg\", not in eCat), ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1006 (named \"PIC-1006.jpg\", not in eCat), ITEM-1007 (named \"PIC-1007.jpg\", not in eCat), ITEM-1014 (named \"PIC-1014.jpg\", not in eCat), ITEM-1017 (named \"PIC-1017.jpg\", not in eCat), ITEM-1022 (named \"PIC-1022.jpg\", not in eCat), ITEM-1024 (named \"PIC-1024.jpg\", not in eCat), ITEM-1026 (named \"PIC-1026.jpg\", not in eCat), ITEM-1028 (named \"PIC-1028.jpg\", not in eCat), ITEM-1029 (named \"PIC-1029.jpg\", not in eCat), ITEM-1029X (named \"PIC-1029.jpg\", not in eCat), ITEM-1031 (named \"PIC-1031.jpg\", not in eCat), ITEM-1031X (named \"PIC-1031.jpg\", not in eCat), ITEM-1033 (named \"PIC-1033.jpg\", not in eCat), ITEM-1035 (named \"PIC-1035.jpg\", not in eCat), ITEM-1038 (named \"PIC-1038.jpg\", not in eCat), ITEM-1040 (named \"PIC-1040.jpg\", not in eCat), ITEM-1041 (named \"PIC-1041.jpg\", not in eCat), ITEM-1041X (named \"PIC-1041.jpg\", not in eCat), ITEM-1041XX (named \"PIC-1041.jpg\", not in eCat), ITEM-1044 (named \"PIC-1044.jpg\", not in eCat), ITEM-1045 (named \"PIC-1045.jpg\", not in eCat), ITEM-1047 (named \"PIC-1047.jpg\", not in eCat), ITEM-1050 (named \"PIC-1050.jpg\", not in eCat) ... (the page lists all 5033)"
+   "    row details: The 63 orders: NAME-9387, NAME-5804, NAME-3632, NAME-1615, NAME-8021, NAME-3095, NAME-4161, NAME-8137, NAME-1113, NAME-4927, NAME-5076, NAME-3754, NAME-7607, NAME-8710, NAME-6410, NAME-8308, NAME-9914, NAME-4422, NAME-3502, NAME-5587, NAME-5069, NAME-1584, NAME-1729, NAME-3675, NAME-1841, NAME-7345, NAME-1583, NAME-1892, NAME-3570, NAME-1634, NAME-4637, NAME-4300, NAME-1153, NAME-7400, NAME-8216, NAME-5349, NAME-3902, NAME-2812, NAME-3380, NAME-1591, NAME-4654, NAME-6382, NAME-9281, NAME-3901, NAME-6216, NAME-3617, NAME-8161, NAME-6344, NAME-5796, NAME-1862, NAME-3427, NAME-8166, NAME-9039, NAME-6110, NAME-2913, NAME-1812, NAME-5286, NAME-3811, NAME-9639, NAME-9427 ... (the page lists all 63)",
+   "    row details: The 91 products: ITEM-1005X (named \"PIC-1005.jpg\", not in eCat), ITEM-1069 (named \"PIC-1069.jpg\", not in eCat), ITEM-1096 (named \"PIC-1096.jpg\", not in eCat), ITEM-1315 (named \"PIC-1315.jpg\", not in eCat), ITEM-1377 (named \"PIC-1377.jpg\", not in eCat), ITEM-1417 (named \"PIC-1417.jpg\", not in eCat), ITEM-1438 (named \"PIC-1438.jpg\", not in eCat), ITEM-1520 (named \"PIC-1520.jpg\", not in eCat), ITEM-1528X (named \"PIC-1528.jpg\", not in eCat), ITEM-1559 (named \"PIC-1559.jpg\", not in eCat), ITEM-1909 (named \"PIC-1909.jpg\", not in eCat), ITEM-1938 (named \"PIC-1938.jpg\", not in eCat), ITEM-1943 (named \"PIC-1943.jpg\", not in eCat), ITEM-2003 (named \"PIC-2003.jpg\", not in eCat), ITEM-2023X (named \"PIC-2023.jpg\", not in eCat), ITEM-2065X (named \"PIC-2065.jpg\", not in eCat), ITEM-2152 (named \"PIC-2152.jpg\", not in eCat), ITEM-2226 (named \"PIC-2226.jpg\", not in eCat), ITEM-2281 (named \"PIC-2281.jpg\", not in eCat), ITEM-2349 (named \"PIC-2349.jpg\", not in eCat), ITEM-2376 (named \"PIC-2376.jpg\", not in eCat), ITEM-2506XX (named \"PIC-2506.jpg\", not in eCat), ITEM-2652 (named \"PIC-2652.jpg\", not in eCat), ITEM-2711 (named \"PIC-2711.jpg\", not in eCat), ITEM-2755 (named \"PIC-2755.jpg\", not in eCat), ITEM-2812 (named \"PIC-2812.jpg\", not in eCat), ITEM-2816 (named \"PIC-2816.jpg\", not in eCat), ITEM-2870 (named \"PIC-2870.jpg\", not in eCat), ITEM-2997 (named \"PIC-2997.jpg\", not in eCat), ITEM-3128X (named \"PIC-3128.jpg\", not in eCat) ... (the page lists all 91)"
   ]
  },
  {
@@ -6967,8 +6973,8 @@
   "check": "IA-E-C-support-only-warning",
   "output": "card",
   "typed": false,
-  "parts": 127,
-  "kept": 125,
+  "parts": 134,
+  "kept": 132,
   "dropped": [
    {
     "part": "line40",
@@ -7002,8 +7008,8 @@
   "check": "IA-E-D-one-order-one-row",
   "output": "card",
   "typed": false,
-  "parts": 72,
-  "kept": 72,
+  "parts": 73,
+  "kept": 73,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7021,8 +7027,8 @@
   "check": "IA-E-E-no-hedges",
   "output": "card",
   "typed": false,
-  "parts": 112,
-  "kept": 112,
+  "parts": 121,
+  "kept": 121,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7045,8 +7051,8 @@
   "check": "IA-K1-item-codes-on-face",
   "output": "card",
   "typed": false,
-  "parts": 67,
-  "kept": 67,
+  "parts": 75,
+  "kept": 75,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7089,8 +7095,8 @@
   "check": "IA-K2-manual-fix-value-or-file",
   "output": "card",
   "typed": false,
-  "parts": 81,
-  "kept": 81,
+  "parts": 90,
+  "kept": 90,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7111,8 +7117,8 @@
   "check": "IA-K3-every-row-answered",
   "output": "card",
   "typed": false,
-  "parts": 72,
-  "kept": 72,
+  "parts": 73,
+  "kept": 73,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7130,8 +7136,8 @@
   "check": "IA-K3-list-answer-for-all",
   "output": "card",
   "typed": false,
-  "parts": 127,
-  "kept": 125,
+  "parts": 134,
+  "kept": 132,
   "dropped": [
    {
     "part": "line40",
@@ -7165,8 +7171,8 @@
   "check": "IA-K5-every-record-in-toggle",
   "output": "card",
   "typed": false,
-  "parts": 127,
-  "kept": 125,
+  "parts": 134,
+  "kept": 132,
   "dropped": [
    {
     "part": "line40",
@@ -7200,8 +7206,8 @@
   "check": "IA-K6-backlog-table",
   "output": "card",
   "typed": false,
-  "parts": 127,
-  "kept": 125,
+  "parts": 134,
+  "kept": 132,
   "dropped": [
    {
     "part": "line40",
@@ -7235,8 +7241,8 @@
   "check": "IA-K8-setting-box",
   "output": "card",
   "typed": false,
-  "parts": 94,
-  "kept": 94,
+  "parts": 98,
+  "kept": 98,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7249,7 +7255,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "    row details: The 167 products: ITEM-1090 (named \"PIC-2509.jpg\", not in eCat), ITEM-1141 (named \"PIC-8622.jpg\", not in eCat), ITEM-1226 (named \"PIC-1918.jpg\", not in eCat), ITEM-1341 (named \"PIC-8622.jpg\", not in eCat), ITEM-1569 (named \"PIC-2509.jpg\", not in eCat), ITEM-1626 (name \"PIC-1626.jpg\" in the products file), ITEM-1718 (named \"PIC-2509.jpg\", not in eCat), ITEM-1772 (named \"PIC-8622.jpg\", not in eCat), ITEM-1905 (rename \"PIC-2035.tif\" to \"PIC-2035.jpg\"), ITEM-1908 (named \"PIC-8622.jpg\", not in eCat), ITEM-1915 (rename \"PIC-3369.tif\" to \"PIC-3369.jpg\"), ITEM-1932 (named \"PIC-5467.jpg\", not in eCat), ITEM-1989 (named \"PIC-8622.jpg\", not in eCat), ITEM-2139 (named \"PIC-8622.jpg\", not in eCat), ITEM-2140 (name \"PIC-2140.jpg\" in the products file), ITEM-2175 (upload \"PIC-4349.jpg\" again), ITEM-2252 (named \"PIC-1111.jpg\", not in eCat), ITEM-2295 (named \"PIC-2509.jpg\", not in eCat), ITEM-2457 (named \"PIC-5467.jpg\", not in eCat), ITEM-2467 (named \"PIC-2509.jpg\", not in eCat), ITEM-2524 (named \"PIC-5829.jpg\", not in eCat), ITEM-2539 (named \"PIC-1918.jpg\", not in eCat), ITEM-2548 (named \"PIC-1918.jpg\", not in eCat), ITEM-2665 (named \"PIC-2370.jpg\", not in eCat), ITEM-2703 (name \"PIC-2703.jpg\" in the products file), ITEM-2764 (named \"PIC-1111.jpg\", not in eCat), ITEM-2815 (rename \"PIC-6760.tif\" to \"PIC-6760.jpg\"), ITEM-2833 (named \"PIC-1918.jpg\", not in eCat), ITEM-2846 (named \"PIC-1111.jpg\", not in eCat), ITEM-2869 (rename \"PIC-3965.tif\" to \"PIC-3965.jpg\"), ITEM-2894 (named \"PIC-5467.jpg\", not in eCat), ITEM-2915 (named \"PIC-1111.jpg\", not in eCat), ITEM-2939 (name \"PIC-2939.jpg\" in the products file), ITEM-2975 (name \"PIC-4190.jpg\" in the products file), ITEM-3091 (named \"PIC-5467.jpg\", not in eCat) ... (the page lists all 167)"
+   "    row details: The 129 products: ITEM-1090 (named \"PIC-2509.jpg\", not in eCat), ITEM-1141 (named \"PIC-8622.jpg\", not in eCat), ITEM-1226 (named \"PIC-1918.jpg\", not in eCat), ITEM-1341 (named \"PIC-8622.jpg\", not in eCat), ITEM-1569 (named \"PIC-2509.jpg\", not in eCat), ITEM-1718 (named \"PIC-2509.jpg\", not in eCat), ITEM-1772 (named \"PIC-8622.jpg\", not in eCat), ITEM-1908 (named \"PIC-8622.jpg\", not in eCat), ITEM-1932 (named \"PIC-5467.jpg\", not in eCat), ITEM-1989 (named \"PIC-8622.jpg\", not in eCat), ITEM-2139 (named \"PIC-8622.jpg\", not in eCat), ITEM-2140 (named \"PIC-3986.jpg\", not in eCat), ITEM-2175 (upload \"PIC-4349.jpg\" again), ITEM-2295 (named \"PIC-2509.jpg\", not in eCat), ITEM-2457 (named \"PIC-5467.jpg\", not in eCat), ITEM-2467 (named \"PIC-2509.jpg\", not in eCat), ITEM-2539 (named \"PIC-1918.jpg\", not in eCat), ITEM-2665 (named \"PIC-2370.jpg\", not in eCat), ITEM-2703 (named \"PIC-7111.jpg\", not in eCat), ITEM-2764 (named \"PIC-1111.jpg\", not in eCat), ITEM-2815 (name \"PIC-6760.tif\" in the products file), ITEM-2833 (named \"PIC-1918.jpg\", not in eCat), ITEM-2846 (named \"PIC-1111.jpg\", not in eCat), ITEM-2869 (name \"PIC-3965.tif\" in the products file), ITEM-2894 (named \"PIC-5467.jpg\", not in eCat), ITEM-2915 (named \"PIC-1111.jpg\", not in eCat), ITEM-2939 (named \"PIC-1210.jpg\", not in eCat), ITEM-3091 (named \"PIC-5467.jpg\", not in eCat), ITEM-3148 (named \"PIC-1384\", not in eCat), ITEM-3179 (named \"PIC-8622.jpg\", not in eCat), ITEM-3245 (named \"PIC-2509.jpg\", not in eCat), ITEM-3249 (named \"PIC-2370.jpg\" ... (the page lists all 129)"
   ]
  },
  {
@@ -7257,8 +7263,8 @@
   "check": "IA-K9-option-groups-plain",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
+  "parts": 85,
+  "kept": 85,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7302,8 +7308,8 @@
   "check": "IA-K4-cut-text",
   "output": "card",
   "typed": false,
-  "parts": 94,
-  "kept": 94,
+  "parts": 98,
+  "kept": 98,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7316,7 +7322,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "    row details: The 167 products: ITEM-1090 (named \"PIC-2509.jpg\", not in eCat), ITEM-1141 (named \"PIC-8622.jpg\", not in eCat), ITEM-1226 (named \"PIC-1918.jpg\", not in eCat), ITEM-1341 (named \"PIC-8622.jpg\", not in eCat), ITEM-1569 (named \"PIC-2509.jpg\", not in eCat), ITEM-1626 (name \"PIC-1626.jpg\" in the products file), ITEM-1718 (named \"PIC-2509.jpg\", not in eCat), ITEM-1772 (named \"PIC-8622.jpg\", not in eCat), ITEM-1905 (rename \"PIC-2035.tif\" to \"PIC-2035.jpg\"), ITEM-1908 (named \"PIC-8622.jpg\", not in eCat), ITEM-1915 (rename \"PIC-3369.tif\" to \"PIC-3369.jpg\"), ITEM-1932 (named \"PIC-5467.jpg\", not in eCat), ITEM-1989 (named \"PIC-8622.jpg\", not in eCat), ITEM-2139 (named \"PIC-8622.jpg\", not in eCat), ITEM-2140 (name \"PIC-2140.jpg\" in the products file), ITEM-2175 (upload \"PIC-4349.jpg\" again), ITEM-2252 (named \"PIC-1111.jpg\", not in eCat), ITEM-2295 (named \"PIC-2509.jpg\", not in eCat), ITEM-2457 (named \"PIC-5467.jpg\", not in eCat), ITEM-2467 (named \"PIC-2509.jpg\", not in eCat), ITEM-2524 (named \"PIC-5829.jpg\", not in eCat), ITEM-2539 (named \"PIC-1918.jpg\", not in eCat), ITEM-2548 (named \"PIC-1918.jpg\", not in eCat), ITEM-2665 (named \"PIC-2370.jpg\", not in eCat), ITEM-2703 (name \"PIC-2703.jpg\" in the products file), ITEM-2764 (named \"PIC-1111.jpg\", not in eCat), ITEM-2815 (rename \"PIC-6760.tif\" to \"PIC-6760.jpg\"), ITEM-2833 (named \"PIC-1918.jpg\", not in eCat), ITEM-2846 (named \"PIC-1111.jpg\", not in eCat), ITEM-2869 (rename \"PIC-3965.tif\" to \"PIC-3965.jpg\"), ITEM-2894 (named \"PIC-5467.jpg\", not in eCat), ITEM-2915 (named \"PIC-1111.jpg\", not in eCat), ITEM-2939 (name \"PIC-2939.jpg\" in the products file), ITEM-2975 (name \"PIC-4190.jpg\" in the products file), ITEM-3091 (named \"PIC-5467.jpg\", not in eCat) ... (the page lists all 167)"
+   "    row details: The 129 products: ITEM-1090 (named \"PIC-2509.jpg\", not in eCat), ITEM-1141 (named \"PIC-8622.jpg\", not in eCat), ITEM-1226 (named \"PIC-1918.jpg\", not in eCat), ITEM-1341 (named \"PIC-8622.jpg\", not in eCat), ITEM-1569 (named \"PIC-2509.jpg\", not in eCat), ITEM-1718 (named \"PIC-2509.jpg\", not in eCat), ITEM-1772 (named \"PIC-8622.jpg\", not in eCat), ITEM-1908 (named \"PIC-8622.jpg\", not in eCat), ITEM-1932 (named \"PIC-5467.jpg\", not in eCat), ITEM-1989 (named \"PIC-8622.jpg\", not in eCat), ITEM-2139 (named \"PIC-8622.jpg\", not in eCat), ITEM-2140 (named \"PIC-3986.jpg\", not in eCat), ITEM-2175 (upload \"PIC-4349.jpg\" again), ITEM-2295 (named \"PIC-2509.jpg\", not in eCat), ITEM-2457 (named \"PIC-5467.jpg\", not in eCat), ITEM-2467 (named \"PIC-2509.jpg\", not in eCat), ITEM-2539 (named \"PIC-1918.jpg\", not in eCat), ITEM-2665 (named \"PIC-2370.jpg\", not in eCat), ITEM-2703 (named \"PIC-7111.jpg\", not in eCat), ITEM-2764 (named \"PIC-1111.jpg\", not in eCat), ITEM-2815 (name \"PIC-6760.tif\" in the products file), ITEM-2833 (named \"PIC-1918.jpg\", not in eCat), ITEM-2846 (named \"PIC-1111.jpg\", not in eCat), ITEM-2869 (name \"PIC-3965.tif\" in the products file), ITEM-2894 (named \"PIC-5467.jpg\", not in eCat), ITEM-2915 (named \"PIC-1111.jpg\", not in eCat), ITEM-2939 (named \"PIC-1210.jpg\", not in eCat), ITEM-3091 (named \"PIC-5467.jpg\", not in eCat), ITEM-3148 (named \"PIC-1384\", not in eCat), ITEM-3179 (named \"PIC-8622.jpg\", not in eCat), ITEM-3245 (named \"PIC-2509.jpg\", not in eCat), ITEM-3249 (named \"PIC-2370.jpg\" ... (the page lists all 129)"
   ]
  },
  {
@@ -7324,8 +7330,8 @@
   "check": "IA-K4-skipped-line",
   "output": "card",
   "typed": false,
-  "parts": 112,
-  "kept": 112,
+  "parts": 121,
+  "kept": 121,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7348,8 +7354,8 @@
   "check": "IA-K4-group-code",
   "output": "card",
   "typed": false,
-  "parts": 112,
-  "kept": 112,
+  "parts": 121,
+  "kept": 121,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7372,8 +7378,8 @@
   "check": "IA-K7a-names-none",
   "output": "card",
   "typed": false,
-  "parts": 97,
-  "kept": 97,
+  "parts": 99,
+  "kept": 99,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7384,9 +7390,6 @@
    "no_bare_numbers",
    "cause_requires_fact",
    "quantifier_covers_set"
-  ],
-  "quantifiers_not_checked": [
-   "    row details: The 6,248 products: ITEM-1000 (PIC-1000.jpg), ITEM-1001, ITEM-1002 (PIC-1002.jpg), ITEM-1006 (PIC-1006.jpg), ITEM-1006X, ITEM-1007, ITEM-1009 (PIC-ITEM-7462.jpg), ITEM-1010, ITEM-1010X, ITEM-1017, ITEM-1020, ITEM-1020X (PIC-8586.jpg), ITEM-1020XX, ITEM-1023, ITEM-1025, ITEM-1025X, ITEM-1027, ITEM-1028, ITEM-1031, ITEM-1031X, ITEM-1032, ITEM-1033 (PIC-1033.jpg), ITEM-1033X, ITEM-1034, ITEM-1035, ITEM-1035X (PIC-1035.jpg), ITEM-1036, ITEM-1037, ITEM-1043, ITEM-1046 (PIC-1046.jpg), ITEM-1046X (PIC-1046.jpg), ITEM-1049 (PIC-7972.jpg), ITEM-1049X, ITEM-1050, ITEM-1051 (PIC-1051.jpg), ITEM-1052, ITEM-1053, ITEM-1054 (PIC-1054.jpg), ITEM-1056 (PIC-1056.jpg), ITEM-1066 (PIC-1066.jpg), ITEM-1066X, ITEM-1067, ITEM-1069, ITEM-1073, ITEM-1074, ITEM-1075, ITEM-1075X, ITEM-1077, ITEM-1079, ITEM-1079X, ITEM-1084 (PIC-1084.jpg), ITEM-1086, ITEM-1086X, ITEM-1087, ITEM-1087X, ITEM-1090, ITEM-1091 (PIC-1091.jpg), ITEM-1091X, ITEM-1091XX, ITEM-1093 ... (the page lists all 6248)"
   ]
  },
  {
@@ -7394,8 +7397,8 @@
   "check": "IA-K7a-another-name",
   "output": "card",
   "typed": false,
-  "parts": 94,
-  "kept": 94,
+  "parts": 98,
+  "kept": 98,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7408,7 +7411,7 @@
    "quantifier_covers_set"
   ],
   "quantifiers_not_checked": [
-   "    row details: The 167 products: ITEM-1090 (named \"PIC-2509.jpg\", not in eCat), ITEM-1141 (named \"PIC-8622.jpg\", not in eCat), ITEM-1226 (named \"PIC-1918.jpg\", not in eCat), ITEM-1341 (named \"PIC-8622.jpg\", not in eCat), ITEM-1569 (named \"PIC-2509.jpg\", not in eCat), ITEM-1626 (name \"PIC-1626.jpg\" in the products file), ITEM-1718 (named \"PIC-2509.jpg\", not in eCat), ITEM-1772 (named \"PIC-8622.jpg\", not in eCat), ITEM-1905 (rename \"PIC-2035.tif\" to \"PIC-2035.jpg\"), ITEM-1908 (named \"PIC-8622.jpg\", not in eCat), ITEM-1915 (rename \"PIC-3369.tif\" to \"PIC-3369.jpg\"), ITEM-1932 (named \"PIC-5467.jpg\", not in eCat), ITEM-1989 (named \"PIC-8622.jpg\", not in eCat), ITEM-2139 (named \"PIC-8622.jpg\", not in eCat), ITEM-2140 (name \"PIC-2140.jpg\" in the products file), ITEM-2175 (upload \"PIC-4349.jpg\" again), ITEM-2252 (named \"PIC-1111.jpg\", not in eCat), ITEM-2295 (named \"PIC-2509.jpg\", not in eCat), ITEM-2457 (named \"PIC-5467.jpg\", not in eCat), ITEM-2467 (named \"PIC-2509.jpg\", not in eCat), ITEM-2524 (named \"PIC-5829.jpg\", not in eCat), ITEM-2539 (named \"PIC-1918.jpg\", not in eCat), ITEM-2548 (named \"PIC-1918.jpg\", not in eCat), ITEM-2665 (named \"PIC-2370.jpg\", not in eCat), ITEM-2703 (name \"PIC-2703.jpg\" in the products file), ITEM-2764 (named \"PIC-1111.jpg\", not in eCat), ITEM-2815 (rename \"PIC-6760.tif\" to \"PIC-6760.jpg\"), ITEM-2833 (named \"PIC-1918.jpg\", not in eCat), ITEM-2846 (named \"PIC-1111.jpg\", not in eCat), ITEM-2869 (rename \"PIC-3965.tif\" to \"PIC-3965.jpg\"), ITEM-2894 (named \"PIC-5467.jpg\", not in eCat), ITEM-2915 (named \"PIC-1111.jpg\", not in eCat), ITEM-2939 (name \"PIC-2939.jpg\" in the products file), ITEM-2975 (name \"PIC-4190.jpg\" in the products file), ITEM-3091 (named \"PIC-5467.jpg\", not in eCat) ... (the page lists all 167)"
+   "    row details: The 129 products: ITEM-1090 (named \"PIC-2509.jpg\", not in eCat), ITEM-1141 (named \"PIC-8622.jpg\", not in eCat), ITEM-1226 (named \"PIC-1918.jpg\", not in eCat), ITEM-1341 (named \"PIC-8622.jpg\", not in eCat), ITEM-1569 (named \"PIC-2509.jpg\", not in eCat), ITEM-1718 (named \"PIC-2509.jpg\", not in eCat), ITEM-1772 (named \"PIC-8622.jpg\", not in eCat), ITEM-1908 (named \"PIC-8622.jpg\", not in eCat), ITEM-1932 (named \"PIC-5467.jpg\", not in eCat), ITEM-1989 (named \"PIC-8622.jpg\", not in eCat), ITEM-2139 (named \"PIC-8622.jpg\", not in eCat), ITEM-2140 (named \"PIC-3986.jpg\", not in eCat), ITEM-2175 (upload \"PIC-4349.jpg\" again), ITEM-2295 (named \"PIC-2509.jpg\", not in eCat), ITEM-2457 (named \"PIC-5467.jpg\", not in eCat), ITEM-2467 (named \"PIC-2509.jpg\", not in eCat), ITEM-2539 (named \"PIC-1918.jpg\", not in eCat), ITEM-2665 (named \"PIC-2370.jpg\", not in eCat), ITEM-2703 (named \"PIC-7111.jpg\", not in eCat), ITEM-2764 (named \"PIC-1111.jpg\", not in eCat), ITEM-2815 (name \"PIC-6760.tif\" in the products file), ITEM-2833 (named \"PIC-1918.jpg\", not in eCat), ITEM-2846 (named \"PIC-1111.jpg\", not in eCat), ITEM-2869 (name \"PIC-3965.tif\" in the products file), ITEM-2894 (named \"PIC-5467.jpg\", not in eCat), ITEM-2915 (named \"PIC-1111.jpg\", not in eCat), ITEM-2939 (named \"PIC-1210.jpg\", not in eCat), ITEM-3091 (named \"PIC-5467.jpg\", not in eCat), ITEM-3148 (named \"PIC-1384\", not in eCat), ITEM-3179 (named \"PIC-8622.jpg\", not in eCat), ITEM-3245 (named \"PIC-2509.jpg\", not in eCat), ITEM-3249 (named \"PIC-2370.jpg\" ... (the page lists all 129)"
   ]
  },
  {
@@ -7416,8 +7419,8 @@
   "check": "IA-K7a-folder-left",
   "output": "card",
   "typed": false,
-  "parts": 67,
-  "kept": 67,
+  "parts": 75,
+  "kept": 75,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7438,8 +7441,8 @@
   "check": "IA-K7b-versions",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
+  "parts": 85,
+  "kept": 85,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7461,8 +7464,8 @@
   "check": "IA-O1-one-answer",
   "output": "card",
   "typed": false,
-  "parts": 112,
-  "kept": 112,
+  "parts": 121,
+  "kept": 121,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7485,8 +7488,8 @@
   "check": "IA-O7-refused-leave-off",
   "output": "card",
   "typed": false,
-  "parts": 127,
-  "kept": 125,
+  "parts": 134,
+  "kept": 132,
   "dropped": [
    {
     "part": "line40",
@@ -7520,8 +7523,8 @@
   "check": "IA-O3-no-admin-terms",
   "output": "card",
   "typed": false,
-  "parts": 88,
-  "kept": 88,
+  "parts": 85,
+  "kept": 85,
   "dropped": [],
   "required_dropped": [],
   "failed": false,
@@ -7543,8 +7546,8 @@
   "check": "IA-O6-placeholder",
   "output": "card",
   "typed": false,
-  "parts": 67,
-  "kept": 67,
+  "parts": 75,
+  "kept": 75,
   "dropped": [],
   "required_dropped": [],
   "failed": false,

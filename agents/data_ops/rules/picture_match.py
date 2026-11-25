@@ -75,6 +75,22 @@ def _other_code(stem_n: str, own: set[str], codes: set[str]) -> bool:
     return False
 
 
+def same_version(code: str, name: str) -> bool:
+    """A candidate picture can be this version's: for a code with option or fabric parts after a slash
+    (1913-075/Pumice), a picture whose name adds words after the base code must carry one of those parts (1913-075_Pumice,
+    not 1913-075_AgedBarrel). A code without a slash, or a picture named for the base alone, always can."""
+    if "/" not in code:
+        return True
+    base, rest = code.split("/", 1)
+    parts = [norm(x) for x in rest.split("/") if len(norm(x)) >= 3]
+    stem = norm(split_ext(name)[0])
+    nb = norm(base)
+    extra = stem[len(nb):] if stem.startswith(nb) else stem
+    if not re.search(r"[a-z]{3,}", extra) or not parts:
+        return True
+    return any(p in stem for p in parts)
+
+
 def match_picture(code: str, named: list[str], have: list[tuple[str, str]], codes: set[str] | None = None) -> dict | None:
     """The product's picture under another name, or None.
 

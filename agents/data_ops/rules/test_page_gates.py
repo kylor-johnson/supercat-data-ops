@@ -228,7 +228,7 @@ def seeded_replies(accs: dict, fails: list) -> None:
     case("rule 7a: name the pictures the way a file that names none names them", "L12", un,
          lambda ln, r: r.update(text=r["text"] + "\n4. Upload them, each named the way the products file names it."))
     ren = lambda ln, r: r.get("pattern") == "row.pic_named" and (r.get("pictures") or {}).get("proposals")  # noqa
-    case("rule 7a: renames proposed with an empty box", "L11", ren,
+    case("rule 7a: renames proposed with an empty box", "L5", ren,
          lambda ln, r: [o.update(value="") for o in r["reply"] if o["key"] == "rename"])
     lk = lambda ln, r: r.get("pattern") == "row.pic_unnamed" and not (r.get("reply_src") or {}).get("link")  # noqa
     case("rule 7a: a link-named products file told to upload to the FTP folder", None, lk,

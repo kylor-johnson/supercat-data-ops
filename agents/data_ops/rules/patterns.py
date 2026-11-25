@@ -256,6 +256,7 @@ CALLS = {
     "cadence": "**The fix follows how the file arrives.**",
     "reply": "**Every row can be answered on the page.**",
     "records": "**Every affected record in the toggle.**",
+    "status": "**A status says what came in, not only that a file arrived.**",
     "backlog": "**The ERP backlog is a small table.**",
     "setting_box": "**A setting that solves it is offered as a box.**",
     "options": "**Option groups in plain words.**",
@@ -342,7 +343,7 @@ PATTERNS: dict[str, dict] = {
     "rhythm.manual": {"cites": "manual", "text": "Manual import; last updated {day:day}."},
     "rhythm.last": {"cites": "last", "text": "Last updated {day:day}."},
     "rhythm.live": {"cites": "live", "text": "Live: it came in once, in {month}, and nothing has changed it since."},
-    "rhythm.nightly": {"cites": "rhythm", "text": "Automated, nightly; it came in on {got} of the last {of} days"
+    "rhythm.nightly": {"cites": "rhythm", "text": "Automated, daily; it came in on {got} of the last {of} days"
                        "{gone?? (nothing came {gone:days}).|.}"},
     "rhythm.every": {"cites": "rhythm", "text": "Automated, {every}; it came in on {got} of its last {of} {unit}s."},
     "rhythm.daily_last": {"cites": "rhythm", "text": "Automated, {every}; it came in on {got} of the last {of} days, the "
@@ -643,7 +644,7 @@ PATTERNS: dict[str, dict] = {
     "emails.unread_said": {"cites": "client", "text": "These go out when a file or an order fails."},
     "emails.unread": {"cites": "support", "text": "Who gets the error emails wasn't read."},
     "emails.none_cost": {"cites": "lead", "text": "They go to no one, so no one is told {cost:or}."},
-    "emails.cost_file": {"cites": "lead", "text": "if {auto?a nightly|an automated} file fails"},
+    "emails.cost_file": {"cites": "lead", "text": "if {auto?a daily|an automated} file fails"},
     "emails.cost_order": {"cites": "lead", "text": "when an order doesn't reach {erp}"},
     "emails.none": {"cites": "lead", "text": "They go to no one."},
     "emails.support": {"cites": "note", "text": "{auto??If a nightly file fails, the {daily:list} on the iPads would stop "
@@ -790,7 +791,7 @@ PATTERNS: dict[str, dict] = {
                   "sub-customer, with its Customer # filled in (20 characters or fewer, and not a number another "
                   "customer has), its name and billing address (street, city, province or state, postal code and "
                   "country), a default sales tax code (GST/HST), and, if it has an email, a valid one.",
-                  "The next morning, after your nightly customers file from {erp}, look for the customer in Admin "
+                  "The next morning, after the daily customers file from {erp}, look for the customer in Admin "
                   "Console → Customers → Customers. If it isn't there, something in step 1 is still missing.",
                   "Admin Console → Orders → Orders, search for the order number, open it, click Edit beside Bill to, put "
                   "the Customer # in Bill to code, and click Save.",
@@ -975,6 +976,8 @@ PATTERNS: dict[str, dict] = {
                             "in again; the names:"},
     "reply.rename_ftp": {"cites": "another", "text": "Rename the {n:num} in the FTP pictures folder for me, to these "
                          "names:"},
+    "reply.email_add": {"cites": "reply", "text": "Add this address for me:"},
+    "reply.self_emails": {"cites": "reply", "text": "I'll add one in Admin Console myself."},
     "reply.self_upload": {"cites": "another", "text": "I'll upload them to the FTP pictures folder myself."},
     "reply.self_link": {"cites": "another", "text": "I'll put a working picture link for each in the products file myself."},
     "reply.bulk_remove": {"cites": "reply", "text": "They're old {noun}: take them out and stop flagging them."},
@@ -1013,13 +1016,47 @@ PATTERNS: dict[str, dict] = {
     "val.rec": {"cites": "value", "text": "{key} ({says})"},
     # ---------------------------------------------------------------- pictures (round 2, rules 7a and 7b): from the
     # products file, eCat's record of the pictures it took, and the FTP pictures folder (rules/picture_match.py)
+    "row.quotes_waiting": {
+        "cites": "backlog",
+        "opener": "{n:n:quote} ({total:money}){one?? from {first:day}| from {first:day} to {last:day}} {n?isn't|aren't} "
+                  "in {erp}.",
+        "why": "The office ships and invoices orders, not quotes, so this matters only if one should have been an order.",
+        "yes": "Yes, {n?it can|they can} stay out of {erp}; {n?it stays|they stay} unflagged.",
+        "steps": ["If one should be an order in {erp}, open it in Admin Console → Orders → Orders and click "
+                  "Resend order.", "Details lists each one by number."],
+        "short": "quotes not in {erp}"},
+    "row.no_error_emails": {
+        "cites": "lead",
+        "opener": "No one gets an email {cost:or}: who should?",
+        "why": "Until someone notices on their own, the office isn't told.",
+        "yes": "Yes, no one needs them; it stays unflagged.",
+        "steps": ["Add an address in Admin Console \u2192 Settings \u2192 Administrative \u2192 Error email recipients."],
+        "short": "no one gets error emails"},
+    "row.empty_file": {
+        "cites": "status",
+        "opener": "The last {n:num} {file} files{atleast?? (since at least {since:day})| ({since:day} to {last:day})} "
+                  "came in empty, their column headings and nothing under them, so nothing new has come in from them.",
+        "why": "An empty file brings nothing new into eCat, so what eCat shows from the {file} file is from before "
+               "these files.",
+        "steps": ["{ours??SuperCat makes this file: SuperCat is checking why it comes out empty.|Check the export in your "
+                  "system that makes the {file} file: it sends the column headings and nothing under them.}",
+                  "The next file is checked again."],
+        "short": "files that came in empty"},
+    "row.stopped_file": {
+        "cites": "status",
+        "opener": "{file} came in {every} until {last:day} and hasn't come in since.",
+        "why": "Anything newer than {last:day} from this file isn't in eCat, so reps and the office don't see it.",
+        "yes": "Yes, it stopped on purpose; it stays unflagged.",
+        "steps": ["Find out whether the export that sends the {file} file is still running.",
+                  "The next file is checked again."],
+        "short": "a file that stopped coming"},
     "row.pic_unnamed": {
         "cites": "another",
         "opener": "{nocol??The products file is missing its picture column (ImageFileName), so {n:num} products "
                   "have none|{n:num} products have a blank picture column in the products file}: {named:comma}{more?? "
                   "and {more:num} more|}.",
         "more": ["{found??eCat already has a picture named for {found:num} of them, such as \"{ex}\".|}",
-                 "{fam??{fam}|}"],
+                 "{fam??{fam}|}", "{hid??{hid:num} more that the products file marks {how} are left out.|}"],
         "why": "eCat finds a product's picture only by the name the products file gives it, so a rep sees these on "
                "the iPad without a picture.",
         "yes": "Yes, these are right without a picture; they stay unflagged.",
@@ -1036,15 +1073,21 @@ PATTERNS: dict[str, dict] = {
         "opener": "{n:num} products name a picture eCat doesn't have: {named:comma}{more?? and {more:num} more|}.",
         "more": ["{renames??{renames?One of them is|{renames:num} of them are} in the FTP pictures folder under a "
                  "different name, such as \"{have}\" where the products file says \"{want}\", so eCat "
-                 "doesn't match {renames?it|them}.{miss?? The other {miss:num} {miss?isn't|aren't} in the folder or in "
-                 "eCat.|}|}", "{fam??{fam}|}", "{again??{again:num} name a picture eCat took under that "
-                 "very name before, and it isn't showing now: Details lists them.|}"],
+                 "doesn't match {renames?it|them}.|}",
+                 "{inecat??eCat already has a picture for {inecat:num} of them under a different name, such as \"{have2}\" "
+                 "where the products file says \"{want2}\".|}",
+                 "{miss??The other {miss:num} {miss?isn't|aren't} in the folder or in eCat.|}",
+                 "{fam??{fam}|}", "{again??{again:num} name a picture eCat took under that "
+                 "very name before, and it isn't showing now: Details lists them.|}",
+                 "{hid??{hid:num} more that the products file marks {how} are left out.|}"],
         "why": "A rep who opens one of them on the iPad sees it without a picture.",
         "yes": "Yes, these are right without a picture; they stay unflagged.",
         "steps": ["{renames??Rename the {renames:num} in the FTP pictures folder to the names the products file "
                   "gives (Details lists each one).|}",
+                  "{inecat??Put the names eCat already has in the products file's picture column (ImageFileName), as "
+                  "Details lists them.|}",
                   "{link??Open each web link the products file gives (Details lists them) and make sure it shows "
-                  "the picture: eCat fetches them after the products file comes in.|Upload the {renames??others|pictures} to the "
+                  "the picture: eCat fetches them after the products file comes in.|Upload the {renames??others|{inecat??others|pictures}} to the "
                   "FTP pictures folder, each named the way the products file names it (capitals don't matter).}",
                   "They show on the iPad after the next pictures update."],
         "short": "pictures the products file names that eCat doesn't have"},
@@ -1075,6 +1118,10 @@ PATTERNS: dict[str, dict] = {
     "stories.files": {"cites": "support", "text": "The saved products file {prodf} and stories file {storyf} give {k:num} "
                       "products without a story{same??, as the read does: Details lists every one| and the read "
                       "{n:num}: Details keeps the read's list}."},
+    "short.empty": {"cites": "status", "text": "files that came in empty"},
+    "short.stopped": {"cites": "status", "text": "a file that stopped coming"},
+    "pic.hidden": {"cites": "another", "text": "{n:num} products without a picture are marked {how} in the products "
+                   "file: left off the page's picture rows, since reps don't see them."},
     "pic.rec": {"cites": "another", "text": "{code} \u2192 \"{name}\""},
     "pic.rename": {"cites": "another", "text": "rename \"{have}\" to \"{want}\""},
     "pic.name": {"cites": "another", "text": "name \"{have}\" in the products file"},

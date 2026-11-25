@@ -242,6 +242,8 @@ def _v07_cases(fails: list[str], accs: dict) -> None:
 # facts-unchanged test prints these and lets them differ; every other v0.7 line cites the same facts as before the
 # pattern round (evals/fixtures/import_account/facts_before_patterns.json, written from the fixtures at 3f4df5a5a).
 FACTS_CHANGED = {
+    ("L3", "out:Error emails"): "red team 2026-11-24 (P5): no recipient is a question at the top, with a box for the address",
+    ("L4", "out:Error emails"): "red team 2026-11-24 (P5): no recipient is a question at the top, with a box for the address",
     ("L5", "in:Pictures"): "Kylor 2026-11-24: the picture under another name shows the name the products file gives, and how many aren't there at all",
     ("L2", "in:Customers"): "Kylor 2026-11-19: name the customer, not a line number (one customer on several lines named once, both counted)",
     ("L1", "(page)"): "notes 2 and 4: support's answer on the emailed order (ticket 15606); the portal files named by use",
@@ -439,7 +441,8 @@ def _draft_cases(fails: list[str]) -> list:
     n = int(pn["unnamed"]) + int(pn["named_missing"]) if pn else len(_fx("L7")["no_main_picture"])
     pc = _fx("L7").get("pictures_check")
     if pc:  # round 2: the rows split what the products file says, and together count every product without a picture
-        n = len(_fx("L7")["no_main_picture"]) - sum(1 for v in pc["items"].values() if v["cls"] == "not_in_file")
+        n = len(_fx("L7")["no_main_picture"]) - sum(1 for v in pc["items"].values() if v["cls"] == "not_in_file" or
+                                                    v.get("hidden"))  # hidden: counted once
         if pic["status"] != "Confirm" or sum(r["records"]["n"] for r in pic["rows"]) != n:
             fails.append("L7 Pictures: not one Confirm count from the current catalog")
     elif pic["status"] != "Confirm" or f"{n:,} of the" not in pic["rows"][0]["text"]:
