@@ -1236,7 +1236,9 @@ def build(inputs: dict, rec: dict) -> dict:
             "reads_to_ask": reads, "known_used": sorted(used_known | pg.used_known), "facts": len(pg.reg),
             "sentences_checked": len(pg.checked), "patterns_used": dict(sorted(pg.patterns_used.items())),
             "unmatched": pg.unmatched, "refused": pg.refused,
-            "feeds": sorted({ld["feed"] for ld in inputs.get("loads") or []})}
+            "feeds": sorted({ld["feed"] for ld in inputs.get("loads") or []}),
+            # each fact's value, for the writer (LOCKED 57(a)): it cites these ids and the build fills them
+            "fact_values": {f.id: {"value": f.value, "kind": f.subject_kind, "metric": f.metric} for f in pg.reg}}
     _fit_face(acc)
     return acc
 
@@ -1679,7 +1681,7 @@ def row7(pg, kind: str, pid: str, slots: dict, cites=(), *, record=("", ()), det
         on_record = ""
     short = pp.get("short", "")
     optional = [i for i in face if i and out[i] == slots.get("same")]  # folds first when a row is over its cap
-    return {"kind": kind, "text": "\n".join(out), "face": face, "face_optional": optional, "cites": cites,
+    return {"kind": kind, "text": "\n".join(out), "face": face, "face_optional": optional, "cites": cites, "again_cites": list(again_cites),
             "parts": parts, "details": list(details),
             "short": short, "many": pp.get("many") or short, "v07": True, "conds": conds, "pattern": pid,
             "conditions": states, "shown_conditions": shown, "on_record": on_record,
@@ -4131,7 +4133,7 @@ def page_text(acc: dict) -> str:
     return "\n".join(out)
 
 
-CSS = """:root{--bg:#fff;--fg:#1d1d1f;--mute:#6e6e73;--line:#e3e3e8;--ok:#1f7a3a;--warn:#a35a00;--bad:#b3261e;--card:#f7f7f9}
+CSS = """.src{color:var(--mute);font-size:.92em;margin:.2em 0}.failed{color:var(--bad);font-size:.85em}:root{--bg:#fff;--fg:#1d1d1f;--mute:#6e6e73;--line:#e3e3e8;--ok:#1f7a3a;--warn:#a35a00;--bad:#b3261e;--card:#f7f7f9}
 @media (prefers-color-scheme:dark){:root{--bg:#141416;--fg:#ececf0;--mute:#9a9aa2;--line:#2c2c31;--ok:#5cc27a;--warn:#e0a24a;--bad:#ff7b72;--card:#1c1c20}}
 body{background:var(--bg);color:var(--fg);font:15px/1.5 -apple-system,system-ui,sans-serif;max-width:960px;margin:0 auto;padding:24px 16px}
 h1{font-size:22px;margin:0 0 4px}h2{font-size:19px;margin:36px 0 8px;border-top:2px solid var(--line);padding-top:16px}
@@ -4192,10 +4194,40 @@ def unlinked_places(page: str) -> list[str]:
     return sorted(set(ADMIN_PLACE.findall(html.unescape(re.sub(r"<[^>]+>", " ", bare)))))
 
 
+def _voice_html(r: dict) -> str:
+    """A row the writer wrote (LOCKED 57; rules/client_voice.py): what's wrong in bold, how the file arrives, the
+    steps, then one round button per action, each keeping its action key. Nothing is wired and nothing is sent."""
+    e, v = html.escape, r["voice"]
+    out = [f"<div><b>{_links(e(v['head']))}</b></div>", f"<div class='src'>{_links(e(v['source']))}</div>"]
+    out.append("<ol>" + "".join(f"<li>{_links(e(x))}</li>" for x in v["steps"]) + "</ol>")
+    name = "v" + hashlib.sha1(v["head"].encode("utf-8")).hexdigest()[:8]
+    out.append(f"<div class='reply'><b>{e(P.text('reply.head'))}</b>")
+    for o in v["choices"]:
+        box = {"file": " <input type='file' disabled>",
+               "value": f" <input type='text' disabled size='28' value='{e(o.get('value') or '', quote=True)}'>"}
+        out.append(f"<div><label><input type='radio' name='{name}' disabled data-action='{e(o['key'], quote=True)}'> "
+                   f"{_links(e(o['text']))}{box.get(o['kind'], '')}</label></div>")
+    out.append("</div>")
+    if v.get("failed"):
+        out.append("<div class='failed'>Writer check failed: " + e("; ".join(v["failed"])).replace("→", "&gt;") + "</div>")
+    return "".join(out)
+
+
+def voice_details(r: dict) -> list[str]:
+    """Details under a written row: the build's own details (records, files, lines), then today's exact steps, for
+    the technical admin (LOCKED 57(e): exact file, column and folder in Details)."""
+    out = [d["text"] for d in r.get("details") or []]
+    exact = [x for x in r["text"].split("\n") if re.match(r"^\d+\. ", x) or x.startswith("To stop it happening again")]
+    exact = [x for x in exact if "this page" not in x]
+    return out + (["Exact steps: " + " ".join(exact)] if exact else [])
+
+
 def _row7_html(r: dict) -> str:
     """A v0.7 row as a wireframe: the issue in bold, numbered steps as a list, and a Confirm row's reply choices drawn
     as two boxes and a notes box. Every control is disabled and sits in no form: nothing is wired and nothing is sent."""
     e = html.escape
+    if r.get("voice"):
+        return _voice_html(r)
     lines = r["text"].split("\n")
     shown = set(r["face"]) if "face" in r else set(range(len(lines)))
     folded = [x for i, x in enumerate(lines) if i not in shown]
@@ -4676,9 +4708,10 @@ def page_html(accounts: list[dict], names: dict, title: str, intro: str) -> str:
             cell = e(" ".join(s["text"] for s in ln["said"]))
             for r in ln["rows"]:
                 cell += f"<div class='row {r['kind']}'>{_row7_html(r) if r.get('v07') else _h(r['text'])}"
-                if r.get("details"):
+                det = voice_details(r) if r.get("voice") else [s["text"] for s in r.get("details") or []]
+                if det:
                     cell += ("<details><summary>Details</summary>" +
-                             "".join(f"<p class='small'>{e(s['text'])}</p>" for s in r["details"]) + "</details>")
+                             "".join(f"<p class='small'>{_links(e(t))}</p>" for t in det) + "</details>")
                 cell += "</div>"
             more = more_on_file(ln)
             if more:
@@ -4970,6 +5003,9 @@ def main(argv=None) -> int:
                         "import_account_reads.py): pictures eCat already took (rule 7a)")
     parser.add_argument("--more", help="a later folder of live reads beside --live (round 2: unsaved_items, the items "
                         "on $0 orders); a read there is used where --live has none")
+    parser.add_argument("--voice", action="store_true", help="a model writes each row's face from its facts, a cold "
+                        "reader and the six measures gate it (LOCKED 57; rules/client_voice.py)")
+    parser.add_argument("--voice-offline", action="store_true", help="--voice from the cache only; no model call")
     a = parser.parse_args(argv)
     day = a.day or a.as_of
     raw = Path(a.raw).expanduser() if a.raw else PRIVATE / f"live_{a.as_of}" / "rerun"
@@ -5012,6 +5048,22 @@ def main(argv=None) -> int:
             read_first = json.loads(ctx_file.read_text(encoding="utf-8"))
             for acc in accounts:
                 acc["context_read"] = read_first.get(acc["code"], "")
+        voice_failed = []
+        if a.voice or a.voice_offline:
+            import client_voice as CV
+            CV.SYSTEMS_EXAMPLE = names.get("_voice_systems") or CV.SYSTEMS_EXAMPLE
+            CV.SYSTEMS += [v for v in (names.get("_export_types") or {}).values() if v not in CV.SYSTEMS]
+            model = CV.Model(log=out / "voice_log.jsonl", offline=a.voice_offline)
+            for acc in accounts:
+                try:
+                    voice_failed += CV.voice_page(acc, model, fix_names=lambda t: real_names(t, names),
+                                                  banned=P.banned_hits)
+                except CV.OverBudget as ex:
+                    voice_failed.append(str(ex))
+                    break
+                print(f"{acc['code']}: voice done; {model.spent:,} tokens so far, {model.calls} calls, {model.cached} cached")
+            for acc in accounts:
+                (out / f"{acc['code']}.json").write_text(json.dumps(acc, indent=1) + "\n", encoding="utf-8")
         page = page_html(accounts, names, "Import accounts",
                          f"Private: one page per client, only what each client's admin reads and acts on. Built by "
                          f"rules/import_account.py v{VERSION}. Everything for support is in import_account_{day}_support.html "
@@ -5029,6 +5081,7 @@ def main(argv=None) -> int:
             one = page_html([acc], names, "x", "")
             failed += [f"{acc['code']}: {h}" for h in page_gate(real_names(one, names) if private else one, private)]
             failed += row_gate(acc)
+        failed += ["VOICE " + f for f in voice_failed]
         for f in failed:
             print("GATE FAILED " + f)
         if failed:

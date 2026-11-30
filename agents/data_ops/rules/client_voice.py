@@ -1,0 +1,591 @@
+"""Client voice: a model writes each row's face from the row's facts; checks in code and a cold reader fail the build
+(plan/LOCKED.md item 57; plan/tasks/CLIENT_VOICE.md, step 2). Felix's shape (ADR 007; compose_prompt.rb): the model
+never types a figure, name or code. It cites the row's fact ids as {f12} and the build fills them; each choice keeps
+the action key the build gave it, so wording can't change what a choice does.
+
+Order, per page (one model call each, cached by input):
+1. writer: head, where the file comes from, steps, one text per action key, in the gold rows' voice;
+2. code checks: every cited id exists; no digit, code or name typed; every action worded, by the right actor; the
+   never-say list; Admin Console places from the link table only; word budgets;
+3. cold reader, as two admins (ten years on eCat and never touched the setup; technical, runs their own feed): from
+   the face alone, what's wrong, where it comes from, what to do, who does it;
+4. Felix's six communication measures (EXPERIENCE_SPEC §15) against the gold row of the same kind: average 0.8 or
+   more, no zeros.
+A row that fails gets one rewrite with its failures; if it fails again the build fails and names it.
+
+Where the model runs (decided 2026-11-30 by the orchestrator, CLIENT_VOICE step 2c): the `claude` command on Kylor's
+Mac (`claude -p`, his own login; no key in any file), no tools, no settings, no MCP. Every call's tokens go to the run's
+voice log; a hard cap stops the build before the budget Kylor set. A rebuild of unchanged rows costs nothing (cache).
+The gold rows are private (real names): rows_v2.py beside the private runs, never in the repo.
+"""
+
+from __future__ import annotations
+
+import hashlib
+import importlib.util
+import json
+import os
+import re
+import subprocess
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parent
+PRIVATE_ROOT = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser().parent
+GOLD = Path(os.environ.get("DATAOPS_GOLD", str(PRIVATE_ROOT / "gold_rows_src" / "rows_v2.py")))
+CACHE = PRIVATE_ROOT / "runs" / "voice_cache"
+MODEL = os.environ.get("DATAOPS_VOICE_MODEL", "sonnet")
+CAP_TOKENS = int(os.environ.get("DATAOPS_VOICE_CAP", "550000"))  # Kylor's budget for the build is about 0.6M
+VERSION = "v1"  # part of every cache key: a prompt change re-runs every row
+
+PASS_AVG, MEASURES = 0.8, ("directness", "significance", "coherence", "actionability", "professional_writing",
+                           "proportionate_depth")
+HEAD_WORDS, SOURCE_WORDS, STEP_WORDS, CHOICE_WORDS = 45, 30, 70, 30
+
+# Admin Console places a row may name, exactly as the page's link table has them (import_account.ADMIN_LINKS).
+PLACES = (
+    "Admin Console → Company Settings → Administrative → Error email recipients",
+    "Admin Console → Orders → Custom Fields → Warehouse",
+    "Admin Console → Orders → Custom Fields",
+    "Admin Console → Orders → Order Recovery",
+    "Admin Console → Orders → Orders",
+    "Admin Console → Customers → Customers",
+    "Admin Console → Admin Reports → Images Missing from Server",
+    "Admin Console → Products → Options",
+)
+
+# The never-say list: Kylor's flagged phrases (patterns.BANNED, added in check_written), self-reference (LOCKED 57(d)),
+# Felix's kind (field names, internal words; CONTRACT.md "Never emit to the rep") and Kylor's wording calls.
+NEVER = (
+    (r"\bthis page\b", "self-reference: \"this page\""),
+    (r"\b(we|us|our|I|me|my|I'll)\b", "self-reference: we / I"),
+    (r"\b[A-Z][a-z]+[A-Z][A-Za-z]*(?:Code|Name|Num|Id|ID)\b|ImageFileName|DefaultPriceCode|OptionSet", "a file's field name"),
+    (r"\bstor(y|ies)\b", "eCat word: story"),
+    (r"\boption (group|code)s?\b", "eCat word: option group / option code"),
+    (r"Skip Non-Confirmed", "a setting's internal name"),
+    (r"\.csv\b|\bcolumn heading", "file mechanics on the face"),
+    (r"\bimport log\b|\bUTC\b|\bfixture\b|\bpseudonym\b", "internal word"),
+    (r"\bsince at least\b|\bthis period\b|\bas far back as\b", "Kylor: never \"since at least\" / \"this period\""),
+    (r"\bfollows products\b|\bcan't see\b|\bisn't something\b", "Kylor: banned wording"),
+    (r"[Ee]xporter X\d|\bX\d\b", "a pseudonym"),
+    (r"\bstays? unflagged\b|\bthis is right as it is\b", "old dismissal wording (say \"Stop flagging it\")"),
+    (r"\bmake the change\b(?! in)", "\"make the change\" without saying which"),
+)
+OPENERS = {"supercat": ("SuperCat",), "team": ("Your team",), "none": ("No change:", "No:")}
+TOKEN = re.compile(r"\{(f\d+)\}")
+STOP = re.compile(r"Stop flagging (it|them|these|this)\.$")
+
+
+# ------------------------------------------------------------------------------------------------ the model
+
+
+class OverBudget(RuntimeError):
+    pass
+
+
+class Model:
+    """`claude -p` with no tools, settings or MCP; a JSON answer; cached by input; tokens counted against the cap."""
+
+    def __init__(self, log: Path | None = None, cap: int = CAP_TOKENS, offline: bool = False):
+        self.log, self.cap, self.offline, self.spent, self.calls, self.cached = log, cap, offline, 0, 0, 0
+        CACHE.mkdir(parents=True, exist_ok=True)
+
+    def ask(self, system: str, prompt: str, label: str) -> dict:
+        key = hashlib.sha256(f"{VERSION}\n{MODEL}\n{system}\n{prompt}".encode()).hexdigest()[:24]
+        hit = CACHE / f"{key}.json"
+        if hit.is_file():
+            self.cached += 1
+            return json.loads(hit.read_text(encoding="utf-8"))["answer"]
+        if self.offline:
+            raise RuntimeError(f"{label}: not in the voice cache and the build is offline")
+        if self.spent >= self.cap:
+            raise OverBudget(f"voice budget reached ({self.spent:,} of {self.cap:,} tokens) before {label}")
+        cmd = ["claude", "-p", "--system-prompt", system, "--tools", "", "--strict-mcp-config", "--setting-sources", "",
+               "--no-session-persistence", "--model", MODEL, "--output-format", "json"]
+        last = None
+        for _try in range(2):
+            out = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600)
+            if out.returncode != 0:
+                last = f"claude exited {out.returncode}: {out.stderr[-400:]}"
+                continue
+            env = json.loads(out.stdout)
+            u = env.get("usage") or {}
+            used = sum(int(u.get(k) or 0) for k in ("input_tokens", "cache_creation_input_tokens",
+                                                     "cache_read_input_tokens", "output_tokens"))
+            self.spent += used
+            self.calls += 1
+            if self.log:
+                with self.log.open("a", encoding="utf-8") as fh:
+                    fh.write(json.dumps({"label": label, "tokens": used, "spent": self.spent,
+                                         "usd": env.get("total_cost_usd")}) + "\n")
+            try:
+                answer = parse_json(env.get("result") or "")
+            except ValueError as ex:
+                last = f"{label}: answer not JSON ({ex})"
+                continue
+            hit.write_text(json.dumps({"label": label, "answer": answer}, indent=1), encoding="utf-8")
+            return answer
+        raise RuntimeError(last or f"{label}: no answer")
+
+
+def parse_json(text: str):
+    t = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
+    i = min([x for x in (t.find("{"), t.find("[")) if x >= 0], default=-1)
+    if i < 0:
+        raise ValueError("no JSON in the answer")
+    return json.JSONDecoder().raw_decode(t[i:])[0]
+
+
+# ------------------------------------------------------------------------------------------------ the row's facts
+
+MONTHS = ("January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November",
+          "December")
+
+
+def show(value, metric: str, as_of: str) -> str:
+    """A fact as the page prints it: a date as "June 25" (with its year when not the page's), a count with commas, an
+    amount without .00."""
+    v = str(value)
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", v)
+    if m:
+        y, mo, d = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        return f"{MONTHS[mo - 1]} {d}" + ("" if str(y) == as_of[:4] else f", {y}")
+    if isinstance(value, int) and not isinstance(value, bool):
+        return f"{value:,}"
+    if re.fullmatch(r"\$[\d,]+\.00", v):
+        return v[:-3]
+    return v
+
+
+def _cites(x) -> list[str]:
+    return list(x.get("cites") or []) if isinstance(x, dict) else []
+
+
+def sheet(acc: dict, line: dict, r: dict, fix_names=lambda s: s) -> dict:
+    """The facts a row may cite: {id: {"show": printed value, "what": kind and metric}}. From the row's own cites,
+    its details' and its line's (the line's last update, its rhythm)."""
+    fv = acc.get("fact_values") or {}
+    ids = list(dict.fromkeys(_cites(r) + list(r.get("again_cites") or []) + [c for d in r.get("details") or [] for c in _cites(d)]
+                             + [c for s in line.get("said") or [] for c in _cites(s)]
+                             + [c for s in line.get("details") or [] for c in _cites(s)]))
+    out = {}
+    for fid in ids:
+        f = fv.get(fid)
+        if not f or f["metric"] in ("code_behavior", "known", "rhythm") or (isinstance(f["value"], str)
+                                                                             and len(f["value"]) > 120):
+            continue  # server-code notes and record lines are support's, not the client's face
+        out[fid] = {"show": fix_names(show(f["value"], f["metric"], acc["as_of"])),
+                    "what": f"{f['kind']} {f['metric']}"}
+    return out
+
+
+def fill(text: str, facts: dict) -> str:
+    return TOKEN.sub(lambda m: facts[m.group(1)]["show"] if m.group(1) in facts else m.group(0), text)
+
+
+# ------------------------------------------------------------------------------------------------ where it comes from
+
+SYSTEMS = ["QuickBooks", "Infor", "NetSuite", "Business Central", "SAP", "Acumatica", "Sage", "Epicor"]  # plus the
+# custom exporters' real names, added at run time from the private key (never in the repo)
+
+
+def source_of(line: dict, acc: dict, fix_names=lambda s: s) -> dict:
+    """How a row's file arrives (Kylor's second read, LOCKED 57(e)), from the file's own history and the context
+    record's sender line, never guessed: by_hand, your_system, supercat_pull, supercat_built, pictures, orders,
+    stopped, setting. "who_known": the client is named as the sender only where the record says so."""
+    sender = fix_names(line.get("sender") or "")
+    rhythm, cad = line.get("rhythm") or "", line.get("cadence") or {}
+    sys_ = next((s for s in SYSTEMS if s.lower() in sender.lower()), "")
+    if line["direction"] == "out":
+        if line["file"] == "Error emails":
+            return {"kind": "setting", "sys": "", "note": sender}
+        erp = fix_names(line["file"].replace("Orders to ", "")) if line["file"].startswith("Orders to ") else ""
+        return {"kind": "orders", "sys": erp, "note": sender}
+    if line["file"] in ("Pictures", "Option pictures"):
+        ours = "SuperCat uploads" in sender
+        return {"kind": "pictures", "uploaded_by": "SuperCat" if ours else "the client or SuperCat, to the FTP site",
+                "names_from": _products_source(acc, fix_names), "note": sender}
+    if rhythm == "by_hand" and re.search(r"until|stopped", sender):
+        return {"kind": "stopped", "sys": "", "who_known": False, "note": sender}
+    if "SuperCat builds" in sender or "SuperCat brings in" in sender:
+        return {"kind": "supercat_built", "sys": "", "note": sender}
+    if "SuperCat's job" in sender or "pulled from" in sender or "SuperCat pull" in sender:
+        return {"kind": "supercat_pull", "sys": sys_ or ("your catalog system" if "catalog" in sender else "your system"),
+                "rhythm": _rhythm(cad), "note": sender}
+    if rhythm == "automated" or cad.get("kind") == "scheduled":
+        return {"kind": "your_system", "sys": "your ERP" if "ERP" in sender else "your system",
+                "rhythm": _rhythm(cad), "who_known": False, "note": sender}
+    if rhythm == "set_at_setup":
+        return {"kind": "setup", "note": sender}
+    who = bool(re.search(r"the client sends|the client, by|the client, when", sender))
+    return {"kind": "by_hand", "who_known": who, "note": sender}
+
+
+def _rhythm(cad: dict) -> str:
+    every = cad.get("every")
+    return {"day": "every day", "week": "every week", "many": "several times a day"}.get(every, "on a schedule")
+
+
+def _products_source(acc: dict, fix_names) -> str:
+    p = next((ln for ln in acc["lines"] if ln["file"] == "Products"), None)
+    if not p:
+        return "the product list"
+    s = source_of(p, acc, fix_names)
+    return {"by_hand": "the product list, uploaded by hand", "supercat_built": "the product list SuperCat makes from "
+            "your spreadsheet", "supercat_pull": f"the product list SuperCat pulls from {s.get('sys')}",
+            "your_system": f"the product list that comes in on its own from {s.get('sys')}"}.get(s["kind"], "the product list")
+
+
+# ------------------------------------------------------------------------------------------------ what each actor can do
+
+# Order fields the Admin Console order page shows but can't change: its additional fields (warehouse, promo code; the
+# edit form has no field for them: app/views/orders/_form_order_info1_v2.html.erb:120-127 shows them read-only).
+NOT_EDITABLE = re.compile(r"\b(promo code|warehouse)\b", re.I)
+
+
+def actor_of(key: str, text: str) -> str:
+    if key == "right" or text.startswith("No change"):
+        return "none"
+    return "supercat" if text.startswith("SuperCat") else "team"
+
+
+def actions(line: dict, r: dict, src: dict) -> list[dict]:
+    """The row's choices, from the build's answer list (what each choice does stays the build's), made doable and short
+    by rules that hold for every client (Kylor, 2026-11-30): one "No change" (already done, not real or not needed are
+    one choice); no "your team" choice the Admin Console can't do; "SuperCat finds out what sends it" where a file comes
+    on its own and no one knows what sends it; pictures SuperCat uploads come to SuperCat as a file; at most four."""
+    out, nones = [], []
+    for o in r.get("reply") or []:
+        key, text = o["key"], o["text"]
+        if key in ("check:in", "check:real", "right", "bulk:right", "bulk:remove") or text.startswith("No change"):
+            nones.append(text)
+            continue
+        if key == "self" and line["direction"] == "out" and (r.get("pattern") == "row.warehouse" or NOT_EDITABLE.search(
+                " ".join(str(x.get("value") or "") for x in (r.get("reply_src") or {}).get("replies") or []))):
+            continue  # the Admin Console shows that field on the order but can't change it
+        if key == "self" and src.get("kind") == "pictures" and src.get("uploaded_by") == "SuperCat" \
+                and r.get("pattern") == "row.pic_left":
+            out.append({"key": "send", "kind": "file", "actor": "team", "value": None,
+                        "does": "Your team sends SuperCat a fresh copy of the picture; SuperCat uploads it."})
+            continue
+        if key == "bulk:value" or (key == "value" and any(x["key"] == "send" for x in r.get("reply") or [])
+                                   and (r.get("records") or {}).get("n", 1) > 1):
+            continue  # a list's values come as one file, not one box for many values
+        kind = o["kind"]
+        if key == "rename":  # SuperCat renames what Details lists: nothing for the client to type
+            kind = "radio"
+        if key == "value" and r.get("pattern") in ("row.no_customer_number", "row.rollup") \
+                and "customer number" in (r.get("text") or ""):  # the ERP has no number yet: no box to fill
+            kind, text = "radio", "SuperCat puts the customer number on the order and sends it again, once the " \
+                "customer is set up in the ERP and has come into eCat."
+        if key.startswith("codes:") and key != "codes:add" and any(x["key"] == "send" for x in r.get("reply") or []):
+            continue  # one attachment for all the lists, not a box per list
+        out.append({"key": key, "kind": kind, "actor": actor_of(key, text), "value": o.get("value") if kind != "radio"
+                    else None, "does": text})
+    if out and r.get("pattern") == "row.stuck" and any("blank to clear" in str(x.get("value") or "")
+                                                       for x in (r.get("reply_src") or {}).get("replies") or []):
+        out.append({"key": "clear", "kind": "radio", "actor": "supercat", "value": None,
+                    "does": "SuperCat removes the value from the order and sends it again."})
+    if src.get("kind") in ("your_system", "stopped") and not src.get("who_known") and line["direction"] == "in":
+        out.append({"key": "find_out", "kind": "radio", "actor": "supercat", "value": None,
+                    "does": "SuperCat finds out what sends this file and tells your team where to change it."})
+    if True:  # every row ends with one "No change" (the gold rows; Kylor's dismissal wording, LOCKED 57(d))
+        out.append({"key": "right", "kind": "radio", "actor": "none", "value": None, "does": " / ".join(nones) or
+                    "No change: it is right as it is."})
+    # at most four: up to two SuperCat choices, then "send SuperCat a file" (Kylor's round 2 rule), then one more of
+    # the team's, and the one "No change"
+    sup = [a for a in out if a["actor"] == "supercat"][:2]
+    team = [a for a in out if a["actor"] == "team"]
+    team = ([a for a in team if a["key"] == "send"] + [a for a in team if a["key"] != "send"])[:max(1, 3 - len(sup))]
+    keep = sup + team + [a for a in out if a["actor"] == "none"][:1]
+    return sorted(keep, key=lambda a: out.index(a))
+
+
+# ------------------------------------------------------------------------------------------------ gold rows
+
+
+def gold() -> dict:
+    spec = importlib.util.spec_from_file_location("rows_gold", GOLD)
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    return {"rows": mod.ROWS, "rules": mod.RULES, "by_source": mod.FIX_BY_SOURCE}
+
+
+def gold_kind(line: dict, r: dict, src: dict, acts: list[dict]) -> int:
+    """The gold row of the same kind of problem (rows_v2.ROWS, in its order)."""
+    p, t = r.get("pattern"), r.get("text") or ""
+    if p == "row.message":
+        if line["file"] == "Customers":
+            return 1 if src["kind"] in ("your_system", "supercat_pull") else 0
+        if "cut to" in t:
+            return 14
+        if "category" in t or ("more than" in t and "picture" in t):
+            return 15
+        if t.startswith("Picture") or "picture names" in t:
+            return 13
+        if "Option group" in t:
+            return 17
+        if "skipped" in t:
+            return 18
+        return 0
+    if p == "row.catalog":
+        return 4 if "$0.00" in t.split("\n")[0] or "samples" in t else 3
+    if p == "row.stuck":
+        return 6 if not any(a["actor"] == "team" for a in acts) else 5
+    if p == "row.rollup":
+        return 7 if "PO number" in t else (9 if "didn't keep" in t else 2)
+    return {"row.no_customer_number": 2, "row.warehouse": 8, "row.quotes_waiting": 10, "row.pic_named": 11,
+            "row.pic_unnamed": 12 if src.get("names_from", "").startswith(("the product list SuperCat pulls",
+                                                                           "the product list that comes")) else 11,
+            "row.pic_left": 13, "row.no_story": 16, "row.empty_file": 19, "row.stopped_file": 19,
+            "row.no_error_emails": 20}.get(p, 0)
+
+
+def gold_face(g: dict) -> dict:
+    return {k: g.get(k) for k in ("kind", "head", "source", "steps", "choices")}
+
+
+# ------------------------------------------------------------------------------------------------ prompts
+
+WRITER = """You write rows on a client's import account: one page per client of SuperCat, the company behind eCat (the \
+iPad catalog and ordering app reps use). Each row is one problem with a file coming in or orders going out. Two admins \
+read every row: one who has used eCat for ten years and never touched the setup ("it's just been working"), and a \
+technical one who built their own feed. Plain words on the face; exact file, column and folder stay in Details (the \
+build adds Details under each row: every record the row is about, each item, order, link or line, and the exact file, \
+column and folder; you don't write them, but a step may say "Details lists each").
+
+Write each row's face:
+- "head": what's wrong in their world, first: who or what, the amount, the date, and what a rep or the office can't do. \
+One or two sentences.
+- "source": one sentence on how this file arrives, from the row's "source" (never guess who sends it; name the client's \
+team only when who_known is true). The fix follows from it: {by_source}
+- "steps": one or two short steps. Fixed in their system means saying why: a change made only in eCat is undone by the \
+next file. An Admin Console place, if any, is written exactly as one of: {places}.
+- "choices": one text per action key you are given, for every key and no other. Keep what each action does (its \
+"does"), in plain words. A "supercat" action starts with "SuperCat", a "team" action with "Your team", the "none" action \
+with "No change:" and ends with "Stop flagging it." (or "them."). A value or file action ends with what goes in the box \
+or the attachment. Never promise a date.
+
+- Name what the reader needs to find: if the row is about a few named things (groups, lists, codes), cite them or \
+their count; never "the ones still missing it".
+
+Hard rules:
+- Never type a digit, an amount, a date, a count, an item code, an order number, a customer's or a person's name. Cite \
+the row's facts as {{f12}} (the id in braces, no spaces); the build fills them. Every digit on the face comes from a \
+fact. You may type system names ({systems}) and "eCat", "iPad", \
+"SuperCat", "Admin Console", "FTP site".
+- Never: "this page", "we", "I", "us", "our"; field names (ImageFileName, DefaultPriceCode); "story" (say \
+description), "option group" or "option code" (say list of choices, choice); line numbers; setting names; "since at \
+least"; "this period"; "make the change" without saying which; "stays unflagged".
+- The client's systems are "your" (your ERP, your catalog system). Who acts is "SuperCat" or "your team".
+- Short: head at most {head} words, source at most {source}, all steps together at most {steps}, each choice at most \
+{choice}.
+
+The reference rows below are the voice to match (real rows Kylor accepted; "avoid" lists what each kind got wrong \
+before). Rules: {rules}
+
+Reference rows:
+{gold}
+
+Answer with JSON only: {{"rows": [{{"id": "...", "head": "...", "source": "...", "steps": ["..."], "choices": \
+{{"<action key>": "..."}}}}]}}"""
+
+COLD = """You are two people reading rows on a page from SuperCat, the company behind eCat (an iPad catalog and ordering \
+app). You have no SuperCat or eCat background beyond being the client's admin.
+
+Admin A, "ten_year": has used eCat for ten years and never touched the setup. Files and feeds have "just been working"; \
+you don't know what a feed, an import or a column is unless the row says it plainly.
+Admin B, "technical": built your company's own feed into eCat and is comfortable with files, but doesn't know \
+SuperCat's internal words.
+
+For each row, each admin answers from the row alone: what is wrong; where it comes from (how the file or order gets \
+there); what to do; who does it. Then "pass": true only if that admin could act on the row without asking anyone what \
+it means. List in "stuck_on" any word or sentence that stopped or misled that admin (empty if none). Be a strict, \
+honest reader: a guess is a fail.
+
+Answer with JSON only: {"rows": [{"id": "...", "ten_year": {"wrong": "...", "from": "...", "todo": "...", "who": \
+"...", "stuck_on": [], "pass": true}, "technical": {...}}]}"""
+
+JUDGE = """You score rows written for a client's admin against a reference row of the same kind of problem (a row the \
+product owner accepted). Score each of six measures 1, 0.5 or 0 (EXPERIENCE_SPEC §15):
+- directness: the first line says what's wrong in the reader's world, no warm-up;
+- significance: it says why it matters (what a rep or the office can't do) and no more;
+- coherence: head, where it comes from, steps and choices fit together; the fix follows from how the file arrives;
+- actionability: each step and choice is something the named actor can actually do, and says who acts;
+- professional_writing: plain, correct, no internal words, no self-reference ("this page", "we");
+- proportionate_depth: as short as the reference or shorter for the same facts; nothing the reader doesn't need.
+eCat (the iPad app) and the Admin Console are the client's own tools, not internal words. Where the fix is in the \
+client's system, saying that a change made only in eCat is undone by the next file is required: never mark it down. \
+Judge the written row on its own merits; the reference shows the bar, not the exact words. Names and numbers differ \
+between rows; that is expected.
+
+Answer with JSON only: {"rows": [{"id": "...", "scores": {"directness": 1, "significance": 1, "coherence": 1, \
+"actionability": 1, "professional_writing": 1, "proportionate_depth": 1}, "note": "<what lost a point, or empty>"}]}"""
+
+
+SYSTEMS_EXAMPLE = "QuickBooks, Infor, NetSuite, Business Central"  # the private key's "_voice_systems" replaces it
+
+
+def writer_system(g: dict, kinds: list[int]) -> str:
+    rows = [dict(gold_face(g["rows"][k]), avoid=g["rows"][k].get("avoid")) for k in sorted(set(kinds))]
+    return WRITER.format(by_source="; ".join(f"{a}: {b}" for a, b in g["by_source"]), places="; ".join(PLACES),
+                         rules=" ".join(f"{a}: {b}." for a, b in g["rules"]), gold=json.dumps(rows, indent=1),
+                         systems=SYSTEMS_EXAMPLE, head=HEAD_WORDS, source=SOURCE_WORDS, steps=STEP_WORDS, choice=CHOICE_WORDS)
+
+
+# ------------------------------------------------------------------------------------------------ the code checks
+
+
+def _words(x: str) -> int:
+    return sum(1 for w in (x or "").split() if re.search(r"\w", w))
+
+
+def face_text(w: dict) -> str:
+    return "\n".join([w.get("head") or "", w.get("source") or ""] + list(w.get("steps") or [])
+                     + list((w.get("choices") or {}).values()))
+
+
+def check_written(w: dict, facts: dict, acts: list[dict], banned=lambda t: []) -> list[str]:
+    """The code checks on a written row, in order: facts, typed values, choices, the never-say list, places, length."""
+    bad = []
+    if not (w.get("head") and isinstance(w.get("steps"), list) and w["steps"]) or ("source" not in w):
+        bad.append("missing head, source or steps")  # a setting row (who gets error emails) has no file: source ""
+    text = face_text(w)
+    for fid in TOKEN.findall(text):
+        if fid not in facts:
+            bad.append(f"cites {fid}, which isn't one of the row's facts")
+    bare = TOKEN.sub(" ", text)
+    if re.search(r"\d", bare):
+        bad.append("typed a digit: " + ", ".join(sorted(set(re.findall(r"\S*\d\S*", bare)))[:4]))
+    for fid, f in facts.items():
+        v = f["show"]
+        if f["what"].endswith(" code") and len(v) >= 3 and not v.isdigit() and not re.fullmatch(r"[a-z ]+", v) \
+                and re.search(
+                r"(?<![\w-])" + re.escape(v) + r"(?![\w-])", bare, re.I) and v.lower() not in ("ecat", "ipad", "supercat"):
+            bad.append(f"typed a value instead of citing it: {v!r} ({{{fid}}})")
+    ch = w.get("choices") or {}
+    want = {a["key"]: a for a in acts}
+    if set(ch) != set(want):
+        bad.append(f"choices {sorted(ch)} are not the action keys {sorted(want)}")
+    for k, t in ch.items():
+        a = want.get(k)
+        if a and not t.startswith(OPENERS[a["actor"]]):
+            bad.append(f"choice {k} doesn't start with who acts ({OPENERS[a['actor']][0]})")
+        if a and a["actor"] == "none" and not STOP.search(t.strip()):
+            bad.append(f"choice {k} doesn't end \"Stop flagging it.\"")
+        if _words(t) > CHOICE_WORDS:
+            bad.append(f"choice {k} is over {CHOICE_WORDS} words")
+    for rx, why in NEVER:
+        hit = re.search(rx, bare, 0 if "[A-Z]" in rx or "X" in rx else re.I)
+        if hit:
+            bad.append(f"never-say: {why} ({hit.group(0)!r})")
+    bad += [f"never-say: Kylor's flagged phrase {b!r}" for b in banned(bare)]
+    for m in re.finditer(r"Admin Console(?: → [A-Za-z][A-Za-z ]*[A-Za-z])+", bare):
+        if not any(m.group(0).startswith(p) for p in PLACES):  # the place, then the sentence may go on
+            bad.append(f"an Admin Console place that isn't in the link table: {m.group(0)!r}")
+    if _words(w.get("head")) > HEAD_WORDS:
+        bad.append(f"head over {HEAD_WORDS} words")
+    if _words(w.get("source")) > SOURCE_WORDS:
+        bad.append(f"source line over {SOURCE_WORDS} words")
+    if sum(_words(s) for s in w.get("steps") or []) > STEP_WORDS:
+        bad.append(f"steps over {STEP_WORDS} words")
+    return bad
+
+
+def measures_pass(scores: dict) -> tuple[bool, float]:
+    vals = [float(scores.get(m, 0)) for m in MEASURES]
+    avg = sum(vals) / len(vals)
+    return avg >= PASS_AVG and min(vals) > 0, round(avg, 2)
+
+
+# ------------------------------------------------------------------------------------------------ one page
+
+
+def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: []) -> list[str]:
+    """Write every row of one client's page; returns the rows that failed after their one rewrite (empty = pass).
+    Each row gets r["voice"] = {head, source, steps, choices: [{key, kind, text, value}], cold, scores, avg, tries}."""
+    g = gold()
+    items = []
+    for li, line in enumerate(acc["lines"]):
+        for ri, r in enumerate(line["rows"]):
+            src = source_of(line, acc, fix_names)
+            acts = actions(line, r, src)
+            facts = sheet(acc, line, r, fix_names)
+            k = gold_kind(line, r, src, acts)
+            items.append({"id": f"{acc['code']}-{li}-{ri}", "line": line, "r": r, "src": src, "acts": acts,
+                          "facts": facts, "kind": k})
+    if not items:
+        return []
+    code = acc["code"]
+
+    def ask_writer(batch, problems=None):
+        payload = []
+        for it in batch:
+            ln, r = it["line"], it["r"]
+            payload.append({"id": it["id"], "file": ln["file"], "direction": "coming in" if ln["direction"] == "in"
+                            else "going out", "today": fix_names(r["text"]),
+                            "details_today": [fix_names(d["text"]) for d in r.get("details") or []][:3],
+                            "facts": {fid: f"{f['show']} ({f['what']})" for fid, f in it["facts"].items()},
+                            "source": it["src"], "actions": [{k: a[k] for k in ("key", "actor", "kind", "does")}
+                                                             for a in it["acts"]],
+                            **({"fix_these": problems[it["id"]]} if problems else {})})
+        sys_ = writer_system(g, [it["kind"] for it in batch])
+        ans = model.ask(sys_, json.dumps({"rows": payload}, indent=1), f"{code} writer" + (" rewrite" if problems else ""))
+        return {x.get("id"): x for x in ans.get("rows") or []}
+
+    def faces(batch):
+        return [{"id": it["id"], "face": fill(face_text(it["w"]), it["facts"])} for it in batch]
+
+    def check(batch, tries):
+        for it in batch:
+            it.setdefault("w", {})
+            it["bad"] = check_written(it["w"], it["facts"], it["acts"], banned)
+        ok = [it for it in batch if not it["bad"]]
+        if ok:
+            cold = model.ask(COLD, json.dumps({"rows": faces(ok)}, indent=1), f"{code} cold reader")
+            cold = {x.get("id"): x for x in cold.get("rows") or []}
+            judged = model.ask(JUDGE, json.dumps({"rows": [dict(f, reference=gold_face(g["rows"][it["kind"]]))
+                                                           for f, it in zip(faces(ok), ok)]}, indent=1),
+                               f"{code} measures")
+            judged = {x.get("id"): x for x in judged.get("rows") or []}
+            for it in ok:
+                c = cold.get(it["id"]) or {}
+                it["cold"] = c
+                for who in ("ten_year", "technical"):
+                    if not (c.get(who) or {}).get("pass"):
+                        it["bad"].append(f"cold reader ({who}) couldn't act on it: "
+                                         + "; ".join((c.get(who) or {}).get("stuck_on") or ["no answer"]))
+                j = judged.get(it["id"]) or {}
+                it["scores"], it["note"] = j.get("scores") or {}, j.get("note") or ""
+                passed, it["avg"] = measures_pass(it["scores"])
+                if not passed:
+                    it["bad"].append(f"six measures average {it['avg']} (needs {PASS_AVG}, no zeros): {it['note']}")
+            for it in batch:
+                it["tries"] = tries
+
+    written = ask_writer(items)
+    for it in items:
+        it["w"] = written.get(it["id"]) or {}
+    check(items, 1)
+    again = [it for it in items if it["bad"]]
+    if again:
+        rewritten = ask_writer(again, {it["id"]: it["bad"] for it in again})
+        for it in again:
+            it["first"] = {"w": it["w"], "bad": it["bad"]}
+            it["w"] = rewritten.get(it["id"]) or {}
+        check(again, 2)
+    failed = []
+    for it in items:
+        w, by = it["w"], {a["key"]: a for a in it["acts"]}
+        it["r"]["voice"] = {
+            "head": fill(w.get("head") or "", it["facts"]), "source": fill(w.get("source") or "", it["facts"]),
+            "steps": [fill(s, it["facts"]) for s in w.get("steps") or []],
+            "choices": [{"key": k, "kind": by[k]["kind"], "text": fill(t, it["facts"]), "value": by[k].get("value")}
+                        for k, t in (w.get("choices") or {}).items() if k in by],
+            "cited": sorted(set(TOKEN.findall(face_text(w)))), "kind": g["rows"][it["kind"]]["kind"],
+            "source_kind": it["src"]["kind"], "cold": it.get("cold"), "scores": it.get("scores"),
+            "avg": it.get("avg"), "note": it.get("note"), "tries": it.get("tries"), "failed": it["bad"],
+            "first": it.get("first"),
+        }
+        if it["bad"]:
+            failed.append(f"{code} | {it['line']['file']} | {it['r'].get('pattern')} | " + "; ".join(it["bad"]))
+    return failed

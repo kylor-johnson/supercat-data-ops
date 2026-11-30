@@ -29,9 +29,11 @@ map took "wording templates, no model" (`FELIX_PARTS_MAP.md` R3). What Felix doe
   repair, then drop (ADR 007; `compose_prompt.rb`, `slot_repair_prompt.rb` on `felix/SFS-96-candidate-1-staging-reviewers`).
 - **Reference answers first.** R01 to R11, each with blocks and an `avoid` list, scored against live output
   (`design/reference/`).
-- **A communication judge.** `communication_v1` (`standards/evals/judge.py`), six measures: directness, significance,
-  coherence, actionability, professional writing, proportionate depth; 1 / 0.5 / 0; pass = average 0.8 or more, no
-  zeros (`EXPERIENCE_SPEC.md` §15).
+- **Six communication measures,** scored by people in the WP03 review: directness, significance, coherence,
+  actionability, professional writing, proportionate depth; 1 / 0.5 / 0; pass = average 0.8 or more, no zeros
+  (`EXPERIENCE_SPEC.md` §15). `communication_v1` in `standards/evals/judge.py` is only the rubric profile that lets a
+  model judge score prose quality, calibrated against those human scores; it does not name the six (corrected
+  2026-11-30 on re-check).
 - **"Turn the phone":** an outsider reads it; anything internal fails (§14 pass 3). The first line answers the
   question (X13).
 - **A never-say list** (`CONTRACT.md`, "Never emit to the rep"), and voice (named? first person?) left open (X11).
@@ -69,3 +71,73 @@ Not taken: Felix's runtime, Langfuse, slots schema (company repos; ours is a rea
 
 No self-reference: never "this page", "we", "I". A dismissal is "No change: ... Stop flagging it." Who acts is
 "SuperCat" or "Your team". The client's systems are "your".
+
+## Review of the gold rows and the Felix read (2026-11-30, late, fresh orchestrator; Kylor's "review this work yourself")
+
+Every fact on the 21 gold rows re-checked against the 11-25b data (`runs/import_account_2026-11-25b/L*.json`, its
+support file, the context records) and supercat_server `all/master` (git show only). Fixed in private `rows_v2.py`:
+- L2 customers: "Your team uploads it by hand" named a sender the record doesn't know (L2-D6 "how: unknown"); now
+  "uploaded by hand, not on a schedule".
+- L2's four order rows: "through the connection your team set up" was wrong; the record says SuperCat engineering built
+  and runs it (L2-P3, Inferred). Dropped.
+- L4 picture: "damaged" was a guess; eCat only says it couldn't read it. Now "eCat couldn't open its picture file."
+- L7, two "same shape" lines: its products don't "come in on their own" from X3; SuperCat's X3 job pulls them (L7-D1).
+  Fixed; the fix is still in X3.
+- L9 invoices: "came in on its own from your system ... someone set that up" is not on record (L9-D6, Inferred; its
+  sister files were uploads while the portal was set up). Now says what sent it isn't on record; choices cover both.
+- L14 empty files: "every day since November 10" claimed more than the read (the last 10 files); now "the last 10
+  files (November 10 to 19)".
+- Checked and right: amounts, dates, counts, order numbers and reps on all 21; QuickBooks's needs; Bill to code, Resend
+  order, Order Recovery, Error email recipients, 12 pictures and Skip Non-Confirmed Orders (staff only); "the Admin
+  Console shows the warehouse / promo code on the order but can't change it" (`_form_order_info1_v2.html.erb:120-127`
+  shows additional fields read-only; no edit field). I first marked that one wrong from the old layout's views and
+  reverted it. L2's promo reason is right (the raw reply holds "Invalid Promo Code").
+- Felix: one correction, above (the six measures are §15's, scored by people; `communication_v1` is only the judge's
+  rubric profile). ADR 007 item 5, `compose_prompt.rb:37`, the slot repair prompt, R01 to R11 with `avoid`, §14 pass 3,
+  X11, X13 and CONTRACT "Never emit to the rep" hold; branch counts 328 and 279 hold.
+
+## Step 2, built (2026-11-30, late, the orchestrator)
+
+**Where the model runs (step 2c, decided):** the build calls the `claude` command on Kylor's Mac (`claude -p`: his own
+login, no key in any file; no tools, settings or MCP; about 600 tokens of overhead a call). Not an API script (no key
+here, and a key may never be in a file); not subagents (every page would pass through the orchestrator's context, and a
+later session couldn't rerun it). Every call's tokens go to the run's `voice_log.jsonl`; a cap in code
+(`DATAOPS_VOICE_CAP`, 550k) stops the build; answers are cached by input under private `runs/voice_cache/`, so a
+rebuild of unchanged rows costs nothing and `--voice-offline` rebuilds from the cache alone.
+
+`rules/client_voice.py`, `--voice` on `rules/import_account.py`, tests `rules/test_client_voice.py` (no model call):
+- **Facts** (`sheet`): each row's cited facts with their printed value; the build now exports every fact's value
+  (`fact_values`) and a row's "again" facts (`again_cites`).
+- **Where it comes from** (`source_of`): by hand (the client named only where the record says so), on its own from
+  their system, pulled by SuperCat, made by SuperCat from their spreadsheet, pictures, orders going out, stopped
+  (unknown sender); from the line's sender and rhythm, never guessed.
+- **What each actor can do** (`actions`), for every client: one "No change"; no "your team" choice for an order field
+  the Admin Console can't change (warehouse, promo code); "SuperCat removes it" where blank clears it; "SuperCat finds
+  out what sends this file" where a file comes on its own and no one knows what sends it; a picture SuperCat uploads
+  comes to SuperCat as a file; "send SuperCat a file" kept; at most four.
+- **Writer:** one call per page with the gold rows of the kinds on that page; cites `{f12}` only; each choice keyed.
+- **Code checks:** every id exists; no digit, code or name typed; every action worded, by its actor; "Stop flagging
+  it."; the never-say list; Admin Console places from the link table only; word budgets.
+- **Cold reader** (two admins) and **the six measures** against the gold row of the same kind; one rewrite; a row still
+  failing fails the build by name and shows "Writer check failed" on the private page.
+- Rendered: head, how the file arrives, steps, choices with their action keys; Details keep the build's records plus
+  today's exact steps (file, column, folder) for the technical admin.
+
+**First full run (2026-11-30, late):** private `runs/import_account_2026-11-30v/` (page, support file, `L*.json` with
+each row's written face, cold reader answers and scores, `voice_log.jsonl`). 77 model calls, 503k tokens, plus one
+calibration call (15k): 518k of the 550k cap. Stopped there (LOCKED 55(c)).
+- 51 rows: 17 pass every gate; 25 fail (23 of them the ten-year admin's cold read, 9 also the six measures); 9 were
+  stopped by my own over-strict code checks (a place followed by more words, a setting row with no file, a field word
+  as a fact) before the cold reader ran: checks fixed, those rows wait on the next run. Six-measure average 0.89 over
+  the 42 rows scored; 8 under 0.8.
+- **The cold reader, calibrated on the gold rows:** it passes 18 of 21. The three it fails (the warehouse groups, picture
+  links from a catalog system, empty choice lists) are the same kinds that fail on the pages. It is also noisy: L13's
+  three history rows use the gold row's own source wording and fail, while the gold row passes. One read is not a
+  stable gate.
+- **The orchestrator's read of all 51 rows:** plain, problem first, how the file arrives, who acts; far closer to the
+  gold than 11-25b. Faults, fixed in `actions` for every client (take effect at the next run): a value box on a rename
+  SuperCat does ("type the correct names"); a customer-number box before the ERP has the customer; a box per empty
+  choice list where one attachment does. Not fixed: picture rows run long (two steps, four choices); L12's picture
+  source line is hard to follow; L11's 12-picture setting lost its number (the limit fact isn't on the sheet).
+- **Next (Kylor's call, over budget):** rerun only the rows that didn't pass, with the cold reader as a majority of
+  three reads and the gold rows shown to it as calibration; about 200k to 250k tokens.
