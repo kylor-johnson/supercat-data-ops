@@ -51,6 +51,20 @@ Not taken: Felix's runtime, Langfuse, slots schema (company repos; ours is a rea
    against the gold row of the same kind. A failing row gets one rewrite, then the build fails and names the row.
 4. **Rebuild the fourteen pages**, read them myself first, then Kylor reads.
 
+## Kylor's second read of the gold rows (2026-11-30): "so much better", two more rules
+
+- **Every row says where its file comes from, and the fix follows from it** ("are they doing one-off manual customer
+  file imports or are we getting it from them daily, which changes the fix"). Five sources: uploaded by hand (fix it
+  once, it holds); sent on its own by the client's system (fix it there; eCat-only changes are undone by the next
+  file; SuperCat offers to find out what sends it); pulled by SuperCat from their system (fix it there); made by
+  SuperCat from their spreadsheet (fix the spreadsheet or send the values); orders going out (fix the order, send it
+  again). The source comes from the file's own history, never guessed; who sends it is named only when known.
+- **Two admins read every row:** one who has used eCat for ten years and never touched the setup ("its just been
+  working"), and one who built their own feed and is technical. Plain words on the face; the exact file, column and
+  folder in Details. The cold reader runs as both; a row fails if either can't say what's wrong, what to do and who
+  does it.
+- Gold rows v2: private `runs/gold_rows_2026-11-30/gold_rows_2026-11-30_v2.html` (source `gold_rows_src/rows_v2.py`).
+
 ## Voice (decided here, from Felix's open X11 and Kylor's 11-30 note)
 
 No self-reference: never "this page", "we", "I". A dismissal is "No change: ... Stop flagging it." Who acts is

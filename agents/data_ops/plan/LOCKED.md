@@ -568,3 +568,7 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     (c) **A cold reader gates every row:** no eCat background, must say what's wrong, what to do and who does it from
         the face; with Felix's six measures, average 0.8 or more and no zeros. One rewrite, then the build fails.
     (d) **No self-reference** on a client row ("this page", "we", "I"); dismissals say "Stop flagging it".
+    (e) **Where the file comes from leads the fix, and two admins read every row** (Kylor, 2026-11-30, second read:
+        "are they doing one-off manual customer file imports or are we getting it from them daily, which changes the
+        fix"; "this needs to land for both", a ten-year admin for whom "its just been working" and a technical one
+        with their own API). Every row's second line says how its file arrives; the cold reader runs as both admins.
