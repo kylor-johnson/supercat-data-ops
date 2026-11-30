@@ -31,9 +31,9 @@ You don't build. You:
 2. `CHARTER.md`: the north star through "The loop to avoid".
 3. `PATH.md` §3, "The main track, in order (one NOW)".
 4. `plan/SESSION_HANDOFF.md`: the one block.
-5. The NOW task note (today `plan/tasks/IMPORT_ACCOUNT.md`): "Serves", "Next round", and its newest section of
-   Kylor's words.
-6. `plan/LOCKED.md`: the items the task note cites (today 29, 44, 45, 49, 52, 53).
+5. The NOW task note (since 2026-11-30 `plan/tasks/CLIENT_VOICE.md`, whole; before it `IMPORT_ACCOUNT.md` and
+   `PLUMBING.md` "Round 2, built"): "Serves", the plan, and its newest section of Kylor's words.
+6. `plan/LOCKED.md`: the items the task note cites (today 49, 54 to 57; 57 amends 54(c)).
 7. `COMMUNICATION.md` through "Words we don't use", and "Kylor's wording calls" (judge every builder's wording against
    it yourself, LOCKED 46(c)).
 8. The frozen page at the private path the handoff names, and check its sha256 against the handoff. While the field
