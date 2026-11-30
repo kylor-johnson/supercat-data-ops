@@ -16,7 +16,7 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
 4. **What he last said (2026-11-30).** "do it", to: gold rows first (Felix's reference answers), then the writer, the
    cold reader and the six measures, about 0.6M tokens.
 5. **Next action (one).** Kylor marks up the gold rows:
-   `~/scratch/dataops/private/runs/gold_rows_2026-11-30/gold_rows_2026-11-30.html` (21 rows, one per kind, beside
+   `~/scratch/dataops/private/runs/gold_rows_2026-11-30/gold_rows_2026-11-30_v2.html` (v2 after his second read: where each file comes from, two admins; 21 rows, one per kind, beside
    today's wording). His marks become the reference; then build step 2 of CLIENT_VOICE.
 6. **LOCKED items it touched.** 57 (new, his yes); amends 54(c).
 7. **The round's one review question.** Could a client admin with no eCat background say what's wrong, what to do and
