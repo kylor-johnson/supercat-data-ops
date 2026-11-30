@@ -4197,7 +4197,7 @@ def unlinked_places(page: str) -> list[str]:
 def _voice_html(r: dict) -> str:
     """A row the writer wrote (LOCKED 57; rules/client_voice.py): what's wrong in bold, how the file arrives, the
     steps, then one round button per action, each keeping its action key. Nothing is wired and nothing is sent."""
-    e, v = html.escape, r["voice"]
+    e, v = (lambda t, quote=True: html.escape(re.sub(r"</?a>", "", t), quote=quote)), r["voice"]
     out = [f"<div><b>{_links(e(v['head']))}</b></div>", f"<div class='src'>{_links(e(v['source']))}</div>"]
     out.append("<ol>" + "".join(f"<li>{_links(e(x))}</li>" for x in v["steps"]) + "</ol>")
     name = "v" + hashlib.sha1(v["head"].encode("utf-8")).hexdigest()[:8]
@@ -5005,6 +5005,8 @@ def main(argv=None) -> int:
                         "on $0 orders); a read there is used where --live has none")
     parser.add_argument("--voice", action="store_true", help="a model writes each row's face from its facts, a cold "
                         "reader and the six measures gate it (LOCKED 57; rules/client_voice.py)")
+    parser.add_argument("--voice-keep", help="an earlier --voice run's folder: rows that passed there and are "
+                        "unchanged keep their written face (a rerun pays only for the rest)")
     parser.add_argument("--voice-offline", action="store_true", help="--voice from the cache only; no model call")
     a = parser.parse_args(argv)
     day = a.day or a.as_of
@@ -5054,10 +5056,11 @@ def main(argv=None) -> int:
             CV.SYSTEMS_EXAMPLE = names.get("_voice_systems") or CV.SYSTEMS_EXAMPLE
             CV.SYSTEMS += [v for v in (names.get("_export_types") or {}).values() if v not in CV.SYSTEMS]
             model = CV.Model(log=out / "voice_log.jsonl", offline=a.voice_offline)
+            keep = CV.kept_from(Path(a.voice_keep).expanduser()) if a.voice_keep else None
             for acc in accounts:
                 try:
                     voice_failed += CV.voice_page(acc, model, fix_names=lambda t: real_names(t, names),
-                                                  banned=P.banned_hits)
+                                                  banned=P.banned_hits, keep=keep)
                 except CV.OverBudget as ex:
                     voice_failed.append(str(ex))
                     break

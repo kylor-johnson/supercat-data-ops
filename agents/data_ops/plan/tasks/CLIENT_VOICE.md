@@ -141,3 +141,14 @@ calibration call (15k): 518k of the 550k cap. Stopped there (LOCKED 55(c)).
   source line is hard to follow; L11's 12-picture setting lost its number (the limit fact isn't on the sheet).
 - **Next (Kylor's call, over budget):** rerun only the rows that didn't pass, with the cold reader as a majority of
   three reads and the gold rows shown to it as calibration; about 200k to 250k tokens.
+
+**Rerun of the rows that didn't pass (2026-11-30, night; Kylor: "do it", about 200k to 250k):** private
+`runs/import_account_2026-11-30w/`. New: `--voice-keep` (rows that passed and are unchanged keep their face); the cold
+reader as a majority (a row either admin fails gets two more reads, passes on two of three) and shown two gold rows as
+the bar; boxes the client can't fill removed. 297k tokens, at the 280k cap plus a partial page lost when Claude Code
+updated itself mid-run (the `claude` command vanished for a moment; the build now waits and retries).
+- 29 of 51 rows pass every gate (17 kept, 12 of 18 rewritten on L1 to L9). 6 rewritten rows fail, rightly on the
+  orchestrator's read (L5's picture choices overlap; L3's "nothing upstream changes"; L2's warehouse row; three long
+  picture rows). L10 to L14 (16 rows) keep the first run's words: the cap was reached during L10's third cold read.
+- Found and fixed for every row: the writer copied the gold rows' `<a>` link marker onto one face (L2); `fill` strips
+  it and the never-say list refuses markup.

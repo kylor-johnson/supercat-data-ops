@@ -69,6 +69,7 @@ NEVER = (
     (r"[Ee]xporter X\d|\bX\d\b", "a pseudonym"),
     (r"\bstays? unflagged\b|\bthis is right as it is\b", "old dismissal wording (say \"Stop flagging it\")"),
     (r"\bmake the change\b(?! in)", "\"make the change\" without saying which"),
+    (r"<[a-z/][^>]*>", "markup on the face"),
 )
 OPENERS = {"supercat": ("SuperCat",), "team": ("Your team",), "none": ("No change:", "No:")}
 TOKEN = re.compile(r"\{(f\d+)\}")
@@ -102,8 +103,14 @@ class Model:
         cmd = ["claude", "-p", "--system-prompt", system, "--tools", "", "--strict-mcp-config", "--setting-sources", "",
                "--no-session-persistence", "--model", MODEL, "--output-format", "json"]
         last = None
-        for _try in range(2):
-            out = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600)
+        for _try in range(3):
+            try:
+                out = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600)
+            except FileNotFoundError:  # Claude Code updating itself removes the command for a moment (2026-11-30)
+                import time
+                time.sleep(60)
+                last = "the claude command was missing (an update in progress?)"
+                continue
             if out.returncode != 0:
                 last = f"claude exited {out.returncode}: {out.stderr[-400:]}"
                 continue
@@ -179,6 +186,7 @@ def sheet(acc: dict, line: dict, r: dict, fix_names=lambda s: s) -> dict:
 
 
 def fill(text: str, facts: dict) -> str:
+    text = re.sub(r"</?a>", "", text)  # the gold rows' link marker: the page links every place itself
     return TOKEN.sub(lambda m: facts[m.group(1)]["show"] if m.group(1) in facts else m.group(0), text)
 
 
@@ -425,6 +433,13 @@ Answer with JSON only: {"rows": [{"id": "...", "scores": {"directness": 1, "sign
 SYSTEMS_EXAMPLE = "QuickBooks, Infor, NetSuite, Business Central"  # the private key's "_voice_systems" replaces it
 
 
+def cold_system(g: dict) -> str:
+    """The cold reader, shown two rows the product owner accepted as the bar a reader of their kind can act on."""
+    ex = [gold_face(g["rows"][k]) for k in (0, 18)]
+    return COLD.replace("Answer with JSON only:", "Two rows the client's own admins could act on, for the bar (not "
+                        "to copy): " + json.dumps(ex) + "\n\nAnswer with JSON only:")
+
+
 def writer_system(g: dict, kinds: list[int]) -> str:
     rows = [dict(gold_face(g["rows"][k]), avoid=g["rows"][k].get("avoid")) for k in sorted(set(kinds))]
     return WRITER.format(by_source="; ".join(f"{a}: {b}" for a, b in g["by_source"]), places="; ".join(PLACES),
@@ -500,13 +515,35 @@ def measures_pass(scores: dict) -> tuple[bool, float]:
 # ------------------------------------------------------------------------------------------------ one page
 
 
-def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: []) -> list[str]:
+def row_key(line: dict, r: dict) -> str:
+    """A row's identity across runs: its file, its pattern and its text (the build's facts); a passed row whose key is
+    unchanged keeps its written face, so a rerun pays only for the rest."""
+    return hashlib.sha256(f"{line['file']}|{r.get('pattern')}|{r.get('text')}".encode()).hexdigest()[:16]
+
+
+def kept_from(folder: Path) -> dict:
+    """Passed rows of an earlier run (its L*.json), by row_key."""
+    out = {}
+    for f in sorted(Path(folder).glob("L*.json")):
+        acc = json.loads(f.read_text(encoding="utf-8"))
+        for line in acc["lines"]:
+            for r in line["rows"]:
+                v = r.get("voice")
+                if v and not v.get("failed") and v.get("cold"):
+                    out[row_key(line, r)] = v
+    return out
+
+
+def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: [], keep: dict | None = None) -> list[str]:
     """Write every row of one client's page; returns the rows that failed after their one rewrite (empty = pass).
     Each row gets r["voice"] = {head, source, steps, choices: [{key, kind, text, value}], cold, scores, avg, tries}."""
     g = gold()
     items = []
     for li, line in enumerate(acc["lines"]):
         for ri, r in enumerate(line["rows"]):
+            if keep and row_key(line, r) in keep:
+                r["voice"] = dict(keep[row_key(line, r)], kept=True)
+                continue
             src = source_of(line, acc, fix_names)
             acts = actions(line, r, src)
             facts = sheet(acc, line, r, fix_names)
@@ -541,8 +578,32 @@ def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: 
             it["bad"] = check_written(it["w"], it["facts"], it["acts"], banned)
         ok = [it for it in batch if not it["bad"]]
         if ok:
-            cold = model.ask(COLD, json.dumps({"rows": faces(ok)}, indent=1), f"{code} cold reader")
+            cold = model.ask(cold_system(g), json.dumps({"rows": faces(ok)}, indent=1), f"{code} cold reader")
             cold = {x.get("id"): x for x in cold.get("rows") or []}
+            # a row either admin couldn't act on gets two more reads; it passes on two of three (one read is noisy:
+            # the gold rows' own wording passed on one row and failed on another, 2026-11-30)
+            unsure = [it for it in ok if not all(((cold.get(it["id"]) or {}).get(w) or {}).get("pass")
+                                                 for w in ("ten_year", "technical"))]
+            votes = {it["id"]: [cold.get(it["id"]) or {}] for it in ok}
+            for k in (2, 3):
+                if not unsure:
+                    break
+                more = model.ask(cold_system(g), json.dumps({"read": k, "rows": faces(unsure)}, indent=1),
+                                 f"{code} cold reader, read {k}")
+                more = {x.get("id"): x for x in more.get("rows") or []}
+                for it in unsure:
+                    votes[it["id"]].append(more.get(it["id"]) or {})
+            for it in ok:
+                v = votes[it["id"]]
+                c = dict(v[0])
+                for w in ("ten_year", "technical"):
+                    yes = sum(bool((x.get(w) or {}).get("pass")) for x in v)
+                    first_no = next((x.get(w) for x in v if not (x.get(w) or {}).get("pass")), None)
+                    c[w] = dict((c.get(w) or {}), pass_votes=f"{yes} of {len(v)}",
+                                pass_=yes * 2 > len(v) if len(v) > 1 else bool((c.get(w) or {}).get("pass")))
+                    if not c[w]["pass_"] and first_no:
+                        c[w]["stuck_on"] = first_no.get("stuck_on") or []
+                cold[it["id"]] = c
             judged = model.ask(JUDGE, json.dumps({"rows": [dict(f, reference=gold_face(g["rows"][it["kind"]]))
                                                            for f, it in zip(faces(ok), ok)]}, indent=1),
                                f"{code} measures")
@@ -551,7 +612,7 @@ def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: 
                 c = cold.get(it["id"]) or {}
                 it["cold"] = c
                 for who in ("ten_year", "technical"):
-                    if not (c.get(who) or {}).get("pass"):
+                    if not (c.get(who) or {}).get("pass_"):
                         it["bad"].append(f"cold reader ({who}) couldn't act on it: "
                                          + "; ".join((c.get(who) or {}).get("stuck_on") or ["no answer"]))
                 j = judged.get(it["id"]) or {}

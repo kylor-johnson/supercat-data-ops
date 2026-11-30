@@ -52,6 +52,11 @@ def test_false_positives_stay_quiet():
     assert CV.check_written(dict(GOOD, source=""), FACTS, ACTS) == []  # a setting row has no file
 
 
+def test_markup_stripped_and_refused():
+    assert CV.fill("Open <a>Admin Console → Orders → Orders</a>.", FACTS) == "Open Admin Console → Orders → Orders."
+    assert any("markup" in b for b in CV.check_written(dict(GOOD, steps=["See <a>this</a>."]), FACTS, ACTS))
+
+
 def test_fill_and_show():
     assert CV.fill("{f1} on {f2}", FACTS) == "17 on November 9"
     assert CV.show("2026-06-25", "date", "2026-11-19") == "June 25"
