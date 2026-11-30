@@ -557,3 +557,14 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
     (f) **Kylor's notes of 2026-11-19 are regression cases** (`plan/tasks/PLUMBING.md`, "Regression cases"): if any comes
         back, the build fails.
     (g) No page is edited by hand. If a page is wrong, the fix is in the catalog, a read, a gate or a rule.
+
+57. **A model writes the client's words; a cold reader fails the build** (Kylor, 2026-11-30, after reading the 11-25b
+    pages: "wording is still too confusing and nuanced ... you are doing a horrible job of wording it as if i were a
+    client of supercat"; "yes" to a model writing rows and a cold reader that fails the build; "make sure ... in
+    contrast with felix"). Plan: `plan/tasks/CLIENT_VOICE.md`.
+    (a) **Amends 54(c):** a model now writes each row's face from the row's facts. Facts, values and what each choice
+        does stay in code; the model never types a figure, name or code (Felix ADR 007).
+    (b) **Gold rows first:** one per kind of problem, marked up by Kylor, are the reference every row is scored against.
+    (c) **A cold reader gates every row:** no eCat background, must say what's wrong, what to do and who does it from
+        the face; with Felix's six measures, average 0.8 or more and no zeros. One rewrite, then the build fails.
+    (d) **No self-reference** on a client row ("this page", "we", "I"); dismissals say "Stop flagging it".
