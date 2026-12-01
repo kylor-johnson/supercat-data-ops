@@ -192,3 +192,24 @@ on the face. The L7 category row is scored against the "more pictures" gold row 
 **Next:** Kylor reads 11-30w. Then, on his yes, one `--voice` run with `--voice-keep runs/import_account_2026-11-30w`
 for the 22 rows. The gold-row change alters the writer's prompt, so every one of the 22 is written fresh. Cost about
 150k (writer, reader by majority, judge, one rewrite); the gate itself is cached.
+
+## The 22-row run and the product record (2026-12-01, later; Kylor: "do it all")
+
+- **Run 12-01a** (cap 160k; 172k spent, since the cap was checked before a call): the failed rows on L1 to L9
+  rewritten under the fixed reader. 32 of those 35 rows pass (29 on 11-30w); six-measure average 0.91. Now passing:
+  L2's warehouse row, L3's samples, L7's pictures. Still failing, all pictures: L5 and L4 (the fix has two parts, a
+  rename and an upload, offered as choices the client picks one of) and L2 (its Details speak of the FTP folder where
+  the fix is the catalog system's picture link). The cap ran out at L10.
+- **Fixed for every client, no model call:** a two-part picture fix rides on each upload choice (`actions`, as the
+  gold row does); rows a capped run doesn't reach keep their latest written face instead of the pattern wording
+  (`fill_unreached`; `--voice-keep` takes several folders, newest first); the cap stops a call that could cross it.
+  Tests 18/18.
+- **Page 12-01b** (assembled at no model cost): every row with its newest written face. 33 of 51 pass. The 18 left: 3
+  picture rows from 12-01a (two now fixed in code) and 15 on L10 to L14, never rerun under the fixed reader.
+- **Product record** (Kylor: "tracked in a way that can be a legit product like felix"): `evals/voice/runs.jsonl` (a
+  scorecard per run, no names: commit, model, prompt and gold hashes, tokens, pass by gate and by kind),
+  `evals/voice/reference_manifest.json` (the gold rows' kinds, avoid lists and rules, and the private file's hash),
+  `evals/EVIDENCE_2026-12-01_CLIENT_VOICE.md`, and `plan/FELIX_PARTS_MAP.md` "Since 2026-11-30" (each Felix model part
+  and ours, with the gaps in order).
+- **Next:** Kylor reads 12-01b. On his yes, one run for the 18 rows: `--voice-keep runs/import_account_2026-12-01b`,
+  about 150k to 200k (L10's writer and first read are cached). Then `rules/voice_scorecard.py` on the run folder.

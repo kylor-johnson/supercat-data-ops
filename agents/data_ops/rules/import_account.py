@@ -5003,7 +5003,7 @@ def main(argv=None) -> int:
                         "on $0 orders); a read there is used where --live has none")
     parser.add_argument("--voice", action="store_true", help="a model writes each row's face from its facts, a cold "
                         "reader and the six measures gate it (LOCKED 57; rules/client_voice.py)")
-    parser.add_argument("--voice-keep", help="an earlier --voice run's folder: rows that passed there and are "
+    parser.add_argument("--voice-keep", help="earlier --voice run folders, comma-separated, newest first: rows that passed there and are "
                         "unchanged keep their written face (a rerun pays only for the rest)")
     parser.add_argument("--voice-offline", action="store_true", help="--voice from the cache only; no model call")
     a = parser.parse_args(argv)
@@ -5070,6 +5070,12 @@ def main(argv=None) -> int:
                     voice_failed.append(str(ex))
                     break
                 print(f"{acc['code']}: voice done; {model.spent:,} tokens so far, {model.calls} calls, {model.cached} cached")
+            if a.voice_keep:  # rows the run didn't reach keep their latest written face (marked unreached)
+                earlier = CV.kept_from(a.voice_keep, failed_too=True)
+                for acc in accounts:
+                    n = CV.fill_unreached(acc, earlier)
+                    if n:
+                        voice_failed.append(f"{acc['code']}: {n} rows not reached this run; earlier words kept")
             for acc in accounts:
                 (out / f"{acc['code']}.json").write_text(json.dumps(acc, indent=1) + "\n", encoding="utf-8")
         page = page_html(accounts, names, "Import accounts",

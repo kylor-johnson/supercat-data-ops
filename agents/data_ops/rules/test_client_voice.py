@@ -152,6 +152,30 @@ def test_gold_reader_rows_strip_markup():
     rows = CV.gold_reader_rows(g)
     assert rows[0]["id"] == "G0" and "<a>" not in rows[0]["face"] and rows[0]["details"] == "See Images."
 
+
+def test_picture_fix_in_two_parts_is_one_choice():
+    line = {"direction": "in", "file": "Pictures"}
+    r = {"pattern": "row.pic_named", "reply": [
+        {"key": "rename", "kind": "radio", "text": "SuperCat renames the 3 to match your product list."},
+        {"key": "self", "kind": "radio", "text": "Your team uploads the 14 to the pictures folder."},
+        {"key": "send", "kind": "file", "text": "Your team sends SuperCat the 14 pictures."},
+        {"key": "right", "kind": "radio", "text": "No change: these don't need pictures."}]}
+    acts = CV.actions(line, r, {"kind": "pictures", "uploaded_by": "the client or SuperCat, to the FTP site"})
+    keys = [a["key"] for a in acts]
+    assert "rename" not in keys and keys.count("right") == 1
+    assert all("renames the 3" in a["does"] for a in acts if a["key"] in ("self", "send"))
+
+
+def test_unreached_rows_keep_their_latest_words():
+    line = {"file": "Pictures", "rows": [{"pattern": "row.pic_named", "text": "17 products"},
+                                          {"pattern": "row.pic_named", "text": "other"}]}
+    acc = {"lines": [line]}
+    earlier = {CV.row_key(line, line["rows"][0]): {"head": "Old words", "failed": ["cold reader"]}}
+    line["rows"][1]["voice"] = {"head": "This run's words"}
+    assert CV.fill_unreached(acc, earlier) == 1
+    assert line["rows"][0]["voice"]["head"] == "Old words" and line["rows"][0]["voice"]["unreached"]
+    assert line["rows"][1]["voice"]["head"] == "This run's words"
+
 if __name__ == "__main__":
     n = 0
     for name, fn in sorted(globals().items()):

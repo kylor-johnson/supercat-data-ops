@@ -145,3 +145,25 @@ controls:         # C1-C3
    supercat-4.0 `ca5e93e`. Recompute every `git_blob_sha` and
    `sha256`.
 4. Run both test commands and a schema check; commit.
+
+## Since 2026-11-30: the writer takes Felix's model parts (LOCKED 57)
+
+The "no model" lines above describe the checks, which stay deterministic. The client's words on each import account
+row are now written by a model (Kylor, 2026-11-30), so the writer takes the model parts Felix rebuilt on Nov 12 to 17,
+one for one. Kept product-grade: every piece below is versioned in the repo, or hashed there when it holds real names.
+
+| Felix part | Felix has | The writer has | Where |
+|---|---|---|---|
+| R3 instructions, prompts pinned in GitHub | `compose_prompt.rb`, slot repair prompt | Writer, cold reader and judge prompts in code; each run's scorecard records a hash of each | `rules/client_voice.py`; `evals/voice/runs.jsonl` |
+| Reference answers (R01 to R11 with `avoid`) | `design/reference/` | 21 gold rows, one per kind of problem, marked up by Kylor; the rows are private (real names), the repo keeps the kinds, avoid lists, voice rules, fix by source and the file's hash | private `gold_rows_src/rows_v2.py`; `evals/voice/reference_manifest.json` |
+| ADR 007: the model never types a figure | claim check, one repair, then drop | Cites fact ids, the build fills them; code checks refuse a typed digit, value or name; one rewrite, then the row fails by name | `client_voice.check_written`, `fill` |
+| "Turn the phone" (§14 pass 3) | an outsider reads it | Cold reader as two admins (ten years on eCat; technical), majority of three, shown what the page shows (face plus Details) | `client_voice._cold_votes` |
+| Six communication measures (§15) | people score them; `communication_v1` judge profile | A model judge scores the face against the gold row of the same kind; average 0.8, no zeros | `client_voice.JUDGE`, `measures_pass` |
+| Judge calibrated against people | WP03 human scores | The reader must pass every gold row before any page is written (21 of 21 on 2026-12-01); not yet calibrated against Kylor's own pass/fail marks on page rows | `client_voice.calibrate`; scorecard "gold calibration" lines |
+| C1 observe (Langfuse traces) | Langfuse | Every model call's tokens and cost per run (`voice_log.jsonl`, private); the run's scorecard (no names) in the repo | private `runs/<run>/`; `evals/voice/runs.jsonl` |
+| C3 release | release manifest, pinned versions | The scorecard pins commit, model, prompt hashes and gold hash per run; not yet in `releases/data-ops-v0.yaml` | `rules/voice_scorecard.py` |
+
+Not taken: Felix's runtime, Langfuse, the slots schema (company repos). Gaps to close before the writer is a product
+part, in order: (1) Kylor's pass/fail on page rows becomes the judge's calibration set (Felix's WP03); (2) the
+scorecard joins the release record; (3) a stable read: the same face judged the same across runs (today the reader
+still flips one row in three runs out of 21).

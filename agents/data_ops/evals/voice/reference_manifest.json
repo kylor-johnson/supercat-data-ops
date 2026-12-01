@@ -1,0 +1,277 @@
+{
+ "source": "private gold_rows_src/rows_v2.py (real names; never in the repo)",
+ "sha256_12": "8ff80ef1d27c",
+ "kinds": [
+  {
+   "id": "G0",
+   "group": "Customers coming in",
+   "kind": "Customers that didn't come in, file uploaded by hand",
+   "avoid": [
+    "Not saying whether a fix holds: by hand, it does",
+    "\"Customer file\" with no hint who sends it",
+    "eCat's field name on the face"
+   ],
+   "has_source_line": true,
+   "choices": 3
+  },
+  {
+   "id": "G1",
+   "group": "Customers coming in",
+   "kind": "A customer that didn't come in, file sent on its own by the client's system",
+   "avoid": [
+    "\"Make the change in your ERP\" with no reason",
+    "Assuming the admin knows a daily file exists or who runs it"
+   ],
+   "has_source_line": true,
+   "choices": 3
+  },
+  {
+   "id": "G2",
+   "group": "Orders going out",
+   "kind": "Order not sent: the rep added a new customer on the iPad",
+   "avoid": [
+    "A number box the client can't fill until QuickBooks has it",
+    "The QuickBooks set-up checklist on the face"
+   ],
+   "has_source_line": true,
+   "choices": 3
+  },
+  {
+   "id": "G3",
+   "group": "Orders going out",
+   "kind": "Order sent from an iPad that never arrived",
+   "avoid": [
+    "\"Isn't saved in eCat\"",
+    "Two \"No change\" choices that do the same thing"
+   ],
+   "has_source_line": true,
+   "choices": 2
+  },
+  {
+   "id": "G4",
+   "group": "Orders going out",
+   "kind": "Sample orders ($0) that never arrived",
+   "avoid": [
+    "Leading with \"no amount ($0.00)\""
+   ],
+   "has_source_line": true,
+   "choices": 2
+  },
+  {
+   "id": "G5",
+   "group": "Orders going out",
+   "kind": "The ERP turned the order down, with a reason the client fixes",
+   "avoid": [
+    "\"So it created nothing\"",
+    "\"Make the change\" without saying which"
+   ],
+   "has_source_line": true,
+   "choices": 3
+  },
+  {
+   "id": "G6",
+   "group": "Orders going out",
+   "kind": "The ERP turned the order down, and only SuperCat can change the value",
+   "avoid": [
+    "\"Blank to clear it\"",
+    "A \"your team\" choice the Admin Console can't do"
+   ],
+   "has_source_line": true,
+   "choices": 3
+  },
+  {
+   "id": "G7",
+   "group": "Orders going out",
+   "kind": "The ERP already has an order with that PO number",
+   "avoid": [
+    "\"Since June 3\"",
+    "Two \"No change\" choices"
+   ],
+   "has_source_line": true,
+   "choices": 2
+  },
+  {
+   "id": "G8",
+   "group": "Orders going out",
+   "kind": "Order held: a required field is missing",
+   "avoid": [
+    "\"Is in eCat but wasn't sent\"",
+    "A \"your team\" choice the Admin Console can't do"
+   ],
+   "has_source_line": true,
+   "choices": 2
+  },
+  {
+   "id": "G9",
+   "group": "Orders going out",
+   "kind": "The ERP turned the order down, and its reason wasn't kept",
+   "avoid": [
+    "\"Your team makes the fix\" when nobody knows the fix"
+   ],
+   "has_source_line": true,
+   "choices": 2
+  },
+  {
+   "id": "G10",
+   "group": "Orders going out",
+   "kind": "Quotes sent to the ERP",
+   "avoid": [
+    "The setting's internal name on the face"
+   ],
+   "has_source_line": true,
+   "choices": 2
+  },
+  {
+   "id": "G11",
+   "group": "Pictures and products coming in",
+   "kind": "Products without a picture: some misnamed, some missing",
+   "avoid": [
+    "\"FTP pictures folder\" with no hint it's SuperCat's FTP site",
+    "\"Name a picture eCat doesn't have\""
+   ],
+   "has_source_line": true,
+   "choices": 3
+  },
+  {
+   "id": "G12",
+   "group": "Pictures and products coming in",
+   "kind": "Products with no picture named, products pulled from the client's system",
+   "avoid": [
+    "\"Catalog API\" on the face",
+    "\"Blank picture column\""
+   ],
+   "has_source_line": true,
+   "choices": 2
+  },
+  {
+   "id": "G13",
+   "group": "Pictures and products coming in",
+   "kind": "A picture that couldn't be used",
+   "avoid": [
+    "\".failed\" on the face",
+    "Asking the client to re-save a file SuperCat uploads"
+   ],
+   "has_source_line": true,
+   "choices": 2
+  },
+  {
+   "id": "G14",
+   "group": "Pictures and products coming in",
+   "kind": "Product text cut short",
+   "avoid": [
+    "\"Came in with\"",
+    "No hint where a lasting fix is made"
+   ],
+   "has_source_line": true,
+   "choices": 3
+  },
+  {
+   "id": "G15",
+   "group": "Pictures and products coming in",
+   "kind": "More pictures than the iPad shows",
+   "avoid": [
+    "\"Names more than 6\"",
+    "Line numbers on the face"
+   ],
+   "has_source_line": true,
+   "choices": 2
+  },
+  {
+   "id": "G16",
+   "group": "Pictures and products coming in",
+   "kind": "Products without a description",
+   "avoid": [
+    "\"Story\" on the face"
+   ],
+   "has_source_line": true,
+   "choices": 2
+  },
+  {
+   "id": "G17",
+   "group": "Pictures and products coming in",
+   "kind": "Choice lists that are empty or name missing choices",
+   "avoid": [
+    "\"Option group\", \"option code\" on the face",
+    "Six choices"
+   ],
+   "has_source_line": true,
+   "choices": 3
+  },
+  {
+   "id": "G18",
+   "group": "Files and settings",
+   "kind": "A line in a daily history file that couldn't be read",
+   "avoid": [
+    "Line numbers as the place to fix a file their system makes",
+    "\"Was skipped\""
+   ],
+   "has_source_line": true,
+   "choices": 3
+  },
+  {
+   "id": "G19",
+   "group": "Files and settings",
+   "kind": "A daily file that stopped, or arrives empty",
+   "avoid": [
+    "\"Check the export\" for an admin who never saw one",
+    "\"Since at least\""
+   ],
+   "has_source_line": true,
+   "choices": 3
+  },
+  {
+   "id": "G20",
+   "group": "Files and settings",
+   "kind": "No one gets error emails",
+   "avoid": [
+    "\"It stays unflagged\""
+   ],
+   "has_source_line": false,
+   "choices": 3
+  }
+ ],
+ "rules": [
+  {
+   "rule": "The first line says what's wrong in their world",
+   "detail": "who or what, the amount, the date, and what a rep or the office can't do."
+  },
+  {
+   "rule": "The second line says where it comes from",
+   "detail": "uploaded by hand, sent on its own by their system, pulled by SuperCat, or made by SuperCat from a spreadsheet. The fix follows from it (table below)."
+  },
+  {
+   "rule": "Two admins read every row",
+   "detail": "a ten-year admin who never touched the setup, and one who built their own feed. Plain words on the face; the exact file, column and folder in Details."
+  },
+  {
+   "rule": "Fixed in their system means saying why",
+   "detail": "a change made only in eCat is undone by the next file. Where no one may know what sends it, SuperCat offers to find out."
+  },
+  {
+   "rule": "One or two steps, two or three choices",
+   "detail": "each choice starting with who acts; one \"No change\" ending \"Stop flagging it\". Nothing says \"this page\"."
+  }
+ ],
+ "fix_by_source": [
+  {
+   "source": "Your team uploads it by hand",
+   "fix": "Fix it once: correct the file and upload it again, or send SuperCat the values. The fix stays."
+  },
+  {
+   "source": "It comes in on its own from your system",
+   "fix": "Fix it in that system. A change made only in eCat is undone by the next file. If no one knows what sends it, SuperCat can find out."
+  },
+  {
+   "source": "SuperCat pulls it from your system",
+   "fix": "Fix it in that system. It comes in with SuperCat's next pull."
+  },
+  {
+   "source": "SuperCat makes it from your spreadsheet",
+   "fix": "Correct the spreadsheet, or send SuperCat the values. SuperCat rebuilds the file."
+  },
+  {
+   "source": "Orders going out",
+   "fix": "The order is fixed and sent again; nothing upstream changes."
+  }
+ ]
+}

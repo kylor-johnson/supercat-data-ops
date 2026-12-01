@@ -89,6 +89,7 @@ class Model:
 
     def __init__(self, log: Path | None = None, cap: int = CAP_TOKENS, offline: bool = False):
         self.log, self.cap, self.offline, self.spent, self.calls, self.cached = log, cap, offline, 0, 0, 0
+        self.biggest = 0  # the largest call so far: the cap stops a call that could cross it (12-01a ran 12k over)
         CACHE.mkdir(parents=True, exist_ok=True)
 
     def ask(self, system: str, prompt: str, label: str) -> dict:
@@ -99,8 +100,9 @@ class Model:
             return json.loads(hit.read_text(encoding="utf-8"))["answer"]
         if self.offline:
             raise RuntimeError(f"{label}: not in the voice cache and the build is offline")
-        if self.spent >= self.cap:
-            raise OverBudget(f"voice budget reached ({self.spent:,} of {self.cap:,} tokens) before {label}")
+        if self.spent >= self.cap or self.spent + self.biggest > self.cap:
+            raise OverBudget(f"voice budget reached ({self.spent:,} of {self.cap:,} tokens; the largest call so far "
+                             f"was {self.biggest:,}) before {label}")
         cmd = ["claude", "-p", "--system-prompt", system, "--tools", "", "--strict-mcp-config", "--setting-sources", "",
                "--no-session-persistence", "--model", MODEL, "--output-format", "json"]
         last = None
@@ -121,6 +123,7 @@ class Model:
                                                      "cache_read_input_tokens", "output_tokens"))
             self.spent += used
             self.calls += 1
+            self.biggest = max(self.biggest, used)
             if self.log:
                 with self.log.open("a", encoding="utf-8") as fh:
                     fh.write(json.dumps({"label": label, "tokens": used, "spent": self.spent,
@@ -290,6 +293,15 @@ def actions(line: dict, r: dict, src: dict) -> list[dict]:
             continue  # one attachment for all the lists, not a box per list
         out.append({"key": key, "kind": kind, "actor": actor_of(key, text), "value": o.get("value") if kind != "radio"
                     else None, "does": text})
+    # a picture row whose fix has two parts (rename or name the ones eCat has, upload the rest): the part every answer
+    # needs rides on each upload choice, not a choice of its own the client would have to pick instead (Alfresco and
+    # Tempaper, 2026-12-01; the gold row joins them: "SuperCat renames the 3 and uploads the 14 you send")
+    part = [a for a in out if a["key"] in ("rename", "name")]
+    ups = [a for a in out if a["key"] in ("self", "send")]
+    if part and ups and r.get("pattern") in ("row.pic_named", "row.pic_unnamed"):
+        for a in ups:
+            a["does"] = a["does"].rstrip(". ") + ". Also: " + " ".join(x["does"] for x in part)
+        out = [a for a in out if a not in part]
     if out and r.get("pattern") == "row.stuck" and any("blank to clear" in str(x.get("value") or "")
                                                        for x in (r.get("reply_src") or {}).get("replies") or []):
         out.append({"key": "clear", "kind": "radio", "actor": "supercat", "value": None,
@@ -531,17 +543,32 @@ def row_key(line: dict, r: dict) -> str:
     return hashlib.sha256(f"{line['file']}|{r.get('pattern')}|{r.get('text')}".encode()).hexdigest()[:16]
 
 
-def kept_from(folder: Path) -> dict:
-    """Passed rows of an earlier run (its L*.json), by row_key."""
+def kept_from(folder, failed_too: bool = False) -> dict:
+    """Rows of earlier runs (their L*.json), by row_key: passed rows only, or with failed_too every written row.
+    `folder` is one run folder or several, comma-separated; the first one listed wins (newest first)."""
     out = {}
-    for f in sorted(Path(folder).glob("L*.json")):
-        acc = json.loads(f.read_text(encoding="utf-8"))
-        for line in acc["lines"]:
-            for r in line["rows"]:
-                v = r.get("voice")
-                if v and not v.get("failed") and v.get("cold"):
-                    out[row_key(line, r)] = v
+    for one in reversed([x.strip() for x in str(folder).split(",") if x.strip()]):
+        for f in sorted(Path(one).expanduser().glob("L*.json")):
+            acc = json.loads(f.read_text(encoding="utf-8"))
+            for line in acc["lines"]:
+                for r in line["rows"]:
+                    v = r.get("voice")
+                    if v and (failed_too or (not v.get("failed") and v.get("cold"))):
+                        out[row_key(line, r)] = v
     return out
+
+
+def fill_unreached(acc: dict, earlier: dict) -> int:
+    """Rows a run didn't reach (its budget ran out) keep their latest written face from an earlier run, failed or not,
+    rather than falling back to the pattern wording (2026-12-01: L10 to L14 lost their model words when the cap stopped
+    the run). Marked so the page and the scorecard can tell. Returns how many."""
+    n = 0
+    for line in acc["lines"]:
+        for r in line["rows"]:
+            if not r.get("voice") and row_key(line, r) in earlier:
+                r["voice"] = dict(earlier[row_key(line, r)], kept=True, unreached=True)
+                n += 1
+    return n
 
 
 def details_of(r: dict, fix_names=lambda s: s) -> list[str]:
