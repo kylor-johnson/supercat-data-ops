@@ -222,3 +222,17 @@ That is a gold-row decision, not a rerun: Kylor decides how picture rows speak o
 recommendation: lead with "send SuperCat the pictures"; the FTP folder, its address and login stay in Details for the
 technical admin). Not reached: 12 rows on L11 to L14 (about 120k to 150k; picture rows cost most: L10's three rows
 took 89k).
+
+## Candidate 1 and the marking sheet (2026-12-01, late; Kylor: "yes freeze 12-01c and build the marking page")
+
+Kylor asked where the work goes from here after a week of re-reading the same 14 clients. The orchestrator read the whole
+Felix working doc (private copy) and opened its 141 links (four readers, about 535k tokens with the doc; findings in the
+session scratchpad, not kept). The finding: Felix left this same loop by changing the round, not the words: freeze one
+candidate, a person marks it once on a fixed sheet (pass/fail per question, a tag, a line), failures grouped into one
+bounded fix wave, the next candidate retested only on what failed or changed, then fresh cases nobody tuned against.
+A person's marks are what the model judge is measured on before it is trusted (Felix's own calibration is still planned,
+not done). Felix's checks also carry a known-bad twin per good case; ours check good rows only.
+
+Done: picture rows lead with "send SuperCat the pictures" (his call) and L2's link Details (af3a0106a; Candidate 2);
+12-01c frozen as Candidate 1; `rules/mark_sheet.py` builds his sheet (51 rows, four questions: Right, Clear, Right fix,
+Would send) and imports his saved marks to private `marks/`. The 16-row writer run is dropped. Next: handoff field 5.

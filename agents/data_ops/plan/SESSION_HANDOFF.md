@@ -4,7 +4,7 @@ One block, the fields of `plan/PROCESS_REVIEW_PLAN.md` §10. Older blocks go to 
 word for word, the same day (the 19 blocks up to this one moved there on 2026-11-18). Standing rules are in
 `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-12-01, night: 35 of 51 rows pass on 12-01c; picture rows wait on Kylor's FTP wording call; the writer tracked like a Felix part)
+## Current state (2026-12-01, late night: Candidate 1 frozen (12-01c); Kylor marks it once on a sheet; the Felix doc read whole)
 
 1. **Date and title.** 2026-12-01, Mac mini. The cold reader now sees what the page shows (face plus Details) and must
    pass every gold row before a page is written (21 of 21). The 22-row run on Kylor's "do it all" (12-01a, cap 160k)
@@ -14,21 +14,24 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
 2. **Where.** Branch `do/client-voice` at the commit carrying this block, pushed, not merged; on `do/sender-wording`,
    on main `d225d55`. Gates: rule output, golden set 533/533 plain and --strict, path gate, charter lint 0, client voice
    tests 18/18, FTP files, read guard, foundation, import account 0 failures.
-3. **The frozen page.** None. Gold reference: private `gold_rows_src/rows_v2.py` (two edits 12-01; copy before at
-   `rows_v2.before-2026-12-01.py`); its shape and hash in `evals/voice/reference_manifest.json`.
-   **The page to read:** private `runs/import_account_2026-12-01c/import_account_2026-12-01c.html`.
-4. **What he last said (2026-12-01).** "do it all, then produce a handoff for a fresh agent to take over. i want to
+3. **The frozen page.** Candidate 1 = run 12-01c, frozen 2026-12-01 to private `reports/candidate1_2026-12-01c/`
+   (`SHA256SUMS` beside it; page sha256 starts `765cb1dcc2f4bbfd`). It predates commit af3a0106a (picture rows lead with
+   sending SuperCat the pictures; L2's link Details), which belongs to Candidate 2. **The marking sheet:**
+   `mark_candidate1_2026-12-01c.html` in that folder (51 rows, built by `rules/mark_sheet.py`). Gold reference: private
+   `gold_rows_src/rows_v2.py` (G11 rewritten and G12 avoid line, 12-01, on Kylor's FTP call; copy before
+   `rows_v2.before-ftp-2026-12-01.py`).
+4. **What he last said (2026-12-01).** "yes freeze 12-01c and build the marking page"; picture rows: "Lead with send" (FTP site only in the upload-yourself choice and Details); on the Felix doc: "i need to move this forward, as it has kind of stood at the same round of edits for at least a week"; earlier "do it all, then produce a handoff for a fresh agent to take over. i want to
    also ensure this is all being tracked in a way that can be a legit product like felix down the road"; "keep
    downloaded is on" (iCloud dataops); "yes run the 18 rows, cap 200k"; "give me the handoff paste when it's done". Earlier: "what the fuck is going on here ... why has this taken 2+ hours" (the
    Mac mini's iCloud and Python problems took most of the session; keep machine fixes short and say so early).
-5. **Next action (one).** Kylor reads 12-01c and makes one call: how picture rows speak of the FTP site. Every
-   picture row rewritten on 12-01c failed for it (the ten-year admin doesn't know what "your SuperCat FTP site" is).
-   Recommendation: lead with "send SuperCat the pictures"; the FTP folder, address and login stay in Details for the
-   technical admin. His call becomes an edit to gold rows G11 and G12 (private `rows_v2.py`), then `python3 -I
-   rules/client_voice.py --calibrate` (about 35k), then, on his yes and cap, one run for the 16 failing rows with
-   `--voice-keep <runs>/import_account_2026-12-01c` (about 150k to 200k: 4 picture rows, 12 not reached on L11 to L14),
-   then `rules/voice_scorecard.py` on the run, then read the page before him. Also open: L2's picture Details speak
-   of the FTP folder where its fix is the catalog system's picture link (a build fix in its details).
+5. **Next action (one).** Kylor marks Candidate 1 once on the sheet: per row Right / Clear / Right fix / Would send,
+   pass or fail, a tag and one line on a fail; "Save marks file" downloads `marks_candidate1_2026-12-01c.json`. Then
+   `python3 -I agents/data_ops/rules/mark_sheet.py --import ~/Downloads/marks_candidate1_2026-12-01c.json` (private
+   `marks/`). Then, no model cost: score the cold reader and the judge against his marks (how many of his fails each
+   catches), add a known-bad twin per gold row that the gate must fail, group his fails by tag into one bounded fix
+   list = Candidate 2 (with af3a0106a). Retest only rows that failed or that the fixes touch; a row kind that fails
+   twice falls back to code wording. Then fresh reads of two or three clients he hasn't seen, marked on the same sheet.
+   The 16-row writer run is dropped (Kylor's yes, 12-01): no rewrite before his marks.
 6. **LOCKED items it touched.** 57 (built to 57(c) and (e)); none new.
 7. **The round's one review question.** Could each admin say what's wrong, where it comes from, what to do and who
    does it, the ten-year admin from the face, the technical admin with Details?
@@ -45,5 +48,5 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
     **Machine:** iCloud dataops is set to Keep Downloaded (Kylor, 12-01); the disk is 97% full. `check_this_mac.sh`
     counts dataless files and expects 12-01b and client voice 18/18. This Mac's python3 is 3.9.6 (NUL bytes fixed in
     code; watch for other 3.9 differences).
-11. **His open decisions.** How picture rows speak of the FTP site; the 16-row run and its cap; merge `do/sender-wording` (fold in is fine); L14's portal; freeze
-    a page.
+11. **His open decisions.** His marks on Candidate 1 (the sheet); merge `do/sender-wording` (fold in is fine); L14's portal.
+    Decided 12-01: picture rows lead with send; freeze 12-01c; no 16-row run.
