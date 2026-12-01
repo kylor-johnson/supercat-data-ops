@@ -236,6 +236,9 @@ def seeded_replies(accs: dict, fails: list) -> None:
     case("rule 7a: a link-named products file told to upload to the FTP folder", None, lk,
          lambda ln, r: (r["reply_src"].update(link=True),
                         r.update(text=r["text"] + "\n4. Upload a picture for each to the FTP pictures folder.")))
+    lkd = lambda ln, r: r.get("pattern") == "row.pic_unnamed" and (r.get("reply_src") or {}).get("link")  # noqa
+    case("rule 7a: a link-named products file with Details that speak of the FTP folder", "L2", lkd,
+         lambda ln, r: [r["records"]["values"].update({c: P.text("pic.nowhere")}) for c in r["records"]["all"][:1]])
     lf = lambda ln, r: r.get("pattern", "").startswith("row.pic")  # noqa: E731
     case("rule 7a: upload a .failed file again", None, lf,
          lambda ln, r: r.update(text=r["text"] + "\n2. Upload 33729-015_L2.jpg.failed again."))

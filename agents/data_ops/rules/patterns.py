@@ -1249,6 +1249,8 @@ PATTERNS: dict[str, dict] = {
     "pic.again": {"cites": "another", "text": "upload \"{want}\" again"},
     "pic.named": {"cites": "another", "text": "named \"{want}\", not in eCat"},
     "pic.nowhere": {"cites": "picwhere", "text": "no picture in the FTP pictures folder or in eCat"},
+    "pic.nolink": {"cites": "picwhere", "text": "no picture link in the products file, and no picture in eCat"},
+    "pic.badlink": {"cites": "another", "text": "the link \"{want}\" gives no picture"},
     "pic.again_support": {"cites": "support", "text": "{n:num} of the products name a picture eCat took under that "
                           "very name before that isn't showing now: on the page they count with the pictures to upload "
                           "again."},

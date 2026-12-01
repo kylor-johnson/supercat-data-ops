@@ -146,6 +146,16 @@ def test_reader_sees_details():
     assert CV.details_of({"text": "Nothing numbered."}) == []
 
 
+def test_picture_folder_in_details_not_for_links():
+    r = {"pattern": "row.pic_named", "text": "17 products", "details": [{"text": "The 17 products: A1"}],
+         "reply_src": {"type": "pictures", "link": False, "groups": {"nowhere": 14}}}
+    assert CV.details_of(r)[-1] == CV.PIC_FOLDER and "/images" in CV.PIC_FOLDER
+    r["reply_src"]["link"] = True  # pictures by web link from the client's catalog system: the fix is the link
+    assert CV.PIC_FOLDER not in CV.details_of(r)
+    r["reply_src"].update(link=False, groups={"nowhere": 0})  # nothing to upload: no folder
+    assert CV.PIC_FOLDER not in CV.details_of(r)
+
+
 def test_gold_reader_rows_strip_markup():
     g = {"rows": [{"kind": "k", "head": "H", "source": "S", "steps": ["Open <a>Admin Console → Orders → Orders</a>."],
                    "choices": ["No change: fine. Stop flagging it."], "details": "See <a>Images</a>."}]}

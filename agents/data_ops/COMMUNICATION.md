@@ -246,7 +246,7 @@ every client and every later run, never one client's patch; `plan/tasks/PLUMBING
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-440 patterns: 24 row situations (opener, why it matters, numbered steps, on record), 163 sentence situations, and 253 words, headings and phrases that fill other patterns' slots.
+442 patterns: 24 row situations (opener, why it matters, numbered steps, on record), 165 sentence situations, and 253 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -957,6 +957,8 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `pic.again`: upload "{want}" again (rests on: **Pictures under another name.**)
 - `pic.named`: named "{want}", not in eCat (rests on: **Pictures under another name.**)
 - `pic.nowhere`: no picture in the FTP pictures folder or in eCat (rests on: **Pictures by where they are.**)
+- `pic.nolink`: no picture link in the products file, and no picture in eCat (rests on: **Pictures by where they are.**)
+- `pic.badlink`: the link "{want}" gives no picture (rests on: **Pictures under another name.**)
 - `pic.again_support`: {n:num} of the products name a picture eCat took under that very name before that isn't showing now: on the page they count with the pictures to upload again. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `pic.support`: Pictures checked against the products file {file} ({rows:num} products), eCat's record of the pictures it took ({codes:num} of {without:num} products without a picture have one whose name starts with their item code), and the FTP pictures folder ({left:num} left there unused). (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `pic.unused`: Left in the FTP pictures folder, not for a product without a picture: {names:comma}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)

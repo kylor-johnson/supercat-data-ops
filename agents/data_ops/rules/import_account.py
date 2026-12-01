@@ -2252,7 +2252,8 @@ def _pictures_rows(pg, inputs, field, line) -> None:
                                                (" already ha" in x and "named for" in x or ", by item code or by another name." in x)})
         r["face_optional"] = [i for i in r["face"] if i]
         says = {c: P.text("pic.rec", code=c, name=items[c]["have"]) for c in found}
-        says.update({c: P.text("pic.nowhere") for c in nowhere})
+        # a products file that names pictures by web link: the fix is the link, never the FTP folder (L2, 2026-12-01)
+        says.update({c: P.text("pic.nolink" if link_file else "pic.nowhere") for c in nowhere})
         r.update(records={"noun": "products", "all": un, "n": len(un), "values": says},
                  reply_src={"type": "pictures", "what": "unnamed", "origin": origin, "link": link_file,
                             "source": src_name, "groups": {"inecat": len(found), "nowhere": len(nowhere)},
@@ -2300,7 +2301,7 @@ def _pictures_rows(pg, inputs, field, line) -> None:
         def says_(c):
             v = items[c]
             if v["cls"] == "named_same":
-                return P.text("pic.again", want=v["want"])
+                return P.text("pic.badlink" if link else "pic.again", want=v["want"])
             if v["cls"] == "named_found":
                 return P.text("pic.rename", have=v["have"], want=v["want"]) if v["act"] == "rename" else \
                     P.text("pic.name", have=v["have"])
@@ -4564,6 +4565,10 @@ def reply_gate(ln: dict, r: dict) -> list[str]:
     if r.get("pattern") == "row.pic_unnamed" and (r.get("reply_src") or {}).get("link") and \
             any("FTP pictures folder" in t for t in texts):
         out.append("rule 7a: the products file names pictures by web link, and the row says to upload to the FTP folder")
+    if str(r.get("pattern", "")).startswith("row.pic") and (r.get("reply_src") or {}).get("link") and \
+            any("FTP" in str(x) for x in [*((r.get("records") or {}).get("values") or {}).values(),
+                                           *(d.get("text") or "" for d in r.get("details") or [])]):
+        out.append("rule 7a: the products file names pictures by web link, and Details speak of the FTP folder")
     if any(re.search(r"(?i)upload \S+\.failed\b", t) for t in texts):
         out.append("rule 7a: a step tells the client to upload a .failed file")
     if any(re.search(r"\b(?:in|In) (?:your|my) [^:.\n]*, with\b", t) for t in texts):

@@ -214,7 +214,8 @@ def source_of(line: dict, acc: dict, fix_names=lambda s: s) -> dict:
         return {"kind": "orders", "sys": erp, "note": sender}
     if line["file"] in ("Pictures", "Option pictures"):
         ours = "SuperCat uploads" in sender
-        return {"kind": "pictures", "uploaded_by": "SuperCat" if ours else "the client or SuperCat, to the FTP site",
+        return {"kind": "pictures", "uploaded_by": "SuperCat" if ours else
+                "your team sends them to SuperCat, or uploads them to SuperCat's FTP site itself",
                 "names_from": _products_source(acc, fix_names), "note": sender}
     if rhythm == "by_hand" and re.search(r"until|stopped", sender):
         return {"kind": "stopped", "sys": "", "who_known": False, "note": sender}
@@ -386,6 +387,9 @@ next file. An Admin Console place, if any, is written exactly as one of: {places
 with "No change:" and ends with "Stop flagging it." (or "them."). A value or file action ends with what goes in the box \
 or the attachment. Never promise a date.
 
+- Pictures the client holds: lead with sending them to SuperCat. "SuperCat's FTP site" appears only in an \
+upload-it-yourself choice (Details has the folder and login), never in the head, source or steps. Where pictures come \
+by web link from the client's system, the fix is the link there: never the FTP site or a picture file.
 - Name what the reader needs to find: if the row is about a few named things (groups, lists, codes), cite them or \
 their count; never "the ones still missing it".
 
@@ -571,10 +575,21 @@ def fill_unreached(acc: dict, earlier: dict) -> int:
     return n
 
 
+# Where a team that uploads its own pictures puts them (Kylor, 2026-12-01: the ten-year admin doesn't know "your SuperCat
+# FTP site"; picture rows lead with sending SuperCat the pictures, and the folder is in Details for the technical admin).
+# The build doesn't read the FTP address or the org's login, so neither is named here.
+PIC_FOLDER = ("To upload pictures yourself: the /images folder on SuperCat's FTP site, with the FTP login SuperCat set "
+              "up for your team. Each picture named as your product list names it; capitals don't matter.")
+
+
 def details_of(r: dict, fix_names=lambda s: s) -> list[str]:
     """What a row's Details toggle holds on the page (import_account.voice_details renders the same): the build's own
     details (records, files, lines), then today's exact steps, for the technical admin (LOCKED 57(e))."""
     out = [fix_names(d["text"]) for d in r.get("details") or []]
+    src = r.get("reply_src") or {}
+    if r.get("pattern") in ("row.pic_named", "row.pic_unnamed") and not src.get("link") and \
+            (src.get("groups") or {}).get("nowhere"):
+        out.append(PIC_FOLDER)  # the face leads with "send SuperCat the pictures"; the folder lives here (Kylor, 12-01)
     exact = [x for x in (r.get("text") or "").split("\n") if re.match(r"^\d+\. ", x) or x.startswith("To stop it happening again")]
     exact = [fix_names(x) for x in exact if "this page" not in x]
     return out + (["Exact steps: " + " ".join(exact)] if exact else [])
