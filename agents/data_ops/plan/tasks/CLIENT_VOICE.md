@@ -213,3 +213,12 @@ for the 22 rows. The gold-row change alters the writer's prompt, so every one of
   and ours, with the gaps in order).
 - **Next:** Kylor reads 12-01b. On his yes, one run for the 18 rows: `--voice-keep runs/import_account_2026-12-01b`,
   about 150k to 200k (L10's writer and first read are cached). Then `rules/voice_scorecard.py` on the run folder.
+
+**Run 12-01c (Kylor: "yes run the 18 rows, cap 200k"):** 191k spent, under the cap (the new rule stopped before L11's
+cold read). Page: private `runs/import_account_2026-12-01c/`. **35 of 51 pass** (33 on 12-01b). Passing now: L10's
+missing-pictures row and its empty choice lists. Still failing: every picture row rewritten today (L2, L4, L5, L10),
+mostly the ten-year admin: "your SuperCat FTP site" isn't explained and the admin wouldn't know how to put files there.
+That is a gold-row decision, not a rerun: Kylor decides how picture rows speak of the FTP site (the orchestrator's
+recommendation: lead with "send SuperCat the pictures"; the FTP folder, its address and login stay in Details for the
+technical admin). Not reached: 12 rows on L11 to L14 (about 120k to 150k; picture rows cost most: L10's three rows
+took 89k).

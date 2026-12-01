@@ -22,8 +22,8 @@ Branch / merge: do/client-voice (on do/sender-wording, on main d225d55); not mer
 
 3. Evidence kind
    - Fixture: the tests above (constructed)
-   - Real output: the fourteen saved client reads of 2026-11-19 (no new live read); runs 11-30v, 11-30w, 12-01a and
-     12-01b (assembled, no model call)
+   - Real output: the fourteen saved client reads of 2026-11-19 (no new live read); runs 11-30v, 11-30w, 12-01a,
+     12-01b (assembled, no model call) and 12-01c
    - Graded: by model gates only (cold reader, six measures). No person has graded a page row yet
 
 4. Judgment and experience
@@ -31,8 +31,8 @@ Branch / merge: do/client-voice (on do/sender-wording, on main d225d55); not mer
    - Experience: the pages are private (Kylor only); nothing reaches a client (charter)
 
 5. Exceptions
-   - 18 of 51 rows still fail on 12-01b: 3 picture rows from 12-01a (two fixed in code since, not rerun), and 15 on
-     L10 to L14 never rerun under the fixed reader (the 160k cap ran out at L10)
+   - 16 of 51 rows still fail on 12-01c: 4 picture rows rewritten today (the ten-year admin doesn't know the FTP
+     site; a gold-row call for Kylor) and 12 on L11 to L14 not reached (cap 200k)
    - The cold reader is a model and noisy: on the same gold rows one row flipped between runs
    - The judge isn't calibrated against Kylor's own pass/fail on page rows (Felix's WP03 step)
    - L2's picture Details speak of the FTP folder where the row's fix is the catalog system's picture link
@@ -41,8 +41,8 @@ Branch / merge: do/client-voice (on do/sender-wording, on main d225d55); not mer
    - Built: yes   Validated on real output: in part (model gates on real saved reads; no person graded)   Accepted: no
 
 7. What's next
-   - Kylor reads 12-01b; then, on his yes, the 18 rows (about 150k to 200k); his marks on rows become the judge's
-     calibration set and gold-row edits
+   - Kylor reads 12-01c and decides how picture rows speak of the FTP site (gold rows G11, G12); the gate reruns; then,
+     on his yes, the 16 rows (about 150k to 200k); his marks on rows become the judge's calibration set
 ```
 
 ## The runs so far (from `evals/voice/runs.jsonl`)
@@ -54,3 +54,4 @@ Branch / merge: do/client-voice (on do/sender-wording, on main d225d55); not mer
 | gold gate | 21 of 21 gold rows | about 108k, three runs | reader sees Details; two gold rows fixed |
 | 12-01a | 32 of the 35 rows on L1 to L9 | 172k (cap 160k, checked before a call) | failed rows on L1 to L9 rewritten |
 | 12-01b | 33 of 51 | 0 | the page: newest words per row |
+| 12-01c | 35 of 51 | 191k (cap 200k) | the 18 rows; stopped before L11's cold read; picture rows still fail on "FTP site" |
