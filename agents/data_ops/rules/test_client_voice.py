@@ -136,6 +136,22 @@ def test_no_box_the_client_cant_fill():
     assert acts[0]["kind"] == "radio" and "once the customer is set up" in acts[0]["does"]
 
 
+
+def test_reader_sees_details():
+    r = {"text": "Some pictures are missing.\n1. Put each in /images on the FTP site.\nTo stop it happening again, name them.",
+         "details": [{"text": "Each product: A1, B2"}]}
+    d = CV.details_of(r)
+    assert d[0] == "Each product: A1, B2" and d[1].startswith("Exact steps: 1. Put each in /images")
+    assert "To stop it happening again" in d[1]
+    assert CV.details_of({"text": "Nothing numbered."}) == []
+
+
+def test_gold_reader_rows_strip_markup():
+    g = {"rows": [{"kind": "k", "head": "H", "source": "S", "steps": ["Open <a>Admin Console → Orders → Orders</a>."],
+                   "choices": ["No change: fine. Stop flagging it."], "details": "See <a>Images</a>."}]}
+    rows = CV.gold_reader_rows(g)
+    assert rows[0]["id"] == "G0" and "<a>" not in rows[0]["face"] and rows[0]["details"] == "See Images."
+
 if __name__ == "__main__":
     n = 0
     for name, fn in sorted(globals().items()):

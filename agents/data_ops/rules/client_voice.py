@@ -12,6 +12,7 @@ Order, per page (one model call each, cached by input):
 4. Felix's six communication measures (EXPERIENCE_SPEC §15) against the gold row of the same kind: average 0.8 or
    more, no zeros.
 A row that fails gets one rewrite with its failures; if it fails again the build fails and names it.
+Before any page: the cold reader must pass every gold row (`calibrate`), or the build stops.
 
 Where the model runs (decided 2026-11-30 by the orchestrator, CLIENT_VOICE step 2c): the `claude` command on Kylor's
 Mac (`claude -p`, his own login; no key in any file), no tools, no settings, no MCP. Every call's tokens go to the run's
@@ -405,10 +406,19 @@ you don't know what a feed, an import or a column is unless the row says it plai
 Admin B, "technical": built your company's own feed into eCat and is comfortable with files, but doesn't know \
 SuperCat's internal words.
 
-For each row, each admin answers from the row alone: what is wrong; where it comes from (how the file or order gets \
-there); what to do; who does it. Then "pass": true only if that admin could act on the row without asking anyone what \
-it means. List in "stuck_on" any word or sentence that stopped or misled that admin (empty if none). Be a strict, \
-honest reader: a guess is a fail.
+How the page works (both admins know this, as every reader of the page does): each row is one problem. Under the \
+choices sits a "Details" toggle; "details" below is what it holds: every item the row is about (each product, order or \
+list by its code) and the exact file, column, folder and place for whoever does the work. The choices are replies: \
+the admin picks one and SuperCat acts on it; a box or an attachment goes with the pick. "Stop flagging it" means the \
+row won't come back. Each row also gets one admin-facing link per Admin Console place it names.
+
+Admin A judges the face (head, source, steps, choices) and may rely on Details only for the full list of items. \
+Admin B may also use Details for the exact file, column and folder.
+
+For each row, each admin answers: what is wrong; where it comes from (how the file or order gets there); what to do; \
+who does it. Then "pass": true only if that admin could act on the row without asking anyone what it means. List in \
+"stuck_on" any word or sentence that stopped or misled that admin (empty if none). Be a strict, honest reader: a \
+guess is a fail; a list of items or an exact folder that Details holds is not.
 
 Answer with JSON only: {"rows": [{"id": "...", "ten_year": {"wrong": "...", "from": "...", "todo": "...", "who": \
 "...", "stuck_on": [], "pass": true}, "technical": {...}}]}"""
@@ -435,7 +445,7 @@ SYSTEMS_EXAMPLE = "QuickBooks, Infor, NetSuite, Business Central"  # the private
 
 def cold_system(g: dict) -> str:
     """The cold reader, shown two rows the product owner accepted as the bar a reader of their kind can act on."""
-    ex = [gold_face(g["rows"][k]) for k in (0, 18)]
+    ex = [dict(gold_face(g["rows"][k]), details=g["rows"][k].get("details")) for k in (0, 18)]
     return COLD.replace("Answer with JSON only:", "Two rows the client's own admins could act on, for the bar (not "
                         "to copy): " + json.dumps(ex) + "\n\nAnswer with JSON only:")
 
@@ -534,6 +544,80 @@ def kept_from(folder: Path) -> dict:
     return out
 
 
+def details_of(r: dict, fix_names=lambda s: s) -> list[str]:
+    """What a row's Details toggle holds on the page (import_account.voice_details renders the same): the build's own
+    details (records, files, lines), then today's exact steps, for the technical admin (LOCKED 57(e))."""
+    out = [fix_names(d["text"]) for d in r.get("details") or []]
+    exact = [x for x in (r.get("text") or "").split("\n") if re.match(r"^\d+\. ", x) or x.startswith("To stop it happening again")]
+    exact = [fix_names(x) for x in exact if "this page" not in x]
+    return out + (["Exact steps: " + " ".join(exact)] if exact else [])
+
+
+def _clip(lines: list[str], n: int = 1200) -> str:
+    t = " | ".join(lines)
+    return t if len(t) <= n else t[:n] + " …"
+
+
+def _cold_votes(model: Model, system: str, rows: list[dict], label: str) -> dict:
+    """The cold reader as a majority: one read of every row; a row either admin fails gets two more reads and passes
+    on two of three (one read is noisy: the gold rows' own wording passed on one row and failed on another,
+    2026-11-30). Returns {id: answer} with each admin's "pass_" and "pass_votes"."""
+    first = {x.get("id"): x for x in model.ask(system, json.dumps({"rows": rows}, indent=1), label).get("rows") or []}
+    unsure = [x for x in rows if not all(((first.get(x["id"]) or {}).get(w) or {}).get("pass")
+                                         for w in ("ten_year", "technical"))]
+    votes = {x["id"]: [first.get(x["id"]) or {}] for x in rows}
+    for k in (2, 3):
+        if not unsure:
+            break
+        more = model.ask(system, json.dumps({"read": k, "rows": unsure}, indent=1), f"{label}, read {k}")
+        more = {x.get("id"): x for x in more.get("rows") or []}
+        for x in unsure:
+            votes[x["id"]].append(more.get(x["id"]) or {})
+    out = {}
+    for x in rows:
+        v = votes[x["id"]]
+        c = dict(v[0])
+        for w in ("ten_year", "technical"):
+            yes = sum(bool((y.get(w) or {}).get("pass")) for y in v)
+            first_no = next((y.get(w) for y in v if not (y.get(w) or {}).get("pass")), None)
+            c[w] = dict((c.get(w) or {}), pass_votes=f"{yes} of {len(v)}",
+                        pass_=yes * 2 > len(v) if len(v) > 1 else bool((c.get(w) or {}).get("pass")))
+            if not c[w]["pass_"] and first_no:
+                c[w]["stuck_on"] = first_no.get("stuck_on") or []
+        out[x["id"]] = c
+    return out
+
+
+def gold_reader_rows(g: dict) -> list[dict]:
+    """Every gold row as the cold reader sees a page row: its face, and its Details."""
+    out = []
+    for i, row in enumerate(g["rows"]):
+        f = gold_face(row)
+        face = "\n".join([f.get("head") or "", f.get("source") or ""] + list(f.get("steps") or [])
+                         + list(f.get("choices") or []))
+        out.append({"id": f"G{i}", "face": re.sub(r"</?a>", "", face),
+                    "details": re.sub(r"</?a>", "", row.get("details") or "")})
+    return out
+
+
+def calibrate(model: Model) -> list[str]:
+    """The gate before any page is written (2026-12-01): the cold reader must pass every gold row (Kylor's accepted
+    voice) as both admins, by majority. A reader that fails the reference would fail the pages for the reader's
+    sake, not the writing's (18 of 21 on 2026-11-30, the same three kinds as 9 of the 22 failing page rows). Cached
+    by input: free once it passes, until the gold rows or the reader prompt change. Returns the failing gold rows."""
+    g = gold()
+    rows = gold_reader_rows(g)
+    votes = _cold_votes(model, cold_system(g), rows, "gold calibration cold reader")
+    bad = []
+    for x in rows:
+        c = votes.get(x["id"]) or {}
+        for w in ("ten_year", "technical"):
+            if not (c.get(w) or {}).get("pass_"):
+                bad.append(f"{x['id']} {g['rows'][int(x['id'][1:])]['kind']} ({w}, {(c.get(w) or {}).get('pass_votes')}): "
+                           + "; ".join((c.get(w) or {}).get("stuck_on") or ["no answer"]))
+    return bad
+
+
 def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: [], keep: dict | None = None) -> list[str]:
     """Write every row of one client's page; returns the rows that failed after their one rewrite (empty = pass).
     Each row gets r["voice"] = {head, source, steps, choices: [{key, kind, text, value}], cold, scores, avg, tries}."""
@@ -570,7 +654,8 @@ def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: 
         return {x.get("id"): x for x in ans.get("rows") or []}
 
     def faces(batch):
-        return [{"id": it["id"], "face": fill(face_text(it["w"]), it["facts"])} for it in batch]
+        return [{"id": it["id"], "face": fill(face_text(it["w"]), it["facts"]),
+                 "details": _clip(details_of(it["r"], fix_names))} for it in batch]
 
     def check(batch, tries):
         for it in batch:
@@ -578,33 +663,8 @@ def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: 
             it["bad"] = check_written(it["w"], it["facts"], it["acts"], banned)
         ok = [it for it in batch if not it["bad"]]
         if ok:
-            cold = model.ask(cold_system(g), json.dumps({"rows": faces(ok)}, indent=1), f"{code} cold reader")
-            cold = {x.get("id"): x for x in cold.get("rows") or []}
-            # a row either admin couldn't act on gets two more reads; it passes on two of three (one read is noisy:
-            # the gold rows' own wording passed on one row and failed on another, 2026-11-30)
-            unsure = [it for it in ok if not all(((cold.get(it["id"]) or {}).get(w) or {}).get("pass")
-                                                 for w in ("ten_year", "technical"))]
-            votes = {it["id"]: [cold.get(it["id"]) or {}] for it in ok}
-            for k in (2, 3):
-                if not unsure:
-                    break
-                more = model.ask(cold_system(g), json.dumps({"read": k, "rows": faces(unsure)}, indent=1),
-                                 f"{code} cold reader, read {k}")
-                more = {x.get("id"): x for x in more.get("rows") or []}
-                for it in unsure:
-                    votes[it["id"]].append(more.get(it["id"]) or {})
-            for it in ok:
-                v = votes[it["id"]]
-                c = dict(v[0])
-                for w in ("ten_year", "technical"):
-                    yes = sum(bool((x.get(w) or {}).get("pass")) for x in v)
-                    first_no = next((x.get(w) for x in v if not (x.get(w) or {}).get("pass")), None)
-                    c[w] = dict((c.get(w) or {}), pass_votes=f"{yes} of {len(v)}",
-                                pass_=yes * 2 > len(v) if len(v) > 1 else bool((c.get(w) or {}).get("pass")))
-                    if not c[w]["pass_"] and first_no:
-                        c[w]["stuck_on"] = first_no.get("stuck_on") or []
-                cold[it["id"]] = c
-            judged = model.ask(JUDGE, json.dumps({"rows": [dict(f, reference=gold_face(g["rows"][it["kind"]]))
+            cold = _cold_votes(model, cold_system(g), faces(ok), f"{code} cold reader")
+            judged = model.ask(JUDGE, json.dumps({"rows": [dict(id=f["id"], face=f["face"], reference=gold_face(g["rows"][it["kind"]]))
                                                            for f, it in zip(faces(ok), ok)]}, indent=1),
                                f"{code} measures")
             judged = {x.get("id"): x for x in judged.get("rows") or []}
@@ -650,3 +710,19 @@ def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: 
         if it["bad"]:
             failed.append(f"{code} | {it['line']['file']} | {it['r'].get('pattern')} | " + "; ".join(it["bad"]))
     return failed
+
+
+if __name__ == "__main__":
+    import argparse
+    import sys
+    ap = argparse.ArgumentParser(description="The cold reader's gate on the gold rows (no page is written).")
+    ap.add_argument("--calibrate", action="store_true", required=True)
+    ap.add_argument("--log", help="a voice log file for the calls' tokens")
+    a = ap.parse_args()
+    m = Model(log=Path(a.log).expanduser() if a.log else None)
+    failing = calibrate(m)
+    print(f"cold reader on the gold rows: {len(gold()['rows']) - len({b.split()[0] for b in failing})} of "
+          f"{len(gold()['rows'])} pass; {m.spent:,} tokens, {m.calls} calls, {m.cached} cached")
+    for b in failing:
+        print("FAIL", b)
+    sys.exit(1 if failing else 0)

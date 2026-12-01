@@ -4216,10 +4216,8 @@ def _voice_html(r: dict) -> str:
 def voice_details(r: dict) -> list[str]:
     """Details under a written row: the build's own details (records, files, lines), then today's exact steps, for
     the technical admin (LOCKED 57(e): exact file, column and folder in Details)."""
-    out = [d["text"] for d in r.get("details") or []]
-    exact = [x for x in r["text"].split("\n") if re.match(r"^\d+\. ", x) or x.startswith("To stop it happening again")]
-    exact = [x for x in exact if "this page" not in x]
-    return out + (["Exact steps: " + " ".join(exact)] if exact else [])
+    import client_voice as CV  # one source for what Details holds: the cold reader is shown the same (2026-12-01)
+    return CV.details_of(r)
 
 
 def _row7_html(r: dict) -> str:
@@ -5057,7 +5055,14 @@ def main(argv=None) -> int:
             CV.SYSTEMS += [v for v in (names.get("_export_types") or {}).values() if v not in CV.SYSTEMS]
             model = CV.Model(log=out / "voice_log.jsonl", offline=a.voice_offline)
             keep = CV.kept_from(Path(a.voice_keep).expanduser()) if a.voice_keep else None
-            for acc in accounts:
+            # the reader's gate first: it must pass every gold row, or no page is written (2026-12-01)
+            try:
+                calib = CV.calibrate(model)
+            except RuntimeError as ex:  # offline with no cached calibration, or over budget
+                calib = [str(ex)]
+            print(f"cold reader on the gold rows: {len(calib)} failing; {model.spent:,} tokens so far")
+            voice_failed += ["gold calibration: " + b for b in calib]
+            for acc in ([] if calib else accounts):
                 try:
                     voice_failed += CV.voice_page(acc, model, fix_names=lambda t: real_names(t, names),
                                                   banned=P.banned_hits, keep=keep)

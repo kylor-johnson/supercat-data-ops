@@ -152,3 +152,43 @@ updated itself mid-run (the `claude` command vanished for a moment; the build no
   picture rows). L10 to L14 (16 rows) keep the first run's words: the cap was reached during L10's third cold read.
 - Found and fixed for every row: the writer copied the gold rows' `<a>` link marker onto one face (L2); `fill` strips
   it and the never-say list refuses markup.
+
+## The reader's view fixed before any rerun (2026-12-01, the orchestrator, Mac mini)
+
+The 22 rows that didn't pass on 11-30w were read first (and the 29 that did). Most failures were the reader's setup,
+not the writing: the cold reader saw only a row's face, while LOCKED 57(e) puts the item list and the exact file,
+column and folder in Details. So it failed rows for "Details lists each", "and 3 more", a folder with no path, and
+not knowing what picking a choice does. Changed in `rules/client_voice.py` (every client, every row):
+- **The reader sees what the page shows:** each row's Details (`details_of`, now the one source for
+  `import_account.voice_details` too), and how the page works (choices are replies SuperCat acts on; "Stop flagging it"
+  means the row won't come back). The ten-year admin still judges the face and may rely on Details only for the list
+  of items; the technical admin may use Details for the exact file, column and folder. The judge (six measures) still
+  scores the face alone.
+- **The majority read is one function** (`_cold_votes`), used by the pages and by the new gate.
+- **A gate before any page:** `calibrate` runs the reader on every gold row as both admins, by majority; if any gold
+  row fails, the build writes no page (`--voice`). Cached by input: free until the gold rows or the reader prompt
+  change. `python3 -I rules/client_voice.py --calibrate` runs it alone.
+- Tests 16/16 (two new: what Details holds; gold rows shown without markup).
+
+**Result on the gold rows:** 20 of 21 with the new view (34k tokens). The three that failed on 11-30 (warehouse groups,
+picture links from a catalog system, empty choice lists) all pass. Two gold rows then fixed in private `rows_v2.py`
+(copy before: `rows_v2.before-2026-12-01.py`): the promo-code row had a "[code]" placeholder on its face (the code isn't
+in the saved reads), now the same ending its live row passed with; the choice-lists row said "This file" without naming
+it, now "your file of product choices", with what a list is ("such as a fabric or a finish"). The reader is still noisy:
+that row passed one run and failed 0 of 3 the next. Final: **21 of 21** (34k). This step: about 108k tokens in three runs
+(`runs/voice_calibration_log.jsonl`).
+
+**Also found:** the Mac mini's check said iCloud was fully downloaded while ~4,100 files were placeholders (the
+`.icloud` test finds nothing on this macOS); the check now counts dataless files. Separately, the import account test
+failed on L12: its sales file has NUL bytes, which this Mac's Python (3.9) refuses where the MacBook's read them, and
+`ftp_files.records` swallowed the error, so the whole file read as empty. Fixed for every Python (NULs swapped around the
+csv reader), with a test; L12 matches its frozen copy again. The disk is 97% full with Optimize Mac Storage on, so iCloud keeps
+removing files: the private folder needs "Keep Downloaded" (Kylor, in Finder).
+
+**Faults in the passing rows, for Kylor's read:** the quote rows offer two choices that both leave it be (the setting
+change and "No change"); one single-order row says "Details lists each"; L6's customer row guesses the email's ending
+on the face. The L7 category row is scored against the "more pictures" gold row (`gold_kind` sends "category" there).
+
+**Next:** Kylor reads 11-30w. Then, on his yes, one `--voice` run with `--voice-keep runs/import_account_2026-11-30w`
+for the 22 rows. The gold-row change alters the writer's prompt, so every one of the 22 is written fresh. Cost about
+150k (writer, reader by majority, judge, one rewrite); the gate itself is cached.

@@ -98,6 +98,16 @@ def run() -> list[str]:
                                                      v["record"].get("date")), ("100", "C-1", "07/18/2025"))
         eq("a line eCat couldn't read: the text with the quote marks", v["bad"].endswith('48.3"","1"'), True)
         eq("the line after it is whole (regression case 7)", v["next_whole"], True)
+    # a NUL byte (L12's sales file, 2026-12-01): the file still has its rows on every Python, not "empty"
+    with tempfile.TemporaryDirectory() as tmp:
+        d = Path(tmp) / "org" / "data"
+        d.mkdir(parents=True)
+        (d / "sales_data.csv.20261119-0717.bak").write_bytes(
+            b':PARAMS,"description=Sales",\x00,\x00\nBillToCode,BaseItemCode\n1096,28290-018\n')
+        ss = FF.SavedSet(Path(tmp), "org")
+        h, rows = ss.records(ss.files[0])
+        eq("a NUL byte: the header row is read", h[0], "params")
+        eq("a NUL byte: the rows are read, not an empty file", [r for r in rows.values()][-1], ["1096", "28290-018"])
     return bad
 
 

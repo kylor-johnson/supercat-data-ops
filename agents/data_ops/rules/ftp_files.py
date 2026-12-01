@@ -27,6 +27,11 @@ import re
 from datetime import datetime
 from pathlib import Path
 
+# A NUL byte in a client file (L12's sales file has them on its :PARAMS line): Python 3.11+ reads it as an ordinary
+# character; 3.9 (this Mac mini's /usr/bin/python3) raises "line contains NUL", which `records` used to swallow, so the
+# whole file read as empty (2026-12-01). Swap it for a private-use character around the reader, the same on every Python.
+NUL = "\ue000"
+
 MATCH_MINUTES = 20
 # The import log's block label -> the file's name on the FTP (FUNDAMENTALS.md 1; the org's own file names)
 FEED_FILE = {"Customers": "customers.csv", "Products": "products.csv", "Inventory": "inventory.csv",
@@ -90,11 +95,12 @@ class SavedSet:
         """The header (normalised) and every record by the physical line it starts on."""
         k = ("records", str(f["path"]))
         if k not in self._cache:
-            text = "\n".join(self.lines(f))
+            text = "\n".join(self.lines(f)).replace("\x00", NUL)
             rd = csv.reader(io.StringIO(text))
             header, rows, start = None, {}, 1
             try:
                 for row in rd:
+                    row = [x.replace(NUL, "\x00") for x in row]
                     if header is None:
                         header = [_norm(h) for h in row]
                     else:
@@ -265,7 +271,7 @@ def value_for(ss: SavedSet | None, entry: str, feed: str, groups: dict, at: str)
         lines = ss.lines(f)
         if not line or line > len(lines):
             return dict(out, note="the line is past the end of the saved file")
-        header = [_norm(h) for h in next(csv.reader([lines[0]]))]
+        header = [_norm(h.replace(NUL, "\x00")) for h in next(csv.reader([lines[0].replace("\x00", NUL)]))]
         raw = lines[line - 1]
         fields, span = read_line(raw)
         rec = {}
