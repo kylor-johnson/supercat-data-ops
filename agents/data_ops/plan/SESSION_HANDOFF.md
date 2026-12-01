@@ -25,5 +25,7 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
    (Kylor's yes to about 200k to 250k; it reached the cap). The orchestrator's own context is outside these.
 10. **Still open, carried.** The 11-25 list (history log); the promo code value isn't in the saved reads;
     `check_this_mac.sh` takes over two minutes (it finished, all OK, on 11-30); our Felix copies predate the rebuild.
+    **Machine (2026-12-01):** work moves to the Mac mini. Steps: private iCloud `dataops/MAC_MINI_HANDOFF.md`;
+    `check_this_mac.sh` now expects this branch at 9fa0cbe or later.
 11. **His open decisions.** The rerun above; merge `do/sender-wording` (fold in is fine); L14's portal; the old red-team
     rerun (the cold reader covers it).
