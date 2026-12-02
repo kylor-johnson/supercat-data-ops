@@ -312,7 +312,10 @@ def actions(line: dict, r: dict, src: dict) -> list[dict]:
                                                        for x in (r.get("reply_src") or {}).get("replies") or []):
         out.append({"key": "clear", "kind": "radio", "actor": "supercat", "value": None,
                     "does": "SuperCat removes the value from the order and sends it again."})
-    if src.get("kind") in ("your_system", "stopped") and not src.get("who_known") and line["direction"] == "in":
+    # only for a file that stopped: who sends a working feed doesn't matter, fixing the value at the source fixes it
+    # (Kylor, 12-02, on L6 and L8: "if the integration works and they just fix the email in their source data, that
+    # will fix it moving forward")
+    if src.get("kind") == "stopped" and not src.get("who_known") and line["direction"] == "in":
         out.append({"key": "find_out", "kind": "radio", "actor": "supercat", "value": None,
                     "does": "SuperCat finds out what sends this file and tells your team where to change it."})
     if True:  # every row ends with one "No change" (the gold rows; Kylor's dismissal wording, LOCKED 57(d))

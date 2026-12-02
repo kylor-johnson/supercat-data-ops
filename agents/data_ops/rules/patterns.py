@@ -1308,7 +1308,12 @@ FACE_BANNED = ("catalog system", "never arrived", "on credit hold there", "busy 
                "the product list doesn't name", "isn't saved in eCat", "so it created nothing", "catalog API",
                "default price code", "picture column", "Details lists each of the",
                # 12-02 marks gate: what the reader stuck on in the rows he rejected, and in fixed wording since then
-               "your ERP", "product feed", "picture link", "never reached eCat", "What sent it isn't on record")
+               "your ERP", "product feed", "picture link", "never reached eCat", "What sent it isn't on record",
+               # 12-02, Kylor's Candidate 2 marks: phrases he stuck on, now worded in fixed_wording.py for every client
+               "names Details shows", "fixes its name itself", "fixes their names itself", "would be undone by",
+               "connection drops", "choices file", "choice file", "is damaged", "the damaged one",
+               "finds out what sends this file", "didn't finish uploading", "brings it back", "brings them back",
+               "fixed for good")
 
 
 def face_banned_hits(text: str) -> list[str]:

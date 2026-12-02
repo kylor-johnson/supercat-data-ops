@@ -62,6 +62,7 @@ def rows_of(folder: Path, names: dict) -> list[dict]:
                     "choices": [fix(c.get("text") or "") for c in v.get("choices") or []],
                     "details": CV.details_of(r, fix),
                     "flag": flag_of(v),
+                    "as_of": acc.get("as_of") or "",
                 })
     return out
 
@@ -101,6 +102,15 @@ def only_new(rows: list[dict], names: dict) -> list[dict]:
     return out
 
 
+def _day(iso: str) -> str:
+    """Kylor 12-02 found a row the client had fixed a week earlier: the card says how old its data is."""
+    from datetime import date
+    try:
+        return date.fromisoformat(iso[:10]).strftime("%B %-d")
+    except ValueError:
+        return iso
+
+
 def card(i: int, r: dict) -> str:
     e = html.escape
     steps = "".join(f"<li>{e(s)}</li>" for s in r["steps"])
@@ -113,7 +123,7 @@ def card(i: int, r: dict) -> str:
         f'<span class="why">{e(why)}</span></div>' for k, label, why in QUESTIONS)
     tags = "".join(f'<option>{e(t)}</option>' for t in TAGS)
     return f"""<section class="card" data-id="{e(r['id'])}">
-<div class="meta"><b>{i}. {e(r['client'])}</b> · {e(r['file'])}{(" · " + e(r["why_here"])) if r.get("why_here") else ""}</div>
+<div class="meta"><b>{i}. {e(r['client'])}</b> · {e(r['file'])}{(" · data as of " + e(_day(r["as_of"]))) if r.get("as_of") else ""}{(" · " + e(r["why_here"])) if r.get("why_here") else ""}</div>
 {f'<div class="flag">{e(r["flag"])}</div>' if r.get("flag") else ""}<div class="face"><p class="head">{e(r['head'])}</p><p class="src">{e(r['source'])}</p>
 <ol>{steps}</ol><p class="cl">Choices</p><ul class="ch">{choices}</ul>
 <details><summary>Details</summary><ul>{det}</ul></details></div>

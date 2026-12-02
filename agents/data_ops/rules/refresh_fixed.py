@@ -1,7 +1,8 @@
 """Re-word a built run's fixed-wording rows from today's code, with no model call (Kylor, 2026-12-02: "yes" to fixing
 the picture and Details causes in code and freezing for his marks instead of another 500k run).
 
-A fixed row's words come from fixed_wording.py, so a code fix applies to a built run without the writer. The checks
+A fixed row's words come from fixed_wording.py, so a code fix applies to a built run without the writer; a row the
+model wrote whose kind has since moved into fixed_wording.py takes the fixed words too. The checks
 (cold reader, judge) ran on the old words, so a row whose words change here is marked unread by the checks, never passed; a
 fixed row the run's budget didn't reach gets its words and the same mark. Model-written rows are left as they are.
 The pages are written again from the updated accounts.
@@ -35,8 +36,6 @@ def refresh(acc: dict, names: dict) -> tuple[int, int]:
     for line in acc["lines"]:
         for r in line["rows"]:
             v = r.get("voice")
-            if v and not v.get("fixed"):
-                continue
             src = CV.source_of(line, acc, fx)
             acts = CV.actions(line, r, src)
             w = FW.face(acc, line, r, src, acts, fx)
@@ -48,8 +47,8 @@ def refresh(acc: dict, names: dict) -> tuple[int, int]:
                                for k, t in w["choices"].items() if k in by]}
             if v and all(v.get(k) == new[k] for k in new):
                 continue
-            if v:
-                r["voice"] = dict(v, **new, failed=[CHANGED], refreshed=True)
+            if v:  # a model-written row whose kind now has fixed wording takes it too (12-02 second wave)
+                r["voice"] = dict(v, **new, fixed=True, failed=[CHANGED], refreshed=True)
                 changed += 1
             else:
                 r["voice"] = dict(new, kind=g["rows"][CV.gold_kind(line, r, src, acts)]["kind"],

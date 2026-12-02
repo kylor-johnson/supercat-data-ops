@@ -38,11 +38,11 @@ def test_customer_one_by_hand_and_from_a_system():
     w, acts = _face(line, r, {"kind": "your_system", "sys": "your ERP", "rhythm": "every day", "who_known": False})
     _ok(w, acts)
     assert "isn't on your reps' iPads, so reps can't" in w["head"] and '"a@b.com"' in w["steps"][0]
-    assert "undone" in w["steps"][0]
+    assert "not in eCat: the next file replaces" in w["steps"][0]
     assert "your own system" in w["steps"][0] and "ERP" not in CV.face_text(w)  # 12-02 gate: "ERP" stops the admin
     w, acts = _face(line, r, {"kind": "by_hand", "who_known": False})
     _ok(w, acts)
-    assert "fixed for good" in w["steps"][0]
+    assert "your next upload brings the old value back" in w["steps"][0]  # Kylor 12-02: a re-sent file undoes it
 
 
 def test_customers_many_say_the_reason_once():
@@ -56,7 +56,8 @@ def test_customers_many_say_the_reason_once():
                    {"key": "right", "kind": "radio", "text": "No change."}]}
     w, acts = _face(line, r, {"kind": "by_hand", "who_known": False})
     _ok(w, acts)
-    assert w["source"] == "In your customer list they have no price list." and "1, 2, 3 and 2 more" in w["head"]
+    assert w["source"].startswith("eCat only takes a customer that has a price list") and \
+        w["source"].endswith("In your customer list these have no price list.") and "1, 2, 3 and 2 more" in w["head"]
 
 
 def test_pictures_lead_with_sending_and_name_the_login():
@@ -69,7 +70,9 @@ def test_pictures_lead_with_sending_and_name_the_login():
     w, acts = _face(line, r, {"kind": "pictures", "uploaded_by": "your team sends them to SuperCat"})
     _ok(w, acts)
     assert w["steps"][0].startswith("Fix: send SuperCat the 3 pictures") and "login" in w["steps"][0]
-    assert "already has pictures for 2" in w["source"]
+    # Kylor 12-02: "what does 'fixes its name itself' mean?" Say it: a slightly different name, linked by SuperCat
+    assert "already has 2 of them under a slightly different name" in w["source"]
+    assert "images folder" in w["steps"][0]
 
 
 def test_link_pictures_never_say_ftp():
@@ -96,11 +99,64 @@ def test_orders_say_why_and_who_and_that_one_resend_fixes_it():
                        {"key": "right", "kind": "radio", "text": "No change."}]}
         w, acts = _face(line, r, {"kind": "orders", "sys": "Infor"})
         _ok(w, acts)
-        assert w["head"].startswith("The $100 order for Shop A (June 5) isn't in Infor, so the office can't ship")
+        # Kylor 12-02: the head says who stopped it ("was it ever sent to Infor?")
+        assert w["head"].startswith("Infor turned down the $100 order for Shop A (June 5), so the office can't ship")
         assert want in w["source"], (want, w["source"])
     r = {"pattern": "row.stuck", "text": "The $100.00 order for Shop A from June 5 isn't in Infor: Infor says zzz.",
          "reply": [{"key": "we", "kind": "radio", "text": "SuperCat resends it."}]}
     assert _face(line, r, {"kind": "orders", "sys": "Infor"})[0] is None  # an unknown reason: no guessed words
+
+
+def test_order_not_saved_names_order_recovery():
+    """Kylor 12-02: "how do we bring it back?" The rep submitted it; client admins can restore it themselves."""
+    line = {"file": "Orders to Infor", "direction": "out"}
+    r = {"pattern": "row.catalog", "text": "The $10.00 order for Shop A from June 5 was sent from an iPad but isn't saved "
+         "in eCat, so it didn't reach Infor.", "details": [{"text": "Order 1-2-3 (Confirmed), sent by a rep."}],
+         "reply": [{"key": "we", "kind": "radio", "text": "SuperCat recovers it."},
+                   {"key": "check:in", "kind": "radio", "text": "No change: it's already in Infor."}]}
+    w, acts = _face(line, r, {"kind": "orders", "sys": "Infor"})
+    _ok(w, acts)
+    assert "submitted on a rep's iPad but never saved in eCat" in w["head"]
+    assert "Admin Console → Orders → Order Recovery" in w["steps"][0] and "(1-2-3)" in w["steps"][0]
+    assert "connection" not in CV.face_text(w)  # no guessed cause
+
+
+def test_warehouse_names_the_groups_the_ipad_doesnt_ask():
+    line = {"file": "Orders to Infor", "direction": "out"}
+    r = {"pattern": "row.warehouse", "text": "The $10.00 order for Shop A from June 5 is in eCat but wasn't sent.",
+         "yes_src": {"slots": {"setting": "Warehouse is already a required order field, and it is assigned to 3 of the 4 "
+                                          "user groups: assign it to the other 1 group (Group D) in Admin Console"}},
+         "reply": [{"key": "value", "kind": "value", "text": "SuperCat sets it."},
+                   {"key": "right", "kind": "radio", "text": "No change."}]}
+    w, acts = _face(line, r, {"kind": "orders", "sys": "Infor"})
+    _ok(w, acts)
+    assert "only 3 of your 4 rep groups" in w["source"] and "Group D" in w["steps"][0]
+    assert w["head"].startswith("eCat held back")
+
+
+def test_text_cut_shows_what_reps_see_and_the_fix_follows_the_file():
+    line = {"file": "Products", "direction": "in", "sender": "sent four times a day",
+            "cadence": {"kind": "scheduled", "every": "many"}}
+    r = {"pattern": "row.message", "text": 'Item A1 came in with its materials cut to 5 characters.\nThe file has '
+         '"Oak;Ash;Elm"; eCat kept "Oak;A".', "records": {"n": 2, "all": ["A1", "A2"]},
+         "reply_src": {"entry": "product_text_cut", "groups": {"field": "materials", "max": "5", "item": "A1"}},
+         "reply": [{"key": "self", "kind": "radio", "text": "Your team shortens it."},
+                   {"key": "right", "kind": "radio", "text": "No change."}]}
+    w, acts = _face(line, r, {"kind": "your_system", "sys": "your ERP", "who_known": False})
+    _ok(w, acts)
+    assert 'reps see "Oak;A" and miss "sh;Elm"' in w["head"] and "not in eCat" in w["steps"][0]
+    assert [a["key"] for a in acts] == ["self", "right"]  # no "SuperCat finds out what sends this file"
+
+
+def test_stopped_portal_file_says_sales_portal_not_ipad():
+    line = {"file": "Invoice history", "direction": "in"}
+    r = {"pattern": "row.stopped_file", "text": "Invoice history came in each day until September 30.",
+         "yes_src": {"slots": {"file": "Invoice history", "last": "2026-09-30", "every": "each day"}},
+         "reply": [{"key": "self", "kind": "radio", "text": "Your team restarts it."},
+                   {"key": "right", "kind": "radio", "text": "No change."}]}
+    w, acts = _face(line, r, {"kind": "stopped", "who_known": False})
+    _ok(w, acts)
+    assert "Sales Portal shows no invoices after" in w["head"] and "iPads don't use this file" in w["head"]
 
 
 def test_every_fixed_choice_starts_with_who_acts():

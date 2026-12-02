@@ -281,3 +281,16 @@ the picture rows and thin Details. Those were fixed in code for every client and
 (`rules/refresh_fixed.py`); rows changed that way are flagged on the sheet as unread by the checks. The sheet shows every
 row he hasn't read or that changed (45), with a red line where the checks failed or didn't read it. His marks decide
 whether the reader is now stricter than he is.
+
+
+## Kylor's Candidate 2 marks, applied in code (2026-12-02, late; no model spend)
+
+His 25 notes, and the same note carried to every row of its kind. Verified live first: the flagged orders are real
+submits, not drafts (the server's submit log, the iPad's submitted flag, nothing saved under any number). Pushed back:
+the ship-to order had a ship-to; Infor lacks it for that customer, so a required field wouldn't have stopped it; the
+option lists are option groups, not SmartLists; whether Bluelink takes quotes as quotes is a question for the client and
+the connection. Fixed for every client in `fixed_wording.py` (orders, customers, pictures, text cut short, option lists,
+long descriptions, stopped Sales Portal files, quotes), in `client_voice.actions` (the find-out choice only for a
+stopped file) and `patterns.FACE_BANNED`. Found on the way: every page is from the November 19 reads, so two of his rows
+were already fixed by the client; the sheet now shows each page's data date. Candidate 3 frozen from Candidate 2 by
+`refresh_fixed.py`. Next: his call on fresh reads before the next build.

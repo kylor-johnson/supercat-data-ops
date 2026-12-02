@@ -109,9 +109,12 @@ def test_actions_one_no_change_and_no_undoable_team_choice():
     assert "self" not in keys and keys.count("right") == 1 and "clear" in keys
 
 
-def test_actions_find_out_for_unknown_sender():
+def test_actions_find_out_only_for_a_stopped_file():
+    """Kylor 12-02: a working feed's fix is at its source; asking who sends it only matters when it stopped."""
     reply = [{"key": "self", "kind": "radio", "text": "Your team fixes it in your ERP"}]
     acts = CV.actions(_line(), _row(reply, pattern="row.message"), {"kind": "your_system", "who_known": False})
+    assert [a["key"] for a in acts] == ["self", "right"]
+    acts = CV.actions(_line(), _row(reply, pattern="row.stopped_file"), {"kind": "stopped", "who_known": False})
     assert [a["key"] for a in acts] == ["self", "find_out", "right"]
 
 
