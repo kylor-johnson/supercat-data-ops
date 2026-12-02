@@ -689,7 +689,7 @@ def same_reason_once(text: str) -> str:
     return f"{m.group(1)}, each with {items[0][1]}: " + ", ".join(code for code, _ in items) + "."
 
 
-def details_of(r: dict, fix_names=lambda s: s) -> list[str]:
+def details_of(r: dict, fix_names=lambda s: s, fixed: bool | None = None) -> list[str]:
     """What a row's Details toggle holds on the page (import_account.voice_details renders the same): the build's own
     details (records, files, lines), then today's exact steps, for the technical admin (LOCKED 57(e))."""
     out = [same_reason_once(fix_names(d["text"])) for d in r.get("details") or []]
@@ -700,9 +700,28 @@ def details_of(r: dict, fix_names=lambda s: s) -> list[str]:
     if r.get("pattern") == "row.pic_unnamed":  # 12-02 gold gate: "which field is empty?"
         what = "picture web address" if src.get("link") else "picture name"  # the face's own word
         out.append(f"For each one, the {what} (the ImageFileName column of your product list) is empty.")
+    if fixed is None:
+        fixed = bool((r.get("voice") or {}).get("fixed"))
+    if fixed:  # the face's Fix line is the steps; the build's old steps contradicted it (12-02: 4 of 7 failing rows)
+        groups = src.get("groups") or {}
+        if r.get("pattern") in ("row.pic_named", "row.pic_unnamed") and \
+                (_num(groups.get("rename")) or _num(groups.get("inecat"))):
+            out.append("SuperCat does the renames and links listed here; your team only sends or uploads the pictures "
+                       "marked not in eCat.")
+        if r.get("pattern") == "row.stuck" and "promo code" in (r.get("text") or ""):
+            out.append("To see the promo code on it: Admin Console → Orders → Orders, open the order. The Admin Console "
+                       "can't change it, so SuperCat does.")
+        return out
     exact = [x for x in (r.get("text") or "").split("\n") if re.match(r"^\d+\. ", x) or x.startswith("To stop it happening again")]
     exact = [fix_names(many_steps(x, r)) for x in exact if "this page" not in x]
     return out + (["Exact steps: " + " ".join(exact)] if exact else [])
+
+
+def _num(x) -> int:
+    try:
+        return int(str(x or 0).replace(",", ""))
+    except ValueError:
+        return 0
 
 
 def many_steps(step: str, r: dict) -> str:
@@ -929,7 +948,7 @@ def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: 
 
     def faces(batch):
         return [{"id": it["id"], "face": fill(face_text(it["w"]), it["facts"]),
-                 "details": _clip(details_of(it["r"], fix_names))} for it in batch]
+                 "details": _clip(details_of(it["r"], fix_names, fixed=bool(it.get("fixed"))))} for it in batch]
 
     def check(batch, tries):
         for it in batch:

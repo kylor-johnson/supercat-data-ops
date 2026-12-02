@@ -223,6 +223,15 @@ def test_details_steps_cover_every_record():
     one = {"records": {"all": ["C100"], "n": 1}, "text": "x\n1. Correct customer C100."}
     assert "C100" in CV.details_of(one)[-1]
 
+
+def test_fixed_rows_details_drop_the_old_steps():
+    """A fixed row's Fix line is its steps; the build's old steps contradicted it (12-02: 4 of 7 failing rows)."""
+    r = {"pattern": "row.pic_named", "text": "x\n1. Rename the 3 in the FTP pictures folder.",
+         "reply_src": {"groups": {"rename": "3", "nowhere": "14"}}, "details": [{"text": "The 17 products: A, B."}]}
+    d = CV.details_of(r, fixed=True)
+    assert not any(x.startswith("Exact steps") for x in d) and any("SuperCat does the renames" in x for x in d), d
+    assert any(x.startswith("Exact steps") for x in CV.details_of(r, fixed=False))
+
 if __name__ == "__main__":
     n = 0
     for name, fn in sorted(globals().items()):

@@ -264,3 +264,11 @@ row recurring; Details steps cover every record. Try 2: 5 disagree. Four are the
 on a real point (Details missing the promo code or quote number; no so-what, as his own note says; "never arrived",
 which he rejected on another row); one he rejected passes (no category, now worded in code). His marks disagree with
 each other on "never arrived", so 20 of 20 can't be reached without dropping one of them. Next: handoff field 5.
+
+## Candidate 2, first build (2026-12-02, night; Kylor: "run a"; 482k of 500k, reached L1 to L6)
+
+Five tries stopped at the gold gate, each on a different row: real "where" gaps, found one per run because all 21 gold
+rows were re-read together and a fresh read is a fresh roll. Fixes: gold rows keep a pass until their words change; the
+judge takes 2 of 3 like the reader; gold and fixed wording name the column, field, folder or place. Try 6 passed gold and
+wrote L1 to L6 before the cap; 7 rows failed, 5 of them because Details kept the build's old steps under a new fixed face.
+Fixed for every client: a fixed row's Details are its lists plus who does what, never the old steps. Next: handoff field 5.

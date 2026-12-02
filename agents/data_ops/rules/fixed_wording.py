@@ -381,10 +381,10 @@ def orders(acc, line, r, src, acts, sys_):
     resend_team = f"Your team sends {them} again from {RESEND}."
     if p == "row.no_customer_number" or (p == "row.rollup" and "has no customer number" in t):
         why = (f"The rep added {_it(n, 'this customer', 'these customers')} on the iPad, and {erp} doesn't have "
-               f"{_it(n, 'it', 'them')} yet, so {_it(n, 'the order has', 'the orders have')} no customer number. It "
-               f"happens again whenever a rep does that.")
+               f"{_it(n, 'it', 'them')} yet, so {_it(n, 'the order has', 'the orders have')} no customer number.")
         fix = (f"Fix: your team sets up the {_it(n, 'customer', 'customers')} in {erp}. Then SuperCat sends "
-               f"{_it(n, 'the order', 'the orders')} again, or your team does from {RESEND}.")
+               f"{_it(n, 'the order', 'the orders')} again, or your team does from {RESEND}. Setting up new customers "
+               f"in {erp} the day a rep adds them stops it happening again.")
         words = {"value": f"SuperCat adds the customer number and sends {them} again, once the "
                           f"{_it(n, 'customer is', 'customers are')} set up in {erp}.",
                  "self": f"Your team adds the customer number and sends {them} again from {RESEND}.",
@@ -440,7 +440,9 @@ def error_emails(acc, line, r, src, acts, sys_):
     m = re.match(r"No one gets an email (?:when|if) (.+?): who should\?", _first_line(r))
     if not m:
         return None
-    head = (f"No one gets an email when {m.group(1)}, so the office only finds out if someone happens to notice. "
+    what = m.group(1).replace("a daily file fails", "one of your daily files (such as products or customers) "
+                                                      "doesn't load")
+    head = (f"No one gets an email when {what}, so the office only finds out if someone happens to notice. "
             f"Who should get those emails?")
     fix = ("Fix: give SuperCat an address, or add one in Admin Console → Company Settings → Administrative → "
            "Error email recipients.")
