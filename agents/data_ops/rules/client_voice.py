@@ -754,6 +754,27 @@ def _cold_votes(model: Model, system: str, rows: list[dict], label: str) -> dict
     return out
 
 
+def _judge_votes(model: Model, rows: list[dict], label: str) -> dict:
+    """The six measures as a majority, like the cold reader: one read of every row; a row that fails gets two more
+    reads and passes on two of three (12-02: one read gave a row significance 0 while its own note called it
+    acceptable). Returns {id: answer}; a passing row keeps a passing read's scores."""
+    first = {x.get("id"): x for x in model.ask(JUDGE, json.dumps({"rows": rows}, indent=1), label).get("rows") or []}
+    out = dict(first)
+    unsure = [x for x in rows if not measures_pass((first.get(x["id"]) or {}).get("scores") or {})[0]]
+    votes = {x["id"]: [first.get(x["id"]) or {}] for x in unsure}
+    for k in (2, 3):
+        if not unsure:
+            break
+        more = model.ask(JUDGE, json.dumps({"read": k, "rows": unsure}, indent=1), f"{label}, read {k}")
+        more = {x.get("id"): x for x in more.get("rows") or []}
+        for x in unsure:
+            votes[x["id"]].append(more.get(x["id"]) or {})
+    for rid, v in votes.items():
+        ok = [y for y in v if measures_pass(y.get("scores") or {})[0]]
+        out[rid] = dict(ok[0] if len(ok) * 2 > len(v) else v[0], votes=f"{len(ok)} of {len(v)}")
+    return out
+
+
 def gold_reader_rows(g: dict) -> list[dict]:
     """Every gold row as the cold reader sees a page row: its face, and its Details."""
     out = []
@@ -772,8 +793,18 @@ def calibrate(model: Model) -> list[str]:
     sake, not the writing's (18 of 21 on 2026-11-30, the same three kinds as 9 of the 22 failing page rows). Cached
     by input: free once it passes, until the gold rows or the reader prompt change. Returns the failing gold rows."""
     g = gold()
-    rows = gold_reader_rows(g)
-    votes = _cold_votes(model, cold_system(g), rows, "gold calibration cold reader")
+    system = cold_system(g)
+    memo_file = CACHE / "gold_passed.json"  # a gold row that passed keeps its pass until its words or the reader change
+    memo = json.loads(memo_file.read_text(encoding="utf-8")) if memo_file.is_file() else {}
+    key = (lambda x: hashlib.sha256(f"{VERSION}\n{MODEL}\n{system}\n{x['face']}\n{x['details']}".encode()).hexdigest()[:24])
+    rows = [x for x in gold_reader_rows(g) if key(x) not in memo]  # 12-02: re-reading unchanged rows failed new ones
+    votes = _cold_votes(model, system, rows, "gold calibration cold reader") if rows else {}
+    for x in rows:
+        c = votes.get(x["id"]) or {}
+        if all((c.get(w) or {}).get("pass_") for w in ("ten_year", "technical")):
+            memo[key(x)] = x["id"]
+    if rows and not model.offline:
+        memo_file.write_text(json.dumps(memo, indent=1), encoding="utf-8")
     bad = []
     for x in rows:
         c = votes.get(x["id"]) or {}
@@ -844,9 +875,8 @@ def calibrate_marks(model: Model, fix_names=lambda s: s) -> list[str]:
     by_kind = {row["kind"]: i for i, row in enumerate(g["rows"])}
     seen = [{"id": x["id"], "face": x["face"], "details": x["details"]} for x in rows]
     cold = _cold_votes(model, cold_system(g), seen, "marks calibration cold reader")
-    judged = model.ask(JUDGE, json.dumps({"rows": [dict(id=x["id"], face=x["face"], reference=gold_face(
-        g["rows"][by_kind.get(x["kind"], 0)])) for x in rows]}, indent=1), "marks calibration measures")
-    judged = {x.get("id"): x for x in judged.get("rows") or []}
+    judged = _judge_votes(model, [dict(id=x["id"], face=x["face"], reference=gold_face(
+        g["rows"][by_kind.get(x["kind"], 0)])) for x in rows], "marks calibration measures")
     bad = []
     for x in rows:
         c = cold.get(x["id"]) or {}
@@ -909,10 +939,8 @@ def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: 
         ok = [it for it in batch if not it["bad"]]
         if ok:
             cold = _cold_votes(model, cold_system(g), faces(ok), f"{code} cold reader")
-            judged = model.ask(JUDGE, json.dumps({"rows": [dict(id=f["id"], face=f["face"], reference=gold_face(g["rows"][it["kind"]]))
-                                                           for f, it in zip(faces(ok), ok)]}, indent=1),
-                               f"{code} measures")
-            judged = {x.get("id"): x for x in judged.get("rows") or []}
+            judged = _judge_votes(model, [dict(id=f["id"], face=f["face"], reference=gold_face(g["rows"][it["kind"]]))
+                                          for f, it in zip(faces(ok), ok)], f"{code} measures")
             for it in ok:
                 c = cold.get(it["id"]) or {}
                 it["cold"] = c
