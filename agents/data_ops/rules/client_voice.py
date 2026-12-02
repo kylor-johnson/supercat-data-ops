@@ -821,6 +821,13 @@ def marked_rows(fix_names=lambda s: s) -> list[dict]:
     return out
 
 
+def gate_accepted() -> set[str]:
+    """Rows where Kylor accepted the checks disagreeing with his mark (private marks/gate_accepted.json: ids, his words,
+    the date). Only those rows; any other disagreement still stops the build (12-02: "run a")."""
+    f = MARKS / "gate_accepted.json"
+    return set(json.loads(f.read_text(encoding="utf-8")).get("rows") or []) if f.is_file() else set()
+
+
 def calibrate_marks(model: Model, fix_names=lambda s: s) -> list[str]:
     """The second gate before any page is written (2026-12-02): on every row Kylor marked, the checks must agree with
     him: a row he would not send fails the cold reader or the judge; a row he would send passes both. On his first
@@ -829,6 +836,7 @@ def calibrate_marks(model: Model, fix_names=lambda s: s) -> list[str]:
     rows = marked_rows(fix_names)
     if not rows:
         return []
+    accepted = gate_accepted()
     g = gold()
     by_kind = {row["kind"]: i for i, row in enumerate(g["rows"])}
     seen = [{"id": x["id"], "face": x["face"], "details": x["details"]} for x in rows]
@@ -844,7 +852,7 @@ def calibrate_marks(model: Model, fix_names=lambda s: s) -> list[str]:
         # the code's phrase checks run first in the build, so they count here too (12-02: the gate left them out)
         code_ok = not (PT.face_banned_hits(x["face"]) or PT.banned_hits(x["face"]))
         checks = "pass" if reader_ok and judge_ok and code_ok else "fail"
-        if checks != x["want"]:
+        if checks != x["want"] and x["id"] not in accepted:
             bad.append(f"{x['id']}: Kylor {'would' if x['want'] == 'pass' else 'would not'} send it; the checks "
                        f"{'passed' if checks == 'pass' else 'failed'} it (code {'pass' if code_ok else 'fail'}, reader "
                        f"{'pass' if reader_ok else 'fail'}, measures {avg}). His note: {x['note'][:160] or '(none)'}")
