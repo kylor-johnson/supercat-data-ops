@@ -7,7 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import client_voice as CV  # noqa: E402
 
 FACTS = {"f1": {"show": "17", "what": "customer count"}, "f2": {"show": "November 9", "what": "load date"},
-         "f3": {"show": "65787", "what": "org code"}, "f4": {"show": "HC IMPORTS LLC", "what": "org code"}}
+         "f3": {"show": "C100", "what": "org code"}, "f4": {"show": "HC IMPORTS LLC", "what": "org code"}}
 ACTS = [{"key": "send", "actor": "team", "kind": "file"}, {"key": "right", "actor": "none", "kind": "radio"}]
 GOOD = {"head": "{f1} customers aren't on your reps' iPads.", "source": "This list is uploaded by hand; the last came "
         "in on {f2}.", "steps": ["Fix: fill in the price list for each and upload it again."],
@@ -212,6 +212,16 @@ def test_same_reason_said_once():
     mixed = "The 2 products: A (named \"a.jpg\", not in eCat), B (rename \"b.jpeg\" to \"b.jpg\")."
     assert CV.same_reason_once(mixed) == mixed
 
+
+
+def test_details_steps_cover_every_record():
+    """A row about many records says its steps of all of them, not the first one (Kylor 12-02, 17 customers)."""
+    r = {"records": {"all": ["C100", "C200"], "n": 2, "noun": "customers"},
+         "text": "x\n1. Correct customer C100: default price code is blank.\n2. Correct line 12 in the customers file."}
+    got = CV.details_of(r)[-1]
+    assert "C100" not in got and "each of the 2 customers listed" in got and "each one's line in" in got, got
+    one = {"records": {"all": ["C100"], "n": 1}, "text": "x\n1. Correct customer C100."}
+    assert "C100" in CV.details_of(one)[-1]
 
 if __name__ == "__main__":
     n = 0

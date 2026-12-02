@@ -1306,7 +1306,9 @@ BANNED = ("retired", "main picture", "Not written yet", "entered it from the ord
 FACE_BANNED = ("catalog system", "never arrived", "on credit hold there", "busy with another change", "turned it away",
                "turned the order away", "pictures folder", "under another name", "doesn't name it",
                "the product list doesn't name", "isn't saved in eCat", "so it created nothing", "catalog API",
-               "default price code", "picture column", "Details lists each of the")
+               "default price code", "picture column", "Details lists each of the",
+               # 12-02 marks gate: what the reader stuck on in the rows he rejected, and in fixed wording since then
+               "your ERP", "product feed", "picture link", "never reached eCat", "What sent it isn't on record")
 
 
 def face_banned_hits(text: str) -> list[str]:

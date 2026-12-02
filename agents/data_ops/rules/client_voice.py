@@ -444,11 +444,23 @@ Admin B may also use Details for the exact file, column and folder.
 
 For each row, each admin answers: what is wrong; where it comes from (how the file or order gets there); what to do; \
 who does it. Then "pass": true only if that admin could act on the row without asking anyone what it means, AND got \
-what's wrong, why it matters and who fixes it on one read. A sentence you had to read twice, a word you would have to \
-ask about ("catalog system", "pictures folder", "never arrived", an ERP's own message), a so-what you had to work out \
-yourself, or a fix that leaves you unsure whether it is one-off or keeps coming back, is a fail: name it in stuck_on. List in \
-"stuck_on" any word or sentence that stopped or misled that admin (empty if none). Be a strict, honest reader: a \
-guess is a fail; a list of items or an exact folder that Details holds is not.
+what's wrong, why it matters and who fixes it on one read. These are fails; name each in stuck_on:
+- a sentence you had to read twice;
+- a word you would have to ask about: IT or SuperCat words ("catalog system", "pictures folder", "product feed", \
+"ERP", "upstream") or an error message quoted from a system;
+- a so-what you had to work out yourself;
+- a fix that doesn't let you find what to change: it must name the thing the way you would find it (the field, the \
+value or the file), not just the idea;
+- a fix that leaves you unsure whether it will hold, or be undone the next time the same file comes in;
+- for Admin B only: Details that say the same words again for every item, or whose steps name one item when the row \
+is about many, so you can't see how and where to fix them all.
+These are NOT fails: words from your own business (ship-to, promo code, quote, credit hold, customer number, \
+warehouse, price list, category); your own system called by its name; SuperCat's FTP site when the row says \
+SuperCat gives the login; plain words for what SuperCat does on its side (restores, brings back, sends again, \
+uploads, a fresh copy), since you don't need to know how SuperCat does its part; a cause the row doesn't give, when it \
+says what to do and who does it; a list of items or an exact folder that Details holds.
+List in "stuck_on" any word or sentence that stopped or misled that admin (empty if none). Be a strict, honest \
+reader: a guess is a fail.
 
 Answer with JSON only: {"rows": [{"id": "...", "ten_year": {"wrong": "...", "from": "...", "todo": "...", "who": \
 "...", "stuck_on": [], "pass": true}, "technical": {...}}]}"""
@@ -686,8 +698,22 @@ def details_of(r: dict, fix_names=lambda s: s) -> list[str]:
             (src.get("groups") or {}).get("nowhere"):
         out.append(PIC_FOLDER)  # the face leads with "send SuperCat the pictures"; the folder lives here (Kylor, 12-01)
     exact = [x for x in (r.get("text") or "").split("\n") if re.match(r"^\d+\. ", x) or x.startswith("To stop it happening again")]
-    exact = [fix_names(x) for x in exact if "this page" not in x]
+    exact = [fix_names(many_steps(x, r)) for x in exact if "this page" not in x]
     return out + (["Exact steps: " + " ".join(exact)] if exact else [])
+
+
+def many_steps(step: str, r: dict) -> str:
+    """A row about many records keeps the steps the build wrote for its first one ("Correct customer C100", "correct
+    line 12"); said of all of them instead (Kylor, 12-02, on a row of many customers: Details told him to fix one)."""
+    rec = r.get("records") or {}
+    n, ids, noun = rec.get("n") or 0, rec.get("all") or [], rec.get("noun") or ""
+    if n < 2 or not ids:
+        return step
+    one = noun[:-1] if noun.endswith("s") else noun
+    first = re.escape(str(ids[0]))
+    step = re.sub(rf"\b{re.escape(one)} {first}(?![\w-])", f"each of the {n} {noun} listed", step) if one else step
+    step = re.sub(rf"(?<![\w-]){first}(?![\w-])", "each one", step)
+    return re.sub(r"\bline \d+ (?=in |of )", "each one's line ", step)
 
 
 def _clip(lines: list[str], n: int = 1200) -> str:
@@ -755,13 +781,30 @@ def calibrate(model: Model) -> list[str]:
     return bad
 
 
+def sheet_details(run: Path) -> dict:
+    """The Details each card showed on the frozen marking sheet, by row id: what Kylor read, not what today's code
+    would put there (12-02: the gate showed the reader today's tidier Details, so it passed a row he failed for its
+    Details)."""
+    import html as H
+    out = {}
+    for sh in run.glob("mark_*.html"):
+        t = sh.read_text(encoding="utf-8")
+        for m in re.finditer(r'<section class="card" data-id="([^"]+)">(.*?)</section>', t, re.S):
+            det = re.search(r"<details><summary>Details</summary><ul>(.*?)</ul></details>", m.group(2), re.S)
+            if det:
+                out[H.unescape(m.group(1))] = [H.unescape(x) for x in re.findall(r"<li>(.*?)</li>", det.group(1), re.S)]
+    return out
+
+
 def marked_rows(fix_names=lambda s: s) -> list[dict]:
-    """Every row Kylor marked "Would send" pass or fail, as the face he saw (the frozen candidate's words): the
-    calibration set for the cold reader and the judge (Felix: the judge is calibrated against a person's marks)."""
+    """Every row Kylor marked "Would send" pass or fail, as he saw it (the frozen candidate's words and the sheet's
+    Details): the calibration set for the cold reader and the judge (Felix: the judge is calibrated against a person's
+    marks)."""
     out = []
     for f in sorted(MARKS.glob("candidate*.json")) if MARKS.is_dir() else []:
         d = json.loads(f.read_text(encoding="utf-8"))
         run, marks = PRIVATE_ROOT / "reports" / d["candidate"], d.get("rows") or {}
+        seen = sheet_details(run)
         for lf in sorted(run.glob("L*.json")):
             acc = json.loads(lf.read_text(encoding="utf-8"))
             for line in acc["lines"]:
@@ -772,7 +815,8 @@ def marked_rows(fix_names=lambda s: s) -> list[dict]:
                         continue
                     face = "\n".join([v.get("head") or "", v.get("source") or ""] + list(v.get("steps") or [])
                                      + [c.get("text") or "" for c in v.get("choices") or []])
-                    out.append({"id": rid, "face": fix_names(face), "details": _clip(details_of(r, fix_names)),
+                    det = seen.get(rid) or details_of(r, fix_names)
+                    out.append({"id": rid, "face": fix_names(face), "details": _clip(det),
                                 "kind": v.get("kind"), "want": m["send"], "note": m.get("note") or ""})
     return out
 
@@ -919,6 +963,8 @@ if __name__ == "__main__":
               f"{m.spent:,} tokens, {m.calls} calls, {m.cached} cached")
         for b in off:
             print("DISAGREE", b)
+        if off:  # the gold gate only matters once the checks are his standard; don't spend on it before (12-02)
+            sys.exit(1)
     failing = calibrate(m)
     print(f"cold reader on the gold rows: {len(gold()['rows']) - len({b.split()[0] for b in failing})} of "
           f"{len(gold()['rows'])} pass; {m.spent:,} tokens, {m.calls} calls, {m.cached} cached")

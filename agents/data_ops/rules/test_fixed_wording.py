@@ -39,6 +39,7 @@ def test_customer_one_by_hand_and_from_a_system():
     _ok(w, acts)
     assert "isn't on your reps' iPads, so reps can't" in w["head"] and '"a@b.com"' in w["steps"][0]
     assert "undone" in w["steps"][0]
+    assert "your own system" in w["steps"][0] and "ERP" not in CV.face_text(w)  # 12-02 gate: "ERP" stops the admin
     w, acts = _face(line, r, {"kind": "by_hand", "who_known": False})
     _ok(w, acts)
     assert "fixed for good" in w["steps"][0]
@@ -79,7 +80,7 @@ def test_link_pictures_never_say_ftp():
                    {"key": "right", "kind": "radio", "text": "No change."}]}
     w, acts = _face(line, r, {"kind": "pictures"})
     _ok(w, acts)
-    assert "FTP" not in CV.face_text(w) and "picture link" in w["source"]
+    assert "FTP" not in CV.face_text(w) and "picture web address" in w["source"]
 
 
 def test_orders_say_why_and_who_and_that_one_resend_fixes_it():
