@@ -5063,6 +5063,7 @@ def main(argv=None) -> int:
             # the reader's gate first: it must pass every gold row, or no page is written (2026-12-01)
             try:
                 calib = CV.calibrate(model)
+                calib += ["Kylor's marks: " + b for b in CV.calibrate_marks(model, lambda t: real_names(t, names))]
             except RuntimeError as ex:  # offline with no cached calibration, or over budget
                 calib = [str(ex)]
             print(f"cold reader on the gold rows: {len(calib)} failing; {model.spent:,} tokens so far")

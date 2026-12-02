@@ -236,3 +236,19 @@ not done). Felix's checks also carry a known-bad twin per good case; ours check 
 Done: picture rows lead with "send SuperCat the pictures" (his call) and L2's link Details (af3a0106a; Candidate 2);
 12-01c frozen as Candidate 1; `rules/mark_sheet.py` builds his sheet (51 rows, four questions: Right, Clear, Right fix,
 Would send) and imports his saved marks to private `marks/`. The 16-row writer run is dropped. Next: handoff field 5.
+
+## Kylor's first marks and the root fix (2026-12-02; Kylor: "make sure these fixes arent just one-off fixes")
+
+He marked 25 rows of Candidate 1 and stopped: of 20 with "Would send", 13 fail, all "Unclear word"; the cold reader
+passed all 13 and the judge 12. Three causes, each fixed where it starts, not row by row:
+1. **Wording drifted per client and per run.** `rules/fixed_wording.py` words 37 of 51 rows in code (pictures,
+   customers refused, no category, picture names, every order kind, error emails), one set of sentences per kind, in
+   his shape: what's wrong and the so-what; why; one "Fix:" line saying who. Felix's fallback rule for a kind that keeps
+   failing. The model keeps the rarer kinds under the same shape (one "Fix:" step, checked in code).
+2. **The checks weren't his standard.** The gold rows held the phrases he rejected (v3 rewrites them; the fixed kinds
+   are the code's own output); `patterns.FACE_BANNED` fails his rejected phrases on every face; the reader and judge
+   prompts carry his bar as hard zeros; `calibrate_marks` makes the checks agree with every row he marked before any
+   page is written.
+3. **Rejected words came back.** `kept_from` keeps only the current writer version and never a row he marked failing.
+Tests: `test_fixed_wording.py` (made-up rows of every kind, and a sweep of the frozen candidate when private files are
+here), `test_client_voice.py` (one "Fix:" step, his phrases, kept rows, a reason said once). Next: handoff field 5.

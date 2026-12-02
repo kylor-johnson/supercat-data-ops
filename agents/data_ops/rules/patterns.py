@@ -1300,6 +1300,19 @@ BANNED = ("retired", "main picture", "Not written yet", "entered it from the ord
           "What we couldn't check", "For SuperCat support", "On record:", "skipped lines", "not shown by any")
 
 
+# Phrases Kylor's marks rejected on a row's face (head, why, fix, choices), 2026-12-01 marks of Candidate 1; each new
+# mark's note adds here, so a rejected phrase fails every client's build, written by code or by the model. Details
+# (for the technical admin) may still name the folder, file and column.
+FACE_BANNED = ("catalog system", "never arrived", "on credit hold there", "busy with another change", "turned it away",
+               "turned the order away", "pictures folder", "under another name", "doesn't name it",
+               "the product list doesn't name", "isn't saved in eCat", "so it created nothing", "catalog API",
+               "default price code", "picture column", "Details lists each of the")
+
+
+def face_banned_hits(text: str) -> list[str]:
+    return [b for b in FACE_BANNED if re.search(r"(?<![A-Za-z])" + re.escape(b) + r"(?![A-Za-z])", text, re.I)]
+
+
 def banned_hits(text: str) -> list[str]:
     """The flagged phrases a text says (capitals ignored, whole words)."""
     return [b for b in BANNED if re.search(r"(?<![A-Za-z])" + re.escape(b) + r"(?![A-Za-z])", text, re.I)]

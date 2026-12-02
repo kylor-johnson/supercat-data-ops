@@ -31,16 +31,21 @@ import subprocess
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
+import sys as _sys  # noqa: E402
+_sys.path.insert(0, str(HERE))
+import fixed_wording as FW  # noqa: E402
+import patterns as PT  # noqa: E402
 PRIVATE_ROOT = Path(os.environ.get("DATAOPS_RAW", "~/scratch/dataops/private/raw")).expanduser().parent
-GOLD = Path(os.environ.get("DATAOPS_GOLD", str(PRIVATE_ROOT / "gold_rows_src" / "rows_v2.py")))
+GOLD = Path(os.environ.get("DATAOPS_GOLD", str(PRIVATE_ROOT / "gold_rows_src" / "rows_v3.py")))
+MARKS = PRIVATE_ROOT / "marks"  # Kylor's marks of each frozen candidate (mark_sheet.py --import)
 CACHE = PRIVATE_ROOT / "runs" / "voice_cache"
 MODEL = os.environ.get("DATAOPS_VOICE_MODEL", "sonnet")
 CAP_TOKENS = int(os.environ.get("DATAOPS_VOICE_CAP", "550000"))  # Kylor's budget for the build is about 0.6M
-VERSION = "v1"  # part of every cache key: a prompt change re-runs every row
+VERSION = "v2"  # part of every cache key: a prompt change re-runs every row (v2, 12-02: Kylor's marks)
 
 PASS_AVG, MEASURES = 0.8, ("directness", "significance", "coherence", "actionability", "professional_writing",
                            "proportionate_depth")
-HEAD_WORDS, SOURCE_WORDS, STEP_WORDS, CHOICE_WORDS = 45, 30, 70, 30
+HEAD_WORDS, SOURCE_WORDS, STEP_WORDS, CHOICE_WORDS = 45, 30, 45, 30  # one "Fix:" step (12-02)
 
 # Admin Console places a row may name, exactly as the page's link table has them (import_account.ADMIN_LINKS).
 PLACES = (
@@ -295,8 +300,8 @@ def actions(line: dict, r: dict, src: dict) -> list[dict]:
         out.append({"key": key, "kind": kind, "actor": actor_of(key, text), "value": o.get("value") if kind != "radio"
                     else None, "does": text})
     # a picture row whose fix has two parts (rename or name the ones eCat has, upload the rest): the part every answer
-    # needs rides on each upload choice, not a choice of its own the client would have to pick instead (Alfresco and
-    # Tempaper, 2026-12-01; the gold row joins them: "SuperCat renames the 3 and uploads the 14 you send")
+    # needs rides on each upload choice, not a choice of its own the client would have to pick instead (L5 and
+    # L3, 2026-12-01; the gold row joins them: "SuperCat renames the 3 and uploads the 14 you send")
     part = [a for a in out if a["key"] in ("rename", "name")]
     ups = [a for a in out if a["key"] in ("self", "send")]
     if part and ups and r.get("pattern") in ("row.pic_named", "row.pic_unnamed"):
@@ -375,13 +380,16 @@ technical one who built their own feed. Plain words on the face; exact file, col
 build adds Details under each row: every record the row is about, each item, order, link or line, and the exact file, \
 column and folder; you don't write them, but a step may say "Details lists each").
 
-Write each row's face:
-- "head": what's wrong in their world, first: who or what, the amount, the date, and what a rep or the office can't do. \
-One or two sentences.
-- "source": one sentence on how this file arrives, from the row's "source" (never guess who sends it; name the client's \
-team only when who_known is true). The fix follows from it: {by_source}
-- "steps": one or two short steps. Fixed in their system means saying why: a change made only in eCat is undone by the \
-next file. An Admin Console place, if any, is written exactly as one of: {places}.
+Every row has the same three parts (Kylor's bar: "what is wrong, why, how to fix (them or us)"; a busy admin gets it \
+in one read):
+- "head": what's wrong in their world and why they should care, in one or two sentences: who or what, the amount, the \
+date, and what a rep or the office can't do because of it.
+- "source": why it happened, in one plain sentence; where the file comes from when that sets the fix, from the row's \
+"source" (never guess who sends it; name the client's team only when who_known is true). The fix follows from it: \
+{by_source}
+- "steps": exactly one step, starting "Fix: ", saying who does it (your team, or SuperCat) and what. Fixed in their \
+system means saying why: a change made only in eCat is undone by the next file. A one-off fix (one order, one file sent \
+by hand) says it is one-off. An Admin Console place, if any, is written exactly as one of: {places}.
 - "choices": one text per action key you are given, for every key and no other. Keep what each action does (its \
 "does"), in plain words. A "supercat" action starts with "SuperCat", a "team" action with "Your team", the "none" action \
 with "No change:" and ends with "Stop flagging it." (or "them."). A value or file action ends with what goes in the box \
@@ -392,6 +400,9 @@ upload-it-yourself choice (Details has the folder and login), never in the head,
 by web link from the client's system, the fix is the link there: never the FTP site or a picture file.
 - Name what the reader needs to find: if the row is about a few named things (groups, lists, codes), cite them or \
 their count; never "the ones still missing it".
+- Words a busy admin needs a second read for fail the row: never eCat's internal words, an ERP's raw message, "catalog \
+system", "never arrived", "pictures folder", "under another name". Say the plain thing ("the picture name has a \
+bracket", "SuperCat already has the picture").
 
 Hard rules:
 - Never type a digit, an amount, a date, a count, an item code, an order number, a customer's or a person's name. Cite \
@@ -432,7 +443,10 @@ Admin A judges the face (head, source, steps, choices) and may rely on Details o
 Admin B may also use Details for the exact file, column and folder.
 
 For each row, each admin answers: what is wrong; where it comes from (how the file or order gets there); what to do; \
-who does it. Then "pass": true only if that admin could act on the row without asking anyone what it means. List in \
+who does it. Then "pass": true only if that admin could act on the row without asking anyone what it means, AND got \
+what's wrong, why it matters and who fixes it on one read. A sentence you had to read twice, a word you would have to \
+ask about ("catalog system", "pictures folder", "never arrived", an ERP's own message), a so-what you had to work out \
+yourself, or a fix that leaves you unsure whether it is one-off or keeps coming back, is a fail: name it in stuck_on. List in \
 "stuck_on" any word or sentence that stopped or misled that admin (empty if none). Be a strict, honest reader: a \
 guess is a fail; a list of items or an exact folder that Details holds is not.
 
@@ -447,6 +461,10 @@ product owner accepted). Score each of six measures 1, 0.5 or 0 (EXPERIENCE_SPEC
 - actionability: each step and choice is something the named actor can actually do, and says who acts;
 - professional_writing: plain, correct, no internal words, no self-reference ("this page", "we");
 - proportionate_depth: as short as the reference or shorter for the same facts; nothing the reader doesn't need.
+Hard zeros (the product owner's own marks): significance is 0 when the head doesn't say what a rep or the office can't \
+do; professional_writing is 0 when any sentence needs a second read or uses a word the admin would have to ask about; \
+actionability is 0 when the fix doesn't say who does it or leaves unclear whether it is one-off. A row that is right \
+but wordy for a simple fix gets 0.5 or less on proportionate_depth.
 eCat (the iPad app) and the Admin Console are the client's own tools, not internal words. Where the fix is in the \
 client's system, saying that a change made only in eCat is undone by the next file is required: never mark it down. \
 Judge the written row on its own merits; the reference shows the bar, not the exact words. Names and numbers differ \
@@ -520,6 +538,7 @@ def check_written(w: dict, facts: dict, acts: list[dict], banned=lambda t: []) -
         if hit:
             bad.append(f"never-say: {why} ({hit.group(0)!r})")
     bad += [f"never-say: Kylor's flagged phrase {b!r}" for b in banned(bare)]
+    bad += [f"never-say: a phrase Kylor's marks rejected {b!r}" for b in PT.face_banned_hits(bare)]
     for m in re.finditer(r"Admin Console(?: → [A-Za-z][A-Za-z ]*[A-Za-z])+", bare):
         if not any(m.group(0).startswith(p) for p in PLACES):  # the place, then the sentence may go on
             bad.append(f"an Admin Console place that isn't in the link table: {m.group(0)!r}")
@@ -529,6 +548,47 @@ def check_written(w: dict, facts: dict, acts: list[dict], banned=lambda t: []) -
         bad.append(f"source line over {SOURCE_WORDS} words")
     if sum(_words(s) for s in w.get("steps") or []) > STEP_WORDS:
         bad.append(f"steps over {STEP_WORDS} words")
+    if not (len(w.get("steps") or []) == 1 and str(w["steps"][0]).startswith("Fix: ")):
+        bad.append("the fix is not one step starting \"Fix: \"")
+    return bad
+
+
+def check_fixed(w: dict, acts: list[dict], banned=lambda t: []) -> list[str]:
+    """The code checks on a fixed-wording row (fixed_wording.py): the same as a written row's, less the ones about
+    citing facts (code types the build's own values). A failure here is a bug in fixed_wording.py, fixed there once
+    for every client, never by a rewrite."""
+    bad = []
+    text = face_text(w)
+    ch, want = w.get("choices") or {}, {a["key"]: a for a in acts}
+    if set(ch) != set(want):
+        bad.append(f"choices {sorted(ch)} are not the action keys {sorted(want)}")
+    for k, t in ch.items():
+        a = want.get(k)
+        if a and not t.startswith(OPENERS[a["actor"]]):
+            bad.append(f"choice {k} doesn't start with who acts ({OPENERS[a['actor']][0]})")
+        if a and a["actor"] == "none" and not STOP.search(t.strip()):
+            bad.append(f"choice {k} doesn't end \"Stop flagging it.\"")
+    for rx, why in NEVER:
+        if "digit" in why or "field name" in why:
+            continue
+        hit = re.search(rx, text, 0 if "[A-Z]" in rx or "X" in rx else re.I)
+        if hit:
+            bad.append(f"never-say: {why} ({hit.group(0)!r})")
+    bad += [f"never-say: Kylor's flagged phrase {b!r}" for b in banned(text)]
+    bad += [f"never-say: a phrase Kylor's marks rejected {b!r}" for b in PT.face_banned_hits(text)]
+    for m in re.finditer(r"Admin Console(?: → [A-Za-z][A-Za-z ]*[A-Za-z])+", text):
+        if not any(m.group(0).startswith(pl) for pl in PLACES):
+            bad.append(f"an Admin Console place that isn't in the link table: {m.group(0)!r}")
+    if not (w.get("steps") and w["steps"][0].startswith("Fix:")):
+        bad.append("no \"Fix:\" line")
+    # the same budgets as a written row (item lists and values count, so a little more room for the head)
+    for part, n, cap in (("head", _words(w.get("head")), HEAD_WORDS + 10), ("why line", _words(w.get("source")), SOURCE_WORDS),
+                         ("fix", sum(_words(x) for x in w.get("steps") or []), STEP_WORDS)):
+        if n > cap:
+            bad.append(f"{part} over {cap} words ({n})")
+    for k, t in ch.items():
+        if _words(t) > CHOICE_WORDS:
+            bad.append(f"choice {k} is over {CHOICE_WORDS} words")
     return bad
 
 
@@ -547,18 +607,32 @@ def row_key(line: dict, r: dict) -> str:
     return hashlib.sha256(f"{line['file']}|{r.get('pattern')}|{r.get('text')}".encode()).hexdigest()[:16]
 
 
+def marked_fail() -> set[str]:
+    """Row keys Kylor marked as failing on any question, in any candidate: their words never come back."""
+    out = set()
+    for f in sorted(MARKS.glob("candidate*.json")) if MARKS.is_dir() else []:
+        for rid, m in (json.loads(f.read_text(encoding="utf-8")).get("rows") or {}).items():
+            if any(m.get(q) == "fail" for q in ("right", "clear", "fix", "send")):
+                out.add(rid.split(":", 1)[-1])
+    return out
+
+
 def kept_from(folder, failed_too: bool = False) -> dict:
     """Rows of earlier runs (their L*.json), by row_key: passed rows only, or with failed_too every written row.
-    `folder` is one run folder or several, comma-separated; the first one listed wins (newest first)."""
-    out = {}
+    `folder` is one run folder or several, comma-separated; the first one listed wins (newest first). Only rows the
+    current writer version wrote are kept, and never a row Kylor marked as failing (12-02: kept rows carried his
+    rejected words from run to run, because the checks had passed them)."""
+    out, rejected = {}, marked_fail()
     for one in reversed([x.strip() for x in str(folder).split(",") if x.strip()]):
         for f in sorted(Path(one).expanduser().glob("L*.json")):
             acc = json.loads(f.read_text(encoding="utf-8"))
             for line in acc["lines"]:
                 for r in line["rows"]:
-                    v = r.get("voice")
-                    if v and (failed_too or (not v.get("failed") and v.get("cold"))):
-                        out[row_key(line, r)] = v
+                    v, k = r.get("voice"), row_key(line, r)
+                    if not v or v.get("version") != VERSION or k in rejected:
+                        continue
+                    if failed_too or (not v.get("failed") and v.get("cold")):
+                        out[k] = v
     return out
 
 
@@ -582,10 +656,31 @@ PIC_FOLDER = ("To upload pictures yourself: the /images folder on SuperCat's FTP
               "up for your team. Each picture named as your product list names it; capitals don't matter.")
 
 
+_ITEM = re.compile(r"\s*([^,()]+?) \(([^()]*)\)(?:,|\.?$)")
+
+
+def same_reason_once(text: str) -> str:
+    """"The 17 customers: A (default price code blank), B (default price code blank), ..." says the reason once:
+    "The 17 customers, each with default price code blank: A, B, ..." (Kylor, 12-01: the same words 17 times is noise).
+    Left as it is unless every item parses and every reason is the same."""
+    m = re.match(r"^((?:The |All )?[\d,]+ [a-z ]+?): (.+)$", text)
+    if not m:
+        return text
+    body, items, pos = m.group(2), [], 0
+    for x in _ITEM.finditer(m.group(2)):
+        if x.start() != pos:
+            return text
+        items.append((x.group(1).strip(), x.group(2)))
+        pos = x.end()
+    if pos != len(body) or len(items) < 2 or len({why for _, why in items}) != 1:
+        return text
+    return f"{m.group(1)}, each with {items[0][1]}: " + ", ".join(code for code, _ in items) + "."
+
+
 def details_of(r: dict, fix_names=lambda s: s) -> list[str]:
     """What a row's Details toggle holds on the page (import_account.voice_details renders the same): the build's own
     details (records, files, lines), then today's exact steps, for the technical admin (LOCKED 57(e))."""
-    out = [fix_names(d["text"]) for d in r.get("details") or []]
+    out = [same_reason_once(fix_names(d["text"])) for d in r.get("details") or []]
     src = r.get("reply_src") or {}
     if r.get("pattern") in ("row.pic_named", "row.pic_unnamed") and not src.get("link") and \
             (src.get("groups") or {}).get("nowhere"):
@@ -660,6 +755,56 @@ def calibrate(model: Model) -> list[str]:
     return bad
 
 
+def marked_rows(fix_names=lambda s: s) -> list[dict]:
+    """Every row Kylor marked "Would send" pass or fail, as the face he saw (the frozen candidate's words): the
+    calibration set for the cold reader and the judge (Felix: the judge is calibrated against a person's marks)."""
+    out = []
+    for f in sorted(MARKS.glob("candidate*.json")) if MARKS.is_dir() else []:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        run, marks = PRIVATE_ROOT / "reports" / d["candidate"], d.get("rows") or {}
+        for lf in sorted(run.glob("L*.json")):
+            acc = json.loads(lf.read_text(encoding="utf-8"))
+            for line in acc["lines"]:
+                for r in line["rows"]:
+                    v, rid = r.get("voice"), f"{acc['code']}:{row_key(line, r)}"
+                    m = marks.get(rid) or {}
+                    if not v or m.get("send") not in ("pass", "fail"):
+                        continue
+                    face = "\n".join([v.get("head") or "", v.get("source") or ""] + list(v.get("steps") or [])
+                                     + [c.get("text") or "" for c in v.get("choices") or []])
+                    out.append({"id": rid, "face": fix_names(face), "details": _clip(details_of(r, fix_names)),
+                                "kind": v.get("kind"), "want": m["send"], "note": m.get("note") or ""})
+    return out
+
+
+def calibrate_marks(model: Model, fix_names=lambda s: s) -> list[str]:
+    """The second gate before any page is written (2026-12-02): on every row Kylor marked, the checks must agree with
+    him: a row he would not send fails the cold reader or the judge; a row he would send passes both. On his first
+    marks they passed 12 of his 13 rejects, which is why the same rounds of edits kept coming back. Returns the rows
+    where the checks and Kylor disagree (empty = the checks are his standard)."""
+    rows = marked_rows(fix_names)
+    if not rows:
+        return []
+    g = gold()
+    by_kind = {row["kind"]: i for i, row in enumerate(g["rows"])}
+    seen = [{"id": x["id"], "face": x["face"], "details": x["details"]} for x in rows]
+    cold = _cold_votes(model, cold_system(g), seen, "marks calibration cold reader")
+    judged = model.ask(JUDGE, json.dumps({"rows": [dict(id=x["id"], face=x["face"], reference=gold_face(
+        g["rows"][by_kind.get(x["kind"], 0)])) for x in rows]}, indent=1), "marks calibration measures")
+    judged = {x.get("id"): x for x in judged.get("rows") or []}
+    bad = []
+    for x in rows:
+        c = cold.get(x["id"]) or {}
+        reader_ok = all((c.get(w) or {}).get("pass_") for w in ("ten_year", "technical"))
+        judge_ok, avg = measures_pass((judged.get(x["id"]) or {}).get("scores") or {})
+        checks = "pass" if reader_ok and judge_ok else "fail"
+        if checks != x["want"]:
+            bad.append(f"{x['id']}: Kylor {'would' if x['want'] == 'pass' else 'would not'} send it; the checks "
+                       f"{'passed' if checks == 'pass' else 'failed'} it (reader {'pass' if reader_ok else 'fail'}, "
+                       f"measures {avg}). His note: {x['note'][:160] or '(none)'}")
+    return bad
+
+
 def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: [], keep: dict | None = None) -> list[str]:
     """Write every row of one client's page; returns the rows that failed after their one rewrite (empty = pass).
     Each row gets r["voice"] = {head, source, steps, choices: [{key, kind, text, value}], cold, scores, avg, tries}."""
@@ -667,7 +812,7 @@ def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: 
     items = []
     for li, line in enumerate(acc["lines"]):
         for ri, r in enumerate(line["rows"]):
-            if keep and row_key(line, r) in keep:
+            if keep and row_key(line, r) in keep and not keep[row_key(line, r)].get("fixed"):
                 r["voice"] = dict(keep[row_key(line, r)], kept=True)
                 continue
             src = source_of(line, acc, fix_names)
@@ -675,7 +820,7 @@ def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: 
             facts = sheet(acc, line, r, fix_names)
             k = gold_kind(line, r, src, acts)
             items.append({"id": f"{acc['code']}-{li}-{ri}", "line": line, "r": r, "src": src, "acts": acts,
-                          "facts": facts, "kind": k})
+                          "facts": facts, "kind": k, "fixed": FW.face(acc, line, r, src, acts, fix_names)})
     if not items:
         return []
     code = acc["code"]
@@ -702,7 +847,8 @@ def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: 
     def check(batch, tries):
         for it in batch:
             it.setdefault("w", {})
-            it["bad"] = check_written(it["w"], it["facts"], it["acts"], banned)
+            it["bad"] = (check_fixed(it["w"], it["acts"], banned) if it.get("fixed")
+                         else check_written(it["w"], it["facts"], it["acts"], banned))
         ok = [it for it in batch if not it["bad"]]
         if ok:
             cold = _cold_votes(model, cold_system(g), faces(ok), f"{code} cold reader")
@@ -725,11 +871,12 @@ def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: 
             for it in batch:
                 it["tries"] = tries
 
-    written = ask_writer(items)
+    to_write = [it for it in items if not it.get("fixed")]
+    written = ask_writer(to_write) if to_write else {}
     for it in items:
-        it["w"] = written.get(it["id"]) or {}
+        it["w"] = it["fixed"] or written.get(it["id"]) or {}
     check(items, 1)
-    again = [it for it in items if it["bad"]]
+    again = [it for it in items if it["bad"] and not it.get("fixed")]  # fixed wording is fixed in code, not rewritten
     if again:
         rewritten = ask_writer(again, {it["id"]: it["bad"] for it in again})
         for it in again:
@@ -747,7 +894,7 @@ def voice_page(acc: dict, model: Model, fix_names=lambda s: s, banned=lambda t: 
             "cited": sorted(set(TOKEN.findall(face_text(w)))), "kind": g["rows"][it["kind"]]["kind"],
             "source_kind": it["src"]["kind"], "cold": it.get("cold"), "scores": it.get("scores"),
             "avg": it.get("avg"), "note": it.get("note"), "tries": it.get("tries"), "failed": it["bad"],
-            "first": it.get("first"),
+            "first": it.get("first"), "fixed": bool(it.get("fixed")), "version": VERSION,
         }
         if it["bad"]:
             failed.append(f"{code} | {it['line']['file']} | {it['r'].get('pattern')} | " + "; ".join(it["bad"]))
@@ -759,9 +906,19 @@ if __name__ == "__main__":
     import sys
     ap = argparse.ArgumentParser(description="The cold reader's gate on the gold rows (no page is written).")
     ap.add_argument("--calibrate", action="store_true", required=True)
+    ap.add_argument("--marks", action="store_true", help="also the marks gate: the checks must agree with Kylor's marks")
+    ap.add_argument("--cap", type=int, default=CAP_TOKENS, help="token cap for this run")
     ap.add_argument("--log", help="a voice log file for the calls' tokens")
     a = ap.parse_args()
-    m = Model(log=Path(a.log).expanduser() if a.log else None)
+    m = Model(log=Path(a.log).expanduser() if a.log else None, cap=a.cap)
+    if a.marks:
+        names = json.loads((PRIVATE_ROOT / "import_account_names.json").read_text(encoding="utf-8"))
+        import import_account as IA
+        off = calibrate_marks(m, lambda t: IA.real_names(t, names))
+        print(f"checks against Kylor's marks: {len(marked_rows())} rows marked, {len(off)} disagree; "
+              f"{m.spent:,} tokens, {m.calls} calls, {m.cached} cached")
+        for b in off:
+            print("DISAGREE", b)
     failing = calibrate(m)
     print(f"cold reader on the gold rows: {len(gold()['rows']) - len({b.split()[0] for b in failing})} of "
           f"{len(gold()['rows'])} pass; {m.spent:,} tokens, {m.calls} calls, {m.cached} cached")

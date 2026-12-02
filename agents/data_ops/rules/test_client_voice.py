@@ -10,7 +10,7 @@ FACTS = {"f1": {"show": "17", "what": "customer count"}, "f2": {"show": "Novembe
          "f3": {"show": "65787", "what": "org code"}, "f4": {"show": "HC IMPORTS LLC", "what": "org code"}}
 ACTS = [{"key": "send", "actor": "team", "kind": "file"}, {"key": "right", "actor": "none", "kind": "radio"}]
 GOOD = {"head": "{f1} customers aren't on your reps' iPads.", "source": "This list is uploaded by hand; the last came "
-        "in on {f2}.", "steps": ["Fill in the price list for each and upload it again."],
+        "in on {f2}.", "steps": ["Fix: fill in the price list for each and upload it again."],
         "choices": {"send": "Your team sends SuperCat the price lists.", "right": "No change: Stop flagging them."}}
 
 
@@ -47,7 +47,7 @@ def test_never_say():
 
 def test_false_positives_stay_quiet():
     facts = dict(FACTS, f5={"show": "dimensions", "what": "org code"})
-    w = dict(GOOD, steps=["Shorten the dimensions in your system.", "Admin Console → Orders → Orders lists each one."])
+    w = dict(GOOD, steps=["Fix: shorten the dimensions in your system; Admin Console → Orders → Orders lists each one."])
     assert CV.check_written(w, facts, ACTS) == []
     assert CV.check_written(dict(GOOD, source=""), FACTS, ACTS) == []  # a setting row has no file
 
@@ -185,6 +185,33 @@ def test_unreached_rows_keep_their_latest_words():
     assert CV.fill_unreached(acc, earlier) == 1
     assert line["rows"][0]["voice"]["head"] == "Old words" and line["rows"][0]["voice"]["unreached"]
     assert line["rows"][1]["voice"]["head"] == "This run's words"
+
+def test_fix_is_one_step_and_marks_phrases_fail():
+    """Kylor's marks, 12-01: one "Fix:" step that says who; the phrases he rejected fail any written row."""
+    assert any("one step" in b for b in CV.check_written(dict(GOOD, steps=["Do this.", "Then that."]), FACTS, ACTS))
+    for phrase in ("your catalog system", "it never arrived", "the pictures folder", "under another name"):
+        bad = CV.check_written(dict(GOOD, source=f"It comes from {phrase}."), FACTS, ACTS)
+        assert any("marks rejected" in b for b in bad), phrase
+
+
+def test_kept_rows_drop_old_versions_and_rejected_rows(tmp=None):
+    import json, tempfile
+    d = Path(tempfile.mkdtemp())
+    line = {"file": "Pictures", "direction": "in", "rows": [{"pattern": "row.pic_named", "text": "a"},
+                                                           {"pattern": "row.pic_named", "text": "b"}]}
+    line["rows"][0]["voice"] = {"head": "old", "cold": {"ten_year": {}}, "failed": []}  # an old version: never kept
+    line["rows"][1]["voice"] = {"head": "new", "cold": {"ten_year": {}}, "failed": [], "version": CV.VERSION}
+    (d / "L1.json").write_text(json.dumps({"code": "L1", "lines": [line]}))
+    kept = CV.kept_from(str(d))
+    assert list(kept) == [CV.row_key(line, line["rows"][1])]
+
+
+def test_same_reason_said_once():
+    t = "The 3 customers: 1 (price list blank), 2 (price list blank), 3 (price list blank)."
+    assert CV.same_reason_once(t) == "The 3 customers, each with price list blank: 1, 2, 3."
+    mixed = "The 2 products: A (named \"a.jpg\", not in eCat), B (rename \"b.jpeg\" to \"b.jpg\")."
+    assert CV.same_reason_once(mixed) == mixed
+
 
 if __name__ == "__main__":
     n = 0
