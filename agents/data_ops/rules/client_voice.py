@@ -841,11 +841,13 @@ def calibrate_marks(model: Model, fix_names=lambda s: s) -> list[str]:
         c = cold.get(x["id"]) or {}
         reader_ok = all((c.get(w) or {}).get("pass_") for w in ("ten_year", "technical"))
         judge_ok, avg = measures_pass((judged.get(x["id"]) or {}).get("scores") or {})
-        checks = "pass" if reader_ok and judge_ok else "fail"
+        # the code's phrase checks run first in the build, so they count here too (12-02: the gate left them out)
+        code_ok = not (PT.face_banned_hits(x["face"]) or PT.banned_hits(x["face"]))
+        checks = "pass" if reader_ok and judge_ok and code_ok else "fail"
         if checks != x["want"]:
             bad.append(f"{x['id']}: Kylor {'would' if x['want'] == 'pass' else 'would not'} send it; the checks "
-                       f"{'passed' if checks == 'pass' else 'failed'} it (reader {'pass' if reader_ok else 'fail'}, "
-                       f"measures {avg}). His note: {x['note'][:160] or '(none)'}")
+                       f"{'passed' if checks == 'pass' else 'failed'} it (code {'pass' if code_ok else 'fail'}, reader "
+                       f"{'pass' if reader_ok else 'fail'}, measures {avg}). His note: {x['note'][:160] or '(none)'}")
     return bad
 
 

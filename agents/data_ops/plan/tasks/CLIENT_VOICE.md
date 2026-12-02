@@ -252,3 +252,15 @@ passed all 13 and the judge 12. Three causes, each fixed where it starts, not ro
 3. **Rejected words came back.** `kept_from` keeps only the current writer version and never a row he marked failing.
 Tests: `test_fixed_wording.py` (made-up rows of every kind, and a sweep of the frozen candidate when private files are
 here), `test_client_voice.py` (one "Fix:" step, his phrases, kept rows, a reason said once). Next: handoff field 5.
+
+## The marks gate, run (2026-12-02, later; 221k of the 300k cap)
+
+Try 1: the checks disagreed with 7 of his 20 marks (too strict on 5 he'd send, too loose on 2 he wouldn't), and the
+reader failed 8 of 21 gold rows on words still in the fixed wording. Root fixes (be8468d5d): the gate judges the Details
+he saw; the reader's fails and not-fails are listed (his business words and SuperCat's own actions are fine; a fix must
+name what to change; Details that repeat or name one of many fail); fixed wording drops "your ERP", "product feed",
+"picture link", says what a lost order is and that it's a one-off, names the category field and who stops the warehouse
+row recurring; Details steps cover every record. Try 2: 5 disagree. Four are the checks being stricter than him, each
+on a real point (Details missing the promo code or quote number; no so-what, as his own note says; "never arrived",
+which he rejected on another row); one he rejected passes (no category, now worded in code). His marks disagree with
+each other on "never arrived", so 20 of 20 can't be reached without dropping one of them. Next: handoff field 5.
