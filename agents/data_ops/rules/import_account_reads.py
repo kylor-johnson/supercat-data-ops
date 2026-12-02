@@ -274,10 +274,14 @@ WHERE COALESCE(x.options, '') IN ('', '[]', '--- []')
 LIMIT 20
 """
 # group_sets: for one empty group's code (from empty_groups), the option sets the products put it in
+# The code is matched as a whole YAML list item ("- CODE" then a line end), never as a prefix: A-RUF used to count
+# every product that names A-RUF2 too (2026-12-02 self-review: 26 counted, 9 real).
 GROUP_SETS_SQL = r"""
-SELECT (regexp_match(left(p.options, strpos(p.options, :code) - 1), '.*(OptionSet[0-9]+):'))[1] AS option_set,
+SELECT (regexp_match(left(p.options, strpos(concat(p.options, chr(10)), concat('- ', :code, chr(10))) - 1),
+                     '.*(OptionSet[0-9]+):'))[1] AS option_set,
        count(*) AS products
-FROM products p WHERE p.organization_id = :org_id AND p.deleted IS NOT TRUE AND strpos(p.options, :code) > 0
+FROM products p WHERE p.organization_id = :org_id AND p.deleted IS NOT TRUE
+  AND strpos(concat(p.options, chr(10)), concat('- ', :code, chr(10))) > 0
 GROUP BY 1 LIMIT 20
 """
 # pictures_named (PLUMBING, cause 5): of the products without a picture on the iPad, how many the products file names
@@ -388,8 +392,8 @@ def bound_live(read: str, code: str, build_day: str) -> tuple[str, dict]:
     ev = ("import_events", "created_at")
     if read == "live_days":
         start = min(saved_end(code), to)
-        if code in EIGHT:  # the eight's saved reads ran on the build day itself: the day's later loads
-            start = build_day
+        if code in EIGHT:  # the eight's saved reads end on their own day (AS_OF_EIGHT): the loads from then on; the
+            start = AS_OF_EIGHT  # build drops any load already in the saved reads (at <= saved_to)
         return read_guard.bind(LIVE_DAYS_SQL, org, window=ev, binds={"from": start, "to": to})
     if read == "live_latest":
         return read_guard.bind(LIVE_LATEST_SQL, org, window=ev, binds={"from": frm, "to": to})
