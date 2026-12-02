@@ -243,10 +243,11 @@ def pictures(acc, line, r, src, acts, sys_):
                    f"SuperCat's next pull brings the pictures in; a change made only in eCat would be undone by it.")
             self_ = f"Your team corrects the picture addresses in {sys_}."
         else:
-            why = f"SuperCat pulls your products from {sys_}{when}, and it has no picture web address for {_it(n, 'this product', 'these')}."
-            fix = (f"Fix: your team adds a picture web address for {_it(n, 'it', 'each')} in {sys_}. SuperCat's next pull "
-                   f"brings the pictures in; a change made only in eCat would be undone by it.")
-            self_ = f"Your team adds the picture addresses in {sys_}."
+            why = f"SuperCat pulls your products from {sys_}{when}, and the picture field is empty for {_it(n, 'this product', 'these')}."
+            fix = (f"Fix: your team fills in the picture field for {_it(n, 'it', 'each')} in {sys_}, with the web "
+                   f"address of {_it(n, 'its', 'each')} picture. SuperCat's next pull brings the pictures in; a change "
+                   f"made only in eCat would be undone by it.")
+            self_ = f"Your team fills in the picture fields in {sys_}."
         words = {"self": self_, "_right": f"No change: {_it(n, 'this product doesn', 'these products don')}'t need pictures."}
         return head, why, [fix], _choices(acts, words, n)
     ours = _n(g.get("rename") or 0) + _n(g.get("inecat") or 0)
