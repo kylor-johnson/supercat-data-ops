@@ -37,7 +37,11 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
    `mark_candidate4_2026-12-02c5.html` (`--only-new`): 39 rows. Still built on the November 19 reads.
    **Pushed back, not changed:** L10's two picture rows stay separate (different cause, different fix; the heads now
    say which); L1 is a confirmed order; L2's customers are a hand upload, not the API.
-   **Next action:** Kylor's marks on Candidate 4; his call on fresh live reads before the next build.
+   **Next action (Kylor, 12-02 night: "get out of these endless loops"; a fresh orchestrator takes over):**
+   `plan/tasks/SELF_REVIEW.md`, in order: fresh live reads (no model tokens), Candidate 5 rebuilt on them, the
+   orchestrator marks every row against Kylor's ten rules and live data and fixes failures in code for every client,
+   then Kylor reads whole pages, one per client ("would I send this page as it is?"). Candidate 4 is not for his marks
+   unless he asks: it is still on November 19 data.
 6-7. Unchanged (LOCKED 57 note; the round's question: would Kylor send it on one read).
 8. **Reads.** About 14 read-only Postgres reads today for this wave (L1, L2, L7, L10: order fields and groups,
    orders and export errors, option groups and products, order types by export, customers import events);
