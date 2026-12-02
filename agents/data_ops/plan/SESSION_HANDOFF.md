@@ -33,7 +33,8 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
    one-off fixes and the fixes are at the actual root of the agent and wont come up over and over again as they have
    been". His marks: private `marks/candidate1_2026-12-01c_2026-12-01.json`; his notes with each row's face:
    private `marks/c1_noted_rows.txt`.
-5. **Next action (one).** On Kylor's token number: `python3 -I agents/data_ops/rules/client_voice.py --calibrate --marks
+5. **Next action (one).** Budget set 2026-12-02 (Kylor: "you tell me... this needs to be right"): **300k cap** for this
+   gate step, then **500k cap** for Candidate 2; never above either. Run: `python3 -I agents/data_ops/rules/client_voice.py --calibrate --marks
    --cap <his number>` (estimate about 220k: the gold gate reruns because the reader prompt changed, about 108k as on
    11-30; his 20 rows about the same).
    If the checks agree with all 20 of his marks, build Candidate 2 (the 14 model-written rows cost the writer; the 37
@@ -50,5 +51,5 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
    (history log).
 10. **Still open, carried.** The 11-25 list (history log); the promo code value isn't in the saved reads; disk 99% full
     and 2,979 private iCloud files dataless (needs about 10 to 15 GB free; nothing deleted without his yes).
-11. **His open decisions.** The token cap for the marks gate and Candidate 2; merge `do/sender-wording`; L14's portal.
+11. **His open decisions.** Merge `do/sender-wording`; L14's portal.
     Decided 12-02: stop marking at 25; fixes go in the generator, not per row.
