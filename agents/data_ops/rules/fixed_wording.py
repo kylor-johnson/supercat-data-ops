@@ -282,8 +282,8 @@ def pic_left(acc, line, r, src, acts, sys_):
     if not m:
         return None
     head = f"Product {m.group(1)} shows no picture on the iPad, because eCat couldn't open its picture file."
-    why = "SuperCat uploads your pictures each time it updates your products, and this file came through damaged."
-    fix = "Fix: send SuperCat a fresh copy of the picture. SuperCat uploads it."
+    why = "The picture file SuperCat has for it is damaged. A new copy fixes it for good; nothing else needs changing."
+    fix = "Fix: send SuperCat a fresh copy of the picture (attach it below). SuperCat puts it in place of the damaged one."
     words = {"send": "Your team sends SuperCat a fresh copy of the picture. Attach it:",
              "_right": "No change: this product doesn't need a picture."}
     return head, why, [fix], _choices(acts, words)

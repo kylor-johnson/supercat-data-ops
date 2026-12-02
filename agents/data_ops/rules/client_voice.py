@@ -694,8 +694,8 @@ def details_of(r: dict, fix_names=lambda s: s) -> list[str]:
     details (records, files, lines), then today's exact steps, for the technical admin (LOCKED 57(e))."""
     out = [same_reason_once(fix_names(d["text"])) for d in r.get("details") or []]
     src = r.get("reply_src") or {}
-    if r.get("pattern") in ("row.pic_named", "row.pic_unnamed") and not src.get("link") and \
-            (src.get("groups") or {}).get("nowhere"):
+    if (r.get("pattern") in ("row.pic_named", "row.pic_unnamed") and not src.get("link") and
+            (src.get("groups") or {}).get("nowhere")) or r.get("pattern") == "row.pic_left":  # 12-02: "which folder?"
         out.append(PIC_FOLDER)  # the face leads with "send SuperCat the pictures"; the folder lives here (Kylor, 12-01)
     exact = [x for x in (r.get("text") or "").split("\n") if re.match(r"^\d+\. ", x) or x.startswith("To stop it happening again")]
     exact = [fix_names(many_steps(x, r)) for x in exact if "this page" not in x]
