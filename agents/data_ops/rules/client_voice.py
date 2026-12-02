@@ -697,6 +697,8 @@ def details_of(r: dict, fix_names=lambda s: s) -> list[str]:
     if (r.get("pattern") in ("row.pic_named", "row.pic_unnamed") and not src.get("link") and
             (src.get("groups") or {}).get("nowhere")) or r.get("pattern") == "row.pic_left":  # 12-02: "which folder?"
         out.append(PIC_FOLDER)  # the face leads with "send SuperCat the pictures"; the folder lives here (Kylor, 12-01)
+    if r.get("pattern") == "row.pic_unnamed":  # 12-02 gold gate: "which field is empty?"
+        out.append("For each one, the picture name (the ImageFileName column of your product list) is empty.")
     exact = [x for x in (r.get("text") or "").split("\n") if re.match(r"^\d+\. ", x) or x.startswith("To stop it happening again")]
     exact = [fix_names(many_steps(x, r)) for x in exact if "this page" not in x]
     return out + (["Exact steps: " + " ".join(exact)] if exact else [])
