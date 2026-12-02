@@ -66,7 +66,9 @@ NEVER = (
     (r"\b(we|us|our|I|me|my|I'll)\b", "self-reference: we / I"),
     (r"\b[A-Z][a-z]+[A-Z][A-Za-z]*(?:Code|Name|Num|Id|ID)\b|ImageFileName|DefaultPriceCode|OptionSet", "a file's field name"),
     (r"\bstor(y|ies)\b", "eCat word: story"),
-    (r"\boption (group|code)s?\b", "eCat word: option group / option code"),
+    # Kylor 12-02 on Candidate 3: "what are option lists??? you mean options? option groups?": "option group" is the word
+    # his admins know (their file is the option groups file); "option code" stays out
+    (r"\boption codes?\b", "eCat word: option code"),
     (r"Skip Non-Confirmed", "a setting's internal name"),
     (r"\.csv\b|\bcolumn heading", "file mechanics on the face"),
     (r"\bimport log\b|\bUTC\b|\bfixture\b|\bpseudonym\b", "internal word"),
@@ -413,7 +415,7 @@ the row's facts as {{f12}} (the id in braces, no spaces); the build fills them. 
 fact. You may type system names ({systems}) and "eCat", "iPad", \
 "SuperCat", "Admin Console", "FTP site".
 - Never: "this page", "we", "I", "us", "our"; field names (ImageFileName, DefaultPriceCode); "story" (say \
-description), "option group" or "option code" (say list of choices, choice); line numbers; setting names; "since at \
+description), "option code" (say choice; "option group" is fine); line numbers; setting names; "since at \
 least"; "this period"; "make the change" without saying which; "stays unflagged".
 - The client's systems are "your" (your ERP, your catalog system). Who acts is "SuperCat" or "your team".
 - Short: head at most {head} words, source at most {source}, all steps together at most {steps}, each choice at most \

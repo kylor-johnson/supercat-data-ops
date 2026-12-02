@@ -3074,7 +3074,9 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
     notes = [_say_known(pg, k) for k in _match_known(known, "orders", "note", used)]
     _waiting_rows(pg, line, fresh, older, erp, inputs, known, used)
     if quotes_:
-        _quotes_row(pg, line, quotes_, erp, inputs)
+        sent_q = (None if o.get("by_type") is None else  # quotes the ERP took: answers "should quotes go there?"
+                  sum(int(bt.get("exported") or 0) for bt in o["by_type"] if _noun(bt) == "quote"))
+        _quotes_row(pg, line, quotes_, erp, inputs, sent_q)
     if went:
         line["support"].append(_went_detail(pg, went, erp))
     line["support"] += notes  # what tickets already say about these orders: for support, never the lead (LOCKED 52(d))
@@ -3152,7 +3154,7 @@ def _order_head(pg, w, key=("total", "created_at", "bill_to_company_name"), writ
     return P.text("orders.head", total=float(w[key[0]] or 0), noun=_noun(w), customer=cust, day=when), cites
 
 
-def _quotes_row(pg, line, qs, erp, inputs=None) -> None:
+def _quotes_row(pg, line, qs, erp, inputs=None, sent=None) -> None:
     """Quotes that didn't reach the ERP (round 2, Kylor's read of the 11-25a pages, note 8): flagged only where the org
     sends quotes (Skip Non-Confirmed Orders off, order_exporting.rb:113, read live); the row says the setting sends
     them, why these didn't go, and offers turning the setting on. Where the setting is on, eCat never sends a quote and
@@ -3189,7 +3191,7 @@ def _quotes_row(pg, line, qs, erp, inputs=None) -> None:
     r = row7(pg, "confirm", "row.quotes_waiting", {"n": len(qs), "total": total, "first": qs[0]["created_at"],
                                                    "last": qs[-1]["created_at"], "erp": erp, "why_": why_,
                                                    "one": _d(qs[0]["created_at"]) == _d(qs[-1]["created_at"]),
-                                                   "face_text": ""},
+                                                   "face_text": "", "sent": sent},
              cites, conds="resend", record=_on_record(pg, pg.known, None, "quotes"))
     txt = r["text"].split("\n")
     r["face"] = sorted(set(r["face"]) | {i for i, x in enumerate(txt) if x.startswith("Your eCat is set")})

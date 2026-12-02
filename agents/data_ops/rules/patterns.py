@@ -1313,7 +1313,12 @@ FACE_BANNED = ("catalog system", "never arrived", "on credit hold there", "busy 
                "names Details shows", "fixes its name itself", "fixes their names itself", "would be undone by",
                "connection drops", "choices file", "choice file", "is damaged", "the damaged one",
                "finds out what sends this file", "didn't finish uploading", "brings it back", "brings them back",
-               "fixed for good")
+               "fixed for good",
+               # 12-02, Kylor's Candidate 3 marks: the cause goes in the head; these phrases he stuck on
+               "didn't go in", "don't use this file", "options list", "option lists", "as Details lists",
+               "busy saving something else", "the reason is lost", "fills in its name itself",
+               "fills in the names itself", "links it itself", "links them itself", "slightly different name",
+               "warehouse question", "product list", "not in eCat: the next")
 
 
 def face_banned_hits(text: str) -> list[str]:

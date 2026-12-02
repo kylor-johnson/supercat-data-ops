@@ -4,36 +4,43 @@ One block, the fields of `plan/PROCESS_REVIEW_PLAN.md` §10. Older blocks go to 
 word for word, the same day (the 19 blocks up to this one moved there on 2026-11-18). Standing rules are in
 `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-12-02, late: Kylor's Candidate 2 marks applied in code; Candidate 3 frozen; no model spend)
+## Current state (2026-12-02, night: Kylor's Candidate 3 marks applied in code; Candidate 4 frozen; no model spend)
 
-1. **Date and title.** 2026-12-02, Mac mini. Kylor marked Candidate 2 (32 rows, 25 notes; private
-   `marks/candidate2_2026-12-02c3_2026-12-02.json`) and said: push back where needed; every fix wholesale, never one row.
-2. **Where.** Branch `do/client-voice`, pushed, not merged. Tests: client voice 24/24, fixed wording 11/11; suites
-   below. Name scan of the diff: no client names (one real item code in a docstring replaced).
-3. **Orders: drafts or real? Verified live (read-only, 5 orders, 3 orgs).** Every "not saved" order was submitted: the
-   server logged the Submit, the iPad's copy says submitted, no order exists in eCat under its number, its internal id or
-   as a re-entered order for the customer. Renumbered edits (001 to 001-1) are followed by the internal id already
-   (BC-DO-06). The warehouse order is saved, so submitted; Warehouse is required but assigned to 12 of 14 rep groups, and
-   the rep's group is one of the 2 without it. Order Recovery is open to client admins (server `SharedOrderDraftRecoveries
-   Controller`, `require_admin`; sidebar permission `org_admin`).
-4. **Fixed in code for every client** (`fixed_wording.py`, `client_voice.actions`, `patterns.FACE_BANNED`): order heads
-   say who stopped the order (the ERP turned it down / eCat held it back); not-saved orders name Order Recovery and the
-   order number, no guessed cause; warehouse names the groups the iPad doesn't ask; quotes reworded (fixed now); the
-   customer rows say eCat's rule (price list, full address, email, 60 characters); a hand file's fix warns that a
-   re-sent file brings the old value back; "change it there, not in eCat" replaces "would be undone by it"; pictures say
-   the images folder and what "already has" means, with an example; the unreadable picture drops "damaged"; refused
-   picture names say renaming needs the pictures too; text cut short shows what reps see and miss; empty option lists
-   and missing long descriptions (no "story", no "choices file"); a stopped Sales Portal file says Sales Portal, not the
-   iPad (invoice_data.csv is "Portal Invoices"); "SuperCat finds out what sends this file" only for a file that stopped.
-   Gold rows regenerated (private `make_v3.py`: 19 fixed, 2 by hand). The marking sheet shows each page's data date.
-5. **Candidate 3 frozen** (no model): private `reports/candidate3_2026-12-02c4/`, sheet
-   `mark_candidate3_2026-12-02c4.html` (`--only-new`): 42 rows, 32 changed since he marked them, 10 not read; 41
-   re-worded in code since the checks ran (flagged). **Stale data:** every page is built from the November 19 reads.
-   Two of his rows are already fixed by the client (L7's customer came in from November 25; L9's 3 customers on
-   November 24). **Next action:** Kylor's call on fresh live reads before the next build (by hand through the Postgres
-   MCP, about 12 reads a client, no model tokens), then the checks recalibrated on his marks before any model spend.
+1. **Date and title.** 2026-12-02, Mac mini. Kylor marked Candidate 3 (37 rows, 29 fully marked; private
+   `marks/candidate3_2026-12-02c4_2026-12-02.json`): "way better", but the head must say what is broken AND why ("you
+   bury why it's being turned down below"). Push back where needed; every fix for every client.
+2. **Where.** Branch `do/client-voice`, pushed, not merged. Tests: fixed wording 15/15, client voice 24/24, page gates,
+   golden set 533/533, path gate, charter lint. Name scan of the diff: client names removed from comments; the 3 hits
+   left are two short variable names that match client codes, there before this wave.
+3. **Verified live today (read-only, orgs one at a time).** Warehouse: the order field is still unticked for 2 of 14
+   groups; what Kylor saw on the group page is its Distribution Center setting (All), a different thing. The 4
+   "reason lost" L7 orders: eCat kept only "non-200 status code"; 3 are $0 orders from Aug 5, one with no items; the
+   4th first failed for a blank customer number. Option groups A-RUF, A-RUF2, N-RUF2: still empty (reloaded today),
+   used by about 17, 17 and 9 products. The L1 $8,800 order is Confirmed, not a quote. Quotes: L7's ERP took 95 quotes
+   since May (so quotes belong there); L2 had 1 quote, never sent. L2's customers file is uploaded by hand (Nov 3,
+   Nov 24, today), not the product pull; today's file still has the 17 with no price list. L4's .failed picture is
+   512 KB (not empty); eCat records no reason.
+4. **Fixed in code for every client** (`fixed_wording.py`, `import_account.py`, `refresh_fixed.py`, `client_voice.NEVER`,
+   `patterns.FACE_BANNED`): every order head ends "because <reason>" (ERP turned down / eCat didn't send); the why line
+   is the so-what ("no record of it in <ERP>"); not-saved orders say "so <ERP> has no record of it"; held orders say when
+   the customer reaches eCat from the customers file's own rhythm (next file, or upload again), then the number goes on
+   the order; warehouse names the order field's page, not the group's Distribution Center setting; "reason lost" says
+   the ERP sent back an error code and counts the $0 orders; quotes name each reason and say whether the ERP has taken
+   this client's quotes (new `sent` slot from the orders read's by-type counts; backfilled for built runs); customers
+   say the cause in the head and, when the gaps differ, what each customer is missing; pictures say why in the head
+   (no picture name / no picture under that name), what "almost the same name" means, "products file" not "product
+   list"; the unreadable picture asks for a new copy; option groups use the eCat word ("option group" allowed; "option
+   code" stays out); the picture limit is fixed wording (turn on 12 and load the latest file again); "not in eCat: the
+   next ..." dropped; "Reps' iPads don't use this file" dropped. A bug fixed on the way: the ship-to quote reason kept
+   a trailing comma on the customer number. Gold rows regenerated (private `make_v3.py`: 20 fixed, 1 by hand).
+5. **Candidate 4 frozen** (no model): private `reports/candidate4_2026-12-02c5/`, sheet
+   `mark_candidate4_2026-12-02c5.html` (`--only-new`): 39 rows. Still built on the November 19 reads.
+   **Pushed back, not changed:** L10's two picture rows stay separate (different cause, different fix; the heads now
+   say which); L1 is a confirmed order; L2's customers are a hand upload, not the API.
+   **Next action:** Kylor's marks on Candidate 4; his call on fresh live reads before the next build.
 6-7. Unchanged (LOCKED 57 note; the round's question: would Kylor send it on one read).
-8. **Reads.** 14 read-only Postgres reads (orgs 287, 302, 120, 76, 121: orders, drafts, customers, image names, order
-   fields, import events); supercat_server read with `git show origin/master` only.
-9. **Tokens today.** Marks gate 221k (of 300k); Candidate 2 969k (482k + 487k, each under its 500k cap); this wave 0.
+8. **Reads.** About 14 read-only Postgres reads today for this wave (L1, L2, L7, L10: order fields and groups,
+   orders and export errors, option groups and products, order types by export, customers import events);
+   supercat_server read with `git show origin/master` only.
+9. **Tokens today.** Marks gate 221k (of 300k); Candidate 2 969k (each run under its 500k cap); this wave 0.
 10-11. Unchanged, plus field 5.

@@ -288,9 +288,19 @@ whether the reader is now stricter than he is.
 His 25 notes, and the same note carried to every row of its kind. Verified live first: the flagged orders are real
 submits, not drafts (the server's submit log, the iPad's submitted flag, nothing saved under any number). Pushed back:
 the ship-to order had a ship-to; Infor lacks it for that customer, so a required field wouldn't have stopped it; the
-option lists are option groups, not SmartLists; whether Bluelink takes quotes as quotes is a question for the client and
+option lists are option groups, not SmartLists; whether L7's ERP takes quotes as quotes is a question for the client and
 the connection. Fixed for every client in `fixed_wording.py` (orders, customers, pictures, text cut short, option lists,
 long descriptions, stopped Sales Portal files, quotes), in `client_voice.actions` (the find-out choice only for a
 stopped file) and `patterns.FACE_BANNED`. Found on the way: every page is from the November 19 reads, so two of his rows
 were already fixed by the client; the sheet now shows each page's data date. Candidate 3 frozen from Candidate 2 by
 `refresh_fixed.py`. Next: his call on fresh reads before the next build.
+
+## Kylor's Candidate 3 marks, applied in code (2026-12-02, night; no model spend)
+
+His rule: the head says what is broken and why; the why line holds the so-what. Applied by kind in `fixed_wording.py`
+for every client (orders, quotes, customers, pictures, option groups, the unreadable picture, the picture limit), with
+tests per note in `test_fixed_wording.py` and his rejected phrases in `patterns.FACE_BANNED`. New data on the quotes
+row: how many quotes the ERP has taken (`sent`, from the orders read's by-type counts), so the row answers "should
+quotes go there?" from the data. Pushed back: the two picture rows stay separate (different cause and fix); L1 is a
+confirmed order; L2's customers file is a hand upload. Candidate 4 frozen for his marks
+(`reports/candidate4_2026-12-02c5/`).

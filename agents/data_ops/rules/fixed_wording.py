@@ -101,12 +101,11 @@ def _fix_at_source(kind: str, sys_: str, thing: str, it: str, rhythm: str = "") 
     """The one fix line for a value that comes in with a file, by how that file arrives (Kylor's Nov 30 rule: the fix
     follows the source; by hand, a fix holds; from a system, a change made only in eCat is undone)."""
     when = f" ({rhythm})" if rhythm else ""
+    # Kylor 12-02 (Candidate 3): "why do we need the 'not in eCat' wording?" "in {sys_}" already says where
     if kind in ("pull", "supercat_pull"):
-        return (f"Fix: your team corrects {it} in {sys_}, and SuperCat's next pull{when} brings the change in. "
-                f"Change it there, not in eCat: the next pull replaces whatever eCat has.")
+        return f"Fix: your team corrects {it} in {sys_}, and SuperCat's next pull{when} brings the change in."
     if kind in ("auto", "your_system"):
-        return (f"Fix: your team corrects {it} in {sys_}, and the next file{when} brings the change in. "
-                f"Change it there, not in eCat: the next file replaces whatever eCat has.")
+        return f"Fix: your team corrects {it} in {sys_}, and the next file{when} brings the change in."
     if kind in ("built", "supercat_built"):
         return f"Fix: send SuperCat {thing}. SuperCat updates your list and brings it in."
     return (f"Fix: your team corrects {it} and uploads the file again. Or send SuperCat {thing}; correct it at "
@@ -135,17 +134,21 @@ def _choices(acts: list[dict], words: dict, n: int = 1) -> dict:
 
 PROBLEMS = (  # eCat's refusal (its message text) -> (what the customer has, what to send, eCat's rule in plain words)
     (r"Default price code can't be blank", "no price list", "the price list",
-     "eCat only takes a customer that has a price list, because the price list sets the prices reps see for them"),
-    (r"Buyer email is invalid", "an email address that isn't complete", "the right email",
-     "eCat only takes a customer whose email address is complete"),
+     "eCat needs a price list for each customer, because it sets the prices reps see"),
+    (r"Buyer email is invalid", "an incomplete email address", "the right email",
+     "eCat needs each customer's email address to be complete"),
     (r"Billing address2 is too long \(maximum is (\d+) characters\)",
-     "a longer one", "a shorter second address line",
-     r"eCat only takes a customer whose second address line fits in \1 characters"),
+     r"a second address line over \1 characters", "a shorter second address line",
+     r"eCat takes up to \1 characters on the second address line"),
     (r"Billing state can't be blank", "no billing state", "the billing state",
-     "eCat only takes a customer with a full billing address"),
+     "eCat needs a full billing address for each customer"),
     (r"Billing post code can't be blank", "no billing postcode", "the billing postcode",
-     "eCat only takes a customer with a full billing address"),
+     "eCat needs a full billing address for each customer"),
 )
+VALUE_WORDS = {  # the build's short form of the same refusals (records' values) -> what the customer has
+    "default price code blank": "price list", "billing state blank": "billing state",
+    "billing post code blank": "billing postcode", "buyer email blank": "email address",
+}
 
 
 def _problem(text: str) -> tuple[str, str, str]:
@@ -166,34 +169,61 @@ def _problem(text: str) -> tuple[str, str, str]:
     return j(has), j(list(dict.fromkeys(send))), (rules[0] if len(rules) == 1 else "")
 
 
+def _missing_by_customer(values: dict) -> str | None:
+    """'C0946 has no billing state, billing postcode or price list; C0961 and C0962 have no billing postcode' (Kylor on
+    L9, 12-02: "like what is missing, this is wildly unhelpful"). None when a value isn't a known blank."""
+    groups: dict[tuple, list] = {}
+    for cid, v in values.items():
+        parts = [p.strip() for p in re.split(r",| and ", v or "") if p.strip()]
+        words = [VALUE_WORDS.get(p) for p in parts]
+        if not words or None in words:
+            return None
+        groups.setdefault(tuple(words), []).append(cid)
+    if len(groups) > 3:
+        return None
+    out = []
+    for words, ids in groups.items():
+        miss = words[0] if len(words) == 1 else ", ".join(words[:-1]) + " or " + words[-1]
+        out.append(f"{_list(ids)} {_it(len(ids), 'has', 'have')} no {miss}")
+    return "; ".join(out)
+
+
 def customers(acc, line, r, src, acts, sys_):
+    """The head says what's wrong and why (Kylor, 12-02 on Candidate 3: "if im reading that quickly ... id be confused
+    what is broken"): the customers aren't on the iPads because of the value; the why line is eCat's rule."""
     rs, rec = r.get("reply_src") or {}, r.get("records") or {}
     g = rs.get("groups") or {}
     ids = rec.get("all") or [g.get("customer")]
     n = rec.get("n") or len(ids)
     has, send, rule = _problem(g.get("problems"))
-    lead = f"{rule}. " if rule else ""  # every rule starts "eCat ..."
+    kind = {"supercat_pull": "pull", "your_system": "auto", "supercat_built": "built"}.get(src["kind"], "hand")
+    where = "your customers file" if kind in ("hand", "built") else sys_
+    after = f"Until it's fixed, reps can't find {_it(n, 'it', 'them')} or order for {_it(n, 'it', 'them')}."
     if n > 1:
-        vals = set((rec.get("values") or {}).values())
-        same = len(vals) <= 1
-        head = (f"{n} customers aren't on your reps' iPads, so reps can't find them or order for them: "
-                f"{_list(ids, n)}.")
-        why = (f"{lead}In your customer list these have {has}." if same else
-               "In your customer list each one is missing a value eCat needs to take a customer (Details lists what, "
-               "for each).")
+        vals = rec.get("values") or {}
+        same = len(set(vals.values())) <= 1
+        if same:
+            head = (f"{n} customers aren't on your reps' iPads because they have {has} in {where}: "
+                    f"{_list(ids, n)}.")
+            why = f"{rule}. {after}" if rule else after
+        else:
+            each = _missing_by_customer(vals)
+            if not each:
+                return None
+            head = (f"{n} customers aren't on your reps' iPads because {where} leaves out values eCat needs: "
+                    f"{each}.")
+            why = f"eCat needs a price list and a full billing address for each customer. {after}"
         thing = f"{send} for each" if same else "the missing values for each"
         it = "them"
     else:
-        head = f"Customer {ids[0]} isn't on your reps' iPads, so reps can't find it or order for it."
         m = re.search(r'In the file: [^"]*"([^"]+)"', r.get("text") or "")
         guess = re.search(r'is it "([^"]+)"\?', r.get("text") or "")
-        why = (f"{lead}This one has {has}" if lead else f"In your customer list it has {has}") + \
-            (f': "{m.group(1)}".' if m else ".")
+        head = f"Customer {ids[0]} isn't on your reps' iPads because it has {has} in {where}."
+        why = (f'It reads "{m.group(1)}". ' if m else f"{rule}. " if rule else "") + after
         thing = send + (f' (probably "{guess.group(1)}")' if guess else "")
         it = "it" + (f' (probably "{guess.group(1)}")' if guess else "")
-    kind = {"supercat_pull": "pull", "your_system": "auto", "supercat_built": "built"}.get(src["kind"], "hand")
     fix = _fix_at_source(kind, sys_, thing, it, src.get("rhythm") or "")
-    words = {"self": (f"Your team corrects your customer list and uploads it again." if kind == "hand" else
+    words = {"self": (f"Your team corrects your customers file and uploads it again." if kind == "hand" else
                       f"Your team corrects {'it' if n == 1 else 'them'} in {sys_}."),
              "send": f"Your team sends SuperCat {thing}. Attach the list:",
              "_right": f"No change: {_it(n, 'this customer doesn', 'these customers don')}'t need to be on the iPads."}
@@ -208,8 +238,9 @@ def product_no_category(acc, line, r, src, acts, sys_):
     if not item:
         return None
     kind, rhythm = products_feed(acc)
-    head = f"Product {item} isn't in any category, so reps browsing by category on the iPad won't find it."
-    why = f"Its category comes from that product's category field in {sys_}, which is empty."
+    head = (f"Product {item} isn't in any category because its category field in {sys_} is empty, so reps browsing by "
+            f"category on the iPad won't find it.")
+    why = f"Its category comes from {sys_}."
     fix = _fix_at_source(kind, sys_, "the category it belongs in", "the product's category field", rhythm)
     words = {"self": f"Your team fills in the product's category field in {sys_}.",
              "_right": "No change: this product is meant to be in no category."}
@@ -238,6 +269,25 @@ def picture_name_refused(acc, line, r, src, acts, sys_):
                      f"SuperCat the {_it(n, 'picture', 'pictures')} under the new {_it(n, 'name', 'names')}.",
              "_right": f"No change: {_it(n, 'this picture isn', 'these pictures aren')}'t needed."}
     return head, why, [fix], _choices(acts, words, n)
+
+
+def picture_limit(acc, line, r, src, acts, sys_):
+    """A product with more pictures than eCat shows (Kylor on L11, 12-02: "so simple it's overly worded"; the fix is
+    SuperCat turning on 12 and loading the latest products file again, or leaving it)."""
+    g = (r.get("reply_src") or {}).get("groups") or {}
+    item, mx, imgs = g.get("item"), g.get("max"), [x.strip() for x in (g.get("images") or "").split(",") if x.strip()]
+    if not (item and mx and imgs):
+        return None
+    total, k = int(mx) + len(imgs), len(imgs)
+    head = (f"Product {item} has {total} pictures, but the iPad shows only {mx}, so reps don't see {_list(imgs)}.")
+    why = f"eCat shows {mx} pictures per product unless SuperCat turns on 12."
+    fix = (f"Fix: SuperCat turns on 12 pictures per product and loads your latest products file again, so "
+           f"{_it(k, 'it shows', 'they show')}.")
+    words = {"setting:enable_twelve_product_images": "SuperCat turns on 12 pictures per product and loads your latest "
+                                                     "products file again.",
+             "self": f"Your team takes {_list(imgs)} off {item} in the products file and uploads it again.",
+             "_right": f"No change: {mx} pictures are enough for this product."}
+    return head, why, [fix], _choices(acts, words)
 
 
 def _feed_of(line: dict) -> tuple[str, str]:
@@ -280,24 +330,23 @@ def text_cut(acc, line, r, src, acts, sys_):
 
 
 def option_groups_empty(acc, line, r, src, acts, sys_):
-    """Option groups with no options (Kylor on L10, 12-02: "what is a Choice file?"; these are option groups, not
-    SmartLists, and Admin Console shows them)."""
+    """Option groups with no options (Kylor on L10, 12-02: "what is a Choice file?"; then on Candidate 3: "what are
+    option lists??? you mean options? option groups?": the eCat word his admins know is option group)."""
     rec = r.get("records") or {}
     ids, n = rec.get("all") or [], rec.get("n") or 0
     if not ids:
         return None
     lines = [re.match(r"line (\d+)", v).group(1) for v in (rec.get("values") or {}).values() if re.match(r"line \d+", v)]
-    head = (f"{_it(n, 'An options list is', f'{n} options lists are')} empty: {_list(ids, n)}. These are the lists "
-            f"a rep picks from when ordering, such as fabrics or finishes, so a product that uses one gives the rep "
-            f"nothing to pick.")
-    why = (f"The file of option lists your team uploads has no options for {_it(n, 'it', 'them')}"
-           + (f" (line{_it(len(lines), '', 's')} {_list(lines)})" if lines else "")
-           + ". Admin Console → Products → Options shows each list and what it holds.")
+    at = f" (line{_it(len(lines), '', 's')} {_list(lines)})" if lines else ""
+    head = (f"{_it(n, 'An option group is', f'{n} option groups are')} empty because your option groups file lists "
+            f"no options for {_it(n, 'it', 'them')}{at}: {_list(ids, n)}.")
+    why = (f"A product that uses {_it(n, 'it', 'one of them')} offers the rep that choice, such as a fabric, with "
+           f"nothing to pick. Admin Console → Products → Options shows each group.")
     kind, rhythm = _feed_of(line)
-    fix = _fix_at_source(kind, sys_, "each list's options, or which lists to remove", "the lists", rhythm)
-    words = {"send": "Your team sends SuperCat each list's options, or which lists to remove. Attach them:",
-             "self": "Your team adds the options in that file and uploads it again.",
-             "_right": f"No change: {_it(n, 'this list is', 'these lists are')} meant to be empty."}
+    fix = _fix_at_source(kind, sys_, "each group's options, or which groups to remove", "the option groups", rhythm)
+    words = {"send": "Your team sends SuperCat each group's options, or which groups to remove. Attach them:",
+             "self": "Your team adds the options in the option groups file and uploads it again.",
+             "_right": f"No change: {_it(n, 'this group is', 'these groups are')} meant to be empty."}
     return head, why, [fix], _choices(acts, words, n)
 
 
@@ -335,7 +384,7 @@ def stopped_portal_file(acc, line, r, src, acts, sys_):
     from datetime import date
     last = date.fromisoformat(sl["last"]).strftime("%B %-d")
     head = (f"Your {line['file'].lower()} file stopped arriving on {last}, so the Sales Portal shows no {shows} after "
-            f"that. Reps' iPads don't use this file.")
+            f"that.")  # Kylor 12-02: "wtf does this mean: Reps' iPads don't use this file" (dropped)
     why = (f"It came in {sl.get('every') or 'regularly'} until {last}. SuperCat doesn't know yet whether your team sent "
            f"it by hand or your own system sent it.")
     fix = ("Fix: SuperCat finds out what sent it and tells your team how to get it coming again. If your team sent it "
@@ -350,76 +399,94 @@ def stopped_portal_file(acc, line, r, src, acts, sys_):
 
 
 def pictures(acc, line, r, src, acts, sys_):
+    """Products with no picture. The head says why (Kylor, 12-02 on Candidate 3: what's broken and why, on one read):
+    no picture name at all (row.pic_unnamed), or a name SuperCat has no picture under (row.pic_named). The two stay
+    separate rows because the cause and the fix differ (his L10 question: "why are they separate?")."""
     rs, rec, p = r.get("reply_src") or {}, r.get("records") or {}, r.get("pattern")
     g = rs.get("groups") or {}
     items, n = rec.get("all") or [], rec.get("n") or 0
     if not items or not n:
         return None
-    head = f"{n} {_it(n, 'product shows', 'products show')} no picture on the iPad: {_list(items, n)}."
+    show = f"{n} {_it(n, 'product shows', 'products show')} no picture on the iPad"
     kind, rhythm = products_feed(acc)
+    no_need = f"No change: {_it(n, 'this product doesn', 'these products don')}'t need pictures."
     if rs.get("link"):  # pictures come by web link from the client's system: the fix is the link, never a file
         when = f" {rhythm}" if rhythm else ""
         if p == "row.pic_named":
-            why = (f"SuperCat pulls your products from {sys_}{when}. It gives a picture web address for "
-                   f"{_it(n, 'this product', 'each of these')}, but the address doesn't open a picture.")
-            fix = (f"Fix: your team corrects the picture {_it(n, 'address', 'addresses')} in {sys_} (Details lists each), "
-                   f"and SuperCat's next pull brings the pictures in. Change them there, not in eCat: the next pull "
-                   f"replaces whatever eCat has.")
+            head = (f"{show} because the picture web address {sys_} gives for {_it(n, 'it', 'each')} doesn't open a "
+                    f"picture: {_list(items, n)}.")
+            why = f"SuperCat pulls your products from {sys_}{when}, picture addresses included. Details lists each address."
+            fix = (f"Fix: your team corrects the picture {_it(n, 'address', 'addresses')} in {sys_}, and SuperCat's "
+                   f"next pull brings the pictures in.")
             self_ = f"Your team corrects the picture addresses in {sys_}."
         else:
-            why = f"SuperCat pulls your products from {sys_}{when}, and the picture field is empty for {_it(n, 'this product', 'these')}."
+            head = (f"{show} because {_it(n, 'its', 'their')} picture field in {sys_} is empty: {_list(items, n)}.")
+            why = f"SuperCat pulls your products from {sys_}{when}, picture addresses included."
             fix = (f"Fix: your team fills in the picture field for {_it(n, 'it', 'each')} in {sys_}, with the web "
-                   f"address of {_it(n, 'its', 'each')} picture, and SuperCat's next pull brings the pictures in. "
-                   f"Change them there, not in eCat: the next pull replaces whatever eCat has.")
+                   f"address of {_it(n, 'its', 'each')} picture, and SuperCat's next pull brings the pictures in.")
             self_ = f"Your team fills in the picture fields in {sys_}."
-        words = {"self": self_, "_right": f"No change: {_it(n, 'this product doesn', 'these products don')}'t need pictures."}
-        return head, why, [fix], _choices(acts, words, n)
+        return head, why, [fix], _choices(acts, {"self": self_, "_right": no_need}, n)
     ours = _n(g.get("rename") or 0) + _n(g.get("inecat") or 0)
     need = _n(g.get("nowhere") or 0)
     if not need:
         return None
-    if ours:
-        ex = _have_example(r)
-        has = (f"SuperCat already has the picture for {ours} of them" + (f" ({ex})" if ex else "") +
-               f" and fills in {_it(ours, 'its name', 'the names')} itself" if p == "row.pic_unnamed" else
-               f"SuperCat already has {ours} of them under a slightly different name" + (f" ({ex})" if ex else "") +
-               f" and links {_it(ours, 'it', 'them')} itself")
-        why = f"{has}. For the other {need}, SuperCat has no picture."
+    ex = _have_example(r) if ours else None
+    if p == "row.pic_unnamed":
+        head = (f"{show} because your products file gives {_it(n, 'it', 'them')} no picture name: "
+                f"{_list(items, n)}.")
+        if ours:
+            item, file = (ex[1], ex[2]) if ex and ex[0] == "named" else ("", "")
+            names = _it(ours, "that name", "those names (Details lists each)")
+            adds = (f"SuperCat adds {_it(ours, 'it', 'them')} to your products file" if kind == "built" else
+                    f"put {names} in the picture field in {system_name({'sys': ''}, r, line, acc)}" if kind in ("pull", "auto")
+                    else f"put {names} in the ImageFileName column")
+            why = (f"{_it(ours, f'{item or 1} already has its picture', f'{ours} already have pictures')} on "
+                   f"SuperCat's FTP site" + ((f' (such as "{file}")' if ours > 1 else f' as "{file}"') if file else "")
+                   + f"; {adds}. The other {need} have none.")
+        else:
+            why = f"SuperCat has no picture for {_it(n, 'it', 'them')} either."
     else:
-        why = f"SuperCat has no picture for {_it(n, 'it', 'them')}."
+        head = (f"{show} because SuperCat has no picture under the name your products file gives "
+                f"{_it(n, 'it', 'each')}: {_list(items, n)}.")
+        if ours:
+            eg = (f' (\"{ex[1]}\" where your products file says \"{ex[2]}\")' if ex and ex[0] == "rename" else "")
+            why = (f"{_it(ours, '1 is', f'{ours} are')} there under almost the same name{eg}; SuperCat renames "
+                   f"{_it(ours, 'it', 'them')} to match. The other {need} have none.")
+        else:
+            why = f"SuperCat has no picture for {_it(n, 'it', 'them')} under any name. Details lists the name each needs."
     pics = _it(need, "the picture", f"the {need} pictures")
     first = _named_example(r)
-    named = (f"named by item code" if p == "row.pic_unnamed" else  # no name yet: SuperCat names them in the list
-             f"each named as your product list names it" + (f' (for example "{first}")' if first else "")
-             + ", as Details lists")
+    named = ("named by item code" if p == "row.pic_unnamed" else
+             "each named as your products file names it" + (f' (for example "{first}")' if first else "")
+             + "; Details lists each name")
     fix = f"Fix: send SuperCat {pics}. Or {FTP_SELF.replace('them', _it(need, 'it', 'them'), 1)}, {named}."
     if p == "row.pic_named":
-        self_ = (f"Your team uploads {pics} to the images folder on SuperCat's FTP site, each named as your product "
-                 f"list names it.")
+        self_ = (f"Your team uploads {pics} to the images folder on SuperCat's FTP site, each named as your products "
+                 f"file names it.")
     elif kind == "built":
-        self_ = f"Your team uploads {pics} to SuperCat's FTP site, named by item code; SuperCat puts the names in your product list."
+        self_ = f"Your team uploads {pics} to SuperCat's FTP site, named by item code; SuperCat adds the names to your products file."
     elif kind in ("pull", "auto"):
         self_ = (f"Your team uploads {pics} to SuperCat's FTP site and fills in each product's picture field in "
                  f"{system_name({'sys': ''}, r, line, acc)} with that name.")
     else:
         self_ = (f"Your team uploads {pics} to SuperCat's FTP site and puts each name in the ImageFileName column of "
-                 f"your product list.")
+                 f"your products file.")
     words = {"send": f"Your team sends SuperCat {pics} (files or links), by item code. Attach them:",
-             "self": self_,
-             "_right": f"No change: {_it(n, 'this product doesn', 'these products don')}'t need pictures."}
+             "self": self_, "_right": no_need}
     return head, why, [fix], _choices(acts, words, n)
 
 
-def _have_example(r: dict) -> str:
-    """One picture SuperCat already has, as Details shows it: '"ab12_0.jpg" for AB12'."""
+def _have_example(r: dict):
+    """One picture SuperCat already has, as Details shows it: ('named', 'AB12', 'ab12_0.jpg') for a product with no
+    picture name, ('rename', 'ab12.jpeg', 'ab12.jpg') for one named slightly differently; None when Details has none."""
     t = " ".join(d.get("text") or "" for d in r.get("details") or [])
     m = re.search(r'(\S+) \(\S+ → "([^"]+)"\)', t)
     if m:
-        return f'"{m.group(2)}" for {m.group(1)}'
+        return ("named", m.group(1), m.group(2))
     m = re.search(r'\(rename "([^"]+)" to "([^"]+)"\)', t)
     if m:
-        return f'for example "{m.group(1)}" for "{m.group(2)}"'
-    return ""
+        return ("rename", m.group(1), m.group(2))
+    return None
 
 
 def _named_example(r: dict) -> str:
@@ -429,15 +496,16 @@ def _named_example(r: dict) -> str:
 
 
 def pic_left(acc, line, r, src, acts, sys_):
+    """A picture eCat set aside as .failed (Kylor on L4, 12-02: "if you're unable to figure it out, that is fine, but
+    just explain we need a new image"). eCat doesn't record why; the file isn't empty (FTP listing), so no cause."""
     m = re.search(r'"([^"]+?)\.(jpe?g|png|gif)\.failed"', r.get("text") or "", re.I)
     if not m:
         return None
-    head = f"Product {m.group(1)} shows no picture on the iPad, because eCat couldn't open its picture file."
-    why = ("eCat couldn't read the picture file and set it aside; it doesn't record why. A new copy saved as a .jpg "
-           "fixes it, and nothing else needs changing.")
-    fix = ("Fix: open the picture, save it again as a .jpg and send SuperCat that copy (attach it below). SuperCat puts "
-           "it in place of the one eCat couldn't read.")
-    words = {"send": "Your team sends SuperCat a fresh copy of the picture. Attach it:",
+    name = f"{m.group(1)}.{m.group(2)}"
+    head = f"Product {m.group(1)} shows no picture on the iPad because eCat couldn't open its picture file, {name}."
+    why = "The file is on SuperCat's FTP site, but eCat can't read it and doesn't say why. A new copy of the picture fixes it."
+    fix = "Fix: send SuperCat a new copy of the picture, saved as a .jpg (attach it below). SuperCat puts it in place."
+    words = {"send": "Your team sends SuperCat a new copy of the picture. Attach it:",
              "_right": "No change: this product doesn't need a picture."}
     return head, why, [fix], _choices(acts, words)
 
@@ -447,22 +515,21 @@ def pic_left(acc, line, r, src, acts, sys_):
 
 ONE = re.compile(r"^The \$([\d,]+\.\d\d) order for (.+?) from (\w+ \d+)")
 MANY = re.compile(r"^\$([\d,]+\.\d\d) in (\d+) orders since (\w+ \d+)")
-ERP_REASONS = (  # the ERP's answer (as the build words it) -> (why, the team's fix, what SuperCat needs)
+# Kylor, 12-02 on Candidate 3: the head says what is broken AND why ("<ERP> turned down the $X order ... and then
+# you bury why it's being turned down below"). So each reason is a clause the head ends with ("because ..."); the why
+# line carries the so-what (no record in the ERP, the office can't ship or invoice it).
+ERP_REASONS = (  # the ERP's answer (as the build words it) -> (the head's because-clause, the team's fix, what SuperCat needs)
     (r"the customer is on credit hold in (.+)",
-     "{erp} turned it down because the customer is on credit hold in {erp}.",
-     "take the credit hold off in {erp}", None),
+     "the customer is on credit hold in {erp}", "take the credit hold off in {erp}", None),
     (r"(.+) doesn't know the promo code on the order",
-     "{erp} turned it down because it doesn't recognize the promo code on the order.",
-     None, "the right promo code, or that it should have none"),
+     "it doesn't recognize the promo code on the order", None, "the right promo code, or that it should have none"),
     (r"(.+) has no ship-to (\S+) for customer (\S+)",
-     "{erp} turned it down because customer {c3} has no ship-to address number {c2} set up in {erp}.",
-     "add that ship-to address in {erp}", "which ship-to address to use"),
+     "customer {c3} has no ship-to address number {c2} set up in {erp}", "add that ship-to address in {erp}",
+     "which ship-to address to use"),
     (r"(.+) was busy with another change when the order arrived.*",
-     "{erp} was busy saving something else when the order arrived, so it didn't take it. Nothing is wrong with the order.",
-     None, None),
+     "it was in the middle of saving another change to the same records at that moment", None, None),
 )
-
-
+BUSY = ERP_REASONS[3][0]
 BOX = {ERP_REASONS[1][0]: "the right promo code", ERP_REASONS[2][0]: "the ship-to address to use"}
 
 
@@ -475,30 +542,28 @@ def _order_reason(r: dict, erp: str):
         if mm:
             sub = {f"c{i}": v for i, v in enumerate(mm.groups(), 1)}
             f = (lambda s: s.format(erp=erp, **sub) if s else s)
-            return f(why), f(team), f(ask), BOX.get(rx)
+            return f(why), f(team), f(ask), BOX.get(rx), rx == BUSY
     return None
 
 
-def _order_head(r: dict, erp: str, by: str = "erp") -> tuple[str, int] | None:
-    """The head says who stopped the order: the ERP turned it down ("erp"), or eCat held it back before sending
-    ("ecat"). Kylor, 12-02: "isn't in Infor" left him asking whether it was ever sent."""
+def _order_what(r: dict) -> tuple[str, int] | None:
+    """'the $8,800 order for X (October 27)' or '4 orders ($11,083.90, June 19 to August 5)', and how many."""
     t = _first_line(r)
     m = ONE.match(t)
     if m:
-        what = f"the {_money(m.group(1))} order for {m.group(2)} ({m.group(3)})"
-        lead = (f"{erp} turned down {what}" if by == "erp" else
-                f"eCat held back {what} and didn't send it to {erp}")
-        return f"{lead}, so the office can't ship or invoice it from there.", 1
+        return f"the {_money(m.group(1))} order for {m.group(2)} ({m.group(3)})", 1
     m = MANY.match(t)
     if m:
         last = [re.search(r"from (\w+ \d+)\.$", d.get("text") or "") for d in r.get("details") or []]
         last = [x.group(1) for x in last if x]
         span = f"{m.group(3)} to {last[-1]}" if last and last[-1] != m.group(3) else m.group(3)
-        n = int(m.group(2))
-        what = f"{n} orders ({_money(m.group(1))}, {span})"
-        lead = f"{erp} turned down {what}" if by == "erp" else f"eCat held back {what} and didn't send them to {erp}"
-        return f"{lead}, so the office can't ship or invoice them from there.", n
+        return f"{m.group(2)} orders ({_money(m.group(1))}, {span})", int(m.group(2))
     return None
+
+
+def _no_record(erp: str, n: int, until: str = "sent again") -> str:
+    return (f"Until {_it(n, 'it is', 'they are')} {until}, {erp} has no record of {_it(n, 'it', 'them')}, so the office "
+            f"can't ship or invoice {_it(n, 'it', 'them')}.")
 
 
 def _order_numbers(r: dict) -> list[str]:
@@ -506,59 +571,89 @@ def _order_numbers(r: dict) -> list[str]:
             for m in [re.match(r"Order (\S+?)[: ]", d.get("text") or "")] if m]
 
 
-QUOTE_REASONS = (  # the build's reason for a group of quotes -> plain words ({n}, {erp})
+def _customers_arrive(acc: dict, n: int = 1) -> str:
+    """When a customer set up in the client's system reaches eCat, from the customers file's own history (Kylor on L7,
+    12-02: "if they send us the customer file each morning then just tell them ... the next day, but if it's
+    intermittent, tell them they need to push us a new customer file, then resubmit")."""
+    ln = next((x for x in acc["lines"] if x["file"] == "Customers"), None)
+    kind, rhythm = _feed_of(ln) if ln else ("hand", "")
+    if kind in ("pull", "auto"):
+        return f"the next customers file{f' ({rhythm})' if rhythm else ''} brings {_it(n, 'it', 'them')} into eCat"
+    return "your team uploads the customers file again, or sends it to SuperCat"
+
+
+QUOTE_REASONS = (  # the build's reason for a group of quotes -> (the because-clause, the team's part); {k} {erp}
     (r"the customer was added on an iPad and has no customer number yet.*",
-     "{n} {were} held: {their} customers, added on an iPad, aren't in {erp} yet"),
+     "{their} customers were added on an iPad and have no {erp} customer number", "set up the {k} customers in {erp}"),
     (r".+ turned the order down, and eCat didn't keep .+",
-     "{erp} turned down {n2}"),
-    (r".+ has no ship-to (\S+) for customer (\S+).*",
-     "{erp} turned {it} down because customer {c2} has no ship-to address number {c1} in {erp}"),
+     "{erp} turned {them} down with no reason eCat could see", None),
+    (r".+ has no ship-to (\S+) for customer ([^\s,]+).*",
+     "customer {c2} has no ship-to address number {c1} in {erp}", "add ship-to address {c1} for customer {c2} in {erp}"),
 )
 
 
 def quotes(acc, line, r, src, acts, sys_):
-    """Quotes that went to the ERP and didn't go in (Kylor on L7, 12-02: the reasons were confusing; whether the ERP
-    can take quotes as quotes is a question for the client and the connection, not one the build can answer)."""
+    """Quotes that went to the ERP and didn't go in. Kylor on L7, 12-02 (Candidate 3): "so they went to <ERP> but
+    'didn't go in'?? ... if they are quotes and we only send orders, then why is there an issue?" and on L2: "what does
+    their team need to fix???", "any other precedents to check around quotes?". So: the head names each reason; the
+    why line says whether the ERP has taken this client's quotes before (the orders read, sent quotes by type), which
+    answers "should quotes go there at all?" from the data instead of asking it."""
     sl = ((r.get("yes_src") or {}).get("slots") or {})
     n, total, erp = sl.get("n"), sl.get("total"), sys_
-    if not n or total is None:
+    if not n or total is None or sl.get("sent") is None:
         return None
+    sent = int(sl["sent"])
     from datetime import date
     d = lambda x: date.fromisoformat(str(x)[:10]).strftime("%B %-d")
     span = d(sl["first"]) if d(sl["first"]) == d(sl["last"]) else f"{d(sl['first'])} to {d(sl['last'])}"
     money = _money(f"{total:,.2f}")
-    parts, held = [], 0
     raw = sl.get("why_") or ""
     groups = re.findall(r"(?:^|; )(\d+): ([^;]+)", raw) or [(str(n), raw)]
+    clauses, teams, held, lost = [], [], 0, 0
     for k, why in groups:
         k = int(k)
-        for rx, words in QUOTE_REASONS:
+        for rx, clause, team in QUOTE_REASONS:
             m = re.fullmatch(rx, why.strip())
             if m:
                 sub = {f"c{i}": v for i, v in enumerate(m.groups(), 1)}
-                parts.append(words.format(n=k, n2=f"the other {k}" if len(groups) > 1 else _it(k, "it", f"all {k}"),
-                                          were=_it(k, "was", "were"), their=_it(k, "its", "their"),
-                                          it=_it(n, "it", "them"), erp=erp, **sub))
-                if "customer was added" in rx:
-                    held = k
+                f = lambda s: s.format(k=k, erp=erp, their=_it(k, "its", "their"), them=_it(k, "it", "them"), **sub)
+                clauses.append((k, f(clause)))
+                if team:
+                    teams.append(f(team))
+                held += k if "customer was added" in rx else 0
+                lost += k if "didn't keep" in rx else 0
                 break
         else:
             return None
-    head = (f"{_it(n, '1 quote', f'{n} quotes')} ({money}, {span}) went to {erp} and didn't go in. Should quotes go "
-            f"to {erp} at all?")
-    why = (f"eCat sends your quotes to {erp} like orders. " + "; ".join(parts) + ".")
-    fix = (f"Fix: if quotes don't belong in {erp}, SuperCat sends only confirmed orders from now on. If they do, "
-           f"tell SuperCat: it checks whether they can go in as quotes"
-           + (f", and the {held} need their customers set up in {erp} first." if held else "."))
+    what = f"{_it(n, '1 quote', f'{n} quotes')} ({money}, {span})"
+    if len(clauses) == 1:
+        head = f"{what} {_it(n, 'isn', 'aren')}'t in {erp} because {clauses[0][1]}."
+    else:
+        head = f"{what} aren't in {erp}: " + ", and ".join(f"{k} because {c}" for k, c in clauses) + "."
+    if sent:
+        why = (f"{erp} has taken {sent} other quotes from eCat, so your quotes do go there. Until these go in, the office "
+               f"can't work from them in {erp}.")
+    else:
+        why = (f"eCat sends your quotes to {erp} like orders, and {erp} hasn't taken one yet. If quotes don't belong "
+               f"there, SuperCat can send only confirmed orders.")
+    parts = []
+    if teams:
+        then = (f"puts the customer numbers on those quotes and sends them" if held else
+                f"sends {_it(n - lost, 'it', 'them')} again")
+        parts.append(f"your team will need to {' and '.join(teams)}; then SuperCat {then}")
+    if lost:
+        parts.append(f"SuperCat sends the {_it(lost, 'other one', f'other {lost}')} again and asks {erp} why if "
+                     f"{_it(lost, 'it fails', 'they fail')}")
+    fix = "Fix: " + ". ".join(x[0].upper() + x[1:] if i else x for i, x in enumerate(parts)) + "."
+    if not sent:
+        fix += f" Or, if quotes don't belong in {erp}, SuperCat sends only confirmed orders from now on."
     words = {"setting:skip_nonconfirmed_orders": f"SuperCat sends only confirmed orders to {erp} from now on. Quotes "
                                                  f"stay in eCat.",
              "_right": f"No change: {_it(n, 'the quote can', 'the quotes can')} stay out of {erp}."}
     if any(a["key"] == "self" for a in acts):
-        words["self"] = (f"Your team sets up the {held} customers in {erp} and resends those quotes from {RESEND}."
-                         if held else f"Your team fixes {_it(n, 'it', 'them')} in {erp} and resends from {RESEND}.")
+        words["self"] = (f"Your team will {' and '.join(teams)}, then resend from {RESEND}." if teams else
+                         f"Your team resends {_it(n, 'it', 'them')} from {RESEND}.")
     return head, why, [fix], _choices(acts, words, n)
-
-
 
 
 def orders(acc, line, r, src, acts, sys_):
@@ -575,40 +670,43 @@ def orders(acc, line, r, src, acts, sys_):
             n = len(many)
         else:
             return None
-        head = (f"{who} {_it(n, 'was', 'were')} submitted on a rep's iPad but never saved in eCat, so "
-                f"{_it(n, 'it', 'they')} didn't go to {erp}" + (" and the office may not have sent those samples."
-                                                                 if samples else f" and the office can't ship {_it(n, 'it', 'them')}."))
+        them = _it(n, "it", "them")
+        # Kylor 12-02 on Candidate 3: "the office can't ship it" -> "so there is no visibility of that order in Infor"
+        head = (f"{who} didn't go to {erp} because eCat received {them} from {_it(n, 'the rep', 'the reps')}' "
+                f"iPad{_it(n, '', 's')} but never saved {them}, so {erp} has no record of {them}.").replace("rep' iPad", "rep's iPad")
         nums = _order_numbers(r)
-        why = (f"eCat received {_it(n, 'it', 'them')} and didn't save {_it(n, 'it', 'them')}. The rep's iPad still "
-               f"has a copy, and eCat's Order Recovery page can restore it.")
-        restore = (f"restores {_it(n, 'it', 'them')} in {ORDER_RECOVERY}: search the order number"
-                   + (f" ({_list(nums)})" if nums else "") + " and click Restore")
+        why = ((f"The office may not have sent those samples. " if samples else "")
+               + f"The iPad{_it(n, ' still has a copy', 's still have copies')}, so eCat's Order Recovery page can "
+               f"restore {them}.")
+        restore = f"{ORDER_RECOVERY}, search " + (_list(nums) if nums else "the order number") + ", click Restore"
         if samples:
-            fix = (f"Fix: if the samples didn't go out another way, your team or SuperCat {restore}. They then go to "
-                   f"{erp} at $0, like any new order.")
+            fix = (f"Fix: if the samples haven't gone out, restore {_it(n, 'it', 'both')}: {restore}. "
+                   f"{_it(n, 'It goes', 'They go')} to {erp} at $0 like any order. SuperCat can do this for you.")
         else:
-            fix = (f"Fix: if {_it(n, 'it is a real order and isn', 'they are real orders and aren')}'t already in "
-                   f"{erp}, your team or SuperCat {restore}. {_it(n, 'It then goes', 'They then go')} to {erp} like "
-                   f"any new order.")
-        words = {"we": f"SuperCat restores {_it(n, 'it', 'them')} from Order Recovery and {_it(n, 'it goes', 'they go')} to {erp}.",
+            fix = (f"Fix: if {_it(n, 'it is a real order', 'they are real orders')} not yet in {erp}, restore "
+                   f"{them}: {restore}. {_it(n, 'It goes', 'They go')} to {erp} like any new order. SuperCat can do "
+                   f"this for you.")
+        words = {"we": f"SuperCat restores {them} from Order Recovery and {_it(n, 'it goes', 'they go')} to {erp}.",
                  "_right": (f"No change: the samples went out another way." if samples else
                             f"No change: {_it(n, 'it is', 'they are')} already in {erp}, or {_it(n, 'it wasn', 'they weren')}'t real.")}
         return head, why, [fix], _choices(acts, words, n)
-    held = p in ("row.no_customer_number", "row.warehouse") or (p == "row.rollup" and "has no customer number" in t)
-    hd = _order_head(r, erp, "ecat" if held else "erp")
-    if not hd:
+    wh = _order_what(r)
+    if not wh:
         return None
-    head, n = hd
+    what, n = wh
     them, it_ = _it(n, "it", "them"), _it(n, "it", "they")
     resend_team = f"Your team sends {them} again from {RESEND}."
     if p == "row.no_customer_number" or (p == "row.rollup" and "has no customer number" in t):
-        why = (f"The rep added {_it(n, 'this customer', 'these customers')} on the iPad, and {erp} doesn't have "
-               f"{_it(n, 'it', 'them')} yet, so {_it(n, 'the order has', 'the orders have')} no customer number.")
-        fix = (f"Fix: your team sets up the {_it(n, 'customer', 'customers')} in {erp}. Then SuperCat adds the number and sends {them} again, or "
-               f"your team does from {RESEND}. Adding customers there the day a rep does stops it recurring.")
-        words = {"value": f"SuperCat adds the customer number and sends {them} again, once the "
-                          f"{_it(n, 'customer is', 'customers are')} set up in {erp}.",
-                 "self": f"Your team adds the customer number and sends {them} again from {RESEND}.",
+        head = (f"eCat didn't send {what} to {erp} because the rep added {_it(n, 'the customer', 'the customers')} on "
+                f"the iPad and {erp} doesn't have {_it(n, 'it', 'them')} yet, so there's no customer number.")
+        why = _no_record(erp, n, "sent")
+        fix = (f"Fix: your team sets up the {_it(n, 'customer', 'customers')} in {erp}, and {_customers_arrive(acc, n)}. "
+               f"Then SuperCat puts the customer number on {_it(n, 'the order', 'each order')} and sends {them}, or "
+               f"your team does.")
+        words = {"value": f"SuperCat puts the customer number on {_it(n, 'the order', 'each order')} and sends {them}, "
+                          f"once the {_it(n, 'customer is', 'customers are')} in eCat.",
+                 "self": f"Your team does it: Admin Console → Orders → Orders, Edit beside Bill to, enter the customer "
+                         f"number, Save, then Resend order.",
                  "_right": f"No change: {_it(n, 'this order isn', 'these orders aren')}'t needed in {erp}."}
         return head, why, [fix], _choices(acts, words, n)
     if p == "row.warehouse":
@@ -618,26 +716,38 @@ def orders(acc, line, r, src, acts, sys_):
             return None
         a, b, missing = m.groups()
         k = int(b) - int(a)
-        why = (f"Warehouse is required, but the iPad asks for it in only {a} of your {b} rep groups. This rep's group "
-               f"isn't one, so eCat held the order.")
-        fix = (f"Fix: tell SuperCat which warehouse it ships from; SuperCat adds it and sends this order. To stop it "
-               f"happening again, your team turns on the Warehouse question for {missing} in Admin Console → Orders → "
-               f"Custom Fields → Warehouse.")
+        # Kylor 12-02: "i have ZERO idea what the 'Warehouse question' is ... i just checked <one of the 2 groups>
+        # and Warehouse as a custom field is enabled": the group page's Distribution Center setting is
+        # a different thing; the order field's own page ticks the groups (live read 12-02: still 2 unticked)
+        head = (f"eCat didn't send {what} to {erp} because the order has no warehouse, and your eCat won't send an "
+                f"order without one.")
+        why = (f"The iPad asks for a warehouse only in the {a} of your {b} user groups ticked on Warehouse's page (Admin "
+               f"Console → Orders → Custom Fields). This rep's group isn't ticked.")
+        fix = (f"Fix: tell SuperCat which warehouse this order ships from; SuperCat adds it and sends it. To stop "
+               f"repeats, your team ticks {missing} on that page (not the Distribution Center setting on each group).")
         words = {"value": "SuperCat adds this warehouse and sends the order again:",
                  "_right": f"No change: this order isn't needed in {erp}."}
         return head, why, [fix], _choices(acts, words, n)
     if p == "row.rollup" and "PO number" in t:
-        why = (f"{erp} already has an order with the same PO number for that customer, so they may be the same "
-               f"orders entered twice.")
+        head = (f"{erp} turned down {what} because {erp} already has an order with the same PO number for "
+                f"{_it(n, 'that customer', 'each customer')}.")
+        why = (f"They may be the same orders entered twice. If not, {erp} has no record of them, so the office can't "
+               f"ship or invoice them.")
         fix = (f"Fix: look up each PO number in {erp} (Details lists each). Same order: nothing to do. A different "
                f"order: give it a new PO number in Admin Console → Orders → Orders and send it again (Resend order).")
         words = {"self": f"Your team gives each a new PO number and sends it again from {RESEND}.",
                  "_right": f"No change: they're duplicates, or already in {erp}."}
         return head, why, [fix], _choices(acts, words, n)
     if p == "row.rollup" and "didn't keep" in t:
-        why = f"{erp} turned them down, and eCat didn't save {erp}'s answer, so the reason is lost."
-        fix = f"Fix: SuperCat sends them again. If {erp} turns them down again, SuperCat gets the reason and tells you."
-        words = {"we": f"SuperCat sends them again and tells you {erp}'s reason if they fail.",
+        # Kylor 12-02: "this makes us sound dumb and is confusing". Say what is known: the ERP answered with an error
+        # and no reason eCat could record (export_errors: "non-200 status code", live 12-02), and how many are $0
+        zero = sum(1 for d in r.get("details") or [] if re.search(r"The \$0\.00 order", d.get("text") or ""))
+        head = f"{erp} turned down {what} and sent back an error code with no reason."
+        why = ((f"{_it(zero, '1 of them is a $0 order', f'{zero} of them are $0 orders')}, which may not be needed. "
+                if zero else "") + _no_record(erp, n))
+        fix = (f"Fix: tell SuperCat which are needed. SuperCat sends those again and, if {erp} turns them down again, "
+               f"asks {erp} for the reason.")
+        words = {"we": f"SuperCat sends them again and gets {erp}'s reason if they fail.",
                  "self": resend_team,
                  "_right": f"No change: they're already in {erp}, or not needed."}
         return head, why, [fix], _choices(acts, words, n)
@@ -645,7 +755,12 @@ def orders(acc, line, r, src, acts, sys_):
         rsn = _order_reason(r, erp)
         if not rsn:
             return None
-        why, team, ask, box = rsn
+        because, team, ask, box, busy = rsn
+        head = f"{erp} turned down {what} because {because}."
+        why = _no_record(erp, n)
+        if busy:
+            why = (f"That's temporary: nothing is wrong with the order, so sending it again should work. Until then, "
+                   f"the office can't ship or invoice it from {erp}.")
         if team:
             fix = f"Fix: your team will need to {team}. Then SuperCat sends the order again, or your team does from {RESEND}."
         elif ask:
@@ -695,7 +810,8 @@ def face(acc: dict, line: dict, r: dict, src: dict, acts: list[dict], fix_names=
           ("row.message", "product_text_cut"): text_cut,
           ("row.message", "option_group_no_options"): option_groups_empty,
           ("row.message", "product_no_category"): product_no_category,
-          ("row.message", "picture_name_refused"): picture_name_refused}.get((p, entry))
+          ("row.message", "picture_name_refused"): picture_name_refused,
+          ("row.message", "picture_limit"): picture_limit}.get((p, entry))
     fn = fn or {"row.quotes_waiting": quotes, "row.pic_named": pictures, "row.pic_unnamed": pictures, "row.pic_left": pic_left,
                 "row.catalog": orders, "row.stuck": orders, "row.rollup": orders, "row.warehouse": orders,
                 "row.no_customer_number": orders, "row.no_error_emails": error_emails,

@@ -37,8 +37,9 @@ def test_customer_one_by_hand_and_from_a_system():
                    {"key": "right", "kind": "radio", "text": "No change: leave it off."}]}
     w, acts = _face(line, r, {"kind": "your_system", "sys": "your ERP", "rhythm": "every day", "who_known": False})
     _ok(w, acts)
-    assert "isn't on your reps' iPads, so reps can't" in w["head"] and '"a@b.com"' in w["steps"][0]
-    assert "not in eCat: the next file replaces" in w["steps"][0]
+    # Kylor 12-02 (Candidate 3): what's broken and why, both in the head
+    assert "isn't on your reps' iPads because it has an incomplete email address" in w["head"] and '"a@b.com"' in w["steps"][0]
+    assert "not in eCat" not in w["steps"][0]  # Kylor 12-02: "why do we need the 'not in eCat' wording?"
     assert "your own system" in w["steps"][0] and "ERP" not in CV.face_text(w)  # 12-02 gate: "ERP" stops the admin
     w, acts = _face(line, r, {"kind": "by_hand", "who_known": False})
     _ok(w, acts)
@@ -56,8 +57,25 @@ def test_customers_many_say_the_reason_once():
                    {"key": "right", "kind": "radio", "text": "No change."}]}
     w, acts = _face(line, r, {"kind": "by_hand", "who_known": False})
     _ok(w, acts)
-    assert w["source"].startswith("eCat only takes a customer that has a price list") and \
-        w["source"].endswith("In your customer list these have no price list.") and "1, 2, 3 and 2 more" in w["head"]
+    assert w["head"].startswith("5 customers aren't on your reps' iPads because they have no price list in your "
+                                "customers file") and "1, 2, 3 and 2 more" in w["head"]
+    assert w["source"].startswith("eCat needs a price list for each customer")
+
+
+def test_customers_with_different_gaps_say_what_each_is_missing():
+    """Kylor on L9, 12-02: "like what is missing, this is wildly unhelpful"."""
+    line = {"file": "Customers", "direction": "in"}
+    r = {"pattern": "row.message", "text": "Customer 1 didn't come in.",
+         "records": {"all": ["1", "2", "3"], "n": 3, "values": {
+             "1": "billing state blank, billing post code blank and default price code blank",
+             "2": "billing post code blank", "3": "billing post code blank"}},
+         "reply_src": {"entry": "customer_invalid", "groups": {"customer": "1", "problems": "Billing state can't be "
+                                                               "blank, Default price code can't be blank"}},
+         "reply": [{"key": "self", "kind": "radio", "text": "Your team corrects the file."},
+                   {"key": "right", "kind": "radio", "text": "No change."}]}
+    w, acts = _face(line, r, {"kind": "by_hand", "who_known": False})
+    _ok(w, acts)
+    assert "1 has no billing state, billing postcode or price list; 2 and 3 have no billing postcode" in w["head"]
 
 
 def test_pictures_lead_with_sending_and_name_the_login():
@@ -71,7 +89,10 @@ def test_pictures_lead_with_sending_and_name_the_login():
     _ok(w, acts)
     assert w["steps"][0].startswith("Fix: send SuperCat the 3 pictures") and "login" in w["steps"][0]
     # Kylor 12-02: "what does 'fixes its name itself' mean?" Say it: a slightly different name, linked by SuperCat
-    assert "already has 2 of them under a slightly different name" in w["source"]
+    # and on Candidate 3: "give a quick explanation as to why those are good based on naming"
+    assert w["head"].startswith("5 products show no picture on the iPad because SuperCat has no picture under the name")
+    assert "2 are there under almost the same name" in w["source"] and "renames them to match" in w["source"]
+    assert "product list" not in CV.face_text(w)  # Kylor: "'product list' is confusing ... you mean product file?"
     assert "images folder" in w["steps"][0]
 
 
@@ -83,7 +104,7 @@ def test_link_pictures_never_say_ftp():
                    {"key": "right", "kind": "radio", "text": "No change."}]}
     w, acts = _face(line, r, {"kind": "pictures"})
     _ok(w, acts)
-    assert "FTP" not in CV.face_text(w) and "picture field" in w["source"] and "web address" in w["steps"][0]
+    assert "FTP" not in CV.face_text(w) and "picture field" in w["head"] and "web address" in w["steps"][0]
 
 
 def test_orders_say_why_and_who_and_that_one_resend_fixes_it():
@@ -91,7 +112,7 @@ def test_orders_say_why_and_who_and_that_one_resend_fixes_it():
     for reason, want in (("the customer is on credit hold in Infor", "credit hold"),
                          ("Infor has no ship-to 1 for customer 9", "ship-to address number 1"),
                          ("Infor was busy with another change when the order arrived and turned it away for now; "
-                          "sending it again should work", "Nothing is wrong with the order")):
+                          "sending it again should work", "in the middle of saving another change")):
         r = {"pattern": "row.stuck", "text": f"The $100.00 order for Shop A from June 5 isn't in Infor: {reason}, so it "
              "created nothing.", "reply_src": {"replies": [{"value": ""}]},
              "reply": [{"key": "we", "kind": "radio", "text": "SuperCat resends it."},
@@ -99,9 +120,10 @@ def test_orders_say_why_and_who_and_that_one_resend_fixes_it():
                        {"key": "right", "kind": "radio", "text": "No change."}]}
         w, acts = _face(line, r, {"kind": "orders", "sys": "Infor"})
         _ok(w, acts)
-        # Kylor 12-02: the head says who stopped it ("was it ever sent to Infor?")
-        assert w["head"].startswith("Infor turned down the $100 order for Shop A (June 5), so the office can't ship")
-        assert want in w["source"], (want, w["source"])
+        # Kylor 12-02: the head says who stopped it, and (Candidate 3) why, not buried in the line below
+        assert w["head"].startswith("Infor turned down the $100 order for Shop A (June 5) because ")
+        assert want in w["head"], (want, w["head"])
+        assert "can't ship or invoice it" in w["source"]
     r = {"pattern": "row.stuck", "text": "The $100.00 order for Shop A from June 5 isn't in Infor: Infor says zzz.",
          "reply": [{"key": "we", "kind": "radio", "text": "SuperCat resends it."}]}
     assert _face(line, r, {"kind": "orders", "sys": "Infor"})[0] is None  # an unknown reason: no guessed words
@@ -116,8 +138,8 @@ def test_order_not_saved_names_order_recovery():
                    {"key": "check:in", "kind": "radio", "text": "No change: it's already in Infor."}]}
     w, acts = _face(line, r, {"kind": "orders", "sys": "Infor"})
     _ok(w, acts)
-    assert "submitted on a rep's iPad but never saved in eCat" in w["head"]
-    assert "Admin Console → Orders → Order Recovery" in w["steps"][0] and "(1-2-3)" in w["steps"][0]
+    assert "because eCat received it from the rep's iPad but never saved it, so Infor has no record of it" in w["head"]
+    assert "Admin Console → Orders → Order Recovery" in w["steps"][0] and "search 1-2-3" in w["steps"][0]
     assert "connection" not in CV.face_text(w)  # no guessed cause
 
 
@@ -130,8 +152,11 @@ def test_warehouse_names_the_groups_the_ipad_doesnt_ask():
                    {"key": "right", "kind": "radio", "text": "No change."}]}
     w, acts = _face(line, r, {"kind": "orders", "sys": "Infor"})
     _ok(w, acts)
-    assert "only 3 of your 4 rep groups" in w["source"] and "Group D" in w["steps"][0]
-    assert w["head"].startswith("eCat held back")
+    assert "3 of your 4 user groups ticked" in w["source"] and "Group D" in w["steps"][0]
+    # Kylor 12-02: "ZERO idea what the Warehouse question is": the order field's page, not the group's own setting
+    assert "not the Distribution Center setting" in w["steps"][0]
+    assert w["head"].startswith("eCat didn't send the $10 order for Shop A (June 5) to Infor because the order has no "
+                                "warehouse")
 
 
 def test_text_cut_shows_what_reps_see_and_the_fix_follows_the_file():
@@ -144,7 +169,7 @@ def test_text_cut_shows_what_reps_see_and_the_fix_follows_the_file():
                    {"key": "right", "kind": "radio", "text": "No change."}]}
     w, acts = _face(line, r, {"kind": "your_system", "sys": "your ERP", "who_known": False})
     _ok(w, acts)
-    assert 'reps see "Oak;A" and miss "sh;Elm"' in w["head"] and "not in eCat" in w["steps"][0]
+    assert 'reps see "Oak;A" and miss "sh;Elm"' in w["head"] and "your own system" in w["steps"][0]
     assert [a["key"] for a in acts] == ["self", "right"]  # no "SuperCat finds out what sends this file"
 
 
@@ -156,7 +181,57 @@ def test_stopped_portal_file_says_sales_portal_not_ipad():
                    {"key": "right", "kind": "radio", "text": "No change."}]}
     w, acts = _face(line, r, {"kind": "stopped", "who_known": False})
     _ok(w, acts)
-    assert "Sales Portal shows no invoices after" in w["head"] and "iPads don't use this file" in w["head"]
+    assert "Sales Portal shows no invoices after" in w["head"] and "iPad" not in w["head"]  # Kylor: "wtf does this mean"
+
+
+def test_quotes_say_each_reason_and_whether_the_erp_takes_quotes():
+    """Kylor 12-02 (Candidate 3): "they went to <ERP> but 'didn't go in'?? ... if they are quotes and we only send
+    orders, then why is there an issue?"; "what does their team need to fix???"."""
+    line = {"file": "Orders to Infor", "direction": "out"}
+    reply = [{"key": "setting:skip_nonconfirmed_orders", "kind": "radio", "text": "SuperCat turns it on."},
+             {"key": "self", "kind": "radio", "text": "Your team fixes them."},
+             {"key": "right", "kind": "radio", "text": "No change."}]
+    sl = {"n": 3, "total": 300.0, "first": "2026-06-01", "last": "2026-06-09", "sent": 95,
+          "why_": "2: the customer was added on an iPad and has no customer number yet, so eCat held the order; "
+                  "1: Infor turned the order down, and eCat didn't keep Infor's reason"}
+    r = {"pattern": "row.quotes_waiting", "yes_src": {"slots": sl}, "reply": reply}
+    w, acts = _face(line, r, {"kind": "orders", "sys": "Infor"})
+    _ok(w, acts)
+    assert w["head"].startswith("3 quotes ($300, June 1 to June 9) aren't in Infor: 2 because their customers were added")
+    assert "Infor has taken 95 other quotes" in w["source"] and "set up the 2 customers in Infor" in w["steps"][0]
+    sl.update(n=1, sent=0, why_="Infor has no ship-to 1 for customer 9, so it created nothing")
+    w, acts = _face(line, r, {"kind": "orders", "sys": "Infor"})
+    _ok(w, acts)
+    assert "because customer 9 has no ship-to address number 1 in Infor" in w["head"]
+    assert "hasn't taken one yet" in w["source"] and "add ship-to address 1 for customer 9" in w["choices"]["self"]
+    sl.pop("sent")
+    assert _face(line, r, {"kind": "orders", "sys": "Infor"})[0] is None  # no count of sent quotes: the model writes it
+
+
+def test_option_groups_use_the_ecat_word():
+    """Kylor 12-02: "what are option lists??? you mean options? option groups?"."""
+    line = {"file": "Option groups", "direction": "in", "sender": "manual import"}
+    r = {"pattern": "row.message", "text": "Option groups A and B have no choices.",
+         "records": {"all": ["A", "B"], "n": 2, "values": {"A": "line 6", "B": "line 9"}},
+         "reply_src": {"entry": "option_group_no_options", "groups": {}},
+         "reply": [{"key": "self", "kind": "radio", "text": "Your team adds them."},
+                   {"key": "right", "kind": "radio", "text": "No change."}]}
+    w, acts = _face(line, r, {"kind": "by_hand", "who_known": False})
+    _ok(w, acts)
+    assert w["head"].startswith("2 option groups are empty because your option groups file lists no options for them")
+    assert "options list" not in CV.face_text(w)
+
+
+def test_picture_limit_is_short():
+    """Kylor on L11, 12-02: "so simple it's overly worded"."""
+    line = {"file": "Products", "direction": "in"}
+    r = {"pattern": "row.message", "text": "Item A1 names more than 6 pictures.",
+         "reply_src": {"entry": "picture_limit", "groups": {"item": "A1", "max": "6", "images": "x.jpg"}},
+         "reply": [{"key": "setting:enable_twelve_product_images", "kind": "radio", "text": "SuperCat turns on 12."},
+                   {"key": "right", "kind": "radio", "text": "No change."}]}
+    w, acts = _face(line, r, {"kind": "by_hand", "who_known": False})
+    _ok(w, acts)
+    assert w["head"] == "Product A1 has 7 pictures, but the iPad shows only 6, so reps don't see x.jpg."
 
 
 def test_every_fixed_choice_starts_with_who_acts():

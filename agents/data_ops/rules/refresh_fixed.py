@@ -28,8 +28,27 @@ CHANGED = "the words changed in code after the reader and judge ran; they haven'
 UNREACHED = "the run's budget ran out before the reader and judge reached this row"
 
 
+def backfill(acc: dict) -> None:
+    """Values a newer build puts on a row that this run was built before (no new read: the same saved reads, as the
+    repo's scrubbed fixtures keep them). 12-02 (Kylor's Candidate 3 marks): the quotes row's count of quotes the ERP
+    took ("sent"), from the orders read's by-type counts."""
+    f = IA.FIXTURES / f"{acc['code']}.json"
+    if not f.is_file():
+        return
+    o = (json.loads(f.read_text(encoding="utf-8")).get("orders") or {})
+    if o.get("by_type") is None:
+        return
+    sent = sum(int(bt.get("exported") or 0) for bt in o["by_type"] if IA._noun(bt) == "quote")
+    for line in acc["lines"]:
+        for r in line["rows"]:
+            sl = (r.get("yes_src") or {}).get("slots")
+            if r.get("pattern") == "row.quotes_waiting" and isinstance(sl, dict) and "sent" not in sl:
+                sl["sent"] = sent
+
+
 def refresh(acc: dict, names: dict) -> tuple[int, int]:
     """Re-word the account's fixed rows; returns (changed, filled)."""
+    backfill(acc)
     fx = (lambda t: IA.real_names(t, names))
     g = CV.gold()
     changed = filled = 0
