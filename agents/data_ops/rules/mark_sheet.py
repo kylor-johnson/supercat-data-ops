@@ -64,6 +64,28 @@ def rows_of(folder: Path, names: dict) -> list[dict]:
     return out
 
 
+def _face(r: dict) -> tuple:
+    return (r["head"], r["source"], tuple(r["steps"]), tuple(r["choices"]))
+
+
+def only_new(rows: list[dict], names: dict) -> list[dict]:
+    """Leave out every row Kylor already marked whose words are the same as when he marked it; tag the rest "Changed
+    since you marked it" or "Not read yet" (Felix: the next candidate is retested only on what changed or is new)."""
+    seen = {}
+    for f in sorted(MARKS.glob("candidate*.json")) if MARKS.is_dir() else []:
+        d = json.loads(f.read_text(encoding="utf-8"))
+        marked = {k for k, m in (d.get("rows") or {}).items() if any(v for v in m.values())}  # a note alone counts as read
+        for r in rows_of(PRIVATE / "reports" / d["candidate"], names):
+            if r["id"] in marked:
+                seen[r["id"]] = _face(r)
+    out = []
+    for r in rows:
+        if r["id"] in seen and seen[r["id"]] == _face(r):
+            continue
+        out.append(dict(r, why_here="Changed since you marked it" if r["id"] in seen else "Not read yet"))
+    return out
+
+
 def card(i: int, r: dict) -> str:
     e = html.escape
     steps = "".join(f"<li>{e(s)}</li>" for s in r["steps"])
@@ -76,7 +98,7 @@ def card(i: int, r: dict) -> str:
         f'<span class="why">{e(why)}</span></div>' for k, label, why in QUESTIONS)
     tags = "".join(f'<option>{e(t)}</option>' for t in TAGS)
     return f"""<section class="card" data-id="{e(r['id'])}">
-<div class="meta"><b>{i}. {e(r['client'])}</b> · {e(r['file'])}</div>
+<div class="meta"><b>{i}. {e(r['client'])}</b> · {e(r['file'])}{(" · " + e(r["why_here"])) if r.get("why_here") else ""}</div>
 <div class="face"><p class="head">{e(r['head'])}</p><p class="src">{e(r['source'])}</p>
 <ol>{steps}</ol><p class="cl">Choices</p><ul class="ch">{choices}</ul>
 <details><summary>Details</summary><ul>{det}</ul></details></div>
@@ -142,6 +164,7 @@ def main() -> int:
     ap.add_argument("--candidate", default="candidate1")
     ap.add_argument("--freeze", action="store_true", help="copy the run into private reports/<candidate> first")
     ap.add_argument("--import", dest="imp")
+    ap.add_argument("--only-new", action="store_true", help="only rows that changed since he marked them, or he hasn't read")
     a = ap.parse_args()
     if a.imp:
         src = Path(a.imp).expanduser()
@@ -157,6 +180,8 @@ def main() -> int:
         run = freeze(run, a.candidate)
     names = json.loads((PRIVATE / "import_account_names.json").read_text(encoding="utf-8"))
     rows = rows_of(run, names)
+    if a.only_new:
+        rows = only_new(rows, names)
     out = run / f"mark_{a.candidate}.html"
     out.write_text(page(rows, a.candidate), encoding="utf-8")
     print(f"{len(rows)} rows on {out}")
