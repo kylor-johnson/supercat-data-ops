@@ -21,9 +21,13 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
    Pages of try 6: private `runs/import_account_2026-12-02c2/` (incomplete; not frozen; not for Kylor).
 4. **Cost lesson.** Rows cost about 32k a client (cold reader 3 reads + judge), so 14 clients is about 450k alone;
    my estimate was low and the gold loop ate 214k. The changed Details touch every client, so nothing is cached.
-5. **Next action (one).** Kylor sets the cap for one full Candidate 2 run (recommendation: 500k; gold rereads only the
-   2 rows that changed). Then: `DATAOPS_VOICE_CAP=<his number>` + the 12-01c command with `--day 2026-12-02c3`; if every
-   gate passes, `mark_sheet.py --build <run> --candidate candidate2 --freeze --only-new` and give Kylor the sheet.
+5. **Full run done on Kylor's "do it" (cap 500k, 487k spent):** private `runs/import_account_2026-12-02c3/`. Gold
+   passed (33k). Rows: 19 of 43 written pass (17 fixed, 2 model); 24 fail (18 fixed, 6 model); L13 and L14 not reached.
+   Biggest cause, in code: picture rows say "named by item code" while Details show other names, repeat "not in eCat"
+   per item and name no folder (9 rows); old Details lines (one line for 22 pictures, no column named); the
+   warehouse row points at groups Details don't name; "customers of 61" reads twice; Business Central "that should work".
+   Not frozen; no sheet. **Next action:** Kylor's call (asked 12-02 night): fix those in code at no model cost, then
+   freeze and he marks (recommended), or another full run.
 6-7. Unchanged (LOCKED 57 note; the round's question: would Kylor send it on one read).
 8. **Reads.** None.
 9. **Tokens today.** Marks gate 221k (of 300k); Candidate 2 482k (of 500k).
