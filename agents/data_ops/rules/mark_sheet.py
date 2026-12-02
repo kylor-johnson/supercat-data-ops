@@ -17,6 +17,7 @@ import argparse
 import hashlib
 import html
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -60,8 +61,22 @@ def rows_of(folder: Path, names: dict) -> list[dict]:
                     "steps": [fix(s) for s in v.get("steps") or []],
                     "choices": [fix(c.get("text") or "") for c in v.get("choices") or []],
                     "details": CV.details_of(r, fix),
+                    "flag": flag_of(v),
                 })
     return out
+
+
+def flag_of(v: dict) -> str:
+    """One plain line when the checks didn't pass a row, so Kylor knows where to read hard (12-02: he chose to mark a
+    candidate whose checks still fail some rows, rather than another full run). Empty when they passed."""
+    f = v.get("failed") or []
+    if not f:
+        return ""
+    if v.get("refreshed"):
+        return "Checks: these words came from a code fix after the checks ran; they haven't read them."
+    first = re.sub(r"^cold reader \((ten_year|technical)\) couldn't act on it: ", lambda m: (
+        "the ten-year admin" if m.group(1) == "ten_year" else "the technical admin") + " stuck on: ", f[0])
+    return "Checks failed it: " + first[:220] + ("…" if len(first) > 220 else "")
 
 
 def _face(r: dict) -> tuple:
@@ -99,7 +114,7 @@ def card(i: int, r: dict) -> str:
     tags = "".join(f'<option>{e(t)}</option>' for t in TAGS)
     return f"""<section class="card" data-id="{e(r['id'])}">
 <div class="meta"><b>{i}. {e(r['client'])}</b> · {e(r['file'])}{(" · " + e(r["why_here"])) if r.get("why_here") else ""}</div>
-<div class="face"><p class="head">{e(r['head'])}</p><p class="src">{e(r['source'])}</p>
+{f'<div class="flag">{e(r["flag"])}</div>' if r.get("flag") else ""}<div class="face"><p class="head">{e(r['head'])}</p><p class="src">{e(r['source'])}</p>
 <ol>{steps}</ol><p class="cl">Choices</p><ul class="ch">{choices}</ul>
 <details><summary>Details</summary><ul>{det}</ul></details></div>
 <div class="marks">{qs}
@@ -125,7 +140,7 @@ main{{max-width:860px;margin:0 auto}} .card{{background:var(--card);border:1px s
 .cl{{margin:8px 0 2px;font-size:13px;color:var(--mute)}} details{{margin-top:8px;color:var(--mute);font-size:13px}}
 .marks{{border-top:1px solid var(--line);margin-top:12px;padding-top:10px}} .q{{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin:4px 0}}
 .ql{{width:110px;font-weight:600}} .why{{color:var(--mute);font-size:13px}} textarea,select{{font:inherit;width:100%;max-width:560px;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:6px}}
-select{{width:auto}}
+select{{width:auto}} .flag{{font-size:13px;color:var(--fail);margin:0 0 6px}}
 </style></head><body><header><main><h1>Mark {html.escape(candidate)}</h1>
 <div class="bar"><span id="count"></span><button id="save">Save marks file</button>
 <span>Marks keep in this browser as you go. Save the file when done (or any time).</span></div></main></header>

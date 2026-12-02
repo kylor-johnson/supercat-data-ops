@@ -272,3 +272,12 @@ rows were re-read together and a fresh read is a fresh roll. Fixes: gold rows ke
 judge takes 2 of 3 like the reader; gold and fixed wording name the column, field, folder or place. Try 6 passed gold and
 wrote L1 to L6 before the cap; 7 rows failed, 5 of them because Details kept the build's old steps under a new fixed face.
 Fixed for every client: a fixed row's Details are its lists plus who does what, never the old steps. Next: handoff field 5.
+
+
+## Candidate 2 frozen for his marks (2026-12-02, late; Kylor: "yes" to code fixes and a freeze instead of another run)
+
+The full run (487k) passed 19 of 43 written rows; the reader, tightened on 12-02, found real face/Details clashes in
+the picture rows and thin Details. Those were fixed in code for every client and applied to the run without the model
+(`rules/refresh_fixed.py`); rows changed that way are flagged on the sheet as unread by the checks. The sheet shows every
+row he hasn't read or that changed (45), with a red line where the checks failed or didn't read it. His marks decide
+whether the reader is now stricter than he is.

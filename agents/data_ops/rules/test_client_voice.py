@@ -149,7 +149,7 @@ def test_reader_sees_details():
 def test_picture_folder_in_details_not_for_links():
     r = {"pattern": "row.pic_named", "text": "17 products", "details": [{"text": "The 17 products: A1"}],
          "reply_src": {"type": "pictures", "link": False, "groups": {"nowhere": 14}}}
-    assert CV.details_of(r)[-1] == CV.PIC_FOLDER and "/images" in CV.PIC_FOLDER
+    assert CV.PIC_FOLDER in CV.details_of(r) and "/images" in CV.PIC_FOLDER
     r["reply_src"]["link"] = True  # pictures by web link from the client's catalog system: the fix is the link
     assert CV.PIC_FOLDER not in CV.details_of(r)
     r["reply_src"].update(link=False, groups={"nowhere": 0})  # nothing to upload: no folder

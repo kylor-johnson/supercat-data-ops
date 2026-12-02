@@ -21,13 +21,17 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
    Pages of try 6: private `runs/import_account_2026-12-02c2/` (incomplete; not frozen; not for Kylor).
 4. **Cost lesson.** Rows cost about 32k a client (cold reader 3 reads + judge), so 14 clients is about 450k alone;
    my estimate was low and the gold loop ate 214k. The changed Details touch every client, so nothing is cached.
-5. **Full run done on Kylor's "do it" (cap 500k, 487k spent):** private `runs/import_account_2026-12-02c3/`. Gold
-   passed (33k). Rows: 19 of 43 written pass (17 fixed, 2 model); 24 fail (18 fixed, 6 model); L13 and L14 not reached.
-   Biggest cause, in code: picture rows say "named by item code" while Details show other names, repeat "not in eCat"
-   per item and name no folder (9 rows); old Details lines (one line for 22 pictures, no column named); the
-   warehouse row points at groups Details don't name; "customers of 61" reads twice; Business Central "that should work".
-   Not frozen; no sheet. **Next action:** Kylor's call (asked 12-02 night): fix those in code at no model cost, then
-   freeze and he marks (recommended), or another full run.
+5. **Full run (487k of 500k), then Kylor's "yes" to fixing in code and freezing for his marks.** Code fixes, every
+   client, no model spend: picture rows never say "named by item code" against Details' names; picture Details say what
+   each product needs ("needs X", "SuperCat renames X to Y", "no picture yet") once; Details put the short lines (folder,
+   who does what, how to stop it recurring) before the lists, so a clipped read keeps them; Business Central "that
+   should work" replaced. `rules/refresh_fixed.py` re-worded 12 fixed rows in the run and filled 2 unreached ones, each
+   marked as words the checks haven't read; page gates pass. **Candidate 2 frozen:** private
+   `reports/candidate2_2026-12-02c3/`; sheet `mark_candidate2_2026-12-02c3.html` (`--only-new`): 45 rows, 25 changed
+   since he marked them, 20 not read; 27 carry a red line saying the checks failed them or haven't read them. 6 rows
+   (L13 x4, L14 x2) have no words: model kinds the run didn't reach.
+   **Next action:** Kylor marks the sheet and saves the file; `mark_sheet.py --import <file>`; his marks then
+   calibrate the checks again (reader stricter than him? the red-line rows tell) before any more model spend.
 6-7. Unchanged (LOCKED 57 note; the round's question: would Kylor send it on one read).
 8. **Reads.** None.
 9. **Tokens today.** Marks gate 221k (of 300k); Candidate 2 482k (of 500k).

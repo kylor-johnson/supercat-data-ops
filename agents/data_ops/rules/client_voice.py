@@ -689,32 +689,53 @@ def same_reason_once(text: str) -> str:
     return f"{m.group(1)}, each with {items[0][1]}: " + ", ".join(code for code, _ in items) + "."
 
 
+PIC_ITEM = (  # a picture row's per-item reason, as the build words it -> what the item needs, said once per item
+    (re.compile(r'\(named "([^"]+)", not in eCat\)'), r'needs "\1"'),
+    (re.compile(r'\(rename "([^"]+)" to "([^"]+)"\)'), r'SuperCat renames "\1" to "\2"'),
+    (re.compile(r'\(no picture in the FTP pictures folder or in eCat\)'), "no picture yet"),
+    (re.compile(r'\(\S+ → "([^"]+)"\)'), r'SuperCat links "\1"'),
+)
+
+
+def picture_items(text: str) -> str:
+    """"31-2170 (named "31-2170-1.jpg", not in eCat)" says what the product needs: 31-2170 needs "31-2170-1.jpg"
+    (12-02 run: the reader stuck on "not in eCat" said 50 times and on a face/Details clash about names)."""
+    for rx, to in PIC_ITEM:
+        text = rx.sub(to, text)
+    return text
+
+
 def details_of(r: dict, fix_names=lambda s: s, fixed: bool | None = None) -> list[str]:
-    """What a row's Details toggle holds on the page (import_account.voice_details renders the same): the build's own
-    details (records, files, lines), then today's exact steps, for the technical admin (LOCKED 57(e))."""
-    out = [same_reason_once(fix_names(d["text"])) for d in r.get("details") or []]
-    src = r.get("reply_src") or {}
-    if (r.get("pattern") in ("row.pic_named", "row.pic_unnamed") and not src.get("link") and
-            (src.get("groups") or {}).get("nowhere")) or r.get("pattern") == "row.pic_left":  # 12-02: "which folder?"
-        out.append(PIC_FOLDER)  # the face leads with "send SuperCat the pictures"; the folder lives here (Kylor, 12-01)
-    if r.get("pattern") == "row.pic_unnamed":  # 12-02 gold gate: "which field is empty?"
-        what = "picture web address" if src.get("link") else "picture name"  # the face's own word
-        out.append(f"For each one, the {what} (the ImageFileName column of your product list) is empty.")
+    """What a row's Details toggle holds on the page (import_account.voice_details renders the same): first the short
+    lines (where to upload, who does what, how to stop it recurring), then the build's own lists (records, files,
+    lines), so a clipped read never loses the short ones (12-02: "no folder named" where the folder sat after 50
+    items); for a row the model writes, today's exact steps last (LOCKED 57(e)). A fixed row's Fix line is its steps:
+    the build's old steps contradicted it (12-02: 4 of 7 failing rows)."""
+    src, p = r.get("reply_src") or {}, r.get("pattern")
+    groups = src.get("groups") or {}
     if fixed is None:
         fixed = bool((r.get("voice") or {}).get("fixed"))
-    if fixed:  # the face's Fix line is the steps; the build's old steps contradicted it (12-02: 4 of 7 failing rows)
-        groups = src.get("groups") or {}
-        if r.get("pattern") in ("row.pic_named", "row.pic_unnamed") and \
-                (_num(groups.get("rename")) or _num(groups.get("inecat"))):
-            out.append("SuperCat does the renames and links listed here; your team only sends or uploads the pictures "
-                       "marked not in eCat.")
-        if r.get("pattern") == "row.stuck" and "promo code" in (r.get("text") or ""):
-            out.append("To see the promo code on it: Admin Console → Orders → Orders, open the order. The Admin Console "
-                       "can't change it, so SuperCat does.")
-        return out
-    exact = [x for x in (r.get("text") or "").split("\n") if re.match(r"^\d+\. ", x) or x.startswith("To stop it happening again")]
+    pic = p in ("row.pic_named", "row.pic_unnamed")
+    lists = [same_reason_once(fix_names(picture_items(d["text"]) if pic else d["text"])) for d in r.get("details") or []]
+    short = []
+    if (pic and not src.get("link") and groups.get("nowhere")) or p == "row.pic_left":  # 12-02: "which folder?"
+        short.append(PIC_FOLDER)  # the face leads with "send SuperCat the pictures"; the folder lives here (Kylor, 12-01)
+    if p == "row.pic_unnamed":  # 12-02 gold gate: "which field is empty?"
+        what = "picture web address" if src.get("link") else "picture name"  # the face's own word
+        short.append(f"For each one, the {what} (the ImageFileName column of your product list) is empty.")
+    lines = (r.get("text") or "").split("\n")
+    if fixed:
+        if pic and (_num(groups.get("rename")) or _num(groups.get("inecat"))):
+            short.append("SuperCat does the renames and links listed here; your team only sends or uploads the "
+                         "pictures marked \"no picture yet\" or \"needs\".")
+        if p == "row.stuck" and "promo code" in (r.get("text") or ""):
+            short.append("To see the promo code on it: Admin Console → Orders → Orders, open the order. The Admin "
+                         "Console can't change it, so SuperCat does.")
+        short += [fix_names(x) for x in lines if x.startswith("To stop it happening again")]
+        return short + lists
+    exact = [x for x in lines if re.match(r"^\d+\. ", x) or x.startswith("To stop it happening again")]
     exact = [fix_names(many_steps(x, r)) for x in exact if "this page" not in x]
-    return out + (["Exact steps: " + " ".join(exact)] if exact else [])
+    return short + lists + (["Exact steps: " + " ".join(exact)] if exact else [])
 
 
 def _num(x) -> int:

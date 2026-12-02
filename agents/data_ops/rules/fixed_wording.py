@@ -255,23 +255,26 @@ def pictures(acc, line, r, src, acts, sys_):
     if not need:
         return None
     if ours:
-        why = (f"SuperCat already has {_it(ours, 'the picture for 1 of them and links it', f'pictures for {ours} of them and links them')} "
-               f"itself. For the other {need}, SuperCat has no picture.")
+        why = (f"SuperCat already has {_it(ours, 'the picture for 1 of them', f'pictures for {ours} of them')} and "
+               f"fixes {_it(ours, 'its name', 'their names')} itself. For the other {need}, SuperCat has no picture.")
     else:
         why = f"SuperCat has no picture for {_it(n, 'it', 'them')}."
     pics = _it(need, "the picture", f"the {need} pictures")
-    fix = f"Fix: send SuperCat {pics}, named by item code. Or {FTP_SELF.replace('them', _it(need, 'it', 'them'), 1)}."
+    named = (f"named by item code" if p == "row.pic_unnamed" else  # no name yet: SuperCat names them in the list
+             f"under the {_it(need, 'name', 'names')} Details shows")
+    fix = f"Fix: send SuperCat {pics}. Or {FTP_SELF.replace('them', _it(need, 'it', 'them'), 1)}, {named}."
     if ours:
-        fix += f" SuperCat links the other {ours} either way."
+        fix += f" SuperCat fixes {_it(ours, 'the 1 other itself', f'the {ours} others itself')}."
     if p == "row.pic_named":
-        self_ = f"Your team uploads {pics} to SuperCat's FTP site, named as Details shows."
+        self_ = f"Your team uploads {pics} to SuperCat's FTP site, under the names Details shows."
     elif kind == "built":
-        self_ = f"Your team uploads {pics} to SuperCat's FTP site; SuperCat adds the names to your product list."
+        self_ = f"Your team uploads {pics} to SuperCat's FTP site, named by item code; SuperCat puts the names in your product list."
     elif kind in ("pull", "auto"):
-        self_ = (f"Your team uploads {pics} to SuperCat's FTP site and adds each picture's name in "
-                 f"{system_name({'sys': ''}, r, line, acc)}.")
+        self_ = (f"Your team uploads {pics} to SuperCat's FTP site and fills in each product's picture field in "
+                 f"{system_name({'sys': ''}, r, line, acc)} with that name.")
     else:
-        self_ = f"Your team uploads {pics} to SuperCat's FTP site and adds each picture's name to your product list."
+        self_ = (f"Your team uploads {pics} to SuperCat's FTP site and puts each name in the ImageFileName column of "
+                 f"your product list.")
     words = {"send": f"Your team sends SuperCat {pics} (files or links), by item code. Attach them:",
              "self": self_,
              "_right": f"No change: {_it(n, 'this product doesn', 'these products don')}'t need pictures."}
@@ -423,7 +426,8 @@ def orders(acc, line, r, src, acts, sys_):
         elif ask:
             fix = f"Fix: tell SuperCat {ask}. SuperCat changes it on the order and sends it again."
         else:
-            fix = f"Fix: SuperCat sends it again; that should work. Or your team does from {RESEND}."
+            fix = (f"Fix: SuperCat sends it again, or your team does from {RESEND}. If {erp} turns it down again, "
+                   f"SuperCat finds out why and tells you.")
         words = {"we": f"SuperCat sends it again" + (f" once that's done." if team else "."),
                  "value": f"SuperCat changes it on the order and sends it again. Put {box or 'the right value'} in the box:",
                  "clear": "SuperCat removes it from the order and sends it again.",
