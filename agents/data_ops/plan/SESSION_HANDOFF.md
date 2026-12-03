@@ -20,6 +20,15 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
   then ask Kylor for the reader/judge cap, then show only pages that pass.
 - **iCloud:** build inputs and `runs/voice_cache` go dataless; force them down by reading each file before a build.
 
+- **Model check run c8 (Kylor's yes, cap 300k):** spent 200,519; checked no page row. The gate before any row failed
+  20 ways: 2 gold rows (G8 warehouse, G19 stopped file) and 18 of Kylor's old marks where the checks now disagree
+  with him (10 rows he'd send that today's code bans a phrase in, or the reader fails; 8 he wouldn't that pass).
+  The marks gate re-reads frozen old rows against code that has moved on, so it can't pass. Decision for Kylor:
+  keep it, or gate pages on the row-by-row self-review against his ten rules and live data instead.
+- **Fixes since step 3 (6413c0cd9):** customer_match read (existing customers behind "no customer number" orders),
+  charge items out of picture rows, twin unsaved orders as one row, cut emails for all, "should work" banned.
+  Offline pages with these: private `runs/import_account_2026-12-02c7/`.
+
 ## Earlier state (2026-12-02, night: Kylor's Candidate 3 marks applied in code; Candidate 4 frozen; no model spend)
 
 1. **Date and title.** 2026-12-02, Mac mini. Kylor marked Candidate 3 (37 rows, 29 fully marked; private
