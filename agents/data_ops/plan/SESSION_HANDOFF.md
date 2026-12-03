@@ -4,7 +4,23 @@ One block, the fields of `plan/PROCESS_REVIEW_PLAN.md` §10. Older blocks go to 
 word for word, the same day (the 19 blocks up to this one moved there on 2026-11-18). Standing rules are in
 `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-12-02, night: Kylor's Candidate 3 marks applied in code; Candidate 4 frozen; no model spend)
+## Current state (2026-12-02, late: SELF_REVIEW steps 1 to 3 done; no page sendable yet; no model spend)
+
+- **Step 1 (effd33e6e):** fresh live reads for all 14 clients (6 reads each plus pictures), private
+  `raw/live_2026-12-02/`; FTP set of Dec 2 (Nov 20 set plus 9 newest refused/cut files fetched by SFTP with Kylor's
+  passwords, env only), private `raw/ftp_2026-12-02/`.
+- **Step 2 (db7934548):** Candidate 5 built offline, private `runs/import_account_2026-12-02c6/` (then
+  refresh_fixed.py). Four fixes for every client: singular counts, by-hand files never fixed "in your system", one
+  answer for a whole list on a scheduled file, group_sets file names. Tests 17/17 fixed wording, every suite green.
+- **Step 3:** every row read on the rendered page; sheet private `reports/self_review_2026-12-02c6.md` (15 open
+  findings, each with its rule). The gold rows changed after the last model run, so every row's reader/judge check is
+  stale: re-reading needs model tokens (estimate ~300k: gold 33k + ~45 rows), only on Kylor's yes and cap.
+- **Next:** fix the sheet's open findings in code (non-catalog charge items on picture rows, the email row and the
+  Infor ship-to row into fixed wording, duplicate unsaved orders as one row, full Details lists), rebuild offline,
+  then ask Kylor for the reader/judge cap, then show only pages that pass.
+- **iCloud:** build inputs and `runs/voice_cache` go dataless; force them down by reading each file before a build.
+
+## Earlier state (2026-12-02, night: Kylor's Candidate 3 marks applied in code; Candidate 4 frozen; no model spend)
 
 1. **Date and title.** 2026-12-02, Mac mini. Kylor marked Candidate 3 (37 rows, 29 fully marked; private
    `marks/candidate3_2026-12-02c4_2026-12-02.json`): "way better", but the head must say what is broken AND why ("you
