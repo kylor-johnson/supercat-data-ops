@@ -263,6 +263,30 @@ WHERE o.organization_id = :org_id AND o.is_submitted AND o.order_state = 'active
   AND o.to_export AND NOT o.is_exported
 ORDER BY o.created_at LIMIT 200
 """
+# customer_match (2026-12-02 self-review): for each waiting order with no customer number, a customer the org already
+# has at the same postal code whose street number or phone matches the order's bill-to. A rep who adds an existing
+# customer again on the iPad leaves the order without a number while the customer is already in the ERP (a $8,800
+# order's bill-to was an existing customer's address and phone; the page said the ERP didn't have the customer).
+CUSTOMER_MATCH_SQL = r"""
+SELECT o.order_number, c.code, c.name, c.billing_address1 AS address, c.billing_city AS city,
+       (regexp_replace(COALESCE(o.customer_phone_number, ''), '\D', '', 'g') <> ''
+        AND left(regexp_replace(COALESCE(c.buyer_phone, ''), '\D', '', 'g'), 10)
+            = left(regexp_replace(o.customer_phone_number, '\D', '', 'g'), 10)) AS phone_same,
+       (substring(o.bill_to_line1 from '^\s*(\d+)') = substring(c.billing_address1 from '^\s*(\d+)')) AS number_same
+FROM orders o
+JOIN customers c ON c.organization_id = :org_id
+ AND upper(regexp_replace(COALESCE(c.billing_post_code, ''), '\s', '', 'g'))
+     = upper(regexp_replace(COALESCE(o.bill_to_zip, ''), '\s', '', 'g'))
+ AND COALESCE(o.bill_to_zip, '') <> ''
+WHERE o.organization_id = :org_id AND o.is_submitted AND o.order_state = 'active'
+  AND NOT COALESCE(o.is_marked_deleted, false) AND o.created_at >= :from AND o.created_at < :to
+  AND o.to_export AND NOT o.is_exported AND COALESCE(o.customer_num, '') = ''
+  AND (substring(o.bill_to_line1 from '^\s*(\d+)') = substring(c.billing_address1 from '^\s*(\d+)')
+       OR (regexp_replace(COALESCE(o.customer_phone_number, ''), '\D', '', 'g') <> ''
+           AND left(regexp_replace(COALESCE(c.buyer_phone, ''), '\D', '', 'g'), 10)
+               = left(regexp_replace(o.customer_phone_number, '\D', '', 'g'), 10)))
+ORDER BY o.order_number LIMIT 200
+"""
 # empty_groups (PLUMBING, cause 5): each option group with no choices, its line in the option groups file (eCat
 # numbers the header line 1, groups load in file order) and the option sets (OptionSet<n>) the products put it in,
 # so a row can answer whether the order item number script uses that group.
@@ -376,7 +400,7 @@ WHERE l.total::numeric = 0
 ORDER BY l.last_sent LIMIT 20
 """
 LIVE_READS = ("live_days", "live_latest", "setup", "orders_now", "orders_waiting_now", "unsaved_now", "empty_groups",
-              "pictures_named", "picture_digests_count", "picture_candidates_count",
+              "customer_match", "pictures_named", "picture_digests_count", "picture_candidates_count",
               "picture_candidates", "picture_candidate_tails")
 ORDERS_FROM = "2026-05-15"  # the a1 reads' start, kept so an old waiting order is still seen
 
@@ -412,6 +436,9 @@ def bound_live(read: str, code: str, build_day: str) -> tuple[str, dict]:
                                binds={"from": frm, "to": to})
     if read == "empty_groups":
         return read_guard.bind(EMPTY_GROUPS_SQL, org)
+    if read == "customer_match":
+        return read_guard.bind(CUSTOMER_MATCH_SQL, org, window=("orders", "created_at"),
+                               binds={"from": ORDERS_FROM, "to": to})
     if read.startswith("group_sets:"):
         code = read.split(":", 1)[1]
         return read_guard.bind(GROUP_SETS_SQL, org, binds={"code": code})

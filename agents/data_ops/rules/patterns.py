@@ -714,6 +714,11 @@ PATTERNS: dict[str, dict] = {
                            "{n?isn|aren}'t saved"},
     "orders.list.test": {"cites": "note", "text": "{n?is a test order|are test orders} by the customer's name and aren't "
                          "saved"},
+    "orders.match": {"cites": "client", "text": "Order {order}: its bill-to has the same {how} as {name}, a "
+                     "customer eCat already has as {code}."},
+    "orders.twin": {"cites": "client", "text": "The same rep sent order {twin} for the same customer and the same "
+                    "total {mins:n:minute} later; it isn't saved either. Restore one; restore both only if both orders "
+                    "were meant."},
     "orders.detail": {"cites": "client", "text": "Order {number}{type?? ({type})|}{rep??, sent by {rep}|}.{said?? {said}|}"},
     "orders.head": {"cites": "item", "text": "The {total:money} {noun}{customer?? for {customer}|} from {day:day}"},
     "orders.reached": {"cites": "client", "text": "It reached eCat on {day:day}."},
@@ -1320,7 +1325,9 @@ FACE_BANNED = ("catalog system", "never arrived", "on credit hold there", "busy 
                "didn't go in", "don't use this file", "options list", "option lists", "as Details lists",
                "busy saving something else", "the reason is lost", "fills in its name itself",
                "fills in the names itself", "links it itself", "links them itself", "slightly different name",
-               "warehouse question", "product list", "not in eCat: the next")
+               "warehouse question", "product list", "not in eCat: the next",
+               # 2026-12-02 self-review: a hedge is a guess about what happens next (rule 9)
+               "should work", "should go through")
 
 
 def face_banned_hits(text: str) -> list[str]:

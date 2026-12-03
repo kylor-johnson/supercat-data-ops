@@ -246,7 +246,7 @@ every client and every later run, never one client's patch; `plan/tasks/PLUMBING
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-443 patterns: 24 row situations (opener, why it matters, numbered steps, on record), 165 sentence situations, and 254 words, headings and phrases that fill other patterns' slots.
+445 patterns: 24 row situations (opener, why it matters, numbered steps, on record), 167 sentence situations, and 254 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -723,6 +723,8 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `orders.list.one`: {first?Order|order} {number}{customer?? for {customer}|}, {total:money}{type?? ({type})|}{rep??, sent by {rep}|} on {day:day} (rests on: **The item:**)
 - `orders.list.before`: {n?was|were} sent before {erp} went live on {live:day} and {n?isn|aren}'t saved (rests on: **A support note talks about the client, not to them:**)
 - `orders.list.test`: {n?is a test order|are test orders} by the customer's name and aren't saved (rests on: **A support note talks about the client, not to them:**)
+- `orders.match`: Order {order}: its bill-to has the same {how} as {name}, a customer eCat already has as {code}. (rests on: **Written for the client,**)
+- `orders.twin`: The same rep sent order {twin} for the same customer and the same total {mins:n:minute} later; it isn't saved either. Restore one; restore both only if both orders were meant. (rests on: **Written for the client,**)
 - `orders.detail`: Order {number}{type?? ({type})|}{rep??, sent by {rep}|}.{said?? {said}|} (rests on: **Written for the client,**)
 - `orders.head`: The {total:money} {noun}{customer?? for {customer}|} from {day:day} (rests on: **The item:**)
 - `orders.reached`: It reached eCat on {day:day}. (rests on: **Written for the client,**)

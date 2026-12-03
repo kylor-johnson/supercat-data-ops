@@ -281,6 +281,18 @@ def collect(raw: Path, code: str, as_of: str, live: Path | None = None, ftp: Pat
                 extra["empty_groups"].append({"code": r["code"], "line": int(r["rn"]) + 1,
                                               "sets": sorted({x["option_set"] for x in sets or [] if x["option_set"]})
                                               if sets is not None else None})
+        rows, st_cm = _read(d, "customer_match", org)
+        if rows is not None:
+            status["customer_match"] = st_cm  # per waiting order with no customer number: the existing customer it matches, best
+            # first (phone and street number both, then either); 2026-12-02 self-review
+            best = {}
+            for r in rows:
+                score = 2 * bool(r.get("phone_same")) + bool(r.get("number_same"))
+                if score > best.get(r["order_number"], (0, None))[0]:
+                    best[r["order_number"]] = (score, {"code": r["code"], "name": r["name"], "city": r.get("city"),
+                                                       "phone": bool(r.get("phone_same")),
+                                                       "street": bool(r.get("number_same"))})
+            extra["customer_match"] = {k: v[1] for k, v in best.items()}
         rows, status["pictures_named"] = _read(d, "pictures_named", org)
         if rows:
             extra["pictures_named"] = rows[0]
@@ -427,11 +439,17 @@ VALUE_ENTRIES = ("customer_invalid", "customer_shipto_invalid", "product_text_cu
 HIDE_COLS = {"ecatvisible": ("not shown in eCat", "no"), "visible": ("not shown", "no"),
              "showinecat": ("not shown in eCat", "no"), "active": ("inactive", "no"), "isactive": ("inactive", "no"),
              "inactive": ("inactive", "yes"), "notfordisplay": ("not for display", "yes"),
-             "discontinued": ("discontinued", "yes"), "hidden": ("hidden", "yes")}
+             "discontinued": ("discontinued", "yes"), "hidden": ("hidden", "yes"),
+             # an ERP export's item type: N is a non-stock charge (delivery, storage, card fees, sales tax), never a
+             # product a rep opens; verified on one client's own file 2026-12-02 (all 17 N rows are charges, every
+             # product is R): a picture row asked for pictures of delivery and tax charges
+             "prodtype": ("as a charge, not a product", "eq:n")}
 
 
 def _hides(v: str, how: str) -> bool:
     v = (v or "").strip().lower()
+    if how.startswith("eq:"):
+        return v == how[3:]
     if how == "no":
         return v in ("n", "no", "false", "0", "f")
     return bool(v) and v not in ("n", "no", "false", "0", "f")
@@ -1202,6 +1220,23 @@ def build(inputs: dict, rec: dict) -> dict:
             line["status"] = ("Needs attention" if any(r["kind"] == "attention" for r in kept) else "Confirm") if kept \
                 else "Up to date"
             line["unchecked"].append(pg.p("page.refused_row"))
+    cm = inputs.get("customer_match") or {}
+    for line in lines:  # an order with no customer number whose bill-to is a customer the client already has
+        for r in line["rows"]:
+            if not cm or not (r.get("pattern") == "row.no_customer_number" or
+                              (r.get("pattern") == "row.rollup" and "no customer number" in r.get("text", ""))):
+                continue
+            nums = [m.group(1) for d in r.get("details") or [] for m in [re.match(r"Order (\S+?)[,: ]", d.get("text") or "")]
+                    if m]
+            r["matches"] = []
+            for n_ in nums:
+                m_ = cm.get(n_)
+                if not m_:
+                    continue
+                how = " and ".join(x for x, ok in (("address", m_["street"]), ("phone", m_["phone"])) if ok)
+                r["matches"].append(dict(m_, order=n_, how=how))
+                r["details"].append(pg.p("orders.match", [pg.code_(n_), pg.code_(m_["code"]), pg.code_(m_["name"])],
+                                         order=n_, code=m_["code"], name=m_["name"], how=how))
     for line in lines:  # the answer under each row, and every record it is about (rules 1, 3, 5, 8, 9)
         for r in line["rows"]:
             _attach_reply(pg, line, r)
@@ -3502,11 +3537,30 @@ def _sent_stored(pg, sent, line, known, used, inputs=None, erp="the ERP", live_d
                 rows.append(out[0])
                 line["support"] += out[1]
             priced = []
+        # The same order sent twice: same customer, rep and total, an hour apart or less (2026-12-02 self-review: two
+        # $75 orders 12 minutes apart, same item and quantity, only the note changed, were two identical rows). One
+        # row; the second is named in its Details, never guessed to be the same order.
+        twins = {}
+        for i, o in enumerate(priced):
+            for o2 in priced[i + 1:]:
+                same = all((o.get(k) or "") == (o2.get(k) or "") for k in ("customer", "rep_first", "rep_last")) and \
+                    float(o.get("sent_total") or 0) == float(o2.get("sent_total") or 0)
+                gap = abs((datetime.fromisoformat(str(o2["last_sent"])[:19]) -
+                           datetime.fromisoformat(str(o["last_sent"])[:19])).total_seconds()) / 60
+                if same and gap <= 60 and id(o) not in twins.values() and id(o2) not in twins:
+                    twins[id(o)] = (o2, round(gap))
+        dropped = {id(t[0]) for t in twins.values()}
+        priced = [o for o in priced if id(o) not in dropped]
         for o in priced:
             head, cites = _order_head(pg, o, ("sent_total", "last_sent", "customer"))
             rep_ = " ".join(v.strip() for v in (o.get("rep_first"), o.get("rep_last")) if v and v.strip())
             det = [pg.p("orders.detail", [pg.code_(v) for v in (o["number"], o.get("type"), rep_) if v],
                         number=o["number"], type=o.get("type") or "", rep=rep_, said="")]
+            if id(o) in twins:
+                t, mins = twins[id(o)]
+                det.append(pg.p("orders.twin", [pg.code_(t["number"]), pg.num(mins, "order", source="audit_log",
+                                                                              scope="twin_minutes")],
+                                twin=t["number"], mins=mins))
             stt = ER.state(sid, head=head, erp=erp)
             rows.append(dict(row7(pg, "attention", "row.catalog",
                                   {"opener": stt["say"], "matters": stt["matters"], "yes": "",
@@ -4530,6 +4584,9 @@ def reply_gate(ln: dict, r: dict) -> list[str]:
         out.append(f"rule 5: the toggle lists {recd.get('items')} of {rec.get('n')}")
     if recd and recd.get("pattern") == "rec.some" and not recd.get("short"):
         out.append("rule 5: a part list that doesn't say it is part")
+    if recd and recd.get("pattern") == "rec.some" and re.search(r"Details lists (?:the|each|them|every)", face):
+        # 2026-12-02 self-review: "Details lists the products" over a list of 11 of 156
+        out.append(f"rule 5: the face says Details lists them all; it lists {recd.get('items')} of {rec.get('n')}")
     # round 2, note 7 (one reason per row; it replaces rule 6's table): a row of many orders is about one reason, says it
     # on its face, and its Details list has no reason headings; no table of reasons sharing one answer
     if r.get("pattern") == "row.rollup":

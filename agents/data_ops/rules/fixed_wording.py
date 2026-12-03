@@ -206,6 +206,13 @@ def customers(acc, line, r, src, acts, sys_):
             head = (f"{n} customers aren't on your reps' iPads because they have {has} in {where}: "
                     f"{_list(ids, n)}.")
             why = f"{rule}. {after}" if rule else after
+        elif vals and all(re.match(r'buyer email "[^"@]*@[^".]+"$', v or "") for v in vals.values()):
+            # 2026-12-02 self-review: 4 buyer emails, each with nothing after the company name (one cut mid-word):
+            # say that of all of them, quote none on the face (Details quotes each), and guess no ending
+            head = (f"{n} customers aren't on your reps' iPads because their email address in {where} stops after "
+                    f"the company name, with no ending such as .com: {_list(ids, n)}.")
+            why = f"eCat needs each customer's email address to be complete. {after}"
+            send = "the complete email address"
         else:
             each = _missing_by_customer(vals)
             if not each:
@@ -696,6 +703,26 @@ def orders(acc, line, r, src, acts, sys_):
     what, n = wh
     them, it_ = _it(n, "it", "them"), _it(n, "it", "they")
     resend_team = f"Your team sends {them} again from {RESEND}."
+    ms = r.get("matches") or []
+    if (p == "row.no_customer_number" or (p == "row.rollup" and "has no customer number" in t)) and ms and \
+            len(ms) == n:
+        # 2026-12-02 self-review: the bill-to was a customer the client already has (same address and phone); the old
+        # head said the ERP didn't have the customer. Every order matched: say which customer, and the fix is the code.
+        one = ms[0]
+        head = (f"eCat didn't send {what} to {erp} because the rep added "
+                f"{_it(n, 'the customer', 'the customers')} again on the iPad as new, so there's no customer number; "
+                + (f"your customers list already has it as {one['code']} ({one['name']}, same {one['how']})."
+                   if n == 1 else "your customers list already has each one (Details names each).")) 
+        why = _no_record(erp, n, "sent")
+        code = one["code"] if n == 1 else "each customer's number"
+        steps_ = f"Admin Console → Orders → Orders, Edit beside Bill to, enter {code}, Save, then Resend order."
+        fix = (f"Fix: SuperCat puts {code} on {_it(n, 'the order', 'each order')} and sends {them}, or your team does: "
+               + steps_ if any(a["key"] == "value" for a in acts) else f"Fix: your team does it: " + steps_)
+        words = {"value": f"SuperCat puts {code} on {_it(n, 'the order', 'each order')} and sends {them}.",
+                 "self": f"Your team does it: Admin Console → Orders → Orders, Edit beside Bill to, enter {code}, "
+                         f"Save, then Resend order.",
+                 "_right": f"No change: {_it(n, 'this order isn', 'these orders aren')}'t needed in {erp}."}
+        return head, why, [fix], _choices(acts, words, n)
     if p == "row.no_customer_number" or (p == "row.rollup" and "has no customer number" in t):
         head = (f"eCat didn't send {what} to {erp} because the rep added {_it(n, 'the customer', 'the customers')} on "
                 f"the iPad and {erp} doesn't have {_it(n, 'it', 'them')} yet, so there's no customer number.")
@@ -759,7 +786,7 @@ def orders(acc, line, r, src, acts, sys_):
         head = f"{erp} turned down {what} because {because}."
         why = _no_record(erp, n)
         if busy:
-            why = (f"That's temporary: nothing is wrong with the order, so sending it again should work. Until then, "
+            why = (f"{erp}'s answer is about that moment, not the order itself. Until it is sent again, "
                    f"the office can't ship or invoice it from {erp}.")
         if team:
             fix = f"Fix: your team will need to {team}. Then SuperCat sends the order again, or your team does from {RESEND}."

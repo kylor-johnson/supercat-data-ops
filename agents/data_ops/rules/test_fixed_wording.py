@@ -291,6 +291,32 @@ def test_by_hand_file_is_never_fixed_at_the_clients_system():
     assert IA.file_origin({"rhythm": "by_hand", "cadence": sched, "ours": True}) == "built"
 
 
+def test_charge_items_are_left_out_of_picture_rows():
+    """2026-12-02 self-review: a picture row asked for pictures of delivery and tax charges, items the
+    client's file types N (non-stock charges). They are left out like hidden products; R products stay in."""
+    import import_account as IA
+    how = IA.HIDE_COLS["prodtype"][1]
+    assert IA._hides("N", how) and IA._hides(" n ", how)
+    assert not IA._hides("R", how) and not IA._hides("", how) and not IA._hides("F", how)
+
+
+def test_cut_emails_are_said_for_every_customer_without_a_guess():
+    """2026-12-02 self-review: 4 buyer emails stopped after the company name (one cut mid-word); the row guessed
+    ".com" for one and named only one. One head for all 4, no guessed address."""
+    line = {"file": "Customers", "direction": "in", "sender": "daily, in the bundle from the client's ERP",
+            "rhythm": "automated", "cadence": {"kind": "scheduled", "every": "day"}}
+    vals = {"A1": 'buyer email "x@foo"', "B2": 'buyer email "y@barbazco"'}
+    r = {"kind": "attention", "pattern": "row.message", "text": "Customer A1 didn't come in: buyer's email is not valid.",
+         "records": {"noun": "customers", "all": ["A1", "B2"], "n": 2, "values": vals},
+         "reply_src": {"type": "message", "entry": "customer_invalid",
+                       "groups": {"problems": "Buyer email is invalid", "customer": "A1"}}}
+    src = CV.source_of(line, ACC)
+    w, acts = _face(line, r, src)
+    assert w, "no fixed wording for cut emails"
+    face = CV.face_text(w)
+    assert "2 customers" in face and ".com\"" not in face and "probably" not in face, face
+
+
 if __name__ == "__main__":
     k = 0
     for name, fn in sorted(globals().items()):
