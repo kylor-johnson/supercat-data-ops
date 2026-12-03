@@ -293,6 +293,15 @@ def collect(raw: Path, code: str, as_of: str, live: Path | None = None, ftp: Pat
                                                        "phone": bool(r.get("phone_same")),
                                                        "street": bool(r.get("number_same"))})
             extra["customer_match"] = {k: v[1] for k, v in best.items()}
+        rows, st_pn = _read(d, "pictures_now", org)
+        if rows is not None:  # 12-03 self-review (rule 8): products with a picture now, or deleted, since the read
+            status["pictures_now"] = st_pn
+            extra["pictures_fixed"] = sorted({r["item_number"] for r in rows})
+        for f_ in sorted(d.glob(f"day_events_*_{org}.json")):  # 12-03: the imports of one day, with their files
+            day_ = f_.stem[len("day_events_"):-len(f"_{org}")]
+            rows_, st_ = _read(d, f"day_events_{day_}", org)
+            if rows_ is not None:
+                extra.setdefault("day_events", {})[day_] = [list(r_.get("feeds") or []) for r_ in rows_]
         rows, status["pictures_named"] = _read(d, "pictures_named", org)
         if rows:
             extra["pictures_named"] = rows[0]
@@ -375,7 +384,18 @@ def collect(raw: Path, code: str, as_of: str, live: Path | None = None, ftp: Pat
         unsaved = lv["unsaved_now"]
     for o in unsaved or []:  # a resubmission from the iPad carries one more part (-1): counted on the real number
         o["order_parts"] = len(str(o.get("number") or "").split("-"))
-    follows, status["follows_products"] = _follows(batch, org)
+    fresh = live.parent / EXTRA_DIR if live is not None else None  # 12-03: a follows read made at build time wins
+    follows, status["follows_products"] = _follows(fresh if fresh and (fresh / f"follows_products_{org}.json").is_file()
+                                                   else batch, org)
+    fixed_ = set(extra.get("pictures_fixed") or [])
+    if follows and fixed_:  # 12-03 self-review (rule 8): a product with a picture now, or deleted, isn't a picture gap
+        gone = 0
+        for r_ in follows["rows"]:
+            if "picture" in r_["lacks"] and r_["item"] in fixed_:
+                r_["lacks"].remove("picture")
+                gone += 1
+        follows["rows"] = [r_ for r_ in follows["rows"] if r_["lacks"]]
+        follows["gaps"]["picture"] = max(0, int(follows["gaps"]["picture"] or 0) - gone)
     fields, status["order_fields"] = _order_fields(batch, org)
     if fields:  # the read's window: a user who logged in on an iPad since the page's first day
         fields["since"] = str(_d(as_of) - timedelta(days=PERIOD_DAYS))
@@ -408,7 +428,9 @@ def collect(raw: Path, code: str, as_of: str, live: Path | None = None, ftp: Pat
         "products_changed_from": min(changed)[:19] if changed else None,
         "customers_now": (reads["cr1_count"] or [{}])[0].get("customers_now"),
         "products": sorted(r["item"] for r in products) if reads["px1_context"] else None,
-        "no_main_picture": sorted(r["item"] for r in products if r["t"] != "true") if reads["px1_context"] else None,
+        "no_main_picture": sorted(r["item"] for r in products if r["t"] != "true"
+                                  and r["item"] not in set(extra.get("pictures_fixed") or []))
+        if reads["px1_context"] else None,
         "ordered_last_year": sorted(ordered) if reads["px1_context"] else None,
         "with_stock_row": inv["active_products_with_stock_row"] if inv else None,
         "item_names": names if status["product_names"] == "ok" else None,
@@ -556,7 +578,8 @@ def ftp_checks(inputs: dict, code: str, as_of: str, ftp: Path, pictures: Path | 
     for r in rows.values():
         if kc is None or kc >= len(r) or not r[kc].strip():
             continue
-        named = [x.strip() for x in (r[ic] if ic is not None and ic < len(r) else "").split(",") if x.strip()]
+        named = [x.strip() for x in (r[ic] if ic is not None and ic < len(r) else "").split(",") if x.strip()
+                 and not re.fullmatch(r"(?i)[0.\-]+|n/?a|none|null", x.strip())]  # "0" is no name (L11 BP52-WWOK, 12-03)
         hidden = next((how[0] for i, how in hide_cols if i < len(r) and _hides(r[i], how[1])), None)
         prods.setdefault(r[kc].strip(), {"named": named, "desc": (r[dc].strip() if dc is not None and dc < len(r)
                                                                    else "")[:80], "hidden": hidden})
@@ -596,6 +619,14 @@ def ftp_checks(inputs: dict, code: str, as_of: str, ftp: Path, pictures: Path | 
                 continue
             have = [h for h in have if PM.same_version(it, h[0])]  # never another finish's picture
             m = PM.match_picture(it, p_["named"], have, codes_n)
+            if m and p_["named"] and m["by"] == "code":
+                m = None  # 12-03 self-review (rule 9): the file names its own pictures (L13 131123 names six finish
+                # pictures); a picture named for the bare code is a guess at which one, so no proposal
+            if m and PM.split_ext(m["have"])[1].lower() not in PM.SHOWN_EXT:
+                tif = m["have"]  # 12-03 (L11 "50552-BNK-SF.tif"): only in a format the iPad can't show; naming or
+                m = None  # renaming it doesn't help, a .jpg copy does
+            else:
+                tif = None
             if m and m["kind"] != "same" and p_["named"] and (users[(m["want"] or "").lower()] > 1 or
                                                              any_named[m["have"].lower()] > 0):
                 m = None  # the name is shared, or the picture is another product's: no proposal
@@ -609,6 +640,8 @@ def ftp_checks(inputs: dict, code: str, as_of: str, ftp: Path, pictures: Path | 
                     {"cls": "unnamed"}
             elif m is None:
                 items[it] = {"cls": "named_missing", "want": PM.force_jpg(p_["named"][0])}
+                if tif:
+                    items[it]["only_as"] = tif
             else:  # there under another name: rename the picture to the named one, or (a picture named for the item
                 # code) name it in the products file; eCat's own record of that very name: upload it again
                 items[it] = {"cls": "named_same" if m["kind"] == "same" else "named_found", "have": m["have"],
@@ -1223,11 +1256,15 @@ def build(inputs: dict, rec: dict) -> dict:
     cm = inputs.get("customer_match") or {}
     for line in lines:  # an order with no customer number whose bill-to is a customer the client already has
         for r in line["rows"]:
-            if not cm or not (r.get("pattern") == "row.no_customer_number" or
+            quote_row = r.get("pattern") == "row.quotes_waiting"
+            if not cm or not (r.get("pattern") == "row.no_customer_number" or quote_row or
                               (r.get("pattern") == "row.rollup" and "no customer number" in r.get("text", ""))):
                 continue
             nums = [m.group(1) for d in r.get("details") or [] for m in [re.match(r"Order (\S+?)[,: ]", d.get("text") or "")]
                     if m]
+            if quote_row:  # 12-03: a quote held for its customer number, whose customer is already in the list
+                nums = list((r.get("records") or {}).get("all") or []) or \
+                    [x for d in r.get("details") or [] for x in re.findall(r"\b\d+-\d{6}-\d+(?:-\d+)?\b", d.get("text") or "")]
             r["matches"] = []
             for n_ in nums:
                 m_ = cm.get(n_)
@@ -1237,8 +1274,33 @@ def build(inputs: dict, rec: dict) -> dict:
                 r["matches"].append(dict(m_, order=n_, how=how))
                 r["details"].append(pg.p("orders.match", [pg.code_(n_), pg.code_(m_["code"]), pg.code_(m_["name"])],
                                          order=n_, code=m_["code"], name=m_["name"], how=how))
+            if r["matches"] and len(r["matches"]) == len(nums) and not quote_row:
+                # 2026-12-03 self-review (rule 9): "eCat never looked the customer up" read as a second cause beside
+                # the match; once every order's customer is found, the note goes
+                r["details"] = [d for d in r["details"] if d.get("pattern") != "orders.no_customer_note"]
+    de = inputs.get("day_events") or {}
+    for line in lines:  # 12-03 (rule 7): a stopped file, and the other files that came in its last import
+        for r in line["rows"]:
+            last_ = ((r.get("yes_src") or {}).get("slots") or {}).get("last")
+            if r.get("pattern") != "row.stopped_file" or not last_ or str(last_)[:10] not in de:
+                continue
+            with_ = [fs for fs in de[str(last_)[:10]] if line.get("field") in fs]
+            if not with_:
+                continue
+            others = [f_ for f_ in with_[-1] if f_ != line.get("field")]
+            by_field = {ln.get("field"): ln for ln in lines}
+            r["came_with"] = [{"file": by_field[f_]["file"], "rhythm": by_field[f_].get("rhythm")}
+                              for f_ in others if f_ in by_field]
+            r["details"] = list(r.get("details") or []) + [pg.p(
+                "stopped.came_with", [pg.day(str(last_)[:10])] + [pg.code_(by_field[f_]["file"]) for f_ in others
+                                                                   if f_ in by_field],
+                day=str(last_)[:10], many=len([f_ for f_ in others if f_ in by_field]) > 1,
+                files=" and ".join(by_field[f_]["file"].lower() for f_ in others if f_ in by_field))]
     for line in lines:  # the answer under each row, and every record it is about (rules 1, 3, 5, 8, 9)
         for r in line["rows"]:
+            if _n_records(r) > 1:  # 12-03 self-review (rule 8): one line number under a row of many records is the
+                # first one's only (L6 "line 3293" for 4 customers, L8 "line 70" for 20 items)
+                r["details"] = [d for d in r.get("details") or [] if d.get("pattern") != "msg.line_at"]
             _attach_reply(pg, line, r)
             _attach_records(pg, r)
             fams = (r.get("pictures") or {}).get("families")
@@ -2162,7 +2224,8 @@ def _follow(pg, inputs, field, line, last) -> None:
             all_items = list(stc["missing"])
         line["support"].append(pg.p("stories.files", [pg.code_(stc["products_file"]), pg.code_(stc["stories_file"]),
                                                       pg.num(k_, "item", source="live_table", scope="story_files"),
-                                                      pg.num(n, "item", source="live_table", scope=f"gap_{what}")],
+                                                      pg.num(n, "item", "total" if same_ else "count", source="live_table",
+                                                             scope=f"gap_{what}")],  # "every one": k of the read's n
                                     prodf=stc["products_file"], storyf=stc["stories_file"], k=k_, n=n, same=same_))
     records = {"noun": "products", "all": list(dict.fromkeys(all_items)), "n": n,
                "names": {i: (pg.names.get(i) or {}).get("name") for i in all_items if (pg.names.get(i) or {}).get("name")}}
@@ -2343,6 +2406,8 @@ def _pictures_rows(pg, inputs, field, line) -> None:
         if not (renf or rene):  # one group only: the opener says it all; the "anywhere" line stays as the check
             pass
 
+        users_ = Counter((items[c_].get("want") or "").lower() for c_ in nm if items[c_]["cls"] == "named_missing")
+
         def says_(c):
             v = items[c]
             if v["cls"] == "named_same":
@@ -2350,6 +2415,11 @@ def _pictures_rows(pg, inputs, field, line) -> None:
             if v["cls"] == "named_found":
                 return P.text("pic.rename", have=v["have"], want=v["want"]) if v["act"] == "rename" else \
                     P.text("pic.name", have=v["have"])
+            if v.get("only_as"):
+                return P.text("pic.only_as", want=v["want"], have=v["only_as"])
+            k_ = users_.get((v.get("want") or "").lower(), 0)
+            if v["cls"] == "named_missing" and k_ > 1:  # 12-03 (L10): one name several products give
+                return P.text("pic.shared", want=v["want"], k=k_)
             return P.text("pic.named", want=v["want"])
         says = {c: says_(c) for c in nm}
         names_ = [items[c]["want"] for c in renf]  # the reply renames in the folder: always to the products file's name
@@ -3072,7 +3142,9 @@ def _orders(pg, inputs, rec, val, start, end, known, used) -> list[dict]:
         if sent and sent.get("orders_sent"):
             _guard(pg, line, "orders sent, not saved", lambda: _sent_stored(pg, sent, line, known, used, inputs))
         elif sent:
-            line["status"] = "Not set up"
+            # 12-03 self-review (rule 8): L4's export type is Pull, so orders are set up; reps just place none.
+            # "Not set up" only where no export type is set
+            line["status"] = "Up to date" if (inputs.get("setup") or {}).get("order_export") else "Not set up"
             line["details"].append(pg.p("orders.none_sent", [pg.num(0, "order", source="audit_log", scope="sent")]))
         else:
             line["unchecked"].append(pg.p("orders.unread"))
@@ -3292,6 +3364,9 @@ def _order_key(pg, w, erp, n: int = 1) -> dict:
                 "row": stt["row"], "values": [], "kind": "never", "entry": stt["entry"],
                 "do": ER.do_line(stt["entry"], erp), "reply": ER.reply_for(stt["entry"])}
     hit = ER.classify(pg.erp_code, raw)
+    if hit and hit["entry"]["id"] == "co_ship_to_not_found" and not (w.get("customer_num") or "").strip():
+        e_ = ER.BY_ID["co_ship_to_no_customer"]  # 12-03: the ERP's customer isn't the buyer; the number is blank
+        hit = dict(hit, entry=e_, say=ER.say(e_, hit["groups"]))
     if hit is None:
         pg.unmatched.append({"client": pg.code, "file": "orders", "shape": "ERP reply: " + MC.shape(raw)[:120]})
         raise ValueError(f"no catalog entry for the ERP reply on order {w.get('order_number')}: {MC.shape(raw)[:120]}")
@@ -4241,6 +4316,9 @@ ADMIN_LINKS = (  # longest first: the place as the row says it, and its route
     ("Admin Console → Customers → Customers", "/@@ORG@@/customers"),
     ("Admin Console → Admin Reports → Images Missing from Server", "/@@ORG@@/tools/missing_images"),
     ("Admin Console → Products → Options", "/@@ORG@@/option_groups"),
+    # supercat_server origin/master: _navigation.html.erb (Tools → Import Data, one item per file type) and
+    # tools_controller.rb data_import_file_types ('Product Stories', 'stories.csv'); routes.rb '/tools' (12-03)
+    ("Admin Console → Tools → Import Data → Product Stories", "/@@ORG@@/tools?file_type=stories.csv"),
 )
 ADMIN_PLACE = re.compile(r"Admin Console(?: → [A-Z][A-Za-z]*(?: [A-Za-z]+)*)+")
 
@@ -4253,6 +4331,14 @@ def _links(escaped: str) -> str:
         if ep in out:
             out = out.replace(ep, f"<a href='{ADMIN_HOST}{route}' target='_blank'>{ep}</a>")
     return out
+
+
+def _n_records(r: dict) -> int:
+    rec = r.get("records") or {}
+    try:
+        return int(rec.get("n") or len(rec.get("all") or []) or 0)
+    except (TypeError, ValueError):
+        return 0
 
 
 def unlinked_places(page: str) -> list[str]:
@@ -5133,13 +5219,16 @@ def main(argv=None) -> int:
             keep = CV.kept_from(Path(a.voice_keep).expanduser()) if a.voice_keep else None
             # the reader's gate first: it must pass every gold row, or no page is written (2026-12-01)
             try:
+                if a.voice_offline:  # LOCKED 58 (2026-12-03): the gold/marks gate gates nothing; it runs only on a paid run
+                    raise RuntimeError("")
                 calib = CV.calibrate(model)
                 calib += ["Kylor's marks: " + b for b in CV.calibrate_marks(model, lambda t: real_names(t, names))]
             except RuntimeError as ex:  # offline with no cached calibration, or over budget
-                calib = [str(ex)]
+                calib = [str(ex)] if str(ex) else []
             print(f"cold reader on the gold rows: {len(calib)} failing; {model.spent:,} tokens so far")
             voice_failed += ["gold calibration: " + b for b in calib]
-            for acc in ([] if calib else accounts):
+            for acc in ([] if calib or a.voice_offline else accounts):  # offline: rows keep earlier words, then
+                # refresh_fixed.py words every fixed row from code (LOCKED 58)
                 try:
                     voice_failed += CV.voice_page(acc, model, fix_names=lambda t: real_names(t, names),
                                                   banned=P.banned_hits, keep=keep)

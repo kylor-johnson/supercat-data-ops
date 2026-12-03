@@ -2437,3 +2437,14 @@ release data-ops-v0.67). Approved class: Kylor's own notes (LOCKED 46(c)).
   reasons table); 88 stored IA answers re-rendered after a check that every removed line is one of the changes above
   (the seeded wrong pairs keep theirs); 15 new cases `IA-R2-*`, one per note. 533 cases, 533/533 plain and --strict.
 - All fourteen frozen inputs refreshed (the setup's Skip Non-Confirmed Orders, the $0 orders' items, scrubbed).
+
+## 2026-12-03: self-review, picture matches that were guesses (orchestrator, rules 8 and 9)
+
+- A picture match on the bare item code, for a product whose file names its own pictures, is a guess at which picture
+  (L13: one item's file names six finish pictures); a match only in a format the iPad can't show (.tif) helps nothing.
+  Neither is proposed any more (`rules/picture_match.py` SHOWN_EXT, `rules/import_account.py` ftp_checks); the .tif
+  case says the picture is there only as a .tif. Frozen inputs L11 to L13 refreshed.
+- `IA-K7a-another-name`: "10 are in eCat under another name" becomes 2 (eight were .tif files or item-code guesses).
+  `IA-R2-pictures-by-where` moves from L13 (whose two matches were item-code guesses, so no "name it" choice is left)
+  to L11, which shows both groups: 2 in eCat, 126 not anywhere. Their two stored answers re-rendered from the frozen
+  inputs (rules/import_account.py evaluate); no other case changed. 533/533 plain and --strict.

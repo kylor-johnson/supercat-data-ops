@@ -377,6 +377,17 @@ CATALOG: list[dict] = [
              "the ERP (or pick one it has) and Resend.",
          row="attention",
          code=["app/services/{X1}/order_exporter.rb:55-56", "app/services/{X1}/order_exporter.rb:129-134"]),
+    # 12-03 self-review (rules 1, 9): the same reply on an order with no customer number. The exporter sends a blank
+    # number as 0 (customer_num.to_i, order_exporter.rb:79), and the ERP's answer names a customer that isn't the
+    # buyer (on L2 it is SuperCat's own account in the client's customer list, read live). Never matched from the
+    # text alone: _order_key picks it when the order's customer number is blank.
+    dict(id="co_ship_to_no_customer", erps=CO, tier=0, match=r"(?!)", variant_of="co_ship_to_not_found",
+         kind="invalid_field", fixer="client",
+         matters="The order has no customer number, so the ERP looked for it under another customer.",
+         say="the order has no customer number (the rep added the customer on the iPad) and the ERP looked for "
+             "ship-to {ship_to} under customer {customer}, which isn't this customer",
+         row="attention",
+         code=["app/services/{X1}/order_exporter.rb:79"]),
     dict(id="co_api_key", erps=CO, tier=0,
          match=r"^\w+ API key not configured\s*$",
          kind="auth", fixer="supercat",
@@ -690,6 +701,8 @@ ENTRY_REPLY = {
     "co_invalid_promo": dict(check=False, we="", value="promo code (blank to clear it)", self="reply.self_order"),
     "customer_number_required": dict(check=False, we="", value="customer number {erp} has for it",
                                      self="reply.self_order"),
+    "co_ship_to_no_customer": dict(check=False, we="", value="customer number {erp} has for it",
+                                   self="reply.self_order"),
 }
 
 

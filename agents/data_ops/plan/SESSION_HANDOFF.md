@@ -4,7 +4,23 @@ One block, the fields of `plan/PROCESS_REVIEW_PLAN.md` §10. Older blocks go to 
 word for word, the same day (the 19 blocks up to this one moved there on 2026-11-18). Standing rules are in
 `AGENTS.md`, `READ_FIRST.md` and `plan/ORCHESTRATOR_PROMPT.md`.
 
-## Current state (2026-12-02, late: SELF_REVIEW steps 1 to 3 done; no page sendable yet; no model spend)
+## Current state (2026-12-03: SELF_REVIEW step 3 redone on fresh reads; every row read; no model spend)
+
+- **Fresh live reads, Dec 2 to 3** (private `raw/live_2026-12-02/plumbing_d`): pictures now (11 orgs: a product that
+  has a picture now, or is deleted, is no picture gap), the follows read for all but L4 and L14 (re-run; L1's 500-row
+  list is the first 500 of 4,848, counts whole), L8's dimensions (all 20 stored at exactly 50 characters on Dec 3).
+- **Fixed in code for every client, with tests:** story rows on files the client uploads by hand say "long
+  description", fix in that file via Admin Console → Tools → Import Data → Product Stories (route from server code),
+  name the 4th item, say "has none" only where the saved files agree; unnamed-picture fixes add the name where the
+  products file is made (server code: no item-code default), never "named by item code" unless SuperCat adds names;
+  six shared placeholder pictures explained; "product list" gone from Details; error emails count a client's
+  scheduled files when over 3; .tif and bare-item-code picture matches no longer proposed (golden cases
+  IA-K7a, IA-R2-pictures-by-where updated, logged in `evals/REGROUND_CHANGES.md`); an ERP-reply variant picked in code.
+- **Pages:** private `runs/import_account_2026-12-03n/` (offline, 0 tokens). Every row of all 14 read against the ten
+  rules. Suites: golden set 533/533 plain and --strict, rules 246/246, path gate, fixed wording 21, client voice 24.
+- **Next:** show Kylor the pages I'd send (step 4), then PATH step 6.
+
+## Earlier state (2026-12-02, late: SELF_REVIEW steps 1 to 3 done; no page sendable yet; no model spend)
 
 - **Step 1 (effd33e6e):** fresh live reads for all 14 clients (6 reads each plus pictures), private
   `raw/live_2026-12-02/`; FTP set of Dec 2 (Nov 20 set plus 9 newest refused/cut files fetched by SFTP with Kylor's
@@ -23,8 +39,8 @@ word for word, the same day (the 19 blocks up to this one moved there on 2026-11
 - **Model check run c8 (Kylor's yes, cap 300k):** spent 200,519; checked no page row. The gate before any row failed
   20 ways: 2 gold rows (G8 warehouse, G19 stopped file) and 18 of Kylor's old marks where the checks now disagree
   with him (10 rows he'd send that today's code bans a phrase in, or the reader fails; 8 he wouldn't that pass).
-  The marks gate re-reads frozen old rows against code that has moved on, so it can't pass. Decision for Kylor:
-  keep it, or gate pages on the row-by-row self-review against his ten rules and live data instead.
+  The marks gate re-reads frozen old rows against code that has moved on, so it can't pass. **Kylor 2026-12-03:
+  "yes", pages are gated by my row-by-row self-review instead (LOCKED 58).** No more model spend unless he asks.
 - **Fixes since step 3 (6413c0cd9):** customer_match read (existing customers behind "no customer number" orders),
   charge items out of picture rows, twin unsaved orders as one row, cut emails for all, "should work" banned.
   Offline pages with these: private `runs/import_account_2026-12-02c7/`.

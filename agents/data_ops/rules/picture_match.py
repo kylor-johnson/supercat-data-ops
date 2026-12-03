@@ -38,6 +38,9 @@ SUFFIX = re.compile(r"[-_ ](?:\d{1,3}|[a-z]{1,2}\d{0,2})")
 KIND_RANK = ("same", "extension", "spaces", "code", "suffix")
 
 
+SHOWN_EXT = (".jpg", ".jpeg", ".png", ".gif")  # what the iPad shows; a .tif or .psd under the right name still shows nothing
+
+
 def force_jpg(name: str) -> str:
     """eCat's Images.force_jpg_extension: a name with another extension is asked for as .jpg."""
     if len(name) < 4 or name.endswith(".jpg") or not re.search(r"\.[^.]+$", name):

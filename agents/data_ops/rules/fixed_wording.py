@@ -46,7 +46,7 @@ def _list(items: list[str], n: int | None = None, k: int = 3) -> str:
     shown = items[:n] if n <= k + 1 else items[:k]  # "A, B, C and D", never "A, B, C and 1 more"
     if n <= len(shown):
         return shown[0] if len(shown) == 1 else ", ".join(shown[:-1]) + " and " + shown[-1]
-    return ", ".join(shown) + f" and {n - len(shown)} more"
+    return ", ".join(shown) + f" and {n - len(shown):,} more"
 
 
 def _it(n: int, one: str, many: str) -> str:
@@ -209,9 +209,16 @@ def customers(acc, line, r, src, acts, sys_):
         elif vals and all(re.match(r'buyer email "[^"@]*@[^".]+"$', v or "") for v in vals.values()):
             # 2026-12-02 self-review: 4 buyer emails, each with nothing after the company name (one cut mid-word):
             # say that of all of them, quote none on the face (Details quotes each), and guess no ending
-            head = (f"{n} customers aren't on your reps' iPads because their email address in {where} stops after "
-                    f"the company name, with no ending such as .com: {_list(ids, n)}.")
+            # 12-03: COR16's stops mid-word, so "after the company name" isn't true of every one; say what all share
+            # 12-03 self-review (rule 9): what eCat sees is the file, so the head says the file, not their system
+            src_file = where if kind in ("hand", "built") else f"the customers file from {sys_}"
+            head = (f"{n} customers aren't on your reps' iPads because their email address in {src_file} has no "
+                    f"ending such as .com: {_list(ids, n)}.")
             why = f"eCat needs each customer's email address to be complete. {after}"
+            lens = sorted({len(re.search(r'"([^"]*)"', v).group(1)) for v in vals.values()})
+            if len(vals) > 2 and lens[-1] - lens[0] <= 2:  # a fact, not a cause: every one stops at the same length
+                at = f"{lens[0]}" if len(lens) == 1 else f"{lens[0]} or {lens[-1]}" if len(lens) == 2 else f"{lens[0]} to {lens[-1]}"
+                head = head[:-1] + f"; each one stops at {at} characters."  # rule 2: the so-what line stays so-what
             send = "the complete email address"
         else:
             each = _missing_by_customer(vals)
@@ -362,17 +369,35 @@ def no_story(acc, line, r, src, acts, sys_):
     sl = ((r.get("yes_src") or {}).get("slots") or {})
     m = re.match(r"(\d[\d,]*) of the (\d[\d,]*) products", sl.get("lead") or "")
     named = sl.get("named") or []
-    if not m or not named or (r.get("reply_src") or {}).get("origin") != "built":
+    every = list(((r.get("records") or {}).get("all")) or [])
+    if set(named) <= set(every):  # the row's own full list: "A, B, C and D", never "and 1 more"
+        named = list(named) + [x for x in every if x not in named]
+    origin = (r.get("reply_src") or {}).get("origin")
+    if not m or not named or origin not in ("built", "upload"):
         return None
     n = _n(m.group(1))
     head = (f"{m.group(1)} of your {m.group(2)} products have no long description on the iPad: {_list(named, n)}. "
             f"That's the text a rep reads after opening a product (what it is, what it's made of, its sizes), not the "
             f"short description under its name.")
-    why = "SuperCat builds your long descriptions from your spreadsheet, and these products have none in it."
-    fix = ("Fix: your team sends SuperCat a spreadsheet with two columns, item code and long description (Details "
-           "lists the products). SuperCat adds them and brings them in.")
     words = {"send": "Your team sends SuperCat the long descriptions, one per item code. Attach the spreadsheet:",
              "_right": "No change: these products don't need long descriptions."}
+    if origin == "built":
+        why = "SuperCat builds your long descriptions from your spreadsheet, and these products have none in it."
+        fix = ("Fix: your team sends SuperCat a spreadsheet with two columns, item code and long description (Details "
+               "lists the products). SuperCat adds them and brings them in.")
+        return head, why, [fix], _choices(acts, words, n)
+    # 12-03 self-review (rules 4, 5): a file the client uploads by hand is fixed in that file, uploaded again; the
+    # last upload's day from the line's own "Last updated" detail; "has none for them" only where the saved files
+    # give exactly the read's products (the stories.files support line), never guessed (rule 9)
+    last = next((re.match(r"Last updated (.+?)\.", d["text"]).group(1) for d in line.get("details") or []
+                 if d.get("pattern") == "rhythm.last" and re.match(r"Last updated (.+?)\.", d["text"])), None)
+    same = any(x.get("pattern") == "stories.files" and "as the read does" in x["text"] for x in line.get("support") or [])
+    why = "Your team uploads the long descriptions file by hand" + (f", last on {last}" if last else "") + (
+        ", and it has none for these products." if same else ".")
+    fix = ("Fix: add them to your long descriptions file, two columns: item code and long description (Details lists "
+           "the products). Upload it again in Admin Console \u2192 Tools \u2192 Import Data \u2192 Product Stories. "
+           "Or send SuperCat the spreadsheet.")
+    words["self"] = "Your team adds them to the long descriptions file and uploads it again."
     return head, why, [fix], _choices(acts, words, n)
 
 
@@ -392,12 +417,26 @@ def stopped_portal_file(acc, line, r, src, acts, sys_):
     last = date.fromisoformat(sl["last"]).strftime("%B %-d")
     head = (f"Your {line['file'].lower()} file stopped arriving on {last}, so the Sales Portal shows no {shows} after "
             f"that.")  # Kylor 12-02: "wtf does this mean: Reps' iPads don't use this file" (dropped)
-    why = (f"It came in {sl.get('every') or 'regularly'} until {last}. SuperCat doesn't know yet whether your team sent "
-           f"it by hand or your own system sent it.")
-    fix = ("Fix: SuperCat finds out what sent it and tells your team how to get it coming again. If your team sent it "
-           "by hand, send SuperCat the latest one (attach it below).")
+    cw = [c for c in r.get("came_with") or []]
+    if cw and all(c.get("rhythm") in ("by_hand", "manual") for c in cw):
+        # 12-03 self-review (rule 7): answered from the import log instead of asked (L9: invoices came in the same
+        # daily import as customers and order history until Sep 30; those two come by hand since, invoices not at all)
+        names = " and ".join(c["file"].lower() for c in cw)
+        two = _it(len(cw), "that file has", "those have")
+        why = (f"It came in {sl.get('every') or 'regularly'} in the same import as your {names} "
+               f"{_it(len(cw), 'file', 'files')}. That import stopped on {last}; since then {two} come in by hand, "
+               f"and this one hasn't come at all.")
+        fix = (f"Fix: your team sends the {line['file'].lower()} file the same way as the {names} "
+               f"{_it(len(cw), 'file', 'files')} now. Or SuperCat finds out why the daily import stopped and tells "
+               f"your team how to restart it.")
+    else:
+        why = (f"It came in {sl.get('every') or 'regularly'} until {last}. SuperCat doesn't know yet whether your team "
+               f"sent it by hand or your own system sent it.")
+        fix = ("Fix: SuperCat finds out what sent it and tells your team how to get it coming again. If your team sent "
+               "it by hand, send SuperCat the latest one.")
     words = {"self": f"Your team starts the {line['file'].lower()} file coming again.",
-             "find_out": "SuperCat finds out what sent this file and tells your team how to get it coming again.",
+             "find_out": ("SuperCat finds out why the daily import stopped and tells your team how to restart it." if cw
+                          else "SuperCat finds out what sent this file and tells your team how to get it coming again."),
              "_right": "No change: it stopped on purpose."}
     return head, why, [fix], _choices(acts, words)
 
@@ -416,7 +455,7 @@ def pictures(acc, line, r, src, acts, sys_):
         return None
     show = f"{n} {_it(n, 'product shows', 'products show')} no picture on the iPad"
     kind, rhythm = products_feed(acc)
-    no_need = f"No change: {_it(n, 'this product doesn', 'these products don')}'t need pictures."
+    no_need = f"No change: {_it(n, 'this product doesn', 'these products don')}'t need {_it(n, 'a picture', 'pictures')}."
     if rs.get("link"):  # pictures come by web link from the client's system: the fix is the link, never a file
         when = f" {rhythm}" if rhythm else ""
         if p == "row.pic_named":
@@ -449,27 +488,63 @@ def pictures(acc, line, r, src, acts, sys_):
                     else f"put {names} in the ImageFileName column")
             why = (f"{_it(ours, f'{item or 1} already has its picture', f'{ours} already have pictures')} on "
                    f"SuperCat's FTP site" + ((f' (such as "{file}")' if ours > 1 else f' as "{file}"') if file else "")
-                   + f"; {adds}. The other {need} have none.")
+                   + f"; {adds}. The other {need} {_it(need, 'has', 'have')} none.")
         else:
             why = f"SuperCat has no picture for {_it(n, 'it', 'them')} either."
     else:
         head = (f"{show} because SuperCat has no picture under the name your products file gives "
                 f"{_it(n, 'it', 'each')}: {_list(items, n)}.")
         if ours:
+            # 12-03 self-review (rule 3): a rename on SuperCat's FTP site is SuperCat's; a picture eCat already has
+            # under a close name needs that name in the products file, which is whoever makes that file
+            ren, ine = _n(g.get("rename") or 0), _n(g.get("inecat") or 0)
             eg = (f' (\"{ex[1]}\" where your products file says \"{ex[2]}\")' if ex and ex[0] == "rename" else "")
-            why = (f"{_it(ours, '1 is', f'{ours} are')} there under almost the same name{eg}; SuperCat renames "
-                   f"{_it(ours, 'it', 'them')} to match. The other {need} have none.")
+            parts = []
+            if ren:
+                parts.append(f"{_it(ren, '1 is', f'{ren} are')} there under almost the same name{eg}; SuperCat "
+                             f"renames {_it(ren, 'it', 'them')} to match.")
+            if ine:
+                names = _it(ine, "that name", "those names")
+                put = (f"SuperCat puts {names} in your products file" if kind == "built" else
+                       f"put {names} in the picture field in {system_name({'sys': ''}, r, line, acc)}"
+                       if kind in ("pull", "auto") else f"put {names} in your products file")
+                parts.append(f"{_it(ine, '1 is', f'{ine} are')} in eCat under a close name (Details lists "
+                             f"{_it(ine, 'it', 'each')}); {put}.")
+            why = " ".join(parts) + f" The other {need} {_it(need, 'has', 'have')} none."
         else:
-            why = f"SuperCat has no picture for {_it(n, 'it', 'them')} under any name. Details lists the name each needs."
-    pics = _it(need, "the picture", f"the {need} pictures")
+            why = (f"SuperCat has no picture for {_it(n, 'it', 'them')} under any name. Details lists "
+                   f"{_it(n, 'the name it needs', 'the name each needs')}.")
+    shared = dict(re.findall(r'named "([^"]+)", the same name as (\d+) of these',
+                             " ".join(d.get("text") or "" for d in r.get("details") or [])))
+    big = max(shared.items(), key=lambda kv: int(kv[1]), default=None)
+    many = {k: v for k, v in shared.items() if int(v) >= 3}
+    if big and len(many) > 1:  # 12-03 (L11, rule 6): six shared names; naming one left the picture count unexplained
+        tot = sum(int(v) for v in many.values())
+        why += (f' {tot} of them share {len(many)} pictures, such as "{big[0]}" ({big[1]} products): one upload of '
+                f"each shows it on all that name it; if it isn't each one's own picture, give each its own name.")
+    elif big and int(big[1]) >= 3:  # 12-03 (L10, rule 6): a placeholder name many products give is the real value;
+        # whether one picture is meant for all of them (L11's "DR12_Generic.jpg") isn't ours to guess
+        why += (f' {big[1]} of them name the same picture, "{big[0]}": one upload shows it on all {big[1]}; if it '
+                f"isn't each one's own picture, give each its own name.")
+    dup = sum(int(k) - 1 for k in shared.values())  # pictures to send: one per name, not one per product
+    need_pics = max(need - dup, 1)
+    pics = _it(need_pics, "the picture", f"the {need_pics} pictures")
     first = _named_example(r)
-    named = ("named by item code" if p == "row.pic_unnamed" else
-             "each named as your products file names it" + (f' (for example "{first}")' if first else "")
-             + "; Details lists each name")
-    fix = f"Fix: send SuperCat {pics}. Or {FTP_SELF.replace('them', _it(need, 'it', 'them'), 1)}, {named}."
+    # 12-03 self-review (rules 3, 4; server code: a product's picture is only the name its products file gives, no
+    # item-code default, product.rb default_image_record): an unnamed product shows nothing until the name is added
+    where_ = (system_name({'sys': ''}, r, line, acc) if kind in ("pull", "auto") else "")
+    named = (("named by item code; SuperCat adds the names to your products file" if kind == "built" else
+              f"and put each name in the picture field in {where_}" if kind in ("pull", "auto") else
+              "and put each name in the ImageFileName column of your products file, then upload it again")
+             if p == "row.pic_unnamed" else
+             _it(need_pics, "named as your products file names it" + (f' ("{first}")' if first else ""),
+                 "each named as your products file names it" + (f' (for example "{first}")' if first else "")
+                 + "; Details lists each name"))
+    fix = (f"Fix: send SuperCat {pics}. Or {FTP_SELF.replace('them', _it(need_pics, 'it', 'them'), 1)}"
+           f"{' ' if named.startswith('and ') else ', '}{named}.")
     if p == "row.pic_named":
-        self_ = (f"Your team uploads {pics} to the images folder on SuperCat's FTP site, each named as your products "
-                 f"file names it.")
+        self_ = (f"Your team uploads {pics} to the images folder on SuperCat's FTP site, "
+                 f"{_it(need_pics, 'named', 'each named')} as your products file names it.")
     elif kind == "built":
         self_ = f"Your team uploads {pics} to SuperCat's FTP site, named by item code; SuperCat adds the names to your products file."
     elif kind in ("pull", "auto"):
@@ -478,7 +553,8 @@ def pictures(acc, line, r, src, acts, sys_):
     else:
         self_ = (f"Your team uploads {pics} to SuperCat's FTP site and puts each name in the ImageFileName column of "
                  f"your products file.")
-    words = {"send": f"Your team sends SuperCat {pics} (files or links), by item code. Attach them:",
+    words = {"send": f"Your team sends SuperCat {pics} ({_it(need_pics, 'a file or link', 'files or links')}), by item "
+                     f"code. Attach {_it(need_pics, 'it', 'them')}:",
              "self": self_, "_right": no_need}
     return head, why, [fix], _choices(acts, words, n)
 
@@ -512,7 +588,9 @@ def pic_left(acc, line, r, src, acts, sys_):
     head = f"Product {m.group(1)} shows no picture on the iPad because eCat couldn't open its picture file, {name}."
     why = "The file is on SuperCat's FTP site, but eCat can't read it and doesn't say why. A new copy of the picture fixes it."
     fix = "Fix: send SuperCat a new copy of the picture, saved as a .jpg (attach it below). SuperCat puts it in place."
+    fix += f" Or upload it yourself to the images folder on SuperCat's FTP site as {name} (Details says where)."
     words = {"send": "Your team sends SuperCat a new copy of the picture. Attach it:",
+             "self": f"Your team uploads a new copy to SuperCat's FTP site as {name}.",
              "_right": "No change: this product doesn't need a picture."}
     return head, why, [fix], _choices(acts, words)
 
@@ -594,6 +672,10 @@ QUOTE_REASONS = (  # the build's reason for a group of quotes -> (the because-cl
      "{their} customers were added on an iPad and have no {erp} customer number", "set up the {k} customers in {erp}"),
     (r".+ turned the order down, and eCat didn't keep .+",
      "{erp} turned {them} down with no reason eCat could see", None),
+    (r"the order has no customer number \(the rep added the customer on the iPad\) and .+ looked for it under "
+     r"customer (\S+), which isn't this customer.*",
+     "{their} {cw} added on an iPad, so {erp} has no customer number for {them} and looked under customer {c1} "
+     "instead", "set up the {cs} in {erp}"),
     (r".+ has no ship-to (\S+) for customer ([^\s,]+).*",
      "customer {c2} has no ship-to address number {c1} in {erp}", "add ship-to address {c1} for customer {c2} in {erp}"),
 )
@@ -623,11 +705,13 @@ def quotes(acc, line, r, src, acts, sys_):
             m = re.fullmatch(rx, why.strip())
             if m:
                 sub = {f"c{i}": v for i, v in enumerate(m.groups(), 1)}
-                f = lambda s: s.format(k=k, erp=erp, their=_it(k, "its", "their"), them=_it(k, "it", "them"), **sub)
+                f = lambda s: s.format(k=k, erp=erp, their=_it(k, "its", "their"), them=_it(k, "it", "them"),
+                                       cw=_it(k, "customer was", "customers were"), cs=_it(k, "customer", "customers"),
+                                       **sub)
                 clauses.append((k, f(clause)))
                 if team:
                     teams.append(f(team))
-                held += k if "customer was added" in rx else 0
+                held += k if ("customer was added" in rx or "no customer number" in rx) else 0
                 lost += k if "didn't keep" in rx else 0
                 break
         else:
@@ -641,19 +725,28 @@ def quotes(acc, line, r, src, acts, sys_):
         why = (f"{erp} has taken {sent} other quotes from eCat, so your quotes do go there. Until these go in, the office "
                f"can't work from them in {erp}.")
     else:
-        why = (f"eCat sends your quotes to {erp} like orders, and {erp} hasn't taken one yet. If quotes don't belong "
-               f"there, SuperCat can send only confirmed orders.")
+        why = (f"eCat sends your quotes to {erp} like orders, and {erp} hasn't taken one yet.")
+    nm = len(r.get("matches") or []) if held else 0
+    if nm:  # 12-03 self-review (rules 2, 7, 8): some quotes' customers are already in the list: the fix counts only
+        # the customers still to set up, and SuperCat numbers the others (Details names each match)
+        teams = [re.sub(r"set up the (\d+) customers", lambda m_: f"set up the {int(m_.group(1)) - nm} new "
+                        f"{_it(int(m_.group(1)) - nm, 'customer', 'customers')}", t) for t in teams]
     parts = []
     if teams:
-        then = (f"puts the customer numbers on those quotes and sends them" if held else
+        then = (f"puts the numbers on those quotes and on the {nm} whose customers are already set up (Details), and sends them" if nm
+                else f"puts the {_it(held, 'number on that quote and sends it', 'numbers on those quotes and sends them')}"
+                if held else
                 f"sends {_it(n - lost, 'it', 'them')} again")
-        parts.append(f"your team will need to {' and '.join(teams)}; then SuperCat {then}")
+        parts.append(f"your team sets up {' and '.join(t.replace('set up ', '', 1) for t in teams)}; then SuperCat {then}"
+                     if all(t.startswith("set up ") for t in teams) else
+                     f"your team will need to {' and '.join(teams)}; then SuperCat {then}")
     if lost:
-        parts.append(f"SuperCat sends the {_it(lost, 'other one', f'other {lost}')} again and asks {erp} why if "
+        parts.append(f"SuperCat resends the {_it(lost, 'other one', f'other {lost}')} and asks {erp} why if "
                      f"{_it(lost, 'it fails', 'they fail')}")
     fix = "Fix: " + ". ".join(x[0].upper() + x[1:] if i else x for i, x in enumerate(parts)) + "."
-    if not sent:
-        fix += f" Or, if quotes don't belong in {erp}, SuperCat sends only confirmed orders from now on."
+    if not sent or any(a["key"] == "setting:skip_nonconfirmed_orders" for a in acts):
+        # 12-03 self-review (rule 3): every answer offered is in the Fix line (L7 offered it without saying so)
+        fix += f" Or, if quotes don't belong in {erp}, SuperCat sends only confirmed orders."
     words = {"setting:skip_nonconfirmed_orders": f"SuperCat sends only confirmed orders to {erp} from now on. Quotes "
                                                  f"stay in eCat.",
              "_right": f"No change: {_it(n, 'the quote can', 'the quotes can')} stay out of {erp}."}
@@ -724,8 +817,14 @@ def orders(acc, line, r, src, acts, sys_):
                  "_right": f"No change: {_it(n, 'this order isn', 'these orders aren')}'t needed in {erp}."}
         return head, why, [fix], _choices(acts, words, n)
     if p == "row.no_customer_number" or (p == "row.rollup" and "has no customer number" in t):
-        head = (f"eCat didn't send {what} to {erp} because the rep added {_it(n, 'the customer', 'the customers')} on "
-                f"the iPad and {erp} doesn't have {_it(n, 'it', 'them')} yet, so there's no customer number.")
+        other = re.search(r"looked for it under customer (\S+?),", t)
+        if other:  # 12-03 (L2): eCat sent it with no number and the ERP answered about another customer
+            head = (f"{erp} turned down {what} because the rep added {_it(n, 'the customer', 'the customers')} on the "
+                    f"iPad, so {_it(n, 'it has', 'they have')} no customer number and {erp} looked under customer "
+                    f"{other.group(1)} instead.")
+        else:
+            head = (f"eCat didn't send {what} to {erp} because the rep added {_it(n, 'the customer', 'the customers')} on "
+                    f"the iPad and {erp} doesn't have {_it(n, 'it', 'them')} yet, so there's no customer number.")
         why = _no_record(erp, n, "sent")
         fix = (f"Fix: your team sets up the {_it(n, 'customer', 'customers')} in {erp}, and {_customers_arrive(acc, n)}. "
                f"Then SuperCat puts the customer number on {_it(n, 'the order', 'each order')} and sends {them}, or "
@@ -811,8 +910,16 @@ def error_emails(acc, line, r, src, acts, sys_):
     m = re.match(r"No one gets an email (?:when|if) (.+?): who should\?", _first_line(r))
     if not m:
         return None
-    what = m.group(1).replace("a daily file fails", "one of your daily files (such as products or customers) "
-                                                      "doesn't load")
+    # 12-03 self-review (rule 8): name the account's own scheduled files, never an example it doesn't have (L4's
+    # products and customers come in by hand; only inventory is nightly)
+    daily = [ln["file"].lower() for ln in acc.get("lines") or [] if ln.get("direction") == "in"
+             and ln.get("rhythm") == "automated"]
+    # 12-03 (L13): naming 2 of 6 files read as if those were all; over 3, say how many and that more come in
+    own = (f"your {daily[0]} file" if len(daily) == 1 else
+           f"one of your daily files ({', '.join(daily[:-1])} or {daily[-1]})" if 1 < len(daily) <= 3 else
+           f"one of the {len(daily)} files that come in on their own ({daily[0]}, {daily[1]} and {len(daily) - 2} more)"
+           if daily else "one of your files")
+    what = m.group(1).replace("a daily file fails", f"{own} doesn't load")
     head = (f"No one gets an email when {what}, so the office only finds out if someone happens to notice. "
             f"Who should get those emails?")
     fix = ("Fix: give SuperCat an address, or add one in Admin Console → Company Settings → Administrative → "
@@ -827,6 +934,65 @@ def error_emails(acc, line, r, src, acts, sys_):
 # ------------------------------------------------------------------------------------------------ the entry point
 
 
+QUOTE_WHY = {  # 12-03 self-review (rule 10): the skipped-line rows in fixed wording, "Stop flagging it" included
+    "line_value_after_quote": "has a quote mark with more text after it",
+    "line_unclosed_quote": "has a quote mark that is never closed",
+}
+QUOTE_FIX = {"line_value_after_quote": "takes out the extra quote marks", "line_unclosed_quote": "closes or takes out the open quote mark"}
+
+
+def quote_line(acc, line, r, src, acts, sys_):
+    """A line of a scheduled file eCat skipped for a stray quote mark (L13's order, invoice and tracking files)."""
+    entry = (r.get("reply_src") or {}).get("entry")
+    t = (r.get("text") or "").split("\n")
+    m0 = re.match(r"Line (\d+) of the (.+?) file was skipped", t[0] if t else "")
+    m1 = re.match(r"That line is (.+?), with the quote marks in: (.+)$", t[1] if len(t) > 1 else "")
+    if not (m0 and m1 and entry in QUOTE_WHY):
+        return None
+    n_, file_, rec, val = m0.group(1), m0.group(2), m1.group(1), m1.group(2).strip()
+    what = f"The tracking for {rec}" if file_ == "shipment tracking" else rec[0].upper() + rec[1:]
+    head = (f"{what} is missing from the Sales Portal because line {n_} of your {file_} file {QUOTE_WHY[entry]} "
+            f"({val}), so eCat skipped that line.")
+    why = "The rest of the file came in. Reps looking it up in the Sales Portal don't see it until the line is fixed."
+    _k, rhythm = _feed_of(line)
+    fix = (f"Fix: your team {QUOTE_FIX[entry]} on that record in {sys_}, and the next {file_} file"
+           + (f" ({rhythm})" if rhythm else "") + " brings it in.")
+    words = {"self": f"Your team fixes it in {sys_}.", "_right": "No change: that line isn't needed in eCat."}
+    return head, why, [fix], _choices(acts, words)
+
+
+def option_codes_unknown(acc, line, r, src, acts, sys_):
+    """Option groups that list option codes the options file doesn't have (L13: 24 groups)."""
+    rs = r.get("reply_src") or {}
+    t = (r.get("text") or "").split("\n")
+    m0 = re.match(r"Option group (\S+) \(line (\d+) of the option groups file\) lists options? (.+?), which aren't", t[0] if t else "")
+    if not m0:
+        return None
+    m1 = re.match(r"The same for (\d+) more groups?: (.+?)(?: and (\d+) more)?\.$", t[1] if len(t) > 1 else "")
+    n = 1 + (int(m1.group(1)) if m1 else 0)
+    first = f"{m0.group(1)} ({m0.group(3)})"
+    named = [first] + ([x.strip() for x in m1.group(2).split(",")] if m1 else [])
+    rest = n - len(named)
+    lst = (", ".join(named) + (f" and {rest} more" if rest > 0 else "")) if n > 1 else named[0]
+    head = (f"{_it(n, '1 option group', f'{n} option groups')} came in without some of {_it(n, 'its', 'their')} "
+            f"options, because {_it(n, 'it lists', 'they list')} option codes your options file doesn't have: {lst}.")
+    why = (f"Reps can't pick those options for a product that uses {_it(n, 'this group', 'these groups')}. "
+           f"Details lists each group, its line and the missing codes.")
+    if rs.get("mode") == "manual" or (line.get("rhythm") in ("by_hand", "manual")):
+        fix = ("Fix: your team adds those options to the options file, or takes them off those lines of the option "
+               "groups file, and uploads it again. Or SuperCat adds the options: put each one's name in the box.")
+        self_ = "Your team corrects the option groups file and uploads it again."
+    else:
+        fix = (f"Fix: your team adds those options, or takes them off the groups, in {sys_}; the next file brings the "
+               f"change in. Or SuperCat adds the options: put each one's name in the box.")
+        self_ = f"Your team corrects them in {sys_}."
+    words = {"codes:add": "SuperCat adds these options to the options file, each with its name:",
+             "send": "Your team sends SuperCat the option codes each group should list. Attach the file:",
+             "self": self_,
+             "_right": f"No change: {_it(n, 'this group is', 'these groups are')} right without those options."}
+    return head, why, [fix], _choices(acts, words, n)
+
+
 def face(acc: dict, line: dict, r: dict, src: dict, acts: list[dict], fix_names=lambda s: s) -> dict | None:
     """The row's fixed face {head, source, steps, choices} in final words, or None (the model writes it)."""
     p, entry = r.get("pattern"), (r.get("reply_src") or {}).get("entry")
@@ -838,7 +1004,10 @@ def face(acc: dict, line: dict, r: dict, src: dict, acts: list[dict], fix_names=
           ("row.message", "option_group_no_options"): option_groups_empty,
           ("row.message", "product_no_category"): product_no_category,
           ("row.message", "picture_name_refused"): picture_name_refused,
-          ("row.message", "picture_limit"): picture_limit}.get((p, entry))
+          ("row.message", "picture_limit"): picture_limit,
+          ("row.message", "line_value_after_quote"): quote_line,
+          ("row.message", "line_unclosed_quote"): quote_line,
+          ("row.message", "option_group_codes_unknown"): option_codes_unknown}.get((p, entry))
     fn = fn or {"row.quotes_waiting": quotes, "row.pic_named": pictures, "row.pic_unnamed": pictures, "row.pic_left": pic_left,
                 "row.catalog": orders, "row.stuck": orders, "row.rollup": orders, "row.warehouse": orders,
                 "row.no_customer_number": orders, "row.no_error_emails": error_emails,

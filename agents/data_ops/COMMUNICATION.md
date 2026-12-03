@@ -246,7 +246,7 @@ every client and every later run, never one client's patch; `plan/tasks/PLUMBING
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-445 patterns: 24 row situations (opener, why it matters, numbered steps, on record), 167 sentence situations, and 254 words, headings and phrases that fill other patterns' slots.
+448 patterns: 24 row situations (opener, why it matters, numbered steps, on record), 170 sentence situations, and 254 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -959,6 +959,8 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `pic.name`: name "{have}" in the products file (rests on: **Pictures under another name.**)
 - `pic.again`: upload "{want}" again (rests on: **Pictures under another name.**)
 - `pic.named`: named "{want}", not in eCat (rests on: **Pictures under another name.**)
+- `pic.shared`: named "{want}", the same name as {k:num} of these products, not in eCat (rests on: **Pictures under another name.**)
+- `pic.only_as`: named "{want}", only as "{have}" at SuperCat, which the iPad can't show (rests on: **Pictures under another name.**)
 - `pic.nowhere`: no picture in the FTP pictures folder or in eCat (rests on: **Pictures by where they are.**)
 - `pic.nolink`: no picture link in the products file, and no picture in eCat (rests on: **Pictures by where they are.**)
 - `pic.badlink`: the link "{want}" gives no picture (rests on: **Pictures under another name.**)
@@ -966,6 +968,9 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `pic.support`: Pictures checked against the products file {file} ({rows:n:product}), eCat's record of the pictures it took ({codes:num} of {without:n:product} without a picture have one whose name starts with their item code), and the FTP pictures folder ({left:num} left there unused). (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `pic.unused`: Left in the FTP pictures folder, not for a product without a picture: {names:comma}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `pic.not_in_file`: {n:n:product} without a picture aren't in the products file of {day:day}: {codes:comma}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+
+**stopped**
+- `stopped.came_with`: Its last import, on {day:day}, also brought in the {files} {many?files|file}. (rests on: **Written for the client,**)
 
 **group**
 - `group.fix_many`: List each group's option codes on its line ({lines:list}). (rests on: **No admin terms for option groups.**)

@@ -55,8 +55,10 @@ READS: dict[str, object] = {
     "import_account_reads.SETUP_SQL": (None, {}),
     "import_account_reads.EMPTY_GROUPS_SQL": (None, {}),
     "import_account_reads.CUSTOMER_MATCH_SQL": (("orders", "created_at"), {"from": FROM, "to": TO}),
+    "import_account_reads.DAY_EVENTS_SQL": (("import_events", "created_at"), {"from": FROM, "to": TO}),
     "import_account_reads.GROUP_SETS_SQL": (None, {"code": "CODE-1"}),
     "import_account_reads.PICTURES_NAMED_SQL": (None, {}),
+    "import_account_reads.PICTURES_NOW_SQL": (None, {"items": ["A-1", "B-2"]}),  # 12-03: fixed since the read
     "import_account_reads.PICTURE_DIGESTS_COUNT_SQL": (None, {}),  # round 2, rule 7a
     "import_account_reads.PICTURE_CANDIDATES_SQL": (None, {}),
     "import_account_reads.PICTURE_CANDIDATES_COUNT_SQL": (None, {}),

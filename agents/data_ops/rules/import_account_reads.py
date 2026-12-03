@@ -91,6 +91,15 @@ WHERE p.organization_id = :org_id AND p.item_number = ANY(:items)
 LIMIT 200
 """
 
+# 12-03 self-review (rule 8): of the products a pictures row names, the ones that have a picture now or were deleted
+# since the build's read; the build drops them (L9's 20 got pictures the day after its Dec 2 read)
+PICTURES_NOW_SQL = """
+SELECT p.item_number, p.image_exists, p.deleted
+FROM products p
+WHERE p.organization_id = :org_id AND p.item_number = ANY(:items) AND (p.image_exists IS TRUE OR p.deleted IS TRUE)
+LIMIT 5000
+"""
+
 UNSAVED_ORDERS_SQL = ot6.LIVE_SQL.split("SELECT count(*) AS orders_sent")[0] + """
 SELECT j.onum AS number, j.last_sent, j.total AS sent_total,
        d.content->>'orderType' AS type, d.content->>'billToAddressCompanyName' AS customer,
@@ -121,7 +130,7 @@ WHERE j.order_custom_field_id IN (SELECT id FROM order_custom_fields WHERE organ
 LIMIT 2000
 """
 
-# The counts (one row, k), then up to 12 products, lowest id first, that may be new since a file's last update and lack
+# The counts (one row, k), then up to 500 products (12 until 12-03: Details listed 11 of L4's 156), lowest id first, that may be new since a file's last update and lack
 # what that file brings, for the files this client has (:show); one row comes back even when there is no such product
 # (LEFT JOIN g), and nothing is counted from the cut list. story_day etc. are days (YYYY-MM-DD). L3's read ran on the
 # first shape of this read (40 rows, the counts on every row, all four kinds listed); its saved file holds that SQL.
@@ -167,7 +176,7 @@ FROM m CROSS JOIN k
 LEFT JOIN g ON ('story' = ANY(:show) AND g.story_gap) OR ('picture' = ANY(:show) AND g.picture_gap)
             OR ('stock' = ANY(:show) AND g.stock_gap) OR ('price' = ANY(:show) AND g.price_gap)
 ORDER BY g.id
-LIMIT 12
+LIMIT 500
 """
 
 # v0.7 (Kylor's yes, 2026-11-18; L1 for the sample, then L2 to L6): the client's subscriptions by plan name, so the page lists
@@ -399,6 +408,16 @@ WHERE l.total::numeric = 0
   AND NOT EXISTS (SELECT 1 FROM orders o WHERE o.organization_id = :org_id AND o.order_number = l.onum)
 ORDER BY l.last_sent LIMIT 20
 """
+# day_events (12-03 self-review, rule 7): every import on one day, with the files each import carried, so a stopped
+# file's row can say which other files came in the same run (L9: invoices came with customers and order history in
+# one daily import until Sep 30) instead of asking who sent it. Feed names only: no rows, no messages.
+DAY_EVENTS_SQL = r"""
+SELECT e.created_at,
+       ARRAY(SELECT (regexp_matches(e.data::text, '- - ([A-Za-z][A-Za-z ]+)\n', 'g'))[1]) AS feeds
+FROM import_events e
+WHERE e.organization_id = :org_id AND e.created_at >= :from AND e.created_at < :to
+ORDER BY e.created_at LIMIT 50
+"""
 LIVE_READS = ("live_days", "live_latest", "setup", "orders_now", "orders_waiting_now", "unsaved_now", "empty_groups",
               "customer_match", "pictures_named", "picture_digests_count", "picture_candidates_count",
               "picture_candidates", "picture_candidate_tails")
@@ -439,6 +458,11 @@ def bound_live(read: str, code: str, build_day: str) -> tuple[str, dict]:
     if read == "customer_match":
         return read_guard.bind(CUSTOMER_MATCH_SQL, org, window=("orders", "created_at"),
                                binds={"from": ORDERS_FROM, "to": to})
+    if read.startswith("day_events:"):  # day_events:YYYY-MM-DD
+        day = read.split(":", 1)[1]
+        from datetime import date as _d8, timedelta as _t8
+        nxt = str(_d8.fromisoformat(day) + _t8(days=1))
+        return read_guard.bind(DAY_EVENTS_SQL, org, window=ev, binds={"from": day, "to": nxt})
     if read.startswith("group_sets:"):
         code = read.split(":", 1)[1]
         return read_guard.bind(GROUP_SETS_SQL, org, binds={"code": code})
@@ -468,6 +492,19 @@ def items_named(code: str, runs: Path) -> list[str]:
     acc = json.loads((runs / f"{code}.json").read_text(encoding="utf-8"))
     names = sorted({it for ln in acc["lines"] for it in ln.get("items_named", [])})
     return [x for x in names if ITEM_OK.match(x)]
+
+
+def picture_row_items(code: str, run: Path) -> list[str]:
+    """The products a built run's pictures rows name (its private record), the ones the guard can quote."""
+    acc = json.loads((run / f"{code}.json").read_text(encoding="utf-8"))
+    its = {x for ln in acc["lines"] if ln.get("file") == "Pictures" for r in ln["rows"]
+           for x in (r.get("records") or {}).get("all") or []}
+    return sorted(x for x in its if ITEM_OK.match(x))
+
+
+def bound_pictures_now(code: str, run: Path) -> tuple[str, dict] | None:
+    its = picture_row_items(code, run)
+    return read_guard.bind(PICTURES_NOW_SQL, ORGS[code], binds={"items": its}) if its else None
 
 
 def bound(read: str, code: str, runs: Path, items: list[str] | None = None) -> tuple[str, dict]:

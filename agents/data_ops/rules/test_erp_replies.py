@@ -204,7 +204,8 @@ def check_entries() -> list[str]:
             bad.append(f"{i}: a fallback names no exporter")
         if not e["code"] or any(not re.fullmatch(r"app/[\w/.{}]+\.rb:\d+(?:-\d+)?", c) for c in e["code"]):
             bad.append(f"{i}: code cites {e['code']!r}")
-        groups = set(e["rx"].groupindex)
+        groups = set((ER.BY_ID[e["variant_of"]] if e.get("variant_of") else e)["rx"].groupindex)  # a variant is
+        # picked in code from its sibling's match (12-03: co_ship_to_no_customer) and says the sibling's groups
         slots = set(P.slots_of(e["say"])) | set(P.slots_of(e.get("detail") or ""))  # a group said in Details only
         # (Kylor's read of the 11-25a pages: the busy reply's table name moves off the face)
         if groups - slots:
@@ -268,7 +269,7 @@ def check_samples() -> list[str]:
         for g, v in c["groups"].items():
             if v and ER._clean(v).rstrip(".") not in c["say"] + " " + detail:
                 bad.append(f"sample {want}: the value of {g} ({v!r}) is not in {c['say']!r}")
-    missing = set(ER.BY_ID) - used
+    missing = set(ER.BY_ID) - used - {e["id"] for e in ER.CATALOG if e.get("variant_of") in used}
     if missing:
         bad.append(f"entries with no sample: {sorted(missing)}")
     return bad

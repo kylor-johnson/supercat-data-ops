@@ -5,6 +5,8 @@ A fixed row's words come from fixed_wording.py, so a code fix applies to a built
 model wrote whose kind has since moved into fixed_wording.py takes the fixed words too. The checks
 (cold reader, judge) ran on the old words, so a row whose words change here is marked unread by the checks, never passed; a
 fixed row the run's budget didn't reach gets its words and the same mark. Model-written rows are left as they are.
+Since LOCKED 58 (Kylor, 2026-12-03) the model checks gate nothing: the mark is kept as a plain flag on the row
+("model_unread") for support, not as a failed check on the page; the orchestrator's row-by-row review is the gate.
 The pages are written again from the updated accounts.
 
     python3 -I agents/data_ops/rules/refresh_fixed.py <run folder> --day <day>
@@ -65,13 +67,15 @@ def refresh(acc: dict, names: dict) -> tuple[int, int]:
                    "choices": [{"key": k, "kind": by[k]["kind"], "text": t, "value": by[k].get("value")}
                                for k, t in w["choices"].items() if k in by]}
             if v and all(v.get(k) == new[k] for k in new):
+                if v.get("failed") in ([CHANGED], [UNREACHED]):  # an earlier refresh's mark (before LOCKED 58)
+                    r["voice"] = dict(v, failed=[], model_unread=v["failed"][0])
                 continue
             if v:  # a model-written row whose kind now has fixed wording takes it too (12-02 second wave)
-                r["voice"] = dict(v, **new, fixed=True, failed=[CHANGED], refreshed=True)
+                r["voice"] = dict(v, **new, fixed=True, failed=[], model_unread=CHANGED, refreshed=True)
                 changed += 1
             else:
                 r["voice"] = dict(new, kind=g["rows"][CV.gold_kind(line, r, src, acts)]["kind"],
-                                  source_kind=src["kind"], fixed=True, version=CV.VERSION, failed=[UNREACHED],
+                                  source_kind=src["kind"], fixed=True, version=CV.VERSION, failed=[], model_unread=UNREACHED,
                                   refreshed=True, cited=[])
                 filled += 1
     return changed, filled

@@ -357,13 +357,13 @@
    "field": "Images",
    "value": {
     "source": "pictures",
-    "mover": "a picture in the FTP images folder; who puts it there: NOT CHECKED",
+    "mover": "picture links in the products from the client's catalog system, fetched by eCat's picture sync (12-03 self-review: the products file names every picture by web link)",
     "schedule": "picked up every 3 minutes by the image import (the KB says within 15)",
     "effect": "add",
-    "plain": "the FTP pictures folder",
+    "plain": "by web link in your products, from your catalog system",
     "rhythm": {
      "kind": "follows_products",
-     "rests_on": "the FTP pictures folder; LOCKED 52(a): pictures follow products"
+     "rests_on": "pictures come by web link with each products update; LOCKED 52(a): pictures follow products"
     }
    },
    "label": "Inferred",

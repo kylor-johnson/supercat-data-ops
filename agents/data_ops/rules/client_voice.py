@@ -57,6 +57,7 @@ PLACES = (
     "Admin Console → Customers → Customers",
     "Admin Console → Admin Reports → Images Missing from Server",
     "Admin Console → Products → Options",
+    "Admin Console → Tools → Import Data → Product Stories",
 )
 
 # The never-say list: Kylor's flagged phrases (patterns.BANNED, added in check_written), self-reference (LOCKED 57(d)),
@@ -585,10 +586,13 @@ def check_fixed(w: dict, acts: list[dict], banned=lambda t: []) -> list[str]:
             bad.append(f"choice {k} doesn't start with who acts ({OPENERS[a['actor']][0]})")
         if a and a["actor"] == "none" and not STOP.search(t.strip()):
             bad.append(f"choice {k} doesn't end \"Stop flagging it.\"")
+    said = text
+    for pl in PLACES:  # 12-03: a link-table place is the admin's own menu label ("Product Stories"), said as eCat says it
+        said = said.replace(pl, " ")
     for rx, why in NEVER:
         if "digit" in why or "field name" in why:
             continue
-        hit = re.search(rx, text, 0 if "[A-Z]" in rx or "X" in rx else re.I)
+        hit = re.search(rx, said, 0 if "[A-Z]" in rx or "X" in rx else re.I)
         if hit:
             bad.append(f"never-say: {why} ({hit.group(0)!r})")
     bad += [f"never-say: Kylor's flagged phrase {b!r}" for b in banned(text)]
@@ -670,7 +674,7 @@ def fill_unreached(acc: dict, earlier: dict) -> int:
 # FTP site"; picture rows lead with sending SuperCat the pictures, and the folder is in Details for the technical admin).
 # The build doesn't read the FTP address or the org's login, so neither is named here.
 PIC_FOLDER = ("To upload pictures yourself: the /images folder on SuperCat's FTP site, with the FTP login SuperCat set "
-              "up for your team. Each picture named as your product list names it; capitals don't matter.")
+              "up for your team. Each picture named as your products file names it; capitals don't matter.")
 
 
 _ITEM = re.compile(r"\s*([^,()]+?) \(([^()]*)\)(?:,|\.?$)")
@@ -695,10 +699,15 @@ def same_reason_once(text: str) -> str:
 
 
 PIC_ITEM = (  # a picture row's per-item reason, as the build words it -> what the item needs, said once per item
+    (re.compile(r'\(named "([^"]+)", the same name as (\d+) of these products, not in eCat\)'),
+     r'needs "\1" (the name \2 of these products give)'),
     (re.compile(r'\(named "([^"]+)", not in eCat\)'), r'needs "\1"'),
+    (re.compile(r'\(named "([^"]+)", only as "([^"]+)" at SuperCat, which the iPad can\'t show\)'),
+     r"""needs "\1" (SuperCat has it only as "\2", which the iPad can't show)"""),
     (re.compile(r'\(rename "([^"]+)" to "([^"]+)"\)'), r'SuperCat renames "\1" to "\2"'),
     (re.compile(r'\(no picture in the FTP pictures folder or in eCat\)'), "no picture yet"),
-    (re.compile(r'\(\S+ → "([^"]+)"\)'), r'SuperCat links "\1"'),
+    (re.compile(r'\(\S+ → "([^"]+)"\)'), r'already at SuperCat as "\1"'),
+    (re.compile(r'\(name "([^"]+)" in the products file\)'), r'in eCat as "\1": that name goes in the products file'),
 )
 
 
@@ -724,23 +733,48 @@ def details_of(r: dict, fix_names=lambda s: s, fixed: bool | None = None) -> lis
     lists = [same_reason_once(fix_names(picture_items(d["text"]) if pic else d["text"])) for d in r.get("details") or []]
     short = []
     if (pic and not src.get("link") and groups.get("nowhere")) or p == "row.pic_left":  # 12-02: "which folder?"
-        short.append(PIC_FOLDER)  # the face leads with "send SuperCat the pictures"; the folder lives here (Kylor, 12-01)
-    if p == "row.pic_unnamed":  # 12-02 gold gate: "which field is empty?"
+        # 12-03 self-review (server code: no item-code default): "by item code" only where SuperCat adds the names
+        by_code = "named by item code" in " ".join((r.get("voice") or {}).get("steps") or [])
+        short.append(PIC_FOLDER.replace("named as your products file names it", "named by its item code") if by_code
+                     else PIC_FOLDER.replace("Each picture named as your products file names it", "Any picture name "
+                                             "works once the product is given the same name") if p == "row.pic_unnamed"
+                     else PIC_FOLDER)  # the face leads with "send SuperCat the pictures"; the folder lives here (Kylor, 12-01)
+    if p == "row.pic_unnamed" and not src.get("link"):  # 12-02 gold gate: "which field is empty?" (a web-link
+        # row's head already names the empty field in the client's system; 12-03: no column of a file they never see)
         what = "picture web address" if src.get("link") else "picture name"  # the face's own word
-        short.append(f"For each one, the {what} (the ImageFileName column of your product list) is empty.")
+        short.append(f"For each one, the {what} (the ImageFileName column of your products file) is empty.")
     lines = (r.get("text") or "").split("\n")
     if fixed:
-        if pic and (_num(groups.get("rename")) or _num(groups.get("inecat"))):
-            short.append("SuperCat does the renames and links listed here; your team only sends or uploads the "
-                         "pictures marked \"no picture yet\" or \"needs\".")
+        if pic and _num(groups.get("rename")):  # 12-03: who puts a name in the products file is the face's to say
+            short.append("SuperCat does the renames listed here; your team only sends or uploads the pictures marked "
+                         "\"no picture yet\" or \"needs\".")
         if p == "row.stuck" and "promo code" in (r.get("text") or ""):
             short.append("To see the promo code on it: Admin Console → Orders → Orders, open the order. The Admin "
                          "Console can't change it, so SuperCat does.")
-        short += [fix_names(x) for x in lines if x.startswith("To stop it happening again")]
-        return short + lists
+        said = any("To stop" in x for x in ((r.get("voice") or {}).get("steps") or []))  # 12-03: the face says it
+        short += [fix_names(x) for x in lines if x.startswith("To stop it happening again") and not said]
+        if p == "row.quotes_waiting":  # 12-03 self-review (rule 10): the row is about quotes, so is its list
+            lists = [re.sub(r"^The (\d[\d,]*) orders:", r"The \1 quotes:", x) for x in lists]
+        return short + one_line_per_order(lists)
     exact = [x for x in lines if re.match(r"^\d+\. ", x) or x.startswith("To stop it happening again")]
     exact = [fix_names(many_steps(x, r)) for x in exact if "this page" not in x]
     return short + lists + (["Exact steps: " + " ".join(exact)] if exact else [])
+
+
+def one_line_per_order(lists: list) -> list:
+    """12-03 self-review (rule 10): an order's match line ("Order X: its bill-to has the same ...") joins that order's
+    own line, so each order is said once in Details."""
+    match = {m.group(1): m.group(2) for x in lists for m in [re.match(r"^Order (\S+): (its bill-to .+?)\.?$", x)] if m}
+    own = {m.group(1) for x in lists for m in [re.match(r"^Order (\S+): (?!its bill-to)", x)] if m}
+    out = []
+    for x in lists:
+        m = re.match(r"^Order (\S+): (.+?)\.?$", x)
+        if m and m.group(1) in match and m.group(1) in own:
+            if m.group(2).startswith("its bill-to"):
+                continue
+            x = f"Order {m.group(1)}: {m.group(2)}; {match[m.group(1)]}."
+        out.append(x)
+    return out
 
 
 def _num(x) -> int:

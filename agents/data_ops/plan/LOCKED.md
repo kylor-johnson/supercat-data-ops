@@ -572,3 +572,10 @@ Each line names its source. `CHARTER.md` still wins over this file; this file wi
         "are they doing one-off manual customer file imports or are we getting it from them daily, which changes the
         fix"; "this needs to land for both", a ten-year admin for whom "its just been working" and a technical one
         with their own API). Every row's second line says how its file arrives; the cold reader runs as both admins.
+
+58. **My row-by-row self-review gates a page, not the model checks** (Kylor, 2026-12-03: "yes" to "should a page be
+    ready to send once I've checked every row against your ten rules and live data, instead of once the model checks
+    pass?", after the capped c8 run spent 200,519 tokens and checked no row because the marks gate compared today's
+    code with frozen old rows). Amends 57(c): the cold reader and the marks gate stop gating pages; they spend no
+    tokens unless Kylor asks. A page is shown to Kylor only when every row passes his ten rules (`plan/tasks/
+    SELF_REVIEW.md`) with each claim checked live; fixes stay in code for every client, with tests.

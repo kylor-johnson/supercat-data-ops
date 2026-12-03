@@ -198,7 +198,7 @@ def test_quotes_say_each_reason_and_whether_the_erp_takes_quotes():
     w, acts = _face(line, r, {"kind": "orders", "sys": "Infor"})
     _ok(w, acts)
     assert w["head"].startswith("3 quotes ($300, June 1 to June 9) aren't in Infor: 2 because their customers were added")
-    assert "Infor has taken 95 other quotes" in w["source"] and "set up the 2 customers in Infor" in w["steps"][0]
+    assert "Infor has taken 95 other quotes" in w["source"] and "sets up the 2 customers in Infor" in w["steps"][0]
     sl.update(n=1, sent=0, why_="Infor has no ship-to 1 for customer 9, so it created nothing")
     w, acts = _face(line, r, {"kind": "orders", "sys": "Infor"})
     _ok(w, acts)
@@ -315,6 +315,60 @@ def test_cut_emails_are_said_for_every_customer_without_a_guess():
     assert w, "no fixed wording for cut emails"
     face = CV.face_text(w)
     assert "2 customers" in face and ".com\"" not in face and "probably" not in face, face
+    assert "after the company name" not in face, face  # 12-03: one of the 4 stopped mid-word
+
+
+def test_long_descriptions_uploaded_by_hand_are_fixed_in_that_file():
+    """2026-12-03 self-review (rules 4, 5): fresh reads put two story rows on files the client uploads by hand; they came
+    out as "story" and "stay unflagged". The face says long description, sends the fix to the file and Import Data,
+    names a fourth product instead of "and 1 more", and says "has none" only when the saved files agree."""
+    line = {"file": "Product stories", "direction": "in", "sender": "manual import", "rhythm": "follows_products",
+            "cadence": {"kind": "manual"},
+            "details": [{"text": "Last updated November 2.", "pattern": "rhythm.last"}],
+            "support": [{"text": "The saved files give 4 products without a story, as the read does.",
+                         "pattern": "stories.files"}]}
+    r = {"pattern": "row.no_story", "text": "4 of the 900 products are without a story.",
+         "yes_src": {"slots": {"lead": "4 of the 900 products are without a story", "named": ["D", "A", "B"]}},
+         "records": {"noun": "products", "all": ["A", "B", "C", "D"], "n": 4},
+         "reply_src": {"type": "follow", "what": "story", "ours": False, "origin": "upload"},
+         "reply": [{"key": "self", "kind": "radio", "text": "Your team corrects the file."},
+                   {"key": "send", "kind": "file", "text": "Your team sends SuperCat the text."},
+                   {"key": "right", "kind": "radio", "text": "No change."}]}
+    w, acts = _face(line, r, {"kind": "by_hand", "who_known": False})
+    _ok(w, acts)
+    face = CV.face_text(w)
+    assert "long description" in face and "story" not in face.lower().replace("product stories", ""), face
+    assert "D, A, B and C" in w["head"] and "1 more" not in w["head"], w["head"]
+    assert "last on November 2, and it has none for these products" in w["source"], w["source"]
+    assert "Tools \u2192 Import Data" in w["steps"][0] and w["choices"]["right"].endswith("Stop flagging them."), w
+    line["support"] = []
+    w, acts = _face(line, r, {"kind": "by_hand", "who_known": False})
+    assert w["source"].endswith("last on November 2."), w["source"]  # no "has none" without the files' agreement
+    assert FW._list(["a", "b", "c", "d", "e"], 4848) == "a, b, c and 4,845 more"
+
+
+def test_unnamed_pictures_say_to_add_the_name_where_the_file_is_made():
+    """2026-12-03 self-review (rules 3, 4): L10's fix said upload "named by item code", but eCat shows a product's
+    picture only under the name its products file gives (supercat_server product.rb, no item-code default), and L10's
+    item codes have slashes. The name goes in the client's own products file; only where SuperCat makes it does
+    SuperCat add the names."""
+    r = {"pattern": "row.pic_unnamed", "records": {"all": ["A/1", "A/2", "A/3"], "n": 3},
+         "reply_src": {"groups": {"inecat": 0, "rename": 0, "nowhere": 3}},
+         "reply": [{"key": "self", "kind": "radio", "text": "Your team uploads them."},
+                   {"key": "send", "kind": "file", "text": "Your team sends them."},
+                   {"key": "right", "kind": "radio", "text": "No change."}]}
+    line = {"file": "Pictures", "direction": "in"}
+    for sender, want in (("manual import", "ImageFileName column of your products file, then upload it again"),
+                         ("SuperCat builds it from your team's spreadsheet", "SuperCat adds the names to your products file")):
+        acc = {"code": "L0", "lines": [{"file": "Products", "direction": "in", "sender": sender, "rhythm": "by_hand",
+                                        "cadence": {"kind": "manual"}}]}
+        src = {"kind": "pictures"}
+        acts = CV.actions(line, r, src)
+        w = FW.face(acc, line, r, src, acts)
+        _ok(w, acts)
+        assert want in w["steps"][0], w["steps"][0]
+        if sender == "manual import":
+            assert "named by item code" not in w["steps"][0], w["steps"][0]
 
 
 if __name__ == "__main__":
