@@ -519,7 +519,9 @@ def main(argv: list[str]) -> int:
             from datetime import date as _date
             day = str(_date.today())
         sql, rc = bound_live(a.read, a.code, day)
-        (a.bind_dir / f"bound_{a.read}_{ORGS[a.code]}.sql").write_text(
+        # the file is named as the build reads it (import_account._read): group_sets:<code> -> group_sets_<code>; the
+        # colon form made the 2026-12-02 build miss a saved read (it had been renamed by hand on Nov 19)
+        (a.bind_dir / f"bound_{a.read.replace(':', '_', 1)}_{ORGS[a.code]}.sql").write_text(
             read_guard.receipt_line(rc) + "\n" + sql.strip() + "\n", encoding="utf-8")
         print(sql.strip())
         return 0

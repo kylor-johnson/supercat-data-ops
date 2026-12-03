@@ -246,7 +246,7 @@ every client and every later run, never one client's patch; `plan/tasks/PLUMBING
 ## The pattern list (generated from `rules/patterns.py`; LOCKED 54)
 
 Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A situation with no pattern fails the build and is listed for Kylor. A change to a pattern's words alone is a wording change.
-442 patterns: 24 row situations (opener, why it matters, numbered steps, on record), 165 sentence situations, and 253 words, headings and phrases that fill other patterns' slots.
+443 patterns: 24 row situations (opener, why it matters, numbered steps, on record), 165 sentence situations, and 254 words, headings and phrases that fill other patterns' slots.
 
 **word**
 - `word.attention`: Needs attention (rests on: **Needs attention** only for what costs the client an order or data.)
@@ -325,9 +325,9 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 
 **count**
 - `count.customers`: There are {n:num} customers on the iPads now. (rests on: **Counts that show how we checked stay in the proof:**)
-- `count.products`: {n:num} products are on the iPads. (rests on: **Counts that show how we checked stay in the proof:**)
-- `count.stock`: {have:num} of the {total:num} products get a stock number, and {none:num} don't. (rests on: **Counts that show how we checked stay in the proof:**)
-- `count.pictures`: {have:num} of the {total:num} products show a picture.{named?? {missing:words} don't: {named:comma}.|{missing?? {missing:num} don't.|}} (rests on: **Counts that show how we checked stay in the proof:**)
+- `count.products`: {n:n:product} {n?is|are} on the iPads. (rests on: **Counts that show how we checked stay in the proof:**)
+- `count.stock`: {have:num} of the {total:n:product} {total?gets|get} a stock number, and {none:num} don't. (rests on: **Counts that show how we checked stay in the proof:**)
+- `count.pictures`: {have:num} of the {total:n:product} {total?shows|show} a picture.{named?? {missing:words} don't: {named:comma}.|{missing?? {missing:num} don't.|}} (rests on: **Counts that show how we checked stay in the proof:**)
 - `count.updates`: {loads:n:update} on {days:n:day} from {start:day} to {end:day}. (rests on: **Counts that show how we checked stay in the proof:**)
 - `count.nights`: From {watch:day} to {end:day} it came in at its nightly hour on {got} of {of} nights.{bits?? {bits}.|} (rests on: Each file is judged by its own rhythm)
 - `count.nights.nothing`: Nothing came {d:days} (rests on: Each file is judged by its own rhythm)
@@ -336,8 +336,8 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `count.nights.join`: {bits:cap} (rests on: Each file is judged by its own rhythm)
 - `count.next_night`: The next night's file came in after {d:days}, and each file replaces the whole set. (rests on: Each file is judged by its own rhythm)
 - `count.no_gap`: No product added since then lacks {lacks}. (rests on: a file that moves with products says when it last updated)
-- `count.stock_gap`: {n:num} of the {total:num} products have no stock number. (rests on: **Counts that show how we checked stay in the proof:**)
-- `count.stock_gap_since`: {n:num} products added or changed since the last {file} update ({day:day}) have no stock number. (rests on: **Counts that show how we checked stay in the proof:**)
+- `count.stock_gap`: {n:num} of the {total:n:product} {total?has|have} no stock number. (rests on: **Counts that show how we checked stay in the proof:**)
+- `count.stock_gap_since`: {n:n:product} added or changed since the last {file} update ({day:day}) have no stock number. (rests on: **Counts that show how we checked stay in the proof:**)
 
 **quiet**
 - `quiet.outside`: Lines for items that aren't products in eCat stay quiet (a SuperCat call, November 11). What would raise them: a product that is in eCat being skipped, or stock falling for a tenth of products. (rests on: At most one neutral line in the details)
@@ -599,7 +599,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - steps 2: The next file is checked again.
   - short: a file that stopped coming
 - `row.pic_unnamed` (rests on: **Pictures by where they are.**)
-  - opener: {nocol??The products file is missing its picture column (ImageFileName), so {n:num} products have none|{n:num} products have a blank picture column in the products file}: {named:comma}{more?? and {more:num} more|}.
+  - opener: {nocol??The products file is missing its picture column (ImageFileName), so {n:n:product} {n?has|have} none|{n:n:product} {n?has|have} a blank picture column in the products file}: {named:comma}{more?? and {more:num} more|}.
   - more 1: {found??{found:num} of them already {found?has|have} a picture in eCat, named for {found?its|their} item code (such as "{ex}"): the products file just doesn't name it.|}
   - more 2: {nowhere??{found??The other {nowhere:num}|{nowhere?It|They}} {nowhere?isn't|aren't} in {link??eCat|the FTP pictures folder or in eCat}, by item code or by another name.|}
   - more 3: {hid??{hid:num} more that the products file marks {how} are left out.|}
@@ -610,7 +610,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
   - steps 3: They show on the iPad after the next pictures update. Admin Console → Admin Reports → Images Missing from Server is the list of products still without their pictures.
   - short: products the products file names no picture for
 - `row.pic_named` (rests on: **Pictures by where they are.**)
-  - opener: {n:num} products name a picture eCat doesn't have: {named:comma}{more?? and {more:num} more|}.
+  - opener: {n:n:product} {n?names|name} a picture eCat doesn't have: {named:comma}{more?? and {more:num} more|}.
   - more 1: {renames??{renames:num} {renames?is|are} in the FTP pictures folder under another name, such as "{have}" where the products file says "{want}": eCat doesn't match {renames?it|them}.|}
   - more 2: {inecat??{inecat:num} {inecat?is|are} in eCat under another name, such as "{have2}" where the products file says "{want2}".|}
   - more 3: {miss??{split??{miss:num}|{miss?It|They}} {miss?isn't|aren't} in {link??eCat|the FTP pictures folder or in eCat}, by that name or another.|}
@@ -677,9 +677,9 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `why.other`: What this changes isn't something the import messages say. (rests on: **Written for the client,**)
 
 **lead**
-- `lead.pictures`: {un??{un:num} of the {total:num} products have no picture; the products file names no picture for them|}{un??{nm??, and |}|}{nm??{nm:num} name a picture that isn't in the pictures folder|} (rests on: Products with no picture or no story are **Confirm**)
-- `lead.whole`: {n:num} of the {total:num} products are without {lacks} (rests on: **Counts that show how we checked stay in the proof:**)
-- `lead.since`: {n:num} products added or changed since the last {file:lower} update ({day:day}) are without {lacks} (rests on: **Counts that show how we checked stay in the proof:**)
+- `lead.pictures`: {un??{un:num} of the {total:n:product} {total?has|have} no picture; the products file names no picture for them|}{un??{nm??, and |}|}{nm??{nm:num} name a picture that isn't in the pictures folder|} (rests on: Products with no picture or no story are **Confirm**)
+- `lead.whole`: {n:num} of the {total:n:product} {total?is|are} without {lacks} (rests on: **Counts that show how we checked stay in the proof:**)
+- `lead.since`: {n:n:product} added or changed since the last {file:lower} update ({day:day}) are without {lacks} (rests on: **Counts that show how we checked stay in the proof:**)
 
 **lacks**
 - `lacks.story`: a story (rests on: **Written for the client,**)
@@ -852,6 +852,7 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `reply.head`: Your answer: (rests on: **Every row can be answered on the page.**)
 - `reply.value`: SuperCat corrects the {file:lower} file with this value and brings it in again{what?? ({what})|}: (rests on: **Every row can be answered on the page.**)
 - `reply.self_auto`: Your team fixes it in {source:your}; the next {file:lower} file brings the change in and is checked again. (rests on: **The fix follows how the file arrives.**)
+- `reply.self_auto_all`: Your team fixes the {n:num} in {source:your} (Details lists them); the next {file:lower} file brings the changes in and is checked again. (rests on: **The fix follows how the file arrives.**)
 - `reply.self_manual`: Your team corrects the {file:lower} file and uploads it again; it is checked again when it comes in. (rests on: **The fix follows how the file arrives.**)
 - `reply.self_sheet`: Your team corrects it in your spreadsheet and sends it to SuperCat; SuperCat builds the {file:lower} file from it and brings it in. (rests on: **Built files are fixed in the spreadsheet.**)
 - `reply.sheet_value`: SuperCat corrects it in your spreadsheet and builds the {file:lower} file again, with this value{what?? ({what})|}: (rests on: **Built files are fixed in the spreadsheet.**)
@@ -947,10 +948,10 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `rec.short`: The reads name {k:num} of the {n:num} {noun} the row counts; the row's Details list shows those and says so. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 
 **stories**
-- `stories.files`: The saved products file {prodf} and stories file {storyf} give {k:num} products without a story{same??, as the read does: Details lists every one| and the read {n:num}: Details keeps the read's list}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `stories.files`: The saved products file {prodf} and stories file {storyf} give {k:n:product} without a story{same??, as the read does: Details lists every one| and the read {n:num}: Details keeps the read's list}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 
 **pic**
-- `pic.hidden`: {n:num} products without a picture are marked {how} in the products file: left off the page's picture rows, since reps don't see them. (rests on: **Pictures under another name.**)
+- `pic.hidden`: {n:n:product} without a picture are marked {how} in the products file: left off the page's picture rows, since reps don't see them. (rests on: **Pictures under another name.**)
 - `pic.rec`: {code} → "{name}" (rests on: **Pictures under another name.**)
 - `pic.rename`: rename "{have}" to "{want}" (rests on: **Pictures under another name.**)
 - `pic.name`: name "{have}" in the products file (rests on: **Pictures under another name.**)
@@ -960,9 +961,9 @@ Every sentence on a v0.7 page is one of these, its {slots} filled with facts. A 
 - `pic.nolink`: no picture link in the products file, and no picture in eCat (rests on: **Pictures by where they are.**)
 - `pic.badlink`: the link "{want}" gives no picture (rests on: **Pictures under another name.**)
 - `pic.again_support`: {n:num} of the products name a picture eCat took under that very name before that isn't showing now: on the page they count with the pictures to upload again. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
-- `pic.support`: Pictures checked against the products file {file} ({rows:num} products), eCat's record of the pictures it took ({codes:num} of {without:num} products without a picture have one whose name starts with their item code), and the FTP pictures folder ({left:num} left there unused). (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `pic.support`: Pictures checked against the products file {file} ({rows:n:product}), eCat's record of the pictures it took ({codes:num} of {without:n:product} without a picture have one whose name starts with their item code), and the FTP pictures folder ({left:num} left there unused). (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 - `pic.unused`: Left in the FTP pictures folder, not for a product without a picture: {names:comma}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
-- `pic.not_in_file`: {n:num} products without a picture aren't in the products file of {day:day}: {codes:comma}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
+- `pic.not_in_file`: {n:n:product} without a picture aren't in the products file of {day:day}: {codes:comma}. (rests on: what couldn't be read goes in "What we couldn't check", in the support file)
 
 **group**
 - `group.fix_many`: List each group's option codes on its line ({lines:list}). (rests on: **No admin terms for option groups.**)

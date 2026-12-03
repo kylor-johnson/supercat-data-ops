@@ -271,6 +271,26 @@ def test_frozen_candidate_rows_when_present():
     assert n >= 30, n
 
 
+def test_one_product_is_singular_in_every_pattern():
+    """2026-12-02 self-review: "1 products name a picture" reached a page. Every products count agrees in number."""
+    import re
+    for pid, v in P.PATTERNS.items() if hasattr(P, "PATTERNS") else []:
+        for t in ([v] if isinstance(v, str) else [v.get("text", ""), v.get("opener", "")] if isinstance(v, dict) else []):
+            assert not re.search(r"\{[a-z_]+:num\} products\b", t or ""), pid
+    assert P.render("{n:n:product} {n?names|name} a picture", {"n": 1}) == "1 product names a picture"
+    assert P.render("{n:n:product} {n?names|name} a picture", {"n": 3}) == "3 products name a picture"
+
+
+def test_by_hand_file_is_never_fixed_at_the_clients_system():
+    """2026-12-02 self-review: a products file the client record says is loaded by hand ran 5 times in 4 days and the
+    page sent the picture fix to "your product file". The record wins over a count of loads."""
+    import import_account as IA
+    sched = {"kind": "scheduled", "every": "week"}
+    assert IA.file_origin(ours=False, cad=sched) == "system"
+    assert IA.file_origin(ours=False, cad=sched, rhythm="by_hand") == "upload"
+    assert IA.file_origin({"rhythm": "by_hand", "cadence": sched, "ours": True}) == "built"
+
+
 if __name__ == "__main__":
     k = 0
     for name, fn in sorted(globals().items()):

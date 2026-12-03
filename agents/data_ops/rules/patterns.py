@@ -377,10 +377,10 @@ PATTERNS: dict[str, dict] = {
 
     # ---------------------------------------------------------------- what is on the iPads (details)
     "count.customers": {"cites": "counts", "text": "There are {n:num} customers on the iPads now."},
-    "count.products": {"cites": "counts", "text": "{n:num} products are on the iPads."},
-    "count.stock": {"cites": "counts", "text": "{have:num} of the {total:num} products get a stock number, and {none:num} "
+    "count.products": {"cites": "counts", "text": "{n:n:product} {n?is|are} on the iPads."},
+    "count.stock": {"cites": "counts", "text": "{have:num} of the {total:n:product} {total?gets|get} a stock number, and {none:num} "
                     "don't."},
-    "count.pictures": {"cites": "counts", "text": "{have:num} of the {total:num} products show a picture."
+    "count.pictures": {"cites": "counts", "text": "{have:num} of the {total:n:product} {total?shows|show} a picture."
                        "{named?? {missing:words} don't: {named:comma}.|{missing?? {missing:num} don't.|}}"},
     "count.updates": {"cites": "counts", "text": "{loads:n:update} on {days:n:day} from {start:day} to {end:day}."},
     "count.nights": {"cites": "rhythm", "text": "From {watch:day} to {end:day} it came in at its nightly hour on {got} of "
@@ -394,8 +394,8 @@ PATTERNS: dict[str, dict] = {
     "count.next_night": {"cites": "rhythm", "text": "The next night's file came in after {d:days}, and each file replaces "
                          "the whole set."},
     "count.no_gap": {"cites": "last", "text": "No product added since then lacks {lacks}."},
-    "count.stock_gap": {"cites": "counts", "text": "{n:num} of the {total:num} products have no stock number."},
-    "count.stock_gap_since": {"cites": "counts", "text": "{n:num} products added or changed since the last {file} update "
+    "count.stock_gap": {"cites": "counts", "text": "{n:num} of the {total:n:product} {total?has|have} no stock number."},
+    "count.stock_gap_since": {"cites": "counts", "text": "{n:n:product} added or changed since the last {file} update "
                               "({day:day}) have no stock number."},
     "quiet.outside": {"cites": "extras", "text": "Lines for items that aren't products in eCat stay quiet (a SuperCat "
                       "call, November 11). What would raise them: a product that is in eCat being skipped, or stock "
@@ -650,11 +650,11 @@ PATTERNS: dict[str, dict] = {
         "why": "Reps see no price for them on the iPad.",
         "steps": ["Add them to the price list and upload it again.", "The next products update brings the prices in."],
         "short": "products without a price"},
-    "lead.pictures": {"cites": "pictures", "text": "{un??{un:num} of the {total:num} products have no picture; "
+    "lead.pictures": {"cites": "pictures", "text": "{un??{un:num} of the {total:n:product} {total?has|have} no picture; "
                       "the products file names no picture for them|}{un??{nm??, and |}|}{nm??{nm:num} "
                       "name a picture that isn't in the pictures folder|}"},
-    "lead.whole": {"cites": "counts", "text": "{n:num} of the {total:num} products are without {lacks}"},
-    "lead.since": {"cites": "counts", "text": "{n:num} products added or changed since the last {file:lower} update "
+    "lead.whole": {"cites": "counts", "text": "{n:num} of the {total:n:product} {total?is|are} without {lacks}"},
+    "lead.since": {"cites": "counts", "text": "{n:n:product} added or changed since the last {file:lower} update "
                    "({day:day}) are without {lacks}"},
     "lacks.story": {"cites": "client", "text": "a story"},
     "lacks.picture": {"cites": "client", "text": "a picture"},
@@ -989,6 +989,8 @@ PATTERNS: dict[str, dict] = {
                     "in again{what?? ({what})|}:"},
     "reply.self_auto": {"cites": "cadence", "text": "Your team fixes it in {source:your}; the next {file:lower} file "
                         "brings the change in and is checked again."},
+    "reply.self_auto_all": {"cites": "cadence", "text": "Your team fixes the {n:num} in {source:your} (Details lists them); "
+                            "the next {file:lower} file brings the changes in and is checked again."},
     "reply.self_manual": {"cites": "cadence", "text": "Your team corrects the {file:lower} file and uploads it again; "
                           "it is checked again when it comes in."},
     "reply.self_sheet": {"cites": "built", "text": "Your team corrects it in your spreadsheet and sends it to "
@@ -1162,8 +1164,8 @@ PATTERNS: dict[str, dict] = {
         "short": "a file that stopped coming"},
     "row.pic_unnamed": {
         "cites": "picwhere",
-        "opener": "{nocol??The products file is missing its picture column (ImageFileName), so {n:num} products "
-                  "have none|{n:num} products have a blank picture column in the products file}: {named:comma}{more?? "
+        "opener": "{nocol??The products file is missing its picture column (ImageFileName), so {n:n:product} "
+                  "{n?has|have} none|{n:n:product} {n?has|have} a blank picture column in the products file}: {named:comma}{more?? "
                   "and {more:num} more|}.",
         "more": ["{found??{found:num} of them already {found?has|have} a picture in eCat, named for {found?its|their} "
                  "item code (such as \"{ex}\"): the products file just doesn't name it.|}",
@@ -1184,7 +1186,7 @@ PATTERNS: dict[str, dict] = {
         "short": "products the products file names no picture for"},
     "row.pic_named": {
         "cites": "picwhere",
-        "opener": "{n:num} products name a picture eCat doesn't have: {named:comma}{more?? and {more:num} more|}.",
+        "opener": "{n:n:product} {n?names|name} a picture eCat doesn't have: {named:comma}{more?? and {more:num} more|}.",
         "more": ["{renames??{renames:num} {renames?is|are} in the FTP pictures folder under another name, such as "
                  "\"{have}\" where the products file says \"{want}\": eCat doesn't match {renames?it|them}.|}",
                  "{inecat??{inecat:num} {inecat?is|are} in eCat under another name, such as \"{have2}\" where the "
@@ -1236,12 +1238,12 @@ PATTERNS: dict[str, dict] = {
     "fam.rec": {"cites": "versions", "text": "{base}: {codes:comma}{pic?? (could use \"{pic}\")|}"},
     "rec.fam": {"cites": "versions", "text": "Versions of one item, each set able to use one picture: "
                 "{items}."},
-    "stories.files": {"cites": "support", "text": "The saved products file {prodf} and stories file {storyf} give {k:num} "
-                      "products without a story{same??, as the read does: Details lists every one| and the read "
+    "stories.files": {"cites": "support", "text": "The saved products file {prodf} and stories file {storyf} give {k:n:product} "
+                      "without a story{same??, as the read does: Details lists every one| and the read "
                       "{n:num}: Details keeps the read's list}."},
     "short.empty": {"cites": "status", "text": "files that came in empty"},
     "short.stopped": {"cites": "status", "text": "a file that stopped coming"},
-    "pic.hidden": {"cites": "another", "text": "{n:num} products without a picture are marked {how} in the products "
+    "pic.hidden": {"cites": "another", "text": "{n:n:product} without a picture are marked {how} in the products "
                    "file: left off the page's picture rows, since reps don't see them."},
     "pic.rec": {"cites": "another", "text": "{code} \u2192 \"{name}\""},
     "pic.rename": {"cites": "another", "text": "rename \"{have}\" to \"{want}\""},
@@ -1259,13 +1261,13 @@ PATTERNS: dict[str, dict] = {
     "where.lines": {"cites": "cadence", "text": "lines {lines:list}"},
     "group.same": {"cites": "counts", "text": "The same for {n:num} more {n?group|groups}: {named:comma}{others?? "
                    "and {others:num} more|}."},
-    "pic.support": {"cites": "support", "text": "Pictures checked against the products file {file} ({rows:num} "
-                    "products), eCat's record of the pictures it took ({codes:num} of {without:num} products without "
+    "pic.support": {"cites": "support", "text": "Pictures checked against the products file {file} ({rows:n:product}"
+                    "), eCat's record of the pictures it took ({codes:num} of {without:n:product} without "
                     "a picture have one whose name starts with their item code), and the FTP pictures folder "
                     "({left:num} left there unused)."},
     "pic.unused": {"cites": "support", "text": "Left in the FTP pictures folder, not for a product without a picture: "
                    "{names:comma}."},
-    "pic.not_in_file": {"cites": "support", "text": "{n:num} products without a picture aren't in the products file "
+    "pic.not_in_file": {"cites": "support", "text": "{n:n:product} without a picture aren't in the products file "
                         "of {day:day}: {codes:comma}."},
     "group.say_one": {"cites": "noadmin", "text": "Option group {code} (line {line} of the option groups file) has no "
                       "choices listed, so it came in empty."},

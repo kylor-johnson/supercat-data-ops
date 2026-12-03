@@ -1307,13 +1307,19 @@ def _mover_ours(dv: dict) -> bool:
     return "SuperCat" in mover and "client" not in mover.split("SuperCat")[0]
 
 
-def file_origin(line: dict | None = None, *, ours=None, cad: dict | None = None) -> str:
+def file_origin(line: dict | None = None, *, ours=None, cad: dict | None = None, rhythm: str | None = None) -> str:
     """Where a file's values are fixed (Kylor's read of the 11-25a pages, notes 2 and 16): "system" when it comes in on
     a schedule from the client's system, whether the client sends it or SuperCat's job pulls it (a change made only in
     eCat is overwritten by the next file, so the fix is in that system); "built" when SuperCat builds it by hand from
     the client's spreadsheet (the fix is in that spreadsheet); "upload" when the client uploads it by hand."""
     ours = line.get("ours") if ours is None and line else ours
     cad = cad if cad is not None else (line or {}).get("cadence")
+    # The client context record wins over a count of loads (2026-12-02 self-review: a products file the record says
+    # is loaded by hand ran five times in four days, read as "scheduled", and the page sent the fix to the client's
+    # system, a "product file" the client doesn't send). By hand is never "system".
+    rhythm = rhythm if rhythm is not None else (line or {}).get("rhythm")
+    if rhythm in ("by_hand", "manual"):
+        return "built" if ours else "upload"
     if cad and cad.get("kind") == "scheduled":
         return "system"
     return "built" if ours else "upload"
@@ -1376,7 +1382,11 @@ def _attach_reply(pg, line: dict, r: dict) -> None:
                                source="server_code"), pg.fact(setting_["limit"], kind="item", metric="limit",
                                                               source="server_code")])
             r["setting"] = {"name": setting_["setting"], "code": setting_["code"]}
-        if mode == "auto":
+        if mode == "auto" and n_rec > 1:  # a list on a scheduled file: the client's own fix covers all of it
+            # (2026-12-02 self-review: 4 bad buyer emails on a daily ERP file had no answer for all 4)
+            add("radio", "reply.self_auto_all", key="self", n=n_rec, source=src["source"], file=line["file"])
+            r["reply"][-1]["all"] = True
+        elif mode == "auto":
             add("radio", "reply.self_auto", key="self", source=src["source"], file=line["file"])
         elif mode == "manual":
             add("radio", "reply.self_manual", key="self", file=line["file"])
@@ -2213,7 +2223,7 @@ def _pictures_rows(pg, inputs, field, line) -> None:
 
     # where the picture names are fixed: where the products file comes from (round 2, note 2)
     p_ours = _mover_ours(dv)
-    origin = file_origin(ours=p_ours, cad=pcad)
+    origin = file_origin(ours=p_ours, cad=pcad, rhythm=(dv.get("rhythm") or {}).get("kind"))
     src_name = dv.get("source") or "the client's own system"
     fixat = P.text("fixat." + origin, source=src_name, every=P.text("every." + pcad["every"]) if pcad.get("every")
                    else "")
@@ -4482,7 +4492,8 @@ def reply_gate(ln: dict, r: dict) -> list[str]:
     # rule 2: the fix follows how the file arrives, from the file's own history
     mode, cad = r.get("fix_mode"), ln.get("cadence")
     if mode in ("auto", "manual"):
-        want = "auto" if cad and cad["kind"] == "scheduled" else "manual"
+        want = "auto" if cad and cad["kind"] == "scheduled" and ln.get("rhythm") not in ("by_hand", "manual") \
+            else "manual"  # a file loaded by hand is manual however often it ran (file_origin, 2026-12-02)
         if mode != want:
             out.append(f"rule 2: the fix says the file is {mode}, its history says {cad and cad['kind']}")
         steps = "\n".join(_steps_of(r))
@@ -4504,7 +4515,8 @@ def reply_gate(ln: dict, r: dict) -> list[str]:
             out.append("rule 3: no \"I'll fix it in my system\" on a scheduled file")
         if any(CHECK_STEP.match(x) for x in _steps_of(r)) and not any(k.startswith("check:") for k in keys):
             out.append("rule 3: a check step with no box")
-        if rec.get("n", 0) > 1 and r["kind"] == "attention" and not any(k.startswith("bulk:") for k in keys):
+        if rec.get("n", 0) > 1 and r["kind"] == "attention" and not any(k.startswith("bulk:") for k in keys) and \
+                not any(o.get("all") for o in r.get("reply") or []):
             out.append("rule 3: a list with no answer for all of it")
         for o in r.get("reply") or []:
             if o["kind"] not in REPLY_KINDS:
